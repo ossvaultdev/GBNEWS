@@ -6,6 +6,8 @@ using GBNews_PRJ1.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// add comment: ...
+
 StaticWebAssetsLoader.UseStaticWebAssets(builder.Environment, builder.Configuration);
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
