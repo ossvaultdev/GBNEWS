@@ -1,0 +1,195 @@
+@page
+@model GBNews_PRJ1.Pages.Workspace.AcquisitionModel
+@{
+    ViewData["Title"] = "Acquisition";
+}
+
+<div class="dprm-shell">
+    <aside class="dprm-sidebar">
+        <h2>@Model.Workspace?.Name</h2>
+        <a asp-page="/Workspace/Index" asp-route-workspaceId="@Model.WorkspaceId">WORKSPACES</a>
+    </aside>
+    <main class="dprm-main">
+        <header class="dprm-stagebar">
+            <nav>
+                <a asp-page="/Workspace/Acquisition" asp-route-workspaceId="@Model.WorkspaceId" class="selected">ACQUISITION</a>
+                @if (Model.Workspace?.AcquisitionCompleted == true)
+                {
+                    <a asp-page="/Workspace/Transformation" asp-route-workspaceId="@Model.WorkspaceId">TRANSFORMATION</a>
+                }
+                else
+                {
+                    <span class="disabled">TRANSFORMATION</span>
+                }
+                @if (Model.Workspace?.TransformationCompleted == true)
+                {
+                    <a asp-page="/Workspace/Exploitation" asp-route-workspaceId="@Model.WorkspaceId">EXPLOITATION</a>
+                }
+                else
+                {
+                    <span class="disabled">EXPLOITATION</span>
+                }
+            </nav>
+        </header>
+        <div class="dprm-content">
+            @if (!string.IsNullOrWhiteSpace(Model.Status))
+            {
+                <div class="dprm-status error">@Model.Status</div>
+            }
+            @if (TempData["DprmStatus"] is string status)
+            {
+                <div class="dprm-status">@status</div>
+            }
+            <div class="dprm-title-row">
+                <h1>ACQUISITION - @Model.Workspace?.Name</h1>
+            </div>
+
+            <button class="dprm-button" type="button" onclick="openRequest()">ADD NEW</button>
+            <form method="post" asp-page-handler="ExecuteAll" asp-route-workspaceId="@Model.WorkspaceId" style="display:inline">
+                <button class="dprm-button" type="submit">EXECUTE ALL</button>
+            </form>
+
+            <div class="dprm-table-wrap" style="margin-top:12px">
+                <table class="dprm-table">
+                    <thead>
+                        <tr><th>NAME</th><th>HTTP(S)</th><th>DESCRIPTION</th><th>TYPE</th><th>ACTIONS</th></tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Requests.Count == 0)
+                        {
+                            <tr><td colspan="5" class="dprm-empty">No API requests yet.</td></tr>
+                        }
+                        @foreach (var request in Model.Requests)
+                        {
+                            <tr>
+                                <td>@request.Name</td>
+                                <td>@request.Url</td>
+                                <td>@request.Description</td>
+                                <td>@request.Method</td>
+                                <td>
+                                    <button class="dprm-button" type="button"
+                                            data-id="@request.Id"
+                                            data-name="@request.Name"
+                                            data-url="@request.Url"
+                                            data-method="@request.Method"
+                                            data-headers="@request.Headers"
+                                            data-query="@request.Query"
+                                            data-description="@request.Description"
+                                            data-valid-key="@request.ValidKey"
+                                            data-start-key="@request.StartKey"
+                                            data-end-key="@request.EndKey"
+                                            onclick="fillRequestFromButton(this)">EDIT</button>
+                                    <form method="post" asp-page-handler="Execute" asp-route-workspaceId="@Model.WorkspaceId" style="display:inline">
+                                        <button class="dprm-button dark" type="submit" name="id" value="@request.Id">EXECUTE</button>
+                                    </form>
+                                    <form method="post" asp-page-handler="Delete" asp-route-workspaceId="@Model.WorkspaceId" style="display:inline">
+                                        <button class="dprm-button danger" type="submit" name="id" value="@request.Id" onclick="return confirm('Delete this request?')">DELETE</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @if (Model.ResultDisplays.Count > 0)
+            {
+                <h2 style="margin-top:24px">Execution results</h2>
+                @for (var resultIndex = 0; resultIndex < Model.ResultDisplays.Count; resultIndex++)
+                {
+                    var resultDisplay = Model.ResultDisplays[resultIndex];
+                    <details class="dprm-result" open="@(resultIndex == 0 ? "open" : null)">
+                        <summary>
+                            <strong>@resultDisplay.Result.RequestName</strong>
+                            <span>HTTP @resultDisplay.Result.StatusCode</span>
+                            <time>@resultDisplay.Result.ExecutedAt.ToLocalTime().ToString("g")</time>
+                        </summary>
+                        @if (resultDisplay.Tables.Count > 0)
+                        {
+                            @for (var tableIndex = 0; tableIndex < resultDisplay.Tables.Count; tableIndex++)
+                            {
+                                var dataTable = resultDisplay.Tables[tableIndex];
+                                <details class="dprm-result-table" open="@(tableIndex == 0 ? "open" : null)">
+                                    <summary>@dataTable.Name <span>(@dataTable.Rows.Count rows)</span></summary>
+                                    <div class="dprm-table-wrap">
+                                        <table class="dprm-table">
+                                            <thead>
+                                                <tr>
+                                                    @foreach (var column in dataTable.Columns)
+                                                    {
+                                                        <th>@column</th>
+                                                    }
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var row in dataTable.Rows)
+                                                {
+                                                    <tr>
+                                                        @foreach (var column in dataTable.Columns)
+                                                        {
+                                                            <td>@(row.TryGetValue(column, out var value) ? value : "")</td>
+                                                        }
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </details>
+                            }
+                        }
+                        else if (resultDisplay.RawContent is not null)
+                        {
+                            <pre class="dprm-raw-result">@resultDisplay.RawContent</pre>
+                        }
+                        else
+                        {
+                            <p class="dprm-empty">No tabular data was returned.</p>
+                        }
+                    </details>
+                }
+            }
+
+            <dialog id="requestDialog" style="width:min(820px,90vw)">
+                <form method="post" asp-page-handler="Save" asp-route-workspaceId="@Model.WorkspaceId" class="dprm-form-grid">
+                    <input type="hidden" name="id" id="RequestId" value="" />
+                    <div class="dprm-field"><label>Name</label><input name="Input.Name" id="RequestName" required minlength="4" maxlength="25" /></div>
+                    <div class="dprm-field"><label>HTTP(S) URL</label><input name="Input.Url" id="RequestUrl" type="url" required /></div>
+                    <div class="dprm-field"><label>Method</label><select name="Input.Method" id="RequestMethod"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
+                    <div class="dprm-field"><label>Headers (name:value per line)</label><textarea name="Input.Headers" id="RequestHeaders"></textarea></div>
+                    <div class="dprm-field"><label>Query</label><input name="Input.Query" id="RequestQuery" /></div>
+                    <div class="dprm-field"><label>Description</label><input name="Input.Description" id="RequestDescription" /></div>
+                    <div class="dprm-field"><label>Valid key</label><input name="Input.ValidKey" id="RequestValidKey" /></div>
+                    <div class="dprm-field"><label>Start key</label><input name="Input.StartKey" id="RequestStartKey" /></div>
+                    <div class="dprm-field"><label>End key</label><input name="Input.EndKey" id="RequestEndKey" /></div>
+                    <div style="grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px">
+                        <button class="dprm-button" type="button" onclick="requestDialog.close()">CANCEL</button>
+                        <button class="dprm-button dark" type="submit">SAVE</button>
+                    </div>
+                </form>
+            </dialog>
+        </div>
+    </main>
+</div>
+
+<script>
+const requestDialog = document.getElementById("requestDialog");
+function openRequest() {
+  document.getElementById("RequestId").value = "";
+  ["RequestName","RequestUrl","RequestHeaders","RequestQuery","RequestDescription","RequestValidKey","RequestStartKey","RequestEndKey"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("RequestMethod").value = "GET";
+  requestDialog.showModal();
+}
+function fillRequestFromButton(button) {
+  document.getElementById("RequestId").value = button.dataset.id;
+  document.getElementById("RequestName").value = button.dataset.name;
+  document.getElementById("RequestUrl").value = button.dataset.url;
+  document.getElementById("RequestMethod").value = button.dataset.method;
+  document.getElementById("RequestHeaders").value = button.dataset.headers;
+  document.getElementById("RequestQuery").value = button.dataset.query;
+  document.getElementById("RequestDescription").value = button.dataset.description;
+  document.getElementById("RequestValidKey").value = button.dataset.validKey;
+  document.getElementById("RequestStartKey").value = button.dataset.startKey;
+  document.getElementById("RequestEndKey").value = button.dataset.endKey;
+  requestDialog.showModal();
+}
+</script>

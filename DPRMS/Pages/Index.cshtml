@@ -1,0 +1,30 @@
+@page
+@model GBNews_PRJ1.Pages.IndexModel
+@{
+    ViewData["Title"] = "DPRM";
+}
+
+<section class="dprm-landing">
+    <div class="dprm-hero">
+        <p class="dprm-kicker">DATA PRODUCT REFINED MANAGEMENT</p>
+        <h1>Connect all data from worldwide.</h1>
+        <p class="dprm-hero-copy">
+            Acquire web API data, transform it into a usable dataset, and export the result
+            in formats ready for your applications.
+        </p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="dprm-primary" asp-page="/Workspace/Index">Open workspaces</a>
+        }
+        else
+        {
+            <a class="dprm-primary" asp-page="/Account/Login">Sign in</a>
+            <a class="dprm-secondary" asp-page="/Account/Register">Create account</a>
+        }
+    </div>
+    <div class="dprm-process" aria-label="DPRM process">
+        <div><span>01</span><strong>Acquisition</strong><small>Create and execute web API requests.</small></div>
+        <div><span>02</span><strong>Transformation</strong><small>Inspect and refine acquired data.</small></div>
+        <div><span>03</span><strong>Exploitation</strong><small>Download JSON, XML or CSV datasets.</small></div>
+    </div>
+</section>
