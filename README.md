@@ -2,8 +2,8 @@
 
 ## LM
 
-Application de bureau multiplateforme en C# avec Avalonia (.NET 10), adaptée de
-l'interface CIFAR-10 du dossier [`lm`](https://github.com/ossvaultdev/DPRM/tree/main/lm).
+Application de bureau multiplateforme en C# avec Avalonia (.NET 10) pour
+l'inférence de modèles ONNX.
 
 Pour la lancer depuis la racine du dépôt :
 
