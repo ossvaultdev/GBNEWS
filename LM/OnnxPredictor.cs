@@ -16,18 +16,17 @@ public sealed record PredictionBarItem(string Label, float ProbabilityPercent)
     public string ProbabilityText => $"{ProbabilityPercent:F2}%";
 }
 
-public sealed record Cifar10Prediction(
+public sealed record OnnxPrediction(
     string Label,
     float Confidence,
     IReadOnlyList<PredictionBarItem> Classes);
 
-public static class Cifar10Predictor
+public static class OnnxPredictor
 {
     private const int ImageWidth = 32;
     private const int ImageHeight = 32;
-    private const int ClassCount = 10;
 
-    public static Cifar10Prediction Predict(string imagePath, string modelPath, string labelsPath)
+    public static OnnxPrediction Predict(string imagePath, string modelPath, string labelsPath)
     {
         if (!File.Exists(modelPath))
         {
@@ -44,10 +43,9 @@ public static class Cifar10Predictor
             .Where(label => label.Length > 0)
             .ToArray();
 
-        if (labels.Length != ClassCount)
+        if (labels.Length == 0)
         {
-            throw new InvalidDataException(
-                $"The label file must contain {ClassCount} non-empty class names.");
+            throw new InvalidDataException("The label file must contain at least one class name.");
         }
 
         using var session = new InferenceSession(modelPath);
@@ -100,7 +98,7 @@ public static class Cifar10Predictor
             .Select((label, index) => new PredictionBarItem(label, probabilities[index] * 100))
             .ToArray();
 
-        return new Cifar10Prediction(
+        return new OnnxPrediction(
             labels[predictionIndex],
             probabilities[predictionIndex],
             classes);

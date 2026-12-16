@@ -157,7 +157,7 @@ public partial class MainWindow : Window
         try
         {
             var result = await Task.Run(
-                () => Cifar10Predictor.Predict(imagePath, modelPath, labelsPath));
+                () => OnnxPredictor.Predict(imagePath, modelPath, labelsPath));
 
             _predictionItems.Clear();
             foreach (var item in result.Classes)
