@@ -1,0 +1,77 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="600"
+        x:Class="LM.MainWindow"
+        Title="LM - GBNEWS"
+        Width="960"
+        Height="600"
+        MinWidth="640"
+        MinHeight="420"
+        Background="#F4F6F8">
+    <Grid RowDefinitions="Auto,*">
+        <Border Grid.Row="0" Background="White" Padding="28,18">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Border Width="42"
+                        Height="42"
+                        CornerRadius="10"
+                        Background="#174A7E">
+                    <TextBlock Text="LM"
+                               Foreground="White"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                </Border>
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="LM"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="#172B4D" />
+                    <TextBlock Text="GBNEWS"
+                               FontSize="12"
+                               Foreground="#68778D" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Border Width="560"
+                    MaxWidth="560"
+                    Padding="36"
+                    Background="White"
+                    BorderBrush="#E1E7EF"
+                    BorderThickness="1"
+                    CornerRadius="16"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+                <StackPanel Spacing="18">
+                    <TextBlock Text="Bienvenue dans LM"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#172B4D" />
+                    <TextBlock Text="Votre espace de travail est prêt. Cette application de bureau multiplateforme est construite avec C# et Avalonia."
+                               FontSize="15"
+                               Foreground="#52627A"
+                               TextWrapping="Wrap" />
+                    <Border Background="#EEF5FB"
+                            CornerRadius="10"
+                            Padding="16">
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Width="10"
+                                    Height="10"
+                                    CornerRadius="5"
+                                    Background="#2E9D68"
+                                    VerticalAlignment="Center" />
+                            <TextBlock Text="Application démarrée"
+                                       FontSize="14"
+                                       Foreground="#174A7E"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
