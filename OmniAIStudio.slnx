@@ -1,2 +1,9 @@
 <Solution>
+  <Folder Name="/OmniAIStudio/" />
+  <Folder Name="/OmniAIStudio/src/">
+    <Project Path="OmniAIStudio/src/OmniAI.Core/OmniAI.Core.csproj" />
+    <Project Path="OmniAIStudio/src/OmniAI.Data/OmniAI.Data.csproj" />
+    <Project Path="OmniAIStudio/src/OmniAI.Desktop/OmniAI.Desktop.csproj" />
+    <Project Path="OmniAIStudio/src/OmniAI.Engines/OmniAI.Engines.csproj" />
+  </Folder>
 </Solution>

@@ -1,0 +1,191 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:OmniAI.Desktop.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1120" d:DesignHeight="720"
+        x:Class="OmniAI.Desktop.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="OmniAI Studio"
+        Width="1120"
+        Height="720"
+        MinWidth="820"
+        MinHeight="600"
+        Background="#F3F5F8">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Grid ColumnDefinitions="250,*">
+        <Border Grid.Column="0" Background="#17263D" Padding="24">
+            <StackPanel Spacing="28">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="OmniAI"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="White" />
+                    <TextBlock Text="STUDIO"
+                               FontSize="11"
+                               Foreground="#AFC0D8" />
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Text="ESPACE DE TRAVAIL"
+                               FontSize="11"
+                               Foreground="#AFC0D8"
+                               Margin="0,0,0,4" />
+                    <Border Background="#29405E" CornerRadius="8" Padding="12,10">
+                        <TextBlock Text="Vue d'ensemble"
+                                   Foreground="White"
+                                   FontSize="14" />
+                    </Border>
+                    <TextBlock Text="Modèles"
+                               Foreground="#D1D9E5"
+                               FontSize="14"
+                               Margin="12,8" />
+                    <TextBlock Text="Jeux de données"
+                               Foreground="#D1D9E5"
+                               FontSize="14"
+                               Margin="12,4" />
+                    <TextBlock Text="Générations"
+                               Foreground="#D1D9E5"
+                               FontSize="14"
+                               Margin="12,4" />
+                </StackPanel>
+
+                <Border Background="#20344F" CornerRadius="10" Padding="14">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Moteurs locaux"
+                                   FontWeight="SemiBold"
+                                   Foreground="White" />
+                        <TextBlock Text="Ollama · localhost:11434"
+                                   FontSize="12"
+                                   Foreground="#C3D0E0" />
+                        <TextBlock Text="ComfyUI · localhost:8188"
+                                   FontSize="12"
+                                   Foreground="#C3D0E0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Column="1">
+            <StackPanel MaxWidth="900" Spacing="24" Margin="40">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Espace de travail"
+                               FontSize="30"
+                               FontWeight="Bold"
+                               Foreground="#17263D" />
+                    <TextBlock Text="Créez un projet local pour organiser vos modèles, données et générations."
+                               FontSize="15"
+                               Foreground="#68778D"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                    <Border Grid.Column="0"
+                            Background="White"
+                            BorderBrush="#E1E6ED"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="01"
+                                       FontSize="12"
+                                       FontWeight="Bold"
+                                       Foreground="#5279A5" />
+                            <TextBlock Text="Modèles multimodaux"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Foreground="#17263D" />
+                            <TextBlock Text="LLM, vision, audio, image et embeddings."
+                                       FontSize="13"
+                                       Foreground="#68778D"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1"
+                            Background="White"
+                            BorderBrush="#E1E6ED"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="20">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="02"
+                                       FontSize="12"
+                                       FontWeight="Bold"
+                                       Foreground="#5279A5" />
+                            <TextBlock Text="Données et générations"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Foreground="#17263D" />
+                            <TextBlock Text="Un espace isolé avec base SQLite et datalake local."
+                                       FontSize="13"
+                                       Foreground="#68778D"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Background="White"
+                        BorderBrush="#E1E6ED"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="24">
+                    <StackPanel Spacing="16">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Créer un projet"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       Foreground="#17263D" />
+                            <TextBlock Text="Chaque projet possède sa propre base project.sqlite3 et son datalake."
+                                       FontSize="13"
+                                       Foreground="#68778D"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <TextBlock Text="Nom du projet"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#34445C" />
+                        <TextBox Text="{Binding ProjectName}"
+                                 PlaceholderText="Ex. Assistant de recherche"
+                                 Padding="12"
+                                 MaxLength="80" />
+                        <Button Content="Créer le projet"
+                                Command="{Binding CreateProjectCommand}"
+                                HorizontalAlignment="Left"
+                                Padding="18,11"
+                                Background="#245A91"
+                                Foreground="White" />
+
+                        <Border IsVisible="{Binding HasError}"
+                                Background="#FFF1F0"
+                                CornerRadius="8"
+                                Padding="12">
+                            <TextBlock Text="{Binding ErrorMessage}"
+                                       Foreground="#A52A24"
+                                       TextWrapping="Wrap" />
+                        </Border>
+                        <Border IsVisible="{Binding HasCreatedProject}"
+                                Background="#EEF8F1"
+                                CornerRadius="8"
+                                Padding="14">
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="Projet créé"
+                                           FontWeight="SemiBold"
+                                           Foreground="#236B3B" />
+                                <TextBlock Text="{Binding CreatedProjectPath}"
+                                           FontSize="12"
+                                           Foreground="#3F684C"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+
+</Window>

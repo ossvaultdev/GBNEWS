@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "OmniAI Studio",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "OmniAI Studio: Build",
+      "program": "${workspaceFolder}\\OmniAIStudio\\src\\OmniAI.Desktop\\bin\\Debug\\net10.0\\OmniAI.Desktop.dll",
+      "cwd": "${workspaceFolder}\\OmniAIStudio\\src\\OmniAI.Desktop",
+      "console": "internalConsole"
+    }
+  ]
+}
