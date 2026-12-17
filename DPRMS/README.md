@@ -31,6 +31,7 @@ GBNews_PRJ2 est une application web de gestion de données, inspirée du flux DP
 
 - SDK .NET 10
 - Accès réseau pour exécuter des requêtes vers des API externes
+- Sous Windows, le runtime Microsoft Visual C++ Redistributable 2015–2022 correspondant à l’architecture de l’application (généralement [x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)); installer aussi la version [x86](https://aka.ms/vs/17/release/vc_redist.x86.exe) si l’application est lancée en 32 bits. Redémarrer l’application après l’installation.
 
 ## Installation et lancement
 
