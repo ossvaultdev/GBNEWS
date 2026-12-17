@@ -1,0 +1,45 @@
+using System;
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
+using Microsoft.Extensions.DependencyInjection;
+using OmniAI.Core.Interfaces;
+using OmniAI.Data.Services;
+using OmniAI.Desktop.ViewModels;
+using OmniAI.Desktop.Views;
+using OmniAI.Engines.Clients;
+using OmniAI.Engines.Services;
+
+namespace OmniAI.Desktop;
+
+public partial class App : Application
+{
+    private ServiceProvider? _services;
+
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+    }
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            var services = new ServiceCollection();
+            services.AddSingleton<IProjectWorkspaceService, ProjectWorkspaceService>();
+            services.AddHttpClient<IModelDownloader, HttpModelDownloader>();
+            services.AddHttpClient<IOllamaClient, OllamaClient>(client =>
+                client.BaseAddress = new Uri("http://localhost:11434/"));
+            services.AddHttpClient<IComfyUiClient, ComfyUiClient>(client =>
+                client.BaseAddress = new Uri("http://localhost:8188/"));
+            services.AddSingleton<MainViewModel>();
+            services.AddSingleton<MainWindow>();
+
+            _services = services.BuildServiceProvider();
+            desktop.MainWindow = _services.GetRequiredService<MainWindow>();
+            desktop.Exit += (_, _) => _services.Dispose();
+        }
+
+        base.OnFrameworkInitializationCompleted();
+    }
+}
