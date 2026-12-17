@@ -2,15 +2,11 @@
 
 ## LM
 
-Application de bureau multiplateforme en C# avec Avalonia (.NET 10) pour
-l'inférence de modèles ONNX.
+Application de bureau multiplateforme en C# avec Avalonia (.NET 10). Le projet
+contient un écran d'accueil de base pour démarrer le développement de l'interface.
 
 Pour la lancer depuis la racine du dépôt :
 
 ```powershell
 dotnet run --project LM\LM.csproj
 ```
-
-Les modèles d'inférence ONNX et leurs fichiers d'étiquettes `.label` doivent
-être placés dans [LM/Models](./LM/Models). Le format attendu est décrit dans
-[LM/Models/README.md](./LM/Models/README.md). Aucun modèle entraîné n'est inclus.
