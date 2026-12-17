@@ -1,0 +1,49 @@
+Il existe plusieurs grandes familles de modèles d'IA téléchargeables gratuitement (on parle de modèles « open weights » ou open source). Voici un tour d'horizon par type.
+
+**1. Modèles de langage (LLM)**
+Pour le chat, la rédaction, le code, la traduction, etc.
+- **Llama** (Meta)
+- **Mistral / Mixtral** (Mistral AI, entreprise française)
+- **Gemma** (Google)
+- **Qwen** (Alibaba)
+- **DeepSeek**
+- **Phi** (Microsoft, petits modèles très légers)
+
+**2. Modèles de génération d'images**
+- **Stable Diffusion / SDXL / Stable Diffusion 3** (Stability AI)
+- **FLUX** (Black Forest Labs)
+- Beaucoup de variantes et de « LoRA » spécialisés sur Civitai
+
+**3. Modèles de reconnaissance vocale (voix vers texte)**
+- **Whisper** (OpenAI), très populaire pour la transcription et les sous-titres
+
+**4. Modèles de synthèse vocale (texte vers voix)**
+- **Piper**, **Coqui TTS**, **Bark**, **Kokoro**
+
+**5. Modèles de vision par ordinateur**
+- **YOLO** (détection d'objets)
+- **Segment Anything (SAM)** (segmentation d'images)
+- **CLIP** (lien entre texte et image)
+
+**6. Modèles multimodaux**
+Capables de comprendre images et texte ensemble : **LLaVA**, **Qwen-VL**, **Llama Vision**, **Pixtral**.
+
+**7. Modèles de génération de vidéo et de musique**
+- Vidéo : **Stable Video Diffusion**, **Wan**, **CogVideoX**
+- Musique : **MusicGen** (Meta), **Stable Audio**
+
+**8. Modèles d'embeddings**
+Pour la recherche sémantique et les systèmes RAG : **BGE**, **E5**, **nomic-embed**.
+
+**Où les télécharger**
+- **Hugging Face** : la plus grande bibliothèque de modèles
+- **Ollama** : très simple pour lancer des LLM en local en une commande
+- **LM Studio** : application avec interface graphique pour tester des LLM
+- **Civitai** : surtout pour les modèles d'images
+- **GitHub** : pour de nombreux projets spécifiques
+
+**Points à vérifier avant de se lancer**
+- **Le matériel** : les gros modèles demandent une carte graphique avec beaucoup de VRAM. Les versions « quantifiées » (GGUF) permettent de faire tourner de bons modèles sur des machines modestes.
+- **La licence** : « gratuit » ne veut pas toujours dire « utilisable commercialement ». Lis la licence de chaque modèle.
+
+Si tu me dis ce que tu veux faire (discuter, générer des images, transcrire de l'audio…) et ce dont tu disposes comme ordinateur, je peux te recommander un modèle précis.
