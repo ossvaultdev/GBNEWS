@@ -17,7 +17,7 @@ if (!Path.IsPathRooted(sqliteConnection.DataSource))
     sqliteConnection.DataSource = Path.Combine(builder.Environment.ContentRootPath, sqliteConnection.DataSource);
 }
 var sqliteConnectionString = sqliteConnection.ToString();
-
+// test ...
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlite(sqliteConnectionString));
 
