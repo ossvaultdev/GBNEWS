@@ -6,4 +6,7 @@
     <Project Path="OmniAIStudio/src/OmniAI.Desktop/OmniAI.Desktop.csproj" />
     <Project Path="OmniAIStudio/src/OmniAI.Engines/OmniAI.Engines.csproj" />
   </Folder>
+  <Folder Name="/OmniAIStudio/tests/">
+    <Project Path="OmniAIStudio/tests/OmniAI.Data.Tests/OmniAI.Data.Tests.csproj" />
+  </Folder>
 </Solution>

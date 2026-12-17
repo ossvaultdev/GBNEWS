@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -29,14 +30,19 @@ public partial class App : Application
             services.AddSingleton<IProjectWorkspaceService, ProjectWorkspaceService>();
             services.AddHttpClient<IModelDownloader, HttpModelDownloader>();
             services.AddHttpClient<IOllamaClient, OllamaClient>(client =>
-                client.BaseAddress = new Uri("http://localhost:11434/"));
+            {
+                client.BaseAddress = new Uri("http://localhost:11434/");
+                client.Timeout = Timeout.InfiniteTimeSpan;
+            });
             services.AddHttpClient<IComfyUiClient, ComfyUiClient>(client =>
                 client.BaseAddress = new Uri("http://localhost:8188/"));
+            services.AddSingleton<ISpeechTranscriptionEngine, WhisperTranscriptionEngine>();
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<MainWindow>();
 
             _services = services.BuildServiceProvider();
             desktop.MainWindow = _services.GetRequiredService<MainWindow>();
+            _services.GetRequiredService<MainViewModel>().LoadProjectsCommand.Execute(null);
             desktop.Exit += (_, _) => _services.Dispose();
         }
 

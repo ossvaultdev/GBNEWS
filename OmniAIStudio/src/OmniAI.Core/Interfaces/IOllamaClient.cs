@@ -10,4 +10,8 @@ public interface IOllamaClient
     Task<OllamaGenerationResult> GenerateAsync(
         OllamaGenerationRequest request,
         CancellationToken cancellationToken = default);
+
+    Task PullModelAsync(
+        string modelName,
+        CancellationToken cancellationToken = default);
 }

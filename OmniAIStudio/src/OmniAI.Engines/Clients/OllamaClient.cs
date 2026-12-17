@@ -27,20 +27,53 @@ public sealed class OllamaClient(HttpClient httpClient) : IOllamaClient
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Model);
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Prompt);
 
+        var messages = (request.History ?? [])
+            .Select(message => new
+            {
+                message.Role,
+                message.Content,
+                message.Images
+            })
+            .Append(new
+            {
+                Role = "user",
+                Content = request.Prompt,
+                Images = request.Images
+            })
+            .ToArray();
+
         using var response = await httpClient.PostAsJsonAsync(
-            "api/generate",
-            new { request.Model, request.Prompt, stream = false },
+            "api/chat",
+            new
+            {
+                request.Model,
+                messages,
+                stream = false
+            },
             cancellationToken);
         response.EnsureSuccessStatusCode();
 
-        var result = await response.Content.ReadFromJsonAsync<OllamaGenerateResponse>(
+        var result = await response.Content.ReadFromJsonAsync<OllamaChatResponse>(
             cancellationToken);
-        if (result is null)
+        if (result?.Message is null)
         {
             throw new InvalidDataException("Ollama a renvoyé une réponse vide.");
         }
 
-        return new OllamaGenerationResult(result.Model, result.Response, result.Done);
+        return new OllamaGenerationResult(result.Model, result.Message.Content, result.Done);
+    }
+
+    public async Task PullModelAsync(
+        string modelName,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(modelName);
+        using var response = await httpClient.PostAsJsonAsync(
+            "api/pull",
+            new { name = modelName.Trim(), stream = false },
+            cancellationToken);
+        response.EnsureSuccessStatusCode();
+        await response.Content.LoadIntoBufferAsync(cancellationToken);
     }
 
     private sealed record OllamaTagsResponse(
@@ -51,8 +84,11 @@ public sealed class OllamaClient(HttpClient httpClient) : IOllamaClient
         [property: JsonPropertyName("size")] long Size,
         [property: JsonPropertyName("modified_at")] DateTimeOffset? ModifiedAt);
 
-    private sealed record OllamaGenerateResponse(
+    private sealed record OllamaChatResponse(
         [property: JsonPropertyName("model")] string Model,
-        [property: JsonPropertyName("response")] string Response,
+        [property: JsonPropertyName("message")] OllamaChatMessageResponse? Message,
         [property: JsonPropertyName("done")] bool Done);
+
+    private sealed record OllamaChatMessageResponse(
+        [property: JsonPropertyName("content")] string Content);
 }
