@@ -13,7 +13,13 @@ dotnet run --project LM\LM.csproj
 
 ## OmniAI Studio
 
-Solution desktop Avalonia en quatre projets (Core, Data, Engines et Desktop),
-avec création de projets locaux, base SQLite et datalake. Voir
-[OmniAIStudio/README.md](./OmniAIStudio/README.md) pour l'architecture et les
-commandes.
+Application Avalonia avec projets locaux SQLite, chat/vision Ollama, gestion et
+téléchargement de modèles, import de datasets, transcription audio Whisper et
+envoi de workflows ComfyUI. Pour la lancer :
+
+```powershell
+dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
+```
+
+Voir [OmniAIStudio/README.md](./OmniAIStudio/README.md) pour les prérequis, les
+fonctionnalités et les commandes de test.
