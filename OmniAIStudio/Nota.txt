@@ -1,0 +1,37 @@
+La solution OmniAI Studio est créée dans OmniAIStudio.slnx, en quatre projets : 
+
+    Core, Data, Engines et Desktop. 
+
+    L’interface Avalonia utilise CommunityToolkit.Mvvm et permet déjà de créer un projet avec sa base SQLite et 
+    son datalake classé par familles de modèles.
+
+    Les clients HTTP Ollama et ComfyUI, le téléchargement reprenable avec vérification SHA-256, 
+    ainsi que les tâches et la configuration de débogage VS Code sont en place. Les contrats LLamaSharp, 
+    Whisper.net et ONNX sont définis, mais leurs adaptateurs concrets et les workflows d’inférence restent à développer; 
+    le détail est dans le README OmniAI Studio.
+
+    Validation : compilation réussie sans avertissement, audit des dépendances sans vulnérabilité connue, 
+    et test de création SQLite/datalake réussi. La solution cible .NET 10, seul SDK installé dans l’environnement.
+
+
+// Tu es un architecte logiciel senior spécialisé en .NET 8/9, C#, Avalonia UI (MVVM avec CommunityToolkit.Mvvm), SQLite et l'intégration de modèles d'IA locaux (LLM, Vision, Audio, Image/Vidéo, Embeddings).
+
+Génère la structure complète et le code de base d'une application desktop multiplateforme nommée "OmniAI Studio" développée sous VS Code.
+
+1. Architecture & Structure de la Solution (.NET)
+Crée une solution découpée en 4 projets propres :
+
+OmniAI.Core : Modèles de domaine, interfaces de services, gestion du Datalake et DTOs.
+OmniAI.Data : Couche d'accès aux données avec SQLite3 (via Microsoft.EntityFrameworkCore.Sqlite ou Dapper).
+OmniAI.Engines : Adaptateurs d'exécution et connecteurs (HTTP Downloader avec reprise/SHA256, LLamaSharp, Whisper.net, Microsoft.ML.OnnxRuntime, et clients API pour Ollama / ComfyUI).
+OmniAI.Desktop : Interface utilisateur Avalonia UI (AXAML + ViewModels MVVM).
+2. Gestion de Projets, Datalake Local & Base de Données SQLite3
+Chaque projet créé par l'utilisateur est isolé dans un répertoire dédié sur le disque avec une architecture de type Datalake local :
+
+MonProjetIA/
+├── project.sqlite3              # Base de données locale du projet
+└── datalake/
+    ├── raw_models/              # Poids téléchargés (.gguf, .onnx, .safetensors, .bin) classés par famille
+    ├── datasets/                # Corpus, fichiers RAG (PDF, TXT, MD), images et audios de test
+    ├── checkpoints/             # Poids fine-tunés, LoRA personnalisés, états sauvegardés
+    └── outputs/                 # Historique des générations (images, audios, logs d'inférence)
