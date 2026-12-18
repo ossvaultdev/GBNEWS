@@ -9,4 +9,5 @@
   <Folder Name="/OmniAIStudio/tests/">
     <Project Path="OmniAIStudio/tests/OmniAI.Data.Tests/OmniAI.Data.Tests.csproj" />
   </Folder>
+  <Project Path="LMMarketPulse/LMMarketPulse.csproj" />
 </Solution>
