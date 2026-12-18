@@ -7,6 +7,8 @@ propose une prévision de série temporelle par régression linéaire : saisisse
 moins deux valeurs, puis choisissez un horizon de 1 à 24 périodes. Les nombres
 peuvent être séparés par des points-virgules, des virgules ou des retours à la
 ligne. Avec des décimales françaises, utilisez le point-virgule comme séparateur.
+L’application peut aussi télécharger des cours de clôture quotidiens depuis
+Yahoo Finance pour Boeing (BA) ou Citigroup (C), sur une période de 1 mois à 1 an.
 Ce modèle de démonstration extrapole la tendance et ne modélise pas la saisonnalité.
 
 Pour la lancer depuis la racine du dépôt :

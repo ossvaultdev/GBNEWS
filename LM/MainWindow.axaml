@@ -58,6 +58,70 @@
                                    TextWrapping="Wrap" />
                     </StackPanel>
 
+                    <Border Background="#F8FAFC"
+                            BorderBrush="#E1E7EF"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="16">
+                        <StackPanel Spacing="12">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Importer les cours depuis Internet"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Foreground="#172B4D" />
+                                <TextBlock Text="Téléchargez les cours de clôture quotidiens historiques de Yahoo Finance."
+                                           FontSize="12"
+                                           Foreground="#68778D"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <WrapPanel Orientation="Horizontal">
+                                <StackPanel Margin="0,0,16,8" Spacing="6">
+                                    <TextBlock Text="Action"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="#52627A" />
+                                    <ComboBox x:Name="SymbolSelector"
+                                              Width="240"
+                                              SelectedIndex="0">
+                                        <ComboBoxItem Content="BA — Boeing" Tag="BA" />
+                                        <ComboBoxItem Content="C — Citigroup" Tag="C" />
+                                    </ComboBox>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,16,8" Spacing="6">
+                                    <TextBlock Text="Historique"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="#52627A" />
+                                    <ComboBox x:Name="RangeSelector"
+                                              Width="160"
+                                              SelectedIndex="2">
+                                        <ComboBoxItem Content="1 mois" Tag="1mo" />
+                                        <ComboBoxItem Content="3 mois" Tag="3mo" />
+                                        <ComboBoxItem Content="6 mois" Tag="6mo" />
+                                        <ComboBoxItem Content="1 an" Tag="1y" />
+                                    </ComboBox>
+                                </StackPanel>
+                            </WrapPanel>
+
+                            <Button x:Name="FetchMarketDataButton"
+                                    Content="Récupérer les cours"
+                                    HorizontalAlignment="Left"
+                                    Padding="16,9"
+                                    Background="#174A7E"
+                                    Foreground="White"
+                                    Click="OnLoadMarketDataClick" />
+                            <TextBlock x:Name="MarketDataStatus"
+                                       FontSize="12"
+                                       Foreground="#52627A"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="Les cours téléchargés remplaceront les valeurs saisies ci-dessous. Données historiques indicatives, pas un conseil financier."
+                                       FontSize="11"
+                                       Foreground="#68778D"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
                     <StackPanel Spacing="8">
                         <TextBlock Text="Données de la série"
                                    FontSize="14"
