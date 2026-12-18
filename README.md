@@ -91,6 +91,13 @@ Une option permet de prévoir les variations successives des clôtures en
 pourcentage puis de les recomposer en cours à partir de la dernière clôture.
 Cette option est désactivée par défaut et nécessite des clôtures strictement
 positives; elle utilise les variations de clôture, pas celles du volume.
+Après chaque calcul, la section « Graphiques » affiche les clôtures, les
+prévisions de chaque modèle, leur moyenne et l’impulsion projetée avec l’accord
+entre modèles. Les cours peuvent être présentés en ligne, en bougies OHLC ou en
+barres OHLC lorsque les données téléchargées contiennent tous les champs requis.
+Les volumes et leur variation en pourcentage ont chacun leur panneau en barres;
+les indicateurs techniques sélectionnés sont tracés dans des panneaux distincts.
+Les graphiques utilisent LiveCharts2, bibliothèque open source sous licence MIT.
 
 Pour la lancer depuis la racine du dépôt :
 

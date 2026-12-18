@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="using:LMMarketPulse"
+        xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="700"
@@ -487,6 +488,67 @@
                                FontSize="12"
                                Foreground="#68778D"
                                TextWrapping="Wrap" />
+
+                    <Border x:Name="ForecastChartsSection"
+                            IsVisible="False"
+                            Background="#F8FAFC"
+                            BorderBrush="#CBD5E1"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="16">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Graphiques des cours et des prévisions"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="#172B4D" />
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="Affichage des prix"
+                                           VerticalAlignment="Center"
+                                           FontWeight="SemiBold" />
+                                <ComboBox x:Name="PriceChartModeSelector"
+                                          Width="200"
+                                          SelectedIndex="0"
+                                          SelectionChanged="OnPriceChartModeChanged">
+                                    <ComboBoxItem Content="Série / clôture" Tag="Close" />
+                                    <ComboBoxItem Content="OHLC - Bougies" Tag="Candles" />
+                                    <ComboBoxItem Content="OHLC - Barres" Tag="Bars" />
+                                </ComboBox>
+                            </StackPanel>
+                            <TextBlock x:Name="ForecastChartStatus"
+                                       FontSize="11"
+                                       Foreground="#68778D"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="Cours, modèles sélectionnés et moyenne"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="#172B4D" />
+                            <lvc:CartesianChart x:Name="PriceForecastChart"
+                                                Height="340"
+                                                LegendPosition="Bottom" />
+                            <TextBlock Text="Force d’impulsion projetée et accord des modèles"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="#172B4D" />
+                            <lvc:CartesianChart x:Name="ImpulseChart"
+                                                Height="220"
+                                                LegendPosition="Bottom" />
+                            <TextBlock Text="Volumes échangés"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="#172B4D" />
+                            <lvc:CartesianChart x:Name="VolumeChart"
+                                                Height="220"
+                                                LegendPosition="Bottom" />
+                            <TextBlock Text="Variation des volumes (%)"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="#172B4D" />
+                            <lvc:CartesianChart x:Name="VolumeChangeChart"
+                                                Height="220"
+                                                LegendPosition="Bottom" />
+                            <StackPanel x:Name="IndicatorChartsPanel" Spacing="12" />
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </Border>
         </ScrollViewer>

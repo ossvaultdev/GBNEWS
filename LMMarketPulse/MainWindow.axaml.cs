@@ -22,6 +22,7 @@ public partial class MainWindow : Window
     private bool _isUpdatingSeriesInput;
     private string? _marketDataSeriesText;
     private IReadOnlyList<MarketBar>? _loadedMarketBars;
+    private ForecastChartData? _forecastChartData;
 
     public MainWindow()
     {
@@ -39,6 +40,42 @@ public partial class MainWindow : Window
 
         MarketSelector.SelectedIndex = 0;
         UpdateManualSeriesTable();
+    }
+
+    private void OnPriceChartModeChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        RenderForecastCharts();
+    }
+
+    private void ClearForecastCharts()
+    {
+        _forecastChartData = null;
+        ForecastChartsSection.IsVisible = false;
+    }
+
+    private void RenderForecastCharts()
+    {
+        if (_forecastChartData is null)
+        {
+            return;
+        }
+
+        var mode = (PriceChartModeSelector.SelectedItem as ComboBoxItem)?.Tag?.ToString() switch
+        {
+            "Candles" => PriceChartMode.Candles,
+            "Bars" => PriceChartMode.Bars,
+            _ => PriceChartMode.Close
+        };
+        ForecastChartPresenter.Render(
+            _forecastChartData,
+            mode,
+            PriceForecastChart,
+            ImpulseChart,
+            VolumeChart,
+            VolumeChangeChart,
+            IndicatorChartsPanel,
+            ForecastChartStatus);
+        ForecastChartsSection.IsVisible = true;
     }
 
     private void OnMarketSelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -75,6 +112,7 @@ public partial class MainWindow : Window
 
         _marketDataSeriesText = null;
         _loadedMarketBars = null;
+        ClearForecastCharts();
         UpdateManualSeriesTable();
         OhlcDataList.ItemsSource = Array.Empty<MarketDataRow>();
         VolumeDataList.ItemsSource = Array.Empty<MarketDataRow>();
@@ -219,6 +257,7 @@ public partial class MainWindow : Window
         }
 
         _isLoadingMarketData = true;
+        ClearForecastCharts();
         FetchMarketDataButton.IsEnabled = false;
         MarketSelector.IsEnabled = false;
         InstrumentSearchInput.IsEnabled = false;
@@ -375,6 +414,7 @@ public partial class MainWindow : Window
         }
 
         ForecastButton.IsEnabled = false;
+        ForecastChartsSection.IsVisible = false;
         ForecastOutput.Text = "Calcul des prévisions…";
 
         try
@@ -597,6 +637,8 @@ public partial class MainWindow : Window
 
             lines.Add($"Moyenne simple : {FormatForecastSeries(averageForecasts)}");
             lines.Add("Force d’impulsion : variation relative moyenne et accord entre modèles");
+            var impulseValues = new double[horizon];
+            var agreementValues = new double?[horizon];
 
             for (var period = 0; period < horizon; period++)
             {
@@ -617,6 +659,8 @@ public partial class MainWindow : Window
                     : averageAbsoluteChange == 0
                         ? 100
                         : Math.Abs(averageChange) / averageAbsoluteChange * 100;
+                impulseValues[period] = averageChange;
+                agreementValues[period] = agreement;
                 var direction = averageChange > 0
                     ? "hausse"
                     : averageChange < 0
@@ -630,6 +674,20 @@ public partial class MainWindow : Window
             }
 
             ForecastOutput.Text = string.Join(Environment.NewLine, lines);
+            UpdateForecastChartData(
+                observations,
+                forecasts,
+                averageForecasts,
+                impulseValues,
+                agreementValues,
+                useEma,
+                useStochastic,
+                useMacd,
+                useRsi,
+                useIchimoku,
+                useDmi,
+                useAdx);
+            RenderForecastCharts();
         }
         catch (HttpRequestException exception)
         {
@@ -662,6 +720,111 @@ public partial class MainWindow : Window
         return new ForecastResult(
             $"{name} — signal {direction}, force {strength}",
             projection.Values);
+    }
+
+    private void UpdateForecastChartData(
+        IReadOnlyList<double> closes,
+        IReadOnlyList<ForecastResult> forecasts,
+        IReadOnlyList<double> averageForecast,
+        IReadOnlyList<double> impulse,
+        IReadOnlyList<double?> agreement,
+        bool showEma,
+        bool showStochastic,
+        bool showMacd,
+        bool showRsi,
+        bool showIchimoku,
+        bool showDmi,
+        bool showAdx)
+    {
+        var emaParameters = showEma
+            ? ParseIntegerParameters(EmaPeriodsInput.Text, "EMA", (2, 10000), (2, 10000))
+            : new[] { 12, 26 };
+        var stochasticParameters = showStochastic
+            ? ParseIntegerParameters(
+                StochasticPeriodsInput.Text,
+                "Stochastic",
+                (2, 10000),
+                (1, 10000),
+                (1, 10000))
+            : new[] { 14, 3, 3 };
+        var macdParameters = showMacd
+            ? ParseIntegerParameters(MacdPeriodsInput.Text, "MACD", (2, 10000), (2, 10000), (1, 10000))
+            : new[] { 12, 26, 9 };
+        var rsiPeriod = showRsi
+            ? ParseIntegerParameters(RsiPeriodInput.Text, "RSI", (2, 10000))[0]
+            : 14;
+        var ichimokuParameters = showIchimoku
+            ? ParseIntegerParameters(
+                IchimokuPeriodsInput.Text,
+                "Ichimoku",
+                (1, 10000),
+                (1, 10000),
+                (1, 10000))
+            : new[] { 9, 26, 52 };
+        var dmiPeriod = showDmi
+            ? ParseIntegerParameters(DmiPeriodInput.Text, "DMI", (1, 10000))[0]
+            : 14;
+        var adxPeriod = showAdx
+            ? ParseIntegerParameters(AdxPeriodInput.Text, "ADX", (1, 10000))[0]
+            : 14;
+
+        var marketBars = _loadedMarketBars?
+            .Where(bar => bar.Close.HasValue)
+            .ToArray() ?? Array.Empty<MarketBar>();
+        var volumes = marketBars.Select(bar => bar.Volume).ToArray();
+        var volumeChanges = new double?[marketBars.Length];
+        for (var index = 0; index < marketBars.Length; index++)
+        {
+            if (index == 0)
+            {
+                volumeChanges[index] = marketBars[index].Volume.HasValue ? 0 : null;
+                continue;
+            }
+
+            var currentVolume = marketBars[index].Volume;
+            var previousVolume = marketBars[index - 1].Volume;
+            if (currentVolume.HasValue && previousVolume.HasValue && previousVolume.Value != 0)
+            {
+                var change = CalculatePercentChange(currentVolume.Value, previousVolume.Value);
+                volumeChanges[index] = double.IsFinite(change) ? change : null;
+            }
+        }
+
+        var indicatorPanels = TechnicalIndicatorChartFactory.Create(
+            closes,
+            marketBars,
+            showEma,
+            emaParameters[0],
+            emaParameters[1],
+            showStochastic,
+            stochasticParameters[0],
+            stochasticParameters[1],
+            stochasticParameters[2],
+            showMacd,
+            macdParameters[0],
+            macdParameters[1],
+            macdParameters[2],
+            showRsi,
+            rsiPeriod,
+            showIchimoku,
+            ichimokuParameters[0],
+            ichimokuParameters[1],
+            ichimokuParameters[2],
+            showDmi,
+            dmiPeriod,
+            showAdx,
+            adxPeriod);
+
+        _forecastChartData = new ForecastChartData(
+            closes.ToArray(),
+            marketBars,
+            forecasts.Select(result => new ForecastChartProjection(result.Name, result.Values)).ToArray(),
+            averageForecast.ToArray(),
+            impulse.ToArray(),
+            agreement.ToArray(),
+            volumes,
+            volumeChanges,
+            indicatorPanels);
     }
 
     private int ReadIndicatorMovementWindow() =>
