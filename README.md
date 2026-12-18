@@ -1,17 +1,32 @@
 # GBNEWS
 
+Ce dépôt contient trois applications .NET 10 : DPRMS, une application web de
+gestion de données, ainsi que LM et OmniAI Studio, deux applications de bureau.
+
+## DPRMS
+
+Application ASP.NET Core Razor Pages pour acquérir des données depuis des API,
+les transformer et exporter les résultats. Les données sont stockées dans une
+base SQLite locale.
+
+Pour la lancer depuis la racine du dépôt :
+
+```powershell
+dotnet run --project DPRMS\GBNews_PRJ1.csproj
+```
+
+Voir [DPRMS/README.md](./DPRMS/README.md) pour les prérequis, les fonctions et
+les commandes de compilation.
+
 ## LM
 
-Application de bureau multiplateforme en C# avec Avalonia (.NET 10). Elle
-propose une prévision de série temporelle par régression linéaire : saisissez au
-moins deux valeurs, puis choisissez un horizon de 1 à 24 périodes. Les nombres
-peuvent être séparés par des points-virgules, des virgules ou des retours à la
-ligne. Avec des décimales françaises, utilisez le point-virgule comme séparateur.
-L’application peut aussi télécharger des cours de clôture quotidiens depuis
-Yahoo Finance pour Boeing (BA) ou Citigroup (C), sur une période de 1 mois à 1 an.
-Ce modèle de démonstration extrapole la tendance et ne modélise pas la saisonnalité.
+Application Avalonia de prévision de séries temporelles par régression linéaire.
+Elle accepte une série d’au moins deux valeurs et prévoit de 1 à 24 périodes.
+Les cours de clôture quotidiens de Boeing (BA) ou Citigroup (C) peuvent être
+récupérés depuis Yahoo Finance pour des historiques de 1 mois à 1 an. Le modèle
+extrapole une tendance linéaire et ne prend pas en compte la saisonnalité.
 
-Pour la lancer depuis la racine du dépôt :
+Pour la lancer depuis la racine du dépôt :
 
 ```powershell
 dotnet run --project LM\LM.csproj
@@ -19,13 +34,14 @@ dotnet run --project LM\LM.csproj
 
 ## OmniAI Studio
 
-Application Avalonia avec projets locaux SQLite, chat/vision Ollama, gestion et
-téléchargement de modèles, import de datasets, transcription audio Whisper et
-envoi de workflows ComfyUI. Pour la lancer :
+Application de bureau Avalonia pour gérer des projets et des modèles locaux.
+Elle inclut des intégrations avec Ollama, ComfyUI et Whisper.net.
+
+Pour la lancer depuis la racine du dépôt :
 
 ```powershell
 dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
 ```
 
 Voir [OmniAIStudio/README.md](./OmniAIStudio/README.md) pour les prérequis, les
-fonctionnalités et les commandes de test.
+fonctions et les commandes de test.
