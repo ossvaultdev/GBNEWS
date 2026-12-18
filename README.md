@@ -2,8 +2,12 @@
 
 ## LM
 
-Application de bureau multiplateforme en C# avec Avalonia (.NET 10). Le projet
-contient un écran d'accueil de base pour démarrer le développement de l'interface.
+Application de bureau multiplateforme en C# avec Avalonia (.NET 10). Elle
+propose une prévision de série temporelle par régression linéaire : saisissez au
+moins deux valeurs, puis choisissez un horizon de 1 à 24 périodes. Les nombres
+peuvent être séparés par des points-virgules, des virgules ou des retours à la
+ligne. Avec des décimales françaises, utilisez le point-virgule comme séparateur.
+Ce modèle de démonstration extrapole la tendance et ne modélise pas la saisonnalité.
 
 Pour la lancer depuis la racine du dépôt :
 

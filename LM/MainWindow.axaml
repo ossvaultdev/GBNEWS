@@ -2,13 +2,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="600"
+        mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="700"
         x:Class="LM.MainWindow"
-        Title="LM - GBNEWS"
+        Title="LM - Prévision de séries"
         Width="960"
-        Height="600"
+        Height="700"
         MinWidth="640"
-        MinHeight="420"
+        MinHeight="520"
         Background="#F4F6F8">
     <Grid RowDefinitions="Auto,*">
         <Border Grid.Row="0" Background="White" Padding="28,18">
@@ -25,53 +25,97 @@
                                VerticalAlignment="Center" />
                 </Border>
                 <StackPanel VerticalAlignment="Center" Spacing="2">
-                    <TextBlock Text="LM"
+                    <TextBlock Text="Prévision de séries"
                                FontSize="20"
                                FontWeight="SemiBold"
                                Foreground="#172B4D" />
-                    <TextBlock Text="GBNEWS"
+                    <TextBlock Text="Modèle simple de tendance"
                                FontSize="12"
                                Foreground="#68778D" />
                 </StackPanel>
             </StackPanel>
         </Border>
 
-        <Grid Grid.Row="1">
-            <Border Width="560"
-                    MaxWidth="560"
-                    Padding="36"
+        <ScrollViewer Grid.Row="1">
+            <Border MaxWidth="760"
+                    Margin="24"
+                    Padding="32"
                     Background="White"
                     BorderBrush="#E1E7EF"
                     BorderThickness="1"
                     CornerRadius="16"
-                    VerticalAlignment="Center"
-                    HorizontalAlignment="Center">
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top">
                 <StackPanel Spacing="18">
-                    <TextBlock Text="Bienvenue dans LM"
-                               FontSize="28"
-                               FontWeight="Bold"
-                               Foreground="#172B4D" />
-                    <TextBlock Text="Votre espace de travail est prêt. Cette application de bureau multiplateforme est construite avec C# et Avalonia."
-                               FontSize="15"
-                               Foreground="#52627A"
-                               TextWrapping="Wrap" />
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Prévoir les prochaines valeurs"
+                                   FontSize="26"
+                                   FontWeight="Bold"
+                                   Foreground="#172B4D" />
+                        <TextBlock Text="Saisissez les observations d’une série dans l’ordre chronologique. Le modèle apprend sa tendance linéaire et extrapole les valeurs suivantes."
+                                   FontSize="14"
+                                   Foreground="#52627A"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Données de la série"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#172B4D" />
+                        <TextBox x:Name="SeriesInput"
+                                 MinHeight="94"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalContentAlignment="Top"
+                                 FontSize="14"
+                                 Text="120; 135; 128; 145; 160; 155; 175" />
+                        <TextBlock Text="Séparez les nombres par des points-virgules, des virgules ou des retours à la ligne. Exemple : 120; 135; 128; 145."
+                                   FontSize="12"
+                                   Foreground="#68778D"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Nombre de périodes à prévoir (1 à 24)"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#172B4D" />
+                        <TextBox x:Name="HorizonInput"
+                                 Width="120"
+                                 HorizontalAlignment="Left"
+                                 Text="3" />
+                    </StackPanel>
+
+                    <Button Content="Calculer la prévision"
+                            HorizontalAlignment="Left"
+                            Padding="20,10"
+                            Background="#174A7E"
+                            Foreground="White"
+                            Click="OnForecastClick" />
+
                     <Border Background="#EEF5FB"
                             CornerRadius="10"
                             Padding="16">
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                            <Border Width="10"
-                                    Height="10"
-                                    CornerRadius="5"
-                                    Background="#2E9D68"
-                                    VerticalAlignment="Center" />
-                            <TextBlock Text="Application démarrée"
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Résultat"
+                                       FontSize="16"
+                                       FontWeight="SemiBold"
+                                       Foreground="#174A7E" />
+                            <TextBlock x:Name="ForecastOutput"
+                                       Text="Les prévisions apparaîtront ici."
                                        FontSize="14"
-                                       Foreground="#174A7E"
-                                       VerticalAlignment="Center" />
+                                       Foreground="#172B4D"
+                                       TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
+
+                    <TextBlock Text="Modèle de démonstration : une régression linéaire sur le rang des observations. Elle suppose que la tendance récente continue et ne prend pas en compte la saisonnalité."
+                               FontSize="12"
+                               Foreground="#68778D"
+                               TextWrapping="Wrap" />
                 </StackPanel>
             </Border>
-        </Grid>
+        </ScrollViewer>
     </Grid>
 </Window>
