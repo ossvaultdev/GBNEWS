@@ -16,7 +16,7 @@ public partial class MainWindow : Window
     private static readonly CultureInfo FrenchCulture = CultureInfo.GetCultureInfo("fr-FR");
     private readonly YahooFinanceClient _marketDataClient = new();
     private readonly CoinGeckoClient _coinGeckoClient = new();
-    private readonly OllamaForecastClient _ollamaForecastClient = new();
+    private readonly ChronosBoltForecastClient _chronosBoltForecaster = new();
     private MarketIndex? _selectedMarket;
     private bool _isLoadingMarketData;
 
@@ -162,47 +162,6 @@ public partial class MainWindow : Window
         }
     }
 
-    private async void OnLoadOllamaModelsClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {
-        LoadOllamaModelsButton.IsEnabled = false;
-        OllamaModelStatus.Text = "Recherche des modèles Ollama sur localhost:11434…";
-        OllamaModelSelector.Items.Clear();
-
-        try
-        {
-            var models = await _ollamaForecastClient.GetModelsAsync();
-            foreach (var model in models)
-            {
-                OllamaModelSelector.Items.Add(model);
-            }
-
-            OllamaModelSelector.SelectedIndex = models.Count > 0 ? 0 : -1;
-            OllamaModelStatus.Text = models.Count == 0
-                ? "Aucun modèle installé dans Ollama."
-                : $"{models.Count} modèle(s) Ollama disponible(s).";
-        }
-        catch (HttpRequestException exception)
-        {
-            OllamaModelStatus.Text = $"Ollama ne répond pas sur localhost:11434 : {exception.Message}";
-        }
-        catch (TaskCanceledException)
-        {
-            OllamaModelStatus.Text = "La recherche des modèles Ollama a expiré.";
-        }
-        catch (JsonException exception)
-        {
-            OllamaModelStatus.Text = $"La réponse d’Ollama n’a pas pu être lue : {exception.Message}";
-        }
-        catch (InvalidOperationException exception)
-        {
-            OllamaModelStatus.Text = exception.Message;
-        }
-        finally
-        {
-            LoadOllamaModelsButton.IsEnabled = true;
-        }
-    }
-
     private async void OnForecastClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         if (!int.TryParse(HorizonInput.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var horizon)
@@ -248,17 +207,10 @@ public partial class MainWindow : Window
         var useMovingAverage = MovingAverageModelOption.IsChecked == true;
         var useHolt = HoltModelOption.IsChecked == true;
         var useArima = ArimaModelOption.IsChecked == true;
-        var useOllama = OllamaModelOption.IsChecked == true;
-        if (!useLinear && !useMovingAverage && !useHolt && !useArima && !useOllama)
+        var useChronosBolt = ChronosBoltModelOption.IsChecked == true;
+        if (!useLinear && !useMovingAverage && !useHolt && !useArima && !useChronosBolt)
         {
             ForecastOutput.Text = "Sélectionnez au moins un modèle de prévision.";
-            return;
-        }
-
-        var ollamaModel = OllamaModelSelector.SelectedItem as string;
-        if (useOllama && string.IsNullOrWhiteSpace(ollamaModel))
-        {
-            ForecastOutput.Text = "Chargez les modèles Ollama puis sélectionnez-en un, ou décochez le modèle LLM.";
             return;
         }
 
@@ -301,11 +253,14 @@ public partial class MainWindow : Window
                     AdditionalForecastModels.Arima110(observations, horizon)));
             }
 
-            if (useOllama && ollamaModel is not null)
+            if (useChronosBolt)
             {
                 forecasts.Add(new ForecastResult(
-                    $"LLM Ollama ({ollamaModel})",
-                    await _ollamaForecastClient.ForecastAsync(ollamaModel, observations, horizon)));
+                    "Chronos-Bolt-Tiny",
+                    await _chronosBoltForecaster.ForecastAsync(
+                        observations,
+                        horizon,
+                        message => ForecastOutput.Text = message)));
             }
 
             var averageForecasts = Enumerable.Range(0, horizon)
@@ -351,15 +306,11 @@ public partial class MainWindow : Window
         }
         catch (HttpRequestException exception)
         {
-            ForecastOutput.Text = $"Impossible de joindre Ollama : {exception.Message}";
+            ForecastOutput.Text = $"Impossible de télécharger Chronos-Bolt-Tiny : {exception.Message}";
         }
         catch (TaskCanceledException)
         {
-            ForecastOutput.Text = "La prévision Ollama a expiré. Vérifiez le modèle puis réessayez.";
-        }
-        catch (JsonException exception)
-        {
-            ForecastOutput.Text = $"La réponse du modèle n’a pas pu être lue : {exception.Message}";
+            ForecastOutput.Text = "Le téléchargement de Chronos-Bolt-Tiny a expiré. Vérifiez votre connexion puis réessayez.";
         }
         catch (InvalidOperationException exception)
         {

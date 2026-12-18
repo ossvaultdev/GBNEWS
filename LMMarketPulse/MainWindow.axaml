@@ -195,30 +195,18 @@
                                           Content="ARIMA (1,1,0)"
                                           IsChecked="True"
                                           Margin="0,0,14,6" />
-                                <CheckBox x:Name="OllamaModelOption"
-                                          Content="LLM (Ollama local)"
+                                <CheckBox x:Name="ChronosBoltModelOption"
+                                          Content="Chronos-Bolt-Tiny (ONNX, médiane)"
                                           Margin="0,0,14,6" />
                             </WrapPanel>
                             <TextBlock Text="La moyenne mobile utilise jusqu’aux 5 dernières observations. ARIMA (1,1,0) nécessite au moins 3 observations."
                                        FontSize="11"
                                        Foreground="#68778D"
                                        TextWrapping="Wrap" />
-                            <WrapPanel Orientation="Horizontal">
-                                <ComboBox x:Name="OllamaModelSelector"
-                                          Width="250"
-                                          PlaceholderText="Modèle Ollama"
-                                          Margin="0,0,10,6" />
-                                <Button x:Name="LoadOllamaModelsButton"
-                                        Content="Charger les modèles Ollama"
-                                        Padding="12,7"
-                                        Margin="0,0,10,6"
-                                        Click="OnLoadOllamaModelsClick" />
-                                <TextBlock x:Name="OllamaModelStatus"
-                                           VerticalAlignment="Center"
-                                           FontSize="11"
-                                           Foreground="#68778D"
-                                           TextWrapping="Wrap" />
-                            </WrapPanel>
+                            <TextBlock Text="Chronos-Bolt-Tiny utilise un export ONNX communautaire quantifié (~10 Mo), téléchargé au premier calcul puis gardé en cache local. Seule la médiane (q50) est utilisée. L’export TTM repéré n’indique pas de licence vérifiable; aucun export Chronos-T5 n’a été validé. Moirai est exclu car sa licence est non commerciale."
+                                       FontSize="11"
+                                       Foreground="#68778D"
+                                       TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
 
