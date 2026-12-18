@@ -165,11 +165,13 @@
                             <TabControl Height="310" SelectedIndex="0">
                             <TabItem Header="Série / clôture">
                                 <Grid RowDefinitions="Auto,*">
-                                    <Grid ColumnDefinitions="55,180,*"
-                                          Background="#EEF2F6">
-                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="6,4" />
-                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="6,4" />
-                                        <TextBlock Grid.Column="2" Text="Clôture / valeur" FontWeight="SemiBold" Margin="6,4" />
+                                    <Grid ColumnDefinitions="55,180,*,24,130"
+                                          Background="#EEF2F6"
+                                          Margin="6,3">
+                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="0,4" />
+                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="0,4" />
+                                        <TextBlock Grid.Column="2" Text="Clôture / valeur" FontWeight="SemiBold" Margin="0,4" />
+                                        <TextBlock Grid.Column="4" Text="Variation (%)" FontWeight="SemiBold" Margin="0,4" />
                                     </Grid>
                                     <ListBox x:Name="SeriesDataList"
                                              Grid.Row="1"
@@ -177,10 +179,11 @@
                                              ScrollViewer.HorizontalScrollBarVisibility="Auto">
                                         <ListBox.ItemTemplate>
                                             <DataTemplate x:DataType="local:MarketDataRow">
-                                                <Grid ColumnDefinitions="55,180,*" Margin="6,3">
+                                                <Grid ColumnDefinitions="55,180,*,24,130" Margin="6,3">
                                                     <TextBlock Text="{Binding Id}" />
                                                     <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" />
                                                     <TextBlock Grid.Column="2" Text="{Binding CloseText}" />
+                                                    <TextBlock Grid.Column="4" Text="{Binding CloseChangeText}" />
                                                 </Grid>
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
@@ -190,13 +193,14 @@
                             <TabItem Header="OHLC">
                                 <Grid RowDefinitions="Auto,*">
                                     <Grid ColumnDefinitions="55,170,100,100,100,100"
-                                          Background="#EEF2F6">
-                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="6,4" />
-                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="6,4" />
-                                        <TextBlock Grid.Column="2" Text="Open" FontWeight="SemiBold" Margin="6,4" />
-                                        <TextBlock Grid.Column="3" Text="High" FontWeight="SemiBold" Margin="6,4" />
-                                        <TextBlock Grid.Column="4" Text="Low" FontWeight="SemiBold" Margin="6,4" />
-                                        <TextBlock Grid.Column="5" Text="Close" FontWeight="SemiBold" Margin="6,4" />
+                                          Background="#EEF2F6"
+                                          Margin="6,3">
+                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="0,4" />
+                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="0,4" />
+                                        <TextBlock Grid.Column="2" Text="Open" FontWeight="SemiBold" Margin="0,4" />
+                                        <TextBlock Grid.Column="3" Text="High" FontWeight="SemiBold" Margin="0,4" />
+                                        <TextBlock Grid.Column="4" Text="Low" FontWeight="SemiBold" Margin="0,4" />
+                                        <TextBlock Grid.Column="5" Text="Close" FontWeight="SemiBold" Margin="0,4" />
                                     </Grid>
                                     <ListBox x:Name="OhlcDataList"
                                              Grid.Row="1"
@@ -219,11 +223,13 @@
                             </TabItem>
                             <TabItem Header="Volumes">
                                 <Grid RowDefinitions="Auto,Auto,*">
-                                    <Grid ColumnDefinitions="55,180,*"
-                                          Background="#EEF2F6">
-                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="6,4" />
-                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="6,4" />
-                                        <TextBlock Grid.Column="2" Text="Volume" FontWeight="SemiBold" Margin="6,4" />
+                                    <Grid ColumnDefinitions="55,180,*,24,130"
+                                          Background="#EEF2F6"
+                                          Margin="6,3">
+                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="0,4" />
+                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="0,4" />
+                                        <TextBlock Grid.Column="2" Text="Volume" FontWeight="SemiBold" Margin="0,4" />
+                                        <TextBlock Grid.Column="4" Text="Variation (%)" FontWeight="SemiBold" Margin="0,4" />
                                     </Grid>
                                     <TextBlock Grid.Row="1"
                                                Margin="6,4"
@@ -237,10 +243,11 @@
                                              ScrollViewer.HorizontalScrollBarVisibility="Auto">
                                         <ListBox.ItemTemplate>
                                             <DataTemplate x:DataType="local:MarketDataRow">
-                                                <Grid ColumnDefinitions="55,180,*" Margin="6,3">
+                                                <Grid ColumnDefinitions="55,180,*,24,130" Margin="6,3">
                                                     <TextBlock Text="{Binding Id}" />
                                                     <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" />
                                                     <TextBlock Grid.Column="2" Text="{Binding VolumeText}" />
+                                                    <TextBlock Grid.Column="4" Text="{Binding VolumeChangeText}" />
                                                 </Grid>
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
@@ -275,6 +282,13 @@
                                      Width="120"
                                      HorizontalAlignment="Left"
                                      Text="3" />
+                            <CheckBox x:Name="ForecastPercentChangesOption"
+                                      Content="Prévoir les variations de clôture (%) puis reconvertir en cours"
+                                      IsChecked="False" />
+                            <TextBlock Text="Utilise les variations entre clôtures successives comme série d’entrée; les résultats sont reconvertis en cours à partir de la dernière clôture. Les cours doivent être positifs."
+                                       FontSize="11"
+                                       Foreground="#68778D"
+                                       TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
 
@@ -288,37 +302,133 @@
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
-                            <StackPanel Spacing="6">
-                                <CheckBox x:Name="LinearModelOption"
-                                          Content="Régression linéaire"
-                                          IsChecked="True" />
-                                <CheckBox x:Name="MovingAverageModelOption"
-                                          Content="Moyenne mobile"
-                                          IsChecked="True" />
-                                <CheckBox x:Name="EmaModelOption"
-                                          Content="EMA (12/26)" />
-                                <CheckBox x:Name="StochasticModelOption"
-                                          Content="Stochastic (14, 3, 3)" />
-                                <CheckBox x:Name="MacdModelOption"
-                                          Content="MACD (12/26/9)" />
-                                <CheckBox x:Name="RsiModelOption"
-                                          Content="RSI (14)" />
-                                <CheckBox x:Name="IchimokuModelOption"
-                                          Content="Ichimoku (9/26/52)" />
-                                <CheckBox x:Name="DmiModelOption"
-                                          Content="DMI (14)" />
-                                <CheckBox x:Name="AdxModelOption"
-                                          Content="ADX (14)" />
-                                <CheckBox x:Name="HoltModelOption"
-                                          Content="Lissage exponentiel (Holt)"
-                                          IsChecked="True" />
-                                <CheckBox x:Name="ArimaModelOption"
-                                          Content="ARIMA (1,1,0)"
-                                          IsChecked="True" />
-                                <CheckBox x:Name="ChronosBoltModelOption"
-                                          Content="Chronos-Bolt-Tiny (ONNX, médiane)" />
+                            <StackPanel Spacing="8">
+                                <StackPanel>
+                                    <CheckBox x:Name="LinearModelOption"
+                                              Content="Régression linéaire"
+                                              IsChecked="True" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="Fenêtre (0 = toute la série; défaut : 0)"
+                                                   FontSize="11"
+                                                   Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="LinearWindowInput" Text="0" Width="80" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="MovingAverageModelOption"
+                                              Content="Moyenne mobile" IsChecked="True" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="Nombre maximal de cours (défaut : 5)"
+                                                   FontSize="11" Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="MovingAveragePeriodInput" Text="5" Width="80" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="EmaModelOption" Content="EMA" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="Périodes rapide ; lente (défaut : 12 ; 26)"
+                                                   FontSize="11" Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="EmaPeriodsInput" Text="12;26" Width="90" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="StochasticModelOption" Content="Stochastic" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="%K ; lissage %K ; lissage %D (défaut : 14 ; 3 ; 3)"
+                                                   FontSize="11" Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="StochasticPeriodsInput" Text="14;3;3" Width="100" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="MacdModelOption" Content="MACD" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="Périodes rapide ; lente ; signal (défaut : 12 ; 26 ; 9)"
+                                                   FontSize="11" Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="MacdPeriodsInput" Text="12;26;9" Width="100" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="RsiModelOption" Content="RSI" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="Période (défaut : 14)"
+                                                   FontSize="11" Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="RsiPeriodInput" Text="14" Width="80" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="IchimokuModelOption" Content="Ichimoku" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="Conversion ; base ; Span B (défaut : 9 ; 26 ; 52)"
+                                                   FontSize="11" Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="IchimokuPeriodsInput" Text="9;26;52" Width="100" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="DmiModelOption" Content="DMI" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="Période (défaut : 14)"
+                                                   FontSize="11" Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="DmiPeriodInput" Text="14" Width="80" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="AdxModelOption" Content="ADX" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="Période (défaut : 14)"
+                                                   FontSize="11" Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="AdxPeriodInput" Text="14" Width="80" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="HoltModelOption"
+                                              Content="Lissage exponentiel (Holt)"
+                                              IsChecked="True" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="Alpha ; bêta (défaut : 0,5 ; 0,3)"
+                                                   FontSize="11" Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="HoltSmoothingInput" Text="0.5;0.3" Width="100" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="ArimaModelOption"
+                                              Content="ARIMA (1,1,0)"
+                                              IsChecked="True" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="Fenêtre d’estimation (0 = toute la série; défaut : 0)"
+                                                   FontSize="11" Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="ArimaWindowInput" Text="0" Width="80" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel>
+                                    <CheckBox x:Name="ChronosBoltModelOption"
+                                              Content="Chronos-Bolt-Tiny (ONNX, médiane)" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
+                                        <TextBlock Text="Taille du contexte, max. 2 048 (défaut : 2 048)"
+                                                   FontSize="11" Foreground="#68778D"
+                                                   VerticalAlignment="Center" />
+                                        <TextBox x:Name="ChronosContextLengthInput" Text="2048" Width="80" />
+                                    </StackPanel>
+                                </StackPanel>
                             </StackPanel>
-                            <TextBlock Text="La moyenne mobile utilise jusqu’aux 5 dernières observations. ARIMA (1,1,0) nécessite au moins 3 observations."
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="Fenêtre d’amplitude des indicateurs techniques (défaut : 14)"
+                                           FontSize="11"
+                                           Foreground="#68778D"
+                                           VerticalAlignment="Center" />
+                                <TextBox x:Name="IndicatorMovementWindowInput" Text="14" Width="80" />
+                            </StackPanel>
+                            <TextBlock Text="Pour les modèles dont la fenêtre vaut 0, tout l’historique sert au calcul. EMA, MACD, RSI, DMI et ADX exigent au moins autant de cours que leur période la plus longue. Stochastic, Ichimoku, DMI et ADX nécessitent également des données OHLC complètes."
                                        FontSize="11"
                                        Foreground="#68778D"
                                        TextWrapping="Wrap" />
