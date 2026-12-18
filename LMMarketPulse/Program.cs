@@ -1,7 +1,7 @@
 ﻿using Avalonia;
 using System;
 
-namespace LM;
+namespace LMMarketPulse;
 
 class Program
 {

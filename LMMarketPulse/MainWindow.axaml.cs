@@ -6,10 +6,10 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using LM.Forecasting;
-using LM.MarketData;
+using LMMarketPulse.Forecasting;
+using LMMarketPulse.MarketData;
 
-namespace LM;
+namespace LMMarketPulse;
 
 public partial class MainWindow : Window
 {

@@ -18,9 +18,10 @@ dotnet run --project DPRMS\GBNews_PRJ1.csproj
 Voir [DPRMS/README.md](./DPRMS/README.md) pour les prérequis, les fonctions et
 les commandes de compilation.
 
-## LM
+## LM Market Pulse
 
-Application Avalonia de prévision de séries temporelles par régression linéaire.
+LM Market Pulse est une application Avalonia de prévision de séries temporelles
+par régression linéaire.
 Elle permet de saisir une série d’au moins deux valeurs ou de récupérer des cours
 de clôture quotidiens depuis Yahoo Finance, sur une période de 1 mois à 1 an.
 Les marchés proposés sont le Dow Jones 30, le Nasdaq-100 (101 titres, incluant
@@ -33,7 +34,7 @@ compte de la saisonnalité.
 Pour la lancer depuis la racine du dépôt :
 
 ```powershell
-dotnet run --project LM\LM.csproj
+dotnet run --project LMMarketPulse\LMMarketPulse.csproj
 ```
 
 ## OmniAI Studio
