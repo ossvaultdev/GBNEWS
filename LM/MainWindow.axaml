@@ -77,16 +77,33 @@
 
                             <WrapPanel Orientation="Horizontal">
                                 <StackPanel Margin="0,0,16,8" Spacing="6">
-                                    <TextBlock Text="Action"
+                                    <TextBlock Text="Marché"
                                                FontSize="12"
                                                FontWeight="SemiBold"
                                                Foreground="#52627A" />
-                                    <ComboBox x:Name="SymbolSelector"
-                                              Width="240"
-                                              SelectedIndex="0">
-                                        <ComboBoxItem Content="BA — Boeing" Tag="BA" />
-                                        <ComboBoxItem Content="C — Citigroup" Tag="C" />
-                                    </ComboBox>
+                                    <ComboBox x:Name="MarketSelector"
+                                              Width="210"
+                                              SelectionChanged="OnMarketSelectionChanged" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,16,8" Spacing="6">
+                                    <TextBlock Text="Filtrer les instruments"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="#52627A" />
+                                    <TextBox x:Name="InstrumentSearchInput"
+                                             Width="220"
+                                             PlaceholderText="Nom ou symbole"
+                                             TextChanged="OnInstrumentSearchChanged" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,16,8" Spacing="6">
+                                    <TextBlock Text="Instrument"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="#52627A" />
+                                    <ComboBox x:Name="InstrumentSelector"
+                                              Width="300"
+                                              IsTextSearchEnabled="True"
+                                              SelectionChanged="OnInstrumentSelectionChanged" />
                                 </StackPanel>
                                 <StackPanel Margin="0,0,16,8" Spacing="6">
                                     <TextBlock Text="Historique"
@@ -115,7 +132,7 @@
                                        FontSize="12"
                                        Foreground="#52627A"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="Les cours téléchargés remplaceront les valeurs saisies ci-dessous. Données historiques indicatives, pas un conseil financier."
+                            <TextBlock Text="Les cours téléchargés remplacent les valeurs saisies ci-dessous. Les listes de constituants sont embarquées et ne sont pas actualisées automatiquement. Données indicatives, pas un conseil financier."
                                        FontSize="11"
                                        Foreground="#68778D"
                                        TextWrapping="Wrap" />
