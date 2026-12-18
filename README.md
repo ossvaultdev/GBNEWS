@@ -21,9 +21,25 @@ les commandes de compilation.
 ## LM Market Pulse
 
 LM Market Pulse est une application Avalonia de prévision de séries temporelles
-avec plusieurs modèles de prévision.
-Elle permet de saisir une série d’au moins deux valeurs ou de récupérer des cours
-de clôture quotidiens depuis Yahoo Finance, sur une période de 1 mois à 1 an.
+avec plusieurs modèles de prévision. Elle permet de saisir une série d’au moins
+deux valeurs ou de récupérer des données historiques quotidiennes auprès de
+Yahoo Finance ou CoinGecko, sur une période de 1 mois à 1 an.
+
+Après récupération des cours, trois onglets affichent la série des clôtures,
+les valeurs OHLC (Open, High, Low, Close) et les volumes. Chaque ligne comporte
+un identifiant et la date/heure locale. Yahoo Finance fournit le volume échangé
+par séance, dans l’unité de l’instrument (par exemple actions ou contrats).
+Pour les cryptomonnaies, CoinGecko fournit le volume glissant sur 24 heures en
+USD; la dernière mesure disponible de chaque jour UTC est affichée, sans
+additionner les mesures horaires. Les données manquantes sont indiquées par
+« — ». Une série saisie manuellement ne contient que les valeurs fournies : elle
+ne permet pas d’afficher des horodatages, des champs OHLC ou des volumes.
+
+Les principales zones de l’interface sont encadrées. La section « Prévision »
+regroupe quatre sous-sections : périodes, modèles, calcul et résultat. Les
+tableaux et le champ de série sont défilants pour faciliter la consultation des
+historiques longs.
+
 Les marchés proposés sont le Dow Jones 30, le Nasdaq-100 (101 titres, incluant
 les deux classes d’actions Alphabet), le SMI (20), le CAC 40, le DAX 40, le FTSE
 100, le FTSE MIB (40), les métaux précieux (or, argent, platine et palladium)

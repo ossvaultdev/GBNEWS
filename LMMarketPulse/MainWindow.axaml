@@ -140,24 +140,29 @@
                         </StackPanel>
                     </Border>
 
-                    <StackPanel Spacing="8">
-                        <TextBlock Text="Données de la série"
-                                   FontSize="14"
-                                   FontWeight="SemiBold"
-                                   Foreground="#172B4D" />
-                        <TextBox x:Name="SeriesInput"
-                                 Height="94"
-                                 AcceptsReturn="True"
-                                 TextWrapping="Wrap"
-                                 VerticalContentAlignment="Top"
-                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                 FontSize="14"
-                                 Text="120; 135; 128; 145; 160; 155; 175" />
-                        <TextBlock Text="Séparez les nombres par des points-virgules, des virgules ou des retours à la ligne. Exemple : 120; 135; 128; 145."
-                                   FontSize="12"
-                                   Foreground="#68778D"
-                                   TextWrapping="Wrap" />
-                        <TabControl Height="310" SelectedIndex="0">
+                    <Border Background="#F8FAFC"
+                            BorderBrush="#E1E7EF"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="16">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Données de la série"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="#172B4D" />
+                            <TextBox x:Name="SeriesInput"
+                                     Height="94"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     VerticalContentAlignment="Top"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                     FontSize="14"
+                                     Text="120; 135; 128; 145; 160; 155; 175" />
+                            <TextBlock Text="Séparez les nombres par des points-virgules, des virgules ou des retours à la ligne. Exemple : 120; 135; 128; 145."
+                                       FontSize="12"
+                                       Foreground="#68778D"
+                                       TextWrapping="Wrap" />
+                            <TabControl Height="310" SelectedIndex="0">
                             <TabItem Header="Série / clôture">
                                 <Grid RowDefinitions="Auto,*">
                                     <Grid ColumnDefinitions="55,180,*"
@@ -242,21 +247,38 @@
                                     </ListBox>
                                 </Grid>
                             </TabItem>
-                        </TabControl>
-                    </StackPanel>
+                            </TabControl>
+                        </StackPanel>
+                    </Border>
 
-                    <StackPanel Spacing="8">
-                        <TextBlock Text="Nombre de périodes à prévoir (1 à 24)"
-                                   FontSize="14"
-                                   FontWeight="SemiBold"
-                                   Foreground="#172B4D" />
-                        <TextBox x:Name="HorizonInput"
-                                 Width="120"
-                                 HorizontalAlignment="Left"
-                                 Text="3" />
-                    </StackPanel>
+                    <Border Background="#F1F5F9"
+                            BorderBrush="#CBD5E1"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="16">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Prévision"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="#172B4D" />
+                    <Border Background="White"
+                            BorderBrush="#E1E7EF"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="16">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Nombre de périodes à prévoir (1 à 24)"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="#172B4D" />
+                            <TextBox x:Name="HorizonInput"
+                                     Width="120"
+                                     HorizontalAlignment="Left"
+                                     Text="3" />
+                        </StackPanel>
+                    </Border>
 
-                    <Border Background="#F8FAFC"
+                    <Border Background="White"
                             BorderBrush="#E1E7EF"
                             BorderThickness="1"
                             CornerRadius="10"
@@ -298,15 +320,29 @@
                         </StackPanel>
                     </Border>
 
-                    <Button x:Name="ForecastButton"
-                            Content="Calculer les prévisions sélectionnées"
-                            HorizontalAlignment="Left"
-                            Padding="20,10"
-                            Background="#174A7E"
-                            Foreground="White"
-                            Click="OnForecastClick" />
+                    <Border Background="White"
+                            BorderBrush="#E1E7EF"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="16">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Calculer les prévisions"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="#172B4D" />
+                            <Button x:Name="ForecastButton"
+                                    Content="Calculer les prévisions sélectionnées"
+                                    HorizontalAlignment="Left"
+                                    Padding="20,10"
+                                    Background="#174A7E"
+                                    Foreground="White"
+                                    Click="OnForecastClick" />
+                        </StackPanel>
+                    </Border>
 
                     <Border Background="#EEF5FB"
+                            BorderBrush="#BFD4E8"
+                            BorderThickness="1"
                             CornerRadius="10"
                             Padding="16">
                         <StackPanel Spacing="8">
@@ -319,6 +355,8 @@
                                        FontSize="14"
                                        Foreground="#172B4D"
                                        TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
                         </StackPanel>
                     </Border>
 
