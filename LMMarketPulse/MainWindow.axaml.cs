@@ -21,6 +21,7 @@ public partial class MainWindow : Window
     private bool _isLoadingMarketData;
     private bool _isUpdatingSeriesInput;
     private string? _marketDataSeriesText;
+    private IReadOnlyList<MarketBar>? _loadedMarketBars;
 
     public MainWindow()
     {
@@ -73,6 +74,7 @@ public partial class MainWindow : Window
         }
 
         _marketDataSeriesText = null;
+        _loadedMarketBars = null;
         UpdateManualSeriesTable();
         OhlcDataList.ItemsSource = Array.Empty<MarketDataRow>();
         VolumeDataList.ItemsSource = Array.Empty<MarketDataRow>();
@@ -207,6 +209,7 @@ public partial class MainWindow : Window
                 _isUpdatingSeriesInput = false;
             }
 
+            _loadedMarketBars = marketBars;
             UpdateMarketDataTables(marketBars);
             MarketDataStatus.Text =
                 $"{closingPrices.Length} cours de clôture chargés pour {instrumentLabel}, avec les champs OHLC et volumes disponibles.";
@@ -281,15 +284,42 @@ public partial class MainWindow : Window
         var forecasts = new List<ForecastResult>();
         var useLinear = LinearModelOption.IsChecked == true;
         var useMovingAverage = MovingAverageModelOption.IsChecked == true;
+        var useEma = EmaModelOption.IsChecked == true;
+        var useStochastic = StochasticModelOption.IsChecked == true;
+        var useMacd = MacdModelOption.IsChecked == true;
+        var useRsi = RsiModelOption.IsChecked == true;
+        var useIchimoku = IchimokuModelOption.IsChecked == true;
+        var useDmi = DmiModelOption.IsChecked == true;
+        var useAdx = AdxModelOption.IsChecked == true;
         var useHolt = HoltModelOption.IsChecked == true;
         var useArima = ArimaModelOption.IsChecked == true;
         var useChronosBolt = ChronosBoltModelOption.IsChecked == true;
-        if (!useLinear && !useMovingAverage && !useHolt && !useArima && !useChronosBolt)
+        if (!useLinear
+            && !useMovingAverage
+            && !useEma
+            && !useStochastic
+            && !useMacd
+            && !useRsi
+            && !useIchimoku
+            && !useDmi
+            && !useAdx
+            && !useHolt
+            && !useArima
+            && !useChronosBolt)
         {
             ForecastOutput.Text = "Sélectionnez au moins un modèle de prévision.";
             return;
         }
 
+        if ((useStochastic || useIchimoku || useDmi || useAdx)
+            && _loadedMarketBars is null)
+        {
+            ForecastOutput.Text =
+                "Stochastic, Ichimoku, DMI et ADX nécessitent les données OHLC. Récupérez d’abord les cours du marché.";
+            return;
+        }
+
+        var indicatorMarketBars = _loadedMarketBars ?? Array.Empty<MarketBar>();
         if (observations[^1] == 0)
         {
             ForecastOutput.Text = "L’impulsion en pourcentage ne peut pas être calculée si la dernière observation est nulle.";
@@ -313,6 +343,55 @@ public partial class MainWindow : Window
                 forecasts.Add(new ForecastResult(
                     "Moyenne mobile",
                     AdditionalForecastModels.MovingAverage(observations, horizon)));
+            }
+
+            if (useEma)
+            {
+                forecasts.Add(CreateTechnicalForecast(
+                    "EMA (12/26)",
+                    TechnicalIndicatorForecaster.Ema(observations, horizon)));
+            }
+
+            if (useStochastic)
+            {
+                forecasts.Add(CreateTechnicalForecast(
+                    "Stochastic (14, 3, 3)",
+                    TechnicalIndicatorForecaster.Stochastic(indicatorMarketBars, observations, horizon)));
+            }
+
+            if (useMacd)
+            {
+                forecasts.Add(CreateTechnicalForecast(
+                    "MACD (12/26/9)",
+                    TechnicalIndicatorForecaster.Macd(observations, horizon)));
+            }
+
+            if (useRsi)
+            {
+                forecasts.Add(CreateTechnicalForecast(
+                    "RSI (14)",
+                    TechnicalIndicatorForecaster.Rsi(observations, horizon)));
+            }
+
+            if (useIchimoku)
+            {
+                forecasts.Add(CreateTechnicalForecast(
+                    "Ichimoku (9/26/52)",
+                    TechnicalIndicatorForecaster.Ichimoku(indicatorMarketBars, observations, horizon)));
+            }
+
+            if (useDmi)
+            {
+                forecasts.Add(CreateTechnicalForecast(
+                    "DMI (14)",
+                    TechnicalIndicatorForecaster.Dmi(indicatorMarketBars, observations, horizon)));
+            }
+
+            if (useAdx)
+            {
+                forecasts.Add(CreateTechnicalForecast(
+                    "ADX (14)",
+                    TechnicalIndicatorForecaster.Adx(indicatorMarketBars, observations, horizon)));
             }
 
             if (useHolt)
@@ -396,6 +475,21 @@ public partial class MainWindow : Window
         {
             ForecastButton.IsEnabled = true;
         }
+    }
+
+    private static ForecastResult CreateTechnicalForecast(
+        string name,
+        TechnicalIndicatorProjection projection)
+    {
+        var direction = projection.Signal > 0
+            ? "haussier"
+            : projection.Signal < 0
+                ? "baissier"
+                : "neutre";
+        var strength = Math.Abs(projection.Signal).ToString("P0", FrenchCulture);
+        return new ForecastResult(
+            $"{name} — signal {direction}, force {strength}",
+            projection.Values);
     }
 
     private static string FormatForecastSeries(IReadOnlyList<double> values) =>

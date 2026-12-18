@@ -60,6 +60,15 @@ pas actualisés automatiquement.
 Les prévisions offrent la régression linéaire, la moyenne mobile (jusqu’aux
 5 dernières observations), le lissage exponentiel de Holt (α=0,5; β=0,3) et
 ARIMA (1,1,0; minimum 3 observations).
+Les indicateurs techniques sélectionnables sont EMA (12/26), Stochastic
+(14,3,3), MACD (12/26/9), RSI (14), Ichimoku (9/26/52), DMI (14) et ADX (14).
+Ils produisent chacun une projection directionnelle : le signal de l’indicateur
+est appliqué à l’amplitude moyenne absolue des 14 derniers mouvements de prix.
+Ces projections participent à la moyenne et à l’impulsion comme les autres
+modèles. EMA, MACD et RSI utilisent les clôtures; Stochastic, Ichimoku, DMI et
+ADX nécessitent les données OHLC récupérées depuis le marché. Il faut au minimum
+26 clôtures pour EMA, 34 pour MACD, 15 pour RSI, 18 bougies OHLC pour Stochastic,
+52 pour Ichimoku, 15 pour DMI et 28 pour ADX.
 Plusieurs modèles peuvent être exécutés ensemble; l’application affiche leurs
 séries, leur moyenne simple et une impulsion par période (variation relative
 moyenne et degré d’accord entre modèles). Chronos-Bolt-Tiny est disponible
