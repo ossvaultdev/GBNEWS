@@ -30,11 +30,22 @@ les deux classes d’actions Alphabet), le SMI (20), le CAC 40, le DAX 40, le FT
 et les matières premières (pétrole brut WTI, Brent, gaz naturel, charbon et
 uranium). Le charbon est représenté par un ETF et l’uranium par un fonds
 d’uranium physique, faute de séries historiques exploitables pour leurs contrats
-à terme dans Yahoo Finance. La liste des instruments peut être filtrée par nom
-ou symbole. Les constituants sont embarqués et ne sont pas actualisés
-automatiquement.
-Le modèle extrapole une tendance linéaire sur 1 à 24 périodes et ne tient pas
-compte de la saisonnalité.
+à terme dans Yahoo Finance. Le marché des cryptomonnaies propose les 20 actifs
+les mieux classés par capitalisation dans un instantané du classement
+CoinGecko; leurs cours historiques proviennent de CoinGecko, tandis que les
+autres marchés utilisent Yahoo Finance. La liste des instruments peut être
+filtrée par nom ou symbole. Les constituants sont embarqués et ne sont pas
+actualisés automatiquement.
+Les prévisions offrent la régression linéaire, la moyenne mobile (jusqu’aux
+5 dernières observations), le lissage exponentiel de Holt (α=0,5; β=0,3) et
+ARIMA (1,1,0; minimum 3 observations).
+Plusieurs modèles peuvent être exécutés ensemble; l’application affiche leurs
+séries, leur moyenne simple et une impulsion par période (variation relative
+moyenne et degré d’accord entre modèles). Un modèle LLM Ollama local est
+également disponible en option si Ollama tourne sur `localhost:11434` et qu’un
+modèle y est installé. L’horizon est de 1 à 24 périodes; les résultats sont des
+estimations et ne tiennent pas compte de la saisonnalité. La prévision LLM est
+contrainte à un format numérique structuré, mais demeure une estimation.
 
 Pour la lancer depuis la racine du dépôt :
 
