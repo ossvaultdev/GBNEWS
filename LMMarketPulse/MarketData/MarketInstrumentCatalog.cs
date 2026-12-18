@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace LM.MarketData;
+namespace LMMarketPulse.MarketData;
 
 public sealed record MarketInstrument(string Name, string Symbol);
 

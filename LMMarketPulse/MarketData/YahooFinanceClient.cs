@@ -5,7 +5,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace LM.MarketData;
+namespace LMMarketPulse.MarketData;
 
 public sealed class YahooFinanceClient
 {
@@ -17,7 +17,7 @@ public sealed class YahooFinanceClient
         {
             Timeout = TimeSpan.FromSeconds(20)
         };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("GBNEWS-LM/1.0");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("GBNEWS-LMMarketPulse/1.0");
         return client;
     }
 
