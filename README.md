@@ -21,10 +21,14 @@ les commandes de compilation.
 ## LM
 
 Application Avalonia de prévision de séries temporelles par régression linéaire.
-Elle accepte une série d’au moins deux valeurs et prévoit de 1 à 24 périodes.
-Les cours de clôture quotidiens de Boeing (BA) ou Citigroup (C) peuvent être
-récupérés depuis Yahoo Finance pour des historiques de 1 mois à 1 an. Le modèle
-extrapole une tendance linéaire et ne prend pas en compte la saisonnalité.
+Elle permet de saisir une série d’au moins deux valeurs ou de récupérer des cours
+de clôture quotidiens depuis Yahoo Finance, sur une période de 1 mois à 1 an.
+Les marchés proposés sont le Dow Jones 30, le Nasdaq-100 (101 titres, incluant
+les deux classes d’actions Alphabet), le SMI (20), le CAC 40, le DAX 40, le FTSE
+100 et le FTSE MIB (40). La liste des instruments peut être filtrée par nom ou
+symbole. Les constituants sont embarqués et ne sont pas actualisés automatiquement.
+Le modèle extrapole une tendance linéaire sur 1 à 24 périodes et ne tient pas
+compte de la saisonnalité.
 
 Pour la lancer depuis la racine du dépôt :
 
