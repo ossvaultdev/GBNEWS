@@ -15,23 +15,33 @@ public static class TechnicalIndicatorForecaster
 
     public static TechnicalIndicatorProjection Ema(
         IReadOnlyList<double> closes,
-        int steps)
+        int steps,
+        int fastPeriod = 12,
+        int slowPeriod = 26,
+        int movementWindow = ProjectionMovementWindow)
     {
-        ValidateCloses(closes, steps, minimumCount: 26, "EMA (12/26)");
-        var fast = ExponentialMovingAverage(closes, 12);
-        var slow = ExponentialMovingAverage(closes, 26);
-        return Project(closes, steps, Math.Sign(fast[^1] - slow[^1]));
+        ValidateFastSlowPeriods(fastPeriod, slowPeriod, "EMA");
+        ValidateCloses(closes, steps, minimumCount: slowPeriod, "EMA");
+        var fast = ExponentialMovingAverage(closes, fastPeriod);
+        var slow = ExponentialMovingAverage(closes, slowPeriod);
+        return Project(closes, steps, Math.Sign(fast[^1] - slow[^1]), movementWindow);
     }
 
     public static TechnicalIndicatorProjection Stochastic(
         IReadOnlyList<MarketBar> marketBars,
         IReadOnlyList<double> closes,
-        int steps)
+        int steps,
+        int lookback = 14,
+        int kSmoothing = 3,
+        int dSmoothing = 3,
+        int movementWindow = ProjectionMovementWindow)
     {
-        const int lookback = 14;
-        const int smoothing = 3;
-        ValidateCloses(closes, steps, minimumCount: lookback + 2 * smoothing - 2, "Stochastic (14,3,3)");
-        var bars = GetPriceBars(marketBars, lookback + 2 * smoothing - 2, "Stochastic");
+        ValidatePeriod(lookback, "Stochastic - %K");
+        ValidatePeriod(kSmoothing, "Stochastic - lissage %K");
+        ValidatePeriod(dSmoothing, "Stochastic - lissage %D");
+        var minimumBars = lookback + kSmoothing + dSmoothing - 2;
+        ValidateCloses(closes, steps, minimumCount: minimumBars, "Stochastic");
+        var bars = GetPriceBars(marketBars, minimumBars, "Stochastic");
         var fastK = new double[bars.Length];
         for (var index = lookback - 1; index < bars.Length; index++)
         {
@@ -46,17 +56,17 @@ public static class TechnicalIndicatorForecaster
         }
 
         var slowK = new double[bars.Length];
-        var firstSlowKIndex = lookback + smoothing - 2;
+        var firstSlowKIndex = lookback + kSmoothing - 2;
         for (var index = firstSlowKIndex; index < bars.Length; index++)
         {
-            slowK[index] = Mean(fastK, index - smoothing + 1, smoothing);
+            slowK[index] = Mean(fastK, index - kSmoothing + 1, kSmoothing);
         }
 
         var slowD = new double[bars.Length];
-        var firstSlowDIndex = firstSlowKIndex + smoothing - 1;
+        var firstSlowDIndex = firstSlowKIndex + dSmoothing - 1;
         for (var index = firstSlowDIndex; index < bars.Length; index++)
         {
-            slowD[index] = Mean(slowK, index - smoothing + 1, smoothing);
+            slowD[index] = Mean(slowK, index - dSmoothing + 1, dSmoothing);
         }
 
         var currentK = slowK[^1];
@@ -70,29 +80,37 @@ public static class TechnicalIndicatorForecaster
                     : currentK < currentD
                         ? -0.5
                         : 0;
-        return Project(closes, steps, signal);
+        return Project(closes, steps, signal, movementWindow);
     }
 
     public static TechnicalIndicatorProjection Macd(
         IReadOnlyList<double> closes,
-        int steps)
+        int steps,
+        int fastPeriod = 12,
+        int slowPeriod = 26,
+        int signalPeriod = 9,
+        int movementWindow = ProjectionMovementWindow)
     {
-        ValidateCloses(closes, steps, minimumCount: 34, "MACD (12/26/9)");
-        var fast = ExponentialMovingAverage(closes, 12);
-        var slow = ExponentialMovingAverage(closes, 26);
+        ValidateFastSlowPeriods(fastPeriod, slowPeriod, "MACD");
+        ValidatePeriod(signalPeriod, "MACD - signal");
+        ValidateCloses(closes, steps, minimumCount: slowPeriod + signalPeriod - 1, "MACD");
+        var fast = ExponentialMovingAverage(closes, fastPeriod);
+        var slow = ExponentialMovingAverage(closes, slowPeriod);
         var macd = Enumerable.Range(0, closes.Count)
             .Select(index => fast[index] - slow[index])
             .ToArray();
-        var signalLine = ExponentialMovingAverage(macd, 9);
-        return Project(closes, steps, Math.Sign(macd[^1] - signalLine[^1]));
+        var signalLine = ExponentialMovingAverage(macd, signalPeriod);
+        return Project(closes, steps, Math.Sign(macd[^1] - signalLine[^1]), movementWindow);
     }
 
     public static TechnicalIndicatorProjection Rsi(
         IReadOnlyList<double> closes,
-        int steps)
+        int steps,
+        int period = 14,
+        int movementWindow = ProjectionMovementWindow)
     {
-        const int period = 14;
-        ValidateCloses(closes, steps, minimumCount: period + 1, "RSI (14)");
+        ValidatePeriod(period, "RSI");
+        ValidateCloses(closes, steps, minimumCount: period + 1, "RSI");
 
         var averageGain = 0d;
         var averageLoss = 0d;
@@ -126,18 +144,28 @@ public static class TechnicalIndicatorForecaster
             : rsi >= 70
                 ? -1
                 : 0;
-        return Project(closes, steps, signal);
+        return Project(closes, steps, signal, movementWindow);
     }
 
     public static TechnicalIndicatorProjection Ichimoku(
         IReadOnlyList<MarketBar> marketBars,
         IReadOnlyList<double> closes,
-        int steps)
+        int steps,
+        int conversionPeriod = 9,
+        int basePeriod = 26,
+        int spanBPeriod = 52,
+        int movementWindow = ProjectionMovementWindow)
     {
-        const int conversionPeriod = 9;
-        const int basePeriod = 26;
-        const int spanBPeriod = 52;
-        ValidateCloses(closes, steps, minimumCount: spanBPeriod, "Ichimoku (9/26/52)");
+        ValidatePeriod(conversionPeriod, "Ichimoku - conversion");
+        ValidatePeriod(basePeriod, "Ichimoku - base");
+        ValidatePeriod(spanBPeriod, "Ichimoku - Span B");
+        if (conversionPeriod >= basePeriod || basePeriod >= spanBPeriod)
+        {
+            throw new InvalidOperationException(
+                "Les périodes Ichimoku doivent respecter l’ordre conversion < base < Span B.");
+        }
+
+        ValidateCloses(closes, steps, minimumCount: spanBPeriod, "Ichimoku");
         var bars = GetPriceBars(marketBars, spanBPeriod, "Ichimoku");
         var conversionLine = Midpoint(bars, conversionPeriod);
         var baseLine = Midpoint(bars, basePeriod);
@@ -151,47 +179,55 @@ public static class TechnicalIndicatorForecaster
             : latestClose < cloudBottom && conversionLine < baseLine
                 ? -1
                 : 0;
-        return Project(closes, steps, signal);
+        return Project(closes, steps, signal, movementWindow);
     }
 
     public static TechnicalIndicatorProjection Dmi(
         IReadOnlyList<MarketBar> marketBars,
         IReadOnlyList<double> closes,
-        int steps)
+        int steps,
+        int period = 14,
+        int movementWindow = ProjectionMovementWindow)
     {
-        ValidateCloses(closes, steps, minimumCount: 15, "DMI (14)");
-        var snapshot = CalculateDmi(marketBars, requireAdx: false);
+        ValidatePeriod(period, "DMI");
+        ValidateCloses(closes, steps, minimumCount: period + 1, "DMI");
+        var snapshot = CalculateDmi(marketBars, period, requireAdx: false);
         var total = snapshot.PlusDi + snapshot.MinusDi;
         var signal = total == 0
             ? 0
             : (snapshot.PlusDi - snapshot.MinusDi) / total;
-        return Project(closes, steps, signal);
+        return Project(closes, steps, signal, movementWindow);
     }
 
     public static TechnicalIndicatorProjection Adx(
         IReadOnlyList<MarketBar> marketBars,
         IReadOnlyList<double> closes,
-        int steps)
+        int steps,
+        int period = 14,
+        int movementWindow = ProjectionMovementWindow)
     {
-        ValidateCloses(closes, steps, minimumCount: 28, "ADX (14)");
-        var snapshot = CalculateDmi(marketBars, requireAdx: true);
+        ValidatePeriod(period, "ADX");
+        ValidateCloses(closes, steps, minimumCount: period * 2, "ADX");
+        var snapshot = CalculateDmi(marketBars, period, requireAdx: true);
         var trendStrength = Math.Clamp((snapshot.Adx - 25) / 25, 0, 1);
         var direction = Math.Sign(snapshot.PlusDi - snapshot.MinusDi);
-        return Project(closes, steps, direction * trendStrength);
+        return Project(closes, steps, direction * trendStrength, movementWindow);
     }
 
     private static TechnicalIndicatorProjection Project(
         IReadOnlyList<double> closes,
         int steps,
-        double signal)
+        double signal,
+        int movementWindow)
     {
         ValidateCloses(closes, steps, minimumCount: 2, "Indicateur technique");
+        ValidatePeriod(movementWindow, "Fenêtre d’amplitude");
         if (!double.IsFinite(signal) || signal is < -1 or > 1)
         {
             throw new InvalidOperationException("Le signal technique calculé est invalide.");
         }
 
-        var firstDifferenceIndex = Math.Max(1, closes.Count - ProjectionMovementWindow);
+        var firstDifferenceIndex = Math.Max(1, closes.Count - movementWindow);
         var movements = new double[closes.Count - firstDifferenceIndex];
         for (var index = firstDifferenceIndex; index < closes.Count; index++)
         {
@@ -238,9 +274,9 @@ public static class TechnicalIndicatorForecaster
 
     private static DmiSnapshot CalculateDmi(
         IReadOnlyList<MarketBar> marketBars,
+        int period,
         bool requireAdx)
     {
-        const int period = 14;
         var minimumBars = requireAdx ? period * 2 : period + 1;
         var bars = GetPriceBars(marketBars, minimumBars, requireAdx ? "ADX" : "DMI");
         var trueRange = new double[bars.Length];
@@ -372,6 +408,26 @@ public static class TechnicalIndicatorForecaster
         if (closes.Any(value => !double.IsFinite(value)))
         {
             throw new InvalidOperationException("Toutes les observations doivent être des nombres finis.");
+        }
+    }
+
+    private static void ValidateFastSlowPeriods(int fastPeriod, int slowPeriod, string indicatorName)
+    {
+        ValidatePeriod(fastPeriod, $"{indicatorName} - rapide");
+        ValidatePeriod(slowPeriod, $"{indicatorName} - lente");
+        if (fastPeriod >= slowPeriod)
+        {
+            throw new InvalidOperationException(
+                $"La période rapide doit être inférieure à la période lente pour {indicatorName}.");
+        }
+    }
+
+    private static void ValidatePeriod(int period, string parameterName)
+    {
+        if (period is < 1 or > 10000)
+        {
+            throw new InvalidOperationException(
+                $"Le paramètre « {parameterName} » doit être compris entre 1 et 10 000.");
         }
     }
 

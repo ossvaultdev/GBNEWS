@@ -6,7 +6,10 @@ namespace LMMarketPulse.Forecasting;
 
 public static class LinearTrendForecaster
 {
-    public static IReadOnlyList<double> Forecast(IReadOnlyList<double> observations, int steps)
+    public static IReadOnlyList<double> Forecast(
+        IReadOnlyList<double> observations,
+        int steps,
+        int window = 0)
     {
         ArgumentNullException.ThrowIfNull(observations);
 
@@ -20,27 +23,39 @@ public static class LinearTrendForecaster
             throw new ArgumentOutOfRangeException(nameof(steps), "L’horizon doit être compris entre 1 et 24.");
         }
 
-        var maxMagnitude = 0d;
-        foreach (var observation in observations)
+        if (window != 0 && (window < 2 || window > observations.Count))
         {
-            if (!double.IsFinite(observation))
+            throw new ArgumentOutOfRangeException(
+                nameof(window),
+                "La fenêtre doit être égale à 0 (toute la série) ou comprise entre 2 et le nombre d’observations.");
+        }
+
+        var startIndex = window == 0 ? 0 : observations.Count - window;
+        var count = observations.Count - startIndex;
+        var maxMagnitude = 0d;
+        for (var index = 0; index < observations.Count; index++)
+        {
+            if (!double.IsFinite(observations[index]))
             {
                 throw new ArgumentException("Toutes les valeurs doivent être des nombres finis.", nameof(observations));
             }
 
-            maxMagnitude = Math.Max(maxMagnitude, Math.Abs(observation));
+            if (index >= startIndex)
+            {
+                maxMagnitude = Math.Max(maxMagnitude, Math.Abs(observations[index]));
+            }
         }
 
         var scale = maxMagnitude == 0 ? 1 : maxMagnitude;
-        var mean = observations.Average(value => value / scale);
-        var meanIndex = (observations.Count - 1) / 2d;
+        var mean = observations.Skip(startIndex).Average(value => value / scale);
+        var meanIndex = (count - 1) / 2d;
         var covariance = 0d;
         var variance = 0d;
 
-        for (var index = 0; index < observations.Count; index++)
+        for (var index = 0; index < count; index++)
         {
             var centeredIndex = index - meanIndex;
-            covariance += centeredIndex * (observations[index] / scale - mean);
+            covariance += centeredIndex * (observations[startIndex + index] / scale - mean);
             variance += centeredIndex * centeredIndex;
         }
 
@@ -49,7 +64,7 @@ public static class LinearTrendForecaster
 
         for (var step = 0; step < steps; step++)
         {
-            var forecast = (mean + slope * (observations.Count + step - meanIndex)) * scale;
+            var forecast = (mean + slope * (count + step - meanIndex)) * scale;
             if (!double.IsFinite(forecast))
             {
                 throw new InvalidOperationException("La prévision dépasse la plage numérique prise en charge.");

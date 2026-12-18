@@ -7,4 +7,6 @@ public sealed record MarketDataRow(
     string HighText,
     string LowText,
     string CloseText,
-    string VolumeText);
+    string VolumeText,
+    string CloseChangeText,
+    string VolumeChangeText);

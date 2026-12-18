@@ -45,7 +45,8 @@ public sealed class ChronosBoltForecastClient
         IReadOnlyList<double> observations,
         int horizon,
         Action<string>? progress = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        int contextLength = ContextLength)
     {
         ArgumentNullException.ThrowIfNull(observations);
         if (observations.Count == 0 || observations.Any(value => !double.IsFinite(value)))
@@ -56,6 +57,12 @@ public sealed class ChronosBoltForecastClient
         if (horizon is < 1 or > 24)
         {
             throw new InvalidOperationException("L’horizon doit être compris entre 1 et 24.");
+        }
+
+        if (contextLength is < 1 or > ContextLength)
+        {
+            throw new InvalidOperationException(
+                $"La taille du contexte doit être comprise entre 1 et {ContextLength} observations.");
         }
 
         progress?.Invoke("Vérification du modèle Chronos-Bolt-Tiny…");
@@ -73,7 +80,7 @@ public sealed class ChronosBoltForecastClient
                     "Le fichier Chronos-Bolt-Tiny téléchargé ne possède pas les entrées/sorties attendues.");
             }
 
-            var input = CreateInput(observations);
+            var input = CreateInput(observations, contextLength);
             var inputs = new[]
             {
                 NamedOnnxValue.CreateFromTensor("context", input.Context),
@@ -187,9 +194,9 @@ public sealed class ChronosBoltForecastClient
         return Convert.ToHexString(hash).Equals(ModelSha256, StringComparison.OrdinalIgnoreCase);
     }
 
-    private static ChronosInput CreateInput(IReadOnlyList<double> observations)
+    private static ChronosInput CreateInput(IReadOnlyList<double> observations, int contextLength)
     {
-        var start = Math.Max(0, observations.Count - ContextLength);
+        var start = Math.Max(0, observations.Count - contextLength);
         var recentObservations = observations.Skip(start).ToArray();
         var maxMagnitude = recentObservations.Max(value => Math.Abs(value));
 

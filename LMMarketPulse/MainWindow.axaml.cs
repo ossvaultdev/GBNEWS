@@ -90,21 +90,41 @@ public partial class MainWindow : Window
         var tokens = input.Split(
             separators,
             StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var values = tokens
+            .Select(token => TryParseSeriesValue(token, usesSemicolonDelimiter, out var value)
+                ? (double?)value
+                : null)
+            .ToArray();
         SeriesDataList.ItemsSource = tokens
-            .Select((value, index) => new MarketDataRow(index + 1, "—", "—", "—", "—", value, "—"))
+            .Select((value, index) => new MarketDataRow(
+                index + 1,
+                "—",
+                "—",
+                "—",
+                "—",
+                value,
+                "—",
+                FormatPercentChange(values[index], index > 0 ? values[index - 1] : null, index == 0),
+                "—"))
             .ToArray();
     }
 
     private void UpdateMarketDataTables(IReadOnlyList<MarketBar> marketBars)
     {
-        var rows = marketBars.Select((bar, index) => new MarketDataRow(
-            index + 1,
-            bar.Timestamp.ToLocalTime().ToString("dd/MM/yyyy HH:mm", FrenchCulture),
-            FormatMarketValue(bar.Open),
-            FormatMarketValue(bar.High),
-            FormatMarketValue(bar.Low),
-            FormatMarketValue(bar.Close),
-            FormatMarketValue(bar.Volume))).ToArray();
+        var rows = marketBars.Select((bar, index) =>
+        {
+            var previousBar = index > 0 ? marketBars[index - 1] : null;
+            return new MarketDataRow(
+                index + 1,
+                bar.Timestamp.ToLocalTime().ToString("dd/MM/yyyy HH:mm", FrenchCulture),
+                FormatMarketValue(bar.Open),
+                FormatMarketValue(bar.High),
+                FormatMarketValue(bar.Low),
+                FormatMarketValue(bar.Close),
+                FormatMarketValue(bar.Volume),
+                FormatPercentChange(bar.Close, previousBar?.Close, index == 0),
+                FormatPercentChange(bar.Volume, previousBar?.Volume, index == 0));
+        }).ToArray();
 
         SeriesDataList.ItemsSource = rows;
         OhlcDataList.ItemsSource = rows;
@@ -113,6 +133,39 @@ public partial class MainWindow : Window
 
     private static string FormatMarketValue(double? value) =>
         value?.ToString("N2", FrenchCulture) ?? "—";
+
+    private static string FormatPercentChange(double? current, double? previous, bool isFirst)
+    {
+        if (isFirst)
+        {
+            return "0,00 %";
+        }
+
+        if (!current.HasValue || !previous.HasValue || previous.Value == 0)
+        {
+            return "—";
+        }
+
+        var percentChange = CalculatePercentChange(current.Value, previous.Value);
+        return double.IsFinite(percentChange)
+            ? $"{percentChange.ToString("+#,##0.00;-#,##0.00;0.00", FrenchCulture)} %"
+            : "—";
+    }
+
+    private static double CalculatePercentChange(double current, double previous) =>
+        (current - previous) / previous * 100;
+
+    private static bool TryParseSeriesValue(
+        string token,
+        bool usesSemicolonDelimiter,
+        out double value)
+    {
+        var parsed = usesSemicolonDelimiter
+            ? double.TryParse(token, NumberStyles.Float, FrenchCulture, out value)
+                || double.TryParse(token, NumberStyles.Float, CultureInfo.InvariantCulture, out value)
+            : double.TryParse(token, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
+        return parsed && double.IsFinite(value);
+    }
 
     private void UpdateInstrumentOptions(bool selectFirst = false)
     {
@@ -260,13 +313,7 @@ public partial class MainWindow : Window
 
         foreach (var token in tokens)
         {
-            double value;
-            var parsed = usesSemicolonDelimiter
-                ? double.TryParse(token, NumberStyles.Float, FrenchCulture, out value)
-                    || double.TryParse(token, NumberStyles.Float, CultureInfo.InvariantCulture, out value)
-                : double.TryParse(token, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
-
-            if (!parsed || !double.IsFinite(value))
+            if (!TryParseSeriesValue(token, usesSemicolonDelimiter, out var value))
             {
                 ForecastOutput.Text = $"Valeur invalide : « {token} ». Utilisez uniquement des nombres finis.";
                 return;
@@ -294,6 +341,7 @@ public partial class MainWindow : Window
         var useHolt = HoltModelOption.IsChecked == true;
         var useArima = ArimaModelOption.IsChecked == true;
         var useChronosBolt = ChronosBoltModelOption.IsChecked == true;
+        var usePercentChanges = ForecastPercentChangesOption.IsChecked == true;
         if (!useLinear
             && !useMovingAverage
             && !useEma
@@ -320,7 +368,7 @@ public partial class MainWindow : Window
         }
 
         var indicatorMarketBars = _loadedMarketBars ?? Array.Empty<MarketBar>();
-        if (observations[^1] == 0)
+        if (!usePercentChanges && observations[^1] == 0)
         {
             ForecastOutput.Text = "L’impulsion en pourcentage ne peut pas être calculée si la dernière observation est nulle.";
             return;
@@ -331,91 +379,210 @@ public partial class MainWindow : Window
 
         try
         {
+            IReadOnlyList<double> forecastObservations = usePercentChanges
+                ? CalculatePercentChanges(observations)
+                : observations;
+
             if (useLinear)
             {
-                forecasts.Add(new ForecastResult(
+                var window = ParseIntegerParameters(
+                    LinearWindowInput.Text,
                     "Régression linéaire",
-                    LinearTrendForecaster.Forecast(observations, horizon)));
+                    (0, 100000))[0];
+                ValidateOptionalWindow(window, forecastObservations.Count, 2, "Régression linéaire");
+                forecasts.Add(new ForecastResult(
+                    $"Régression linéaire (fenêtre {FormatWindow(window)})",
+                    LinearTrendForecaster.Forecast(forecastObservations, horizon, window)));
             }
 
             if (useMovingAverage)
             {
-                forecasts.Add(new ForecastResult(
+                var period = ParseIntegerParameters(
+                    MovingAveragePeriodInput.Text,
                     "Moyenne mobile",
-                    AdditionalForecastModels.MovingAverage(observations, horizon)));
+                    (1, 100000))[0];
+                forecasts.Add(new ForecastResult(
+                    $"Moyenne mobile (période max. {period})",
+                    AdditionalForecastModels.MovingAverage(forecastObservations, horizon, period)));
             }
 
             if (useEma)
             {
+                var parameters = ParseIntegerParameters(
+                    EmaPeriodsInput.Text,
+                    "EMA",
+                    (2, 10000),
+                    (2, 10000));
                 forecasts.Add(CreateTechnicalForecast(
-                    "EMA (12/26)",
-                    TechnicalIndicatorForecaster.Ema(observations, horizon)));
+                    $"EMA ({parameters[0]}/{parameters[1]})",
+                    TechnicalIndicatorForecaster.Ema(
+                        forecastObservations,
+                        horizon,
+                        parameters[0],
+                        parameters[1],
+                        ReadIndicatorMovementWindow())));
             }
 
             if (useStochastic)
             {
+                var parameters = ParseIntegerParameters(
+                    StochasticPeriodsInput.Text,
+                    "Stochastic",
+                    (2, 10000),
+                    (1, 10000),
+                    (1, 10000));
                 forecasts.Add(CreateTechnicalForecast(
-                    "Stochastic (14, 3, 3)",
-                    TechnicalIndicatorForecaster.Stochastic(indicatorMarketBars, observations, horizon)));
+                    $"Stochastic ({parameters[0]},{parameters[1]},{parameters[2]})",
+                    TechnicalIndicatorForecaster.Stochastic(
+                        indicatorMarketBars,
+                        forecastObservations,
+                        horizon,
+                        parameters[0],
+                        parameters[1],
+                        parameters[2],
+                        ReadIndicatorMovementWindow())));
             }
 
             if (useMacd)
             {
+                var parameters = ParseIntegerParameters(
+                    MacdPeriodsInput.Text,
+                    "MACD",
+                    (2, 10000),
+                    (2, 10000),
+                    (1, 10000));
                 forecasts.Add(CreateTechnicalForecast(
-                    "MACD (12/26/9)",
-                    TechnicalIndicatorForecaster.Macd(observations, horizon)));
+                    $"MACD ({parameters[0]}/{parameters[1]}/{parameters[2]})",
+                    TechnicalIndicatorForecaster.Macd(
+                        forecastObservations,
+                        horizon,
+                        parameters[0],
+                        parameters[1],
+                        parameters[2],
+                        ReadIndicatorMovementWindow())));
             }
 
             if (useRsi)
             {
+                var period = ParseIntegerParameters(
+                    RsiPeriodInput.Text,
+                    "RSI",
+                    (2, 10000))[0];
                 forecasts.Add(CreateTechnicalForecast(
-                    "RSI (14)",
-                    TechnicalIndicatorForecaster.Rsi(observations, horizon)));
+                    $"RSI ({period})",
+                    TechnicalIndicatorForecaster.Rsi(
+                        forecastObservations,
+                        horizon,
+                        period,
+                        ReadIndicatorMovementWindow())));
             }
 
             if (useIchimoku)
             {
+                var parameters = ParseIntegerParameters(
+                    IchimokuPeriodsInput.Text,
+                    "Ichimoku",
+                    (1, 10000),
+                    (1, 10000),
+                    (1, 10000));
                 forecasts.Add(CreateTechnicalForecast(
-                    "Ichimoku (9/26/52)",
-                    TechnicalIndicatorForecaster.Ichimoku(indicatorMarketBars, observations, horizon)));
+                    $"Ichimoku ({parameters[0]}/{parameters[1]}/{parameters[2]})",
+                    TechnicalIndicatorForecaster.Ichimoku(
+                        indicatorMarketBars,
+                        forecastObservations,
+                        horizon,
+                        parameters[0],
+                        parameters[1],
+                        parameters[2],
+                        ReadIndicatorMovementWindow())));
             }
 
             if (useDmi)
             {
+                var period = ParseIntegerParameters(
+                    DmiPeriodInput.Text,
+                    "DMI",
+                    (1, 10000))[0];
                 forecasts.Add(CreateTechnicalForecast(
-                    "DMI (14)",
-                    TechnicalIndicatorForecaster.Dmi(indicatorMarketBars, observations, horizon)));
+                    $"DMI ({period})",
+                    TechnicalIndicatorForecaster.Dmi(
+                        indicatorMarketBars,
+                        forecastObservations,
+                        horizon,
+                        period,
+                        ReadIndicatorMovementWindow())));
             }
 
             if (useAdx)
             {
+                var period = ParseIntegerParameters(
+                    AdxPeriodInput.Text,
+                    "ADX",
+                    (1, 10000))[0];
                 forecasts.Add(CreateTechnicalForecast(
-                    "ADX (14)",
-                    TechnicalIndicatorForecaster.Adx(indicatorMarketBars, observations, horizon)));
+                    $"ADX ({period})",
+                    TechnicalIndicatorForecaster.Adx(
+                        indicatorMarketBars,
+                        forecastObservations,
+                        horizon,
+                        period,
+                        ReadIndicatorMovementWindow())));
             }
 
             if (useHolt)
             {
+                var parameters = ParseDoubleParameters(
+                    HoltSmoothingInput.Text,
+                    "Holt",
+                    (0, 1),
+                    (0, 1));
                 forecasts.Add(new ForecastResult(
-                    "Lissage exponentiel (Holt)",
-                    AdditionalForecastModels.Holt(observations, horizon)));
+                    $"Holt (α={parameters[0].ToString("0.##", FrenchCulture)}; β={parameters[1].ToString("0.##", FrenchCulture)})",
+                    AdditionalForecastModels.Holt(
+                        forecastObservations,
+                        horizon,
+                        parameters[0],
+                        parameters[1])));
             }
 
             if (useArima)
             {
+                var estimationWindow = ParseIntegerParameters(
+                    ArimaWindowInput.Text,
+                    "ARIMA",
+                    (0, 100000))[0];
+                ValidateOptionalWindow(estimationWindow, forecastObservations.Count, 3, "ARIMA");
                 forecasts.Add(new ForecastResult(
-                    "ARIMA (1,1,0)",
-                    AdditionalForecastModels.Arima110(observations, horizon)));
+                    $"ARIMA (1,1,0; fenêtre {FormatWindow(estimationWindow)})",
+                    AdditionalForecastModels.Arima110(forecastObservations, horizon, estimationWindow)));
             }
 
             if (useChronosBolt)
             {
-                forecasts.Add(new ForecastResult(
+                var contextLength = ParseIntegerParameters(
+                    ChronosContextLengthInput.Text,
                     "Chronos-Bolt-Tiny",
+                    (1, 2048))[0];
+                forecasts.Add(new ForecastResult(
+                    $"Chronos-Bolt-Tiny (contexte {contextLength})",
                     await _chronosBoltForecaster.ForecastAsync(
-                        observations,
+                        forecastObservations,
                         horizon,
-                        message => ForecastOutput.Text = message)));
+                        message => ForecastOutput.Text = message,
+                        contextLength: contextLength)));
+            }
+
+            if (usePercentChanges)
+            {
+                for (var index = 0; index < forecasts.Count; index++)
+                {
+                    forecasts[index] = forecasts[index] with
+                    {
+                        Values = ConvertPercentForecastToPrices(
+                            observations[^1],
+                            forecasts[index].Values)
+                    };
+                }
             }
 
             var averageForecasts = Enumerable.Range(0, horizon)
@@ -423,6 +590,11 @@ public partial class MainWindow : Window
                 .ToArray();
             var lines = forecasts.Select(result =>
                 $"{result.Name} : {FormatForecastSeries(result.Values)}").ToList();
+            if (usePercentChanges)
+            {
+                lines.Insert(0, "Mode : variations de clôture (%) reconverties en cours.");
+            }
+
             lines.Add($"Moyenne simple : {FormatForecastSeries(averageForecasts)}");
             lines.Add("Force d’impulsion : variation relative moyenne et accord entre modèles");
 
@@ -490,6 +662,161 @@ public partial class MainWindow : Window
         return new ForecastResult(
             $"{name} — signal {direction}, force {strength}",
             projection.Values);
+    }
+
+    private int ReadIndicatorMovementWindow() =>
+        ParseIntegerParameters(
+            IndicatorMovementWindowInput.Text,
+            "Fenêtre d’amplitude des indicateurs techniques",
+            (1, 10000))[0];
+
+    private static int[] ParseIntegerParameters(
+        string? text,
+        string modelName,
+        params (int Minimum, int Maximum)[] ranges)
+    {
+        var values = (text ?? string.Empty).Split(
+            ';',
+            StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (values.Length != ranges.Length)
+        {
+            throw new InvalidOperationException(
+                $"Paramètres invalides pour {modelName} : saisissez {ranges.Length} valeur(s) entière(s), séparées par des points-virgules.");
+        }
+
+        var parameters = new int[ranges.Length];
+        for (var index = 0; index < ranges.Length; index++)
+        {
+            if (!int.TryParse(values[index], NumberStyles.Integer, CultureInfo.InvariantCulture, out var value)
+                || value < ranges[index].Minimum
+                || value > ranges[index].Maximum)
+            {
+                throw new InvalidOperationException(
+                    $"Paramètre invalide pour {modelName} : la valeur {index + 1} doit être comprise entre {ranges[index].Minimum} et {ranges[index].Maximum}.");
+            }
+
+            parameters[index] = value;
+        }
+
+        return parameters;
+    }
+
+    private static double[] ParseDoubleParameters(
+        string? text,
+        string modelName,
+        params (double Minimum, double Maximum)[] ranges)
+    {
+        var values = (text ?? string.Empty).Split(
+            ';',
+            StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (values.Length != ranges.Length)
+        {
+            throw new InvalidOperationException(
+                $"Paramètres invalides pour {modelName} : saisissez {ranges.Length} valeur(s) numérique(s), séparées par des points-virgules.");
+        }
+
+        var parameters = new double[ranges.Length];
+        for (var index = 0; index < ranges.Length; index++)
+        {
+            var parsed = double.TryParse(
+                    values[index],
+                    NumberStyles.Float,
+                    FrenchCulture,
+                    out var value)
+                || double.TryParse(
+                    values[index],
+                    NumberStyles.Float,
+                    CultureInfo.InvariantCulture,
+                    out value);
+            if (!parsed
+                || !double.IsFinite(value)
+                || value < ranges[index].Minimum
+                || value > ranges[index].Maximum)
+            {
+                throw new InvalidOperationException(
+                    $"Paramètre invalide pour {modelName} : la valeur {index + 1} doit être comprise entre {ranges[index].Minimum.ToString(CultureInfo.InvariantCulture)} et {ranges[index].Maximum.ToString(CultureInfo.InvariantCulture)}.");
+            }
+
+            parameters[index] = value;
+        }
+
+        return parameters;
+    }
+
+    private static void ValidateOptionalWindow(
+        int window,
+        int observationCount,
+        int minimumWindow,
+        string modelName)
+    {
+        if (window != 0 && (window < minimumWindow || window > observationCount))
+        {
+            throw new InvalidOperationException(
+                $"{modelName} : la fenêtre doit être égale à 0 (tout l’historique) ou comprise entre {minimumWindow} et {observationCount} observations.");
+        }
+    }
+
+    private static string FormatWindow(int window) =>
+        window == 0 ? "tout l’historique" : window.ToString(CultureInfo.InvariantCulture);
+
+    private static IReadOnlyList<double> CalculatePercentChanges(IReadOnlyList<double> closes)
+    {
+        if (closes.Count < 3)
+        {
+            throw new InvalidOperationException(
+                "Le mode de prévision en pourcentage nécessite au moins trois clôtures pour calculer deux variations.");
+        }
+
+        if (closes.Any(value => value <= 0))
+        {
+            throw new InvalidOperationException(
+                "Le mode de prévision en pourcentage nécessite des clôtures strictement positives.");
+        }
+
+        var changes = new double[closes.Count - 1];
+        for (var index = 1; index < closes.Count; index++)
+        {
+            var change = CalculatePercentChange(closes[index], closes[index - 1]);
+            if (!double.IsFinite(change))
+            {
+                throw new InvalidOperationException(
+                    "Le calcul des variations en pourcentage dépasse la plage numérique prise en charge.");
+            }
+
+            changes[index - 1] = change;
+        }
+
+        return changes;
+    }
+
+    private static IReadOnlyList<double> ConvertPercentForecastToPrices(
+        double latestClose,
+        IReadOnlyList<double> percentageForecasts)
+    {
+        var prices = new double[percentageForecasts.Count];
+        var previousPrice = latestClose;
+        for (var index = 0; index < percentageForecasts.Count; index++)
+        {
+            var percentage = percentageForecasts[index];
+            if (!double.IsFinite(percentage) || percentage < -100)
+            {
+                throw new InvalidOperationException(
+                    "Une variation prévue inférieure à -100 % ne peut pas être convertie en cours.");
+            }
+
+            var ratio = 1 + percentage / 100;
+            var price = previousPrice * ratio;
+            if (!double.IsFinite(price))
+            {
+                throw new InvalidOperationException(
+                    "La conversion des variations prévues en cours dépasse la plage numérique prise en charge.");
+            }
+
+            prices[index] = price;
+            previousPrice = price;
+        }
+
+        return prices;
     }
 
     private static string FormatForecastSeries(IReadOnlyList<double> values) =>

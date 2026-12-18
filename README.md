@@ -57,18 +57,24 @@ CoinGecko; leurs cours historiques proviennent de CoinGecko, tandis que les
 autres marchés utilisent Yahoo Finance. La liste des instruments peut être
 filtrée par nom ou symbole. Les listes et classements sont embarqués et ne sont
 pas actualisés automatiquement.
-Les prévisions offrent la régression linéaire, la moyenne mobile (jusqu’aux
-5 dernières observations), le lissage exponentiel de Holt (α=0,5; β=0,3) et
-ARIMA (1,1,0; minimum 3 observations).
+Les paramètres des modèles sélectionnés sont modifiables dans la section
+« Modèles de prévision »; leurs valeurs par défaut y sont affichées. Les réglages
+par défaut sont : fenêtre complète pour la régression linéaire; moyenne mobile
+sur 5 cours au maximum; lissage exponentiel de Holt (α=0,5; β=0,3); ARIMA
+(1,1,0), estimé sur toute la série; contexte Chronos-Bolt-Tiny de 2 048 cours
+au maximum. Les fenêtres égales à 0 signifient que tout l’historique est utilisé.
 Les indicateurs techniques sélectionnables sont EMA (12/26), Stochastic
 (14,3,3), MACD (12/26/9), RSI (14), Ichimoku (9/26/52), DMI (14) et ADX (14).
+Leurs périodes sont configurables; une fenêtre commune, de 14 mouvements par
+défaut, règle l’amplitude moyenne utilisée pour projeter les signaux.
 Ils produisent chacun une projection directionnelle : le signal de l’indicateur
-est appliqué à l’amplitude moyenne absolue des 14 derniers mouvements de prix.
+est appliqué à l’amplitude moyenne absolue des mouvements récents.
 Ces projections participent à la moyenne et à l’impulsion comme les autres
 modèles. EMA, MACD et RSI utilisent les clôtures; Stochastic, Ichimoku, DMI et
-ADX nécessitent les données OHLC récupérées depuis le marché. Il faut au minimum
-26 clôtures pour EMA, 34 pour MACD, 15 pour RSI, 18 bougies OHLC pour Stochastic,
-52 pour Ichimoku, 15 pour DMI et 28 pour ADX.
+ADX nécessitent les données OHLC récupérées depuis le marché. Avec les valeurs
+par défaut, il faut au minimum 26 clôtures pour EMA, 34 pour MACD, 15 pour RSI,
+18 bougies OHLC pour Stochastic, 52 pour Ichimoku, 15 pour DMI et 28 pour ADX;
+ces minima évoluent selon les périodes choisies.
 Plusieurs modèles peuvent être exécutés ensemble; l’application affiche leurs
 séries, leur moyenne simple et une impulsion par période (variation relative
 moyenne et degré d’accord entre modèles). Chronos-Bolt-Tiny est disponible
@@ -81,6 +87,10 @@ repéré ne présente pas de licence vérifiable; aucun export ONNX Chronos-T5 n
 été validé. Moirai est exclu car sa licence est non commerciale.
 L’horizon est de 1 à 24 périodes; les résultats sont des estimations et ne
 tiennent pas compte de la saisonnalité.
+Une option permet de prévoir les variations successives des clôtures en
+pourcentage puis de les recomposer en cours à partir de la dernière clôture.
+Cette option est désactivée par défaut et nécessite des clôtures strictement
+positives; elle utilise les variations de clôture, pas celles du volume.
 
 Pour la lancer depuis la racine du dépôt :
 
