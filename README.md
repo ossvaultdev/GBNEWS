@@ -21,21 +21,26 @@ les commandes de compilation.
 ## LM Market Pulse
 
 LM Market Pulse est une application Avalonia de prévision de séries temporelles
-par régression linéaire.
+avec plusieurs modèles de prévision.
 Elle permet de saisir une série d’au moins deux valeurs ou de récupérer des cours
 de clôture quotidiens depuis Yahoo Finance, sur une période de 1 mois à 1 an.
 Les marchés proposés sont le Dow Jones 30, le Nasdaq-100 (101 titres, incluant
 les deux classes d’actions Alphabet), le SMI (20), le CAC 40, le DAX 40, le FTSE
 100, le FTSE MIB (40), les métaux précieux (or, argent, platine et palladium)
 et les matières premières (pétrole brut WTI, Brent, gaz naturel, charbon et
-uranium). Le charbon est représenté par un ETF et l’uranium par un fonds
-d’uranium physique, faute de séries historiques exploitables pour leurs contrats
-à terme dans Yahoo Finance. Le marché des cryptomonnaies propose les 20 actifs
-les mieux classés par capitalisation dans un instantané du classement
+uranium). Une sélection distincte fournit aussi les cotations des principaux
+indices boursiers, dont le Dow Jones, le Nasdaq-100, le Nasdaq Composite, le
+S&P 500 et les indices européens et asiatiques. Les indices disponibles pour
+les autres classes comprennent le S&P GSCI et un indice des métaux précieux;
+les références crypto sont des ETF utilisés comme proxies, pas des valeurs
+d’indice directes. Le charbon est représenté par un ETF et l’uranium par un
+fonds d’uranium physique, faute de séries historiques exploitables pour leurs
+contrats à terme dans Yahoo Finance. Le marché des cryptomonnaies propose les 20
+actifs les mieux classés par capitalisation dans un instantané du classement
 CoinGecko; leurs cours historiques proviennent de CoinGecko, tandis que les
 autres marchés utilisent Yahoo Finance. La liste des instruments peut être
-filtrée par nom ou symbole. Les constituants sont embarqués et ne sont pas
-actualisés automatiquement.
+filtrée par nom ou symbole. Les listes et classements sont embarqués et ne sont
+pas actualisés automatiquement.
 Les prévisions offrent la régression linéaire, la moyenne mobile (jusqu’aux
 5 dernières observations), le lissage exponentiel de Holt (α=0,5; β=0,3) et
 ARIMA (1,1,0; minimum 3 observations).

@@ -413,6 +413,39 @@ public static class MarketInstrumentCatalog
             new MarketInstrument("UniCredit", "UCG.MI"),
             new MarketInstrument("Unipol", "UNI.MI"),
         }),
+        new MarketIndex("Indices boursiers principaux", new MarketInstrument[]
+        {
+            new MarketInstrument("Dow Jones Industrial Average", "^DJI"),
+            new MarketInstrument("Nasdaq-100", "^NDX"),
+            new MarketInstrument("Nasdaq Composite", "^IXIC"),
+            new MarketInstrument("S&P 500", "^GSPC"),
+            new MarketInstrument("Russell 2000", "^RUT"),
+            new MarketInstrument("Volatilité CBOE (VIX)", "^VIX"),
+            new MarketInstrument("SMI", "^SSMI"),
+            new MarketInstrument("CAC 40", "^FCHI"),
+            new MarketInstrument("DAX", "^GDAXI"),
+            new MarketInstrument("FTSE 100", "^FTSE"),
+            new MarketInstrument("FTSE MIB", "FTSEMIB.MI"),
+            new MarketInstrument("Euro Stoxx 50", "^STOXX50E"),
+            new MarketInstrument("STOXX Europe 600", "^STOXX"),
+            new MarketInstrument("IBEX 35", "^IBEX"),
+            new MarketInstrument("AEX", "^AEX"),
+            new MarketInstrument("Nikkei 225", "^N225"),
+            new MarketInstrument("Hang Seng", "^HSI"),
+            new MarketInstrument("S&P/TSX Composite", "^GSPTSE"),
+            new MarketInstrument("S&P/ASX 200", "^AXJO"),
+            new MarketInstrument("KOSPI Composite", "^KS11"),
+        }),
+        new MarketIndex("Indices de matières premières", new MarketInstrument[]
+        {
+            new MarketInstrument("S&P GSCI (matières premières)", "^SPGSCI"),
+            new MarketInstrument("Dow Jones Precious Metals Index", "^DJGSP"),
+        }),
+        new MarketIndex("Indices crypto (ETF proxy)", new MarketInstrument[]
+        {
+            new MarketInstrument("Hashdex Nasdaq CME Crypto Index ETF (proxy)", "NCIQ"),
+            new MarketInstrument("Bitwise 10 Crypto Index Fund (proxy)", "BITW"),
+        }),
         new MarketIndex("Métaux précieux", new MarketInstrument[]
         {
             new MarketInstrument("Or", "GC=F"),
