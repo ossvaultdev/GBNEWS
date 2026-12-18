@@ -2,7 +2,17 @@
 
 namespace LMMarketPulse.MarketData;
 
-public sealed record MarketInstrument(string Name, string Symbol);
+public enum MarketDataProvider
+{
+    YahooFinance,
+    CoinGecko,
+}
+
+public sealed record MarketInstrument(
+    string Name,
+    string Symbol,
+    MarketDataProvider Provider = MarketDataProvider.YahooFinance,
+    string? ProviderId = null);
 
 public sealed record MarketIndex(string Name, IReadOnlyList<MarketInstrument> Instruments);
 
@@ -417,6 +427,29 @@ public static class MarketInstrumentCatalog
             new MarketInstrument("Gaz naturel", "NG=F"),
             new MarketInstrument("Charbon (ETF, proxy)", "COAL"),
             new MarketInstrument("Uranium (fonds physique)", "U-UN.TO"),
+        }),
+        new MarketIndex("Cryptomonnaies (top 20 par capitalisation)", new MarketInstrument[]
+        {
+            new MarketInstrument("Bitcoin", "BTC", MarketDataProvider.CoinGecko, "bitcoin"),
+            new MarketInstrument("Ethereum", "ETH", MarketDataProvider.CoinGecko, "ethereum"),
+            new MarketInstrument("Tether", "USDT", MarketDataProvider.CoinGecko, "tether"),
+            new MarketInstrument("USDC", "USDC", MarketDataProvider.CoinGecko, "usd-coin"),
+            new MarketInstrument("BNB", "BNB", MarketDataProvider.CoinGecko, "binancecoin"),
+            new MarketInstrument("XRP", "XRP", MarketDataProvider.CoinGecko, "ripple"),
+            new MarketInstrument("Solana", "SOL", MarketDataProvider.CoinGecko, "solana"),
+            new MarketInstrument("Figure Heloc", "FIGR_HELOC", MarketDataProvider.CoinGecko, "figure-heloc"),
+            new MarketInstrument("TRON", "TRX", MarketDataProvider.CoinGecko, "tron"),
+            new MarketInstrument("Hyperliquid", "HYPE", MarketDataProvider.CoinGecko, "hyperliquid"),
+            new MarketInstrument("Zcash", "ZEC", MarketDataProvider.CoinGecko, "zcash"),
+            new MarketInstrument("LEO Token", "LEO", MarketDataProvider.CoinGecko, "leo-token"),
+            new MarketInstrument("USDS", "USDS", MarketDataProvider.CoinGecko, "usds"),
+            new MarketInstrument("Dogecoin", "DOGE", MarketDataProvider.CoinGecko, "dogecoin"),
+            new MarketInstrument("Monero", "XMR", MarketDataProvider.CoinGecko, "monero"),
+            new MarketInstrument("Chainlink", "LINK", MarketDataProvider.CoinGecko, "chainlink"),
+            new MarketInstrument("WhiteBIT Coin", "WBT", MarketDataProvider.CoinGecko, "whitebit"),
+            new MarketInstrument("Ethena USDe", "USDe", MarketDataProvider.CoinGecko, "ethena-usde"),
+            new MarketInstrument("Cardano", "ADA", MarketDataProvider.CoinGecko, "cardano"),
+            new MarketInstrument("Dai", "DAI", MarketDataProvider.CoinGecko, "dai"),
         }),
     };
 }

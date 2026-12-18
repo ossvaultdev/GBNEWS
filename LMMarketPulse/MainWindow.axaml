@@ -29,7 +29,7 @@
                                FontSize="20"
                                FontWeight="SemiBold"
                                Foreground="#172B4D" />
-                    <TextBlock Text="Modèle simple de tendance"
+                    <TextBlock Text="Modèles statistiques et prévisions assistées"
                                FontSize="12"
                                Foreground="#68778D" />
                 </StackPanel>
@@ -52,7 +52,7 @@
                                    FontSize="26"
                                    FontWeight="Bold"
                                    Foreground="#172B4D" />
-                        <TextBlock Text="Saisissez les observations d’une série dans l’ordre chronologique. Le modèle apprend sa tendance linéaire et extrapole les valeurs suivantes."
+                        <TextBlock Text="Saisissez les observations dans l’ordre chronologique, choisissez un ou plusieurs modèles et comparez leurs prévisions."
                                    FontSize="14"
                                    Foreground="#52627A"
                                    TextWrapping="Wrap" />
@@ -69,7 +69,7 @@
                                            FontSize="16"
                                            FontWeight="SemiBold"
                                            Foreground="#172B4D" />
-                                <TextBlock Text="Téléchargez les cours de clôture quotidiens historiques de Yahoo Finance."
+                                <TextBlock Text="Téléchargez les cours historiques quotidiens depuis Yahoo Finance ou CoinGecko, selon le marché."
                                            FontSize="12"
                                            Foreground="#68778D"
                                            TextWrapping="Wrap" />
@@ -132,7 +132,7 @@
                                        FontSize="12"
                                        Foreground="#52627A"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="Les cours téléchargés remplacent les valeurs saisies ci-dessous. Les listes de constituants sont embarquées et ne sont pas actualisées automatiquement. Données indicatives, pas un conseil financier."
+                            <TextBlock Text="Les cours téléchargés remplacent les valeurs saisies ci-dessous. Les listes de marchés sont embarquées et ne sont pas actualisées automatiquement. Données indicatives, pas un conseil financier."
                                        FontSize="11"
                                        Foreground="#68778D"
                                        TextWrapping="Wrap" />
@@ -168,7 +168,62 @@
                                  Text="3" />
                     </StackPanel>
 
-                    <Button Content="Calculer la prévision"
+                    <Border Background="#F8FAFC"
+                            BorderBrush="#E1E7EF"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="16">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Modèles de prévision (sélection multiple)"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="#172B4D" />
+                            <WrapPanel Orientation="Horizontal">
+                                <CheckBox x:Name="LinearModelOption"
+                                          Content="Régression linéaire"
+                                          IsChecked="True"
+                                          Margin="0,0,14,6" />
+                                <CheckBox x:Name="MovingAverageModelOption"
+                                          Content="Moyenne mobile"
+                                          IsChecked="True"
+                                          Margin="0,0,14,6" />
+                                <CheckBox x:Name="HoltModelOption"
+                                          Content="Lissage exponentiel (Holt)"
+                                          IsChecked="True"
+                                          Margin="0,0,14,6" />
+                                <CheckBox x:Name="ArimaModelOption"
+                                          Content="ARIMA (1,1,0)"
+                                          IsChecked="True"
+                                          Margin="0,0,14,6" />
+                                <CheckBox x:Name="OllamaModelOption"
+                                          Content="LLM (Ollama local)"
+                                          Margin="0,0,14,6" />
+                            </WrapPanel>
+                            <TextBlock Text="La moyenne mobile utilise jusqu’aux 5 dernières observations. ARIMA (1,1,0) nécessite au moins 3 observations."
+                                       FontSize="11"
+                                       Foreground="#68778D"
+                                       TextWrapping="Wrap" />
+                            <WrapPanel Orientation="Horizontal">
+                                <ComboBox x:Name="OllamaModelSelector"
+                                          Width="250"
+                                          PlaceholderText="Modèle Ollama"
+                                          Margin="0,0,10,6" />
+                                <Button x:Name="LoadOllamaModelsButton"
+                                        Content="Charger les modèles Ollama"
+                                        Padding="12,7"
+                                        Margin="0,0,10,6"
+                                        Click="OnLoadOllamaModelsClick" />
+                                <TextBlock x:Name="OllamaModelStatus"
+                                           VerticalAlignment="Center"
+                                           FontSize="11"
+                                           Foreground="#68778D"
+                                           TextWrapping="Wrap" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Button x:Name="ForecastButton"
+                            Content="Calculer les prévisions sélectionnées"
                             HorizontalAlignment="Left"
                             Padding="20,10"
                             Background="#174A7E"
@@ -191,7 +246,7 @@
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="Modèle de démonstration : une régression linéaire sur le rang des observations. Elle suppose que la tendance récente continue et ne prend pas en compte la saisonnalité."
+                    <TextBlock Text="Les prévisions sont des estimations, pas des garanties. La moyenne combine les modèles sélectionnés; l’impulsion résume leur variation relative et leur accord."
                                FontSize="12"
                                Foreground="#68778D"
                                TextWrapping="Wrap" />
