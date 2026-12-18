@@ -46,11 +46,16 @@ Les prévisions offrent la régression linéaire, la moyenne mobile (jusqu’aux
 ARIMA (1,1,0; minimum 3 observations).
 Plusieurs modèles peuvent être exécutés ensemble; l’application affiche leurs
 séries, leur moyenne simple et une impulsion par période (variation relative
-moyenne et degré d’accord entre modèles). Un modèle LLM Ollama local est
-également disponible en option si Ollama tourne sur `localhost:11434` et qu’un
-modèle y est installé. L’horizon est de 1 à 24 périodes; les résultats sont des
-estimations et ne tiennent pas compte de la saisonnalité. La prévision LLM est
-contrainte à un format numérique structuré, mais demeure une estimation.
+moyenne et degré d’accord entre modèles). Chronos-Bolt-Tiny est disponible
+comme modèle probabiliste via un [export ONNX communautaire quantifié](https://huggingface.co/bakshinghampalace/chronos-bolt-tiny-onnx)
+de son modèle de base Amazon. L’application télécharge le fichier au premier
+usage (environ 10 Mo), vérifie son empreinte et le garde en cache local; la
+prévision affichée utilise la médiane (q50). Il n’exige ni Ollama ni une
+installation Python. Le modèle TTM n’est pas inclus car l’export communautaire
+repéré ne présente pas de licence vérifiable; aucun export ONNX Chronos-T5 n’a
+été validé. Moirai est exclu car sa licence est non commerciale.
+L’horizon est de 1 à 24 périodes; les résultats sont des estimations et ne
+tiennent pas compte de la saisonnalité.
 
 Pour la lancer depuis la racine du dépôt :
 
