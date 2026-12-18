@@ -403,5 +403,20 @@ public static class MarketInstrumentCatalog
             new MarketInstrument("UniCredit", "UCG.MI"),
             new MarketInstrument("Unipol", "UNI.MI"),
         }),
+        new MarketIndex("Métaux précieux", new MarketInstrument[]
+        {
+            new MarketInstrument("Or", "GC=F"),
+            new MarketInstrument("Argent", "SI=F"),
+            new MarketInstrument("Platine", "PL=F"),
+            new MarketInstrument("Palladium", "PA=F"),
+        }),
+        new MarketIndex("Matières premières", new MarketInstrument[]
+        {
+            new MarketInstrument("Pétrole brut (WTI)", "CL=F"),
+            new MarketInstrument("Brent", "BZ=F"),
+            new MarketInstrument("Gaz naturel", "NG=F"),
+            new MarketInstrument("Charbon (ETF, proxy)", "COAL"),
+            new MarketInstrument("Uranium (fonds physique)", "U-UN.TO"),
+        }),
     };
 }
