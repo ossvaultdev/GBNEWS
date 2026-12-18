@@ -21,7 +21,7 @@ public sealed class YahooFinanceClient
         return client;
     }
 
-    public async Task<IReadOnlyList<double>> GetDailyClosingPricesAsync(
+    public async Task<IReadOnlyList<MarketBar>> GetDailyMarketDataAsync(
         string symbol,
         string range,
         CancellationToken cancellationToken = default)
@@ -59,39 +59,105 @@ public sealed class YahooFinanceClient
         }
 
         var result = results[0];
-        if (!result.TryGetProperty("indicators", out var indicators)
+        if (!result.TryGetProperty("timestamp", out var timestamps)
+            || timestamps.ValueKind != JsonValueKind.Array
+            || !result.TryGetProperty("indicators", out var indicators)
             || !indicators.TryGetProperty("quote", out var quotes)
             || quotes.ValueKind != JsonValueKind.Array
-            || quotes.GetArrayLength() == 0
-            || !quotes[0].TryGetProperty("close", out var closes)
-            || closes.ValueKind != JsonValueKind.Array)
+            || quotes.GetArrayLength() == 0)
         {
-            throw new InvalidOperationException("La réponse du fournisseur ne contient pas les cours de clôture attendus.");
+            throw new InvalidOperationException("La réponse du fournisseur ne contient pas les données OHLC attendues.");
         }
 
-        var prices = new List<double>();
-        foreach (var close in closes.EnumerateArray())
+        var quote = quotes[0];
+        var opens = GetRequiredArray(quote, "open");
+        var highs = GetRequiredArray(quote, "high");
+        var lows = GetRequiredArray(quote, "low");
+        var closes = GetRequiredArray(quote, "close");
+        var volumes = GetOptionalArray(quote, "volume");
+
+        var bars = new List<MarketBar>(timestamps.GetArrayLength());
+        var closingPriceCount = 0;
+        for (var index = 0; index < timestamps.GetArrayLength(); index++)
         {
-            if (close.ValueKind == JsonValueKind.Null)
+            if (!timestamps[index].TryGetInt64(out var unixTime))
             {
-                continue;
+                throw new InvalidOperationException("Le fournisseur a retourné un horodatage invalide.");
             }
 
-            if (close.ValueKind != JsonValueKind.Number
-                || !close.TryGetDouble(out var price)
-                || !double.IsFinite(price))
+            var close = ReadNullableNumber(closes, index, "close");
+            if (close.HasValue)
             {
-                throw new InvalidOperationException("Le fournisseur a retourné un cours de clôture invalide.");
+                closingPriceCount++;
             }
 
-            prices.Add(price);
+            bars.Add(new MarketBar(
+                DateTimeOffset.FromUnixTimeSeconds(unixTime),
+                ReadNullableNumber(opens, index, "open"),
+                ReadNullableNumber(highs, index, "high"),
+                ReadNullableNumber(lows, index, "low"),
+                close,
+                volumes.HasValue
+                    ? ReadNullableNumber(volumes.Value, index, "volume")
+                    : null));
         }
 
-        if (prices.Count < 2)
+        if (closingPriceCount < 2)
         {
             throw new InvalidOperationException("Il faut au moins deux cours de clôture pour effectuer une prévision.");
         }
 
-        return prices;
+        return bars;
+    }
+
+    private static JsonElement GetRequiredArray(JsonElement parent, string name)
+    {
+        if (!parent.TryGetProperty(name, out var value) || value.ValueKind != JsonValueKind.Array)
+        {
+            throw new InvalidOperationException(
+                $"La réponse du fournisseur ne contient pas le tableau « {name} » attendu.");
+        }
+
+        return value;
+    }
+
+    private static JsonElement? GetOptionalArray(JsonElement parent, string name)
+    {
+        if (!parent.TryGetProperty(name, out var value) || value.ValueKind == JsonValueKind.Null)
+        {
+            return null;
+        }
+
+        if (value.ValueKind != JsonValueKind.Array)
+        {
+            throw new InvalidOperationException(
+                $"La réponse du fournisseur contient un tableau « {name} » invalide.");
+        }
+
+        return value;
+    }
+
+    private static double? ReadNullableNumber(JsonElement values, int index, string name)
+    {
+        if (index >= values.GetArrayLength())
+        {
+            throw new InvalidOperationException(
+                $"Le tableau « {name} » ne contient pas de valeur pour chaque horodatage.");
+        }
+
+        var value = values[index];
+        if (value.ValueKind == JsonValueKind.Null)
+        {
+            return null;
+        }
+
+        if (value.ValueKind != JsonValueKind.Number
+            || !value.TryGetDouble(out var number)
+            || !double.IsFinite(number))
+        {
+            throw new InvalidOperationException($"Le fournisseur a retourné une valeur « {name} » invalide.");
+        }
+
+        return number;
     }
 }

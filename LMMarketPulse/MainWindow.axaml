@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:LMMarketPulse"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="700"
@@ -145,16 +146,103 @@
                                    FontWeight="SemiBold"
                                    Foreground="#172B4D" />
                         <TextBox x:Name="SeriesInput"
-                                 MinHeight="94"
+                                 Height="94"
                                  AcceptsReturn="True"
                                  TextWrapping="Wrap"
                                  VerticalContentAlignment="Top"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
                                  FontSize="14"
                                  Text="120; 135; 128; 145; 160; 155; 175" />
                         <TextBlock Text="Séparez les nombres par des points-virgules, des virgules ou des retours à la ligne. Exemple : 120; 135; 128; 145."
                                    FontSize="12"
                                    Foreground="#68778D"
                                    TextWrapping="Wrap" />
+                        <TabControl Height="310" SelectedIndex="0">
+                            <TabItem Header="Série / clôture">
+                                <Grid RowDefinitions="Auto,*">
+                                    <Grid ColumnDefinitions="55,180,*"
+                                          Background="#EEF2F6">
+                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="6,4" />
+                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="6,4" />
+                                        <TextBlock Grid.Column="2" Text="Clôture / valeur" FontWeight="SemiBold" Margin="6,4" />
+                                    </Grid>
+                                    <ListBox x:Name="SeriesDataList"
+                                             Grid.Row="1"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="local:MarketDataRow">
+                                                <Grid ColumnDefinitions="55,180,*" Margin="6,3">
+                                                    <TextBlock Text="{Binding Id}" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding CloseText}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="OHLC">
+                                <Grid RowDefinitions="Auto,*">
+                                    <Grid ColumnDefinitions="55,170,100,100,100,100"
+                                          Background="#EEF2F6">
+                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="6,4" />
+                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="6,4" />
+                                        <TextBlock Grid.Column="2" Text="Open" FontWeight="SemiBold" Margin="6,4" />
+                                        <TextBlock Grid.Column="3" Text="High" FontWeight="SemiBold" Margin="6,4" />
+                                        <TextBlock Grid.Column="4" Text="Low" FontWeight="SemiBold" Margin="6,4" />
+                                        <TextBlock Grid.Column="5" Text="Close" FontWeight="SemiBold" Margin="6,4" />
+                                    </Grid>
+                                    <ListBox x:Name="OhlcDataList"
+                                             Grid.Row="1"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="local:MarketDataRow">
+                                                <Grid ColumnDefinitions="55,170,100,100,100,100" Margin="6,3">
+                                                    <TextBlock Text="{Binding Id}" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding OpenText}" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding HighText}" />
+                                                    <TextBlock Grid.Column="4" Text="{Binding LowText}" />
+                                                    <TextBlock Grid.Column="5" Text="{Binding CloseText}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Grid>
+                            </TabItem>
+                            <TabItem Header="Volumes">
+                                <Grid RowDefinitions="Auto,Auto,*">
+                                    <Grid ColumnDefinitions="55,180,*"
+                                          Background="#EEF2F6">
+                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="6,4" />
+                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="6,4" />
+                                        <TextBlock Grid.Column="2" Text="Volume" FontWeight="SemiBold" Margin="6,4" />
+                                    </Grid>
+                                    <TextBlock Grid.Row="1"
+                                               Margin="6,4"
+                                               Text="Yahoo : volume échangé; CoinGecko : volume agrégé sur 24 h en USD."
+                                               FontSize="11"
+                                               Foreground="#68778D"
+                                               TextWrapping="Wrap" />
+                                    <ListBox x:Name="VolumeDataList"
+                                             Grid.Row="2"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="local:MarketDataRow">
+                                                <Grid ColumnDefinitions="55,180,*" Margin="6,3">
+                                                    <TextBlock Text="{Binding Id}" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding VolumeText}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </Grid>
+                            </TabItem>
+                        </TabControl>
                     </StackPanel>
 
                     <StackPanel Spacing="8">

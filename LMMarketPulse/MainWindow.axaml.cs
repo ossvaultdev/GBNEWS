@@ -19,10 +19,13 @@ public partial class MainWindow : Window
     private readonly ChronosBoltForecastClient _chronosBoltForecaster = new();
     private MarketIndex? _selectedMarket;
     private bool _isLoadingMarketData;
+    private bool _isUpdatingSeriesInput;
+    private string? _marketDataSeriesText;
 
     public MainWindow()
     {
         InitializeComponent();
+        SeriesInput.TextChanged += OnSeriesInputChanged;
 
         foreach (var market in MarketInstrumentCatalog.All)
         {
@@ -34,6 +37,7 @@ public partial class MainWindow : Window
         }
 
         MarketSelector.SelectedIndex = 0;
+        UpdateManualSeriesTable();
     }
 
     private void OnMarketSelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -58,6 +62,55 @@ public partial class MainWindow : Window
         FetchMarketDataButton.IsEnabled = !_isLoadingMarketData
             && InstrumentSelector.SelectedItem is ComboBoxItem;
     }
+
+    private void OnSeriesInputChanged(object? sender, TextChangedEventArgs e)
+    {
+        var input = SeriesInput.Text ?? string.Empty;
+        if (_isUpdatingSeriesInput
+            || string.Equals(input, _marketDataSeriesText, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        _marketDataSeriesText = null;
+        UpdateManualSeriesTable();
+        OhlcDataList.ItemsSource = Array.Empty<MarketDataRow>();
+        VolumeDataList.ItemsSource = Array.Empty<MarketDataRow>();
+    }
+
+    private void UpdateManualSeriesTable()
+    {
+        var input = SeriesInput.Text ?? string.Empty;
+        var usesSemicolonDelimiter = input.Contains(';');
+        var separators = usesSemicolonDelimiter
+            ? new[] { ';', '\r', '\n', '\t', ' ' }
+            : new[] { ',', '\r', '\n', '\t', ' ' };
+        var tokens = input.Split(
+            separators,
+            StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        SeriesDataList.ItemsSource = tokens
+            .Select((value, index) => new MarketDataRow(index + 1, "—", "—", "—", "—", value, "—"))
+            .ToArray();
+    }
+
+    private void UpdateMarketDataTables(IReadOnlyList<MarketBar> marketBars)
+    {
+        var rows = marketBars.Select((bar, index) => new MarketDataRow(
+            index + 1,
+            bar.Timestamp.ToLocalTime().ToString("dd/MM/yyyy HH:mm", FrenchCulture),
+            FormatMarketValue(bar.Open),
+            FormatMarketValue(bar.High),
+            FormatMarketValue(bar.Low),
+            FormatMarketValue(bar.Close),
+            FormatMarketValue(bar.Volume))).ToArray();
+
+        SeriesDataList.ItemsSource = rows;
+        OhlcDataList.ItemsSource = rows;
+        VolumeDataList.ItemsSource = rows;
+    }
+
+    private static string FormatMarketValue(double? value) =>
+        value?.ToString("N2", FrenchCulture) ?? "—";
 
     private void UpdateInstrumentOptions(bool selectFirst = false)
     {
@@ -120,20 +173,43 @@ public partial class MainWindow : Window
 
         try
         {
-            var prices = instrument.Provider switch
+            var marketBars = instrument.Provider switch
             {
                 MarketDataProvider.YahooFinance =>
-                    await _marketDataClient.GetDailyClosingPricesAsync(instrument.Symbol, range),
+                    await _marketDataClient.GetDailyMarketDataAsync(instrument.Symbol, range),
                 MarketDataProvider.CoinGecko =>
-                    await _coinGeckoClient.GetDailyClosingPricesAsync(
+                    await _coinGeckoClient.GetDailyMarketDataAsync(
                         instrument.ProviderId ?? instrument.Symbol,
                         range),
                 _ => throw new InvalidOperationException("La source de données sélectionnée n’est pas prise en charge.")
             };
-            SeriesInput.Text = string.Join(
+            var closingPrices = marketBars
+                .Where(bar => bar.Close.HasValue)
+                .Select(bar => bar.Close!.Value)
+                .ToArray();
+            if (closingPrices.Length < 2)
+            {
+                throw new InvalidOperationException(
+                    "Il faut au moins deux cours de clôture pour effectuer une prévision.");
+            }
+
+            var marketDataSeriesText = string.Join(
                 "; ",
-                prices.Select(price => price.ToString("R", CultureInfo.InvariantCulture)));
-            MarketDataStatus.Text = $"{prices.Count} cours quotidiens chargés pour {instrumentLabel}. Vous pouvez maintenant calculer la prévision.";
+                closingPrices.Select(price => price.ToString("R", CultureInfo.InvariantCulture)));
+            _marketDataSeriesText = marketDataSeriesText;
+            _isUpdatingSeriesInput = true;
+            try
+            {
+                SeriesInput.Text = marketDataSeriesText;
+            }
+            finally
+            {
+                _isUpdatingSeriesInput = false;
+            }
+
+            UpdateMarketDataTables(marketBars);
+            MarketDataStatus.Text =
+                $"{closingPrices.Length} cours de clôture chargés pour {instrumentLabel}, avec les champs OHLC et volumes disponibles.";
         }
         catch (HttpRequestException exception)
         {
