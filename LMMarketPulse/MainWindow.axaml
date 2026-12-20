@@ -34,6 +34,27 @@
         <Style Selector="TabControl#SeriesTabs TabItem">
             <Setter Property="FontSize" Value="11" />
         </Style>
+        <Style Selector="ListBox#PriceChartModeSelector ListBoxItem">
+            <Setter Property="BorderBrush" Value="#374151" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="MinHeight" Value="24" />
+            <Setter Property="Padding" Value="6,4" />
+        </Style>
+        <Style Selector="TabControl#IndicatorChartsPanel TabItem">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="BorderBrush" Value="#374151" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="Height" Value="24" />
+            <Setter Property="Padding" Value="8,2" />
+        </Style>
+        <Style Selector="TabControl#IndicatorChartsPanel TabItem:selected">
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
     </Window.Styles>
     <Grid RowDefinitions="Auto,*">
         <Border Grid.Row="0" Background="White" Padding="28,18">
@@ -564,6 +585,8 @@
                             <ListBox x:Name="PriceChartModeSelector"
                                      SelectionMode="Single"
                                      SelectedIndex="0"
+                                     HorizontalAlignment="Left"
+                                     Margin="0,0,0,-10"
                                      SelectionChanged="OnPriceChartModeChanged">
                                 <ListBox.ItemsPanel>
                                     <ItemsPanelTemplate>
@@ -571,27 +594,30 @@
                                     </ItemsPanelTemplate>
                                 </ListBox.ItemsPanel>
                                 <ListBoxItem Tag="Close">
-                                    <TextBlock Text="Line" FontWeight="Bold" />
+                                    <TextBlock Text="Line" />
                                 </ListBoxItem>
                                 <ListBoxItem Tag="Bars">
-                                    <TextBlock Text="OHLC" FontWeight="Bold" />
+                                    <TextBlock Text="OHLC" />
                                 </ListBoxItem>
                                 <ListBoxItem Tag="Candles">
-                                    <TextBlock Text="Candlestick" FontWeight="Bold" />
+                                    <TextBlock Text="Candlestick" />
                                 </ListBoxItem>
                             </ListBox>
                             <TextBlock x:Name="ForecastChartStatus"
                                        FontSize="11"
                                        Foreground="#68778D"
+                                       Margin="0,-10,0,0"
                                        TextWrapping="Wrap" />
                             <TextBlock Text="Prices, selected models, and average"
                                        FontSize="14"
                                        FontWeight="SemiBold"
-                                       Foreground="#172B4D" />
+                                       Foreground="#172B4D"
+                                       Margin="0,-10,0,0" />
                             <Border BorderBrush="#374151"
                                     BorderThickness="2"
                                     CornerRadius="8"
-                                    Padding="6">
+                                    Padding="6"
+                                    Margin="0,-10,0,0">
                                 <StackPanel Spacing="4">
                                     <StackPanel x:Name="MainChartLegend"
                                                 Orientation="Horizontal"
@@ -626,30 +652,35 @@
                                     </Grid>
                                 </StackPanel>
                             </Border>
-                            <TabControl x:Name="IndicatorChartsPanel">
-                                <TabItem Header="Traded volumes">
-                                    <Border BorderBrush="#374151"
-                                            BorderThickness="2"
-                                            CornerRadius="8"
-                                            Padding="6">
-                                        <lvc:CartesianChart x:Name="VolumeChart"
-                                                            Height="104"
-                                                            LegendPosition="Hidden"
-                                                            TooltipTextSize="12" />
-                                    </Border>
-                                </TabItem>
-                                <TabItem Header="Volume change (%)">
-                                    <Border BorderBrush="#374151"
-                                            BorderThickness="2"
-                                            CornerRadius="8"
-                                            Padding="6">
-                                        <lvc:CartesianChart x:Name="VolumeChangeChart"
-                                                            Height="104"
-                                                            LegendPosition="Hidden"
-                                                            TooltipTextSize="12" />
-                                    </Border>
-                                </TabItem>
-                            </TabControl>
+                            <Border BorderBrush="#374151"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="2">
+                                <TabControl x:Name="IndicatorChartsPanel">
+                                    <TabItem Header="Traded volumes">
+                                        <Border BorderBrush="#374151"
+                                                                BorderThickness="2"
+                                                                CornerRadius="8"
+                                                                Padding="6">
+                                                            <lvc:CartesianChart x:Name="VolumeChart"
+                                                                                Height="104"
+                                                                                LegendPosition="Hidden"
+                                                                                TooltipTextSize="12" />
+                                        </Border>
+                                    </TabItem>
+                                    <TabItem Header="Volume change (%)">
+                                        <Border BorderBrush="#374151"
+                                                                BorderThickness="2"
+                                                                CornerRadius="8"
+                                                                Padding="6">
+                                                            <lvc:CartesianChart x:Name="VolumeChangeChart"
+                                                                                Height="104"
+                                                                                LegendPosition="Hidden"
+                                                                                TooltipTextSize="12" />
+                                        </Border>
+                                    </TabItem>
+                                </TabControl>
+                            </Border>
                         </StackPanel>
                     </Border>
                 </StackPanel>
