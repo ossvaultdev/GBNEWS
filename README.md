@@ -5,7 +5,8 @@ for data management, and LM Market Pulse and OmniAI Studio, two desktop
 applications.
 
 This repository is developed within the framework of a four-month internship
-toward becoming a software engineer specializing in AI.
+at [GB News](https://www.gbnews.ch/) toward becoming a software engineer
+specializing in AI.
 
 ## DPRMS
 
