@@ -6,7 +6,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="700"
         x:Class="LMMarketPulse.MainWindow"
-        Title="LM Market Pulse - Prévision de séries"
+        Title="LM Market Pulse - Series Forecasting"
         Width="960"
         Height="700"
         MinWidth="640"
@@ -50,11 +50,11 @@
                                VerticalAlignment="Center" />
                 </Border>
                 <StackPanel VerticalAlignment="Center" Spacing="2">
-                    <TextBlock Text="Prévision de séries"
+                    <TextBlock Text="Series Forecasting"
                                FontSize="20"
                                FontWeight="SemiBold"
                                Foreground="#172B4D" />
-                    <TextBlock Text="Modèles statistiques et prévisions assistées"
+                    <TextBlock Text="Statistical models and assisted forecasts"
                                FontSize="12"
                                Foreground="#68778D" />
                 </StackPanel>
@@ -73,11 +73,11 @@
                     VerticalAlignment="Top">
                 <StackPanel Spacing="18">
                     <StackPanel Spacing="6">
-                        <TextBlock Text="Prévoir les prochaines valeurs"
+                        <TextBlock Text="Forecast upcoming values"
                                    FontSize="26"
                                    FontWeight="Bold"
                                    Foreground="#172B4D" />
-                        <TextBlock Text="Saisissez les observations dans l’ordre chronologique, choisissez un ou plusieurs modèles et comparez leurs prévisions."
+                        <TextBlock Text="Enter observations in chronological order, choose one or more models, and compare forecasts."
                                    FontSize="14"
                                    Foreground="#52627A"
                                    TextWrapping="Wrap" />
@@ -90,11 +90,11 @@
                             Padding="16">
                         <StackPanel Spacing="12">
                             <StackPanel Spacing="4">
-                                <TextBlock Text="Importer les cours depuis Internet"
+                                <TextBlock Text="Import prices from the internet"
                                            FontSize="16"
                                            FontWeight="SemiBold"
                                            Foreground="#172B4D" />
-                                <TextBlock Text="Téléchargez les cours historiques quotidiens depuis Yahoo Finance ou CoinGecko, selon le marché."
+                                <TextBlock Text="Download daily historical prices from Yahoo Finance or CoinGecko, depending on the market."
                                            FontSize="12"
                                            Foreground="#68778D"
                                            TextWrapping="Wrap" />
@@ -102,7 +102,7 @@
 
                             <WrapPanel Orientation="Horizontal">
                                 <StackPanel Margin="0,0,16,8" Spacing="6">
-                                    <TextBlock Text="Marché"
+                                    <TextBlock Text="Market"
                                                FontSize="12"
                                                FontWeight="SemiBold"
                                                Foreground="#52627A" />
@@ -111,13 +111,13 @@
                                               SelectionChanged="OnMarketSelectionChanged" />
                                 </StackPanel>
                                 <StackPanel Margin="0,0,16,8" Spacing="6">
-                                    <TextBlock Text="Filtrer les instruments"
+                                    <TextBlock Text="Filter instruments"
                                                FontSize="12"
                                                FontWeight="SemiBold"
                                                Foreground="#52627A" />
                                     <TextBox x:Name="InstrumentSearchInput"
                                              Width="220"
-                                             PlaceholderText="Nom ou symbole"
+                                             PlaceholderText="Name or symbol"
                                              TextChanged="OnInstrumentSearchChanged" />
                                 </StackPanel>
                                 <StackPanel Margin="0,0,16,8" Spacing="6">
@@ -131,23 +131,23 @@
                                               SelectionChanged="OnInstrumentSelectionChanged" />
                                 </StackPanel>
                                 <StackPanel Margin="0,0,16,8" Spacing="6">
-                                    <TextBlock Text="Historique"
+                                    <TextBlock Text="History"
                                                FontSize="12"
                                                FontWeight="SemiBold"
                                                Foreground="#52627A" />
                                     <ComboBox x:Name="RangeSelector"
                                               Width="160"
                                               SelectedIndex="2">
-                                        <ComboBoxItem Content="1 mois" Tag="1mo" />
-                                        <ComboBoxItem Content="3 mois" Tag="3mo" />
-                                        <ComboBoxItem Content="6 mois" Tag="6mo" />
-                                        <ComboBoxItem Content="1 an" Tag="1y" />
+                                        <ComboBoxItem Content="1 month" Tag="1mo" />
+                                        <ComboBoxItem Content="3 months" Tag="3mo" />
+                                        <ComboBoxItem Content="6 months" Tag="6mo" />
+                                        <ComboBoxItem Content="1 year" Tag="1y" />
                                     </ComboBox>
                                 </StackPanel>
                             </WrapPanel>
 
                             <Button x:Name="FetchMarketDataButton"
-                                    Content="Récupérer les cours"
+                                    Content="Fetch prices"
                                     HorizontalAlignment="Left"
                                     Padding="16,9"
                                     Background="#174A7E"
@@ -157,7 +157,7 @@
                                        FontSize="12"
                                        Foreground="#52627A"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="Les cours téléchargés remplacent les valeurs saisies ci-dessous. Les listes de marchés sont embarquées et ne sont pas actualisées automatiquement. Données indicatives, pas un conseil financier."
+                            <TextBlock Text="Downloaded prices replace the values entered below. Market lists are embedded and are not refreshed automatically. Indicative data, not financial advice."
                                        FontSize="11"
                                        Foreground="#68778D"
                                        TextWrapping="Wrap" />
@@ -172,14 +172,14 @@
                             CornerRadius="10"
                             Padding="16">
                         <StackPanel Spacing="8">
-                            <TextBlock Text="Données de la série"
+                            <TextBlock Text="Series Data"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
                             <TabControl x:Name="SeriesTabs" Height="207" SelectedIndex="0" FontSize="11">
                             <TabItem>
                                 <TabItem.Header>
-                                    <TextBlock Text="Saisie de la série" FontSize="11" FontWeight="Bold" TextWrapping="NoWrap" />
+                                    <TextBlock Text="Series Entry" FontSize="11" FontWeight="Bold" TextWrapping="NoWrap" />
                                 </TabItem.Header>
                                 <StackPanel Spacing="8" Margin="6">
                                     <TextBox x:Name="SeriesInput"
@@ -190,7 +190,7 @@
                                              ScrollViewer.VerticalScrollBarVisibility="Auto"
                                              FontSize="14"
                                              Text="120; 135; 128; 145; 160; 155; 175" />
-                                    <TextBlock Text="Séparez les nombres par des points-virgules, des virgules ou des retours à la ligne. Exemple : 120; 135; 128; 145."
+                                    <TextBlock Text="Separate numbers with semicolons, commas, or line breaks. Example: 120; 135; 128; 145."
                                                FontSize="12"
                                                Foreground="#68778D"
                                                TextWrapping="Wrap" />
@@ -198,16 +198,16 @@
                             </TabItem>
                             <TabItem>
                                 <TabItem.Header>
-                                    <TextBlock Text="Série / clôture" FontSize="11" FontWeight="Bold" TextWrapping="NoWrap" />
+                                    <TextBlock Text="Series / Close" FontSize="11" FontWeight="Bold" TextWrapping="NoWrap" />
                                 </TabItem.Header>
                                 <Grid RowDefinitions="Auto,*">
                                     <Grid ColumnDefinitions="0.55*,1.8*,2.5*,1.4*"
                                           Background="#EEF2F6"
                                           Margin="2,0">
                                         <TextBlock Text="ID" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
-                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
-                                        <TextBlock Grid.Column="2" Text="Clôture / valeur" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
-                                        <TextBlock Grid.Column="3" Text="Variation (%)" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
+                                        <TextBlock Grid.Column="1" Text="Date and time" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
+                                        <TextBlock Grid.Column="2" Text="Close / value" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
+                                        <TextBlock Grid.Column="3" Text="Change (%)" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
                                     </Grid>
                                     <ListBox x:Name="SeriesDataList"
                                              Grid.Row="1"
@@ -241,7 +241,7 @@
                                           Background="#EEF2F6"
                                           Margin="2,0">
                                         <TextBlock Text="ID" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
-                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
+                                        <TextBlock Grid.Column="1" Text="Date and time" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
                                         <TextBlock Grid.Column="2" Text="Open" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
                                         <TextBlock Grid.Column="3" Text="High" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
                                         <TextBlock Grid.Column="4" Text="Low" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
@@ -276,13 +276,13 @@
                                           Background="#EEF2F6"
                                           Margin="2,0">
                                         <TextBlock Text="ID" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
-                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
+                                        <TextBlock Grid.Column="1" Text="Date and time" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
                                         <TextBlock Grid.Column="2" Text="Volume" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
-                                        <TextBlock Grid.Column="3" Text="Variation (%)" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
+                                        <TextBlock Grid.Column="3" Text="Change (%)" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
                                     </Grid>
                                     <TextBlock Grid.Row="1"
                                                Margin="6,4"
-                                               Text="Yahoo : volume échangé; CoinGecko : volume agrégé sur 24 h en USD."
+                                               Text="Yahoo: traded volume; CoinGecko: 24-hour aggregated volume in USD."
                                                FontSize="11"
                                                Foreground="#68778D"
                                                TextWrapping="Wrap" />
@@ -320,7 +320,7 @@
                             CornerRadius="12"
                             Padding="16">
                         <StackPanel Spacing="12">
-                            <TextBlock Text="Prévision"
+                            <TextBlock Text="Forecast"
                                        FontSize="18"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
@@ -330,7 +330,7 @@
                             CornerRadius="10"
                             Padding="16">
                         <StackPanel Spacing="8">
-                            <TextBlock Text="Nombre de périodes à prévoir (1 à 24)"
+                            <TextBlock Text="Number of periods to forecast (1 to 24)"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
@@ -339,9 +339,9 @@
                                      HorizontalAlignment="Left"
                                      Text="3" />
                             <CheckBox x:Name="ForecastPercentChangesOption"
-                                      Content="Prévoir les variations de clôture (%) puis reconvertir en cours"
+                                      Content="Forecast closing variations (%) and convert back to prices"
                                       IsChecked="True" />
-                            <TextBlock Text="Utilise les variations entre clôtures successives comme série d’entrée; les résultats sont reconvertis en cours à partir de la dernière clôture. Les cours doivent être positifs."
+                            <TextBlock Text="Uses changes between successive closes as input; results are converted back to prices from the last close. Prices must be positive."
                                        FontSize="11"
                                        Foreground="#68778D"
                                        TextWrapping="Wrap" />
@@ -354,17 +354,17 @@
                             CornerRadius="10"
                             Padding="16">
                         <StackPanel Spacing="10">
-                            <TextBlock Text="Modèles de prévision (sélection multiple)"
+                            <TextBlock Text="Forecast models (multiple selection)"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
                             <StackPanel Spacing="8">
                                 <StackPanel>
                                     <CheckBox x:Name="LinearModelOption"
-                                              Content="Régression linéaire"
+                                              Content="Linear regression"
                                               IsChecked="True" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="Fenêtre (0 = toute la série; défaut : 0)"
+                                        <TextBlock Text="Window (0 = entire series; default: 0)"
                                                    FontSize="11"
                                                    Foreground="#68778D"
                                                    VerticalAlignment="Center" />
@@ -373,9 +373,9 @@
                                 </StackPanel>
                                 <StackPanel>
                                     <CheckBox x:Name="MovingAverageModelOption"
-                                              Content="Moyenne mobile" IsChecked="True" />
+                                              Content="Moving average" IsChecked="True" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="Nombre maximal de cours (défaut : 5)"
+                                        <TextBlock Text="Maximum number of prices (default: 5)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="MovingAveragePeriodInput" Text="5" Width="80" />
@@ -384,7 +384,7 @@
                                 <StackPanel>
                                     <CheckBox x:Name="EmaModelOption" Content="EMA" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="Périodes rapide ; lente (défaut : 12 ; 26)"
+                                        <TextBlock Text="Fast; slow periods (default: 12; 26)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="EmaPeriodsInput" Text="12;26" Width="90" />
@@ -393,7 +393,7 @@
                                 <StackPanel>
                                     <CheckBox x:Name="StochasticModelOption" Content="Stochastic" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="%K ; lissage %K ; lissage %D (défaut : 14 ; 3 ; 3)"
+                                        <TextBlock Text="%K; %K smoothing; %D smoothing (default: 14; 3; 3)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="StochasticPeriodsInput" Text="14;3;3" Width="100" />
@@ -402,7 +402,7 @@
                                 <StackPanel>
                                     <CheckBox x:Name="MacdModelOption" Content="MACD" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="Périodes rapide ; lente ; signal (défaut : 12 ; 26 ; 9)"
+                                        <TextBlock Text="Fast; slow; signal periods (default: 12; 26; 9)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="MacdPeriodsInput" Text="12;26;9" Width="100" />
@@ -411,7 +411,7 @@
                                 <StackPanel>
                                     <CheckBox x:Name="RsiModelOption" Content="RSI" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="Période (défaut : 14)"
+                                        <TextBlock Text="Period (default: 14)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="RsiPeriodInput" Text="14" Width="80" />
@@ -420,7 +420,7 @@
                                 <StackPanel>
                                     <CheckBox x:Name="IchimokuModelOption" Content="Ichimoku" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="Conversion ; base ; Span B (défaut : 9 ; 26 ; 52)"
+                                        <TextBlock Text="Conversion; base; Span B (default: 9; 26; 52)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="IchimokuPeriodsInput" Text="9;26;52" Width="100" />
@@ -429,7 +429,7 @@
                                 <StackPanel>
                                     <CheckBox x:Name="DmiModelOption" Content="DMI" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="Période (défaut : 14)"
+                                        <TextBlock Text="Period (default: 14)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="DmiPeriodInput" Text="14" Width="80" />
@@ -438,7 +438,7 @@
                                 <StackPanel>
                                     <CheckBox x:Name="AdxModelOption" Content="ADX" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="Période (défaut : 14)"
+                                        <TextBlock Text="Period (default: 14)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="AdxPeriodInput" Text="14" Width="80" />
@@ -446,10 +446,10 @@
                                 </StackPanel>
                                 <StackPanel>
                                     <CheckBox x:Name="HoltModelOption"
-                                              Content="Lissage exponentiel (Holt)"
+                                              Content="Exponential smoothing (Holt)"
                                               IsChecked="True" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="Alpha ; bêta (défaut : 0,5 ; 0,3)"
+                                        <TextBlock Text="Alpha; beta (default: 0.5; 0.3)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="HoltSmoothingInput" Text="0.5;0.3" Width="100" />
@@ -460,7 +460,7 @@
                                               Content="ARIMA (1,1,0)"
                                               IsChecked="True" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="Fenêtre d’estimation (0 = toute la série; défaut : 0)"
+                                        <TextBlock Text="Estimation window (0 = entire series; default: 0)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="ArimaWindowInput" Text="0" Width="80" />
@@ -468,9 +468,9 @@
                                 </StackPanel>
                                 <StackPanel>
                                     <CheckBox x:Name="ChronosBoltModelOption"
-                                              Content="Chronos-Bolt-Tiny (ONNX, médiane)" />
+                                              Content="Chronos-Bolt-Tiny (ONNX, median)" />
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,2">
-                                        <TextBlock Text="Taille du contexte, max. 2 048 (défaut : 2 048)"
+                                        <TextBlock Text="Context length, max. 2048 (default: 2048)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="ChronosContextLengthInput" Text="2048" Width="80" />
@@ -478,21 +478,21 @@
                                 </StackPanel>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="Fenêtre d’amplitude des indicateurs techniques (défaut : 14)"
+                                <TextBlock Text="Technical indicator movement window (default: 14)"
                                            FontSize="11"
                                            Foreground="#68778D"
                                            VerticalAlignment="Center" />
                                 <TextBox x:Name="IndicatorMovementWindowInput" Text="14" Width="80" />
                             </StackPanel>
-                            <TextBlock Text="Pour les modèles dont la fenêtre vaut 0, tout l’historique sert au calcul. EMA, MACD, RSI, DMI et ADX exigent au moins autant de cours que leur période la plus longue. Stochastic, Ichimoku, DMI et ADX nécessitent également des données OHLC complètes."
+                            <TextBlock Text="For models with a window of 0, all history is used for the calculation. EMA, MACD, RSI, DMI and ADX require at least as many prices as their longest period. Stochastic, Ichimoku, DMI and ADX also require complete OHLC data."
                                        FontSize="11"
                                        Foreground="#68778D"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="EMA, Stochastic, MACD, RSI, Ichimoku, DMI et ADX produisent des projections directionnelles basées sur le signal et l’amplitude moyenne des 14 derniers mouvements. Stochastic, Ichimoku, DMI et ADX nécessitent des données OHLC récupérées depuis le marché."
+                            <TextBlock Text="EMA, Stochastic, MACD, RSI, Ichimoku, DMI and ADX produce directional projections based on the signal and average amplitude of the last 14 moves. Stochastic, Ichimoku, DMI and ADX require OHLC data retrieved from the market."
                                        FontSize="11"
                                        Foreground="#68778D"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="Chronos-Bolt-Tiny utilise un export ONNX communautaire quantifié (~10 Mo), téléchargé au premier calcul puis gardé en cache local. Seule la médiane (q50) est utilisée. L’export TTM repéré n’indique pas de licence vérifiable; aucun export Chronos-T5 n’a été validé. Moirai est exclu car sa licence est non commerciale."
+                            <TextBlock Text="Chronos-Bolt-Tiny uses a quantized community ONNX export (~10 MB), downloaded on first use and cached locally. Only the median (q50) is used. The identified TTM export does not indicate a verifiable license; no Chronos-T5 export was validated. Moirai is excluded because its license is non-commercial."
                                        FontSize="11"
                                        Foreground="#68778D"
                                        TextWrapping="Wrap" />
@@ -505,12 +505,12 @@
                             CornerRadius="10"
                             Padding="16">
                         <StackPanel Spacing="10">
-                            <TextBlock Text="Calculer les prévisions"
+                            <TextBlock Text="Calculate forecasts"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
                             <Button x:Name="ForecastButton"
-                                    Content="Calculer les prévisions sélectionnées"
+                                    Content="Calculate selected forecasts"
                                     HorizontalAlignment="Left"
                                     Padding="20,10"
                                     Background="#174A7E"
@@ -525,12 +525,12 @@
                             CornerRadius="10"
                             Padding="16">
                         <StackPanel Spacing="8">
-                            <TextBlock Text="Résultat"
+                            <TextBlock Text="Result"
                                        FontSize="16"
                                        FontWeight="SemiBold"
                                        Foreground="#174A7E" />
                             <TextBlock x:Name="ForecastOutput"
-                                       Text="Les prévisions apparaîtront ici."
+                                       Text="Forecasts will appear here."
                                        FontSize="14"
                                        Foreground="#172B4D"
                                        TextWrapping="Wrap" />
@@ -539,7 +539,7 @@
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="Les prévisions sont des estimations, pas des garanties. La moyenne combine les modèles sélectionnés; l’impulsion résume leur variation relative et leur accord."
+                    <TextBlock Text="Forecasts are estimates, not guarantees. The average combines selected models; momentum summarizes their relative change and agreement."
                                FontSize="12"
                                Foreground="#68778D"
                                TextWrapping="Wrap" />
@@ -552,41 +552,41 @@
                             CornerRadius="12"
                             Padding="16">
                         <StackPanel Spacing="12">
-                            <TextBlock Text="Graphiques des cours et des prévisions"
+                            <TextBlock Text="Price and forecast charts"
                                        FontSize="18"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
                             <ComboBox x:Name="PriceChartModeSelector"
                                       IsVisible="False"
                                       SelectedIndex="0">
-                                <ComboBoxItem Content="Série / clôture" Tag="Close" />
+                                <ComboBoxItem Content="Series / close" Tag="Close" />
                             </ComboBox>
                             <TextBlock x:Name="ForecastChartStatus"
                                        FontSize="11"
                                        Foreground="#68778D"
                                        TextWrapping="Wrap" />
-                            <TextBlock Text="Cours, modèles sélectionnés et moyenne"
+                            <TextBlock Text="Prices, selected models, and average"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
                             <lvc:CartesianChart x:Name="PriceForecastChart"
                                                 Height="340"
                                                 LegendPosition="Hidden" />
-                            <TextBlock Text="Force d’impulsion projetée"
+                            <TextBlock Text="Projected momentum strength"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
                             <lvc:CartesianChart x:Name="ImpulseChart"
                                                 Height="220"
                                                 LegendPosition="Hidden" />
-                            <TextBlock Text="Volumes échangés"
+                            <TextBlock Text="Traded volumes"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
                             <lvc:CartesianChart x:Name="VolumeChart"
                                                 Height="220"
                                                 LegendPosition="Hidden" />
-                            <TextBlock Text="Variation des volumes (%)"
+                            <TextBlock Text="Volume change (%)"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />

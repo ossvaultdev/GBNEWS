@@ -13,7 +13,7 @@ namespace LMMarketPulse;
 
 public partial class MainWindow : Window
 {
-    private static readonly CultureInfo FrenchCulture = CultureInfo.GetCultureInfo("fr-FR");
+    private static readonly CultureInfo EnglishCulture = CultureInfo.GetCultureInfo("en-US");
     private readonly YahooFinanceClient _marketDataClient = new();
     private readonly CoinGeckoClient _coinGeckoClient = new();
     private readonly ChronosBoltForecastClient _chronosBoltForecaster = new();
@@ -154,7 +154,7 @@ public partial class MainWindow : Window
             var previousBar = index > 0 ? marketBars[index - 1] : null;
             return new MarketDataRow(
                 index + 1,
-                bar.Timestamp.ToLocalTime().ToString("dd/MM/yyyy HH:mm", FrenchCulture),
+                bar.Timestamp.ToLocalTime().ToString("MM/dd/yyyy HH:mm", EnglishCulture),
                 FormatMarketValue(bar.Open),
                 FormatMarketValue(bar.High),
                 FormatMarketValue(bar.Low),
@@ -170,7 +170,7 @@ public partial class MainWindow : Window
     }
 
     private static string FormatMarketValue(double? value) =>
-        value?.ToString("N2", FrenchCulture) ?? "—";
+        value?.ToString("N2", EnglishCulture) ?? "—";
 
     private static string FormatPercentChange(double? current, double? previous, bool isFirst)
     {
@@ -186,7 +186,7 @@ public partial class MainWindow : Window
 
         var percentChange = CalculatePercentChange(current.Value, previous.Value);
         return double.IsFinite(percentChange)
-            ? $"{percentChange.ToString("+#,##0.00;-#,##0.00;0.00", FrenchCulture)} %"
+            ? $"{percentChange.ToString("+#,##0.00;-#,##0.00;0.00", EnglishCulture)} %"
             : "—";
     }
 
@@ -199,7 +199,7 @@ public partial class MainWindow : Window
         out double value)
     {
         var parsed = usesSemicolonDelimiter
-            ? double.TryParse(token, NumberStyles.Float, FrenchCulture, out value)
+            ? double.TryParse(token, NumberStyles.Float, EnglishCulture, out value)
                 || double.TryParse(token, NumberStyles.Float, CultureInfo.InvariantCulture, out value)
             : double.TryParse(token, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
         return parsed && double.IsFinite(value);
@@ -239,8 +239,8 @@ public partial class MainWindow : Window
         FetchMarketDataButton.IsEnabled = !_isLoadingMarketData
             && InstrumentSelector.SelectedItem is ComboBoxItem;
         MarketDataStatus.Text = instruments.Length == 0
-            ? "Aucun instrument ne correspond à ce filtre."
-            : $"{instruments.Length} instrument(s) disponible(s) dans {_selectedMarket?.Name}.";
+            ? "No instrument matches this filter."
+            : $"{instruments.Length} instrument(s) available in {_selectedMarket?.Name}.";
     }
 
     private async void OnLoadMarketDataClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -252,7 +252,7 @@ public partial class MainWindow : Window
             }
             || RangeSelector.SelectedItem is not ComboBoxItem { Tag: string range })
         {
-            MarketDataStatus.Text = "Sélectionnez un marché, un instrument et une période d’historique.";
+            MarketDataStatus.Text = "Select a market, instrument, and history period.";
             return;
         }
 
@@ -263,7 +263,7 @@ public partial class MainWindow : Window
         InstrumentSearchInput.IsEnabled = false;
         InstrumentSelector.IsEnabled = false;
         RangeSelector.IsEnabled = false;
-        MarketDataStatus.Text = $"Récupération des cours de {instrumentLabel}…";
+        MarketDataStatus.Text = $"Fetching prices for {instrumentLabel}…";
 
         try
         {
@@ -275,7 +275,7 @@ public partial class MainWindow : Window
                     await _coinGeckoClient.GetDailyMarketDataAsync(
                         instrument.ProviderId ?? instrument.Symbol,
                         range),
-                _ => throw new InvalidOperationException("La source de données sélectionnée n’est pas prise en charge.")
+                _ => throw new InvalidOperationException("The selected data source is not supported.")
             };
             var closingPrices = marketBars
                 .Where(bar => bar.Close.HasValue)
@@ -284,7 +284,7 @@ public partial class MainWindow : Window
             if (closingPrices.Length < 2)
             {
                 throw new InvalidOperationException(
-                    "Il faut au moins deux cours de clôture pour effectuer une prévision.");
+                    "At least two closing prices are required for forecasting.");
             }
 
             var marketDataSeriesText = string.Join(
@@ -304,19 +304,19 @@ public partial class MainWindow : Window
             _loadedMarketBars = marketBars;
             UpdateMarketDataTables(marketBars);
             MarketDataStatus.Text =
-                $"{closingPrices.Length} cours de clôture chargés pour {instrumentLabel}, avec les champs OHLC et volumes disponibles.";
+                $"{closingPrices.Length} closing prices loaded for {instrumentLabel}, with OHLC and volume fields available.";
         }
         catch (HttpRequestException exception)
         {
-            MarketDataStatus.Text = $"Impossible de récupérer les cours : {exception.Message}";
+            MarketDataStatus.Text = $"Unable to fetch prices: {exception.Message}";
         }
         catch (TaskCanceledException)
         {
-            MarketDataStatus.Text = "La récupération des cours a expiré. Vérifiez votre connexion puis réessayez.";
+            MarketDataStatus.Text = "The price request timed out. Check your connection and try again.";
         }
         catch (JsonException exception)
         {
-            MarketDataStatus.Text = $"La réponse reçue n’a pas pu être lue : {exception.Message}";
+            MarketDataStatus.Text = $"The response could not be read: {exception.Message}";
         }
         catch (InvalidOperationException exception)
         {
@@ -338,7 +338,7 @@ public partial class MainWindow : Window
         if (!int.TryParse(HorizonInput.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var horizon)
             || horizon is < 1 or > 24)
         {
-            ForecastOutput.Text = "Saisissez un nombre de périodes compris entre 1 et 24.";
+            ForecastOutput.Text = "Enter a number of periods between 1 and 24.";
             return;
         }
 
@@ -354,7 +354,7 @@ public partial class MainWindow : Window
         {
             if (!TryParseSeriesValue(token, usesSemicolonDelimiter, out var value))
             {
-                ForecastOutput.Text = $"Valeur invalide : « {token} ». Utilisez uniquement des nombres finis.";
+                ForecastOutput.Text = $"Invalid value: \"{token}\". Use finite numbers only.";
                 return;
             }
 
@@ -363,7 +363,7 @@ public partial class MainWindow : Window
 
         if (observations.Count < 2)
         {
-            ForecastOutput.Text = "Saisissez au moins deux valeurs pour calculer une tendance.";
+            ForecastOutput.Text = "Enter at least two values to calculate a trend.";
             return;
         }
 
@@ -394,7 +394,7 @@ public partial class MainWindow : Window
             && !useArima
             && !useChronosBolt)
         {
-            ForecastOutput.Text = "Sélectionnez au moins un modèle de prévision.";
+            ForecastOutput.Text = "Select at least one forecast model.";
             return;
         }
 
@@ -402,20 +402,20 @@ public partial class MainWindow : Window
             && _loadedMarketBars is null)
         {
             ForecastOutput.Text =
-                "Stochastic, Ichimoku, DMI et ADX nécessitent les données OHLC. Récupérez d’abord les cours du marché.";
+                "Stochastic, Ichimoku, DMI and ADX require OHLC data. Fetch market prices first.";
             return;
         }
 
         var indicatorMarketBars = _loadedMarketBars ?? Array.Empty<MarketBar>();
         if (!usePercentChanges && observations[^1] == 0)
         {
-            ForecastOutput.Text = "L’impulsion en pourcentage ne peut pas être calculée si la dernière observation est nulle.";
+            ForecastOutput.Text = "Percentage momentum cannot be calculated if the last observation is zero.";
             return;
         }
 
         ForecastButton.IsEnabled = false;
         ForecastChartsSection.IsVisible = false;
-        ForecastOutput.Text = "Calcul des prévisions…";
+        ForecastOutput.Text = "Calculating forecasts…";
 
         try
         {
@@ -427,11 +427,11 @@ public partial class MainWindow : Window
             {
                 var window = ParseIntegerParameters(
                     LinearWindowInput.Text,
-                    "Régression linéaire",
+                    "Linear regression",
                     (0, 100000))[0];
-                ValidateOptionalWindow(window, forecastObservations.Count, 2, "Régression linéaire");
+                ValidateOptionalWindow(window, forecastObservations.Count, 2, "Linear regression");
                 forecasts.Add(new ForecastResult(
-                    $"Régression linéaire (fenêtre {FormatWindow(window)})",
+                    $"Linear regression (window {FormatWindow(window)})",
                     LinearTrendForecaster.Forecast(forecastObservations, horizon, window)));
             }
 
@@ -442,7 +442,7 @@ public partial class MainWindow : Window
                     "Moyenne mobile",
                     (1, 100000))[0];
                 forecasts.Add(new ForecastResult(
-                    $"Moyenne mobile (période max. {period})",
+                    $"Moving average (max period {period})",
                     AdditionalForecastModels.MovingAverage(forecastObservations, horizon, period)));
             }
 
@@ -577,7 +577,7 @@ public partial class MainWindow : Window
                     (0, 1),
                     (0, 1));
                 forecasts.Add(new ForecastResult(
-                    $"Holt (α={parameters[0].ToString("0.##", FrenchCulture)}; β={parameters[1].ToString("0.##", FrenchCulture)})",
+                    $"Holt (α={parameters[0].ToString("0.##", EnglishCulture)}; β={parameters[1].ToString("0.##", EnglishCulture)})",
                     AdditionalForecastModels.Holt(
                         forecastObservations,
                         horizon,
@@ -593,7 +593,7 @@ public partial class MainWindow : Window
                     (0, 100000))[0];
                 ValidateOptionalWindow(estimationWindow, forecastObservations.Count, 3, "ARIMA");
                 forecasts.Add(new ForecastResult(
-                    $"ARIMA (1,1,0; fenêtre {FormatWindow(estimationWindow)})",
+                    $"ARIMA (1,1,0; window {FormatWindow(estimationWindow)})",
                     AdditionalForecastModels.Arima110(forecastObservations, horizon, estimationWindow)));
             }
 
@@ -636,7 +636,7 @@ public partial class MainWindow : Window
             }
 
             lines.Add($"Moyenne simple : {FormatForecastSeries(averageForecasts)}");
-            lines.Add("Force d’impulsion : variation relative moyenne et accord entre modèles");
+            lines.Add("Momentum strength: average relative change and agreement between models");
             var impulseValues = new double[horizon];
             var agreementValues = new double?[horizon];
             double[]? previousModelChanges = null;
@@ -650,7 +650,7 @@ public partial class MainWindow : Window
                 if (changes.Any(change => !double.IsFinite(change)))
                 {
                     throw new InvalidOperationException(
-                        "L’impulsion dépasse la plage numérique prise en charge.");
+                        "Momentum exceeds the supported numeric range.");
                 }
 
                 var periodChanges = period == 0
@@ -673,10 +673,10 @@ public partial class MainWindow : Window
                         ? "baisse"
                         : "neutre";
                 var agreementText = agreement is null
-                    ? "accord non applicable (un seul modèle)"
-                    : $"accord {agreement.Value.ToString("N0", FrenchCulture)} %";
+                    ? "agreement not applicable (single model)"
+                    : $"agreement {agreement.Value.ToString("N0", EnglishCulture)} %";
                 lines.Add(
-                    $"Période +{period + 1} : {averageChange.ToString("+#,##0.00;-#,##0.00;0.00", FrenchCulture)} %; {agreementText} ({direction}).");
+                    $"Period +{period + 1}: {averageChange.ToString("+#,##0.00;-#,##0.00;0.00", EnglishCulture)} %; {agreementText} ({direction}).");
             }
 
             ForecastOutput.Text = string.Join(Environment.NewLine, lines);
@@ -697,11 +697,11 @@ public partial class MainWindow : Window
         }
         catch (HttpRequestException exception)
         {
-            ForecastOutput.Text = $"Impossible de télécharger Chronos-Bolt-Tiny : {exception.Message}";
+            ForecastOutput.Text = $"Unable to download Chronos-Bolt-Tiny: {exception.Message}";
         }
         catch (TaskCanceledException)
         {
-            ForecastOutput.Text = "Le téléchargement de Chronos-Bolt-Tiny a expiré. Vérifiez votre connexion puis réessayez.";
+            ForecastOutput.Text = "Chronos-Bolt-Tiny download timed out. Check your connection and try again.";
         }
         catch (InvalidOperationException exception)
         {
@@ -722,7 +722,7 @@ public partial class MainWindow : Window
             : projection.Signal < 0
                 ? "baissier"
                 : "neutre";
-        var strength = Math.Abs(projection.Signal).ToString("P0", FrenchCulture);
+        var strength = Math.Abs(projection.Signal).ToString("P0", EnglishCulture);
         return new ForecastResult(
             $"{name} — signal {direction}, force {strength}",
             projection.Values);
@@ -836,7 +836,7 @@ public partial class MainWindow : Window
     private int ReadIndicatorMovementWindow() =>
         ParseIntegerParameters(
             IndicatorMovementWindowInput.Text,
-            "Fenêtre d’amplitude des indicateurs techniques",
+            "Technical indicator movement window",
             (1, 10000))[0];
 
     private static int[] ParseIntegerParameters(
@@ -850,7 +850,7 @@ public partial class MainWindow : Window
         if (values.Length != ranges.Length)
         {
             throw new InvalidOperationException(
-                $"Paramètres invalides pour {modelName} : saisissez {ranges.Length} valeur(s) entière(s), séparées par des points-virgules.");
+                $"Invalid parameters for {modelName}: enter {ranges.Length} integer value(s) separated by semicolons.");
         }
 
         var parameters = new int[ranges.Length];
@@ -861,7 +861,7 @@ public partial class MainWindow : Window
                 || value > ranges[index].Maximum)
             {
                 throw new InvalidOperationException(
-                    $"Paramètre invalide pour {modelName} : la valeur {index + 1} doit être comprise entre {ranges[index].Minimum} et {ranges[index].Maximum}.");
+                    $"Invalid parameter for {modelName}: value {index + 1} must be between {ranges[index].Minimum} and {ranges[index].Maximum}.");
             }
 
             parameters[index] = value;
@@ -881,7 +881,7 @@ public partial class MainWindow : Window
         if (values.Length != ranges.Length)
         {
             throw new InvalidOperationException(
-                $"Paramètres invalides pour {modelName} : saisissez {ranges.Length} valeur(s) numérique(s), séparées par des points-virgules.");
+                $"Invalid parameters for {modelName}: enter {ranges.Length} numeric value(s) separated by semicolons.");
         }
 
         var parameters = new double[ranges.Length];
@@ -890,7 +890,7 @@ public partial class MainWindow : Window
             var parsed = double.TryParse(
                     values[index],
                     NumberStyles.Float,
-                    FrenchCulture,
+                    EnglishCulture,
                     out var value)
                 || double.TryParse(
                     values[index],
@@ -903,7 +903,7 @@ public partial class MainWindow : Window
                 || value > ranges[index].Maximum)
             {
                 throw new InvalidOperationException(
-                    $"Paramètre invalide pour {modelName} : la valeur {index + 1} doit être comprise entre {ranges[index].Minimum.ToString(CultureInfo.InvariantCulture)} et {ranges[index].Maximum.ToString(CultureInfo.InvariantCulture)}.");
+                    $"Invalid parameter for {modelName}: value {index + 1} must be between {ranges[index].Minimum.ToString(CultureInfo.InvariantCulture)} and {ranges[index].Maximum.ToString(CultureInfo.InvariantCulture)}.");
             }
 
             parameters[index] = value;
@@ -921,7 +921,7 @@ public partial class MainWindow : Window
         if (window != 0 && (window < minimumWindow || window > observationCount))
         {
             throw new InvalidOperationException(
-                $"{modelName} : la fenêtre doit être égale à 0 (tout l’historique) ou comprise entre {minimumWindow} et {observationCount} observations.");
+                $"{modelName}: the window must be 0 (all history) or between {minimumWindow} and {observationCount} observations.");
         }
     }
 
@@ -933,13 +933,13 @@ public partial class MainWindow : Window
         if (closes.Count < 3)
         {
             throw new InvalidOperationException(
-                "Le mode de prévision en pourcentage nécessite au moins trois clôtures pour calculer deux variations.");
+                "Percentage forecast mode requires at least three closes to calculate two changes.");
         }
 
         if (closes.Any(value => value <= 0))
         {
             throw new InvalidOperationException(
-                "Le mode de prévision en pourcentage nécessite des clôtures strictement positives.");
+                "Percentage forecast mode requires strictly positive closing prices.");
         }
 
         var changes = new double[closes.Count - 1];
@@ -949,7 +949,7 @@ public partial class MainWindow : Window
             if (!double.IsFinite(change))
             {
                 throw new InvalidOperationException(
-                    "Le calcul des variations en pourcentage dépasse la plage numérique prise en charge.");
+                    "Percentage change calculation exceeds the supported numeric range.");
             }
 
             changes[index - 1] = change;
@@ -970,7 +970,7 @@ public partial class MainWindow : Window
             if (!double.IsFinite(percentage) || percentage < -100)
             {
                 throw new InvalidOperationException(
-                    "Une variation prévue inférieure à -100 % ne peut pas être convertie en cours.");
+                    "A forecast change below -100% cannot be converted to a price.");
             }
 
             var ratio = 1 + percentage / 100;
@@ -978,7 +978,7 @@ public partial class MainWindow : Window
             if (!double.IsFinite(price))
             {
                 throw new InvalidOperationException(
-                    "La conversion des variations prévues en cours dépasse la plage numérique prise en charge.");
+                    "Conversion of forecast changes to prices exceeds the supported numeric range.");
             }
 
             prices[index] = price;
@@ -992,7 +992,7 @@ public partial class MainWindow : Window
         string.Join(
             " | ",
             values.Select((value, index) =>
-                $"+{index + 1} {value.ToString("N2", FrenchCulture)}"));
+                $"+{index + 1} {value.ToString("N2", EnglishCulture)}"));
 
     private static double CalculateMean(IReadOnlyList<double> values)
     {
@@ -1005,7 +1005,7 @@ public partial class MainWindow : Window
         var mean = values.Average(value => value / scale) * scale;
         if (!double.IsFinite(mean))
         {
-            throw new InvalidOperationException("La moyenne dépasse la plage numérique prise en charge.");
+            throw new InvalidOperationException("The average exceeds the supported numeric range.");
         }
 
         return mean;
