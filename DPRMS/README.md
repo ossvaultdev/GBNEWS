@@ -15,7 +15,7 @@ transformer et d’exporter les résultats.
 
 ## Technologies
 
-- C# et .NET 10
+- C# et .NET 11
 - ASP.NET Core Razor Pages et ASP.NET Core Identity
 - Entity Framework Core et SQLite
 - HTML et CSS
@@ -31,7 +31,7 @@ transformer et d’exporter les résultats.
 
 ## Prérequis
 
-- SDK .NET 10.
+- SDK .NET 11.
 - Connexion Internet pour envoyer des requêtes aux API externes.
 - Sous Windows, runtime Microsoft Visual C++ Redistributable 2015–2022 pour
   l’architecture utilisée : [x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)
