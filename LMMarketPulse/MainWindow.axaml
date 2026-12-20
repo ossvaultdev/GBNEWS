@@ -556,11 +556,25 @@
                                        FontSize="18"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
-                            <ComboBox x:Name="PriceChartModeSelector"
-                                      IsVisible="False"
-                                      SelectedIndex="0">
-                                <ComboBoxItem Content="Series / close" Tag="Close" />
-                            </ComboBox>
+                            <ListBox x:Name="PriceChartModeSelector"
+                                     SelectionMode="Single"
+                                     SelectedIndex="0"
+                                     SelectionChanged="OnPriceChartModeChanged">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBoxItem Tag="Close">
+                                    <TextBlock Text="Line" FontWeight="Bold" />
+                                </ListBoxItem>
+                                <ListBoxItem Tag="Bars">
+                                    <TextBlock Text="OHLC" FontWeight="Bold" />
+                                </ListBoxItem>
+                                <ListBoxItem Tag="Candles">
+                                    <TextBlock Text="Candlestick" FontWeight="Bold" />
+                                </ListBoxItem>
+                            </ListBox>
                             <TextBlock x:Name="ForecastChartStatus"
                                        FontSize="11"
                                        Foreground="#68778D"
@@ -569,9 +583,31 @@
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
-                            <lvc:CartesianChart x:Name="PriceForecastChart"
-                                                Height="340"
-                                                LegendPosition="Hidden" />
+                            <Grid Height="340">
+                                <lvc:CartesianChart x:Name="PriceForecastChart"
+                                                    LegendPosition="Hidden"
+                                                    AnimationsSpeed="0"
+                                                    TooltipTextSize="12"
+                                                    PointerEntered="OnPriceForecastChartPointerEntered"
+                                                    PointerMoved="OnPriceForecastChartPointerMoved"
+                                                    PointerExited="OnPriceForecastChartPointerExited" />
+                                <Border x:Name="PriceCrosshairLabel"
+                                        IsVisible="False"
+                                        IsHitTestVisible="False"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Top"
+                                        ZIndex="20"
+                                        Background="#F5F7FA"
+                                        BorderBrush="#AAB4C1"
+                                        BorderThickness="0.5"
+                                        CornerRadius="3"
+                                        Padding="4,1">
+                                    <TextBlock x:Name="PriceCrosshairLabelText"
+                                               FontSize="9"
+                                               FontWeight="Normal"
+                                               Foreground="#172B4D" />
+                                </Border>
+                            </Grid>
                             <TextBlock Text="Projected momentum strength"
                                        FontSize="14"
                                        FontWeight="SemiBold"
