@@ -4,6 +4,9 @@ This repository contains three .NET 10 applications: DPRMS, a web application
 for data management, and LM Market Pulse and OmniAI Studio, two desktop
 applications.
 
+This repository is developed within the framework of a four-month internship
+toward becoming a software engineer specializing in AI.
+
 ## DPRMS
 
 DPRMS is an ASP.NET Core Razor Pages application for acquiring data from APIs,
