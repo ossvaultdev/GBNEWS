@@ -25,15 +25,6 @@ public enum PriceChartMode
 
 public static class ForecastChartPresenter
 {
-    private static readonly SKColor[] ProjectionColors =
-    [
-        new(84, 105, 129),
-        new(34, 139, 102),
-        new(123, 92, 176),
-        new(176, 76, 76),
-        new(42, 137, 164)
-    ];
-
     public static void Render(
         ForecastChartData data,
         PriceChartMode mode,
@@ -47,9 +38,6 @@ public static class ForecastChartPresenter
         var usableBars = data.MarketBars.Count == data.Closes.Count
             && data.MarketBars.All(bar =>
                 bar.Open.HasValue && bar.High.HasValue && bar.Low.HasValue && bar.Close.HasValue);
-        var effectiveMode = mode == PriceChartMode.Close || !usableBars
-            ? PriceChartMode.Close
-            : mode;
         var statusMessages = new List<string>();
         if (mode != PriceChartMode.Close && !usableBars)
         {
@@ -65,104 +53,75 @@ public static class ForecastChartPresenter
 
         status.Text = string.Join(Environment.NewLine, statusMessages);
 
-        var labels = CreateLabels(data.Closes.Count, data.AverageForecast.Count, data.MarketBars);
+        var labels = CreateLabels(data.Closes.Count, data.Impulse.Count, data.MarketBars);
         var priceSeries = new List<ISeries>();
-        if (effectiveMode == PriceChartMode.Close)
+        var actual = data.Closes.Select(value => (double?)value)
+            .Concat(Enumerable.Repeat<double?>(null, data.Impulse.Count))
+            .ToArray();
+        priceSeries.Add(new LineSeries<double?>
         {
-            var actual = data.Closes.Select(value => (double?)value)
-                .Concat(Enumerable.Repeat<double?>(null, data.AverageForecast.Count))
-                .ToArray();
-            priceSeries.Add(new LineSeries<double?>
-            {
-                Name = "Cours / clôture",
-                Values = actual,
-                Stroke = new SolidColorPaint(new SKColor(23, 74, 126), 2),
-                GeometrySize = 0,
-                Fill = null
-            });
-        }
-        else
-        {
-            if (effectiveMode == PriceChartMode.Bars)
-            {
-                priceSeries.Add(CreateOhlcBarSeries(data.MarketBars));
-            }
-            else
-            {
-                var financialPoints = data.MarketBars.Select(bar => new FinancialPointI(
-                    bar.High!.Value,
-                    bar.Open!.Value,
-                    bar.Close!.Value,
-                    bar.Low!.Value)).ToArray();
-                priceSeries.Add(new CandlesticksSeries<FinancialPointI>
-                {
-                    Name = "OHLC - Bougies",
-                    Values = financialPoints,
-                    MaxBarWidth = 18
-                });
-            }
-        }
+            Name = "Cours / clôture",
+            Values = actual,
+            Stroke = new SolidColorPaint(new SKColor(23, 74, 126), 2),
+            GeometrySize = 0,
+            Fill = null
+        });
 
-        for (var index = 0; index < data.Projections.Count; index++)
-        {
-            var projection = data.Projections[index];
-            priceSeries.Add(CreateProjectionSeries(
-                projection.Name,
-                data.Closes.Count,
-                data.Closes[^1],
-                projection.Values,
-                ProjectionColors[index % ProjectionColors.Length],
-                2));
-        }
-
-        priceSeries.Add(CreateProjectionSeries(
-            "Moyenne des prévisions",
+        var projectedPrices = CalculateImpulseProjectedPrices(data.Closes[^1], data.Impulse);
+        priceSeries.Add(CreateColoredProjectionSeries(
+            "Projection positive",
             data.Closes.Count,
             data.Closes[^1],
-            data.AverageForecast,
-            new SKColor(221, 110, 31),
-            3));
+            projectedPrices,
+            data.Impulse,
+            value => value > 0,
+            new SKColor(34, 139, 102)));
+        priceSeries.Add(CreateColoredProjectionSeries(
+            "Projection négative",
+            data.Closes.Count,
+            data.Closes[^1],
+            projectedPrices,
+            data.Impulse,
+            value => value < 0,
+            new SKColor(211, 47, 47)));
+        priceSeries.Add(CreateColoredProjectionSeries(
+            "Projection neutre",
+            data.Closes.Count,
+            data.Closes[^1],
+            projectedPrices,
+            data.Impulse,
+            value => value == 0,
+            new SKColor(83, 145, 190)));
         priceChart.Series = priceSeries;
         priceChart.XAxes = CreateAxes(labels);
 
         var impulseLabels = CreateLabels(data.Closes.Count, data.Impulse.Count, data.MarketBars);
-        var historicalChanges = new double?[impulseLabels.Length];
-        for (var index = 1; index < data.Closes.Count; index++)
-        {
-            var previous = data.Closes[index - 1];
-            var change = previous == 0
-                ? double.NaN
-                : (data.Closes[index] - previous) / Math.Abs(previous) * 100;
-            historicalChanges[index] = double.IsFinite(change) ? change : null;
-        }
-
         var projectedImpulse = Enumerable.Repeat<double?>(null, data.Closes.Count)
             .Concat(data.Impulse.Select(value => (double?)value))
             .ToArray();
-        var projectedAgreement = Enumerable.Repeat<double?>(null, data.Closes.Count)
-            .Concat(data.Agreement)
-            .ToArray();
         impulseChart.Series =
         [
-            new ColumnSeries<double?>
+            new LineSeries<double?>
             {
-                Name = "Variation historique (%)",
-                Values = historicalChanges,
-                Fill = new SolidColorPaint(new SKColor(83, 145, 190)),
-                Stroke = null
-            },
-            new ColumnSeries<double?>
-            {
-                Name = "Impulsion moyenne prévue (%)",
-                Values = projectedImpulse,
-                Fill = new SolidColorPaint(new SKColor(34, 139, 102)),
-                Stroke = null
+                Name = "Force d’impulsion positive",
+                Values = projectedImpulse.Select(value => value > 0 ? value : null).ToArray(),
+                Stroke = new SolidColorPaint(new SKColor(34, 139, 102), 2),
+                GeometrySize = 4,
+                Fill = null
             },
             new LineSeries<double?>
             {
-                Name = "Accord entre modèles (%)",
-                Values = projectedAgreement,
-                Stroke = new SolidColorPaint(new SKColor(123, 92, 176), 2),
+                Name = "Force d’impulsion négative",
+                Values = projectedImpulse.Select(value => value < 0 ? value : null).ToArray(),
+                Stroke = new SolidColorPaint(new SKColor(211, 47, 47), 2),
+                GeometrySize = 4,
+                Fill = null
+            },
+            new LineSeries<double?>
+            {
+                Name = "Force d’impulsion neutre",
+                Values = projectedImpulse.Select(value => value == 0 ? value : null).ToArray(),
+                Stroke = new SolidColorPaint(new SKColor(83, 145, 190), 2),
                 GeometrySize = 4,
                 Fill = null
             }
@@ -206,7 +165,7 @@ public static class ForecastChartPresenter
                 Height = 220,
                 Series = panel.Series,
                 XAxes = CreateAxes(panel.Labels),
-                LegendPosition = LegendPosition.Bottom
+                LegendPosition = LegendPosition.Hidden
             };
             indicatorChartsPanel.Children.Add(new StackPanel
             {
@@ -226,23 +185,59 @@ public static class ForecastChartPresenter
         }
     }
 
-    private static ISeries CreateProjectionSeries(
+    private static IReadOnlyList<double> CalculateImpulseProjectedPrices(
+        double latestClose,
+        IReadOnlyList<double> impulse)
+    {
+        var projectedPrices = new double[impulse.Count];
+        var previousPrice = latestClose;
+        for (var index = 0; index < impulse.Count; index++)
+        {
+            previousPrice *= 1 + impulse[index] / 100;
+            projectedPrices[index] = previousPrice;
+        }
+
+        return projectedPrices;
+    }
+
+    private static ISeries CreateColoredProjectionSeries(
         string name,
         int historyCount,
         double latestClose,
-        IReadOnlyList<double> forecasts,
-        SKColor color,
-        float strokeWidth)
+        IReadOnlyList<double> projectedPrices,
+        IReadOnlyList<double> impulse,
+        Func<double, bool> matches,
+        SKColor color)
     {
         var values = Enumerable.Repeat<double?>(null, historyCount - 1).ToList();
         values.Add(latestClose);
-        values.AddRange(forecasts.Select(value => (double?)value));
+        values.AddRange(Enumerable.Repeat<double?>(null, projectedPrices.Count));
+
+        for (var index = 0; index < projectedPrices.Count; index++)
+        {
+            if (!matches(impulse[index]))
+            {
+                continue;
+            }
+
+            if (index == 0 || !matches(impulse[index - 1]))
+            {
+                values[historyCount - 1] = latestClose;
+            }
+
+            if (index > 0 && !matches(impulse[index - 1]))
+            {
+                values[historyCount + index - 1] = projectedPrices[index - 1];
+            }
+
+            values[historyCount + index] = projectedPrices[index];
+        }
 
         return new LineSeries<double?>
         {
             Name = name,
             Values = values,
-            Stroke = new SolidColorPaint(color, strokeWidth),
+            Stroke = new SolidColorPaint(color, 2),
             GeometrySize = 0,
             Fill = null
         };
