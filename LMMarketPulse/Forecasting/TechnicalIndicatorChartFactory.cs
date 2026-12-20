@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using LiveChartsCore;
+using LiveChartsCore.Drawing;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
 using LMMarketPulse.MarketData;
@@ -170,7 +171,9 @@ public static class TechnicalIndicatorChartFactory
             Name = name,
             Values = values.Select(value => (double?)value).ToArray(),
             Fill = new SolidColorPaint(color),
-            Stroke = null
+            Stroke = null,
+            Padding = 1,
+            MaxBarWidth = 40
         };
 
     private static double[] Ema(IReadOnlyList<double> values, int period)
