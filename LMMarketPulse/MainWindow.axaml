@@ -592,31 +592,39 @@
                                     BorderThickness="2"
                                     CornerRadius="8"
                                     Padding="6">
-                                <Grid Height="328">
-                                    <lvc:CartesianChart x:Name="PriceForecastChart"
-                                                        LegendPosition="Hidden"
-                                                        AnimationsSpeed="0"
-                                                        TooltipTextSize="12"
-                                                        PointerEntered="OnPriceForecastChartPointerEntered"
-                                                        PointerMoved="OnPriceForecastChartPointerMoved"
-                                                        PointerExited="OnPriceForecastChartPointerExited" />
-                                    <Border x:Name="PriceCrosshairLabel"
-                                            IsVisible="False"
-                                            IsHitTestVisible="False"
-                                            HorizontalAlignment="Left"
-                                            VerticalAlignment="Top"
-                                            ZIndex="20"
-                                            Background="#F5F7FA"
-                                            BorderBrush="#AAB4C1"
-                                            BorderThickness="0.5"
-                                            CornerRadius="3"
-                                            Padding="4,1">
-                                        <TextBlock x:Name="PriceCrosshairLabelText"
-                                                   FontSize="9"
-                                                   FontWeight="Normal"
-                                                   Foreground="#172B4D" />
-                                    </Border>
-                                </Grid>
+                                <StackPanel Spacing="4">
+                                    <StackPanel x:Name="MainChartLegend"
+                                                Orientation="Horizontal"
+                                                Spacing="10" />
+                                    <StackPanel x:Name="IchimokuChartLegend"
+                                                Orientation="Horizontal"
+                                                Spacing="10" />
+                                    <Grid Height="304">
+                                        <lvc:CartesianChart x:Name="PriceForecastChart"
+                                                            LegendPosition="Hidden"
+                                                            AnimationsSpeed="0"
+                                                            TooltipTextSize="12"
+                                                            PointerEntered="OnPriceForecastChartPointerEntered"
+                                                            PointerMoved="OnPriceForecastChartPointerMoved"
+                                                            PointerExited="OnPriceForecastChartPointerExited" />
+                                        <Border x:Name="PriceCrosshairLabel"
+                                                IsVisible="False"
+                                                IsHitTestVisible="False"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Top"
+                                                ZIndex="20"
+                                                Background="#F5F7FA"
+                                                BorderBrush="#AAB4C1"
+                                                BorderThickness="0.5"
+                                                CornerRadius="3"
+                                                Padding="4,1">
+                                            <TextBlock x:Name="PriceCrosshairLabelText"
+                                                       FontSize="9"
+                                                       FontWeight="Normal"
+                                                       Foreground="#172B4D" />
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
                             </Border>
                             <TextBlock Text="Traded volumes"
                                        FontSize="14"
