@@ -67,7 +67,9 @@ public static class ForecastChartPresenter
             Fill = null
         });
 
-        var projectedPrices = CalculateImpulseProjectedPrices(data.Closes[^1], data.Impulse);
+        // data.Impulse contains the adjusted period series: period 1 fixed,
+        // and each following period is the difference from the previous period.
+        var projectedPrices = CalculateAdjustedImpulseProjectedPrices(data.Closes[^1], data.Impulse);
         priceSeries.Add(CreateColoredProjectionSeries(
             "Projection positive",
             data.Closes.Count,
@@ -185,7 +187,7 @@ public static class ForecastChartPresenter
         }
     }
 
-    private static IReadOnlyList<double> CalculateImpulseProjectedPrices(
+    private static IReadOnlyList<double> CalculateAdjustedImpulseProjectedPrices(
         double latestClose,
         IReadOnlyList<double> impulse)
     {

@@ -639,6 +639,7 @@ public partial class MainWindow : Window
             lines.Add("Force d’impulsion : variation relative moyenne et accord entre modèles");
             var impulseValues = new double[horizon];
             var agreementValues = new double?[horizon];
+            double[]? previousModelChanges = null;
 
             for (var period = 0; period < horizon; period++)
             {
@@ -652,8 +653,13 @@ public partial class MainWindow : Window
                         "L’impulsion dépasse la plage numérique prise en charge.");
                 }
 
-                var averageChange = CalculateMean(changes);
-                var averageAbsoluteChange = CalculateMean(changes.Select(Math.Abs).ToArray());
+                var periodChanges = period == 0
+                    ? changes
+                    : changes.Select((change, index) => change - previousModelChanges![index]).ToArray();
+                previousModelChanges = changes;
+
+                var averageChange = CalculateMean(periodChanges);
+                var averageAbsoluteChange = CalculateMean(periodChanges.Select(Math.Abs).ToArray());
                 var agreement = forecasts.Count < 2
                     ? (double?)null
                     : averageAbsoluteChange == 0
