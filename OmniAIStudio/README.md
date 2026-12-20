@@ -1,48 +1,48 @@
 # OmniAI Studio
 
-Application de bureau multiplateforme développée en C# avec Avalonia. La
-solution cible .NET 11 et comprend quatre projets applicatifs et un projet de
-tests. Elle utilise CommunityToolkit.Mvvm, Entity Framework Core avec SQLite et
-des clients pour Ollama, ComfyUI et Whisper.net.
+A cross-platform desktop application developed in C# with Avalonia. The
+solution targets .NET 11 and includes four application projects and one test
+project. It uses CommunityToolkit.Mvvm, Entity Framework Core with SQLite, and
+clients for Ollama, ComfyUI, and Whisper.net.
 
-## Lancement
+## Launch
 
-Dans VS Code, lancez la tâche **OmniAI Studio: Run**, ou exécutez depuis la
-racine du dépôt :
+In VS Code, run the **OmniAI Studio: Run** task, or run the following command
+from the repository root:
 
 ```powershell
 dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
 ```
 
-Compiler la solution :
+Build the solution:
 
 ```powershell
 dotnet build OmniAIStudio.slnx
 ```
 
-Exécuter les tests :
+Run the tests:
 
 ```powershell
 dotnet test OmniAIStudio.slnx
 ```
 
-## Projets
+## Projects
 
-- `src/OmniAI.Core` : modèles de domaine, DTO et contrats.
-- `src/OmniAI.Data` : persistance EF Core / SQLite et création des espaces projet.
-- `src/OmniAI.Engines` : téléchargement HTTP reprenable avec vérification SHA-256,
-  clients Ollama et ComfyUI, et transcription avec Whisper.net.
-- `src/OmniAI.Desktop` : interface Avalonia et ViewModels CommunityToolkit.Mvvm.
-- `tests/OmniAI.Data.Tests` : tests de création, d’ouverture et d’import de fichiers.
+- `src/OmniAI.Core`: domain models, DTOs, and contracts.
+- `src/OmniAI.Data`: EF Core/SQLite persistence and project workspace creation.
+- `src/OmniAI.Engines`: resumable HTTP downloads with SHA-256 verification,
+  Ollama and ComfyUI clients, and transcription with Whisper.net.
+- `src/OmniAI.Desktop`: Avalonia interface and CommunityToolkit.Mvvm ViewModels.
+- `tests/OmniAI.Data.Tests`: tests for project creation, opening, and file import.
 
-## Données des projets
+## Project data
 
-Les nouveaux projets sont créés par défaut dans
-`%LOCALAPPDATA%\OmniAI Studio\Projects`. Chaque projet contient une base
-`project.sqlite3` et un datalake organisé ainsi :
+New projects are created by default in
+`%LOCALAPPDATA%\OmniAI Studio\Projects`. Each project contains a
+`project.sqlite3` database and a datalake organized as follows:
 
 ```text
-<projet>/
+<project>/
 ├── project.sqlite3
 └── datalake/
     ├── raw_models/
@@ -57,21 +57,20 @@ Les nouveaux projets sont créés par défaut dans
     └── outputs/
 ```
 
-## Intégrations et limites actuelles
+## Integrations and current limitations
 
-Ollama utilise `http://localhost:11434/` et ComfyUI utilise
-`http://localhost:8188/`. Le chat conserve le contexte de la conversation et
-peut envoyer une image à un modèle de vision Ollama. Ollama peut télécharger
-un modèle à partir de son nom. Les fichiers `.gguf` et `.onnx` peuvent être
-téléchargés par URL; leur SHA-256 peut être vérifié avant leur ajout au datalake.
+Ollama uses `http://localhost:11434/`, and ComfyUI uses
+`http://localhost:8188/`. Chat preserves conversation context and can send an
+image to an Ollama vision model. Ollama can download a model from its name.
+`.gguf` and `.onnx` files can be downloaded by URL; their SHA-256 hashes can be
+verified before they are added to the datalake.
 
-L’onglet Audio utilise Whisper.net sur CPU. Il nécessite un modèle Whisper GGML
-et un fichier audio pris en charge par Whisper.cpp (WAV/PCM recommandé). Sous
-Windows, Whisper CPU nécessite le runtime Microsoft Visual C++ Redistributable
-x64 et un processeur compatible AVX/AVX2. Utilisez un runtime NoAvx sur les
-machines non compatibles.
+The Audio tab uses Whisper.net on the CPU. It requires a Whisper GGML model and
+an audio file supported by Whisper.cpp (WAV/PCM recommended). On Windows,
+Whisper CPU requires the Microsoft Visual C++ Redistributable x64 runtime and
+an AVX/AVX2-compatible processor. Use a NoAvx runtime on incompatible machines.
 
-L’onglet ComfyUI envoie un workflow JSON au point d’accès `/prompt` et affiche
-l’identifiant de tâche. Le suivi de progression et la récupération des images
-générées ne sont pas implémentés. Les contrats d’inférence locale LLamaSharp et
-ONNX sont définis dans Core; leurs adaptateurs ne sont pas encore implémentés.
+The ComfyUI tab sends a JSON workflow to the `/prompt` endpoint and displays
+the task identifier. Progress tracking and retrieval of generated images are
+not implemented. Local LLamaSharp and ONNX inference contracts are defined in
+Core; their adapters have not yet been implemented.
