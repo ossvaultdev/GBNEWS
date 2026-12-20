@@ -200,37 +200,42 @@
                                 <TabItem.Header>
                                     <TextBlock Text="Series / Close" FontSize="11" FontWeight="Bold" TextWrapping="NoWrap" />
                                 </TabItem.Header>
-                                <Grid RowDefinitions="Auto,*">
-                                    <Grid ColumnDefinitions="0.55*,1.8*,2.5*,1.4*"
-                                          Background="#EEF2F6"
-                                          Margin="2,0">
-                                        <TextBlock Text="ID" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
-                                        <TextBlock Grid.Column="1" Text="Date and time" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
-                                        <TextBlock Grid.Column="2" Text="Close / value" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
-                                        <TextBlock Grid.Column="3" Text="Change (%)" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
+                                <Border BorderBrush="#374151"
+                                        BorderThickness="1"
+                                        CornerRadius="4"
+                                        Margin="2">
+                                    <Grid RowDefinitions="Auto,*">
+                                        <Grid ColumnDefinitions="0.55*,1.8*,2.5*,1.4*"
+                                              Background="#EEF2F6"
+                                              Margin="2,0">
+                                            <TextBlock Text="ID" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
+                                            <TextBlock Grid.Column="1" Text="Date and time" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
+                                            <TextBlock Grid.Column="2" Text="Close / value" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
+                                            <TextBlock Grid.Column="3" Text="Change (%)" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
+                                        </Grid>
+                                        <ListBox x:Name="SeriesDataList"
+                                                 Grid.Row="1"
+                                                 Padding="0"
+                                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate x:DataType="local:MarketDataRow">
+                                                    <Grid ColumnDefinitions="0.55*,1.8*,2.5*,1.4*" Margin="2,0">
+                                                        <TextBlock Text="{Binding Id}" FontSize="11" Margin="4,0" Padding="0" />
+                                                        <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" FontSize="11" Margin="4,0" Padding="0" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding CloseText}" FontSize="11" Margin="4,0" Padding="0" />
+                                                        <TextBlock Grid.Column="3"
+                                                                   Text="{Binding CloseChangeText}"
+                                                                   Foreground="{Binding CloseChangeText, Converter={StaticResource ChangeSignBrushConverter}}"
+                                                                   FontSize="11"
+                                                                   Margin="4,0"
+                                                                   Padding="0" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
                                     </Grid>
-                                    <ListBox x:Name="SeriesDataList"
-                                             Grid.Row="1"
-                                             Padding="0"
-                                             ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
-                                        <ListBox.ItemTemplate>
-                                            <DataTemplate x:DataType="local:MarketDataRow">
-                                                <Grid ColumnDefinitions="0.55*,1.8*,2.5*,1.4*" Margin="2,0">
-                                                    <TextBlock Text="{Binding Id}" FontSize="11" Margin="4,0" Padding="0" />
-                                                    <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" FontSize="11" Margin="4,0" Padding="0" />
-                                                    <TextBlock Grid.Column="2" Text="{Binding CloseText}" FontSize="11" Margin="4,0" Padding="0" />
-                                                    <TextBlock Grid.Column="3"
-                                                               Text="{Binding CloseChangeText}"
-                                                               Foreground="{Binding CloseChangeText, Converter={StaticResource ChangeSignBrushConverter}}"
-                                                               FontSize="11"
-                                                               Margin="4,0"
-                                                               Padding="0" />
-                                                </Grid>
-                                            </DataTemplate>
-                                        </ListBox.ItemTemplate>
-                                    </ListBox>
-                                </Grid>
+                                </Border>
                             </TabItem>
                             <TabItem>
                                 <TabItem.Header>
@@ -583,52 +588,75 @@
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
-                            <Grid Height="340">
-                                <lvc:CartesianChart x:Name="PriceForecastChart"
-                                                    LegendPosition="Hidden"
-                                                    AnimationsSpeed="0"
-                                                    TooltipTextSize="12"
-                                                    PointerEntered="OnPriceForecastChartPointerEntered"
-                                                    PointerMoved="OnPriceForecastChartPointerMoved"
-                                                    PointerExited="OnPriceForecastChartPointerExited" />
-                                <Border x:Name="PriceCrosshairLabel"
-                                        IsVisible="False"
-                                        IsHitTestVisible="False"
-                                        HorizontalAlignment="Left"
-                                        VerticalAlignment="Top"
-                                        ZIndex="20"
-                                        Background="#F5F7FA"
-                                        BorderBrush="#AAB4C1"
-                                        BorderThickness="0.5"
-                                        CornerRadius="3"
-                                        Padding="4,1">
-                                    <TextBlock x:Name="PriceCrosshairLabelText"
-                                               FontSize="9"
-                                               FontWeight="Normal"
-                                               Foreground="#172B4D" />
-                                </Border>
-                            </Grid>
+                            <Border BorderBrush="#374151"
+                                    BorderThickness="2"
+                                    CornerRadius="8"
+                                    Padding="6">
+                                <Grid Height="328">
+                                    <lvc:CartesianChart x:Name="PriceForecastChart"
+                                                        LegendPosition="Hidden"
+                                                        AnimationsSpeed="0"
+                                                        TooltipTextSize="12"
+                                                        PointerEntered="OnPriceForecastChartPointerEntered"
+                                                        PointerMoved="OnPriceForecastChartPointerMoved"
+                                                        PointerExited="OnPriceForecastChartPointerExited" />
+                                    <Border x:Name="PriceCrosshairLabel"
+                                            IsVisible="False"
+                                            IsHitTestVisible="False"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Top"
+                                            ZIndex="20"
+                                            Background="#F5F7FA"
+                                            BorderBrush="#AAB4C1"
+                                            BorderThickness="0.5"
+                                            CornerRadius="3"
+                                            Padding="4,1">
+                                        <TextBlock x:Name="PriceCrosshairLabelText"
+                                                   FontSize="9"
+                                                   FontWeight="Normal"
+                                                   Foreground="#172B4D" />
+                                    </Border>
+                                </Grid>
+                            </Border>
                             <TextBlock Text="Projected momentum strength"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
-                            <lvc:CartesianChart x:Name="ImpulseChart"
-                                                Height="220"
-                                                LegendPosition="Hidden" />
+                            <Border BorderBrush="#374151"
+                                    BorderThickness="2"
+                                    CornerRadius="8"
+                                    Padding="6">
+                                <lvc:CartesianChart x:Name="ImpulseChart"
+                                                    Height="208"
+                                                    LegendPosition="Hidden"
+                                                    TooltipTextSize="12" />
+                            </Border>
                             <TextBlock Text="Traded volumes"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
-                            <lvc:CartesianChart x:Name="VolumeChart"
-                                                Height="220"
-                                                LegendPosition="Hidden" />
+                            <Border BorderBrush="#374151"
+                                    BorderThickness="2"
+                                    CornerRadius="8"
+                                    Padding="6">
+                                <lvc:CartesianChart x:Name="VolumeChart"
+                                                    Height="208"
+                                                    LegendPosition="Hidden"
+                                                    TooltipTextSize="12" />
+                            </Border>
                             <TextBlock Text="Volume change (%)"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
-                            <lvc:CartesianChart x:Name="VolumeChangeChart"
-                                                Height="220"
-                                                LegendPosition="Hidden" />
+                            <Border BorderBrush="#374151"
+                                    BorderThickness="2"
+                                    CornerRadius="8"
+                                    Padding="6">
+                                <lvc:CartesianChart x:Name="VolumeChangeChart"
+                                                    Height="208"
+                                                    LegendPosition="Hidden"
+                                                    TooltipTextSize="12" />
+                            </Border>
                             <StackPanel x:Name="IndicatorChartsPanel"
                                         Spacing="12" />
                         </StackPanel>
