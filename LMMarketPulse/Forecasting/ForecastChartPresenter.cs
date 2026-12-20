@@ -110,6 +110,7 @@ public static class ForecastChartPresenter
         priceSeries.Add(CreateCrosshairSeries("Crosshair horizontal"));
         priceChart.Series = priceSeries;
         priceChart.XAxes = CreateAxes(labels);
+        ApplyDarkGrayDrawMargin(priceChart);
 
         var impulseLabels = CreateLabels(data.Closes.Count, data.Impulse.Count, data.MarketBars);
         var projectedImpulse = Enumerable.Repeat<double?>(null, data.Closes.Count)
@@ -143,6 +144,7 @@ public static class ForecastChartPresenter
             }
         ];
         impulseChart.XAxes = CreateAxes(impulseLabels);
+        ApplyDarkGrayDrawMargin(impulseChart);
 
         var volumeLabels = CreateLabels(data.Volume.Count, 0, data.MarketBars);
         volumeChart.Series = data.Volume.Any(value => value.HasValue)
@@ -158,6 +160,7 @@ public static class ForecastChartPresenter
             ]
             : Array.Empty<ISeries>();
         volumeChart.XAxes = CreateAxes(volumeLabels);
+        ApplyDarkGrayDrawMargin(volumeChart);
 
         volumeChangeChart.Series = data.VolumeChange.Any(value => value.HasValue)
             ?
@@ -172,6 +175,7 @@ public static class ForecastChartPresenter
             ]
             : Array.Empty<ISeries>();
         volumeChangeChart.XAxes = CreateAxes(CreateLabels(data.VolumeChange.Count, 0, data.MarketBars));
+        ApplyDarkGrayDrawMargin(volumeChangeChart);
 
         indicatorChartsPanel.Children.Clear();
         foreach (var panel in data.IndicatorPanels)
@@ -184,6 +188,7 @@ public static class ForecastChartPresenter
                 LegendPosition = LegendPosition.Hidden,
                 TooltipTextSize = 12
             };
+            ApplyDarkGrayDrawMargin(chart);
             indicatorChartsPanel.Children.Add(new StackPanel
             {
                 Spacing = 4,
@@ -207,6 +212,15 @@ public static class ForecastChartPresenter
                 }
             });
         }
+    }
+
+    private static void ApplyDarkGrayDrawMargin(CartesianChart chart)
+    {
+        chart.DrawMarginFrame = new DrawMarginFrame
+        {
+            Stroke = new SolidColorPaint(new SKColor(55, 65, 81), 1),
+            Fill = null
+        };
     }
 
     public static double UpdateCrosshair(
