@@ -65,7 +65,7 @@
             <Border MaxWidth="760"
                     Margin="24"
                     Padding="32"
-                    Background="White"
+                    Background="#B8BDC5"
                     BorderBrush="#E1E7EF"
                     BorderThickness="1"
                     CornerRadius="16"
