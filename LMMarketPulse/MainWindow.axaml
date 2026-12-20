@@ -11,7 +11,7 @@
         Height="700"
         MinWidth="640"
         MinHeight="520"
-        Background="#F4F6F8">
+        Background="#34383E">
     <Window.Resources>
         <local:ChangeSignBrushConverter x:Key="ChangeSignBrushConverter" />
     </Window.Resources>
