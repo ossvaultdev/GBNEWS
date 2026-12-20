@@ -181,7 +181,8 @@ public static class ForecastChartPresenter
                 Height = 220,
                 Series = panel.Series,
                 XAxes = CreateAxes(panel.Labels),
-                LegendPosition = LegendPosition.Hidden
+                LegendPosition = LegendPosition.Hidden,
+                TooltipTextSize = 12
             };
             indicatorChartsPanel.Children.Add(new StackPanel
             {
@@ -195,7 +196,14 @@ public static class ForecastChartPresenter
                         FontWeight = FontWeight.SemiBold,
                         Foreground = new SolidColorBrush(Color.Parse("#172B4D"))
                     },
-                    chart
+                    new Border
+                    {
+                        BorderBrush = new SolidColorBrush(Color.Parse("#374151")),
+                        BorderThickness = new Avalonia.Thickness(2),
+                        CornerRadius = new Avalonia.CornerRadius(8),
+                        Padding = new Avalonia.Thickness(6),
+                        Child = chart
+                    }
                 }
             });
         }
