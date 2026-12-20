@@ -33,7 +33,7 @@ public static class ForecastChartPresenter
         CartesianChart priceChart,
         CartesianChart volumeChart,
         CartesianChart volumeChangeChart,
-        StackPanel indicatorChartsPanel,
+        TabControl indicatorChartsPanel,
         TextBlock status)
     {
         var usableBars = data.MarketBars.Count == data.Closes.Count
@@ -148,7 +148,14 @@ public static class ForecastChartPresenter
         volumeChangeChart.YAxes = CreateValueAxes();
         ApplyDarkGrayDrawMargin(volumeChangeChart);
 
-        indicatorChartsPanel.Children.Clear();
+        foreach (var item in indicatorChartsPanel.Items
+                     .OfType<TabItem>()
+                     .Where(item => Equals(item.Tag, "indicator"))
+                     .ToArray())
+        {
+            indicatorChartsPanel.Items.Remove(item);
+        }
+
         foreach (var panel in data.IndicatorPanels)
         {
             var chart = new CartesianChart
@@ -161,26 +168,17 @@ public static class ForecastChartPresenter
                 TooltipTextSize = 12
             };
             ApplyDarkGrayDrawMargin(chart);
-            indicatorChartsPanel.Children.Add(new StackPanel
+            indicatorChartsPanel.Items.Add(new TabItem
             {
-                Spacing = 4,
-                Children =
+                Header = panel.Title,
+                Tag = "indicator",
+                Content = new Border
                 {
-                    new TextBlock
-                    {
-                        Text = panel.Title,
-                        FontSize = 14,
-                        FontWeight = FontWeight.SemiBold,
-                        Foreground = new SolidColorBrush(Color.Parse("#172B4D"))
-                    },
-                    new Border
-                    {
-                        BorderBrush = new SolidColorBrush(Color.Parse("#374151")),
-                        BorderThickness = new Avalonia.Thickness(2),
-                        CornerRadius = new Avalonia.CornerRadius(8),
-                        Padding = new Avalonia.Thickness(6),
-                        Child = chart
-                    }
+                    BorderBrush = new SolidColorBrush(Color.Parse("#374151")),
+                    BorderThickness = new Avalonia.Thickness(2),
+                    CornerRadius = new Avalonia.CornerRadius(8),
+                    Padding = new Avalonia.Thickness(6),
+                    Child = chart
                 }
             });
         }

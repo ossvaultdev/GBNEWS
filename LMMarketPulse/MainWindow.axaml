@@ -626,34 +626,30 @@
                                     </Grid>
                                 </StackPanel>
                             </Border>
-                            <TextBlock Text="Traded volumes"
-                                       FontSize="14"
-                                       FontWeight="SemiBold"
-                                       Foreground="#172B4D" />
-                            <Border BorderBrush="#374151"
-                                    BorderThickness="2"
-                                    CornerRadius="8"
-                                    Padding="6">
-                                <lvc:CartesianChart x:Name="VolumeChart"
-                                                    Height="104"
-                                                    LegendPosition="Hidden"
-                                                    TooltipTextSize="12" />
-                            </Border>
-                            <TextBlock Text="Volume change (%)"
-                                       FontSize="14"
-                                       FontWeight="SemiBold"
-                                       Foreground="#172B4D" />
-                            <Border BorderBrush="#374151"
-                                    BorderThickness="2"
-                                    CornerRadius="8"
-                                    Padding="6">
-                                <lvc:CartesianChart x:Name="VolumeChangeChart"
-                                                    Height="104"
-                                                    LegendPosition="Hidden"
-                                                    TooltipTextSize="12" />
-                            </Border>
-                            <StackPanel x:Name="IndicatorChartsPanel"
-                                        Spacing="12" />
+                            <TabControl x:Name="IndicatorChartsPanel">
+                                <TabItem Header="Traded volumes">
+                                    <Border BorderBrush="#374151"
+                                            BorderThickness="2"
+                                            CornerRadius="8"
+                                            Padding="6">
+                                        <lvc:CartesianChart x:Name="VolumeChart"
+                                                            Height="104"
+                                                            LegendPosition="Hidden"
+                                                            TooltipTextSize="12" />
+                                    </Border>
+                                </TabItem>
+                                <TabItem Header="Volume change (%)">
+                                    <Border BorderBrush="#374151"
+                                            BorderThickness="2"
+                                            CornerRadius="8"
+                                            Padding="6">
+                                        <lvc:CartesianChart x:Name="VolumeChangeChart"
+                                                            Height="104"
+                                                            LegendPosition="Hidden"
+                                                            TooltipTextSize="12" />
+                                    </Border>
+                                </TabItem>
+                            </TabControl>
                         </StackPanel>
                     </Border>
                 </StackPanel>
