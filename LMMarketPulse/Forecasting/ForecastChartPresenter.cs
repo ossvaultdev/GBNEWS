@@ -30,7 +30,6 @@ public static class ForecastChartPresenter
         ForecastChartData data,
         PriceChartMode mode,
         CartesianChart priceChart,
-        CartesianChart impulseChart,
         CartesianChart volumeChart,
         CartesianChart volumeChangeChart,
         StackPanel indicatorChartsPanel,
@@ -110,41 +109,8 @@ public static class ForecastChartPresenter
         priceSeries.Add(CreateCrosshairSeries("Crosshair horizontal"));
         priceChart.Series = priceSeries;
         priceChart.XAxes = CreateAxes(labels);
+        priceChart.YAxes = CreateValueAxes();
         ApplyDarkGrayDrawMargin(priceChart);
-
-        var impulseLabels = CreateLabels(data.Closes.Count, data.Impulse.Count, data.MarketBars);
-        var projectedImpulse = Enumerable.Repeat<double?>(null, data.Closes.Count)
-            .Concat(data.Impulse.Select(value => (double?)value))
-            .ToArray();
-        impulseChart.Series =
-        [
-            new LineSeries<double?>
-            {
-                Name = "Positive momentum",
-                Values = projectedImpulse.Select(value => value > 0 ? value : null).ToArray(),
-                Stroke = new SolidColorPaint(new SKColor(34, 139, 102), 2),
-                GeometrySize = 4,
-                Fill = null
-            },
-            new LineSeries<double?>
-            {
-                Name = "Negative momentum",
-                Values = projectedImpulse.Select(value => value < 0 ? value : null).ToArray(),
-                Stroke = new SolidColorPaint(new SKColor(211, 47, 47), 2),
-                GeometrySize = 4,
-                Fill = null
-            },
-            new LineSeries<double?>
-            {
-                Name = "Neutral momentum",
-                Values = projectedImpulse.Select(value => value == 0 ? value : null).ToArray(),
-                Stroke = new SolidColorPaint(new SKColor(83, 145, 190), 2),
-                GeometrySize = 4,
-                Fill = null
-            }
-        ];
-        impulseChart.XAxes = CreateAxes(impulseLabels);
-        ApplyDarkGrayDrawMargin(impulseChart);
 
         var volumeLabels = CreateLabels(data.Volume.Count, 0, data.MarketBars);
         volumeChart.Series = data.Volume.Any(value => value.HasValue)
@@ -160,6 +126,7 @@ public static class ForecastChartPresenter
             ]
             : Array.Empty<ISeries>();
         volumeChart.XAxes = CreateAxes(volumeLabels);
+        volumeChart.YAxes = CreateValueAxes();
         ApplyDarkGrayDrawMargin(volumeChart);
 
         volumeChangeChart.Series = data.VolumeChange.Any(value => value.HasValue)
@@ -175,6 +142,7 @@ public static class ForecastChartPresenter
             ]
             : Array.Empty<ISeries>();
         volumeChangeChart.XAxes = CreateAxes(CreateLabels(data.VolumeChange.Count, 0, data.MarketBars));
+        volumeChangeChart.YAxes = CreateValueAxes();
         ApplyDarkGrayDrawMargin(volumeChangeChart);
 
         indicatorChartsPanel.Children.Clear();
@@ -182,9 +150,10 @@ public static class ForecastChartPresenter
         {
             var chart = new CartesianChart
             {
-                Height = 220,
+                Height = 110,
                 Series = panel.Series,
                 XAxes = CreateAxes(panel.Labels),
+                YAxes = CreateValueAxes(),
                 LegendPosition = LegendPosition.Hidden,
                 TooltipTextSize = 12
             };
@@ -471,6 +440,14 @@ public static class ForecastChartPresenter
             Labels = labels.ToArray(),
             LabelsRotation = 0,
             TextSize = 10
+        }
+    ];
+
+    private static Axis[] CreateValueAxes() =>
+    [
+        new Axis
+        {
+            TextSize = 8
         }
     ];
 

@@ -140,7 +140,6 @@ public partial class MainWindow : Window
             _forecastChartData,
             mode,
             PriceForecastChart,
-            ImpulseChart,
             VolumeChart,
             VolumeChangeChart,
             IndicatorChartsPanel,
@@ -373,6 +372,7 @@ public partial class MainWindow : Window
 
             _loadedMarketBars = marketBars;
             UpdateMarketDataTables(marketBars);
+            SeriesTabs.SelectedIndex = 1;
             MarketDataStatus.Text =
                 $"{closingPrices.Length} closing prices loaded for {instrumentLabel}, with OHLC and volume fields available.";
         }

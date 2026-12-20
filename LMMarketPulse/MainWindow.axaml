@@ -618,19 +618,6 @@
                                     </Border>
                                 </Grid>
                             </Border>
-                            <TextBlock Text="Projected momentum strength"
-                                       FontSize="14"
-                                       FontWeight="SemiBold"
-                                       Foreground="#172B4D" />
-                            <Border BorderBrush="#374151"
-                                    BorderThickness="2"
-                                    CornerRadius="8"
-                                    Padding="6">
-                                <lvc:CartesianChart x:Name="ImpulseChart"
-                                                    Height="208"
-                                                    LegendPosition="Hidden"
-                                                    TooltipTextSize="12" />
-                            </Border>
                             <TextBlock Text="Traded volumes"
                                        FontSize="14"
                                        FontWeight="SemiBold"
@@ -640,7 +627,7 @@
                                     CornerRadius="8"
                                     Padding="6">
                                 <lvc:CartesianChart x:Name="VolumeChart"
-                                                    Height="208"
+                                                    Height="104"
                                                     LegendPosition="Hidden"
                                                     TooltipTextSize="12" />
                             </Border>
@@ -653,7 +640,7 @@
                                     CornerRadius="8"
                                     Padding="6">
                                 <lvc:CartesianChart x:Name="VolumeChangeChart"
-                                                    Height="208"
+                                                    Height="104"
                                                     LegendPosition="Hidden"
                                                     TooltipTextSize="12" />
                             </Border>
