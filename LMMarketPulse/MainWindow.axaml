@@ -12,6 +12,23 @@
         MinWidth="640"
         MinHeight="520"
         Background="#F4F6F8">
+    <Window.Styles>
+        <Style Selector="ListBox#SeriesDataList ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <Style Selector="ListBox#OhlcDataList ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <Style Selector="ListBox#VolumeDataList ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+    </Window.Styles>
     <Grid RowDefinitions="Auto,*">
         <Border Grid.Row="0" Background="White" Padding="28,18">
             <StackPanel Orientation="Horizontal" Spacing="12">
@@ -151,40 +168,45 @@
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
-                            <TextBox x:Name="SeriesInput"
-                                     Height="94"
-                                     AcceptsReturn="True"
-                                     TextWrapping="Wrap"
-                                     VerticalContentAlignment="Top"
-                                     ScrollViewer.VerticalScrollBarVisibility="Auto"
-                                     FontSize="14"
-                                     Text="120; 135; 128; 145; 160; 155; 175" />
-                            <TextBlock Text="Séparez les nombres par des points-virgules, des virgules ou des retours à la ligne. Exemple : 120; 135; 128; 145."
-                                       FontSize="12"
-                                       Foreground="#68778D"
-                                       TextWrapping="Wrap" />
                             <TabControl Height="310" SelectedIndex="0">
+                            <TabItem Header="Saisie de la série">
+                                <StackPanel Spacing="8" Margin="6">
+                                    <TextBox x:Name="SeriesInput"
+                                             Height="94"
+                                             AcceptsReturn="True"
+                                             TextWrapping="Wrap"
+                                             VerticalContentAlignment="Top"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                             FontSize="14"
+                                             Text="120; 135; 128; 145; 160; 155; 175" />
+                                    <TextBlock Text="Séparez les nombres par des points-virgules, des virgules ou des retours à la ligne. Exemple : 120; 135; 128; 145."
+                                               FontSize="12"
+                                               Foreground="#68778D"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </TabItem>
                             <TabItem Header="Série / clôture">
                                 <Grid RowDefinitions="Auto,*">
-                                    <Grid ColumnDefinitions="55,180,*,24,130"
+                                    <Grid ColumnDefinitions="55,180,*,60,130"
                                           Background="#EEF2F6"
-                                          Margin="6,3">
-                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="0,4" />
-                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="0,4" />
-                                        <TextBlock Grid.Column="2" Text="Clôture / valeur" FontWeight="SemiBold" Margin="0,4" />
-                                        <TextBlock Grid.Column="4" Text="Variation (%)" FontWeight="SemiBold" Margin="0,4" />
+                                          Margin="2,0">
+                                        <TextBlock Text="ID" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
+                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
+                                        <TextBlock Grid.Column="2" Text="Clôture / valeur" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
+                                        <TextBlock Grid.Column="4" Text="Variation (%)" FontWeight="SemiBold" FontSize="11" Margin="8,0,0,0" Padding="0" />
                                     </Grid>
                                     <ListBox x:Name="SeriesDataList"
                                              Grid.Row="1"
+                                             Padding="0"
                                              ScrollViewer.VerticalScrollBarVisibility="Auto"
                                              ScrollViewer.HorizontalScrollBarVisibility="Auto">
                                         <ListBox.ItemTemplate>
                                             <DataTemplate x:DataType="local:MarketDataRow">
-                                                <Grid ColumnDefinitions="55,180,*,24,130" Margin="6,3">
-                                                    <TextBlock Text="{Binding Id}" />
-                                                    <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" />
-                                                    <TextBlock Grid.Column="2" Text="{Binding CloseText}" />
-                                                    <TextBlock Grid.Column="4" Text="{Binding CloseChangeText}" />
+                                                <Grid ColumnDefinitions="55,180,*,60,130" Margin="2,0">
+                                                    <TextBlock Text="{Binding Id}" FontSize="11" Margin="0" Padding="0" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" FontSize="11" Margin="0" Padding="0" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding CloseText}" FontSize="11" Margin="0" Padding="0" />
+                                                    <TextBlock Grid.Column="4" Text="{Binding CloseChangeText}" FontSize="11" Margin="8,0,0,0" Padding="0" />
                                                 </Grid>
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
@@ -195,27 +217,28 @@
                                 <Grid RowDefinitions="Auto,*">
                                     <Grid ColumnDefinitions="55,170,100,100,100,100"
                                           Background="#EEF2F6"
-                                          Margin="6,3">
-                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="0,4" />
-                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="0,4" />
-                                        <TextBlock Grid.Column="2" Text="Open" FontWeight="SemiBold" Margin="0,4" />
-                                        <TextBlock Grid.Column="3" Text="High" FontWeight="SemiBold" Margin="0,4" />
-                                        <TextBlock Grid.Column="4" Text="Low" FontWeight="SemiBold" Margin="0,4" />
-                                        <TextBlock Grid.Column="5" Text="Close" FontWeight="SemiBold" Margin="0,4" />
+                                          Margin="2,0">
+                                        <TextBlock Text="ID" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
+                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
+                                        <TextBlock Grid.Column="2" Text="Open" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
+                                        <TextBlock Grid.Column="3" Text="High" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
+                                        <TextBlock Grid.Column="4" Text="Low" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
+                                        <TextBlock Grid.Column="5" Text="Close" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
                                     </Grid>
                                     <ListBox x:Name="OhlcDataList"
                                              Grid.Row="1"
+                                             Padding="0"
                                              ScrollViewer.VerticalScrollBarVisibility="Auto"
                                              ScrollViewer.HorizontalScrollBarVisibility="Auto">
                                         <ListBox.ItemTemplate>
                                             <DataTemplate x:DataType="local:MarketDataRow">
-                                                <Grid ColumnDefinitions="55,170,100,100,100,100" Margin="6,3">
-                                                    <TextBlock Text="{Binding Id}" />
-                                                    <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" />
-                                                    <TextBlock Grid.Column="2" Text="{Binding OpenText}" />
-                                                    <TextBlock Grid.Column="3" Text="{Binding HighText}" />
-                                                    <TextBlock Grid.Column="4" Text="{Binding LowText}" />
-                                                    <TextBlock Grid.Column="5" Text="{Binding CloseText}" />
+                                                <Grid ColumnDefinitions="55,170,100,100,100,100" Margin="2,0">
+                                                    <TextBlock Text="{Binding Id}" FontSize="11" Margin="0" Padding="0" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" FontSize="11" Margin="0" Padding="0" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding OpenText}" FontSize="11" Margin="0" Padding="0" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding HighText}" FontSize="11" Margin="0" Padding="0" />
+                                                    <TextBlock Grid.Column="4" Text="{Binding LowText}" FontSize="11" Margin="0" Padding="0" />
+                                                    <TextBlock Grid.Column="5" Text="{Binding CloseText}" FontSize="11" Margin="0" Padding="0" />
                                                 </Grid>
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
@@ -224,13 +247,13 @@
                             </TabItem>
                             <TabItem Header="Volumes">
                                 <Grid RowDefinitions="Auto,Auto,*">
-                                    <Grid ColumnDefinitions="55,180,*,24,130"
+                                    <Grid ColumnDefinitions="55,180,*,60,130"
                                           Background="#EEF2F6"
-                                          Margin="6,3">
-                                        <TextBlock Text="ID" FontWeight="SemiBold" Margin="0,4" />
-                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" Margin="0,4" />
-                                        <TextBlock Grid.Column="2" Text="Volume" FontWeight="SemiBold" Margin="0,4" />
-                                        <TextBlock Grid.Column="4" Text="Variation (%)" FontWeight="SemiBold" Margin="0,4" />
+                                          Margin="2,0">
+                                        <TextBlock Text="ID" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
+                                        <TextBlock Grid.Column="1" Text="Date et heure" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
+                                        <TextBlock Grid.Column="2" Text="Volume" FontWeight="SemiBold" FontSize="11" Margin="0" Padding="0" />
+                                        <TextBlock Grid.Column="4" Text="Variation (%)" FontWeight="SemiBold" FontSize="11" Margin="8,0,0,0" Padding="0" />
                                     </Grid>
                                     <TextBlock Grid.Row="1"
                                                Margin="6,4"
@@ -240,15 +263,16 @@
                                                TextWrapping="Wrap" />
                                     <ListBox x:Name="VolumeDataList"
                                              Grid.Row="2"
+                                             Padding="0"
                                              ScrollViewer.VerticalScrollBarVisibility="Auto"
                                              ScrollViewer.HorizontalScrollBarVisibility="Auto">
                                         <ListBox.ItemTemplate>
                                             <DataTemplate x:DataType="local:MarketDataRow">
-                                                <Grid ColumnDefinitions="55,180,*,24,130" Margin="6,3">
-                                                    <TextBlock Text="{Binding Id}" />
-                                                    <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" />
-                                                    <TextBlock Grid.Column="2" Text="{Binding VolumeText}" />
-                                                    <TextBlock Grid.Column="4" Text="{Binding VolumeChangeText}" />
+                                                <Grid ColumnDefinitions="55,180,*,60,130" Margin="2,0">
+                                                    <TextBlock Text="{Binding Id}" FontSize="11" Margin="0" Padding="0" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" FontSize="11" Margin="0" Padding="0" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding VolumeText}" FontSize="11" Margin="0" Padding="0" />
+                                                    <TextBlock Grid.Column="4" Text="{Binding VolumeChangeText}" FontSize="11" Margin="8,0,0,0" Padding="0" />
                                                 </Grid>
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
