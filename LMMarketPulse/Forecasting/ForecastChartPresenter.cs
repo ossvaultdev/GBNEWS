@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -77,6 +78,8 @@ public static class ForecastChartPresenter
         {
             priceSeries.AddRange(CreateCandlestickSeries(data.MarketBars));
         }
+
+        AddParallelMainChartIndicators(priceSeries, data);
 
         // data.Impulse contains the adjusted period series: period 1 fixed,
         // and each following period is the difference from the previous period.
@@ -188,6 +191,161 @@ public static class ForecastChartPresenter
         chart.DrawMarginFrame = new DrawMarginFrame
         {
             Stroke = new SolidColorPaint(new SKColor(55, 65, 81), 1),
+            Fill = null
+        };
+    }
+
+    private static void AddParallelMainChartIndicators(
+        ICollection<ISeries> priceSeries,
+        ForecastChartData data)
+    {
+        foreach (var projection in data.Projections)
+        {
+            if (projection.Name.StartsWith("Moving average", StringComparison.OrdinalIgnoreCase))
+            {
+                var match = Regex.Match(projection.Name, @"\bperiod\s+(\d+)\)");
+                if (match.Success && int.TryParse(match.Groups[1].Value, out var period))
+                {
+                    priceSeries.Add(CreateHistoricalLineSeries(
+                        $"Moving average ({period})",
+                        CalculateMovingAverage(data.Closes, period),
+                        new SKColor(123, 92, 176)));
+                }
+            }
+            else if (projection.Name.StartsWith("EMA", StringComparison.OrdinalIgnoreCase))
+            {
+                var match = Regex.Match(projection.Name, @"\((\d+)/(\d+)\)");
+                if (match.Success
+                    && int.TryParse(match.Groups[1].Value, out var fast)
+                    && int.TryParse(match.Groups[2].Value, out var slow))
+                {
+                    priceSeries.Add(CreateHistoricalLineSeries(
+                        $"EMA rapide ({fast})",
+                        CalculateEma(data.Closes, fast),
+                        new SKColor(23, 74, 126)));
+                    priceSeries.Add(CreateHistoricalLineSeries(
+                        $"EMA lente ({slow})",
+                        CalculateEma(data.Closes, slow),
+                        new SKColor(221, 110, 31)));
+                }
+            }
+            else if (projection.Name.StartsWith("Ichimoku", StringComparison.OrdinalIgnoreCase))
+            {
+                var match = Regex.Match(projection.Name, @"\((\d+)/(\d+)/(\d+)\)");
+                if (match.Success
+                    && int.TryParse(match.Groups[1].Value, out var conversion)
+                    && int.TryParse(match.Groups[2].Value, out var basePeriod)
+                    && int.TryParse(match.Groups[3].Value, out var spanB))
+                {
+                    var (conversionLine, baseLine, spanALine, spanBLine) =
+                        CalculateIchimoku(data.MarketBars, data.Closes, conversion, basePeriod, spanB);
+                    priceSeries.Add(CreateHistoricalLineSeries("Ichimoku conversion", conversionLine, new SKColor(23, 74, 126)));
+                    priceSeries.Add(CreateHistoricalLineSeries("Ichimoku base", baseLine, new SKColor(221, 110, 31)));
+                    priceSeries.Add(CreateHistoricalLineSeries("Ichimoku span A", spanALine, new SKColor(34, 139, 102)));
+                    priceSeries.Add(CreateHistoricalLineSeries("Ichimoku span B", spanBLine, new SKColor(176, 76, 76)));
+                }
+            }
+        }
+    }
+
+    private static IReadOnlyList<double?> CalculateMovingAverage(
+        IReadOnlyList<double> values,
+        int period)
+    {
+        var result = new double?[values.Count];
+        var window = Math.Min(period, values.Count);
+        for (var index = 0; index < values.Count; index++)
+        {
+            var start = Math.Max(0, index - window + 1);
+            result[index] = values.Skip(start).Take(index - start + 1).Average();
+        }
+
+        return result;
+    }
+
+    private static IReadOnlyList<double?> CalculateEma(
+        IReadOnlyList<double> values,
+        int period)
+    {
+        var result = new double?[values.Count];
+        if (values.Count == 0)
+        {
+            return result;
+        }
+
+        var ema = values[0];
+        var multiplier = 2d / (period + 1d);
+        for (var index = 0; index < values.Count; index++)
+        {
+            ema = index == 0 ? values[0] : (values[index] - ema) * multiplier + ema;
+            result[index] = ema;
+        }
+
+        return result;
+    }
+
+    private static (
+        IReadOnlyList<double?> Conversion,
+        IReadOnlyList<double?> Base,
+        IReadOnlyList<double?> SpanA,
+        IReadOnlyList<double?> SpanB)
+        CalculateIchimoku(
+            IReadOnlyList<MarketBar> bars,
+            IReadOnlyList<double> closes,
+            int conversionPeriod,
+            int basePeriod,
+            int spanBPeriod)
+    {
+        var count = bars.Count > 0 ? bars.Count : closes.Count;
+        var highs = Enumerable.Range(0, count)
+            .Select(index => bars.Count == count && bars[index].High.HasValue
+                ? bars[index].High!.Value
+                : closes[index])
+            .ToArray();
+        var lows = Enumerable.Range(0, count)
+            .Select(index => bars.Count == count && bars[index].Low.HasValue
+                ? bars[index].Low!.Value
+                : closes[index])
+            .ToArray();
+
+        double?[] midpoint(int period)
+        {
+            var result = new double?[count];
+            for (var index = 0; index < count; index++)
+            {
+                var start = Math.Max(0, index - period + 1);
+                result[index] = (highs.Skip(start).Take(index - start + 1).Max()
+                    + lows.Skip(start).Take(index - start + 1).Min()) / 2d;
+            }
+
+            return result;
+        }
+
+        var conversion = midpoint(conversionPeriod);
+        var baseLine = midpoint(basePeriod);
+        var spanA = new double?[count];
+        var spanB = midpoint(spanBPeriod);
+        for (var index = 0; index < count; index++)
+        {
+            spanA[index] = conversion[index].HasValue && baseLine[index].HasValue
+                ? (conversion[index]!.Value + baseLine[index]!.Value) / 2d
+                : null;
+        }
+
+        return (conversion, baseLine, spanA, spanB);
+    }
+
+    private static ISeries CreateHistoricalLineSeries(
+        string name,
+        IReadOnlyList<double?> values,
+        SKColor color)
+    {
+        return new LineSeries<double?>
+        {
+            Name = name,
+            Values = values.ToArray(),
+            Stroke = new SolidColorPaint(color, 1),
+            GeometrySize = 0,
             Fill = null
         };
     }

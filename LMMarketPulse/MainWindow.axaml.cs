@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Media;
 using LMMarketPulse.Forecasting;
 using LMMarketPulse.MarketData;
 
@@ -144,7 +145,79 @@ public partial class MainWindow : Window
             VolumeChangeChart,
             IndicatorChartsPanel,
             ForecastChartStatus);
+        UpdateMainChartLegend();
         ForecastChartsSection.IsVisible = true;
+    }
+
+    private void UpdateMainChartLegend()
+    {
+        MainChartLegend.Children.Clear();
+        IchimokuChartLegend.Children.Clear();
+
+        if (MovingAverageModelOption.IsChecked == true)
+        {
+            var period = ParseIntegerParameters(
+                MovingAveragePeriodInput.Text,
+                "Moyenne mobile",
+                (1, 100000))[0];
+            AddMainChartLegendItem($"Moving average ({period})", "#7B5CB0");
+        }
+
+        if (EmaModelOption.IsChecked == true)
+        {
+            var parameters = ParseIntegerParameters(
+                EmaPeriodsInput.Text,
+                "EMA",
+                (2, 10000),
+                (2, 10000));
+            AddMainChartLegendItem($"EMA rapide ({parameters[0]})", "#174A7E");
+            AddMainChartLegendItem($"EMA lente ({parameters[1]})", "#DD6E1F");
+        }
+
+        if (IchimokuModelOption.IsChecked == true)
+        {
+            var parameters = ParseIntegerParameters(
+                IchimokuPeriodsInput.Text,
+                "Ichimoku",
+                (1, 10000),
+                (1, 10000),
+                (1, 10000));
+            AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku conversion", "#174A7E");
+            AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku base", "#DD6E1F");
+            AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku span A", "#228B66");
+            AddMainChartLegendItem(IchimokuChartLegend, $"Ichimoku span B ({parameters[2]})", "#B04C4C");
+        }
+    }
+
+    private void AddMainChartLegendItem(string name, string colorHex)
+    {
+        AddMainChartLegendItem(MainChartLegend, name, colorHex);
+    }
+
+    private static void AddMainChartLegendItem(StackPanel legend, string name, string colorHex)
+    {
+        legend.Children.Add(new StackPanel
+        {
+            Orientation = Avalonia.Layout.Orientation.Horizontal,
+            Spacing = 4,
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+            Children =
+            {
+                new Border
+                {
+                    Width = 14,
+                    Height = 3,
+                    VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+                    Background = SolidColorBrush.Parse(colorHex)
+                },
+                new TextBlock
+                {
+                    Text = name,
+                    FontSize = 10,
+                    Foreground = new SolidColorBrush(Color.Parse("#172B4D"))
+                }
+            }
+        });
     }
 
     private void OnMarketSelectionChanged(object? sender, SelectionChangedEventArgs e)
