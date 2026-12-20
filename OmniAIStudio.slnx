@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/DPRMS/">
+    <Project Path="DPRMS/GBNews_PRJ1.csproj" />
+  </Folder>
   <Folder Name="/OmniAIStudio/" />
   <Folder Name="/OmniAIStudio/src/">
     <Project Path="OmniAIStudio/src/OmniAI.Core/OmniAI.Core.csproj" />
