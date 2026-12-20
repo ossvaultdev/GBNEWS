@@ -125,7 +125,9 @@ public static class ForecastChartPresenter
                     Name = "Volume",
                     Values = data.Volume.ToArray(),
                     Fill = new SolidColorPaint(new SKColor(83, 145, 190)),
-                    Stroke = null
+                    Stroke = null,
+                    Padding = 1,
+                    MaxBarWidth = 40
                 }
             ]
             : Array.Empty<ISeries>();
@@ -142,7 +144,9 @@ public static class ForecastChartPresenter
                     Name = "Volume change (%)",
                     Values = data.VolumeChange.ToArray(),
                     Fill = new SolidColorPaint(new SKColor(109, 124, 145)),
-                    Stroke = null
+                    Stroke = null,
+                    Padding = 1,
+                    MaxBarWidth = 40
                 }
             ]
             : Array.Empty<ISeries>();
