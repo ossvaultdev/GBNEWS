@@ -114,6 +114,7 @@ public static class ForecastChartPresenter
         priceChart.XAxes = CreateAxes(labels);
         priceChart.YAxes = CreateValueAxes();
         ApplyDarkGrayDrawMargin(priceChart);
+        ApplyTransparentTooltip(priceChart);
 
         var volumeLabels = CreateLabels(data.Volume.Count, 0, data.MarketBars);
         volumeChart.Series = data.Volume.Any(value => value.HasValue)
@@ -131,6 +132,7 @@ public static class ForecastChartPresenter
         volumeChart.XAxes = CreateAxes(volumeLabels);
         volumeChart.YAxes = CreateValueAxes();
         ApplyDarkGrayDrawMargin(volumeChart);
+        ApplyTransparentTooltip(volumeChart);
 
         volumeChangeChart.Series = data.VolumeChange.Any(value => value.HasValue)
             ?
@@ -147,6 +149,7 @@ public static class ForecastChartPresenter
         volumeChangeChart.XAxes = CreateAxes(CreateLabels(data.VolumeChange.Count, 0, data.MarketBars));
         volumeChangeChart.YAxes = CreateValueAxes();
         ApplyDarkGrayDrawMargin(volumeChangeChart);
+        ApplyTransparentTooltip(volumeChangeChart);
 
         foreach (var item in indicatorChartsPanel.Items
                      .OfType<TabItem>()
@@ -168,6 +171,7 @@ public static class ForecastChartPresenter
                 TooltipTextSize = 12
             };
             ApplyDarkGrayDrawMargin(chart);
+            ApplyTransparentTooltip(chart);
             indicatorChartsPanel.Items.Add(new TabItem
             {
                 Header = panel.Title,
@@ -191,6 +195,12 @@ public static class ForecastChartPresenter
             Stroke = new SolidColorPaint(new SKColor(55, 65, 81), 1),
             Fill = null
         };
+    }
+
+    private static void ApplyTransparentTooltip(CartesianChart chart)
+    {
+        chart.TooltipBackgroundPaint =
+            new SolidColorPaint(new SKColor(255, 255, 255, 128));
     }
 
     private static void AddParallelMainChartIndicators(
