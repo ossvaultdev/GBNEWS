@@ -5,7 +5,9 @@ using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using LMMarketPulse.Forecasting;
 using LMMarketPulse.MarketData;
 
@@ -47,6 +49,74 @@ public partial class MainWindow : Window
         RenderForecastCharts();
     }
 
+    private void OnPriceForecastChartPointerEntered(object? sender, PointerEventArgs e)
+    {
+        if (_forecastChartData is null)
+        {
+            return;
+        }
+
+        var position = e.GetPosition(PriceForecastChart);
+        var selectedPrice = ForecastChartPresenter.UpdateCrosshair(
+            PriceForecastChart,
+            _forecastChartData,
+            position.X,
+            position.Y);
+        UpdatePriceCrosshairLabel(position.X, position.Y, selectedPrice);
+    }
+
+    private void OnPriceForecastChartPointerMoved(object? sender, PointerEventArgs e)
+    {
+        if (_forecastChartData is null)
+        {
+            return;
+        }
+
+        var position = e.GetPosition(PriceForecastChart);
+        var selectedPrice = ForecastChartPresenter.UpdateCrosshair(
+            PriceForecastChart,
+            _forecastChartData,
+            position.X,
+            position.Y);
+        UpdatePriceCrosshairLabel(position.X, position.Y, selectedPrice);
+    }
+
+    private void OnPriceForecastChartPointerExited(object? sender, PointerEventArgs e)
+    {
+        ForecastChartPresenter.ClearCrosshair(PriceForecastChart);
+        PriceCrosshairLabel.IsVisible = false;
+    }
+
+    private void UpdatePriceCrosshairLabel(double pointerX, double pointerY, double selectedPrice)
+    {
+        if (!double.IsFinite(selectedPrice))
+        {
+            PriceCrosshairLabel.IsVisible = false;
+            return;
+        }
+
+        PriceCrosshairLabelText.Text = $"Price: {selectedPrice.ToString("N2", EnglishCulture)}";
+        PriceCrosshairLabel.IsVisible = true;
+
+        var labelWidth = PriceCrosshairLabel.Bounds.Width;
+        var labelHeight = PriceCrosshairLabel.Bounds.Height;
+        var left = pointerX + 8;
+        if (left + labelWidth > PriceForecastChart.Bounds.Width)
+        {
+            left = pointerX - labelWidth - 8;
+        }
+
+        var top = pointerY - labelHeight - 8;
+        if (top < 0)
+        {
+            top = pointerY + 8;
+        }
+
+        left = Math.Max(0, left);
+        top = Math.Max(0, top);
+        PriceCrosshairLabel.Margin = new Thickness(left, top, 0, 0);
+    }
+
     private void ClearForecastCharts()
     {
         _forecastChartData = null;
@@ -60,7 +130,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        var mode = (PriceChartModeSelector.SelectedItem as ComboBoxItem)?.Tag?.ToString() switch
+        var mode = (PriceChartModeSelector.SelectedItem as ListBoxItem)?.Tag?.ToString() switch
         {
             "Candles" => PriceChartMode.Candles,
             "Bars" => PriceChartMode.Bars,
