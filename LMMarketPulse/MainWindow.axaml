@@ -12,6 +12,9 @@
         MinWidth="640"
         MinHeight="520"
         Background="#F4F6F8">
+    <Window.Resources>
+        <local:ChangeSignBrushConverter x:Key="ChangeSignBrushConverter" />
+    </Window.Resources>
     <Window.Styles>
         <Style Selector="ListBox#SeriesDataList ListBoxItem">
             <Setter Property="Padding" Value="0" />
@@ -217,7 +220,12 @@
                                                     <TextBlock Text="{Binding Id}" FontSize="11" Margin="4,0" Padding="0" />
                                                     <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" FontSize="11" Margin="4,0" Padding="0" />
                                                     <TextBlock Grid.Column="2" Text="{Binding CloseText}" FontSize="11" Margin="4,0" Padding="0" />
-                                                    <TextBlock Grid.Column="3" Text="{Binding CloseChangeText}" FontSize="11" Margin="4,0" Padding="0" />
+                                                    <TextBlock Grid.Column="3"
+                                                               Text="{Binding CloseChangeText}"
+                                                               Foreground="{Binding CloseChangeText, Converter={StaticResource ChangeSignBrushConverter}}"
+                                                               FontSize="11"
+                                                               Margin="4,0"
+                                                               Padding="0" />
                                                 </Grid>
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
@@ -289,7 +297,12 @@
                                                     <TextBlock Text="{Binding Id}" FontSize="11" Margin="4,0" Padding="0" />
                                                     <TextBlock Grid.Column="1" Text="{Binding DateTimeText}" FontSize="11" Margin="4,0" Padding="0" />
                                                     <TextBlock Grid.Column="2" Text="{Binding VolumeText}" FontSize="11" Margin="4,0" Padding="0" />
-                                                    <TextBlock Grid.Column="3" Text="{Binding VolumeChangeText}" FontSize="11" Margin="4,0" Padding="0" />
+                                                    <TextBlock Grid.Column="3"
+                                                               Text="{Binding VolumeChangeText}"
+                                                               Foreground="{Binding VolumeChangeText, Converter={StaticResource ChangeSignBrushConverter}}"
+                                                               FontSize="11"
+                                                               Margin="4,0"
+                                                               Padding="0" />
                                                 </Grid>
                                             </DataTemplate>
                                         </ListBox.ItemTemplate>
