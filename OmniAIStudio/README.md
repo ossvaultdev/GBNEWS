@@ -1,7 +1,7 @@
 # OmniAI Studio
 
 Application de bureau multiplateforme développée en C# avec Avalonia. La
-solution cible .NET 10 et comprend quatre projets applicatifs et un projet de
+solution cible .NET 11 et comprend quatre projets applicatifs et un projet de
 tests. Elle utilise CommunityToolkit.Mvvm, Entity Framework Core avec SQLite et
 des clients pour Ollama, ComfyUI et Whisper.net.
 

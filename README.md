@@ -1,6 +1,6 @@
 # GBNEWS
 
-This repository contains three .NET 10 applications: DPRMS, a web application
+This repository contains three .NET 11 applications: DPRMS, a web application
 for data management, and LM Market Pulse and OmniAI Studio, two desktop
 applications.
 
