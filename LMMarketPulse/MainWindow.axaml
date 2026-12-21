@@ -730,11 +730,10 @@
 
         <Grid x:Name="NewsWorkspace"
               Grid.Row="1"
-              ColumnDefinitions="Auto,*"
+              ColumnDefinitions="886,*"
               IsVisible="False"
               Background="#F3F5F8">
             <Border Grid.Column="0"
-                    Width="650"
                     Margin="0,12,12,12"
                     Background="White"
                     BorderBrush="#CBD5E1"
@@ -754,7 +753,7 @@
                         <ComboBox x:Name="NewsPeriodSelector"
                                   Grid.Column="0"
                                   Width="90"
-                                  SelectedIndex="0"
+                                  SelectedIndex="2"
                                   VerticalAlignment="Center">
                             <ComboBoxItem Tag="1m">1 month</ComboBoxItem>
                             <ComboBoxItem Tag="3m">3 months</ComboBoxItem>
@@ -843,6 +842,7 @@
                 </Grid>
             </Border>
             <Border Grid.Column="1"
+                    HorizontalAlignment="Stretch"
                     Margin="0,12,12,12"
                     Background="White"
                     BorderBrush="#CBD5E1"
@@ -906,7 +906,7 @@
                                            VerticalAlignment="Center" />
                                 <ComboBox x:Name="NewsMovingAverageSelector"
                                           Width="90"
-                                          Margin="0,7.5,0,0"
+                                          Margin="0,5.6,0,0"
                                           SelectedIndex="3"
                                           SelectionChanged="OnNewsMovingAverageChanged">
                                     <ComboBoxItem Content="Off" Tag="0" />
@@ -917,6 +917,12 @@
                                     <ComboBoxItem Content="100" Tag="100" />
                                     <ComboBoxItem Content="200" Tag="200" />
                                 </ComboBox>
+                                <CheckBox x:Name="GlobalNewsPointsOption"
+                                          Content="Global News"
+                                          IsChecked="True"
+                                          VerticalAlignment="Center"
+                                          Margin="4,5.6,0,0"
+                                          Click="OnGlobalNewsPointsChanged" />
                             </StackPanel>
                         </StackPanel>
 
@@ -954,13 +960,13 @@
                                    FontSize="11"
                                    Foreground="#68778D"
                                    TextWrapping="Wrap" />
-                        <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                                       VerticalScrollBarVisibility="Disabled"
-                                      Height="220">
-                            <Grid Width="880"
+                                      Height="360">
+                            <Grid HorizontalAlignment="Stretch"
                                   RowDefinitions="Auto,*">
                                 <Grid Grid.Row="0"
-                                      ColumnDefinitions="120,140,140,240,220"
+                                      ColumnDefinitions="1*,1.17*,1.17*,2*,1.83*"
                                       Background="#E8EDF4">
                                     <TextBlock Grid.Column="0" Text="Date &amp; time" FontWeight="SemiBold" Padding="8,6" />
                                     <TextBlock Grid.Column="1" Text="Source" FontWeight="SemiBold" Padding="8,6" />
@@ -971,10 +977,11 @@
                                 <ListBox x:Name="NewsInstrumentNewsList"
                                          Grid.Row="1"
                                          BorderBrush="#CBD5E1"
-                                         BorderThickness="1">
+                                         BorderThickness="1"
+                                         HorizontalAlignment="Stretch">
                                     <ListBox.ItemTemplate>
                                         <DataTemplate x:DataType="local:FinancialNewsItem">
-                                            <Grid ColumnDefinitions="120,140,140,240,220">
+                                            <Grid ColumnDefinitions="1*,1.17*,1.17*,2*,1.83*">
                                                 <TextBlock Grid.Column="0" Text="{Binding PublishedText}" TextWrapping="Wrap" Padding="8,6" />
                                                 <TextBlock Grid.Column="1" Text="{Binding Source}" TextWrapping="Wrap" Padding="8,6" />
                                                 <TextBlock Grid.Column="2" Text="{Binding Underlying}" TextWrapping="Wrap" Padding="8,6" />
