@@ -456,6 +456,7 @@ public partial class MainWindow : Window
             SeriesTabs.SelectedIndex = 1;
             MarketDataStatus.Text =
                 $"{closingPrices.Length} closing prices loaded for {instrumentLabel}, with OHLC and volume fields available.";
+            await CalculateSelectedForecastsAsync();
         }
         catch (HttpRequestException exception)
         {
@@ -535,6 +536,50 @@ public partial class MainWindow : Window
 
         closeButton.Click += (_, _) => informationWindow.Close();
         informationWindow.Show(this);
+    }
+
+    private void OnForecastResultClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var closeButton = new Button
+        {
+            Content = "Close",
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
+            Padding = new Thickness(16, 8)
+        };
+
+        var resultWindow = new Window
+        {
+            Title = "Forecast result",
+            Width = 620,
+            Height = 420,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Content = new Border
+            {
+                Padding = new Thickness(20),
+                Child = new ScrollViewer
+                {
+                    Content = new StackPanel
+                    {
+                        Spacing = 12,
+                        Children =
+                        {
+                            new ScrollViewer
+                            {
+                                Content = new TextBlock
+                                {
+                                    Text = ForecastOutput.Text,
+                                    TextWrapping = Avalonia.Media.TextWrapping.Wrap
+                                }
+                            },
+                            closeButton
+                        }
+                    }
+                }
+            }
+        };
+
+        closeButton.Click += (_, _) => resultWindow.Close();
+        resultWindow.Show(this);
     }
 
     private async Task CalculateSelectedForecastsAsync()
