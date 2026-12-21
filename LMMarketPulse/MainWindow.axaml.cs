@@ -30,6 +30,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        Loaded += OnLoaded;
         SeriesInput.TextChanged += OnSeriesInputChanged;
 
         foreach (var market in MarketInstrumentCatalog.All)
@@ -43,6 +44,13 @@ public partial class MainWindow : Window
 
         MarketSelector.SelectedIndex = 0;
         UpdateManualSeriesTable();
+    }
+
+    private async void OnLoaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        Loaded -= OnLoaded;
+        ForecastChartsSection.IsVisible = true;
+        await CalculateSelectedForecastsAsync();
     }
 
     private void OnPriceChartModeChanged(object? sender, SelectionChangedEventArgs e)
@@ -477,6 +485,11 @@ public partial class MainWindow : Window
     }
 
     private async void OnForecastClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        await CalculateSelectedForecastsAsync();
+    }
+
+    private async Task CalculateSelectedForecastsAsync()
     {
         if (!int.TryParse(HorizonInput.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var horizon)
             || horizon is < 1 or > 24)
