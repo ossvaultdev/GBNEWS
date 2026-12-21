@@ -185,6 +185,7 @@
                     <Grid Grid.Row="1"
                           Grid.Column="2"
                           ColumnDefinitions="*"
+                          HorizontalAlignment="Stretch"
                           VerticalAlignment="Stretch">
                     <Border Grid.Column="0"
                             Background="#F8FAFC"
@@ -192,13 +193,18 @@
                             BorderThickness="1"
                             CornerRadius="10"
                             Padding="12"
+                            HorizontalAlignment="Stretch"
                             VerticalAlignment="Stretch">
                         <StackPanel Spacing="8">
                             <TextBlock Text="Series Data"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
-                            <TabControl x:Name="SeriesTabs" Height="264" SelectedIndex="0" FontSize="11">
+                            <TabControl x:Name="SeriesTabs"
+                                        Height="264"
+                                        HorizontalAlignment="Stretch"
+                                        SelectedIndex="0"
+                                        FontSize="11">
                             <TabItem>
                                 <TabItem.Header>
                                     <TextBlock Text="Series Entry" FontSize="11" FontWeight="Bold" TextWrapping="NoWrap" />
@@ -206,6 +212,7 @@
                                 <StackPanel Spacing="8" Margin="6">
                                     <TextBox x:Name="SeriesInput"
                                              Height="208"
+                                             HorizontalAlignment="Stretch"
                                              AcceptsReturn="True"
                                              TextWrapping="Wrap"
                                              VerticalContentAlignment="Top"
@@ -565,6 +572,12 @@
                                        Height="0" />
                         </StackPanel>
                     </Border>
+                    <TextBlock Margin="8,12,8,0"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="#52627A"
+                               TextWrapping="Wrap"
+                               Text="LM Market Pulse combines historical market data, statistical forecasting models and technical indicators to help explore possible future price trends. Forecasts are estimates for analysis and should not be considered investment advice or guaranteed outcomes." />
                         </StackPanel>
                     </Border>
 
