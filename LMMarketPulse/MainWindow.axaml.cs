@@ -390,7 +390,7 @@ public partial class MainWindow : Window
             && InstrumentSelector.SelectedItem is ComboBoxItem;
         MarketDataStatus.Text = instruments.Length == 0
             ? "No instrument matches this filter."
-            : $"{instruments.Length} instrument(s) available in {_selectedMarket?.Name}.";
+            : string.Empty;
     }
 
     private async void OnLoadMarketDataClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -487,6 +487,54 @@ public partial class MainWindow : Window
     private async void OnForecastClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         await CalculateSelectedForecastsAsync();
+    }
+
+    private void OnForecastInfoClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var closeButton = new Button
+        {
+            Content = "Close",
+            HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
+            Padding = new Thickness(16, 8)
+        };
+
+        var informationWindow = new Window
+        {
+            Title = "Forecast model information",
+            Width = 620,
+            Height = 320,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Content = new Border
+            {
+                Padding = new Thickness(20),
+                Child = new StackPanel
+                {
+                    Spacing = 12,
+                    Children =
+                    {
+                        new TextBlock
+                        {
+                            Text = "For models with a window of 0, all history is used for the calculation. EMA, MACD, RSI, DMI and ADX require at least as many prices as their longest period. Stochastic, Ichimoku, DMI and ADX also require complete OHLC data.",
+                            TextWrapping = Avalonia.Media.TextWrapping.Wrap
+                        },
+                        new TextBlock
+                        {
+                            Text = "EMA, Stochastic, MACD, RSI, Ichimoku, DMI and ADX produce directional projections based on the signal and average amplitude of the last 14 moves. Stochastic, Ichimoku, DMI and ADX require OHLC data retrieved from the market.",
+                            TextWrapping = Avalonia.Media.TextWrapping.Wrap
+                        },
+                        new TextBlock
+                        {
+                            Text = "Chronos-Bolt-Tiny uses a quantized community ONNX export (~10 MB), downloaded on first use and cached locally. Only the median (q50) is used. The identified TTM export does not indicate a verifiable license; no Chronos-T5 export was validated. Moirai is excluded because its license is non-commercial.",
+                            TextWrapping = Avalonia.Media.TextWrapping.Wrap
+                        },
+                        closeButton
+                    }
+                }
+            }
+        };
+
+        closeButton.Click += (_, _) => informationWindow.Close();
+        informationWindow.Show(this);
     }
 
     private async Task CalculateSelectedForecastsAsync()
