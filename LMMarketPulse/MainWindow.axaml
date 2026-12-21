@@ -553,7 +553,7 @@
                                        Foreground="#172B4D" />
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <Button x:Name="ForecastButton"
-                                        Content="Calculate selected forecasts"
+                                        Content="Calculate forecasts"
                                         Padding="20,10"
                                         Background="#174A7E"
                                         Foreground="White"
@@ -567,25 +567,20 @@
                                         VerticalContentAlignment="Center"
                                         ToolTip.Tip="Forecast model information"
                                         Click="OnForecastInfoClick" />
+                                <Button x:Name="ForecastResultButton"
+                                        Content="RESULT"
+                                        Width="82"
+                                        Height="34"
+                                        FontWeight="Bold"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center"
+                                        ToolTip.Tip="Forecast result"
+                                        Click="OnForecastResultClick" />
                             </StackPanel>
-                        </StackPanel>
-                    </Border>
-
-                    <Border Background="#EEF5FB"
-                            BorderBrush="#BFD4E8"
-                            BorderThickness="1"
-                            CornerRadius="10"
-                            Padding="8">
-                        <StackPanel Spacing="0">
-                            <TextBlock Text="Result"
-                                       FontSize="16"
-                                       FontWeight="SemiBold"
-                                       Foreground="#174A7E" />
                             <TextBlock x:Name="ForecastOutput"
                                        Text="Forecasts will appear here."
-                                       FontSize="14"
-                                       Foreground="#172B4D"
-                                       TextWrapping="Wrap" />
+                                       IsVisible="False"
+                                       Height="0" />
                         </StackPanel>
                     </Border>
                         </StackPanel>
