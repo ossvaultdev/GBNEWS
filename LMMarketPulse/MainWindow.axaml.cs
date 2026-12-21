@@ -54,6 +54,23 @@ public partial class MainWindow : Window
         await CalculateSelectedForecastsAsync();
     }
 
+    private void OnPriceHeaderButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        PriceWorkspace.IsVisible = true;
+        NewsWorkspace.IsVisible = false;
+    }
+
+    private void OnNewsHeaderButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        PriceWorkspace.IsVisible = false;
+        NewsWorkspace.IsVisible = true;
+    }
+
+    private void OnExitHeaderButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        Close();
+    }
+
     private void OnPriceChartModeChanged(object? sender, SelectionChangedEventArgs e)
     {
         RenderForecastCharts();
