@@ -214,6 +214,11 @@ public partial class MainWindow : Window
         RenderNewsInstrumentCharts();
     }
 
+    private void OnInstrumentNewsPointsChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        RenderNewsInstrumentCharts();
+    }
+
     private void RenderNewsInstrumentCharts()
     {
         if (_newsInstrumentBars.Count == 0)
@@ -289,16 +294,21 @@ public partial class MainWindow : Window
                 "Global News",
                 new SKColor(145, 145, 145),
                 new SKColor(55, 55, 55),
-                7);
+                7,
+                false);
         }
-        AddNewsMarkerSeries(
-            series,
-            bars,
-            instrumentNewsByIndex,
-            "Instrument news",
-            new SKColor(220, 38, 38),
-            new SKColor(255, 255, 255),
-            10);
+        if (InstrumentNewsPointsOption.IsChecked == true)
+        {
+            AddNewsMarkerSeries(
+                series,
+                bars,
+                instrumentNewsByIndex,
+                "Instrument news",
+                new SKColor(220, 38, 38),
+                new SKColor(255, 255, 255),
+                10,
+                true);
+        }
 
         NewsInstrumentPriceChart.Series = series;
     }
@@ -310,7 +320,8 @@ public partial class MainWindow : Window
         string name,
         SKColor fill,
         SKColor stroke,
-        double geometrySize)
+        double geometrySize,
+        bool spreadPoints)
     {
         if (newsByIndex.Count == 0)
         {
@@ -318,7 +329,24 @@ public partial class MainWindow : Window
         }
 
         var newsPoints = newsByIndex
-            .Select(marker => new ObservablePoint(marker.Key, bars[marker.Key].Close!.Value))
+            .SelectMany(marker =>
+            {
+                if (!spreadPoints || marker.Value.Count == 1)
+                {
+                    return
+                    [
+                        new ObservablePoint(marker.Key, bars[marker.Key].Close!.Value)
+                    ];
+                }
+
+                var count = marker.Value.Count;
+                return Enumerable.Range(0, count)
+                    .Select(index =>
+                    {
+                        var offset = (index / (double)(count - 1) - 0.5) * 0.8;
+                        return new ObservablePoint(marker.Key + offset, bars[marker.Key].Close!.Value);
+                    });
+            })
             .ToArray();
         series.Add(new ScatterSeries<ObservablePoint>
         {
@@ -1936,6 +1964,8 @@ public sealed class FinancialNewsItem
 
     public DateTimeOffset Published { get; }
     public string PublishedText => Published.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+    public string PublishedDateText => Published.ToLocalTime().ToString("yyyy-MM-dd");
+    public string PublishedTimeText => Published.ToLocalTime().ToString("HH:mm");
     public string Source { get; }
     public string Underlying { get; set; }
     public string Headline { get; }

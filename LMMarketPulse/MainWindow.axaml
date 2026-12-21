@@ -31,6 +31,12 @@
             <Setter Property="Margin" Value="0" />
             <Setter Property="MinHeight" Value="0" />
         </Style>
+        <Style Selector="ListBox#NewsInstrumentNewsList ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
         <Style Selector="TabControl#SeriesTabs TabItem">
             <Setter Property="FontSize" Value="11" />
         </Style>
@@ -923,6 +929,12 @@
                                           VerticalAlignment="Center"
                                           Margin="4,5.6,0,0"
                                           Click="OnGlobalNewsPointsChanged" />
+                                <CheckBox x:Name="InstrumentNewsPointsOption"
+                                          Content="Instrument news"
+                                          IsChecked="True"
+                                          VerticalAlignment="Center"
+                                          Margin="4,5.6,0,0"
+                                          Click="OnInstrumentNewsPointsChanged" />
                             </StackPanel>
                         </StackPanel>
 
@@ -982,7 +994,10 @@
                                     <ListBox.ItemTemplate>
                                         <DataTemplate x:DataType="local:FinancialNewsItem">
                                             <Grid ColumnDefinitions="1*,1.17*,1.17*,2*,1.83*">
-                                                <TextBlock Grid.Column="0" Text="{Binding PublishedText}" TextWrapping="Wrap" Padding="8,6" />
+                                                <StackPanel Grid.Column="0" Margin="8,6">
+                                                    <TextBlock Text="{Binding PublishedDateText}" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding PublishedTimeText}" TextWrapping="Wrap" />
+                                                </StackPanel>
                                                 <TextBlock Grid.Column="1" Text="{Binding Source}" TextWrapping="Wrap" Padding="8,6" />
                                                 <TextBlock Grid.Column="2" Text="{Binding Underlying}" TextWrapping="Wrap" Padding="8,6" />
                                                 <TextBlock Grid.Column="3" Text="{Binding Headline}" TextWrapping="Wrap" Padding="8,6" />
