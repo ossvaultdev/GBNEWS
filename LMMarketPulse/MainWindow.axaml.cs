@@ -5,6 +5,9 @@ using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
+using System.Collections.ObjectModel;
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -21,6 +24,8 @@ public partial class MainWindow : Window
     private readonly YahooFinanceClient _marketDataClient = new();
     private readonly CoinGeckoClient _coinGeckoClient = new();
     private readonly ChronosBoltForecastClient _chronosBoltForecaster = new();
+    private readonly HttpClient _newsHttpClient = new();
+    private readonly ObservableCollection<FinancialNewsItem> _newsItems = new();
     private MarketIndex? _selectedMarket;
     private bool _isLoadingMarketData;
     private bool _isUpdatingSeriesInput;
@@ -45,6 +50,7 @@ public partial class MainWindow : Window
 
         MarketSelector.SelectedIndex = 0;
         UpdateManualSeriesTable();
+        NewsList.ItemsSource = _newsItems;
     }
 
     private async void OnLoaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -64,6 +70,148 @@ public partial class MainWindow : Window
     {
         PriceWorkspace.IsVisible = false;
         NewsWorkspace.IsVisible = true;
+    }
+
+    private async void OnRefreshNewsClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        if (sender is Button refreshButton)
+        {
+            refreshButton.IsEnabled = false;
+        }
+
+        try
+        {
+            var periodItem = NewsPeriodSelector.SelectedItem as ComboBoxItem;
+            var period = periodItem?.Tag?.ToString() ?? "1m";
+            var end = DateTimeOffset.UtcNow;
+            var start = period switch
+            {
+                "3m" => end.AddMonths(-3),
+                "6m" => end.AddMonths(-6),
+                "1y" => end.AddYears(-1),
+                _ => end.AddMonths(-1)
+            };
+            var query = Uri.EscapeDataString(
+                $"global financial markets economy stocks after:{start:yyyy-MM-dd} before:{end:yyyy-MM-dd}");
+            var url = $"https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en";
+
+            if (!_newsHttpClient.DefaultRequestHeaders.UserAgent.Any())
+            {
+                _newsHttpClient.DefaultRequestHeaders.UserAgent.ParseAdd("LMMarketPulse/1.0");
+            }
+
+            NewsStatus.Text = "Downloading from Google News RSS...";
+            using var response = await _newsHttpClient.GetAsync(url);
+            response.EnsureSuccessStatusCode();
+            await using var stream = await response.Content.ReadAsStreamAsync();
+            var document = await XDocument.LoadAsync(stream, LoadOptions.None, default);
+
+            var items = document
+                .Descendants("item")
+                .Select(ParseNewsItem)
+                .Where(item => item.Published >= start)
+                .OrderByDescending(item => item.Published)
+                .Take(100)
+                .ToList();
+
+            _newsItems.Clear();
+            foreach (var item in items)
+            {
+                _newsItems.Add(item);
+            }
+            NewsStatus.Text = $"Source: Google News RSS — {_newsItems.Count} news";
+        }
+        catch (Exception exception)
+        {
+            _newsItems.Clear();
+            _newsItems.Add(new FinancialNewsItem(
+                DateTimeOffset.Now,
+                "—",
+                "—",
+                $"Unable to refresh global financial news: {exception.Message}"));
+            NewsStatus.Text = "Source unavailable";
+        }
+        finally
+        {
+            if (sender is Button refreshButtonToRestore)
+            {
+                refreshButtonToRestore.IsEnabled = true;
+            }
+        }
+    }
+
+    private static FinancialNewsItem ParseNewsItem(XElement item)
+    {
+        var publishedText = item.Element("pubDate")?.Value?.Trim();
+        var published = DateTimeOffset.TryParse(
+            publishedText,
+            CultureInfo.InvariantCulture,
+            DateTimeStyles.AllowWhiteSpaces | DateTimeStyles.AssumeUniversal,
+            out var parsedPublished)
+            ? parsedPublished.ToUniversalTime()
+            : DateTimeOffset.UtcNow;
+
+        var rawHeadline = item.Element("title")?.Value?.Trim() ?? "Untitled news";
+        var headline = Regex.Replace(rawHeadline, @"\s-\s[^-]+$", string.Empty).Trim();
+        if (string.IsNullOrWhiteSpace(headline))
+        {
+            headline = rawHeadline;
+        }
+
+        var description = item.Element("description")?.Value ?? string.Empty;
+        var underlying = ExtractUnderlyings($"{headline} {description}");
+        var source = item.Element("source")?.Value?.Trim();
+        if (string.IsNullOrWhiteSpace(source))
+        {
+            source = "—";
+        }
+
+        return new FinancialNewsItem(published, source, underlying, headline);
+    }
+
+    private static string ExtractUnderlyings(string text)
+    {
+        var underlyings = new List<string>();
+        var knownUnderlyings = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["S&P 500"] = "S&P 500",
+            ["NASDAQ"] = "NASDAQ",
+            ["Dow Jones"] = "Dow Jones",
+            ["EUR/USD"] = "EUR/USD",
+            ["USD/EUR"] = "USD/EUR",
+            ["Bitcoin"] = "Bitcoin",
+            ["BTC"] = "BTC",
+            ["Gold"] = "Gold",
+            ["Crude Oil"] = "Crude Oil",
+            ["Apple"] = "AAPL",
+            ["Microsoft"] = "MSFT",
+            ["Tesla"] = "TSLA",
+            ["Nvidia"] = "NVDA",
+            ["Amazon"] = "AMZN",
+            ["Meta"] = "META",
+            ["Alphabet"] = "GOOGL",
+            ["JPMorgan"] = "JPM"
+        };
+
+        foreach (var known in knownUnderlyings)
+        {
+            if (text.Contains(known.Key, StringComparison.OrdinalIgnoreCase) &&
+                !underlyings.Contains(known.Value, StringComparer.OrdinalIgnoreCase))
+            {
+                underlyings.Add(known.Value);
+            }
+        }
+
+        foreach (Match match in Regex.Matches(text, @"(?:\$)([A-Z]{1,5})\b"))
+        {
+            var ticker = match.Groups[1].Value;
+            if (!underlyings.Contains(ticker, StringComparer.OrdinalIgnoreCase))
+            {
+                underlyings.Add(ticker);
+            }
+        }
+
+        return underlyings.Count == 0 ? "—" : string.Join(", ", underlyings);
     }
 
     private void OnExitHeaderButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -1364,4 +1512,21 @@ public partial class MainWindow : Window
 
     private sealed record ForecastResult(string Name, IReadOnlyList<double> Values);
 
+}
+
+public sealed class FinancialNewsItem
+{
+    public FinancialNewsItem(DateTimeOffset published, string source, string underlying, string headline)
+    {
+        Published = published;
+        Source = source;
+        Underlying = underlying;
+        Headline = headline;
+    }
+
+    public DateTimeOffset Published { get; }
+    public string PublishedText => Published.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+    public string Source { get; }
+    public string Underlying { get; }
+    public string Headline { get; }
 }
