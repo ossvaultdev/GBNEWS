@@ -334,7 +334,7 @@
                     <Border Grid.Row="1"
                             Grid.RowSpan="3"
                             Grid.Column="0"
-                            VerticalAlignment="Top"
+                            VerticalAlignment="Stretch"
                             Background="#F1F5F9"
                             BorderBrush="#CBD5E1"
                             BorderThickness="1"
