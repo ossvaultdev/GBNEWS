@@ -46,12 +46,6 @@ public static class ForecastChartPresenter
                 "OHLC views require downloaded history with complete Open, High, Low and Close values; showing the close series.");
         }
 
-        if (!data.Volume.Any(value => value.HasValue))
-        {
-            statusMessages.Add(
-                "Volume and volume change are available after market data has been downloaded.");
-        }
-
         status.Text = string.Join(Environment.NewLine, statusMessages);
 
         var labels = CreateLabels(data.Closes.Count, data.Impulse.Count, data.MarketBars);
