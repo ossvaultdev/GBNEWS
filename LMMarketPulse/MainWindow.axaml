@@ -730,7 +730,109 @@
 
         <Grid x:Name="NewsWorkspace"
               Grid.Row="1"
+              ColumnDefinitions="Auto,*"
               IsVisible="False"
-              Background="#F3F5F8" />
+              Background="#F3F5F8">
+            <Border Grid.Column="0"
+                    Width="693"
+                    Margin="0,12,12,12"
+                    Background="White"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <TextBlock Grid.Row="0"
+                               Text="Global Financial News"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#172B4D"
+                               Margin="12,12,12,8" />
+
+                    <Grid Grid.Row="1"
+                          ColumnDefinitions="Auto,*,Auto"
+                          Margin="12,0,12,8">
+                        <ComboBox x:Name="NewsPeriodSelector"
+                                  Grid.Column="0"
+                                  Width="90"
+                                  SelectedIndex="0"
+                                  VerticalAlignment="Center">
+                            <ComboBoxItem Tag="1m">1 month</ComboBoxItem>
+                            <ComboBoxItem Tag="3m">3 months</ComboBoxItem>
+                            <ComboBoxItem Tag="6m">6 months</ComboBoxItem>
+                            <ComboBoxItem Tag="1y">1 year</ComboBoxItem>
+                        </ComboBox>
+                        <TextBlock x:Name="NewsStatus"
+                                   Grid.Column="1"
+                                   Text="Source: Google News RSS"
+                                   FontSize="11"
+                                   Foreground="#68778D"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0"
+                                   TextWrapping="Wrap" />
+                        <Button Grid.Column="2"
+                                Content="REFRESH"
+                                Padding="12,6"
+                                Click="OnRefreshNewsClick" />
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="2"
+                                  Margin="12,0,12,12"
+                                  HorizontalScrollBarVisibility="Auto"
+                                  VerticalScrollBarVisibility="Disabled">
+                        <Grid Width="880"
+                              RowDefinitions="Auto,*">
+                            <Grid Grid.Row="0"
+                                  ColumnDefinitions="120,140,140,240"
+                                  Background="#E8EDF4">
+                                <TextBlock Grid.Column="0"
+                                           Text="Date &amp; time"
+                                           FontWeight="SemiBold"
+                                           Padding="8,6" />
+                                <TextBlock Grid.Column="1"
+                                           Text="Source"
+                                           FontWeight="SemiBold"
+                                           Padding="8,6" />
+                                <TextBlock Grid.Column="2"
+                                           Text="Underlying"
+                                           FontWeight="SemiBold"
+                                           Padding="8,6" />
+                                <TextBlock Grid.Column="3"
+                                           Text="News"
+                                           FontWeight="SemiBold"
+                                           Padding="8,6" />
+                            </Grid>
+                            <ListBox x:Name="NewsList"
+                                     Grid.Row="1"
+                                     BorderBrush="#CBD5E1"
+                                     BorderThickness="1"
+                                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="local:FinancialNewsItem">
+                                        <Grid ColumnDefinitions="120,140,140,240">
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{Binding PublishedText}"
+                                                       TextWrapping="Wrap"
+                                                       Padding="8,6" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding Source}"
+                                                       TextWrapping="Wrap"
+                                                       Padding="8,6" />
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding Underlying}"
+                                                       TextWrapping="Wrap"
+                                                       Padding="8,6" />
+                                            <TextBlock Grid.Column="3"
+                                                       Text="{Binding Headline}"
+                                                       TextWrapping="Wrap"
+                                                       Padding="8,6" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </Window>
