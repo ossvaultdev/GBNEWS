@@ -44,10 +44,12 @@ public partial class MainWindow : Window
     private IReadOnlyList<MarketBar>? _loadedMarketBars;
     private ForecastChartData? _forecastChartData;
     private bool _newsWorkspaceInitialized;
+    private bool _priceWorkspaceInitialized;
 
     public MainWindow()
     {
         InitializeComponent();
+        LiveCharts.DefaultSettings.MaxTooltipsAndLegendsLabelsWidth = 420;
         Loaded += OnLoaded;
         SeriesInput.TextChanged += OnSeriesInputChanged;
 
@@ -79,6 +81,11 @@ public partial class MainWindow : Window
     {
         Loaded -= OnLoaded;
         ForecastChartsSection.IsVisible = true;
+        if (PriceWorkspace.IsVisible && !_priceWorkspaceInitialized)
+        {
+            _priceWorkspaceInitialized = true;
+            OnLoadMarketDataClick(null, null!);
+        }
         await CalculateSelectedForecastsAsync();
     }
 
@@ -86,6 +93,11 @@ public partial class MainWindow : Window
     {
         PriceWorkspace.IsVisible = true;
         NewsWorkspace.IsVisible = false;
+        if (!_priceWorkspaceInitialized)
+        {
+            _priceWorkspaceInitialized = true;
+            OnLoadMarketDataClick(null, null!);
+        }
     }
 
     private void OnNewsHeaderButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -248,6 +260,11 @@ public partial class MainWindow : Window
             NewsInstrumentVolumeChangeChart,
             NewsInstrumentIndicatorCharts,
             NewsInstrumentChartStatus);
+        NewsInstrumentPriceChart.TooltipBackgroundPaint =
+            new SolidColorPaint(new SKColor(255, 255, 255, 128));
+        NewsInstrumentPriceChart.TooltipTextPaint =
+            new SolidColorPaint(new SKColor(55, 65, 81));
+        NewsInstrumentPriceChart.TooltipTextSize = 12;
 
         var series = NewsInstrumentPriceChart.Series?.ToList() ?? new List<ISeries>();
         var period = (NewsMovingAverageSelector.SelectedItem as ComboBoxItem)?.Tag?.ToString();
@@ -257,36 +274,65 @@ public partial class MainWindow : Window
             series.Add(CreateNewsMovingAverageSeries(closes, movingAveragePeriod));
         }
 
-        var newsByIndex = CreateNewsMarkersByBarIndex(bars);
-        if (newsByIndex.Count > 0)
-        {
-            var newsPoints = newsByIndex
-                .Select(marker => new ObservablePoint(marker.Key, bars[marker.Key].Close!.Value))
-                .ToArray();
-            series.Add(new ScatterSeries<ObservablePoint>
-            {
-                Name = "News",
-                Values = newsPoints,
-                GeometrySize = 10,
-                Fill = new SolidColorPaint(new SKColor(220, 38, 38)),
-                Stroke = new SolidColorPaint(new SKColor(255, 255, 255), 1),
-                XToolTipLabelFormatter = point =>
-                    {
-                        var barIndex = (int)Math.Round(point.Coordinate.SecondaryValue);
-                        return barIndex >= 0 && barIndex < bars.Length
-                            ? bars[barIndex].Timestamp.ToLocalTime().ToString("yyyy-MM-dd")
-                            : string.Empty;
-                    },
-                YToolTipLabelFormatter = point =>
-                    newsByIndex.TryGetValue(
-                        (int)Math.Round(point.Coordinate.SecondaryValue),
-                        out var news)
-                        ? string.Join(Environment.NewLine + Environment.NewLine, news)
-                        : string.Empty
-            });
-        }
+        var (instrumentNewsByIndex, globalNewsByIndex) = CreateNewsMarkersByBarIndex(bars);
+        AddNewsMarkerSeries(
+            series,
+            bars,
+            globalNewsByIndex,
+            "Global News",
+            new SKColor(145, 145, 145),
+            new SKColor(55, 55, 55),
+            7);
+        AddNewsMarkerSeries(
+            series,
+            bars,
+            instrumentNewsByIndex,
+            "Instrument news",
+            new SKColor(220, 38, 38),
+            new SKColor(255, 255, 255),
+            10);
 
         NewsInstrumentPriceChart.Series = series;
+    }
+
+    private static void AddNewsMarkerSeries(
+        ICollection<ISeries> series,
+        IReadOnlyList<MarketBar> bars,
+        IReadOnlyDictionary<int, IReadOnlyList<string>> newsByIndex,
+        string name,
+        SKColor fill,
+        SKColor stroke,
+        double geometrySize)
+    {
+        if (newsByIndex.Count == 0)
+        {
+            return;
+        }
+
+        var newsPoints = newsByIndex
+            .Select(marker => new ObservablePoint(marker.Key, bars[marker.Key].Close!.Value))
+            .ToArray();
+        series.Add(new ScatterSeries<ObservablePoint>
+        {
+            Name = name,
+            Values = newsPoints,
+            GeometrySize = geometrySize,
+            Fill = new SolidColorPaint(fill),
+            Stroke = new SolidColorPaint(stroke, 1),
+            XToolTipLabelFormatter = point =>
+            {
+                var barIndex = (int)Math.Round(point.Coordinate.SecondaryValue);
+                return barIndex >= 0 && barIndex < bars.Count
+                    ? bars[barIndex].Timestamp.ToLocalTime().ToString("yyyy-MM-dd")
+                    : string.Empty;
+            },
+            YToolTipLabelFormatter = point =>
+                newsByIndex.TryGetValue(
+                    (int)Math.Round(point.Coordinate.SecondaryValue),
+                    out var news)
+                    ? string.Join(Environment.NewLine + Environment.NewLine, news)
+                    : string.Empty
+        });
     }
 
     private static LineSeries<double?> CreateNewsMovingAverageSeries(
@@ -317,34 +363,43 @@ public partial class MainWindow : Window
         };
     }
 
-    private Dictionary<int, IReadOnlyList<string>> CreateNewsMarkersByBarIndex(
-        IReadOnlyList<MarketBar> bars)
+    private (
+        Dictionary<int, IReadOnlyList<string>> InstrumentNews,
+        Dictionary<int, IReadOnlyList<string>> GlobalNews)
+        CreateNewsMarkersByBarIndex(IReadOnlyList<MarketBar> bars)
     {
-        var result = new Dictionary<int, IReadOnlyList<string>>();
-        var allNews = _newsItems
-            .Concat(_newsInstrumentItems)
+        var instrumentResult = new Dictionary<int, IReadOnlyList<string>>();
+        var globalResult = new Dictionary<int, IReadOnlyList<string>>();
+        var instrumentNews = _newsInstrumentItems
+            .GroupBy(item => item.Published.ToLocalTime().Date)
+            .ToDictionary(group => group.Key, group => group.ToArray());
+        var globalNews = _newsItems
             .GroupBy(item => item.Published.ToLocalTime().Date)
             .ToDictionary(group => group.Key, group => group.ToArray());
 
         for (var index = 0; index < bars.Count; index++)
         {
             var date = bars[index].Timestamp.ToLocalTime().Date;
-            if (!allNews.TryGetValue(date, out var news))
+            if (instrumentNews.TryGetValue(date, out var instrumentItems))
             {
-                continue;
+                instrumentResult[index] = instrumentItems.Select(FormatNewsMarkerTooltip).ToArray();
             }
 
-            result[index] = news.Select(item =>
-                $"Date/time: {item.PublishedText}\n" +
-                $"Source: {item.Source}\n" +
-                $"Underlying: {item.Underlying}\n" +
-                $"News: {item.Headline}\n" +
-                $"Market sentiment: {item.SentimentText}")
-                .ToArray();
+            if (globalNews.TryGetValue(date, out var globalItems))
+            {
+                globalResult[index] = globalItems.Select(FormatNewsMarkerTooltip).ToArray();
+            }
         }
 
-        return result;
+        return (instrumentResult, globalResult);
     }
+
+    private static string FormatNewsMarkerTooltip(FinancialNewsItem item) =>
+        $"Date/time: {item.PublishedText}\n" +
+        $"Source: {item.Source}\n" +
+        $"Underlying: {item.Underlying}\n" +
+        $"News: {item.Headline}\n" +
+        $"Market sentiment: {item.SentimentText}";
 
     private async Task RefreshInstrumentNewsAsync(MarketInstrument instrument)
     {

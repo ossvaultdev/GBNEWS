@@ -906,6 +906,7 @@
                                            VerticalAlignment="Center" />
                                 <ComboBox x:Name="NewsMovingAverageSelector"
                                           Width="90"
+                                          Margin="0,7.5,0,0"
                                           SelectedIndex="3"
                                           SelectionChanged="OnNewsMovingAverageChanged">
                                     <ComboBoxItem Content="Off" Tag="0" />
