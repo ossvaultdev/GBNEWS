@@ -734,7 +734,7 @@
               IsVisible="False"
               Background="#F3F5F8">
             <Border Grid.Column="0"
-                    Width="900"
+                    Width="650"
                     Margin="0,12,12,12"
                     Background="White"
                     BorderBrush="#CBD5E1"
@@ -841,6 +841,145 @@
                         </Grid>
                     </ScrollViewer>
                 </Grid>
+            </Border>
+            <Border Grid.Column="1"
+                    Margin="0,12,12,12"
+                    Background="White"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="12" Spacing="10">
+                        <TextBlock Text="Instrument workspace"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#172B4D" />
+
+                        <Grid ColumnDefinitions="1.1*,1.7*,Auto,Auto"
+                              ColumnSpacing="8">
+                            <ComboBox x:Name="NewsMarketSelector"
+                                      Grid.Column="0"
+                                      HorizontalAlignment="Stretch"
+                                      SelectionChanged="OnNewsMarketSelectionChanged" />
+                            <ComboBox x:Name="NewsInstrumentSelector"
+                                      Grid.Column="1"
+                                      HorizontalAlignment="Stretch"
+                                      SelectionChanged="OnNewsInstrumentSelectionChanged" />
+                            <ComboBox x:Name="NewsInstrumentRangeSelector"
+                                      Grid.Column="2"
+                                      Width="110"
+                                      SelectedIndex="2"
+                                      SelectionChanged="OnNewsInstrumentSelectionChanged">
+                                <ComboBoxItem Content="1 month" Tag="1mo" />
+                                <ComboBoxItem Content="3 months" Tag="3mo" />
+                                <ComboBoxItem Content="6 months" Tag="6mo" />
+                                <ComboBoxItem Content="1 year" Tag="1y" />
+                            </ComboBox>
+                            <Button Grid.Column="3"
+                                    Content="LOAD"
+                                    Padding="10,6"
+                                    Click="OnLoadNewsInstrumentClick" />
+                        </Grid>
+
+                        <TextBlock x:Name="NewsInstrumentStatus"
+                                   FontSize="11"
+                                   Foreground="#68778D"
+                                   TextWrapping="Wrap" />
+
+                        <ListBox x:Name="NewsPriceChartModeSelector"
+                                 SelectionMode="Single"
+                                 SelectedIndex="0"
+                                 HorizontalAlignment="Left"
+                                 SelectionChanged="OnNewsPriceChartModeChanged">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBoxItem Tag="Close"><TextBlock Text="Line" /></ListBoxItem>
+                            <ListBoxItem Tag="Bars"><TextBlock Text="OHLC" /></ListBoxItem>
+                            <ListBoxItem Tag="Candles"><TextBlock Text="Candlestick" /></ListBoxItem>
+                        </ListBox>
+
+                        <Border BorderBrush="#374151"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="4">
+                            <lvc:CartesianChart x:Name="NewsInstrumentPriceChart"
+                                                Height="220"
+                                                LegendPosition="Hidden"
+                                                AnimationsSpeed="0"
+                                                TooltipTextSize="12" />
+                        </Border>
+
+                        <TextBlock Text="Instrument volume"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#172B4D" />
+                        <Border BorderBrush="#374151"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="4">
+                            <lvc:CartesianChart x:Name="NewsInstrumentVolumeChart"
+                                                Height="120"
+                                                LegendPosition="Hidden"
+                                                AnimationsSpeed="0"
+                                                TooltipTextSize="12" />
+                        </Border>
+
+                        <TextBlock Text="News for instrument"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#172B4D" />
+                        <TextBlock x:Name="NewsInstrumentNewsStatus"
+                                   FontSize="11"
+                                   Foreground="#68778D"
+                                   TextWrapping="Wrap" />
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                      VerticalScrollBarVisibility="Disabled"
+                                      Height="220">
+                            <Grid Width="880"
+                                  RowDefinitions="Auto,*">
+                                <Grid Grid.Row="0"
+                                      ColumnDefinitions="120,140,140,240,220"
+                                      Background="#E8EDF4">
+                                    <TextBlock Grid.Column="0" Text="Date &amp; time" FontWeight="SemiBold" Padding="8,6" />
+                                    <TextBlock Grid.Column="1" Text="Source" FontWeight="SemiBold" Padding="8,6" />
+                                    <TextBlock Grid.Column="2" Text="Underlying" FontWeight="SemiBold" Padding="8,6" />
+                                    <TextBlock Grid.Column="3" Text="News" FontWeight="SemiBold" Padding="8,6" />
+                                    <TextBlock Grid.Column="4" Text="Market sentiment (-10 to +10)" FontWeight="SemiBold" Padding="8,6" TextWrapping="Wrap" />
+                                </Grid>
+                                <ListBox x:Name="NewsInstrumentNewsList"
+                                         Grid.Row="1"
+                                         BorderBrush="#CBD5E1"
+                                         BorderThickness="1">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate x:DataType="local:FinancialNewsItem">
+                                            <Grid ColumnDefinitions="120,140,140,240,220">
+                                                <TextBlock Grid.Column="0" Text="{Binding PublishedText}" TextWrapping="Wrap" Padding="8,6" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Source}" TextWrapping="Wrap" Padding="8,6" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Underlying}" TextWrapping="Wrap" Padding="8,6" />
+                                                <TextBlock Grid.Column="3" Text="{Binding Headline}" TextWrapping="Wrap" Padding="8,6" />
+                                                <TextBlock Grid.Column="4" Text="{Binding SentimentText}" TextWrapping="Wrap" Padding="8,6" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </ScrollViewer>
+
+                        <lvc:CartesianChart x:Name="NewsInstrumentVolumeChangeChart"
+                                            Height="0"
+                                            IsVisible="False" />
+                        <TabControl x:Name="NewsInstrumentIndicatorCharts"
+                                    IsVisible="False"
+                                    Height="0" />
+                        <TextBlock x:Name="NewsInstrumentChartStatus"
+                                   IsVisible="False"
+                                   Height="0" />
+                    </StackPanel>
+                </ScrollViewer>
             </Border>
         </Grid>
     </Grid>

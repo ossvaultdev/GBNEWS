@@ -29,6 +29,9 @@ public partial class MainWindow : Window
     private readonly NewsSentimentAnalyzer _newsSentimentAnalyzer = new(
         Path.Combine(AppContext.BaseDirectory, "Models", "news-sentiment.onnx"));
     private readonly ObservableCollection<FinancialNewsItem> _newsItems = new();
+    private readonly ObservableCollection<FinancialNewsItem> _newsInstrumentItems = new();
+    private IReadOnlyList<MarketBar> _newsInstrumentBars = Array.Empty<MarketBar>();
+    private MarketIndex? _selectedNewsMarket;
     private MarketIndex? _selectedMarket;
     private bool _isLoadingMarketData;
     private bool _isUpdatingSeriesInput;
@@ -52,8 +55,18 @@ public partial class MainWindow : Window
         }
 
         MarketSelector.SelectedIndex = 0;
+        foreach (var market in MarketInstrumentCatalog.All)
+        {
+            NewsMarketSelector.Items.Add(new ComboBoxItem
+            {
+                Content = market.Name,
+                Tag = market
+            });
+        }
+        NewsMarketSelector.SelectedIndex = 0;
         UpdateManualSeriesTable();
         NewsList.ItemsSource = _newsItems;
+        NewsInstrumentNewsList.ItemsSource = _newsInstrumentItems;
     }
 
     private async void OnLoaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -73,6 +86,185 @@ public partial class MainWindow : Window
     {
         PriceWorkspace.IsVisible = false;
         NewsWorkspace.IsVisible = true;
+    }
+
+    private void OnNewsMarketSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (NewsMarketSelector.SelectedItem is not ComboBoxItem { Tag: MarketIndex market })
+        {
+            return;
+        }
+
+        _selectedNewsMarket = market;
+        NewsInstrumentSelector.Items.Clear();
+        foreach (var instrument in market.Instruments)
+        {
+            NewsInstrumentSelector.Items.Add(new ComboBoxItem
+            {
+                Content = $"{instrument.Name} ({instrument.Symbol})",
+                Tag = instrument
+            });
+        }
+
+        if (NewsInstrumentSelector.Items.Count > 0)
+        {
+            NewsInstrumentSelector.SelectedIndex = 0;
+        }
+    }
+
+    private void OnNewsInstrumentSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (NewsInstrumentSelector == null || NewsInstrumentRangeSelector == null)
+        {
+            return;
+        }
+
+        if (ReferenceEquals(sender, NewsInstrumentRangeSelector))
+        {
+            _ = LoadNewsInstrumentAsync();
+            return;
+        }
+
+        if (NewsInstrumentSelector.SelectedItem is ComboBoxItem)
+        {
+            _ = LoadNewsInstrumentAsync();
+        }
+    }
+
+    private async void OnLoadNewsInstrumentClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        await LoadNewsInstrumentAsync();
+    }
+
+    private async Task LoadNewsInstrumentAsync()
+    {
+        if (NewsInstrumentSelector.SelectedItem is not ComboBoxItem
+            {
+                Tag: MarketInstrument instrument,
+                Content: string instrumentLabel
+            }
+            || NewsInstrumentRangeSelector.SelectedItem is not ComboBoxItem { Tag: string range })
+        {
+            return;
+        }
+
+        NewsInstrumentStatus.Text = $"Loading {instrumentLabel}...";
+        try
+        {
+            var bars = instrument.Provider switch
+            {
+                MarketDataProvider.YahooFinance =>
+                    await _marketDataClient.GetDailyMarketDataAsync(instrument.Symbol, range),
+                MarketDataProvider.CoinGecko =>
+                    await _coinGeckoClient.GetDailyMarketDataAsync(
+                        instrument.ProviderId ?? instrument.Symbol,
+                        range),
+                _ => throw new InvalidOperationException("The selected data source is not supported.")
+            };
+            _newsInstrumentBars = bars;
+            RenderNewsInstrumentCharts();
+            await RefreshInstrumentNewsAsync(instrument);
+            NewsInstrumentStatus.Text = $"{bars.Count} observations loaded for {instrumentLabel}.";
+        }
+        catch (Exception exception)
+        {
+            NewsInstrumentStatus.Text = $"Unable to load {instrumentLabel}: {exception.Message}";
+        }
+    }
+
+    private void OnNewsPriceChartModeChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        RenderNewsInstrumentCharts();
+    }
+
+    private void RenderNewsInstrumentCharts()
+    {
+        if (_newsInstrumentBars.Count == 0)
+        {
+            return;
+        }
+
+        var bars = _newsInstrumentBars.Where(bar => bar.Close.HasValue).ToArray();
+        var closes = bars.Select(bar => bar.Close!.Value).ToArray();
+        var volumes = bars.Select(bar => bar.Volume).ToArray();
+        var volumeChanges = new double?[bars.Length];
+        for (var index = 0; index < bars.Length; index++)
+        {
+            if (index == 0)
+            {
+                volumeChanges[index] = bars[index].Volume.HasValue ? 0 : null;
+            }
+            else if (bars[index].Volume.HasValue
+                     && bars[index - 1].Volume.HasValue
+                     && bars[index - 1].Volume != 0)
+            {
+                volumeChanges[index] = CalculatePercentChange(
+                    bars[index].Volume!.Value,
+                    bars[index - 1].Volume!.Value);
+            }
+        }
+
+        var mode = (NewsPriceChartModeSelector.SelectedItem as ListBoxItem)?.Tag?.ToString() switch
+        {
+            "Bars" => PriceChartMode.Bars,
+            "Candles" => PriceChartMode.Candles,
+            _ => PriceChartMode.Close
+        };
+        var data = new ForecastChartData(
+            closes,
+            bars,
+            Array.Empty<ForecastChartProjection>(),
+            Array.Empty<double>(),
+            Array.Empty<double>(),
+            Array.Empty<double?>(),
+            volumes,
+            volumeChanges,
+            Array.Empty<ForecastChartPanel>());
+        ForecastChartPresenter.Render(
+            data,
+            mode,
+            NewsInstrumentPriceChart,
+            NewsInstrumentVolumeChart,
+            NewsInstrumentVolumeChangeChart,
+            NewsInstrumentIndicatorCharts,
+            NewsInstrumentChartStatus);
+    }
+
+    private async Task RefreshInstrumentNewsAsync(MarketInstrument instrument)
+    {
+        var query = Uri.EscapeDataString($"{instrument.Name} {instrument.Symbol} markets");
+        var url = $"https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en";
+        NewsInstrumentNewsStatus.Text = "Downloading instrument news...";
+        try
+        {
+            using var response = await _newsHttpClient.GetAsync(url);
+            response.EnsureSuccessStatusCode();
+            await using var stream = await response.Content.ReadAsStreamAsync();
+            var document = await XDocument.LoadAsync(stream, LoadOptions.None, default);
+            var items = document
+                .Descendants("item")
+                .Select(ParseNewsItem)
+                .Take(50)
+                .ToList();
+
+            _newsInstrumentItems.Clear();
+            foreach (var item in items)
+            {
+                var sentiment = _newsSentimentAnalyzer.Analyze(item.Headline);
+                item.SentimentScore = sentiment.Score;
+                item.SentimentLabel = sentiment.Label;
+                item.Underlying = $"{instrument.Name} ({instrument.Symbol})";
+                _newsInstrumentItems.Add(item);
+            }
+            NewsInstrumentNewsStatus.Text =
+                $"Source: Google News RSS — {_newsInstrumentItems.Count} news";
+        }
+        catch (Exception exception)
+        {
+            _newsInstrumentItems.Clear();
+            NewsInstrumentNewsStatus.Text =
+                $"Unable to load instrument news: {exception.Message}";
+        }
     }
 
     private async void OnRefreshNewsClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -1533,7 +1725,7 @@ public sealed class FinancialNewsItem
     public DateTimeOffset Published { get; }
     public string PublishedText => Published.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
     public string Source { get; }
-    public string Underlying { get; }
+    public string Underlying { get; set; }
     public string Headline { get; }
     public double SentimentScore { get; set; }
     public string SentimentLabel { get; set; } = "Neutral (fallback)";
