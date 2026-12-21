@@ -100,12 +100,21 @@
                             VerticalAlignment="Center">
                     <Button Content="PRICE"
                             Padding="12,6"
+                            Background="#374151"
+                            Foreground="White"
+                            FontWeight="Bold"
                             Click="OnPriceHeaderButtonClick" />
                     <Button Content="NEWS"
                             Padding="12,6"
+                            Background="#374151"
+                            Foreground="White"
+                            FontWeight="Bold"
                             Click="OnNewsHeaderButtonClick" />
                     <Button Content="EXIT"
                             Padding="12,6"
+                            Background="#374151"
+                            Foreground="White"
+                            FontWeight="Bold"
                             Click="OnExitHeaderButtonClick" />
                 </StackPanel>
             </Grid>
@@ -935,6 +944,12 @@
                                           VerticalAlignment="Center"
                                           Margin="4,5.6,0,0"
                                           Click="OnInstrumentNewsPointsChanged" />
+                                <CheckBox x:Name="NeutralNewsPointsOption"
+                                          Content="Neutral News"
+                                          IsChecked="False"
+                                          VerticalAlignment="Center"
+                                          Margin="4,5.6,0,0"
+                                          Click="OnNeutralNewsPointsChanged" />
                             </StackPanel>
                         </StackPanel>
 

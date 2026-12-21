@@ -219,6 +219,11 @@ public partial class MainWindow : Window
         RenderNewsInstrumentCharts();
     }
 
+    private void OnNeutralNewsPointsChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        RenderNewsInstrumentCharts();
+    }
+
     private void RenderNewsInstrumentCharts()
     {
         if (_newsInstrumentBars.Count == 0)
@@ -285,6 +290,12 @@ public partial class MainWindow : Window
         }
 
         var (instrumentNewsByIndex, globalNewsByIndex) = CreateNewsMarkersByBarIndex(bars);
+        instrumentNewsByIndex = FilterNeutralNewsMarkers(
+            instrumentNewsByIndex,
+            NeutralNewsPointsOption.IsChecked == true);
+        globalNewsByIndex = FilterNeutralNewsMarkers(
+            globalNewsByIndex,
+            NeutralNewsPointsOption.IsChecked == true);
         if (GlobalNewsPointsOption.IsChecked == true)
         {
             AddNewsMarkerSeries(
@@ -311,6 +322,36 @@ public partial class MainWindow : Window
         }
 
         NewsInstrumentPriceChart.Series = series;
+    }
+
+    private static Dictionary<int, IReadOnlyList<string>> FilterNeutralNewsMarkers(
+        IReadOnlyDictionary<int, IReadOnlyList<string>> newsByIndex,
+        bool includeNeutralNews)
+    {
+        if (includeNeutralNews)
+        {
+            return newsByIndex.ToDictionary(pair => pair.Key, pair => pair.Value);
+        }
+
+        return newsByIndex
+            .Select(pair => new
+            {
+                pair.Key,
+                News = pair.Value
+                    .Where(news =>
+                    {
+                        var sentimentLine = news
+                            .Split('\n')
+                            .LastOrDefault(line => line.StartsWith("Market sentiment:", StringComparison.Ordinal));
+                        return sentimentLine is null
+                            || !Regex.IsMatch(
+                                sentimentLine,
+                                @"(?<![\d.-])(?:0\.0|[-+]0\.0)(?![\d])");
+                    })
+                    .ToList()
+            })
+            .Where(pair => pair.News.Count > 0)
+            .ToDictionary(pair => pair.Key, pair => (IReadOnlyList<string>)pair.News);
     }
 
     private static void AddNewsMarkerSeries(
