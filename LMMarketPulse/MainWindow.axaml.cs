@@ -9,6 +9,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using LiveChartsCore.SkiaSharpView.Avalonia;
 using LMMarketPulse.Forecasting;
 using LMMarketPulse.MarketData;
 
@@ -70,7 +71,9 @@ public partial class MainWindow : Window
             PriceForecastChart,
             _forecastChartData,
             position.X,
-            position.Y);
+            position.Y,
+            out var index);
+        UpdateSecondaryCrosshairs(index);
         UpdatePriceCrosshairLabel(position.X, position.Y, selectedPrice);
     }
 
@@ -86,14 +89,98 @@ public partial class MainWindow : Window
             PriceForecastChart,
             _forecastChartData,
             position.X,
-            position.Y);
+            position.Y,
+            out var index);
+        UpdateSecondaryCrosshairs(index);
         UpdatePriceCrosshairLabel(position.X, position.Y, selectedPrice);
     }
 
     private void OnPriceForecastChartPointerExited(object? sender, PointerEventArgs e)
     {
-        ForecastChartPresenter.ClearCrosshair(PriceForecastChart);
         PriceCrosshairLabel.IsVisible = false;
+    }
+
+    private void ClearAllChartCrosshairs()
+    {
+        ForecastChartPresenter.ClearCrosshair(PriceForecastChart);
+        ForecastChartPresenter.ClearCrosshair(VolumeChart);
+        ForecastChartPresenter.ClearCrosshair(VolumeChangeChart);
+
+        foreach (var tab in IndicatorChartsPanel.Items.OfType<TabItem>())
+        {
+            if (tab.Content is Border { Child: CartesianChart chart })
+            {
+                ForecastChartPresenter.ClearCrosshair(chart);
+            }
+        }
+    }
+
+    private void UpdateSecondaryCrosshairs(int index)
+    {
+        if (_forecastChartData is null || index < 0)
+        {
+            return;
+        }
+
+        ForecastChartPresenter.UpdateVerticalCrosshair(VolumeChart, _forecastChartData.Volume, index);
+        ForecastChartPresenter.UpdateVerticalCrosshair(VolumeChangeChart, _forecastChartData.VolumeChange, index);
+
+        foreach (var tab in IndicatorChartsPanel.Items.OfType<TabItem>())
+        {
+            if (tab.Content is Border { Child: CartesianChart chart } &&
+                chart.Tag is IndicatorChartMetadata metadata)
+            {
+                ForecastChartPresenter.UpdateVerticalCrosshair(chart, metadata, index);
+            }
+        }
+    }
+
+    private void OnVolumeChartPointerEntered(object? sender, PointerEventArgs e)
+    {
+        UpdateVolumeCrosshairs(VolumeChart, _forecastChartData?.Volume, VolumeChangeChart, _forecastChartData?.VolumeChange, e);
+    }
+
+    private void OnVolumeChartPointerMoved(object? sender, PointerEventArgs e)
+    {
+        UpdateVolumeCrosshairs(VolumeChart, _forecastChartData?.Volume, VolumeChangeChart, _forecastChartData?.VolumeChange, e);
+    }
+
+    private void OnVolumeChangeChartPointerEntered(object? sender, PointerEventArgs e)
+    {
+        UpdateVolumeCrosshairs(VolumeChangeChart, _forecastChartData?.VolumeChange, VolumeChart, _forecastChartData?.Volume, e);
+    }
+
+    private void OnVolumeChangeChartPointerMoved(object? sender, PointerEventArgs e)
+    {
+        UpdateVolumeCrosshairs(VolumeChangeChart, _forecastChartData?.VolumeChange, VolumeChart, _forecastChartData?.Volume, e);
+    }
+
+    private void UpdateVolumeCrosshairs(
+        CartesianChart sourceChart,
+        IReadOnlyList<double?>? sourceValues,
+        CartesianChart otherChart,
+        IReadOnlyList<double?>? otherValues,
+        PointerEventArgs e)
+    {
+        if (sourceValues is null || otherValues is null)
+        {
+            return;
+        }
+
+        var position = e.GetPosition(sourceChart);
+        var index = ForecastChartPresenter.UpdateVerticalCrosshair(
+            sourceChart,
+            sourceValues,
+            position.X,
+            position.Y);
+        if (index >= 0)
+        {
+            ForecastChartPresenter.UpdateVerticalCrosshair(otherChart, otherValues, index);
+            if (_forecastChartData is not null)
+            {
+                ForecastChartPresenter.UpdateCrosshair(PriceForecastChart, _forecastChartData, index);
+            }
+        }
     }
 
     private void UpdatePriceCrosshairLabel(double pointerX, double pointerY, double selectedPrice)

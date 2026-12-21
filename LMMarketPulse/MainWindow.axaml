@@ -679,7 +679,10 @@
                                                             <lvc:CartesianChart x:Name="VolumeChart"
                                                                                 Height="104"
                                                                                 LegendPosition="Hidden"
-                                                                                TooltipTextSize="12" />
+                                                                                TooltipTextSize="12"
+                                                                                AnimationsSpeed="0"
+                                                                                PointerEntered="OnVolumeChartPointerEntered"
+                                                                                PointerMoved="OnVolumeChartPointerMoved" />
                                         </Border>
                                     </TabItem>
                                     <TabItem Header="Volume change (%)">
@@ -690,7 +693,10 @@
                                                             <lvc:CartesianChart x:Name="VolumeChangeChart"
                                                                                 Height="104"
                                                                                 LegendPosition="Hidden"
-                                                                                TooltipTextSize="12" />
+                                                                                TooltipTextSize="12"
+                                                                                AnimationsSpeed="0"
+                                                                                PointerEntered="OnVolumeChangeChartPointerEntered"
+                                                                                PointerMoved="OnVolumeChangeChartPointerMoved" />
                                         </Border>
                                     </TabItem>
                                 </TabControl>
