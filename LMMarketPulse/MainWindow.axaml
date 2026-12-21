@@ -887,20 +887,37 @@
                                    Foreground="#68778D"
                                    TextWrapping="Wrap" />
 
-                        <ListBox x:Name="NewsPriceChartModeSelector"
-                                 SelectionMode="Single"
-                                 SelectedIndex="0"
-                                 HorizontalAlignment="Left"
-                                 SelectionChanged="OnNewsPriceChartModeChanged">
-                            <ListBox.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <StackPanel Orientation="Horizontal" />
-                                </ItemsPanelTemplate>
-                            </ListBox.ItemsPanel>
-                            <ListBoxItem Tag="Close"><TextBlock Text="Line" /></ListBoxItem>
-                            <ListBoxItem Tag="Bars"><TextBlock Text="OHLC" /></ListBoxItem>
-                            <ListBoxItem Tag="Candles"><TextBlock Text="Candlestick" /></ListBoxItem>
-                        </ListBox>
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <ListBox x:Name="NewsPriceChartModeSelector"
+                                     SelectionMode="Single"
+                                     SelectedIndex="0"
+                                     SelectionChanged="OnNewsPriceChartModeChanged">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBoxItem Tag="Close"><TextBlock Text="Line" /></ListBoxItem>
+                                <ListBoxItem Tag="Bars"><TextBlock Text="OHLC" /></ListBoxItem>
+                                <ListBoxItem Tag="Candles"><TextBlock Text="Candlestick" /></ListBoxItem>
+                            </ListBox>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="Moving average"
+                                           VerticalAlignment="Center" />
+                                <ComboBox x:Name="NewsMovingAverageSelector"
+                                          Width="90"
+                                          SelectedIndex="3"
+                                          SelectionChanged="OnNewsMovingAverageChanged">
+                                    <ComboBoxItem Content="Off" Tag="0" />
+                                    <ComboBoxItem Content="5" Tag="5" />
+                                    <ComboBoxItem Content="10" Tag="10" />
+                                    <ComboBoxItem Content="20" Tag="20" />
+                                    <ComboBoxItem Content="50" Tag="50" />
+                                    <ComboBoxItem Content="100" Tag="100" />
+                                    <ComboBoxItem Content="200" Tag="200" />
+                                </ComboBox>
+                            </StackPanel>
+                        </StackPanel>
 
                         <Border BorderBrush="#374151"
                                 BorderThickness="1"

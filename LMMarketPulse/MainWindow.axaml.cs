@@ -13,9 +13,14 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using LiveChartsCore;
+using LiveChartsCore.Defaults;
+using LiveChartsCore.SkiaSharpView;
+using LiveChartsCore.SkiaSharpView.Painting;
 using LiveChartsCore.SkiaSharpView.Avalonia;
 using LMMarketPulse.Forecasting;
 using LMMarketPulse.MarketData;
+using SkiaSharp;
 
 namespace LMMarketPulse;
 
@@ -38,6 +43,7 @@ public partial class MainWindow : Window
     private string? _marketDataSeriesText;
     private IReadOnlyList<MarketBar>? _loadedMarketBars;
     private ForecastChartData? _forecastChartData;
+    private bool _newsWorkspaceInitialized;
 
     public MainWindow()
     {
@@ -86,6 +92,15 @@ public partial class MainWindow : Window
     {
         PriceWorkspace.IsVisible = false;
         NewsWorkspace.IsVisible = true;
+
+        if (_newsWorkspaceInitialized)
+        {
+            return;
+        }
+
+        _newsWorkspaceInitialized = true;
+        OnRefreshNewsClick(null, null!);
+        _ = LoadNewsInstrumentAsync();
     }
 
     private void OnNewsMarketSelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -177,6 +192,11 @@ public partial class MainWindow : Window
         RenderNewsInstrumentCharts();
     }
 
+    private void OnNewsMovingAverageChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        RenderNewsInstrumentCharts();
+    }
+
     private void RenderNewsInstrumentCharts()
     {
         if (_newsInstrumentBars.Count == 0)
@@ -228,6 +248,102 @@ public partial class MainWindow : Window
             NewsInstrumentVolumeChangeChart,
             NewsInstrumentIndicatorCharts,
             NewsInstrumentChartStatus);
+
+        var series = NewsInstrumentPriceChart.Series?.ToList() ?? new List<ISeries>();
+        var period = (NewsMovingAverageSelector.SelectedItem as ComboBoxItem)?.Tag?.ToString();
+        if (int.TryParse(period, out var movingAveragePeriod)
+            && movingAveragePeriod > 0)
+        {
+            series.Add(CreateNewsMovingAverageSeries(closes, movingAveragePeriod));
+        }
+
+        var newsByIndex = CreateNewsMarkersByBarIndex(bars);
+        if (newsByIndex.Count > 0)
+        {
+            var newsPoints = newsByIndex
+                .Select(marker => new ObservablePoint(marker.Key, bars[marker.Key].Close!.Value))
+                .ToArray();
+            series.Add(new ScatterSeries<ObservablePoint>
+            {
+                Name = "News",
+                Values = newsPoints,
+                GeometrySize = 10,
+                Fill = new SolidColorPaint(new SKColor(220, 38, 38)),
+                Stroke = new SolidColorPaint(new SKColor(255, 255, 255), 1),
+                XToolTipLabelFormatter = point =>
+                    {
+                        var barIndex = (int)Math.Round(point.Coordinate.SecondaryValue);
+                        return barIndex >= 0 && barIndex < bars.Length
+                            ? bars[barIndex].Timestamp.ToLocalTime().ToString("yyyy-MM-dd")
+                            : string.Empty;
+                    },
+                YToolTipLabelFormatter = point =>
+                    newsByIndex.TryGetValue(
+                        (int)Math.Round(point.Coordinate.SecondaryValue),
+                        out var news)
+                        ? string.Join(Environment.NewLine + Environment.NewLine, news)
+                        : string.Empty
+            });
+        }
+
+        NewsInstrumentPriceChart.Series = series;
+    }
+
+    private static LineSeries<double?> CreateNewsMovingAverageSeries(
+        IReadOnlyList<double> values,
+        int period)
+    {
+        var movingAverage = new double?[values.Count];
+        for (var index = 0; index < values.Count; index++)
+        {
+            if (index + 1 < period)
+            {
+                continue;
+            }
+
+            movingAverage[index] = values
+                .Skip(index + 1 - period)
+                .Take(period)
+                .Average();
+        }
+
+        return new LineSeries<double?>
+        {
+            Name = $"Moving average ({period})",
+            Values = movingAverage,
+            Stroke = new SolidColorPaint(new SKColor(123, 92, 176), 2),
+            GeometrySize = 0,
+            Fill = null
+        };
+    }
+
+    private Dictionary<int, IReadOnlyList<string>> CreateNewsMarkersByBarIndex(
+        IReadOnlyList<MarketBar> bars)
+    {
+        var result = new Dictionary<int, IReadOnlyList<string>>();
+        var allNews = _newsItems
+            .Concat(_newsInstrumentItems)
+            .GroupBy(item => item.Published.ToLocalTime().Date)
+            .ToDictionary(group => group.Key, group => group.ToArray());
+
+        for (var index = 0; index < bars.Count; index++)
+        {
+            var date = bars[index].Timestamp.ToLocalTime().Date;
+            if (!allNews.TryGetValue(date, out var news))
+            {
+                continue;
+            }
+
+            result[index] = news.Select(item =>
+                $"Date/time: {item.PublishedText}\n" +
+                $"Source: {item.Source}\n" +
+                $"Underlying: {item.Underlying}\n" +
+                $"News: {item.Headline}\n" +
+                $"Market sentiment: {item.SentimentText}")
+                .ToArray();
+        }
+
+        return result;
     }
 
     private async Task RefreshInstrumentNewsAsync(MarketInstrument instrument)
@@ -264,6 +380,10 @@ public partial class MainWindow : Window
             _newsInstrumentItems.Clear();
             NewsInstrumentNewsStatus.Text =
                 $"Unable to load instrument news: {exception.Message}";
+        }
+        finally
+        {
+            RenderNewsInstrumentCharts();
         }
     }
 
@@ -331,6 +451,7 @@ public partial class MainWindow : Window
         }
         finally
         {
+            RenderNewsInstrumentCharts();
             if (sender is Button refreshButtonToRestore)
             {
                 refreshButtonToRestore.IsEnabled = true;
