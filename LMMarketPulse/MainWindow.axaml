@@ -378,133 +378,150 @@
                             BorderBrush="#E1E7EF"
                             BorderThickness="1"
                             CornerRadius="10"
-                            Padding="8">
+                            Padding="6">
                         <StackPanel Spacing="0">
                             <TextBlock Text="Forecast models (multiple selection)"
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
-                            <StackPanel Spacing="0">
-                                <StackPanel>
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="12">
+                                <Border Grid.Column="0"
+                                        BorderBrush="#CBD5E1"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="6">
+                                <StackPanel Spacing="0">
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="LinearModelOption"
                                               Content="Linear regression"
                                               IsChecked="True" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="Window (0 = entire series; default: 0)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="Window (0 = entire series)"
                                                    FontSize="11"
                                                    Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="LinearWindowInput" Text="0" Width="80" />
                                     </StackPanel>
                                 </StackPanel>
-                                <StackPanel>
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="MovingAverageModelOption"
                                               Content="Moving average" IsChecked="True" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="Maximum number of prices (default: 5)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="Maximum number of prices"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="MovingAveragePeriodInput" Text="5" Width="80" />
                                     </StackPanel>
                                 </StackPanel>
-                                <StackPanel>
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="EmaModelOption" Content="EMA" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="Fast; slow periods (default: 12; 26)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="Fast; slow periods"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="EmaPeriodsInput" Text="12;26" Width="90" />
                                     </StackPanel>
                                 </StackPanel>
-                                <StackPanel>
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="StochasticModelOption" Content="Stochastic" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="%K; %K smoothing; %D smoothing (default: 14; 3; 3)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="%K; %K smoothing; %D smoothing"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="StochasticPeriodsInput" Text="14;3;3" Width="100" />
                                     </StackPanel>
                                 </StackPanel>
-                                <StackPanel>
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="MacdModelOption" Content="MACD" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="Fast; slow; signal periods (default: 12; 26; 9)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="Fast; slow; signal periods"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="MacdPeriodsInput" Text="12;26;9" Width="100" />
                                     </StackPanel>
                                 </StackPanel>
-                                <StackPanel>
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="RsiModelOption" Content="RSI" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="Period (default: 14)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="Period"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="RsiPeriodInput" Text="14" Width="80" />
                                     </StackPanel>
                                 </StackPanel>
-                                <StackPanel>
+                                </StackPanel>
+                                </Border>
+                                <Border Grid.Column="1"
+                                        BorderBrush="#CBD5E1"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="6">
+                                <StackPanel Spacing="0">
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="IchimokuModelOption" Content="Ichimoku" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="Conversion; base; Span B (default: 9; 26; 52)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="Conversion; base; Span B"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="IchimokuPeriodsInput" Text="9;26;52" Width="100" />
                                     </StackPanel>
                                 </StackPanel>
-                                <StackPanel>
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="DmiModelOption" Content="DMI" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="Period (default: 14)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="Period"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="DmiPeriodInput" Text="14" Width="80" />
                                     </StackPanel>
                                 </StackPanel>
-                                <StackPanel>
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="AdxModelOption" Content="ADX" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="Period (default: 14)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="Period"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="AdxPeriodInput" Text="14" Width="80" />
                                     </StackPanel>
                                 </StackPanel>
-                                <StackPanel>
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="HoltModelOption"
                                               Content="Exponential smoothing (Holt)"
                                               IsChecked="True" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="Alpha; beta (default: 0.5; 0.3)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="Alpha; beta"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="HoltSmoothingInput" Text="0.5;0.3" Width="100" />
                                     </StackPanel>
                                 </StackPanel>
-                                <StackPanel>
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="ArimaModelOption"
                                               Content="ARIMA (1,1,0)"
                                               IsChecked="True" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="Estimation window (0 = entire series; default: 0)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="Estimation window (0 = entire series)"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="ArimaWindowInput" Text="0" Width="80" />
                                     </StackPanel>
                                 </StackPanel>
-                                <StackPanel>
+                                <StackPanel Margin="0,0,0,2">
                                     <CheckBox x:Name="ChronosBoltModelOption"
                                               Content="Chronos-Bolt-Tiny (ONNX, median)" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
-                                        <TextBlock Text="Context length, max. 2048 (default: 2048)"
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="16,0,0,0">
+                                        <TextBlock Text="Context length, max. 2048"
                                                    FontSize="11" Foreground="#68778D"
                                                    VerticalAlignment="Center" />
                                         <TextBox x:Name="ChronosContextLengthInput" Text="2048" Width="80" />
                                     </StackPanel>
                                 </StackPanel>
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="Technical indicator movement window (default: 14)"
+                                </StackPanel>
+                                </Border>
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="Technical indicator movement window"
                                            FontSize="11"
                                            Foreground="#68778D"
                                            VerticalAlignment="Center" />
@@ -571,7 +588,7 @@
                                TextWrapping="Wrap" />
 
                     <Border x:Name="ForecastChartsSection"
-                            IsVisible="False"
+                            IsVisible="True"
                             Background="#F8FAFC"
                             BorderBrush="#CBD5E1"
                             BorderThickness="1"
