@@ -25,6 +25,10 @@ public enum PriceChartMode
     Bars
 }
 
+public sealed record IndicatorChartMetadata(
+    int PointCount,
+    IReadOnlyList<ISeries> Series);
+
 public static class ForecastChartPresenter
 {
     public static void Render(
@@ -122,9 +126,10 @@ public static class ForecastChartPresenter
                     Stroke = null,
                     Padding = 1,
                     MaxBarWidth = 40
-                }
+                },
+                CreateCrosshairSeries("Crosshair vertical")
             ]
-            : Array.Empty<ISeries>();
+            : [CreateCrosshairSeries("Crosshair vertical")];
         volumeChart.XAxes = CreateAxes(volumeLabels);
         volumeChart.YAxes = CreateValueAxes();
         ApplyDarkGrayDrawMargin(volumeChart);
@@ -141,9 +146,10 @@ public static class ForecastChartPresenter
                     Stroke = null,
                     Padding = 1,
                     MaxBarWidth = 40
-                }
+                },
+                CreateCrosshairSeries("Crosshair vertical")
             ]
-            : Array.Empty<ISeries>();
+            : [CreateCrosshairSeries("Crosshair vertical")];
         volumeChangeChart.XAxes = CreateAxes(CreateLabels(data.VolumeChange.Count, 0, data.MarketBars));
         volumeChangeChart.YAxes = CreateValueAxes();
         ApplyDarkGrayDrawMargin(volumeChangeChart);
@@ -162,12 +168,14 @@ public static class ForecastChartPresenter
             var chart = new CartesianChart
             {
                 Height = 110,
-                Series = panel.Series,
+                AnimationsSpeed = TimeSpan.Zero,
+                Series = panel.Series.Append(CreateCrosshairSeries("Crosshair vertical")).ToArray(),
                 XAxes = CreateAxes(panel.Labels),
                 YAxes = CreateValueAxes(),
                 LegendPosition = LegendPosition.Hidden,
                 TooltipTextSize = 12
             };
+            chart.Tag = new IndicatorChartMetadata(panel.Labels.Count, panel.Series);
             ApplyDarkGrayDrawMargin(chart);
             ApplyTransparentTooltip(chart);
             indicatorChartsPanel.Items.Add(new TabItem
@@ -362,12 +370,34 @@ public static class ForecastChartPresenter
         double pixelX,
         double pixelY)
     {
+        return UpdateCrosshair(chart, data, pixelX, pixelY, out _);
+    }
+
+    public static double UpdateCrosshair(
+        CartesianChart chart,
+        ForecastChartData data,
+        double pixelX,
+        double pixelY,
+        out int index)
+    {
         var dataPoint = chart.ScalePixelsToData(new LvcPointD(pixelX, pixelY), 0, 0);
         if (!double.IsFinite(dataPoint.X) || !double.IsFinite(dataPoint.Y))
         {
+            index = -1;
             return double.NaN;
         }
 
+        var xMaximum = data.Closes.Count + data.Impulse.Count - 1;
+        var x = Math.Max(0, Math.Min(xMaximum, (double)Math.Round(dataPoint.X)));
+        index = (int)x;
+        return UpdateCrosshair(chart, data, index);
+    }
+
+    public static double UpdateCrosshair(
+        CartesianChart chart,
+        ForecastChartData data,
+        int index)
+    {
         var projected = CalculateAdjustedImpulseProjectedPrices(data.Closes[^1], data.Impulse);
         var values = data.Closes.Concat(projected).ToList();
         foreach (var bar in data.MarketBars)
@@ -383,7 +413,7 @@ public static class ForecastChartPresenter
         maximum += padding;
 
         var xMaximum = data.Closes.Count + data.Impulse.Count - 1;
-        var x = Math.Max(0, Math.Min(xMaximum, (double)Math.Round(dataPoint.X)));
+        var x = Math.Max(0, Math.Min(xMaximum, index));
         var y = x < data.Closes.Count
             ? data.MarketBars.Count == data.Closes.Count && x < data.MarketBars.Count && data.MarketBars[(int)x].Close.HasValue
                 ? data.MarketBars[(int)x].Close!.Value
@@ -411,6 +441,107 @@ public static class ForecastChartPresenter
             return series;
         }).ToArray();
         return y;
+    }
+
+    public static int UpdateVerticalCrosshair(
+        CartesianChart chart,
+        IReadOnlyList<double?> values,
+        double pixelX,
+        double pixelY)
+    {
+        var dataPoint = chart.ScalePixelsToData(new LvcPointD(pixelX, pixelY), 0, 0);
+        if (!double.IsFinite(dataPoint.X) || values.Count == 0)
+        {
+            return -1;
+        }
+
+        var index = Math.Max(0, Math.Min(values.Count - 1, (int)Math.Round(dataPoint.X)));
+        UpdateVerticalCrosshair(chart, values, index);
+        return index;
+    }
+
+    public static void UpdateVerticalCrosshair(
+        CartesianChart chart,
+        IReadOnlyList<double?> values,
+        int index)
+    {
+        if (values.Count == 0)
+        {
+            return;
+        }
+
+        index = Math.Max(0, Math.Min(values.Count - 1, index));
+        var finiteValues = values.Where(value => value.HasValue && double.IsFinite(value.Value))
+            .Select(value => value!.Value)
+            .ToArray();
+        var minimum = finiteValues.Length > 0 ? finiteValues.Min() : 0;
+        var maximum = finiteValues.Length > 0 ? finiteValues.Max() : 1;
+        var padding = (maximum - minimum) * 0.05;
+        if (padding == 0)
+        {
+            padding = Math.Max(Math.Abs(minimum) * 0.05, 1);
+        }
+
+        minimum -= padding;
+        maximum += padding;
+        chart.Series = chart.Series.Select(series =>
+            series.Name == "Crosshair vertical"
+                ? CreateLineCrosshairSeries(
+                    "Crosshair vertical",
+                    [new(index, minimum), new(index, maximum)],
+                    new SKColor(96, 108, 122, 170))
+                : series).ToArray();
+    }
+
+    public static void UpdateVerticalCrosshair(
+        CartesianChart chart,
+        IndicatorChartMetadata metadata,
+        int index)
+    {
+        if (metadata.PointCount <= 0)
+        {
+            return;
+        }
+
+        index = Math.Max(0, Math.Min(metadata.PointCount - 1, index));
+        var finiteValues = metadata.Series
+            .SelectMany(GetSeriesNumericValues)
+            .Where(double.IsFinite)
+            .ToArray();
+        var minimum = finiteValues.Length > 0 ? finiteValues.Min() : -1;
+        var maximum = finiteValues.Length > 0 ? finiteValues.Max() : 1;
+        var padding = (maximum - minimum) * 0.05;
+        if (padding == 0)
+        {
+            padding = Math.Max(Math.Abs(minimum) * 0.05, 1);
+        }
+        minimum -= padding;
+        maximum += padding;
+
+        chart.Series = chart.Series.Select(series =>
+            series.Name == "Crosshair vertical"
+                ? CreateLineCrosshairSeries(
+                    "Crosshair vertical",
+                    [new(index, minimum), new(index, maximum)],
+                    new SKColor(96, 108, 122, 170))
+                : series).ToArray();
+    }
+
+    private static IEnumerable<double> GetSeriesNumericValues(ISeries series)
+    {
+        var valuesProperty = series.GetType().GetProperty("Values");
+        if (valuesProperty?.GetValue(series) is not System.Collections.IEnumerable values)
+        {
+            yield break;
+        }
+
+        foreach (var value in values)
+        {
+            if (value is double number && double.IsFinite(number))
+            {
+                yield return number;
+            }
+        }
     }
 
     public static void ClearCrosshair(CartesianChart chart)
