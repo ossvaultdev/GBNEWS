@@ -209,6 +209,11 @@ public partial class MainWindow : Window
         RenderNewsInstrumentCharts();
     }
 
+    private void OnGlobalNewsPointsChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        RenderNewsInstrumentCharts();
+    }
+
     private void RenderNewsInstrumentCharts()
     {
         if (_newsInstrumentBars.Count == 0)
@@ -275,14 +280,17 @@ public partial class MainWindow : Window
         }
 
         var (instrumentNewsByIndex, globalNewsByIndex) = CreateNewsMarkersByBarIndex(bars);
-        AddNewsMarkerSeries(
-            series,
-            bars,
-            globalNewsByIndex,
-            "Global News",
-            new SKColor(145, 145, 145),
-            new SKColor(55, 55, 55),
-            7);
+        if (GlobalNewsPointsOption.IsChecked == true)
+        {
+            AddNewsMarkerSeries(
+                series,
+                bars,
+                globalNewsByIndex,
+                "Global News",
+                new SKColor(145, 145, 145),
+                new SKColor(55, 55, 55),
+                7);
+        }
         AddNewsMarkerSeries(
             series,
             bars,
@@ -370,20 +378,49 @@ public partial class MainWindow : Window
     {
         var instrumentResult = new Dictionary<int, IReadOnlyList<string>>();
         var globalResult = new Dictionary<int, IReadOnlyList<string>>();
-        var instrumentNews = _newsInstrumentItems
-            .GroupBy(item => item.Published.ToLocalTime().Date)
-            .ToDictionary(group => group.Key, group => group.ToArray());
         var globalNews = _newsItems
             .GroupBy(item => item.Published.ToLocalTime().Date)
             .ToDictionary(group => group.Key, group => group.ToArray());
 
+        foreach (var item in _newsInstrumentItems)
+        {
+            var newsDate = item.Published.ToLocalTime().Date;
+            var barIndex = -1;
+            for (var index = 0; index < bars.Count; index++)
+            {
+                var barDate = bars[index].Timestamp.ToLocalTime().Date;
+                if (barDate <= newsDate)
+                {
+                    barIndex = index;
+                    continue;
+                }
+
+                if (barIndex < 0)
+                {
+                    barIndex = index;
+                }
+                break;
+            }
+
+            if (barIndex < 0)
+            {
+                continue;
+            }
+
+            if (!instrumentResult.TryGetValue(barIndex, out var existing))
+            {
+                instrumentResult[barIndex] = [FormatNewsMarkerTooltip(item)];
+            }
+            else
+            {
+                instrumentResult[barIndex] =
+                    existing.Append(FormatNewsMarkerTooltip(item)).ToArray();
+            }
+        }
+
         for (var index = 0; index < bars.Count; index++)
         {
             var date = bars[index].Timestamp.ToLocalTime().Date;
-            if (instrumentNews.TryGetValue(date, out var instrumentItems))
-            {
-                instrumentResult[index] = instrumentItems.Select(FormatNewsMarkerTooltip).ToArray();
-            }
 
             if (globalNews.TryGetValue(date, out var globalItems))
             {
@@ -415,7 +452,6 @@ public partial class MainWindow : Window
             var items = document
                 .Descendants("item")
                 .Select(ParseNewsItem)
-                .Take(50)
                 .ToList();
 
             _newsInstrumentItems.Clear();
