@@ -103,10 +103,6 @@
                                    FontSize="26"
                                    FontWeight="Bold"
                                    Foreground="#172B4D" />
-                        <TextBlock Text="Enter observations in chronological order, choose one or more models, and compare forecasts."
-                                   FontSize="14"
-                                   Foreground="#52627A"
-                                   TextWrapping="Wrap" />
                     </StackPanel>
 
                     <Border Grid.Row="1"
@@ -123,10 +119,6 @@
                                            FontSize="16"
                                            FontWeight="SemiBold"
                                            Foreground="#172B4D" />
-                                <TextBlock Text="Download daily historical prices from Yahoo Finance or CoinGecko, depending on the market."
-                                           FontSize="12"
-                                           Foreground="#68778D"
-                                           TextWrapping="Wrap" />
                             </StackPanel>
 
                             <WrapPanel Orientation="Horizontal">
@@ -311,12 +303,6 @@
                                         <TextBlock Grid.Column="2" Text="Volume" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
                                         <TextBlock Grid.Column="3" Text="Change (%)" FontWeight="SemiBold" FontSize="11" Margin="4,0" Padding="0" />
                                     </Grid>
-                                    <TextBlock Grid.Row="1"
-                                               Margin="6,4"
-                                               Text="Yahoo: traded volume; CoinGecko: 24-hour aggregated volume in USD."
-                                               FontSize="11"
-                                               Foreground="#68778D"
-                                               TextWrapping="Wrap" />
                                     <ListBox x:Name="VolumeDataList"
                                              Grid.Row="2"
                                              Padding="0"
@@ -640,7 +626,7 @@
                                     <StackPanel x:Name="IchimokuChartLegend"
                                                 Orientation="Horizontal"
                                                 Spacing="10" />
-                                    <Grid Height="304">
+                                    <Grid Height="247">
                                         <lvc:CartesianChart x:Name="PriceForecastChart"
                                                             LegendPosition="Hidden"
                                                             AnimationsSpeed="0"
