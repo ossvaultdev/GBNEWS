@@ -88,8 +88,8 @@
 
         <ScrollViewer Grid.Row="1">
             <Border MaxWidth="1400"
-                    Margin="24"
-                    Padding="32"
+                    Margin="24,10,24,24"
+                    Padding="32,8,32,32"
                     Background="#B8BDC5"
                     BorderBrush="#E1E7EF"
                     BorderThickness="1"
@@ -99,7 +99,7 @@
                 <Grid ColumnDefinitions="1.05*,1*,1*"
                       RowDefinitions="Auto,Auto,Auto,Auto,*"
                       ColumnSpacing="18"
-                      RowSpacing="18">
+                      RowSpacing="10">
                     <StackPanel Grid.Row="0"
                                 Grid.ColumnSpan="3"
                                 Spacing="6">
@@ -112,7 +112,7 @@
                             BorderBrush="#E1E7EF"
                             BorderThickness="1"
                             CornerRadius="10"
-                            Padding="16">
+                            Padding="12">
                         <StackPanel Spacing="12">
                             <StackPanel Spacing="4">
                                 <TextBlock Text="Import prices from the internet"
@@ -191,7 +191,7 @@
                             BorderBrush="#E1E7EF"
                             BorderThickness="1"
                             CornerRadius="10"
-                            Padding="16"
+                            Padding="12"
                             VerticalAlignment="Stretch">
                         <StackPanel Spacing="8">
                             <TextBlock Text="Series Data"
@@ -339,7 +339,7 @@
                             BorderBrush="#CBD5E1"
                             BorderThickness="1"
                             CornerRadius="12"
-                            Padding="16">
+                            Padding="12">
                         <StackPanel Spacing="0">
                             <TextBlock Text="Forecast"
                                        FontSize="18"
