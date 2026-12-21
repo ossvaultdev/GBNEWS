@@ -407,7 +407,6 @@ public partial class MainWindow : Window
         }
 
         _isLoadingMarketData = true;
-        ClearForecastCharts();
         FetchMarketDataButton.IsEnabled = false;
         MarketSelector.IsEnabled = false;
         InstrumentSearchInput.IsEnabled = false;
@@ -663,7 +662,6 @@ public partial class MainWindow : Window
         }
 
         ForecastButton.IsEnabled = false;
-        ForecastChartsSection.IsVisible = false;
         ForecastOutput.Text = "Calculating forecasts…";
 
         try

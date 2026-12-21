@@ -206,24 +206,20 @@
                                        FontSize="14"
                                        FontWeight="SemiBold"
                                        Foreground="#172B4D" />
-                            <TabControl x:Name="SeriesTabs" Height="207" SelectedIndex="0" FontSize="11">
+                            <TabControl x:Name="SeriesTabs" Height="264" SelectedIndex="0" FontSize="11">
                             <TabItem>
                                 <TabItem.Header>
                                     <TextBlock Text="Series Entry" FontSize="11" FontWeight="Bold" TextWrapping="NoWrap" />
                                 </TabItem.Header>
                                 <StackPanel Spacing="8" Margin="6">
                                     <TextBox x:Name="SeriesInput"
-                                             Height="94"
+                                             Height="208"
                                              AcceptsReturn="True"
                                              TextWrapping="Wrap"
                                              VerticalContentAlignment="Top"
                                              ScrollViewer.VerticalScrollBarVisibility="Auto"
                                              FontSize="14"
                                              Text="120; 135; 128; 145; 160; 155; 175" />
-                                    <TextBlock Text="Separate numbers with semicolons, commas, or line breaks. Example: 120; 135; 128; 145."
-                                               FontSize="12"
-                                               Foreground="#68778D"
-                                               TextWrapping="Wrap" />
                                 </StackPanel>
                             </TabItem>
                             <TabItem>
