@@ -21,4 +21,8 @@
     </PackageReference>
     <PackageReference Include="Microsoft.ML.Tokenizers" Version="3.0.0" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Models\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

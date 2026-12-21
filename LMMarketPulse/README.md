@@ -39,6 +39,14 @@ Some technical models require complete OHLC data retrieved from the market rathe
 
 The Chronos-Bolt-Tiny option uses a quantized community ONNX export of approximately 10 MB. The model is downloaded on first use and cached locally. The application uses the median (`q50`) forecast output. Model availability and licensing should be checked independently before relying on the export.
 
+### News sentiment column
+
+The News workspace has a fifth sentiment column displaying a score from -10 (negative) to +10 (positive). It associates the result with the underlyings detected for each headline.
+
+An optional Microsoft.ML.OnnxRuntime model can be placed at `Models/news-sentiment.onnx`. The integration currently supports a text-string model input and 1, 2, or 3 floating-point outputs. Three-class outputs are interpreted as negative/neutral/positive. Model architecture, preprocessing, tokenizer, label order, license, and redistribution terms must match the selected export. Until a compatible model is provided, the application clearly labels its deterministic lexical fallback as `(fallback)`; this fallback is not a LLM.
+
+No Python runtime is used by LMMarketPulse for this feature. Microsoft/Microsoft.ML packages are used for ONNX execution.
+
 ### Charts and analysis
 
 The application can display:
