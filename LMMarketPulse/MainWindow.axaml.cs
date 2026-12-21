@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
@@ -25,6 +26,8 @@ public partial class MainWindow : Window
     private readonly CoinGeckoClient _coinGeckoClient = new();
     private readonly ChronosBoltForecastClient _chronosBoltForecaster = new();
     private readonly HttpClient _newsHttpClient = new();
+    private readonly NewsSentimentAnalyzer _newsSentimentAnalyzer = new(
+        Path.Combine(AppContext.BaseDirectory, "Models", "news-sentiment.onnx"));
     private readonly ObservableCollection<FinancialNewsItem> _newsItems = new();
     private MarketIndex? _selectedMarket;
     private bool _isLoadingMarketData;
@@ -117,6 +120,9 @@ public partial class MainWindow : Window
             _newsItems.Clear();
             foreach (var item in items)
             {
+                var sentiment = _newsSentimentAnalyzer.Analyze(item.Headline);
+                item.SentimentScore = sentiment.Score;
+                item.SentimentLabel = sentiment.Label;
                 _newsItems.Add(item);
             }
             NewsStatus.Text = $"Source: Google News RSS — {_newsItems.Count} news";
@@ -1529,4 +1535,8 @@ public sealed class FinancialNewsItem
     public string Source { get; }
     public string Underlying { get; }
     public string Headline { get; }
+    public double SentimentScore { get; set; }
+    public string SentimentLabel { get; set; } = "Neutral (fallback)";
+    public string SentimentText =>
+        $"{Underlying}: {SentimentScore:+0.0;-0.0;0.0}  {SentimentLabel}";
 }

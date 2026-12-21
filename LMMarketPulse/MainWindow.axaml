@@ -734,7 +734,7 @@
               IsVisible="False"
               Background="#F3F5F8">
             <Border Grid.Column="0"
-                    Width="693"
+                    Width="900"
                     Margin="0,12,12,12"
                     Background="White"
                     BorderBrush="#CBD5E1"
@@ -782,7 +782,7 @@
                         <Grid Width="880"
                               RowDefinitions="Auto,*">
                             <Grid Grid.Row="0"
-                                  ColumnDefinitions="120,140,140,240"
+                                  ColumnDefinitions="120,140,140,240,220"
                                   Background="#E8EDF4">
                                 <TextBlock Grid.Column="0"
                                            Text="Date &amp; time"
@@ -800,6 +800,11 @@
                                            Text="News"
                                            FontWeight="SemiBold"
                                            Padding="8,6" />
+                                <TextBlock Grid.Column="4"
+                                           Text="Market sentiment (-10 to +10)"
+                                           FontWeight="SemiBold"
+                                           Padding="8,6"
+                                           TextWrapping="Wrap" />
                             </Grid>
                             <ListBox x:Name="NewsList"
                                      Grid.Row="1"
@@ -808,7 +813,7 @@
                                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate x:DataType="local:FinancialNewsItem">
-                                        <Grid ColumnDefinitions="120,140,140,240">
+                                        <Grid ColumnDefinitions="120,140,140,240,220">
                                             <TextBlock Grid.Column="0"
                                                        Text="{Binding PublishedText}"
                                                        TextWrapping="Wrap"
@@ -823,6 +828,10 @@
                                                        Padding="8,6" />
                                             <TextBlock Grid.Column="3"
                                                        Text="{Binding Headline}"
+                                                       TextWrapping="Wrap"
+                                                       Padding="8,6" />
+                                            <TextBlock Grid.Column="4"
+                                                       Text="{Binding SentimentText}"
                                                        TextWrapping="Wrap"
                                                        Padding="8,6" />
                                         </Grid>
