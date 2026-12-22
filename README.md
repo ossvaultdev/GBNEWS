@@ -25,22 +25,36 @@ commands.
 
 ## LM Market Pulse
 
-LM Market Pulse is an Avalonia time-series forecasting application. Enter at
-least two values or download daily history from Yahoo Finance or CoinGecko for
-a period of one month to one year.
+LM Market Pulse est une application Avalonia d’analyse et de prévision de
+séries temporelles. Elle prend en charge la saisie manuelle, l’import de cours
+Yahoo Finance et de cryptomonnaies CoinGecko, plusieurs horizons historiques,
+ainsi que les vues cours, OHLC, volumes et graphiques.
 
-The app provides closing-price, OHLC, and volume views, and supports a range of
-stock indices, commodities, metals, and cryptocurrencies. Yahoo Finance data
-and CoinGecko cryptocurrency history are supplied by their respective services;
-lists and rankings are embedded and are not refreshed automatically.
+Les fonctionnalités actuelles comprennent :
 
-Forecast models include linear regression, moving averages, Holt exponential
-smoothing, ARIMA, Chronos-Bolt-Tiny, and optional technical indicators. Models
-can run together, and the app displays individual projections, a simple
-average, and a projected impulse. Forecast horizons range from 1 to 24 periods,
-and results are estimates that do not account for seasonality.
+- catalogue intégré d’instruments et recherche ;
+- données historiques mises en cache dans SQLite ;
+- prévisions sur 1 à 24 périodes, pouvant être combinées : régression linéaire,
+  moyenne mobile, EMA, Stochastic, MACD, RSI, Ichimoku, DMI, ADX, Holt,
+  ARIMA (1,1,0) et Chronos-Bolt-Tiny ONNX ;
+- prévisions depuis les valeurs absolues ou les variations en pourcentage ;
+- graphiques Close, OHLC/barres ou chandeliers, volumes, volumes en pourcentage
+  et indicateurs techniques ;
+- moyenne mobile configurable et actualités propres à un instrument ;
+- actualités financières mondiales Google News RSS ;
+- détection de sous-jacents et analyse de sentiment lexical ou ONNX optionnelle.
 
-Run it from the repository root:
+Sous Windows, les données de marché sont mises en cache dans
+`%LOCALAPPDATA%\LMMarketPulse\market-data.sqlite3` et le modèle
+Chronos-Bolt-Tiny dans `%LOCALAPPDATA%\LMMarketPulse\Models\`. Le modèle optionnel
+de sentiment `Models/news-sentiment.onnx` est recherché séparément dans le
+répertoire de sortie/déploiement de l’application.
+
+Voir [LMMarketPulse/README.md](./LMMarketPulse/README.md) pour la documentation
+complète, les modèles, les emplacements locaux, les prérequis et les commandes
+de compilation.
+
+Exécuter depuis la racine du dépôt :
 
 ```powershell
 dotnet run --project LMMarketPulse\LMMarketPulse.csproj
