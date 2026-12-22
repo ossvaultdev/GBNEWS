@@ -96,7 +96,7 @@ public partial class MainWindow : Window
         CorporateMarketSelector.SelectedIndex = 0;
         MacroEconomicSeriesSelector.Items.Add(new ComboBoxItem
         {
-            Content = "All Macroeconomic Data",
+            Content = "All Macro-Economic Data",
             Tag = null
         });
         foreach (var series in MacroEconomicClient.Catalog)
@@ -220,7 +220,7 @@ public partial class MainWindow : Window
         try
         {
             MacroEconomicStatus.Text =
-                $"Downloading all {MacroEconomicClient.Catalog.Count} macroeconomic series...";
+                $"Downloading all {MacroEconomicClient.Catalog.Count} macro-economic series...";
             var downloads = await Task.WhenAll(MacroEconomicClient.Catalog.Select(async series =>
             {
                 try
@@ -262,7 +262,7 @@ public partial class MainWindow : Window
             {
                 LoadCachedMacroEconomicData();
                 MacroEconomicStatus.Text = failures.Count == 0
-                    ? $"{successes} macroeconomic series downloaded and saved to the local database."
+                    ? $"{successes} macro-economic series downloaded and saved to the local database."
                     : $"{successes} series downloaded. Failures: {string.Join("; ", failures)}";
                 DownloadAllMacroEconomicButton.IsEnabled = true;
                 _isDownloadingMacroEconomicData = false;
@@ -293,7 +293,7 @@ public partial class MainWindow : Window
             }
         }
 
-        _macroEconomicMarkers = MacroEconomicClient.Catalog
+        _macroEconomicMarkers = selectedSeriesList
             .SelectMany(macroSeries => _corporateRepository
                 .GetMacroEconomicObservations(macroSeries.Provider, macroSeries.Code)
                 .Select(observation => (
@@ -322,7 +322,7 @@ public partial class MainWindow : Window
                 $"{sentimentScore:+0.0;-0.0;0.0}  {sentimentLabel}"));
         }
         MacroEconomicStatus.Text = rows.Count == 0
-            ? "No macroeconomic data is available yet."
+            ? "No macro-economic data is available yet."
             : $"{rows.Count} observations available in the local database.";
         RenderCorporateInstrumentCharts();
     }
@@ -621,7 +621,7 @@ public partial class MainWindow : Window
                 Label: $"{item.Observation.Timestamp.ToLocalTime():yyyy-MM-dd} — {item.Series.Name}: " +
                        $"{item.Observation.Value.ToString("0.######", EnglishCulture)} {item.Series.Unit}"
             )).ToArray();
-        AddDatedChartMarkers(series, bars, markers, "Macroeconomic Data",
+        AddDatedChartMarkers(series, bars, markers, "Macro-Economic Data",
             new SKColor(145, 145, 145), new SKColor(55, 55, 55), 7);
     }
 
