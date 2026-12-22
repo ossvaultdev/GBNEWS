@@ -397,6 +397,21 @@ public partial class MainWindow : Window
         RenderCorporateInstrumentCharts();
     }
 
+    private void OnCorporateMacroEconomicPointsChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        RenderCorporateInstrumentCharts();
+    }
+
+    private void OnCorporateActionsPointsChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        RenderCorporateInstrumentCharts();
+    }
+
+    private void OnNeutralMacroEconomicPointsChanged(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        RenderCorporateInstrumentCharts();
+    }
+
     private async void OnLoadCorporateInstrumentClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         await LoadCorporateInstrumentAsync();
@@ -541,14 +556,41 @@ public partial class MainWindow : Window
         {
             chartSeries.GeometrySize = 0;
         }
-        AddCorporateActionMarkers(
-            series,
-            _corporateInstrumentBars,
-            _corporateActions);
-        AddMacroEconomicMarkers(
-            series,
-            _corporateInstrumentBars,
-            _macroEconomicMarkers);
+        if (CorporateActionsPointsOption.IsChecked == true)
+        {
+            AddCorporateActionMarkers(
+                series,
+                _corporateInstrumentBars,
+                _corporateActions);
+        }
+        if (CorporateMacroEconomicPointsOption.IsChecked == true)
+        {
+            var macroEconomicMarkers = NeutralMacroEconomicPointsOption.IsChecked == true
+                ? _macroEconomicMarkers
+                : _macroEconomicMarkers.Where(marker =>
+                    {
+                        var observations = _macroEconomicMarkers
+                            .Where(item => item.Series.Code == marker.Series.Code)
+                            .OrderBy(item => item.Observation.Timestamp)
+                            .ToList();
+                        var index = observations.FindIndex(item =>
+                            item.Observation.Timestamp == marker.Observation.Timestamp
+                            && item.Observation.Value == marker.Observation.Value);
+                        var previous = index > 0
+                            ? observations[index - 1].Observation.Value
+                            : (double?)null;
+                        var (_, label) = CalculateMacroEconomicSentiment(
+                            marker.Series,
+                            marker.Observation.Value,
+                            previous);
+                        return !string.Equals(label, "Neutral", StringComparison.Ordinal);
+                    })
+                    .ToArray();
+            AddMacroEconomicMarkers(
+                series,
+                _corporateInstrumentBars,
+                macroEconomicMarkers);
+        }
         CorporateInstrumentPriceChart.Series = series;
     }
 

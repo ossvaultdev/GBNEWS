@@ -1267,6 +1267,24 @@
                                     <ComboBoxItem Content="100" Tag="100" />
                                     <ComboBoxItem Content="200" Tag="200" />
                                 </ComboBox>
+                                <CheckBox x:Name="CorporateMacroEconomicPointsOption"
+                                          Content="Macroeconomic"
+                                          IsChecked="True"
+                                          VerticalAlignment="Center"
+                                          Margin="4,5.6,0,0"
+                                          Click="OnCorporateMacroEconomicPointsChanged" />
+                                <CheckBox x:Name="CorporateActionsPointsOption"
+                                          Content="Corporate"
+                                          IsChecked="True"
+                                          VerticalAlignment="Center"
+                                          Margin="4,5.6,0,0"
+                                          Click="OnCorporateActionsPointsChanged" />
+                                <CheckBox x:Name="NeutralMacroEconomicPointsOption"
+                                          Content="Neutral Macro"
+                                          IsChecked="False"
+                                          VerticalAlignment="Center"
+                                          Margin="4,5.6,0,0"
+                                          Click="OnNeutralMacroEconomicPointsChanged" />
                             </StackPanel>
                         </StackPanel>
 
