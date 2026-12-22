@@ -41,6 +41,7 @@ public partial class MainWindow : Window
     private readonly ObservableCollection<MacroEconomicTableRow> _macroEconomicRows = new();
     private readonly ObservableCollection<CorporateActionTableRow> _corporateActionRows = new();
     private IReadOnlyList<MarketBar> _newsInstrumentBars = Array.Empty<MarketBar>();
+    private IReadOnlyList<MarketBar> _corporateInstrumentBars = Array.Empty<MarketBar>();
     private MarketIndex? _selectedCorporateMarket;
     private MarketIndex? _selectedNewsMarket;
     private MarketIndex? _selectedMarket;
@@ -373,6 +374,16 @@ public partial class MainWindow : Window
         }
     }
 
+    private void OnCorporatePriceChartModeChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        RenderCorporateInstrumentCharts();
+    }
+
+    private void OnCorporateMovingAverageChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        RenderCorporateInstrumentCharts();
+    }
+
     private async void OnLoadCorporateInstrumentClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         await LoadCorporateInstrumentAsync();
@@ -404,19 +415,8 @@ public partial class MainWindow : Window
                 bars = await _marketDataClient.GetDailyMarketDataAsync(instrument.Symbol, range);
             }
 
-            var closes = bars
-                .Where(bar => bar.Close.HasValue)
-                .Select(bar => (double?)bar.Close!.Value)
-                .ToArray();
-            CorporateInstrumentPriceChart.Series =
-            [
-                new LineSeries<double?>
-                {
-                    Name = instrument.Symbol,
-                    Values = closes,
-                    Fill = null
-                }
-            ];
+            _corporateInstrumentBars = bars;
+            RenderCorporateInstrumentCharts();
             CorporateInstrumentStatus.Text =
                 $"{bars.Count} observations loaded for {instrument.Name}.";
 
@@ -440,14 +440,90 @@ public partial class MainWindow : Window
             else
             {
                 _corporateActionRows.Clear();
+                _corporateActionRows.Add(new CorporateActionTableRow(
+                    "—",
+                    "N/A",
+                    "—",
+                    "Cryptocurrency instruments do not have stock corporate actions."));
                 CorporateActionsStatus.Text =
-                    "Yahoo corporate actions are not available for CoinGecko instruments.";
+                    "N/A — corporate actions are a stock-market concept.";
             }
         }
         catch (Exception exception)
         {
             CorporateInstrumentStatus.Text = $"Error: {exception.Message}";
         }
+    }
+
+    private void RenderCorporateInstrumentCharts()
+    {
+        if (_corporateInstrumentBars.Count == 0)
+        {
+            return;
+        }
+
+        var closes = _corporateInstrumentBars
+            .Where(bar => bar.Close.HasValue)
+            .Select(bar => bar.Close!.Value)
+            .ToArray();
+        var volumes = _corporateInstrumentBars
+            .Select(bar => bar.Volume)
+            .ToArray();
+        var volumeChanges = new double?[volumes.Length];
+        for (var index = 0; index < volumes.Length; index++)
+        {
+            if (index == 0)
+            {
+                volumeChanges[index] = volumes[index].HasValue ? 0 : null;
+            }
+            else if (volumes[index].HasValue
+                     && volumes[index - 1].HasValue
+                     && volumes[index - 1] != 0)
+            {
+                volumeChanges[index] = CalculatePercentChange(
+                    volumes[index]!.Value,
+                    volumes[index - 1]!.Value);
+            }
+        }
+
+        var mode = (CorporatePriceChartModeSelector.SelectedItem as ListBoxItem)?.Tag?.ToString() switch
+        {
+            "Bars" => PriceChartMode.Bars,
+            "Candles" => PriceChartMode.Candles,
+            _ => PriceChartMode.Close
+        };
+        var data = new ForecastChartData(
+            closes,
+            _corporateInstrumentBars,
+            Array.Empty<ForecastChartProjection>(),
+            Array.Empty<double>(),
+            Array.Empty<double>(),
+            Array.Empty<double?>(),
+            volumes,
+            volumeChanges,
+            Array.Empty<ForecastChartPanel>());
+        ForecastChartPresenter.Render(
+            data,
+            mode,
+            CorporateInstrumentPriceChart,
+            CorporateInstrumentVolumeChart,
+            CorporateInstrumentVolumeChangeChart,
+            CorporateInstrumentIndicatorCharts,
+            CorporateInstrumentChartStatus);
+
+        var series = CorporateInstrumentPriceChart.Series?.ToList() ?? new List<ISeries>();
+        var period = (CorporateMovingAverageSelector.SelectedItem as ComboBoxItem)?.Tag?.ToString();
+        if (int.TryParse(period, out var movingAveragePeriod)
+            && movingAveragePeriod > 0)
+        {
+            series.Add(CreateNewsMovingAverageSeries(closes, movingAveragePeriod));
+        }
+
+        foreach (var chartSeries in series.OfType<LineSeries<double?>>())
+        {
+            chartSeries.GeometrySize = 0;
+        }
+        CorporateInstrumentPriceChart.Series = series;
     }
 
     private void OnNewsInstrumentSelectionChanged(object? sender, SelectionChangedEventArgs e)
