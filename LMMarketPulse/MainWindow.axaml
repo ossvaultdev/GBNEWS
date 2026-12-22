@@ -65,6 +65,18 @@
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
         </Style>
+        <Style Selector="ListBox#CorporatePriceChartModeSelector ListBoxItem">
+            <Setter Property="BorderBrush" Value="#374151" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="MinHeight" Value="24" />
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="Background" Value="#374151" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
         <Style Selector="ListBox#PriceChartModeSelector ListBoxItem TextBlock">
             <Setter Property="Foreground" Value="White" />
             <Setter Property="FontWeight" Value="Bold" />
@@ -72,6 +84,12 @@
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
         <Style Selector="ListBox#NewsPriceChartModeSelector ListBoxItem TextBlock">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="ListBox#CorporatePriceChartModeSelector ListBoxItem TextBlock">
             <Setter Property="Foreground" Value="White" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="HorizontalAlignment" Value="Center" />
@@ -85,10 +103,17 @@
             <Setter Property="Background" Value="#CBD5E1" />
             <Setter Property="Foreground" Value="#172B4D" />
         </Style>
+        <Style Selector="ListBox#CorporatePriceChartModeSelector ListBoxItem:selected">
+            <Setter Property="Background" Value="#CBD5E1" />
+            <Setter Property="Foreground" Value="#172B4D" />
+        </Style>
         <Style Selector="ListBox#PriceChartModeSelector ListBoxItem:selected TextBlock">
             <Setter Property="Foreground" Value="#172B4D" />
         </Style>
         <Style Selector="ListBox#NewsPriceChartModeSelector ListBoxItem:selected TextBlock">
+            <Setter Property="Foreground" Value="#172B4D" />
+        </Style>
+        <Style Selector="ListBox#CorporatePriceChartModeSelector ListBoxItem:selected TextBlock">
             <Setter Property="Foreground" Value="#172B4D" />
         </Style>
         <Style Selector="TabControl#IndicatorChartsPanel TabItem">
@@ -1211,6 +1236,40 @@
                                    FontSize="11"
                                    Foreground="#68778D"
                                    TextWrapping="Wrap" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <ListBox x:Name="CorporatePriceChartModeSelector"
+                                     SelectionMode="Single"
+                                     SelectedIndex="0"
+                                     SelectionChanged="OnCorporatePriceChartModeChanged">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBoxItem Tag="Close"><TextBlock Text="Line" /></ListBoxItem>
+                                <ListBoxItem Tag="Bars"><TextBlock Text="OHLC" /></ListBoxItem>
+                                <ListBoxItem Tag="Candles"><TextBlock Text="Candlestick" /></ListBoxItem>
+                            </ListBox>
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="Moving average"
+                                           VerticalAlignment="Center" />
+                                <ComboBox x:Name="CorporateMovingAverageSelector"
+                                          Width="90"
+                                          Margin="0,5.6,0,0"
+                                          SelectedIndex="3"
+                                          SelectionChanged="OnCorporateMovingAverageChanged">
+                                    <ComboBoxItem Content="Off" Tag="0" />
+                                    <ComboBoxItem Content="5" Tag="5" />
+                                    <ComboBoxItem Content="10" Tag="10" />
+                                    <ComboBoxItem Content="20" Tag="20" />
+                                    <ComboBoxItem Content="50" Tag="50" />
+                                    <ComboBoxItem Content="100" Tag="100" />
+                                    <ComboBoxItem Content="200" Tag="200" />
+                                </ComboBox>
+                            </StackPanel>
+                        </StackPanel>
+
                         <Border BorderBrush="#374151"
                                 BorderThickness="1"
                                 CornerRadius="6"
@@ -1221,6 +1280,22 @@
                                                 AnimationsSpeed="0"
                                                 TooltipTextSize="12" />
                         </Border>
+
+                        <TextBlock Text="Instrument volume"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#172B4D" />
+                        <Border BorderBrush="#374151"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="4">
+                            <lvc:CartesianChart x:Name="CorporateInstrumentVolumeChart"
+                                                Height="120"
+                                                LegendPosition="Hidden"
+                                                AnimationsSpeed="0"
+                                                TooltipTextSize="12" />
+                        </Border>
+
                         <TextBlock Text="Corporate Actions"
                                    FontSize="14"
                                    FontWeight="SemiBold"
@@ -1258,6 +1333,16 @@
                                 </ListBox>
                             </Grid>
                         </ScrollViewer>
+
+                        <lvc:CartesianChart x:Name="CorporateInstrumentVolumeChangeChart"
+                                            Height="0"
+                                            IsVisible="False" />
+                        <TabControl x:Name="CorporateInstrumentIndicatorCharts"
+                                    IsVisible="False"
+                                    Height="0" />
+                        <TextBlock x:Name="CorporateInstrumentChartStatus"
+                                   IsVisible="False"
+                                   Height="0" />
                     </StackPanel>
                 </ScrollViewer>
             </Border>

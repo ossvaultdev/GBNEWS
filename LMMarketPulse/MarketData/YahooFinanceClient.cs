@@ -110,6 +110,74 @@ public sealed class YahooFinanceClient
             return Repository.GetCorporateActions(symbol);
         }
 
+        try
+        {
+            var summaryUri = new Uri(
+                "https://query2.finance.yahoo.com/v10/finance/quoteSummary/" +
+                Uri.EscapeDataString(symbol) +
+                "?modules=calendarEvents%2CdefaultKeyStatistics");
+            using var summaryResponse = await HttpClient.GetAsync(summaryUri, cancellationToken);
+            if (summaryResponse.IsSuccessStatusCode)
+            {
+                using var summaryDocument = JsonDocument.Parse(
+                    await summaryResponse.Content.ReadAsStringAsync(cancellationToken));
+                var summaryResult = summaryDocument.RootElement
+                    .GetProperty("quoteSummary")
+                    .GetProperty("result")[0];
+
+                double? dividendAmount = null;
+                long? dividendDate = null;
+                if (summaryResult.TryGetProperty("defaultKeyStatistics", out var statistics)
+                    && statistics.TryGetProperty("lastDividendValue", out var lastDividend)
+                    && lastDividend.TryGetProperty("raw", out var dividendRaw)
+                    && dividendRaw.TryGetDouble(out var dividendValue))
+                {
+                    dividendAmount = dividendValue;
+                }
+
+                if (summaryResult.TryGetProperty("calendarEvents", out var calendar)
+                    && calendar.TryGetProperty("exDividendDate", out var exDividend)
+                    && exDividend.TryGetProperty("raw", out var exDividendRaw)
+                    && exDividendRaw.TryGetInt64(out var exDividendDate))
+                {
+                    dividendDate = exDividendDate;
+                }
+                else if (summaryResult.TryGetProperty("defaultKeyStatistics", out statistics)
+                    && statistics.TryGetProperty("lastDividendDate", out var lastDividendDate)
+                    && lastDividendDate.TryGetProperty("raw", out var lastDividendDateRaw)
+                    && lastDividendDateRaw.TryGetInt64(out var lastDividendDateValue))
+                {
+                    dividendDate = lastDividendDateValue;
+                }
+
+                if (dividendAmount.HasValue || dividendDate.HasValue)
+                {
+                    var date = dividendDate.HasValue
+                        ? DateTimeOffset.FromUnixTimeSeconds(dividendDate.Value)
+                        : DateTimeOffset.UtcNow;
+                    (DateTimeOffset Date, string Type, double? Amount, string Details)[] fallbackActions =
+                    [
+                        (
+                            date,
+                            "Dividend",
+                            dividendAmount,
+                            dividendAmount.HasValue
+                                ? $"{dividendAmount.Value.ToString("0.######", CultureInfo.InvariantCulture)} per share (latest available)"
+                                : "Latest dividend date available"
+                        )
+                    ];
+                    Repository.SaveCorporateActions(symbol, fallbackActions);
+                    return Repository.GetCorporateActions(symbol);
+                }
+            }
+        }
+        catch (HttpRequestException)
+        {
+        }
+        catch (JsonException)
+        {
+        }
+
         return stored;
     }
 
