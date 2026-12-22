@@ -1,101 +1,195 @@
 # LMMarketPulse
 
-LMMarketPulse is a cross-platform desktop market-analysis application built with C#, .NET 11, and Avalonia. It combines manually entered or downloaded historical market data with several forecasting methods, technical indicators, and chart visualizations. The application is intended as an exploratory analysis tool; forecasts are estimates and not investment advice or a guarantee of future performance.
+LMMarketPulse est une application de bureau multiplateforme d’analyse de
+séries de marché, construite avec C#, .NET 11 et Avalonia. Elle permet de
+saisir ou d’importer des données historiques, d’effectuer des prévisions,
+d’analyser des indicateurs techniques, de consulter des actualités financières
+et d’afficher les résultats sous forme de graphiques. Il s’agit d’un outil
+d’exploration : les prévisions sont des estimations, pas des conseils en
+investissement ni une garantie de performance future.
 
-## Main capabilities
+## Fonctionnalités actuelles
 
-### Market data
+### Données de marché
 
-- Downloads daily historical prices from Yahoo Finance and cryptocurrencies from CoinGecko.
-- Provides an embedded, searchable catalog of market instruments and indexes.
-- Imports data into close/value, OHLC, and volume views.
-- Accepts manual series input separated by semicolons, commas, spaces, tabs, or line breaks.
-- Displays percentage changes for prices and traded or aggregated volume.
+- Téléchargement des historiques quotidiens depuis Yahoo Finance.
+- Téléchargement de l’historique quotidien des cryptomonnaies depuis CoinGecko.
+- Recherche dans un catalogue intégré d’instruments : indices, actions,
+  matières premières, métaux et cryptomonnaies.
+- Choix d’une période : 1 mois, 3 mois, 6 mois, 1 an ou toutes les données
+  disponibles.
+- Affichage des données Close/valeur, OHLC et volume.
+- Saisie manuelle d’une série séparée par des points-virgules, virgules,
+  espaces, tabulations ou sauts de ligne.
+- Calcul et affichage des variations en pourcentage des cours et volumes.
+- Mise en cache locale des données téléchargées dans SQLite pour les réutiliser.
 
-Yahoo volume represents traded volume, while CoinGecko volume is reported as 24-hour aggregated volume in USD. Market lists are embedded and are not refreshed automatically.
+Le volume Yahoo représente un volume échangé, tandis que le volume CoinGecko
+correspond à un volume agrégé sur 24 heures exprimé en USD. Les listes et
+classements intégrés ne sont pas actualisés automatiquement.
 
-### Forecasting
+### Prévisions
 
-LMMarketPulse can calculate forecasts for 1 to 24 periods using one or more selected models:
+LMMarketPulse peut calculer un horizon de 1 à 24 périodes avec un ou plusieurs
+des modèles suivants :
 
-- Linear regression
-- Moving average
-- EMA
-- Stochastic oscillator
-- MACD
-- RSI
-- Ichimoku
-- DMI
-- ADX
-- Holt double exponential smoothing
-- ARIMA-style estimation
-- Chronos-Bolt-Tiny ONNX inference
+- Régression linéaire ;
+- moyenne mobile ;
+- EMA ;
+- Stochastic ;
+- MACD ;
+- RSI ;
+- Ichimoku ;
+- DMI ;
+- ADX ;
+- lissage exponentiel double de Holt ;
+- ARIMA (1,1,0) ;
+- Chronos-Bolt-Tiny avec inférence ONNX.
 
-Forecasts can be computed from absolute observations or from successive percentage changes. In percentage-change mode, the application converts projected changes back to prices from the latest close and requires positive prices.
+Les prévisions peuvent être calculées à partir des observations absolues ou
+des variations successives en pourcentage. En mode pourcentage, les variations
+projetées sont ramenées au dernier cours et les cours doivent être strictement
+positifs.
 
-Some technical models require complete OHLC data retrieved from the market rather than a manually entered close-only series. The UI validates minimum observations and model-specific periods before running calculations.
+Les modèles techniques tels que Stochastic, Ichimoku, DMI et ADX peuvent
+nécessiter des données OHLC complètes provenant d’un fournisseur plutôt qu’une
+série saisie manuellement composée uniquement de cours de clôture. L’interface
+vérifie les nombres d’observations et les paramètres avant le calcul.
 
-### ONNX forecasting
+La vue de résultats peut présenter les projections de chaque modèle, la moyenne
+des modèles sélectionnés, la dynamique projetée, les informations sur les
+modèles et les détails de calcul.
 
-The Chronos-Bolt-Tiny option uses a quantized community ONNX export of approximately 10 MB. The model is downloaded on first use and cached locally. The application uses the median (`q50`) forecast output. Model availability and licensing should be checked independently before relying on the export.
+### Chronos-Bolt-Tiny ONNX
 
-### News sentiment column
+L’option Chronos-Bolt-Tiny utilise un export communautaire ONNX quantifié et
+retourne le quantile médian (`q50`). L’application télécharge le modèle lors de
+sa première utilisation, vérifie sa taille et son empreinte SHA-256 configurées,
+puis le conserve dans le cache local. La disponibilité et les conditions de
+licence de l’export doivent être vérifiées indépendamment avant toute
+utilisation.
 
-The News workspace has a fifth sentiment column displaying a score from -10 (negative) to +10 (positive). It associates the result with the underlyings detected for each headline.
+### Actualités et analyse de sentiment
 
-An optional Microsoft.ML.OnnxRuntime model can be placed at `Models/news-sentiment.onnx`. The integration currently supports a text-string model input and 1, 2, or 3 floating-point outputs. Three-class outputs are interpreted as negative/neutral/positive. Model architecture, preprocessing, tokenizer, label order, license, and redistribution terms must match the selected export. Until a compatible model is provided, the application clearly labels its deterministic lexical fallback as `(fallback)`; this fallback is not a LLM.
+- Actualisation des actualités financières mondiales depuis le flux RSS de
+  Google News.
+- Affichage de la date/heure de publication, de la source, du sous-jacent
+  détecté, du titre et du sentiment.
+- Chargement des actualités propres à un instrument dans l’espace News.
+- Filtrage des points d’actualités mondiales, propres à l’instrument ou neutres
+  sur le graphique de l’instrument.
+- Analyse des titres avec une analyse lexicale déterministe ou un modèle ONNX
+  de sentiment compatible.
 
-No Python runtime is used by LMMarketPulse for this feature. Microsoft/Microsoft.ML packages are used for ONNX execution.
+Le score de sentiment est compris entre -10 (négatif) et +10 (positif). Le
+résultat lexical de secours est identifié avec `(fallback)` et n’est pas un
+grand modèle de langage.
 
-### Charts and analysis
+Un modèle Microsoft.ML.OnnxRuntime optionnel peut être placé dans
+`Models/news-sentiment.onnx` relativement au répertoire de sortie/déploiement
+de l’application. L’intégration prend en charge une entrée tensorielle de
+texte et une sortie flottante à 1, 2 ou 3 valeurs. Les sorties à trois valeurs
+sont interprétées comme négatif/neutre/positif. L’architecture, le
+prétraitement, le tokenizer, l’ordre des classes, la licence et les conditions
+de redistribution du modèle doivent correspondre à l’export utilisé.
 
-The application can display:
+LMMarketPulse n’utilise aucun runtime Python pour l’analyse de sentiment.
 
-- Historical prices and forecast lines
-- Close, OHLC bar, or candlestick chart modes
-- Projected momentum
-- Volume and volume changes
-- Technical indicator charts
-- An average of the selected model forecasts
+### Graphiques et espace instrument
 
-## Project structure
+L’application peut afficher :
 
-- `MainWindow.axaml` and `MainWindow.axaml.cs`: Avalonia UI and application workflow.
-- `MarketData/`: Yahoo Finance and CoinGecko clients, market instrument catalog, and market bar data structures.
-- `Forecasting/`: forecast implementations, chart presentation, and technical indicator calculations.
-- `Documents/`: supporting project text.
-- `App.axaml` and `App.axaml.cs`: Avalonia application resources and startup.
-- `LMMarketPulse.csproj`: project configuration and NuGet dependencies.
+- les cours historiques et les lignes de prévision ;
+- les cours en mode Close, barres OHLC ou chandeliers ;
+- les volumes échangés ou agrégés et leurs variations en pourcentage ;
+- les graphiques des indicateurs techniques ;
+- une moyenne mobile configurable pour l’instrument ;
+- les projections individuelles et la moyenne des modèles ;
+- les actualités propres à un instrument superposées au graphique ;
+- les news mondiales et propres à l’instrument dans l’espace News.
+
+## Fichiers locaux et emplacements
+
+LMMarketPulse utilise `Environment.SpecialFolder.LocalApplicationData`.
+
+Sous Windows, le répertoire normal est :
+
+```text
+%LOCALAPPDATA%\LMMarketPulse\
+```
+
+Emplacements actuels :
+
+- Base SQLite des données de marché :
+  `%LOCALAPPDATA%\LMMarketPulse\market-data.sqlite3`
+- Modèle Chronos-Bolt-Tiny :
+  `%LOCALAPPDATA%\LMMarketPulse\Models\Chronos-Bolt-Tiny\model_quantized.onnx`
+- Modèle optionnel d’analyse de sentiment :
+  `Models/news-sentiment.onnx`, relativement à
+  `AppContext.BaseDirectory`
+
+L’application crée le répertoire utilisateur et la base SQLite si nécessaire.
+Le modèle Chronos est téléchargé dans le cache local lors de sa première
+utilisation. Le modèle de sentiment est recherché séparément dans le répertoire
+de sortie/déploiement et n’est pas placé dans le cache LocalApplicationData.
+
+Sous macOS et Linux, `LocalApplicationData` est résolu vers l’emplacement
+applicatif approprié à la plateforme.
+
+## Structure du projet
+
+- `MainWindow.axaml` et `MainWindow.axaml.cs` : interface Avalonia et flux
+  applicatifs.
+- `MarketData/` : clients Yahoo Finance et CoinGecko, catalogue d’instruments,
+  dépôt SQLite et structures des barres de marché.
+- `Forecasting/` : modèles de prévision, intégration Chronos ONNX, présentation
+  des graphiques et calculs d’indicateurs techniques.
+- `NewsSentimentAnalyzer.cs` : analyse lexicale de secours et intégration ONNX
+  optionnelle.
+- `Documents/` : textes annexes du projet.
+- `App.axaml` et `App.axaml.cs` : ressources Avalonia et démarrage.
+- `LMMarketPulse.csproj` : configuration du projet et dépendances NuGet.
 
 ## Technologies
 
-- C# and .NET 11
-- Avalonia 12
-- LiveChartsCore with SkiaSharp for Avalonia
-- Microsoft.ML.OnnxRuntime
-- Yahoo Finance and CoinGecko HTTP data sources
+- C# et .NET 11 ;
+- Avalonia 12 ;
+- LiveChartsCore avec SkiaSharp pour Avalonia ;
+- Microsoft.ML.OnnxRuntime ;
+- Microsoft.Data.Sqlite ;
+- Yahoo Finance, CoinGecko et Google News RSS.
 
-## Prerequisites
+## Prérequis
 
-- A .NET 11 SDK
-- Internet access for Yahoo Finance, CoinGecko, and first-use Chronos-Bolt-Tiny model download
-- Platform support required by Avalonia and the application's native/runtime dependencies
+- SDK .NET 11 ;
+- accès Internet pour Yahoo Finance, CoinGecko, Google News RSS et le
+  téléchargement initial de Chronos-Bolt-Tiny ;
+- prise en charge Avalonia et des dépendances natives/runtime de la plateforme.
 
-## Build and run
+## Compilation et exécution
 
-From the repository root:
+Depuis la racine du dépôt :
 
 ```powershell
 dotnet restore LMMarketPulse\LMMarketPulse.csproj
 dotnet run --project LMMarketPulse\LMMarketPulse.csproj
 ```
 
-To build without starting the application:
+Pour compiler sans lancer l’application :
 
 ```powershell
 dotnet build LMMarketPulse\LMMarketPulse.csproj
 ```
 
-## Data and reliability considerations
+## Fiabilité et données
 
-Market information may be delayed, incomplete, or affected by provider availability and API behavior. Yahoo Finance and CoinGecko integrations should be used according to their respective terms and usage policies. Forecast output should not be considered a trading signal or a substitute for professional financial analysis.
+Les informations de marché peuvent être retardées, incomplètes ou affectées par
+la disponibilité des fournisseurs et le comportement de leurs API. Yahoo
+Finance, CoinGecko, Google News et les sources de modèles doivent être utilisés
+conformément à leurs conditions. Les données mises en cache et les prévisions
+peuvent être anciennes ou incomplètes.
+
+Les sorties des prévisions ne constituent pas des signaux de trading et ne
+remplacent pas une analyse financière professionnelle. Les résultats de
+sentiment sont exploratoires et peuvent être inexacts ; l’analyse lexicale de
+secours n’est pas un modèle de langage.
