@@ -13,6 +13,7 @@ namespace LMMarketPulse.MarketData;
 public sealed class CoinGeckoClient
 {
     private static readonly HttpClient HttpClient = CreateHttpClient();
+    private static readonly MarketDataRepository Repository = new();
     private static readonly ConcurrentDictionary<string, (DateTimeOffset Expiry, IReadOnlyList<MarketBar> Bars)> Cache = new();
     private static readonly SemaphoreSlim FetchGate = new(1, 1);
     private static readonly SemaphoreSlim RequestGate = new(1, 1);
@@ -32,6 +33,56 @@ public sealed class CoinGeckoClient
         string coinId,
         string range,
         CancellationToken cancellationToken = default)
+    {
+        var now = DateTimeOffset.UtcNow;
+        if (string.Equals(range, "all", StringComparison.OrdinalIgnoreCase))
+        {
+            var stored = Repository.GetBars("CoinGecko", coinId);
+            if (stored.Count == 0)
+            {
+                var downloaded = await FetchRangeWithCacheAsync(coinId, "1y", cancellationToken);
+                Repository.SaveBars("CoinGecko", coinId, downloaded);
+            }
+            else if ((now.Date - stored[^1].Timestamp.Date) > TimeSpan.FromDays(2))
+            {
+                var downloaded = await FetchRangeWithCacheAsync(coinId, "1mo", cancellationToken);
+                Repository.SaveBars("CoinGecko", coinId, downloaded);
+            }
+
+            return Repository.GetBars("CoinGecko", coinId);
+        }
+
+        var months = range switch
+        {
+            "1mo" => 1,
+            "3mo" => 3,
+            "6mo" => 6,
+            "1y" => 12,
+            _ => throw new InvalidOperationException("La période d’historique sélectionnée n’est pas prise en charge.")
+        };
+        var start = now.AddMonths(-months);
+        var end = now;
+        foreach (var segment in Repository.GetMissingSegments("CoinGecko", coinId, start, end))
+        {
+            var age = now - segment.Start;
+            var providerRange = age <= TimeSpan.FromDays(45)
+                ? "1mo"
+                : age <= TimeSpan.FromDays(100)
+                    ? "3mo"
+                    : age <= TimeSpan.FromDays(200)
+                        ? "6mo"
+                        : "1y";
+            var downloaded = await FetchRangeWithCacheAsync(coinId, providerRange, cancellationToken);
+            Repository.SaveBars("CoinGecko", coinId, downloaded);
+        }
+
+        return Repository.GetBars("CoinGecko", coinId, start, end);
+    }
+
+    private async Task<IReadOnlyList<MarketBar>> FetchRangeWithCacheAsync(
+        string coinId,
+        string range,
+        CancellationToken cancellationToken)
     {
         var cacheKey = $"{coinId.Trim().ToLowerInvariant()}|{range}";
         if (Cache.TryGetValue(cacheKey, out var cached)

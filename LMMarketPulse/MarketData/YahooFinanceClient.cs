@@ -10,6 +10,7 @@ namespace LMMarketPulse.MarketData;
 public sealed class YahooFinanceClient
 {
     private static readonly HttpClient HttpClient = CreateHttpClient();
+    private static readonly MarketDataRepository Repository = new();
 
     private static HttpClient CreateHttpClient()
     {
@@ -26,9 +27,79 @@ public sealed class YahooFinanceClient
         string range,
         CancellationToken cancellationToken = default)
     {
+        var now = DateTimeOffset.UtcNow;
+        if (string.Equals(range, "all", StringComparison.OrdinalIgnoreCase))
+        {
+            var stored = Repository.GetBars("YahooFinance", symbol);
+            if (stored.Count == 0)
+            {
+                var downloaded = await FetchDailyMarketDataAsync(symbol, "max", cancellationToken);
+                Repository.SaveBars("YahooFinance", symbol, downloaded);
+                return Repository.GetBars("YahooFinance", symbol);
+            }
+
+            var latest = stored[^1].Timestamp;
+            if ((now.Date - latest.Date) > TimeSpan.FromDays(2))
+            {
+                var downloaded = await FetchDailyMarketDataAsync(symbol, "1mo", cancellationToken);
+                Repository.SaveBars("YahooFinance", symbol, downloaded);
+            }
+
+            return Repository.GetBars("YahooFinance", symbol);
+        }
+
+        var months = range switch
+        {
+            "1mo" => 1,
+            "3mo" => 3,
+            "6mo" => 6,
+            "1y" => 12,
+            _ => throw new InvalidOperationException("La période d’historique sélectionnée n’est pas prise en charge.")
+        };
+        var start = now.AddMonths(-months);
+        var end = now;
+        foreach (var segment in Repository.GetMissingSegments("YahooFinance", symbol, start, end))
+        {
+            var downloaded = await FetchDailyMarketDataAsync(
+                symbol,
+                segment.Start,
+                segment.End,
+                cancellationToken);
+            Repository.SaveBars("YahooFinance", symbol, downloaded);
+        }
+
+        return Repository.GetBars("YahooFinance", symbol, start, end);
+    }
+
+    private async Task<IReadOnlyList<MarketBar>> FetchDailyMarketDataAsync(
+        string symbol,
+        string range,
+        CancellationToken cancellationToken)
+    {
         var uri = new Uri(
             $"https://query1.finance.yahoo.com/v8/finance/chart/{Uri.EscapeDataString(symbol)}" +
             $"?range={Uri.EscapeDataString(range)}&interval=1d");
+        return await FetchDailyMarketDataAsync(uri, cancellationToken);
+    }
+
+    private async Task<IReadOnlyList<MarketBar>> FetchDailyMarketDataAsync(
+        string symbol,
+        DateTimeOffset start,
+        DateTimeOffset end,
+        CancellationToken cancellationToken)
+    {
+        var period1 = start.ToUnixTimeSeconds();
+        var period2 = end.ToUnixTimeSeconds();
+        var uri = new Uri(
+            $"https://query1.finance.yahoo.com/v8/finance/chart/{Uri.EscapeDataString(symbol)}" +
+            $"?period1={period1}&period2={period2}&interval=1d");
+        return await FetchDailyMarketDataAsync(uri, cancellationToken);
+    }
+
+    private async Task<IReadOnlyList<MarketBar>> FetchDailyMarketDataAsync(
+        Uri uri,
+        CancellationToken cancellationToken)
+    {
         using var response = await HttpClient.GetAsync(uri, cancellationToken);
         response.EnsureSuccessStatusCode();
 
