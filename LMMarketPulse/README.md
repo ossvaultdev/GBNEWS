@@ -114,9 +114,15 @@ L’application peut afficher :
 - volet macroéconomique remplaçant les actualités mondiales : téléchargement
   depuis FRED ou Yahoo Finance, sélection d’une série, affichage local et
   sauvegarde des observations dans la base SQLite de l’application ;
-- téléchargement automatique de toutes les séries macroéconomiques à la première
-  ouverture de CORPORATE, avec colonnes DATE &amp; TIME, TYPE MACRO, VALUE et
+- téléchargement global automatique à la première ouverture du workspace
+  CORPORATE, relançable à tout moment avec le bouton toujours actif DOWNLOAD ALL,
+  avec colonnes
+  DATE &amp; TIME, TYPE MACRO, VALUE et
   SENTIMENT MARKET ;
+- le catalogue inclut plusieurs séries par catégorie pour Inflation, Labor,
+  Monetary Policy, Interest Rate, Production et External Sector ; DOWNLOAD ALL
+  télécharge et sauvegarde ces séries dans la base locale. La sélection d’une
+  série absente du cache tente aussi son téléchargement individuel.
 - espace instrument avec graphique de cours, mais avec les actions
   corporatives à la place des news d’instrument ;
 - téléchargement des dividendes et splits Yahoo Finance pour les instruments
