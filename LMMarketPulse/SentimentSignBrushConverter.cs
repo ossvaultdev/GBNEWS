@@ -9,16 +9,21 @@ public sealed class SentimentSignBrushConverter : IValueConverter
 {
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        if (value is not IConvertible)
+        var text = value as string
+            ?? (value is IConvertible ? System.Convert.ToString(value, CultureInfo.InvariantCulture) : null);
+        if (string.IsNullOrWhiteSpace(text))
         {
             return Brushes.Gray;
         }
 
+        var sentimentText = text.Split(
+            (char[]?)null,
+            StringSplitOptions.RemoveEmptyEntries)[0];
         if (!double.TryParse(
-                System.Convert.ToString(value, CultureInfo.InvariantCulture),
-                NumberStyles.Float,
-                CultureInfo.InvariantCulture,
-                out var sentiment))
+            sentimentText,
+            NumberStyles.Float,
+            CultureInfo.InvariantCulture,
+            out var sentiment))
         {
             return Brushes.Gray;
         }

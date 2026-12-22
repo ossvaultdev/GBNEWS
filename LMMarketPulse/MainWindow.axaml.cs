@@ -13,6 +13,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using Avalonia.Threading;
 using LiveChartsCore;
 using LiveChartsCore.Defaults;
 using LiveChartsCore.SkiaSharpView;
@@ -30,12 +31,17 @@ public partial class MainWindow : Window
     private readonly YahooFinanceClient _marketDataClient = new();
     private readonly CoinGeckoClient _coinGeckoClient = new();
     private readonly ChronosBoltForecastClient _chronosBoltForecaster = new();
+    private readonly MacroEconomicClient _macroEconomicClient = new();
+    private readonly MarketDataRepository _corporateRepository = new();
     private readonly HttpClient _newsHttpClient = new();
     private readonly NewsSentimentAnalyzer _newsSentimentAnalyzer = new(
         Path.Combine(AppContext.BaseDirectory, "Models", "news-sentiment.onnx"));
     private readonly ObservableCollection<FinancialNewsItem> _newsItems = new();
     private readonly ObservableCollection<FinancialNewsItem> _newsInstrumentItems = new();
+    private readonly ObservableCollection<MacroEconomicTableRow> _macroEconomicRows = new();
+    private readonly ObservableCollection<CorporateActionTableRow> _corporateActionRows = new();
     private IReadOnlyList<MarketBar> _newsInstrumentBars = Array.Empty<MarketBar>();
+    private MarketIndex? _selectedCorporateMarket;
     private MarketIndex? _selectedNewsMarket;
     private MarketIndex? _selectedMarket;
     private bool _isLoadingMarketData;
@@ -44,7 +50,9 @@ public partial class MainWindow : Window
     private IReadOnlyList<MarketBar>? _loadedMarketBars;
     private ForecastChartData? _forecastChartData;
     private bool _newsWorkspaceInitialized;
+    private bool _corporateWorkspaceInitialized;
     private bool _priceWorkspaceInitialized;
+    private bool _isDownloadingMacroEconomicData;
 
     public MainWindow()
     {
@@ -72,9 +80,34 @@ public partial class MainWindow : Window
             });
         }
         NewsMarketSelector.SelectedIndex = 0;
+        foreach (var market in MarketInstrumentCatalog.All)
+        {
+            CorporateMarketSelector.Items.Add(new ComboBoxItem
+            {
+                Content = market.Name,
+                Tag = market
+            });
+        }
+        CorporateMarketSelector.SelectedIndex = 0;
+        MacroEconomicSeriesSelector.Items.Add(new ComboBoxItem
+        {
+            Content = "All Macroeconomic Data",
+            Tag = null
+        });
+        foreach (var series in MacroEconomicClient.Catalog)
+        {
+            MacroEconomicSeriesSelector.Items.Add(new ComboBoxItem
+            {
+                Content = $"{series.Category} — {series.Name}",
+                Tag = series
+            });
+        }
+        MacroEconomicSeriesSelector.SelectedIndex = 0;
         UpdateManualSeriesTable();
         NewsList.ItemsSource = _newsItems;
         NewsInstrumentNewsList.ItemsSource = _newsInstrumentItems;
+        MacroEconomicDataList.ItemsSource = _macroEconomicRows;
+        CorporateActionsList.ItemsSource = _corporateActionRows;
     }
 
     private async void OnLoaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -93,6 +126,7 @@ public partial class MainWindow : Window
     {
         PriceWorkspace.IsVisible = true;
         NewsWorkspace.IsVisible = false;
+        CorporateWorkspace.IsVisible = false;
         if (!_priceWorkspaceInitialized)
         {
             _priceWorkspaceInitialized = true;
@@ -104,6 +138,7 @@ public partial class MainWindow : Window
     {
         PriceWorkspace.IsVisible = false;
         NewsWorkspace.IsVisible = true;
+        CorporateWorkspace.IsVisible = false;
 
         if (_newsWorkspaceInitialized)
         {
@@ -113,6 +148,22 @@ public partial class MainWindow : Window
         _newsWorkspaceInitialized = true;
         OnRefreshNewsClick(null, null!);
         _ = LoadNewsInstrumentAsync();
+    }
+
+    private void OnCorporateHeaderButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        PriceWorkspace.IsVisible = false;
+        NewsWorkspace.IsVisible = false;
+        CorporateWorkspace.IsVisible = true;
+
+        if (_corporateWorkspaceInitialized)
+        {
+            return;
+        }
+
+        _corporateWorkspaceInitialized = true;
+        LoadCachedMacroEconomicData();
+        _ = LoadCorporateInstrumentAsync();
     }
 
     private void OnNewsMarketSelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -136,6 +187,266 @@ public partial class MainWindow : Window
         if (NewsInstrumentSelector.Items.Count > 0)
         {
             NewsInstrumentSelector.SelectedIndex = 0;
+        }
+    }
+
+    private void OnMacroEconomicSeriesSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        LoadCachedMacroEconomicData();
+    }
+
+    private async void OnDownloadMacroEconomicDataClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        MacroEconomicSeriesSelector.SelectedIndex = 0;
+        await DownloadAllMacroEconomicDataAsync();
+    }
+
+    private async Task DownloadAllMacroEconomicDataAsync()
+    {
+        if (_isDownloadingMacroEconomicData)
+        {
+            return;
+        }
+
+        _isDownloadingMacroEconomicData = true;
+        DownloadAllMacroEconomicButton.IsEnabled = false;
+        var successes = 0;
+        var failures = new List<string>();
+        try
+        {
+            MacroEconomicStatus.Text =
+                $"Downloading all {MacroEconomicClient.Catalog.Count} macroeconomic series...";
+            var downloads = await Task.WhenAll(MacroEconomicClient.Catalog.Select(async series =>
+            {
+                try
+                {
+                    var observations = await _macroEconomicClient.DownloadAsync(series);
+                    return (Series: (MacroEconomicSeries?)series,
+                            Observations: (IReadOnlyList<MacroEconomicObservation>?)observations,
+                            Error: (string?)null);
+                }
+                catch (Exception exception)
+                {
+                    return (Series: (MacroEconomicSeries?)series,
+                            Observations: (IReadOnlyList<MacroEconomicObservation>?)null,
+                            Error: (string?)exception.Message);
+                }
+            }));
+
+            foreach (var download in downloads)
+            {
+                if (download.Observations is not null)
+                {
+                    _corporateRepository.SaveMacroEconomicObservations(
+                        download.Series!.Provider,
+                        download.Series!.Code,
+                        download.Observations.Select(observation =>
+                            (observation.Timestamp, observation.Value)));
+                    successes++;
+                    Dispatcher.UIThread.Post(LoadCachedMacroEconomicData, DispatcherPriority.Background);
+                }
+                else
+                {
+                    failures.Add($"{download.Series!.Name}: {download.Error}");
+                }
+            }
+        }
+        finally
+        {
+            Dispatcher.UIThread.Post(() =>
+            {
+                LoadCachedMacroEconomicData();
+                MacroEconomicStatus.Text = failures.Count == 0
+                    ? $"{successes} macroeconomic series downloaded and saved to the local database."
+                    : $"{successes} series downloaded. Failures: {string.Join("; ", failures)}";
+                DownloadAllMacroEconomicButton.IsEnabled = true;
+                _isDownloadingMacroEconomicData = false;
+                MacroEconomicDataList.ItemsSource = null;
+                MacroEconomicDataList.ItemsSource = _macroEconomicRows;
+            }, DispatcherPriority.Background);
+        }
+    }
+
+    private void LoadCachedMacroEconomicData()
+    {
+        var selectedSeries = MacroEconomicSeriesSelector.SelectedItem is ComboBoxItem { Tag: MacroEconomicSeries series }
+            ? series
+            : null;
+        var selectedSeriesList = selectedSeries is null
+            ? MacroEconomicClient.Catalog
+            : (IReadOnlyList<MacroEconomicSeries>)[selectedSeries];
+
+        var rows = new List<(MacroEconomicSeries Series, DateTimeOffset Timestamp, double Value)>();
+        foreach (var macroSeries in selectedSeriesList)
+        {
+            var observations = _corporateRepository.GetMacroEconomicObservations(
+                macroSeries.Provider,
+                macroSeries.Code);
+            foreach (var observation in observations)
+            {
+                rows.Add((macroSeries, observation.Timestamp, observation.Value));
+            }
+        }
+
+        _macroEconomicRows.Clear();
+        foreach (var row in rows
+                     .OrderByDescending(item => item.Timestamp))
+        {
+            var observations = rows
+                .Where(item => item.Series.Code == row.Series.Code)
+                .OrderBy(item => item.Timestamp)
+                .ToList();
+            var index = observations.FindIndex(item =>
+                item.Timestamp == row.Timestamp && item.Value == row.Value);
+            var previous = index > 0 ? observations[index - 1].Value : (double?)null;
+            var (sentimentScore, sentimentLabel) =
+                CalculateMacroEconomicSentiment(row.Series, row.Value, previous);
+
+            _macroEconomicRows.Add(new MacroEconomicTableRow(
+                row.Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm"),
+                $"{row.Series.Category} — {row.Series.Name}",
+                $"{row.Value.ToString("0.######", EnglishCulture)} {row.Series.Unit}",
+                $"{sentimentScore:+0.0;-0.0;0.0}  {sentimentLabel}"));
+        }
+        MacroEconomicStatus.Text = rows.Count == 0
+            ? "No macroeconomic data is available yet."
+            : $"{rows.Count} observations available in the local database.";
+    }
+
+    private static (double Score, string Label) CalculateMacroEconomicSentiment(
+        MacroEconomicSeries series,
+        double value,
+        double? previousValue)
+    {
+        if (!previousValue.HasValue || previousValue.Value == 0)
+        {
+            return (0, "Neutral");
+        }
+
+        var percentChange = (value - previousValue.Value) / Math.Abs(previousValue.Value) * 100;
+        var adverseCategories = series.Category is "Inflation" or "Labor"
+            or "Monetary policy" or "Interest rates";
+        var marketDirection = adverseCategories ? -percentChange : percentChange;
+        var score = Math.Clamp(marketDirection * 2, -10, 10);
+        var label = score >= 2
+            ? "Positive"
+            : score <= -2
+                ? "Negative"
+                : "Neutral";
+        return (score, label);
+    }
+
+    private void OnCorporateMarketSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (CorporateMarketSelector.SelectedItem is not ComboBoxItem { Tag: MarketIndex market })
+        {
+            return;
+        }
+
+        _selectedCorporateMarket = market;
+        CorporateInstrumentSelector.Items.Clear();
+        foreach (var instrument in market.Instruments)
+        {
+            CorporateInstrumentSelector.Items.Add(new ComboBoxItem
+            {
+                Content = $"{instrument.Name} ({instrument.Symbol})",
+                Tag = instrument
+            });
+        }
+
+        if (CorporateInstrumentSelector.Items.Count > 0)
+        {
+            CorporateInstrumentSelector.SelectedIndex = 0;
+        }
+    }
+
+    private void OnCorporateInstrumentSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (CorporateInstrumentSelector == null || CorporateInstrumentRangeSelector == null)
+        {
+            return;
+        }
+        if (ReferenceEquals(sender, CorporateInstrumentRangeSelector)
+            || CorporateInstrumentSelector.SelectedItem is ComboBoxItem)
+        {
+            _ = LoadCorporateInstrumentAsync();
+        }
+    }
+
+    private async void OnLoadCorporateInstrumentClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        await LoadCorporateInstrumentAsync();
+    }
+
+    private async Task LoadCorporateInstrumentAsync()
+    {
+        if (CorporateInstrumentSelector.SelectedItem is not ComboBoxItem
+            {
+                Tag: MarketInstrument instrument
+            }
+            || CorporateInstrumentRangeSelector.SelectedItem is not ComboBoxItem { Tag: string range })
+        {
+            return;
+        }
+
+        CorporateInstrumentStatus.Text = $"Loading {instrument.Name}...";
+        try
+        {
+            IReadOnlyList<MarketBar> bars;
+            if (instrument.Provider == MarketDataProvider.CoinGecko)
+            {
+                bars = await _coinGeckoClient.GetDailyMarketDataAsync(
+                    instrument.ProviderId ?? instrument.Symbol,
+                    range);
+            }
+            else
+            {
+                bars = await _marketDataClient.GetDailyMarketDataAsync(instrument.Symbol, range);
+            }
+
+            var closes = bars
+                .Where(bar => bar.Close.HasValue)
+                .Select(bar => (double?)bar.Close!.Value)
+                .ToArray();
+            CorporateInstrumentPriceChart.Series =
+            [
+                new LineSeries<double?>
+                {
+                    Name = instrument.Symbol,
+                    Values = closes,
+                    Fill = null
+                }
+            ];
+            CorporateInstrumentStatus.Text =
+                $"{bars.Count} observations loaded for {instrument.Name}.";
+
+            if (instrument.Provider == MarketDataProvider.YahooFinance)
+            {
+                CorporateActionsStatus.Text = "Downloading corporate actions...";
+                var actions = await _marketDataClient.GetCorporateActionsAsync(instrument.Symbol);
+                _corporateActionRows.Clear();
+                foreach (var action in actions)
+                {
+                    _corporateActionRows.Add(new CorporateActionTableRow(
+                        action.Date.ToLocalTime().ToString("yyyy-MM-dd"),
+                        action.Type,
+                        action.Amount?.ToString("0.######", EnglishCulture) ?? "—",
+                        action.Details));
+                }
+                CorporateActionsStatus.Text = actions.Count == 0
+                    ? "No corporate actions found for the available period or in the cache."
+                    : $"{actions.Count} corporate actions available.";
+            }
+            else
+            {
+                _corporateActionRows.Clear();
+                CorporateActionsStatus.Text =
+                    "Yahoo corporate actions are not available for CoinGecko instruments.";
+            }
+        }
+        catch (Exception exception)
+        {
+            CorporateInstrumentStatus.Text = $"Error: {exception.Message}";
         }
     }
 
@@ -2015,3 +2326,15 @@ public sealed class FinancialNewsItem
     public string SentimentText =>
         $"{Underlying}: {SentimentScore:+0.0;-0.0;0.0}  {SentimentLabel}";
 }
+
+public sealed record MacroEconomicTableRow(
+    string Date,
+    string Series,
+    string Value,
+    string Sentiment);
+
+public sealed record CorporateActionTableRow(
+    string Date,
+    string Action,
+    string Amount,
+    string Details);
