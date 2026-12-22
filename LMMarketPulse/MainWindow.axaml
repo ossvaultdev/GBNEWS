@@ -243,6 +243,7 @@
                                             <ComboBoxItem Content="3 months" Tag="3mo" />
                                             <ComboBoxItem Content="6 months" Tag="6mo" />
                                             <ComboBoxItem Content="1 year" Tag="1y" />
+                                            <ComboBoxItem Content="ALL" Tag="all" />
                                         </ComboBox>
                                         <Button x:Name="FetchMarketDataButton"
                                                 Content="Fetch prices"
@@ -934,6 +935,7 @@
                                 <ComboBoxItem Content="3 months" Tag="3mo" />
                                 <ComboBoxItem Content="6 months" Tag="6mo" />
                                 <ComboBoxItem Content="1 year" Tag="1y" />
+                                <ComboBoxItem Content="ALL" Tag="all" />
                             </ComboBox>
                             <Button Grid.Column="3"
                                     Content="LOAD"
