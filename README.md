@@ -43,6 +43,8 @@ Les fonctionnalités actuelles comprennent :
 - moyenne mobile configurable et actualités propres à un instrument ;
 - actualités financières mondiales Google News RSS ;
 - détection de sous-jacents et analyse de sentiment lexical ou ONNX optionnelle.
+- workspace CORPORATE avec données macroéconomiques téléchargeables et actions
+  corporatives des instruments, enregistrées dans SQLite.
 
 Sous Windows, les données de marché sont mises en cache dans
 `%LOCALAPPDATA%\LMMarketPulse\market-data.sqlite3` et le modèle

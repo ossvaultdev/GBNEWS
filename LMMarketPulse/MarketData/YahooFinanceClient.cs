@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
@@ -20,6 +21,96 @@ public sealed class YahooFinanceClient
         };
         client.DefaultRequestHeaders.UserAgent.ParseAdd("GBNEWS-LMMarketPulse/1.0");
         return client;
+    }
+
+    public async Task<IReadOnlyList<(DateTimeOffset Date, string Type, double? Amount, string Details)>>
+        GetCorporateActionsAsync(
+            string symbol,
+            CancellationToken cancellationToken = default)
+    {
+        var stored = Repository.GetCorporateActions(symbol);
+        var uri = new Uri(
+            $"https://query1.finance.yahoo.com/v8/finance/chart/{Uri.EscapeDataString(symbol)}" +
+            "?range=5y&interval=1d&events=div%2Csplits");
+        using var response = await HttpClient.GetAsync(uri, cancellationToken);
+        response.EnsureSuccessStatusCode();
+        using var document = JsonDocument.Parse(
+            await response.Content.ReadAsStringAsync(cancellationToken));
+
+        var chart = document.RootElement.GetProperty("chart");
+        if (chart.TryGetProperty("error", out var chartError)
+            && chartError.ValueKind != JsonValueKind.Null)
+        {
+            return stored;
+        }
+
+        var actions = new List<(DateTimeOffset Date, string Type, double? Amount, string Details)>();
+        var result = chart.GetProperty("result")[0];
+        if (result.TryGetProperty("events", out var events))
+        {
+            if (events.TryGetProperty("dividends", out var dividends))
+            {
+                foreach (var dividend in dividends.EnumerateObject())
+                {
+                    if (!dividend.Value.TryGetProperty("date", out var dateValue)
+                        || !dateValue.TryGetInt64(out var unixDate))
+                    {
+                        continue;
+                    }
+
+                    dividend.Value.TryGetProperty("amount", out var amountValue);
+                    amountValue.TryGetDouble(out var amount);
+                    actions.Add((
+                        DateTimeOffset.FromUnixTimeSeconds(unixDate),
+                        "Dividend",
+                        amountValue.ValueKind == JsonValueKind.Number ? amount : null,
+                        amountValue.ValueKind == JsonValueKind.Number
+                            ? $"{amount.ToString("0.######", CultureInfo.InvariantCulture)} per share"
+                            : "Dividend"));
+                }
+            }
+
+            if (events.TryGetProperty("splits", out var splits))
+            {
+                foreach (var split in splits.EnumerateObject())
+                {
+                    if (!split.Value.TryGetProperty("date", out var dateValue)
+                        || !dateValue.TryGetInt64(out var unixDate))
+                    {
+                        continue;
+                    }
+
+                    var numerator = split.Value.TryGetProperty("numerator", out var numeratorValue)
+                        && numeratorValue.TryGetDouble(out var numeratorNumber)
+                        ? numeratorNumber
+                        : (double?)null;
+                    var denominator = split.Value.TryGetProperty("denominator", out var denominatorValue)
+                        && denominatorValue.TryGetDouble(out var denominatorNumber)
+                        ? denominatorNumber
+                        : (double?)null;
+                    var ratio = split.Value.TryGetProperty("splitRatio", out var ratioValue)
+                        ? ratioValue.GetString() ?? string.Empty
+                        : string.Empty;
+                    actions.Add((
+                        DateTimeOffset.FromUnixTimeSeconds(unixDate),
+                        "Split",
+                        null,
+                        string.IsNullOrWhiteSpace(ratio)
+                            ? numerator.HasValue && denominator.HasValue
+                                ? $"{numerator:0.######}:{denominator:0.######}"
+                                : "Stock split"
+                            : ratio));
+                }
+            }
+        }
+
+        if (actions.Count > 0)
+        {
+            Repository.SaveCorporateActions(symbol, actions);
+            return Repository.GetCorporateActions(symbol);
+        }
+
+        return stored;
     }
 
     public async Task<IReadOnlyList<MarketBar>> GetDailyMarketDataAsync(

@@ -108,6 +108,22 @@ L’application peut afficher :
 - les actualités propres à un instrument superposées au graphique ;
 - les news mondiales et propres à l’instrument dans l’espace News.
 
+### Workspace CORPORATE
+
+- bouton **CORPORATE** à droite de **NEWS** ;
+- volet macroéconomique remplaçant les actualités mondiales : téléchargement
+  depuis FRED ou Yahoo Finance, sélection d’une série, affichage local et
+  sauvegarde des observations dans la base SQLite de l’application ;
+- téléchargement automatique de toutes les séries macroéconomiques à la première
+  ouverture de CORPORATE, avec colonnes DATE &amp; TIME, TYPE MACRO, VALUE et
+  SENTIMENT MARKET ;
+- espace instrument avec graphique de cours, mais avec les actions
+  corporatives à la place des news d’instrument ;
+- téléchargement des dividendes et splits Yahoo Finance pour les instruments
+  Yahoo, avec sauvegarde des actions dans SQLite ;
+- les données de marché et actions en cache utilisent le mécanisme local commun
+  à l’application.
+
 ## Fichiers locaux et emplacements
 
 LMMarketPulse utilise `Environment.SpecialFolder.LocalApplicationData`.

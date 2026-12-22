@@ -153,6 +153,12 @@
                             Foreground="White"
                             FontWeight="Bold"
                             Click="OnNewsHeaderButtonClick" />
+                    <Button Content="CORPORATE"
+                            Padding="12,6"
+                            Background="#374151"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Click="OnCorporateHeaderButtonClick" />
                     <Button Content="EXIT"
                             Padding="12,6"
                             Background="#374151"
@@ -1083,6 +1089,175 @@
                         <TextBlock x:Name="NewsInstrumentChartStatus"
                                    IsVisible="False"
                                    Height="0" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+        <Grid x:Name="CorporateWorkspace"
+              Grid.Row="1"
+              ColumnDefinitions="886,*"
+              IsVisible="False"
+              Background="#F3F5F8">
+            <Border Grid.Column="0"
+                    Margin="0,12,12,12"
+                    Background="White"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <Grid RowDefinitions="Auto,Auto,Auto,*">
+                    <TextBlock Grid.Row="0"
+                               Text="Macroeconomic Data"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#172B4D"
+                               Margin="12,12,12,8" />
+                    <Grid Grid.Row="1"
+                          ColumnDefinitions="*,Auto"
+                          Margin="12,0,12,8"
+                          ColumnSpacing="8">
+                        <ComboBox x:Name="MacroEconomicSeriesSelector"
+                                  Grid.Column="0"
+                                  HorizontalAlignment="Stretch"
+                                  SelectionChanged="OnMacroEconomicSeriesSelectionChanged" />
+                        <Button Grid.Column="1"
+                                x:Name="DownloadAllMacroEconomicButton"
+                                Content="DOWNLOAD ALL"
+                                Padding="12,6"
+                                Click="OnDownloadMacroEconomicDataClick" />
+                    </Grid>
+                    <TextBlock x:Name="MacroEconomicStatus"
+                               Grid.Row="2"
+                               Margin="12,0,12,8"
+                               FontSize="11"
+                               Foreground="#68778D"
+                               TextWrapping="Wrap" />
+                    <ScrollViewer Grid.Row="3"
+                                  Margin="12,0,12,12"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <Grid RowDefinitions="Auto,*">
+                            <Grid Grid.Row="0"
+                                  ColumnDefinitions="180,180,240,220"
+                                  Background="#E8EDF4">
+                                <TextBlock Grid.Column="0" Text="DATE &amp; TIME" FontWeight="SemiBold" Padding="8,6" />
+                                <TextBlock Grid.Column="1" Text="TYPE MACRO" FontWeight="SemiBold" Padding="8,6" />
+                                <TextBlock Grid.Column="2" Text="VALUE" FontWeight="SemiBold" Padding="8,6" />
+                                <TextBlock Grid.Column="3" Text="SENTIMENT MARKET" FontWeight="SemiBold" Padding="8,6" />
+                            </Grid>
+                            <ListBox x:Name="MacroEconomicDataList"
+                                     Grid.Row="1"
+                                     BorderBrush="#CBD5E1"
+                                     BorderThickness="1">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="local:MacroEconomicTableRow">
+                                        <Grid ColumnDefinitions="180,180,240,220">
+                                            <TextBlock Grid.Column="0" Text="{Binding Date}" Padding="8,6" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Series}" Padding="8,6" TextWrapping="Wrap" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Value}" Padding="8,6" />
+                                            <TextBlock Grid.Column="3"
+                                                       Text="{Binding Sentiment}"
+                                                       Foreground="{Binding Sentiment, Converter={StaticResource SentimentSignBrushConverter}}"
+                                                       Padding="8,6"
+                                                       TextWrapping="Wrap" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+            <Border Grid.Column="1"
+                    HorizontalAlignment="Stretch"
+                    Margin="0,12,12,12"
+                    Background="White"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="12" Spacing="10">
+                        <TextBlock Text="Instrument Workspace"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#172B4D" />
+                        <Grid ColumnDefinitions="1.1*,1.7*,Auto,Auto"
+                              ColumnSpacing="8">
+                            <ComboBox x:Name="CorporateMarketSelector"
+                                      Grid.Column="0"
+                                      HorizontalAlignment="Stretch"
+                                      SelectionChanged="OnCorporateMarketSelectionChanged" />
+                            <ComboBox x:Name="CorporateInstrumentSelector"
+                                      Grid.Column="1"
+                                      HorizontalAlignment="Stretch"
+                                      SelectionChanged="OnCorporateInstrumentSelectionChanged" />
+                            <ComboBox x:Name="CorporateInstrumentRangeSelector"
+                                      Grid.Column="2"
+                                      Width="110"
+                                      SelectedIndex="2"
+                                      SelectionChanged="OnCorporateInstrumentSelectionChanged">
+                                <ComboBoxItem Content="1 month" Tag="1mo" />
+                                <ComboBoxItem Content="3 months" Tag="3mo" />
+                                <ComboBoxItem Content="6 months" Tag="6mo" />
+                                <ComboBoxItem Content="1 year" Tag="1y" />
+                                <ComboBoxItem Content="ALL" Tag="all" />
+                            </ComboBox>
+                            <Button Grid.Column="3"
+                                    Content="LOAD"
+                                    Padding="10,6"
+                                    Click="OnLoadCorporateInstrumentClick" />
+                        </Grid>
+                        <TextBlock x:Name="CorporateInstrumentStatus"
+                                   FontSize="11"
+                                   Foreground="#68778D"
+                                   TextWrapping="Wrap" />
+                        <Border BorderBrush="#374151"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="4">
+                            <lvc:CartesianChart x:Name="CorporateInstrumentPriceChart"
+                                                Height="220"
+                                                LegendPosition="Hidden"
+                                                AnimationsSpeed="0"
+                                                TooltipTextSize="12" />
+                        </Border>
+                        <TextBlock Text="Corporate Actions"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#172B4D" />
+                        <TextBlock x:Name="CorporateActionsStatus"
+                                   FontSize="11"
+                                   Foreground="#68778D"
+                                   TextWrapping="Wrap" />
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                      VerticalScrollBarVisibility="Auto"
+                                      Height="360">
+                            <Grid RowDefinitions="Auto,*">
+                                <Grid Grid.Row="0"
+                                      ColumnDefinitions="150,150,150,240"
+                                      Background="#E8EDF4">
+                                    <TextBlock Grid.Column="0" Text="Date" FontWeight="SemiBold" Padding="8,6" />
+                                    <TextBlock Grid.Column="1" Text="Action" FontWeight="SemiBold" Padding="8,6" />
+                                    <TextBlock Grid.Column="2" Text="Amount" FontWeight="SemiBold" Padding="8,6" />
+                                    <TextBlock Grid.Column="3" Text="Details" FontWeight="SemiBold" Padding="8,6" />
+                                </Grid>
+                                <ListBox x:Name="CorporateActionsList"
+                                         Grid.Row="1"
+                                         BorderBrush="#CBD5E1"
+                                         BorderThickness="1">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate x:DataType="local:CorporateActionTableRow">
+                                            <Grid ColumnDefinitions="150,150,150,240">
+                                                <TextBlock Grid.Column="0" Text="{Binding Date}" Padding="8,6" />
+                                                <TextBlock Grid.Column="1" Text="{Binding Action}" Padding="8,6" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Amount}" Padding="8,6" />
+                                                <TextBlock Grid.Column="3" Text="{Binding Details}" Padding="8,6" TextWrapping="Wrap" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </Grid>
+                        </ScrollViewer>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
