@@ -42,6 +42,10 @@ public partial class MainWindow : Window
     private readonly ObservableCollection<CorporateActionTableRow> _corporateActionRows = new();
     private IReadOnlyList<MarketBar> _newsInstrumentBars = Array.Empty<MarketBar>();
     private IReadOnlyList<MarketBar> _corporateInstrumentBars = Array.Empty<MarketBar>();
+    private IReadOnlyList<(DateTimeOffset Date, string Type, double? Amount, string Details)> _corporateActions =
+        Array.Empty<(DateTimeOffset Date, string Type, double? Amount, string Details)>();
+    private IReadOnlyList<(MacroEconomicSeries Series, MacroEconomicObservation Observation)> _macroEconomicMarkers =
+        Array.Empty<(MacroEconomicSeries Series, MacroEconomicObservation Observation)>();
     private MarketIndex? _selectedCorporateMarket;
     private MarketIndex? _selectedNewsMarket;
     private MarketIndex? _selectedMarket;
@@ -289,6 +293,14 @@ public partial class MainWindow : Window
             }
         }
 
+        _macroEconomicMarkers = MacroEconomicClient.Catalog
+            .SelectMany(macroSeries => _corporateRepository
+                .GetMacroEconomicObservations(macroSeries.Provider, macroSeries.Code)
+                .Select(observation => (
+                    Series: macroSeries,
+                    Observation: new MacroEconomicObservation(observation.Timestamp, observation.Value))))
+            .ToArray();
+
         _macroEconomicRows.Clear();
         foreach (var row in rows
                      .OrderByDescending(item => item.Timestamp))
@@ -312,6 +324,7 @@ public partial class MainWindow : Window
         MacroEconomicStatus.Text = rows.Count == 0
             ? "No macroeconomic data is available yet."
             : $"{rows.Count} observations available in the local database.";
+        RenderCorporateInstrumentCharts();
     }
 
     private static (double Score, string Label) CalculateMacroEconomicSentiment(
@@ -436,10 +449,14 @@ public partial class MainWindow : Window
                 CorporateActionsStatus.Text = actions.Count == 0
                     ? "No corporate actions found for the available period or in the cache."
                     : $"{actions.Count} corporate actions available.";
+                _corporateActions = actions;
+                RenderCorporateInstrumentCharts();
             }
             else
             {
                 _corporateActionRows.Clear();
+                _corporateActions =
+                    Array.Empty<(DateTimeOffset Date, string Type, double? Amount, string Details)>();
                 _corporateActionRows.Add(new CorporateActionTableRow(
                     "—",
                     "N/A",
@@ -447,6 +464,7 @@ public partial class MainWindow : Window
                     "Cryptocurrency instruments do not have stock corporate actions."));
                 CorporateActionsStatus.Text =
                     "N/A — corporate actions are a stock-market concept.";
+                RenderCorporateInstrumentCharts();
             }
         }
         catch (Exception exception)
@@ -523,7 +541,119 @@ public partial class MainWindow : Window
         {
             chartSeries.GeometrySize = 0;
         }
+        AddCorporateActionMarkers(
+            series,
+            _corporateInstrumentBars,
+            _corporateActions);
+        AddMacroEconomicMarkers(
+            series,
+            _corporateInstrumentBars,
+            _macroEconomicMarkers);
         CorporateInstrumentPriceChart.Series = series;
+    }
+
+    private static void AddCorporateActionMarkers(
+        ICollection<ISeries> series,
+        IReadOnlyList<MarketBar> bars,
+        IReadOnlyList<(DateTimeOffset Date, string Type, double? Amount, string Details)> actions)
+    {
+        var markers = actions.Select(action =>
+        {
+            var label = action.Amount.HasValue
+                ? $"{action.Date.ToLocalTime():yyyy-MM-dd} — {action.Type}: {action.Amount.Value.ToString("0.######", EnglishCulture)} — {action.Details}"
+                : $"{action.Date.ToLocalTime():yyyy-MM-dd} — {action.Type}: {action.Details}";
+            return (action.Date, Label: label);
+        }).ToArray();
+        AddDatedChartMarkers(series, bars, markers, "Corporate Actions",
+            new SKColor(220, 38, 38), new SKColor(255, 255, 255), 9);
+    }
+
+    private static void AddMacroEconomicMarkers(
+        ICollection<ISeries> series,
+        IReadOnlyList<MarketBar> bars,
+        IReadOnlyList<(MacroEconomicSeries Series, MacroEconomicObservation Observation)> observations)
+    {
+        var markers = observations.Select(item =>
+            (
+                item.Observation.Timestamp,
+                Label: $"{item.Observation.Timestamp.ToLocalTime():yyyy-MM-dd} — {item.Series.Name}: " +
+                       $"{item.Observation.Value.ToString("0.######", EnglishCulture)} {item.Series.Unit}"
+            )).ToArray();
+        AddDatedChartMarkers(series, bars, markers, "Macroeconomic Data",
+            new SKColor(145, 145, 145), new SKColor(55, 55, 55), 7);
+    }
+
+    private static void AddDatedChartMarkers(
+        ICollection<ISeries> series,
+        IReadOnlyList<MarketBar> bars,
+        IReadOnlyList<(DateTimeOffset Date, string Label)> markers,
+        string name,
+        SKColor fill,
+        SKColor stroke,
+        double geometrySize)
+    {
+        if (markers.Count == 0)
+        {
+            return;
+        }
+
+        var grouped = markers
+            .Select(marker => (Marker: marker, Index: FindNearestBarIndex(bars, marker.Date)))
+            .Where(item => item.Index >= 0)
+            .GroupBy(item => item.Index)
+            .ToDictionary(
+                group => group.Key,
+                group => group.Select(item => item.Marker.Label).ToArray());
+
+        var points = grouped
+            .Where(item => bars[item.Key].Close.HasValue)
+            .Select(item => new ObservablePoint(item.Key, bars[item.Key].Close!.Value))
+            .ToArray();
+        if (points.Length == 0)
+        {
+            return;
+        }
+
+        series.Add(new ScatterSeries<ObservablePoint>
+        {
+            Name = name,
+            Values = points,
+            GeometrySize = geometrySize,
+            Fill = new SolidColorPaint(fill),
+            Stroke = new SolidColorPaint(stroke, 1),
+            XToolTipLabelFormatter = point =>
+            {
+                var barIndex = (int)Math.Round(point.Coordinate.SecondaryValue);
+                return barIndex >= 0 && barIndex < bars.Count
+                    ? bars[barIndex].Timestamp.ToLocalTime().ToString("yyyy-MM-dd")
+                    : string.Empty;
+            },
+            YToolTipLabelFormatter = point =>
+            {
+                var barIndex = (int)Math.Round(point.Coordinate.SecondaryValue);
+                return grouped.TryGetValue(barIndex, out var labels)
+                    ? string.Join(Environment.NewLine + Environment.NewLine, labels)
+                    : string.Empty;
+            }
+        });
+    }
+
+    private static int FindNearestBarIndex(IReadOnlyList<MarketBar> bars, DateTimeOffset date)
+    {
+        var closestIndex = -1;
+        var closestDistance = TimeSpan.MaxValue;
+        for (var index = 0; index < bars.Count; index++)
+        {
+            var distance = bars[index].Timestamp >= date
+                ? bars[index].Timestamp - date
+                : date - bars[index].Timestamp;
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestIndex = index;
+            }
+        }
+        return closestIndex;
     }
 
     private void OnNewsInstrumentSelectionChanged(object? sender, SelectionChangedEventArgs e)

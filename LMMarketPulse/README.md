@@ -125,7 +125,9 @@ L’application peut afficher :
   à l’application.
 - l’espace instrument CORPORATE reprend les modes de graphique Line/OHLC/
   Candlestick, la moyenne mobile et le graphique de volume du workspace NEWS ;
-  aucun marqueur ponctuel n’est affiché sur le graphique principal CORPORATE.
+  les actions corporatives de l’instrument sont affichées en points rouges ;
+  les observations macroéconomiques disponibles sont affichées en points gris,
+  à la date la plus proche dans le graphique.
 
 ## Fichiers locaux et emplacements
 
