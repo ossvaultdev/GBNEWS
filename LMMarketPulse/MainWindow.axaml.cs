@@ -168,6 +168,8 @@ public partial class MainWindow : Window
 
         _corporateWorkspaceInitialized = true;
         LoadCachedMacroEconomicData();
+        MacroEconomicSeriesSelector.SelectedIndex = 0;
+        _ = DownloadAllMacroEconomicDataAsync();
         _ = LoadCorporateInstrumentAsync();
     }
 
@@ -195,9 +197,47 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnMacroEconomicSeriesSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    private async void OnMacroEconomicSeriesSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         LoadCachedMacroEconomicData();
+        if (MacroEconomicSeriesSelector.SelectedItem is not ComboBoxItem
+            {
+                Tag: MacroEconomicSeries series
+            })
+        {
+            return;
+        }
+
+        if (_isDownloadingMacroEconomicData
+            || _corporateRepository.GetMacroEconomicObservations(series.Provider, series.Code).Count > 0)
+        {
+            return;
+        }
+
+        await DownloadSelectedMacroEconomicDataAsync(series);
+    }
+
+    private async Task DownloadSelectedMacroEconomicDataAsync(MacroEconomicSeries series)
+    {
+        MacroEconomicStatus.Text = $"Downloading {series.Name}...";
+        try
+        {
+            var observations = await _macroEconomicClient.DownloadAsync(series);
+            _corporateRepository.SaveMacroEconomicObservations(
+                series.Provider,
+                series.Code,
+                observations.Select(observation =>
+                    (observation.Timestamp, observation.Value)));
+            LoadCachedMacroEconomicData();
+            MacroEconomicStatus.Text =
+                $"{observations.Count} observations downloaded and saved for {series.Name}.";
+        }
+        catch (Exception exception)
+        {
+            MacroEconomicStatus.Text =
+                $"Unable to download {series.Name}: {exception.Message}";
+            LoadCachedMacroEconomicData();
+        }
     }
 
     private async void OnDownloadMacroEconomicDataClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -214,45 +254,27 @@ public partial class MainWindow : Window
         }
 
         _isDownloadingMacroEconomicData = true;
-        DownloadAllMacroEconomicButton.IsEnabled = false;
         var successes = 0;
         var failures = new List<string>();
         try
         {
             MacroEconomicStatus.Text =
                 $"Downloading all {MacroEconomicClient.Catalog.Count} macro-economic series...";
-            var downloads = await Task.WhenAll(MacroEconomicClient.Catalog.Select(async series =>
+            foreach (var series in MacroEconomicClient.Catalog)
             {
                 try
                 {
                     var observations = await _macroEconomicClient.DownloadAsync(series);
-                    return (Series: (MacroEconomicSeries?)series,
-                            Observations: (IReadOnlyList<MacroEconomicObservation>?)observations,
-                            Error: (string?)null);
+                    _corporateRepository.SaveMacroEconomicObservations(
+                        series.Provider,
+                        series.Code,
+                        observations.Select(observation =>
+                            (observation.Timestamp, observation.Value)));
+                    successes++;
                 }
                 catch (Exception exception)
                 {
-                    return (Series: (MacroEconomicSeries?)series,
-                            Observations: (IReadOnlyList<MacroEconomicObservation>?)null,
-                            Error: (string?)exception.Message);
-                }
-            }));
-
-            foreach (var download in downloads)
-            {
-                if (download.Observations is not null)
-                {
-                    _corporateRepository.SaveMacroEconomicObservations(
-                        download.Series!.Provider,
-                        download.Series!.Code,
-                        download.Observations.Select(observation =>
-                            (observation.Timestamp, observation.Value)));
-                    successes++;
-                    Dispatcher.UIThread.Post(LoadCachedMacroEconomicData, DispatcherPriority.Background);
-                }
-                else
-                {
-                    failures.Add($"{download.Series!.Name}: {download.Error}");
+                    failures.Add($"{series.Name}: {exception.Message}");
                 }
             }
         }
@@ -264,7 +286,6 @@ public partial class MainWindow : Window
                 MacroEconomicStatus.Text = failures.Count == 0
                     ? $"{successes} macro-economic series downloaded and saved to the local database."
                     : $"{successes} series downloaded. Failures: {string.Join("; ", failures)}";
-                DownloadAllMacroEconomicButton.IsEnabled = true;
                 _isDownloadingMacroEconomicData = false;
                 MacroEconomicDataList.ItemsSource = null;
                 MacroEconomicDataList.ItemsSource = _macroEconomicRows;
@@ -339,7 +360,7 @@ public partial class MainWindow : Window
 
         var percentChange = (value - previousValue.Value) / Math.Abs(previousValue.Value) * 100;
         var adverseCategories = series.Category is "Inflation" or "Labor"
-            or "Monetary policy" or "Interest rates";
+            or "Monetary Policy" or "Interest Rate";
         var marketDirection = adverseCategories ? -percentChange : percentChange;
         var score = Math.Clamp(marketDirection * 2, -10, 10);
         var label = score >= 2

@@ -1147,6 +1147,7 @@
                         <Button Grid.Column="1"
                                 x:Name="DownloadAllMacroEconomicButton"
                                 Content="DOWNLOAD ALL"
+                                IsEnabled="True"
                                 Padding="12,6"
                                 Click="OnDownloadMacroEconomicDataClick" />
                     </Grid>
