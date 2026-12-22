@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Concurrent;
 using System.Globalization;
 using System.Linq;
 using System.Net.Http;
@@ -12,6 +13,10 @@ namespace LMMarketPulse.MarketData;
 public sealed class CoinGeckoClient
 {
     private static readonly HttpClient HttpClient = CreateHttpClient();
+    private static readonly ConcurrentDictionary<string, (DateTimeOffset Expiry, IReadOnlyList<MarketBar> Bars)> Cache = new();
+    private static readonly SemaphoreSlim FetchGate = new(1, 1);
+    private static readonly SemaphoreSlim RequestGate = new(1, 1);
+    private static DateTimeOffset _nextRequestTime;
 
     private static HttpClient CreateHttpClient()
     {
@@ -28,6 +33,37 @@ public sealed class CoinGeckoClient
         string range,
         CancellationToken cancellationToken = default)
     {
+        var cacheKey = $"{coinId.Trim().ToLowerInvariant()}|{range}";
+        if (Cache.TryGetValue(cacheKey, out var cached)
+            && cached.Expiry > DateTimeOffset.UtcNow)
+        {
+            return cached.Bars;
+        }
+
+        await FetchGate.WaitAsync(cancellationToken);
+        try
+        {
+            if (Cache.TryGetValue(cacheKey, out cached)
+                && cached.Expiry > DateTimeOffset.UtcNow)
+            {
+                return cached.Bars;
+            }
+
+            var bars = await FetchDailyMarketDataAsync(coinId, range, cancellationToken);
+            Cache[cacheKey] = (DateTimeOffset.UtcNow.AddMinutes(10), bars);
+            return bars;
+        }
+        finally
+        {
+            FetchGate.Release();
+        }
+    }
+
+    private async Task<IReadOnlyList<MarketBar>> FetchDailyMarketDataAsync(
+        string coinId,
+        string range,
+        CancellationToken cancellationToken)
+    {
         var days = range switch
         {
             "1mo" => 30,
@@ -38,19 +74,12 @@ public sealed class CoinGeckoClient
         };
         var baseUri = $"https://api.coingecko.com/api/v3/coins/{Uri.EscapeDataString(coinId)}";
 
-        using var ohlcResponse = await HttpClient.GetAsync(
+        using var ohlcDocument = JsonDocument.Parse(await GetJsonAsync(
             new Uri($"{baseUri}/ohlc?vs_currency=usd&days={days.ToString(CultureInfo.InvariantCulture)}"),
-            cancellationToken);
-        ohlcResponse.EnsureSuccessStatusCode();
-        using var ohlcDocument = JsonDocument.Parse(
-            await ohlcResponse.Content.ReadAsStringAsync(cancellationToken));
-
-        using var marketResponse = await HttpClient.GetAsync(
+            cancellationToken));
+        using var marketDocument = JsonDocument.Parse(await GetJsonAsync(
             new Uri($"{baseUri}/market_chart?vs_currency=usd&days={days.ToString(CultureInfo.InvariantCulture)}"),
-            cancellationToken);
-        marketResponse.EnsureSuccessStatusCode();
-        using var marketDocument = JsonDocument.Parse(
-            await marketResponse.Content.ReadAsStringAsync(cancellationToken));
+            cancellationToken));
 
         if (ohlcDocument.RootElement.ValueKind != JsonValueKind.Array)
         {
@@ -137,6 +166,48 @@ public sealed class CoinGeckoClient
         }
 
         return bars;
+    }
+
+    private static async Task<string> GetJsonAsync(Uri uri, CancellationToken cancellationToken)
+    {
+        for (var attempt = 0; attempt < 4; attempt++)
+        {
+            await RequestGate.WaitAsync(cancellationToken);
+            try
+            {
+                var wait = _nextRequestTime - DateTimeOffset.UtcNow;
+                if (wait > TimeSpan.Zero)
+                {
+                    await Task.Delay(wait, cancellationToken);
+                }
+
+                _nextRequestTime = DateTimeOffset.UtcNow.AddMilliseconds(1200);
+            }
+            finally
+            {
+                RequestGate.Release();
+            }
+
+            using var response = await HttpClient.GetAsync(uri, cancellationToken);
+            if ((int)response.StatusCode == 429
+                || (int)response.StatusCode >= 500)
+            {
+                if (attempt == 3)
+                {
+                    response.EnsureSuccessStatusCode();
+                }
+
+                var retryAfter = response.Headers.RetryAfter?.Delta
+                    ?? TimeSpan.FromSeconds(Math.Pow(2, attempt + 2));
+                await Task.Delay(retryAfter, cancellationToken);
+                continue;
+            }
+
+            response.EnsureSuccessStatusCode();
+            return await response.Content.ReadAsStringAsync(cancellationToken);
+        }
+
+        throw new InvalidOperationException("CoinGecko n’a pas répondu après plusieurs tentatives.");
     }
 
     private sealed record CoinGeckoOhlc(long Timestamp, double Open, double High, double Low, double Close);
