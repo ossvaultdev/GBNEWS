@@ -9,8 +9,8 @@
   </PropertyGroup>
     
     // NOTA: Avalonia 12.2.2 requires .NET 11.0 or higher, so make sure your environment is set up accordingly.
-    // DATA BASE :  C:\Users\<nom-utilisateur>\AppData\Local\LMMarketPulse\market-data.sqlite3
-    // LLM :        C:\Users\<nom-utilisateur>\AppData\Local\LMMarketPulse\Models\..
+    // DATA BASE :  C:\Users\CurrentUser\AppData\Local\LMMarketPulse\market-data.sqlite3
+    // LLM :        C:\Users\CurrentUser\AppData\Local\LMMarketPulse\Models\..
 
   <ItemGroup>
     <PackageReference Include="Avalonia" Version="12.2.2" />
