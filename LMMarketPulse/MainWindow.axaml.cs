@@ -61,10 +61,13 @@ public partial class MainWindow : Window
 
     public MainWindow()
     {
+        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow constructor start" + Environment.NewLine);
         InitializeComponent();
+        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow InitializeComponent complete" + Environment.NewLine);
         LiveCharts.DefaultSettings.MaxTooltipsAndLegendsLabelsWidth = 420;
         Loaded += OnLoaded;
         SeriesInput.TextChanged += OnSeriesInputChanged;
+        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow event setup complete" + Environment.NewLine);
 
         foreach (var market in MarketInstrumentCatalog.All)
         {
@@ -94,11 +97,14 @@ public partial class MainWindow : Window
             });
         }
         CorporateMarketSelector.SelectedIndex = 0;
+        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow selectors setup complete" + Environment.NewLine);
         MacroEconomicSeriesSelector.Items.Add(new ComboBoxItem
         {
             Content = "All Macro-Economic Data",
             Tag = null
         });
+        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow macro all-item added" + Environment.NewLine);
+        var macroSeriesCount = 0;
         foreach (var series in MacroEconomicClient.Catalog)
         {
             MacroEconomicSeriesSelector.Items.Add(new ComboBoxItem
@@ -106,13 +112,20 @@ public partial class MainWindow : Window
                 Content = $"{series.Category} — {series.Name}",
                 Tag = series
             });
+            macroSeriesCount++;
         }
+        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), $"MainWindow macro catalog loop complete ({macroSeriesCount})" + Environment.NewLine);
+        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow macro selection start" + Environment.NewLine);
         MacroEconomicSeriesSelector.SelectedIndex = 0;
+        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow macro selector setup complete" + Environment.NewLine);
         UpdateManualSeriesTable();
+        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow manual table complete" + Environment.NewLine);
         NewsList.ItemsSource = _newsItems;
         NewsInstrumentNewsList.ItemsSource = _newsInstrumentItems;
         MacroEconomicDataList.ItemsSource = _macroEconomicRows;
         CorporateActionsList.ItemsSource = _corporateActionRows;
+        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow item sources complete" + Environment.NewLine);
+        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow constructor complete" + Environment.NewLine);
     }
 
     private async void OnLoaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
