@@ -348,7 +348,7 @@ public partial class MainWindow : Window
                 row.Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm"),
                 $"{row.Series.Category} — {row.Series.Name}",
                 $"{row.Value.ToString("0.######", EnglishCulture)} {row.Series.Unit}",
-                $"{sentimentScore:+0.0;-0.0;0.0}  {sentimentLabel}"));
+                $"{sentimentScore.ToString("+0.0;-0.0;0.0", EnglishCulture)}  {sentimentLabel}"));
         }
         MacroEconomicStatus.Text = rows.Count == 0
             ? "No macro-economic data is available yet."
@@ -916,7 +916,7 @@ public partial class MainWindow : Window
             new SolidColorPaint(new SKColor(255, 255, 255, 128));
         NewsInstrumentPriceChart.TooltipTextPaint =
             new SolidColorPaint(new SKColor(55, 65, 81));
-        NewsInstrumentPriceChart.TooltipTextSize = 12;
+        NewsInstrumentPriceChart.TooltipTextSize = 11;
 
         var series = NewsInstrumentPriceChart.Series?.ToList() ?? new List<ISeries>();
         var period = (NewsMovingAverageSelector.SelectedItem as ComboBoxItem)?.Tag?.ToString();
