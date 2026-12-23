@@ -18,7 +18,8 @@ public sealed class SentimentSignBrushConverter : IValueConverter
 
         var sentimentText = text.Split(
             (char[]?)null,
-            StringSplitOptions.RemoveEmptyEntries)[0];
+            StringSplitOptions.RemoveEmptyEntries)[0]
+            .Replace(',', '.');
         if (!double.TryParse(
             sentimentText,
             NumberStyles.Float,

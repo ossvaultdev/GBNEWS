@@ -167,13 +167,13 @@ public static class ForecastChartPresenter
         {
             var chart = new CartesianChart
             {
-                Height = 110,
+                Height = 94,
                 AnimationsSpeed = TimeSpan.Zero,
                 Series = panel.Series.Append(CreateCrosshairSeries("Crosshair vertical")).ToArray(),
                 XAxes = CreateAxes(panel.Labels),
                 YAxes = CreateValueAxes(),
                 LegendPosition = LegendPosition.Hidden,
-                TooltipTextSize = 12
+                TooltipTextSize = 11
             };
             chart.Tag = new IndicatorChartMetadata(panel.Labels.Count, panel.Series);
             ApplyDarkGrayDrawMargin(chart);
