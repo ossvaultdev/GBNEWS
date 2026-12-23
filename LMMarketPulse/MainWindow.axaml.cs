@@ -315,39 +315,34 @@ public partial class MainWindow : Window
             ? MacroEconomicClient.Catalog
             : (IReadOnlyList<MacroEconomicSeries>)[selectedSeries];
 
-        var rows = new List<(MacroEconomicSeries Series, DateTimeOffset Timestamp, double Value)>();
+        // Query each series once and compute the previous value in a single sorted pass.
+        // (The former per-row filter/sort/search was O(N² log N) and froze the UI thread
+        // at startup once the local database held a full macro-economic history.)
+        var rows = new List<(MacroEconomicSeries Series, DateTimeOffset Timestamp, double Value, double? Previous)>();
+        var markers = new List<(MacroEconomicSeries Series, MacroEconomicObservation Observation)>();
         foreach (var macroSeries in selectedSeriesList)
         {
-            var observations = _corporateRepository.GetMacroEconomicObservations(
-                macroSeries.Provider,
-                macroSeries.Code);
+            var observations = _corporateRepository
+                .GetMacroEconomicObservations(macroSeries.Provider, macroSeries.Code)
+                .OrderBy(observation => observation.Timestamp)
+                .ToList();
+            double? previousValue = null;
             foreach (var observation in observations)
             {
-                rows.Add((macroSeries, observation.Timestamp, observation.Value));
+                rows.Add((macroSeries, observation.Timestamp, observation.Value, previousValue));
+                markers.Add((macroSeries, new MacroEconomicObservation(observation.Timestamp, observation.Value)));
+                previousValue = observation.Value;
             }
         }
 
-        _macroEconomicMarkers = selectedSeriesList
-            .SelectMany(macroSeries => _corporateRepository
-                .GetMacroEconomicObservations(macroSeries.Provider, macroSeries.Code)
-                .Select(observation => (
-                    Series: macroSeries,
-                    Observation: new MacroEconomicObservation(observation.Timestamp, observation.Value))))
-            .ToArray();
+        _macroEconomicMarkers = markers;
 
         _macroEconomicRows.Clear();
         foreach (var row in rows
                      .OrderByDescending(item => item.Timestamp))
         {
-            var observations = rows
-                .Where(item => item.Series.Code == row.Series.Code)
-                .OrderBy(item => item.Timestamp)
-                .ToList();
-            var index = observations.FindIndex(item =>
-                item.Timestamp == row.Timestamp && item.Value == row.Value);
-            var previous = index > 0 ? observations[index - 1].Value : (double?)null;
             var (sentimentScore, sentimentLabel) =
-                CalculateMacroEconomicSentiment(row.Series, row.Value, previous);
+                CalculateMacroEconomicSentiment(row.Series, row.Value, row.Previous);
 
             _macroEconomicRows.Add(new MacroEconomicTableRow(
                 row.Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm"),
@@ -601,25 +596,7 @@ public partial class MainWindow : Window
         {
             var macroEconomicMarkers = NeutralMacroEconomicPointsOption.IsChecked == true
                 ? _macroEconomicMarkers
-                : _macroEconomicMarkers.Where(marker =>
-                    {
-                        var observations = _macroEconomicMarkers
-                            .Where(item => item.Series.Code == marker.Series.Code)
-                            .OrderBy(item => item.Observation.Timestamp)
-                            .ToList();
-                        var index = observations.FindIndex(item =>
-                            item.Observation.Timestamp == marker.Observation.Timestamp
-                            && item.Observation.Value == marker.Observation.Value);
-                        var previous = index > 0
-                            ? observations[index - 1].Observation.Value
-                            : (double?)null;
-                        var (_, label) = CalculateMacroEconomicSentiment(
-                            marker.Series,
-                            marker.Observation.Value,
-                            previous);
-                        return !string.Equals(label, "Neutral", StringComparison.Ordinal);
-                    })
-                    .ToArray();
+                : FilterNonNeutralMacroEconomicMarkers(_macroEconomicMarkers);
             AddMacroEconomicMarkers(
                 series,
                 _corporateInstrumentBars,
@@ -673,8 +650,9 @@ public partial class MainWindow : Window
             return;
         }
 
+        var barsSorted = IsSortedByTimestamp(bars);
         var grouped = markers
-            .Select(marker => (Marker: marker, Index: FindNearestBarIndex(bars, marker.Date)))
+            .Select(marker => (Marker: marker, Index: FindNearestBarIndex(bars, marker.Date, barsSorted)))
             .Where(item => item.Index >= 0)
             .GroupBy(item => item.Index)
             .ToDictionary(
@@ -714,8 +692,74 @@ public partial class MainWindow : Window
         });
     }
 
-    private static int FindNearestBarIndex(IReadOnlyList<MarketBar> bars, DateTimeOffset date)
+    private static IReadOnlyList<(MacroEconomicSeries Series, MacroEconomicObservation Observation)>
+        FilterNonNeutralMacroEconomicMarkers(
+            IReadOnlyList<(MacroEconomicSeries Series, MacroEconomicObservation Observation)> markers)
     {
+        // Single sorted pass per series instead of re-filtering/sorting the whole list per marker.
+        var result = new List<(MacroEconomicSeries Series, MacroEconomicObservation Observation)>();
+        foreach (var group in markers.GroupBy(marker => marker.Series.Code))
+        {
+            double? previous = null;
+            foreach (var marker in group.OrderBy(item => item.Observation.Timestamp))
+            {
+                var (_, label) = CalculateMacroEconomicSentiment(
+                    marker.Series,
+                    marker.Observation.Value,
+                    previous);
+                if (!string.Equals(label, "Neutral", StringComparison.Ordinal))
+                {
+                    result.Add(marker);
+                }
+                previous = marker.Observation.Value;
+            }
+        }
+        return result;
+    }
+
+    private static bool IsSortedByTimestamp(IReadOnlyList<MarketBar> bars)
+    {
+        for (var index = 1; index < bars.Count; index++)
+        {
+            if (bars[index].Timestamp < bars[index - 1].Timestamp)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static int FindNearestBarIndex(IReadOnlyList<MarketBar> bars, DateTimeOffset date, bool barsSorted)
+    {
+        if (bars.Count == 0)
+        {
+            return -1;
+        }
+
+        if (barsSorted)
+        {
+            // Binary search for the first bar at or after the date, then compare with its neighbour.
+            int low = 0, high = bars.Count - 1;
+            while (low < high)
+            {
+                var mid = (low + high) / 2;
+                if (bars[mid].Timestamp < date)
+                {
+                    low = mid + 1;
+                }
+                else
+                {
+                    high = mid;
+                }
+            }
+            if (low > 0
+                && (date - bars[low - 1].Timestamp).Duration() <= (bars[low].Timestamp - date).Duration())
+            {
+                return low - 1;
+            }
+            return low;
+        }
+
         var closestIndex = -1;
         var closestDistance = TimeSpan.MaxValue;
         for (var index = 0; index < bars.Count; index++)
