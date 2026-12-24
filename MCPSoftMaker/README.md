@@ -33,6 +33,18 @@ User guide with screenshots: [English](Documents/MCPSoftMaker_Guide_EN.pdf),
 - **CLAUDE TOOLS**: skills, sub-agents, hooks and MCP servers for Claude Code.
 - **CLAUDE CODE**: a prompt that sends the design and your request to Claude Code.
 
+### Desktop applications
+
+| Language | Frameworks |
+| --- | --- |
+| C# | Avalonia, .NET MAUI (Windows and Mac), WPF, Windows Forms |
+| Python | Tkinter, PySide6 |
+| TypeScript | Electron |
+| Java | Swing |
+
+A .NET MAUI project needs one more installation, which asks for administrator rights:
+`dotnet workload install maui-windows`.
+
 ### Mobile applications
 
 | Framework | Language | Runs on |
@@ -121,8 +133,9 @@ language. Other commands are refused. Review the code before you publish it.
 - The C# projects, Tkinter, Flask, FastAPI, the desktop version of Avalonia mobile, the
   PWA and Expo have been built or tested. The Java projects, the TypeScript servers and
   the PySide6, Electron and Kivy windows have not been run yet.
-- No application has been installed on a phone yet. The Android, iPhone and MAUI code
-  compiles, but the packages to install have not been built.
+- No application has been installed on a phone yet. The Android, iPhone and mobile MAUI
+  code compiles, but the packages to install have not been built.
+- .NET MAUI for computers has been built and started on Windows, not on a Mac.
 - The agents have been tested with simulated Claude and Ollama servers, not with the
   real services.
 - A small trained model imitates the style of your texts: it knows no facts. Multimodal
