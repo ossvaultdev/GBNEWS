@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "name": "NotesSite",
+  "category": "Web sites",
+  "description": "A web site to write, search, change and delete notes.",
+  "guide": "Run it, then click OPEN IN BROWSER. The pages are in Pages, the storage in NoteStore.cs. It has no sign-in: keep it on your computer, or ask Claude Code to add one.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "csharp",
+  "framework": "razor",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The notes, the most recent first.",
+      "width": 960,
+      "height": 416,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "SearchBox", "notes": "Words to find", "x": 24, "y": 24, "width": 560, "height": 32},
+        {"kind": "Button", "name": "SearchButton", "text": "Search", "x": 600, "y": 24, "width": 112, "height": 32},
+        {"kind": "Link", "name": "NewLink", "text": "New note", "x": 728, "y": 24, "width": 120, "height": 24},
+        {"kind": "ListBox", "name": "NoteList", "text": "Title | Date | First words", "notes": "A click opens the note.", "x": 24, "y": 72, "width": 912, "height": 320}
+      ]
+    },
+    {
+      "name": "Edit",
+      "kind": "Page",
+      "notes": "Writes or changes one note.",
+      "width": 960,
+      "height": 464,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "TitleBox", "notes": "Required, 100 characters", "x": 24, "y": 24, "width": 912, "height": 32},
+        {"kind": "TextArea", "name": "TextBox", "x": 24, "y": 72, "width": 912, "height": 320},
+        {"kind": "Button", "name": "SaveButton", "text": "Save", "x": 24, "y": 408, "width": 112, "height": 32},
+        {"kind": "Button", "name": "DeleteButton", "text": "Delete", "x": 152, "y": 408, "width": 112, "height": 32},
+        {"kind": "Link", "name": "CancelLink", "text": "Cancel", "x": 280, "y": 408, "width": 120, "height": 24}
+      ]
+    }
+  ],
+  "links": [{"from": "Home", "to": "Edit", "control": "NewLink", "label": "New"}, {"from": "Edit", "to": "Home", "control": "SaveButton", "label": "Saved"}],
+  "functions": [
+    {
+      "name": "SaveNote",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Edit.SaveButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Is there a title?", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Notes", "detail": "Notes", "x": 480, "y": 40},
+        {"kind": "Open screen", "target": "screen:Home", "x": 700, "y": 40},
+        {"kind": "Show message", "detail": "Enter a title", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 4, "label": "no"}, {"from": 2, "to": 3}]
+    },
+    {
+      "name": "SearchNotes",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Home.SearchButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Notes", "detail": "Notes that hold these words", "x": 260, "y": 40},
+        {"kind": "Set value", "target": "control:Home.NoteList", "detail": "Notes found", "x": 480, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}]
+    }
+  ],
+  "data": [{"name": "Notes", "kind": "JSON file", "location": "data/Notes.json", "tables": "Notes: Id text, Title text, Text text, ChangedAt date"}]
+}

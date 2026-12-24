@@ -229,14 +229,14 @@ public sealed partial class ModelsViewModel : ObservableObject
             ? _models.AddOllama(Workspace.Project, Name, OllamaModel)
             : _models.Add(Workspace.Project, Name, _trained ?? throw new InvalidOperationException("Train the model first."), _trainedSource);
         Workspace.Select(model, null);
-        Workspace.Status = $"{model.Name} is in the project, in src/{Workspace.Project.Name}.Models.";
+        Workspace.Status = $"{model.Name} is in the project, in src/{Workspace.Project.Code}.Models.";
     });
 
     [RelayCommand]
     private void CreateServer() => Explain(() =>
     {
         _models.CreateServer(Workspace.Project);
-        Workspace.Status = $"The REST server is in src/{Workspace.Project.Name}.Api. Start it with: dotnet run --project src/{Workspace.Project.Name}.Api";
+        Workspace.Status = $"The REST server is in src/{Workspace.Project.Code}.Api. Start it with: dotnet run --project src/{Workspace.Project.Code}.Api";
         if (Items.LastOrDefault() is { } model) ShowCode(model);
     });
 

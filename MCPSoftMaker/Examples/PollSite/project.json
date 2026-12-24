@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "name": "PollSite",
+  "category": "Web sites",
+  "description": "A poll whose results change live in the browser of every visitor.",
+  "guide": "Run it and open the page in two windows: a vote in one appears in the other. Poll.cs shows how to share data between visitors with a lock and an event.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "csharp",
+  "framework": "blazor",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The question and the results.",
+      "width": 960,
+      "height": 528,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Label", "name": "Question", "text": "Which language do you prefer?", "x": 24, "y": 24, "width": 120, "height": 24},
+        {"kind": "ListBox", "name": "Choices", "text": "Choice | Votes | Vote", "notes": "One button for each choice.", "x": 24, "y": 64, "width": 912, "height": 240},
+        {"kind": "Chart", "name": "Results", "text": "Share of each choice", "x": 24, "y": 320, "width": 912, "height": 184}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "VoteOnce",
+      "notes": "Each page votes once.",
+      "steps": [
+        {"kind": "Event", "target": "control:Home.Choices", "detail": "SelectionChanged", "x": 40, "y": 40},
+        {"kind": "Write data", "detail": "Adds one vote, in memory", "x": 260, "y": 40},
+        {"kind": "Set value", "target": "control:Home.Results", "detail": "For every open page", "x": 480, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}]
+    }
+  ]
+}

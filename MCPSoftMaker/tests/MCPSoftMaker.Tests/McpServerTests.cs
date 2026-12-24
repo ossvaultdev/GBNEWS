@@ -53,6 +53,17 @@ public class McpServerTests
         await Call("complete_request", new() { ["requestId"] = 1, ["success"] = true, ["summary"] = "Written" });
         Assert.Equal(RequestStatus.Done, workspace.Store.Requests(project.Id).Single().Status);
 
+        Assert.Contains("- Calculator (Getting started, winforms, working program)", await Call("list_examples", []));
+        Assert.Contains("No program is finalized", await Call("list_applications", []));
+        await Call("import_project", new() { ["source"] = "bankapi", ["parentFolder"] = Path.Combine(workspace.Folder, "projects") });
+        Assert.Contains("Transfer", await Call("get_design", new() { ["project"] = "BankApi" }));
+        await Call("duplicate_project", new() { ["project"] = "BankApi", ["name"] = "Bank2" });
+        var file = Path.Combine(workspace.Folder, "bank.softmaker");
+        await Call("export_project", new() { ["project"] = "Bank2", ["path"] = file });
+        await Call("import_project", new() { ["source"] = file, ["parentFolder"] = Path.Combine(workspace.Folder, "projects"), ["name"] = "Bank3" });
+        Assert.Equal(["Bank2", "Bank3", "BankApi", "Shop"], workspace.Store.Projects().Select(p => p.Name));
+        Assert.True((await client.CallToolAsync("export_project", new Dictionary<string, object?> { ["project"] = "Bank2", ["path"] = file })).IsError);
+
         var refused = await client.CallToolAsync("add_screen", new Dictionary<string, object?> { ["project"] = "Unknown", ["kind"] = "Window", ["name"] = "A" });
         Assert.True(refused.IsError);
         Assert.Contains("No project is named", Text(refused));

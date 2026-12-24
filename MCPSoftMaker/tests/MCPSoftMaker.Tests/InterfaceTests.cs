@@ -20,7 +20,7 @@ public static class HeadlessApp
 /// <summary>Uses the real windows with a simulated mouse, without showing them.</summary>
 public class InterfaceTests
 {
-    private static readonly HeadlessUnitTestSession Session = HeadlessUnitTestSession.StartNew(typeof(HeadlessApp));
+    internal static readonly HeadlessUnitTestSession Session = HeadlessUnitTestSession.StartNew(typeof(HeadlessApp));
 
     [Fact]
     public Task A_program_is_designed_with_the_mouse() => RunAsync(async () =>
@@ -446,6 +446,155 @@ public class InterfaceTests
         Assert.True(File.Exists(Path.Combine(project.Folder, "src/Sample.Models/Opinion.cs")), wizard.Message);
         window.Close();
     });
+
+    [Fact]
+    public Task Projects_are_managed_from_their_page() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync("Shop");
+        var (window, model) = Open(workspace);
+        var file = Path.Combine(workspace.Folder, "shop.softmaker");
+        var (answer, sure) = ((string?)null, false);
+        model.Dialogs.AskText = (_, proposed) => Task.FromResult<string?>(answer ?? proposed);
+        model.Dialogs.Confirm = _ => Task.FromResult(sure);
+        model.Dialogs.ChooseExport = _ => Task.FromResult<string?>(file);
+        model.Dialogs.ChooseImport = () => Task.FromResult<string?>(file);
+        model.ShowProjectsCommand.Execute(null);
+        Settle();
+        var page = Assert.IsType<ProjectsViewModel>(model.Page);
+        var row = window.GetVisualDescendants().OfType<ListBox>().Single(l => l.Name == "ProjectList").GetVisualDescendants().OfType<ListBoxItem>().Single();
+        Click(window, row);
+        Assert.Equal("Shop", page.Selected?.Project.Name);
+
+        await page.DuplicateCommand.ExecuteAsync(null);
+        Assert.Equal(["Shop", "Shop-copy"], page.Rows.Select(r => r.Project.Name));
+        Assert.Equal("Shop-copy", page.Selected?.Project.Name);
+        Assert.Equal(2, model.Projects.Count);
+
+        answer = "Boutique";
+        await page.RenameCommand.ExecuteAsync(null);
+        Assert.Equal(["Boutique", "Shop"], model.Projects.Select(p => p.Title));
+        await page.ExportCommand.ExecuteAsync(null);
+        Assert.True(File.Exists(file), page.Status);
+        await page.ImportCommand.ExecuteAsync(null);
+        Assert.Contains("already named", page.Status);
+        answer = "Third";
+        await page.ImportCommand.ExecuteAsync(null);
+        Assert.Contains("only if you trust", page.Status);
+        Assert.Equal(3, page.Rows.Count);
+
+        page.Search = "third";
+        Assert.Equal("Third", page.Rows.Single().Project.Name);
+        await page.RemoveCommand.ExecuteAsync(null);
+        Assert.Equal(3, workspace.Store.Projects().Count);
+        sure = true;
+        var folder = page.Selected!.Project.Folder;
+        await page.RemoveCommand.ExecuteAsync(null);
+        Assert.Equal(2, workspace.Store.Projects().Count);
+        Assert.True(Directory.Exists(folder));
+        Assert.False(page.HasSelection);
+
+        page.Search = "";
+        page.Selected = page.Rows.Single(r => r.Project.Id == project.Id);
+        page.OpenCommand.Execute(null);
+        Assert.Equal(project.Id, Assert.IsType<WorkspaceViewModel>(model.Page).Project.Id);
+        window.Close();
+    });
+
+    [Fact]
+    public Task An_example_is_imported_and_opened() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var (window, model) = Open(workspace);
+        model.ShowExamplesCommand.Execute(null);
+        Settle();
+        var page = Assert.IsType<ExamplesViewModel>(model.Page);
+        Assert.Equal(PackageService.Examples().Count, page.Items.Count);
+        page.Category = "Working programs";
+        Assert.All(page.Items, e => Assert.True(e.HasCode));
+        page.Category = "Finance";
+        page.Search = "java";
+        Settle();
+        Assert.Equal(("BankApi", "BankApi"), (page.Items.Single().Name, page.Name));
+        page.ParentFolder = Path.Combine(workspace.Folder, "projects");
+        page.Name = "not valid!";
+        await page.ImportCommand.ExecuteAsync(null);
+        Assert.NotEqual("", page.Status);
+        Assert.Same(page, model.Page);
+        page.Name = "MyBank";
+        await page.ImportCommand.ExecuteAsync(null);
+        Settle();
+        var opened = Assert.IsType<WorkspaceViewModel>(model.Page);
+        Assert.Equal(("MyBank", "EXAMPLES"), (opened.Project.Name, opened.Project.GroupName));
+        Assert.Contains("CLAUDE CODE", opened.Status);
+        window.Close();
+    });
+
+    /// <summary>Without a .csproj, the commands end at once with an error: the page must show it and offer to correct it.</summary>
+    [Fact]
+    public Task A_program_that_fails_can_be_given_to_Claude() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync("Shop");
+        File.Delete(Path.Combine(project.Folder, "src/Shop/Shop.csproj"));
+        var (window, model) = Open(workspace);
+        model.SelectedProject = model.Projects.Single();
+        var page = (WorkspaceViewModel)model.Page!;
+        page.Stage = Stage.Run;
+        Settle();
+        Assert.Contains("dotnet run --project src/Shop", page.RunHint);
+        var run = page.RunCommand.ExecuteAsync(null);
+        Assert.True(page.IsBusy);
+        // The page of a program that runs stays open.
+        model.ShowProjectsCommand.Execute(null);
+        Assert.Same(page, model.Page);
+        Assert.Contains("STOP", page.Status);
+        await run;
+        Assert.True(page.HasFailed);
+        Assert.Contains("> dotnet run", page.RunOutput);
+        await page.FinishCommand.ExecuteAsync(null);
+        Assert.Contains("A test fails", page.RunOutput);
+        Assert.Empty(workspace.Store.Apps());
+        page.PromptFixCommand.Execute(null);
+        Assert.Equal(Stage.Claude, page.Stage);
+        Assert.Contains("A test fails", page.Prompt);
+        window.Close();
+    });
+
+    [Fact]
+    public Task Applications_are_managed_from_their_page() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync("Shop");
+        var (window, model) = Open(workspace);
+        model.ShowApplicationsCommand.Execute(null);
+        Assert.True(Assert.IsType<ApplicationsViewModel>(model.Page).IsEmpty);
+        workspace.Store.Add(new SoftApp { ProjectId = project.Id, Version = "1.2", Notes = "First version", Program = "Shop.exe" });
+        model.ShowApplicationsCommand.Execute(null);
+        Settle();
+        var page = (ApplicationsViewModel)model.Page!;
+        Assert.Equal(("Shop  1.2", "First version"), (page.Selected?.Title, page.Selected?.Description));
+        page.LaunchCommand.Execute(null);
+        Assert.Contains("Finalize the project again", page.Status);
+        page.UpdateCommand.Execute(null);
+        Assert.Equal(("1.2", Stage.Run), (((WorkspaceViewModel)model.Page!).Version, ((WorkspaceViewModel)model.Page!).Stage));
+
+        model.ShowApplicationsCommand.Execute(null);
+        page = (ApplicationsViewModel)model.Page!;
+        model.Dialogs.Confirm = _ => Task.FromResult(true);
+        await page.RemoveCommand.ExecuteAsync(null);
+        Assert.True(page.IsEmpty);
+        Assert.Single(workspace.Store.Projects());
+        window.Close();
+    });
+
+    private static void Click(Window window, Control control)
+    {
+        var point = control.TranslatePoint(new Point(20, 10), window)!.Value;
+        window.MouseDown(point, MouseButton.Left);
+        window.MouseUp(point, MouseButton.Left);
+        Settle();
+    }
 
     private static Task RunAsync(Func<Task> test) => Session.Dispatch(async () =>
     {

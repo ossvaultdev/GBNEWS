@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "name": "TaskList",
+  "category": "Getting started",
+  "description": "A list of tasks saved on the computer, for Windows, Linux and macOS.",
+  "guide": "Run it, add a few tasks and restart it: they are still there. TaskStore.cs shows how to save a JSON file safely. Try to add a date to each task.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "avalonia",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "All the tasks.",
+      "width": 960,
+      "height": 464,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "TitleBox", "notes": "What must be done", "x": 24, "y": 24, "width": 776, "height": 32},
+        {"kind": "Button", "name": "AddButton", "text": "Add", "x": 816, "y": 24, "width": 112, "height": 32},
+        {"kind": "ListBox", "name": "ItemList", "text": "Tasks", "notes": "One check box for each task.", "x": 24, "y": 72, "width": 912, "height": 320},
+        {"kind": "Label", "name": "CountText", "text": "0 to do, 0 finished", "x": 24, "y": 408, "width": 640, "height": 24},
+        {"kind": "Button", "name": "ClearButton", "text": "Remove finished tasks", "x": 680, "y": 408, "width": 240, "height": 32}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddTask",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.AddButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:MainWindow.TitleBox", "detail": "Title, not empty", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Tasks", "detail": "Tasks", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.ItemList", "detail": "New task", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    },
+    {
+      "name": "RemoveFinished",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.ClearButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Delete data", "target": "data:Tasks", "detail": "Finished tasks", "x": 260, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.CountText", "detail": "New count", "x": 480, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Tasks",
+      "kind": "JSON file",
+      "location": "data/Tasks.json",
+      "tables": "Tasks: Title text, IsDone boolean",
+      "notes": "Saved in the application data folder of the user."
+    }
+  ]
+}

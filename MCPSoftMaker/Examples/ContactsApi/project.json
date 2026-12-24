@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "name": "ContactsApi",
+  "category": "Web APIs",
+  "description": "A REST API that adds, finds, changes and deletes contacts, with checked values.",
+  "guide": "Run it, then open requests.http in Visual Studio Code or Visual Studio to send the requests. The contacts are in memory: ask Claude Code to keep them in SQLite.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "csharp",
+  "framework": "minimalapi",
+  "screens": [
+    {
+      "name": "Status",
+      "kind": "Resource",
+      "notes": "Tells that the server works.",
+      "width": 800,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [{"kind": "GET", "name": "GetStatus", "text": "/api/status", "x": 24, "y": 24, "width": 520, "height": 40}]
+    },
+    {
+      "name": "Contacts",
+      "kind": "Resource",
+      "notes": "The contacts.",
+      "width": 800,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 150,
+      "controls": [
+        {"kind": "GET", "name": "SearchContacts", "text": "/api/contacts?search=ada", "x": 24, "y": 24, "width": 520, "height": 40},
+        {"kind": "GET", "name": "GetContact", "text": "/api/contacts/{id}", "x": 24, "y": 80, "width": 520, "height": 40},
+        {
+          "kind": "POST",
+          "name": "AddContact",
+          "text": "/api/contacts",
+          "notes": "Name and e-mail are required. Answers 400 with the errors.",
+          "x": 24,
+          "y": 136,
+          "width": 520,
+          "height": 40
+        },
+        {"kind": "PUT", "name": "ChangeContact", "text": "/api/contacts/{id}", "x": 24, "y": 192, "width": 520, "height": 40},
+        {"kind": "DELETE", "name": "DeleteContact", "text": "/api/contacts/{id}", "x": 24, "y": 248, "width": 520, "height": 40}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddOneContact",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Contacts.AddContact", "detail": "Request", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Are the values right?", "x": 260, "y": 40},
+        {"kind": "Write data", "detail": "New contact", "x": 480, "y": 40},
+        {"kind": "Set value", "detail": "201 and the contact", "x": 700, "y": 40},
+        {"kind": "Set value", "detail": "400 and the errors", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 4, "label": "no"}, {"from": 2, "to": 3}]
+    }
+  ]
+}

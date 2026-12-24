@@ -75,7 +75,7 @@ public sealed partial class AgentsViewModel : ObservableObject
         ? "Claude is paid for each use, with an API key in the environment variable ANTHROPIC_API_KEY. A Claude Code subscription is not used."
         : "Ollama is free and runs on this computer. Choose a model that can use tools.";
     public string Code => Selected is not { } d || _project is not { } project ? "" :
-        $"In a terminal, in the folder of the project:\ndotnet run --project src/{project.Name}.AgentApp -- {d.Name} \"your task\"\n\n" +
+        $"In a terminal, in the folder of the project:\ndotnet run --project src/{project.Code}.AgentApp -- {d.Name} \"your task\"\n\n" +
         $"In C#:\nvar result = {ModelProject.Usage(project, new AiModel { Name = d.Name, Kind = AgentService.Simple })};" +
         (ModelProject.HasServer(project) ? $"\n\nOver HTTP:\nPOST http://127.0.0.1:5080{ModelProject.AgentRoute(new AiModel { Name = d.Name })}" : "");
 
@@ -138,7 +138,7 @@ public sealed partial class AgentsViewModel : ObservableObject
         var agent = _agents!.Add(_project, definition);
         _added!(agent);
         Load(agent);
-        Message = $"{agent.Name} is in src/{_project.Name}.Agents." + (definition.Tools.Length > 0 ? $" Write the work of its own tools in {agent.Name}Tools.cs, or ask Claude Code to do it." : "");
+        Message = $"{agent.Name} is in src/{_project.Code}.Agents." + (definition.Tools.Length > 0 ? $" Write the work of its own tools in {agent.Name}Tools.cs, or ask Claude Code to do it." : "");
     });
 
     [RelayCommand]

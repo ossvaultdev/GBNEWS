@@ -102,10 +102,10 @@ public static class DesignDocument
         if (models.Count > 0 || ModelProject.HasServer(project))
         {
             text.AppendLine().AppendLine("## AI models").AppendLine();
-            text.AppendLine($"They are ready in the C# library `src/{project.Name}.Models`: use them, do not write them again.");
+            text.AppendLine($"They are ready in the C# library `src/{project.Code}.Models`: use them, do not write them again.");
             if (ModelProject.HasServer(project))
             {
-                text.AppendLine($"The REST server `src/{project.Name}.Api` serves them. Add your own routes in its Program.cs, not in ModelEndpoints.cs.");
+                text.AppendLine($"The REST server `src/{project.Code}.Api` serves them. Add your own routes in its Program.cs, not in ModelEndpoints.cs.");
             }
             foreach (var model in models)
             {
@@ -120,15 +120,15 @@ public static class DesignDocument
         if (agents.Length > 0)
         {
             text.AppendLine().AppendLine("## AI agents").AppendLine();
-            text.AppendLine($"They are ready in the C# library `src/{project.Name}.Agents`: use them, do not write another loop. Their parameters are changed in MCPSoftMaker.");
+            text.AppendLine($"They are ready in the C# library `src/{project.Code}.Agents`: use them, do not write another loop. Their parameters are changed in MCPSoftMaker.");
             text.AppendLine("Show the steps, let the user stop the work, and ask the user in a dialog when `approve` is called. Progress can come from another thread.");
             foreach (var agent in agents)
             {
                 text.AppendLine().AppendLine($"### {agent.Name} ({agent.Kind})").AppendLine();
                 if (project.Type != ProjectType.Mobile) text.AppendLine($"- In C#: `{ModelProject.Usage(project, agent)}`");
                 if (ModelProject.HasServer(project)) text.AppendLine($"- Over HTTP: `POST {ModelProject.AgentRoute(agent)}` with a `task`");
-                text.AppendLine($"- In a terminal: `dotnet run --project src/{project.Name}.AgentApp -- {agent.Name} \"task\"`");
-                if (File.Exists(Path.Combine(project.Folder, $"src/{project.Name}.Agents/{agent.Name}Tools.cs")))
+                text.AppendLine($"- In a terminal: `dotnet run --project src/{project.Code}.AgentApp -- {agent.Name} \"task\"`");
+                if (File.Exists(Path.Combine(project.Folder, $"src/{project.Code}.Agents/{agent.Name}Tools.cs")))
                     text.AppendLine($"- Its own tools are in `{agent.Name}Tools.cs`: write their work there, and check the values, which come from a model.");
                 Item("Parameters", agent.Details);
                 Item("Notes", agent.Notes);
@@ -145,7 +145,7 @@ public static class DesignDocument
         {
             text.AppendLine().AppendLine("## Financial functions").AppendLine();
             if (project.Type == ProjectType.Mobile) text.AppendLine("The phone calls them over HTTP. The C# library belongs to the REST server.").AppendLine();
-            text.AppendLine($"They are ready in the C# library `src/{project.Name}.Finance`: call the class `{ModelProject.FinanceNamespace(project)}.Market`, do not write them again.").AppendLine();
+            text.AppendLine($"They are ready in the C# library `src/{project.Code}.Finance`: call the class `{ModelProject.FinanceNamespace(project)}.Market`, do not write them again.").AppendLine();
             text.AppendLine("- Instruments: `Market.Search(\"apple\")`");
             text.AppendLine("- Prices: `await Market.HistoryAsync(\"AAPL\", \"1y\")`");
             text.AppendLine("- Forecasts: `await Market.ForecastAsync(prices, \"Average\", steps: 5)`, `Market.Compare(prices, 5)`, models in `Market.Models`");

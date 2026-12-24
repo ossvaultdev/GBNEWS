@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "name": "ExpenseScanner",
+  "category": "Mobile applications",
+  "description": "Photographs receipts, reads the amount and prepares the expense report.",
+  "guide": "The text of a receipt is not always read well: the user always checks the amount before it is saved.",
+  "type": "Mobile",
+  "navigation": "Stack",
+  "language": "java",
+  "framework": "android-java",
+  "screens": [
+    {
+      "name": "ListScreen",
+      "kind": "Screen",
+      "notes": "The expenses of the month.",
+      "width": 390,
+      "height": 780,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "AppBar", "name": "TitleBar", "text": "My expenses", "x": 16, "y": 16, "width": 358, "height": 56},
+        {"kind": "KpiTile", "name": "MonthTile", "text": "This month", "x": 16, "y": 84, "width": 358, "height": 96},
+        {"kind": "SwipeList", "name": "ExpenseList", "text": "Day | Shop | Amount", "x": 16, "y": 192, "width": 358, "height": 300},
+        {"kind": "FloatingButton", "name": "ScanButton", "x": 16, "y": 504, "width": 56, "height": 56}
+      ]
+    },
+    {
+      "name": "ScanScreen",
+      "kind": "Screen",
+      "notes": "The receipt.",
+      "width": 390,
+      "height": 780,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "CameraView", "name": "ReceiptCamera", "x": 16, "y": 16, "width": 358, "height": 300},
+        {"kind": "TextBox", "name": "AmountBox", "text": "Amount", "x": 16, "y": 328, "width": 358, "height": 44},
+        {"kind": "ComboBox", "name": "TypeBox", "text": "Meal | Travel | Hotel", "x": 16, "y": 384, "width": 358, "height": 44},
+        {"kind": "Button", "name": "SaveButton", "text": "Save", "x": 16, "y": 440, "width": 358, "height": 44}
+      ]
+    }
+  ],
+  "links": [
+    {"from": "ListScreen", "to": "ScanScreen", "control": "ScanButton", "label": "Scan"},
+    {"from": "ScanScreen", "to": "ListScreen", "control": "SaveButton", "label": "Saved"}
+  ],
+  "functions": [
+    {
+      "name": "ReadReceipt",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:ScanScreen.ReceiptCamera", "detail": "PictureTaken", "x": 40, "y": 40},
+        {"kind": "Take picture", "x": 260, "y": 40},
+        {"kind": "Instruction", "detail": "Read the text on the phone itself, and find the largest amount after the word total", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:ScanScreen.AmountBox", "detail": "Proposed amount", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    },
+    {
+      "name": "SaveExpense",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:ScanScreen.SaveButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Amount above zero?", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Expenses", "detail": "Expenses", "x": 480, "y": 40},
+        {"kind": "Open screen", "target": "screen:ListScreen", "x": 700, "y": 40},
+        {"kind": "Show message", "detail": "Enter the amount", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 4, "label": "no"}, {"from": 2, "to": 3}]
+    }
+  ],
+  "data": [{"name": "Expenses", "kind": "SQLite", "location": "data/Expenses.db", "tables": "Expenses: Id integer, Day date, Shop text, Amount real, Type text, Photo text"}]
+}

@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "name": "SpaceShooter",
+  "category": "Games",
+  "description": "Waves of enemies, a ship that improves, levels and best scores.",
+  "guide": "Ask first for the game loop and the ship, then for the enemies: a game grows step by step. The rules stay apart from the drawing.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "avalonia",
+  "tools": "SkiaSharp (MIT)",
+  "screens": [
+    {
+      "name": "MenuWindow",
+      "kind": "Window",
+      "notes": "First screen.",
+      "width": 960,
+      "height": 328,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [{"kind": "GameMenu", "name": "MainMenu", "x": 24, "y": 24, "width": 912, "height": 280}]
+    },
+    {
+      "name": "PlayWindow",
+      "kind": "Window",
+      "notes": "The game.",
+      "width": 960,
+      "height": 556,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Hud", "name": "GameHud", "text": "Lives | Score | Level", "x": 24, "y": 24, "width": 912, "height": 40},
+        {"kind": "GameCanvas", "name": "GameCanvas", "x": 24, "y": 80, "width": 912, "height": 420},
+        {"kind": "HealthBar", "name": "ShieldBar", "x": 24, "y": 516, "width": 160, "height": 16}
+      ]
+    },
+    {
+      "name": "ScoreWindow",
+      "kind": "Window",
+      "notes": "Best scores.",
+      "width": 960,
+      "height": 368,
+      "mapX": 560,
+      "mapY": 40,
+      "controls": [{"kind": "ScoreBoard", "name": "Scores", "x": 24, "y": 24, "width": 912, "height": 320}]
+    }
+  ],
+  "links": [{"from": "MenuWindow", "to": "PlayWindow", "control": "MainMenu", "label": "Play"}, {"from": "PlayWindow", "to": "ScoreWindow", "label": "End"}],
+  "functions": [
+    {
+      "name": "PlayLevel",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:PlayWindow.GameCanvas", "detail": "Frame", "x": 40, "y": 40},
+        {"kind": "Read player input", "detail": "Arrows and space", "x": 260, "y": 40},
+        {"kind": "Move object", "detail": "Ship, shots, enemies", "x": 480, "y": 40},
+        {"kind": "Detect collision", "detail": "Shot and enemy, enemy and ship", "x": 700, "y": 40},
+        {"kind": "Condition", "detail": "Is a life lost?", "x": 920, "y": 40},
+        {"kind": "Change score", "detail": "One life less", "x": 1140, "y": 40},
+        {"kind": "Change score", "detail": "Points", "x": 1140, "y": 160},
+        {"kind": "Create object", "detail": "Next enemy of the wave", "x": 1360, "y": 160}
+      ],
+      "links": [
+        {"from": 0, "to": 1},
+        {"from": 1, "to": 2},
+        {"from": 2, "to": 3},
+        {"from": 3, "to": 4},
+        {"from": 4, "to": 5, "label": "yes"},
+        {"from": 4, "to": 6, "label": "no"},
+        {"from": 6, "to": 7}
+      ]
+    },
+    {
+      "name": "EndGame",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:PlayWindow.ShieldBar", "detail": "Empty", "x": 40, "y": 40},
+        {"kind": "Save game", "target": "data:Progress", "detail": "Scores", "x": 260, "y": 40},
+        {"kind": "Open screen", "target": "screen:ScoreWindow", "x": 480, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}]
+    }
+  ],
+  "data": [{"name": "Progress", "kind": "JSON file", "location": "data/Progress.json", "tables": "Scores: Player text, Score integer, Level integer, Day date"}]
+}

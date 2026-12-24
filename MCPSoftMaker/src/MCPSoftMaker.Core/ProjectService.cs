@@ -30,6 +30,8 @@ public sealed record NewProjectOptions
     public IReadOnlyList<AgentDefinition> Agents { get; init; } = [];
     public EditorInfo? Editor { get; init; }
     public bool InstallExtensions { get; init; } = true;
+    /// <summary>The exported project or the example to bring in, instead of the first screens.</summary>
+    internal ProjectPackage? Package { get; init; }
 }
 
 /// <param name="Warnings">Steps that failed without preventing the creation of the project.</param>
@@ -84,8 +86,28 @@ public sealed class ProjectService(DesignService design)
             Editor = options.Editor?.Id ?? "", License = options.License, Author = options.Author.Trim(),
             GroupName = options.Group.Trim().Length > 0 ? options.Group.Trim() : "GROUP 01"
         };
-        var warnings = new List<string>();
+        if (options.Package is { } package)
+        {
+            project.CodeName = package.CodeNameFor(name);
+            try
+            {
+                return await WriteAsync(options, project, progress, token);
+            }
+            catch
+            {
+                // Nothing is left of a failed import: this folder was empty or absent before it.
+                if (project.Id > 0) _store.Delete(project);
+                Folders.Delete(folder);
+                throw;
+            }
+        }
+        return await WriteAsync(options, project, progress, token);
+    }
 
+    private async Task<CreatedProject> WriteAsync(NewProjectOptions options, SoftProject project, IProgress<string>? progress, CancellationToken token)
+    {
+        var (name, folder, remote) = (project.Name, project.Folder, project.RemoteUrl);
+        var warnings = new List<string>();
         Directory.CreateDirectory(options.ParentFolder);
         if (remote.Length > 0)
         {
@@ -99,20 +121,27 @@ public sealed class ProjectService(DesignService design)
         }
 
         progress?.Report("Writing the project files...");
-        var written = Scaffolder.Write(project, options.Tests, options.ContinuousIntegration, options.Docker, options.Storage);
+        var written = options.Package is { Document.Complete: true }
+            || Scaffolder.Write(project.ForCode(), options.Tests, options.ContinuousIntegration, options.Docker, options.Storage);
+        options.Package?.CopyFiles(folder, token);
         if (!written)
         {
             warnings.Add("The repository already contains a program: its files were kept and no starting code was added.");
         }
 
         _store.Add(project);
-        AddFirstScreens(project);
+        if (options.Package is not null) warnings.AddRange(options.Package.Restore(design, project));
+        else AddFirstScreens(project);
         if (options.Storage.Length > 0)
         {
             design.AddDataSource(project, options.Storage, "MainData");
         }
         foreach (var domain in options.Domains) new DomainService(design).AddScreens(project, domain);
-        if (options.Finance || project.Framework == FinanceService.Application) new FinanceService(design).AddFrame(project);
+        if (options.Package is not null)
+        {
+            if (options.Finance && project.Framework != FinanceService.Application) FinanceService.AddLibrary(project);
+        }
+        else if (options.Finance || project.Framework == FinanceService.Application) new FinanceService(design).AddFrame(project);
         foreach (var agent in options.Agents) new AgentService(design).Add(project, agent);
         if (options.ApiServer) new ModelService(design).CreateServer(project);
         foreach (var tool in options.ClaudeTools)

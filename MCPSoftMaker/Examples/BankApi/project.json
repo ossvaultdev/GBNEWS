@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "name": "BankApi",
+  "category": "Finance",
+  "description": "The API of a training bank: accounts, transfers and history, with exact rules.",
+  "guide": "A transfer removes and adds the money in one transaction. Send the same key twice: the transfer is done once. For learning only, never for real money.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "java",
+  "framework": "spring-api",
+  "tools": "Hibernate ORM (Apache-2.0)",
+  "screens": [
+    {
+      "name": "Accounts",
+      "kind": "Resource",
+      "notes": "The accounts.",
+      "width": 800,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "GET", "name": "ListAccounts", "text": "/api/accounts", "x": 24, "y": 24, "width": 520, "height": 40},
+        {"kind": "POST", "name": "OpenAccount", "text": "/api/accounts", "x": 24, "y": 80, "width": 520, "height": 40},
+        {"kind": "GET", "name": "GetHistory", "text": "/api/accounts/{id}/entries?from=2026-01-01", "x": 24, "y": 136, "width": 520, "height": 40}
+      ]
+    },
+    {
+      "name": "Transfers",
+      "kind": "Resource",
+      "notes": "The transfers.",
+      "width": 800,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 150,
+      "controls": [
+        {
+          "kind": "POST",
+          "name": "CreateTransfer",
+          "text": "/api/transfers",
+          "notes": "The header Idempotency-Key prevents a double transfer.",
+          "x": 24,
+          "y": 24,
+          "width": 520,
+          "height": 40
+        },
+        {"kind": "GET", "name": "GetTransfer", "text": "/api/transfers/{id}", "x": 24, "y": 80, "width": 520, "height": 40}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "Transfer",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Transfers.CreateTransfer", "detail": "Request", "x": 40, "y": 40},
+        {"kind": "Check permission", "detail": "Owner of the first account", "x": 260, "y": 40},
+        {"kind": "Condition", "detail": "Enough money, same currency?", "x": 480, "y": 40},
+        {"kind": "Post entry", "detail": "Minus on the first, plus on the second", "x": 700, "y": 40},
+        {"kind": "Write data", "target": "data:Bank", "detail": "Transfers", "x": 920, "y": 40},
+        {"kind": "Write audit log", "detail": "Transfer", "x": 1140, "y": 40},
+        {"kind": "Set value", "detail": "409 and the reason", "x": 700, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3, "label": "yes"}, {"from": 2, "to": 6, "label": "no"}, {"from": 3, "to": 4}, {"from": 4, "to": 5}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Bank",
+      "kind": "PostgreSQL",
+      "location": "",
+      "tables": "Accounts: Id integer, Owner text, Currency text, Balance real\nEntries: Id integer, AccountId integer, TransferId integer, Amount real, Day date\nTransfers: Id integer, RequestKey text, FromId integer, ToId integer, Amount real, State text"
+    }
+  ]
+}

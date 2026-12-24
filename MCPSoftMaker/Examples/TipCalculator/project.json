@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "name": "TipCalculator",
+  "category": "Mobile applications",
+  "description": "Shares a restaurant bill with its tip. A phone installs it from the browser.",
+  "guide": "Run it and open the address in the browser. Bill.cs shares the cents exactly. The README of the project explains how to publish it for a phone.",
+  "type": "Mobile",
+  "navigation": "Stack",
+  "language": "csharp",
+  "framework": "pwa",
+  "screens": [
+    {
+      "name": "HomeScreen",
+      "kind": "Screen",
+      "notes": "One screen, with the result at the bottom.",
+      "width": 390,
+      "height": 780,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "AmountBox", "text": "48.00", "x": 16, "y": 16, "width": 358, "height": 44},
+        {"kind": "Slider", "name": "TipSlider", "text": "10 %", "x": 16, "y": 72, "width": 358, "height": 24},
+        {"kind": "TextBox", "name": "PeopleBox", "text": "2", "x": 16, "y": 108, "width": 358, "height": 44},
+        {"kind": "Label", "name": "ResultText", "text": "Each person pays 26.40", "x": 16, "y": 164, "width": 358, "height": 24}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "ShareBill",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:HomeScreen.AmountBox", "detail": "TextChanged", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:HomeScreen.TipSlider", "detail": "Tip", "x": 260, "y": 40},
+        {"kind": "Read value", "target": "control:HomeScreen.PeopleBox", "detail": "1 to 50", "x": 480, "y": 40},
+        {"kind": "Calculate", "detail": "Bill.Share", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:HomeScreen.ResultText", "detail": "Part of each person", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ]
+}

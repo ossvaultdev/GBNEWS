@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "name": "WeatherStationApi",
+  "category": "Science and education",
+  "description": "Receives the measurements of weather stations and computes their statistics.",
+  "guide": "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "python",
+  "framework": "fastapi",
+  "screens": [
+    {
+      "name": "Measurements",
+      "kind": "Resource",
+      "notes": "The values sent by the stations.",
+      "width": 800,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "POST",
+          "name": "AddMeasurement",
+          "text": "/api/measurements",
+          "notes": "Refuses impossible values with 422.",
+          "x": 24,
+          "y": 24,
+          "width": 520,
+          "height": 40
+        },
+        {"kind": "GET", "name": "LastMeasurements", "text": "/api/measurements?station=Roof&count=100", "x": 24, "y": 80, "width": 520, "height": 40},
+        {"kind": "GET", "name": "GetStatistics", "text": "/api/statistics", "x": 24, "y": 136, "width": 520, "height": 40}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "RecordMeasurement",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Measurements.AddMeasurement", "detail": "Request", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Are the values possible?", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Weather", "detail": "measurement, in UTC", "x": 480, "y": 40},
+        {"kind": "Set value", "detail": "422 and the wrong field", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 3, "label": "no"}]
+    },
+    {
+      "name": "ComputeStatistics",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Measurements.GetStatistics", "detail": "Request", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Weather", "detail": "measurement", "x": 260, "y": 40},
+        {"kind": "Statistics", "detail": "Lowest, average, highest", "x": 480, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}]
+    }
+  ],
+  "data": [{"name": "Weather", "kind": "SQLite", "location": "weather.db", "tables": "measurement: id integer, station text, temperature real, humidity real, time date"}]
+}

@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "name": "PlanetSimulator",
+  "category": "Science and education",
+  "description": "Planets that attract each other, with their masses, speeds and paths.",
+  "guide": "Change the time step and watch the energy: it must stay almost constant. This is the test of a good simulation.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "typescript",
+  "framework": "electron",
+  "tools": "Three.js (MIT)",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The simulation.",
+      "width": 960,
+      "height": 612,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Button", "name": "StartButton", "text": "Start", "x": 24, "y": 24, "width": 112, "height": 32},
+        {"kind": "Button", "name": "PauseButton", "text": "Pause", "x": 152, "y": 24, "width": 112, "height": 32},
+        {"kind": "Slider", "name": "SpeedSlider", "text": "Speed", "x": 280, "y": 24, "width": 176, "height": 24},
+        {"kind": "ComboBox", "name": "SystemBox", "text": "Sun and Earth | Two stars | Three bodies", "x": 472, "y": 24, "width": 176, "height": 32},
+        {"kind": "SimulationView", "name": "SpaceView", "x": 24, "y": 72, "width": 616, "height": 360},
+        {"kind": "MatrixGrid", "name": "BodyGrid", "text": "Mass | Position | Speed", "x": 656, "y": 72, "width": 280, "height": 360},
+        {"kind": "FunctionPlot", "name": "EnergyPlot", "text": "Energy over time", "x": 24, "y": 448, "width": 912, "height": 140}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "RunSimulation",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.StartButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:MainWindow.BodyGrid", "detail": "Bodies", "x": 260, "y": 40},
+        {"kind": "Simulate", "detail": "Leapfrog method, fixed time step", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.SpaceView", "detail": "Positions and paths", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.EnergyPlot", "detail": "Energy", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ]
+}

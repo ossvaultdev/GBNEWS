@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "name": "MusicPlayer",
+  "category": "Media",
+  "description": "Plays the music of a server, with playlists, a queue and an equalizer.",
+  "guide": "The music comes from a web API that you choose. Use only music that you have the right to play.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "typescript",
+  "framework": "react-jsx",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The library.",
+      "width": 960,
+      "height": 472,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "SearchBox", "x": 24, "y": 24, "width": 400, "height": 32},
+        {"kind": "ListBox", "name": "PlaylistList", "text": "Playlists", "x": 24, "y": 72, "width": 220, "height": 320},
+        {"kind": "DataGrid", "name": "TrackGrid", "text": "Title | Artist | Album | Time", "x": 260, "y": 72, "width": 672, "height": 320},
+        {"kind": "LevelMeter", "name": "Level", "x": 24, "y": 408, "width": 912, "height": 40}
+      ]
+    },
+    {
+      "name": "Player",
+      "kind": "Page",
+      "notes": "What is playing.",
+      "width": 960,
+      "height": 508,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Image", "name": "Cover", "x": 24, "y": 24, "width": 300, "height": 300},
+        {"kind": "Equalizer", "name": "Equalizer", "x": 340, "y": 24, "width": 592, "height": 300},
+        {"kind": "WaveformView", "name": "Waveform", "x": 24, "y": 340, "width": 912, "height": 96},
+        {"kind": "Button", "name": "PreviousButton", "text": "Previous", "x": 24, "y": 452, "width": 112, "height": 32},
+        {"kind": "Button", "name": "PlayButton", "text": "Play", "x": 152, "y": 452, "width": 112, "height": 32},
+        {"kind": "Button", "name": "NextButton", "text": "Next", "x": 280, "y": 452, "width": 112, "height": 32},
+        {"kind": "Slider", "name": "VolumeSlider", "text": "Volume", "x": 408, "y": 452, "width": 176, "height": 24}
+      ]
+    }
+  ],
+  "links": [{"from": "Home", "to": "Player", "control": "TrackGrid", "label": "Play"}],
+  "functions": [
+    {
+      "name": "PlayTrack",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Home.TrackGrid", "detail": "SelectionChanged", "x": 40, "y": 40},
+        {"kind": "Call API", "detail": "Address of the sound", "x": 260, "y": 40},
+        {"kind": "Play sound", "detail": "Then the next one of the queue", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:Player.Waveform", "detail": "Position", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+@page "/"
+
+<PageTitle>@AppInfo.Name</PageTitle>
+
+<main>
+    <h1>Tip calculator</h1>
+    <label>Amount <input type="number" min="0" max="100000" step="0.01" @bind="_amount" @bind:event="oninput" /></label>
+    <label>Tip: @_tip % <input type="range" min="0" max="30" @bind="_tip" @bind:event="oninput" /></label>
+    <label>People <input type="number" min="1" max="50" @bind="_people" @bind:event="oninput" /></label>
+    @if (_amount is >= 0 and <= 100_000 && _people is >= 1 and <= 50)
+    {
+        var shares = Bill.Share(_amount, _tip, _people);
+        <section>
+            <strong>Total: @Bill.Total(_amount, _tip).ToString("0.00")</strong>
+            <span>@(shares[0] == shares[^1] ? $"Each person pays {shares[0]:0.00}" : $"{shares.Count(s => s == shares[0])} pay {shares[0]:0.00}, the others {shares[^1]:0.00}")</span>
+        </section>
+    }
+    else
+    {
+        <section>Enter an amount up to 100,000 and 1 to 50 people.</section>
+    }
+</main>
+
+@code {
+    private decimal _amount = 48;
+    private int _tip = 10;
+    private int _people = 2;
+}

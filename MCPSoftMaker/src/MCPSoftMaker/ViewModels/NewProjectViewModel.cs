@@ -24,7 +24,7 @@ public sealed partial class DomainChoice(Domain domain) : ObservableObject
 }
 
 /// <summary>The first page: everything needed to create a professional project.</summary>
-public sealed partial class NewProjectViewModel : ObservableObject
+public sealed partial class NewProjectViewModel : ObservableObject, IPage
 {
     private static readonly EditorInfo NoEditor = new("", "None", "", null);
     private readonly ProjectService _projects;
@@ -175,6 +175,10 @@ public sealed partial class NewProjectViewModel : ObservableObject
     }
 
     private bool CanCreate() => !IsBusy;
+
+    public void RefuseToLeave() => Error = "Wait until the project is created, or cancel, before opening another page.";
+
+    public void StopWork() => _cancellation?.Cancel();
 
     [RelayCommand(CanExecute = nameof(IsBusy))]
     private void Cancel() => _cancellation?.Cancel();

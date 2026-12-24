@@ -21,11 +21,14 @@ public sealed partial class FinanceService(DesignService design)
     public Screen AddFrame(SoftProject project)
     {
         design.EnsureUnlocked(project.Id);
-        if (project.Framework != Application) ModelProject.WriteFinance(project, LibraryFiles(project));
+        if (project.Framework != Application) AddLibrary(project);
         if (ModelProject.HasServer(project)) ModelProject.WriteServer(project, design.Store.Models(project.Id));
         else if (project.Type == ProjectType.Mobile) ModelProject.WriteServer(project, design.Store.Models(project.Id));
         return new DomainService(design).Draw(project, DomainService.Find(DomainService.Finance));
     }
+
+    /// <summary>Writes the library alone, for a design that already has its screens.</summary>
+    public static void AddLibrary(SoftProject project) => ModelProject.WriteFinance(project, LibraryFiles(project));
 
     private static Dictionary<string, string> LibraryFiles(SoftProject project)
     {
