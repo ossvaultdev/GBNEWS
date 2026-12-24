@@ -110,7 +110,7 @@
                             {
                                 var dataTable = resultDisplay.Tables[tableIndex];
                                 <details class="dprm-result-table" open="@(tableIndex == 0 ? "open" : null)">
-                                    <summary>@dataTable.Name <span>(@dataTable.Rows.Count rows)</span></summary>
+                                    <summary>@dataTable.Name <span>(@dataTable.RowCount rows)</span></summary>
                                     <div class="dprm-table-wrap">
                                         <table class="dprm-table">
                                             <thead>
@@ -134,6 +134,10 @@
                                             </tbody>
                                         </table>
                                     </div>
+                                    @if (dataTable.RowCount > dataTable.Rows.Count)
+                                    {
+                                        <small>Previewing the first @dataTable.Rows.Count of @dataTable.RowCount rows.</small>
+                                    }
                                 </details>
                             }
                         }

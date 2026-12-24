@@ -12,6 +12,14 @@ namespace GBNews_PRJ1.Pages.Workspace;
 [Authorize]
 public class AcquisitionModel : PageModel
 {
+    public const string HttpClientName = "DprmApi";
+    public const int MaxResponseBytes = 6_000_000;
+
+    private const int MaxResponseCharacters = 2_000_000;
+    private const int MaxParallelRequests = 4;
+    private const int PreviewRowLimit = 100;
+    private const string ResponseTooLarge = "The response exceeds the 2 MB storage limit.";
+
     private readonly ApplicationDbContext _db;
     private readonly UserManager<ApplicationUser> _users;
     private readonly IHttpClientFactory _httpClientFactory;
@@ -59,6 +67,7 @@ public class AcquisitionModel : PageModel
         if (Workspace is null) return RedirectToPage("/Workspace/Index");
 
         Requests = await _db.DprmApiRequests
+            .AsNoTracking()
             .Where(x => x.WorkspaceId == Workspace.Id)
             .OrderBy(x => x.Id)
             .ToListAsync();
@@ -66,6 +75,14 @@ public class AcquisitionModel : PageModel
             .Where(x => x.WorkspaceId == Workspace.Id)
             .OrderByDescending(x => x.ExecutedAt)
             .Take(5)
+            .Select(x => new DprmAcquisitionResult
+            {
+                Id = x.Id,
+                RequestName = x.RequestName,
+                StatusCode = x.StatusCode,
+                TransformedContent = x.TransformedContent,
+                ExecutedAt = x.ExecutedAt
+            })
             .ToListAsync();
         ResultDisplays = Results
             .Select(CreateResultDisplay)
@@ -117,50 +134,48 @@ public class AcquisitionModel : PageModel
             return;
         }
 
-        var table = tables.FirstOrDefault(x => x.Name == path);
+        var tableName = string.IsNullOrEmpty(path) ? "data" : path;
+        var table = tables.FirstOrDefault(x => x.Name == tableName);
         if (table is null)
         {
-            table = new AcquisitionDataTable { Name = string.IsNullOrEmpty(path) ? "data" : path };
+            table = new AcquisitionDataTable { Name = tableName };
             tables.Add(table);
         }
 
         foreach (var item in element.EnumerateArray())
         {
-            if (item.ValueKind == JsonValueKind.Object)
-            {
-                var row = new Dictionary<string, string>(StringComparer.Ordinal);
-                foreach (var property in item.EnumerateObject())
-                {
-                    if (!table.Columns.Contains(property.Name, StringComparer.Ordinal))
-                    {
-                        table.Columns.Add(property.Name);
-                    }
-
-                    row[property.Name] = property.Value.ValueKind is JsonValueKind.Object or JsonValueKind.Array
-                        ? property.Value.GetRawText()
-                        : property.Value.ToString();
-
-                    var childPath = $"{path}.{property.Name}";
-                    ExtractTables(property.Value, childPath, tables);
-                }
-
-                table.Rows.Add(row);
-            }
-            else if (item.ValueKind == JsonValueKind.Array)
+            if (item.ValueKind == JsonValueKind.Array)
             {
                 ExtractTables(item, path, tables);
+                continue;
             }
-            else
-            {
-                if (!table.Columns.Contains("Value", StringComparer.Ordinal))
-                {
-                    table.Columns.Add("Value");
-                }
 
-                table.Rows.Add(new Dictionary<string, string>(StringComparer.Ordinal)
+            // Every row is counted, but only the previewed ones are kept in memory.
+            var row = table.RowCount < PreviewRowLimit
+                ? new Dictionary<string, string>(StringComparer.Ordinal)
+                : null;
+            table.RowCount++;
+            if (row is not null) table.Rows.Add(row);
+
+            if (item.ValueKind != JsonValueKind.Object)
+            {
+                table.AddColumn("Value");
+                if (row is not null) row["Value"] = item.ToString();
+                continue;
+            }
+
+            foreach (var property in item.EnumerateObject())
+            {
+                table.AddColumn(property.Name);
+                if (row is not null) row[property.Name] = property.Value.ToString();
+
+                if (property.Value.ValueKind is JsonValueKind.Object or JsonValueKind.Array)
                 {
-                    ["Value"] = item.ToString()
-                });
+                    var childPath = string.IsNullOrEmpty(path)
+                        ? property.Name
+                        : $"{path}.{property.Name}";
+                    ExtractTables(property.Value, childPath, tables);
+                }
             }
         }
     }
@@ -174,9 +189,17 @@ public class AcquisitionModel : PageModel
 
     public class AcquisitionDataTable
     {
+        private readonly HashSet<string> _columnNames = new(StringComparer.Ordinal);
+
         public required string Name { get; init; }
         public List<string> Columns { get; } = [];
         public List<Dictionary<string, string>> Rows { get; } = [];
+        public int RowCount { get; set; }
+
+        public void AddColumn(string name)
+        {
+            if (_columnNames.Add(name)) Columns.Add(name);
+        }
     }
 
     public async Task<IActionResult> OnPostSaveAsync(int? id)
@@ -202,15 +225,19 @@ public class AcquisitionModel : PageModel
             (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
         {
             Status = "Only absolute HTTP(S) URLs are allowed.";
-            TempData["DprmStatus"] = Status;
             return await LoadAsync();
         }
 
-        DprmApiRequest request;
+        DprmApiRequest? request;
         if (id.HasValue && id.Value > 0)
         {
             request = await _db.DprmApiRequests
-                .FirstAsync(x => x.Id == id.Value && x.WorkspaceId == Workspace.Id);
+                .FirstOrDefaultAsync(x => x.Id == id.Value && x.WorkspaceId == Workspace.Id);
+            if (request is null)
+            {
+                Status = "This request no longer exists.";
+                return await LoadAsync();
+            }
         }
         else
         {
@@ -259,7 +286,9 @@ public class AcquisitionModel : PageModel
         if (workspace is null) return RedirectToPage("/Workspace/Index");
 
         var requests = await _db.DprmApiRequests
+            .AsNoTracking()
             .Where(x => x.WorkspaceId == workspace.Id)
+            .OrderBy(x => x.Id)
             .ToListAsync();
         if (requests.Count == 0)
         {
@@ -267,28 +296,41 @@ public class AcquisitionModel : PageModel
             return RedirectToPage(new { workspaceId = WorkspaceId });
         }
 
-        var successCount = 0;
-        foreach (var request in requests)
+        // Only read-only requests run in parallel: the order of POST, PUT or DELETE calls can matter.
+        var parallelism = requests.All(x => x.Method == "GET") ? MaxParallelRequests : 1;
+        var client = _httpClientFactory.CreateClient(HttpClientName);
+        var results = new DprmAcquisitionResult?[requests.Count];
+        var errors = new string?[requests.Count];
+        await Parallel.ForEachAsync(
+            Enumerable.Range(0, requests.Count),
+            new ParallelOptions { MaxDegreeOfParallelism = parallelism },
+            async (index, _) =>
+            {
+                try
+                {
+                    results[index] = await FetchAsync(client, requests[index]);
+                }
+                catch (Exception ex)
+                {
+                    errors[index] = $"{requests[index].Name}: {ex.Message}";
+                }
+            });
+
+        var succeeded = results.OfType<DprmAcquisitionResult>().ToList();
+        if (succeeded.Count > 0)
         {
-            try
-            {
-                var client = _httpClientFactory.CreateClient();
-                client.Timeout = TimeSpan.FromSeconds(30);
-                await ExecuteRequestAsync(client, request);
-                successCount++;
-            }
-            catch (Exception ex)
-            {
-                TempData["DprmStatus"] = $"One or more requests failed. Last error: {ex.Message}";
-            }
+            _db.DprmAcquisitionResults.AddRange(succeeded);
+            workspace.AcquisitionCompleted = true;
+            await _db.SaveChangesAsync();
         }
 
-        workspace.AcquisitionCompleted = successCount > 0;
-        await _db.SaveChangesAsync();
-        if (successCount > 0)
+        var failures = errors.OfType<string>().ToList();
+        var status = $"{succeeded.Count} API request(s) executed.";
+        if (failures.Count > 0)
         {
-            TempData["DprmStatus"] = $"{successCount} API request(s) executed.";
+            status += $" {failures.Count} failed. Last error: {failures[^1]}";
         }
+        TempData["DprmStatus"] = status;
 
         return RedirectToPage(new { workspaceId = WorkspaceId });
     }
@@ -305,10 +347,12 @@ public class AcquisitionModel : PageModel
 
         try
         {
-            var client = _httpClientFactory.CreateClient();
-            client.Timeout = TimeSpan.FromSeconds(30);
-            var statusCode = await ExecuteRequestAsync(client, request);
-            TempData["DprmStatus"] = $"Request executed: HTTP {statusCode}.";
+            var client = _httpClientFactory.CreateClient(HttpClientName);
+            var result = await FetchAsync(client, request);
+            _db.DprmAcquisitionResults.Add(result);
+            request.Workspace!.AcquisitionCompleted = true;
+            await _db.SaveChangesAsync();
+            TempData["DprmStatus"] = $"Request executed: HTTP {result.StatusCode}.";
         }
         catch (Exception ex)
         {
@@ -318,7 +362,7 @@ public class AcquisitionModel : PageModel
         return RedirectToPage(new { workspaceId = WorkspaceId });
     }
 
-    private async Task<int> ExecuteRequestAsync(HttpClient client, DprmApiRequest request)
+    private static async Task<DprmAcquisitionResult> FetchAsync(HttpClient client, DprmApiRequest request)
     {
         var targetUrl = request.Url;
         if (!string.IsNullOrWhiteSpace(request.Query))
@@ -342,40 +386,35 @@ public class AcquisitionModel : PageModel
             var value = line[(separator + 1)..].Trim();
             if (!message.Headers.TryAddWithoutValidation(name, value))
             {
-                message.Content ??= new StringContent(string.Empty);
+                // An empty byte content has no default Content-Type that would clash with the user's one.
+                message.Content ??= new ByteArrayContent([]);
                 message.Content.Headers.TryAddWithoutValidation(name, value);
             }
         }
 
-        using var response = await client.SendAsync(message);
-        var content = await response.Content.ReadAsStringAsync();
-        if (content.Length > 2_000_000)
+        try
         {
-            throw new InvalidOperationException("The response exceeds the 2 MB storage limit.");
-        }
+            using var response = await client.SendAsync(message);
+            var content = await response.Content.ReadAsStringAsync();
+            if (content.Length > MaxResponseCharacters)
+            {
+                throw new InvalidOperationException(ResponseTooLarge);
+            }
 
-        _db.DprmAcquisitionResults.Add(new DprmAcquisitionResult
-        {
-            WorkspaceId = request.WorkspaceId,
-            RequestId = request.Id,
-            RequestName = request.Name,
-            StatusCode = (int)response.StatusCode,
-            Content = content,
-            TransformedContent = content
-        });
-
-        if (request.Workspace is not null)
-        {
-            request.Workspace.AcquisitionCompleted = true;
+            return new DprmAcquisitionResult
+            {
+                WorkspaceId = request.WorkspaceId,
+                RequestId = request.Id,
+                RequestName = request.Name,
+                StatusCode = (int)response.StatusCode,
+                Content = content,
+                TransformedContent = content
+            };
         }
-        else
+        catch (HttpRequestException ex) when (ex.HttpRequestError == HttpRequestError.ConfigurationLimitExceeded)
         {
-            var workspace = await _db.DprmWorkspaces.FindAsync(request.WorkspaceId);
-            if (workspace is not null) workspace.AcquisitionCompleted = true;
+            throw new InvalidOperationException(ResponseTooLarge, ex);
         }
-
-        await _db.SaveChangesAsync();
-        return (int)response.StatusCode;
     }
 
     public class ApiRequestInput

@@ -36,6 +36,13 @@ public class IndexModel : PageModel
             .OrderByDescending(x => x.CreatedAt)
             .ToListAsync();
 
+        if (workspaceId is null &&
+            Request.Cookies.TryGetValue("DprmWorkspaceId", out var cookieId) &&
+            int.TryParse(cookieId, out var savedId))
+        {
+            workspaceId = savedId;
+        }
+
         if (workspaceId.HasValue)
         {
             ActiveWorkspace = Workspaces.FirstOrDefault(x => x.Id == workspaceId.Value);

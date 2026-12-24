@@ -58,7 +58,7 @@
                             <select name="Join.SourceA" required>
                                 @foreach (var table in Model.SourceTables)
                                 {
-                                    <option value="@table.Key">@table.Name (@table.Rows.Count rows; fields: @string.Join(", ", table.Columns))</option>
+                                    <option value="@table.Key">@table.Label</option>
                                 }
                             </select>
                         </div>
@@ -68,7 +68,7 @@
                             <select name="Join.SourceB" required>
                                 @foreach (var table in Model.SourceTables)
                                 {
-                                    <option value="@table.Key">@table.Name (@table.Rows.Count rows; fields: @string.Join(", ", table.Columns))</option>
+                                    <option value="@table.Key">@table.Label</option>
                                 }
                             </select>
                         </div>
@@ -96,7 +96,7 @@
                             <select name="Calculation.Source" required>
                                 @foreach (var table in Model.SourceTables)
                                 {
-                                    <option value="@table.Key">@table.Name (@table.Rows.Count rows; fields: @string.Join(", ", table.Columns))</option>
+                                    <option value="@table.Key">@table.Label</option>
                                 }
                             </select>
                         </div>
@@ -140,7 +140,7 @@
                             <select name="Aggregate.Source" required>
                                 @foreach (var table in Model.SourceTables)
                                 {
-                                    <option value="@table.Key">@table.Name (@table.Rows.Count rows; fields: @string.Join(", ", table.Columns))</option>
+                                    <option value="@table.Key">@table.Label</option>
                                 }
                             </select>
                         </div>
@@ -171,7 +171,7 @@
                             <select name="Filter.Source" required>
                                 @foreach (var table in Model.SourceTables)
                                 {
-                                    <option value="@table.Key">@table.Name (@table.Rows.Count rows; fields: @string.Join(", ", table.Columns))</option>
+                                    <option value="@table.Key">@table.Label</option>
                                 }
                             </select>
                         </div>
