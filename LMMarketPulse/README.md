@@ -24,7 +24,9 @@ investissement ni une garantie de performance future.
 - Saisie manuelle d’une série séparée par des points-virgules, virgules,
   espaces, tabulations ou sauts de ligne.
 - Calcul et affichage des variations en pourcentage des cours et volumes.
-- Mise en cache locale des données téléchargées dans SQLite pour les réutiliser.
+- Enregistrement local des données dans SQLite : seuls les jours manquants ou
+  récents sont téléchargés, et l’historique local reste utilisable si le
+  fournisseur est indisponible. La date la plus récente est alors affichée.
 
 Le volume Yahoo d’une action représente un nombre de titres échangés ; celui
 d’une cryptomonnaie est exprimé en USD. Les cours Binance sont ceux d’une seule
@@ -116,29 +118,55 @@ L’application peut afficher :
 - bouton **CORPORATE** à droite de **NEWS** ;
 - volet macroéconomique remplaçant les actualités mondiales : téléchargement
   depuis les organismes officiels américains (BEA, BLS, Census Bureau, Réserve
-  fédérale, Fed de New York) sans clé d’API ou depuis Yahoo Finance ; FRED sert
-  de secours et reste la source des inscriptions au chômage ; sélection d’une série, affichage local et
-  sauvegarde des observations dans la base SQLite de l’application ;
+  fédérale, Fed de New York) sans clé d’API ou depuis Yahoo Finance, sélection
+  d’une série, affichage local et sauvegarde des observations dans la base
+  SQLite de l’application ;
 - téléchargement global automatique à la première ouverture du workspace
   CORPORATE, relançable à tout moment avec le bouton toujours actif DOWNLOAD ALL,
-  avec colonnes
-  DATE &amp; TIME, TYPE MACRO, VALUE et
-  SENTIMENT MARKET ;
+  avec colonnes DATE & TIME, TYPE MACRO, VALUE et SENTIMENT MARKET ;
 - le catalogue inclut plusieurs séries par catégorie pour Inflation, Labor,
   Monetary Policy, Interest Rate, Production et External Sector ; DOWNLOAD ALL
   télécharge et sauvegarde ces séries dans la base locale. La sélection d’une
-  série absente du cache tente aussi son téléchargement individuel.
+  série absente du cache tente aussi son téléchargement individuel ;
 - espace instrument avec graphique de cours, mais avec les actions
   corporatives à la place des news d’instrument ;
 - téléchargement des dividendes et splits Yahoo Finance pour les instruments
   Yahoo, avec sauvegarde des actions dans SQLite ;
 - les données de marché et actions en cache utilisent le mécanisme local commun
-  à l’application.
+  à l’application ;
 - l’espace instrument CORPORATE reprend les modes de graphique Line/OHLC/
   Candlestick, la moyenne mobile et le graphique de volume du workspace NEWS ;
   les actions corporatives de l’instrument sont affichées en points rouges ;
   les observations macroéconomiques disponibles sont affichées en points gris,
-  à la date la plus proche dans le graphique.
+  à la date la plus proche dans le graphique. Les événements situés hors de la
+  période affichée ne sont pas montrés.
+
+### Sources des données
+
+| Données | Source principale | Secours |
+| --- | --- | --- |
+| Indices, actions, matières premières, devises | Yahoo Finance | Historique local |
+| Cryptomonnaies | Yahoo Finance | Historique local, puis Binance pour 14 des 20 cryptomonnaies |
+| PIB, inflation PCE, commerce extérieur réel, exportations nettes | BEA | FRED |
+| Inflation CPI, emploi, chômage | BLS, complété par DBnomics pour les années anciennes | FRED |
+| Taux, inflation anticipée, bilan de la Fed, production industrielle, indice du dollar pondéré | Réserve fédérale | FRED |
+| Taux cible de la Fed (depuis décembre 2008) | Fed de New York | FRED |
+| Mises en chantier, balance commerciale | Census Bureau | FRED |
+| Inscriptions hebdomadaires au chômage | FRED | Aucun |
+| Dividendes et splits | Yahoo Finance | Historique local |
+| Actualités | Google News RSS | Aucun |
+
+Aucune de ces sources ne demande de clé ni d’inscription. Le BLS limite l’accès
+sans clé à 25 demandes par jour ; l’application regroupe ses séries dans une
+seule demande par actualisation.
+
+### Limites connues
+
+- Les cours déjà enregistrés ne sont pas réajustés après une division d’actions.
+- Au-delà de 800 barres, les graphiques sont condensés en conservant les plus
+  hauts et les plus bas. Les calculs utilisent toujours toutes les données.
+- L’historique disponible dépend de chaque instrument : par exemple, depuis 2014
+  pour Bitcoin et depuis 2017 pour Ethereum.
 
 ## Fichiers locaux et emplacements
 
@@ -159,6 +187,8 @@ Emplacements actuels :
 - Modèle optionnel d’analyse de sentiment :
   `Models/news-sentiment.onnx`, relativement à
   `AppContext.BaseDirectory`
+- Journal d’un éventuel plantage :
+  `%LOCALAPPDATA%\LMMarketPulse\LMMarketPulse-crash.log`
 
 L’application crée le répertoire utilisateur et la base SQLite si nécessaire.
 Le modèle Chronos est téléchargé dans le cache local lors de sa première
@@ -172,8 +202,9 @@ applicatif approprié à la plateforme.
 
 - `MainWindow.axaml` et `MainWindow.axaml.cs` : interface Avalonia et flux
   applicatifs.
-- `MarketData/` : clients Yahoo Finance, Binance et organismes officiels, catalogue d’instruments,
-  dépôt SQLite et structures des barres de marché.
+- `MarketData/` : clients Yahoo Finance, Binance et organismes officiels,
+  catalogue d’instruments, chargement de l’historique, dépôt SQLite et structures
+  des barres de marché.
 - `Forecasting/` : modèles de prévision, intégration Chronos ONNX, présentation
   des graphiques et calculs d’indicateurs techniques.
 - `NewsSentimentAnalyzer.cs` : analyse lexicale de secours et intégration ONNX
@@ -218,9 +249,9 @@ dotnet build LMMarketPulse\LMMarketPulse.csproj
 
 Les informations de marché peuvent être retardées, incomplètes ou affectées par
 la disponibilité des fournisseurs et le comportement de leurs API. Yahoo
-Finance, Binance, les organismes officiels, DBnomics, FRED, Google News et les sources de modèles doivent être utilisés
-conformément à leurs conditions. Les données mises en cache et les prévisions
-peuvent être anciennes ou incomplètes.
+Finance, Binance, les organismes officiels, DBnomics, FRED, Google News et les
+sources de modèles doivent être utilisés conformément à leurs conditions. Les
+données mises en cache et les prévisions peuvent être anciennes ou incomplètes.
 
 Les sorties des prévisions ne constituent pas des signaux de trading et ne
 remplacent pas une analyse financière professionnelle. Les résultats de

@@ -7,11 +7,31 @@ results.
 ## Features
 
 - **Accounts and workspaces**: registration, login, and individual workspaces.
-- **Data acquisition**: create and run HTTP queries; responses are saved and JSON tables are displayed.
-- **Transformation**: inner and left joins, filters, aggregations (`SUM`, `AVG`, `COUNT`, `MIN`, `MAX`), and series operations (arithmetic calculations, cumulative sum, moving average, and difference from the previous row).
+  Each user only sees their own workspaces, and the active one is remembered.
+- **Data acquisition**: save HTTP(S) requests (`GET`, `POST`, `PUT`, `DELETE`) with
+  headers and query parameters, then run them one by one or all together.
+  Responses are saved and JSON tables are displayed.
+- **Transformation**: inner and left joins, filters, aggregations (`SUM`, `AVG`,
+  `COUNT`, `MIN`, `MAX`), and series operations (arithmetic calculations,
+  cumulative sum, moving average, and difference from the previous row).
 - **Data history**: each transformation creates a new dataset without modifying the original acquisition response.
-- **Export**: export the latest transformed dataset or, if none exists, the latest acquisition in JSON, XML, or CSV format.
+- **Export**: export the latest transformed dataset or, if none exists, the latest
+  acquisition in JSON, XML, or CSV format. The **DATABASE** button also downloads
+  the dataset as a JSON file, not as a SQLite database.
 - **Interface**: workflow organized into three steps: Acquisition, Transformation, and Exploitation.
+
+## Limits
+
+- A response can hold up to 2 million characters, and a request times out after
+  30 seconds.
+- When every request of a batch is a `GET`, up to four run at the same time.
+  Otherwise, they run one after the other.
+- Request bodies are not supported: `POST` and `PUT` requests are sent without
+  content.
+- The **Valid key**, **Start key**, and **End key** fields are saved with a request
+  but are not used yet.
+- A join or transformation result is limited to 50,000 rows.
+- Pages preview the first 100 rows of a table; exports contain all of them.
 
 ## Technologies
 
@@ -49,7 +69,12 @@ dotnet restore DPRMS\GBNews_PRJ1.csproj
 dotnet run --project DPRMS\GBNews_PRJ1.csproj
 ```
 
-Open the local address displayed in the terminal. The SQLite database and tables
+Open the local address displayed in the terminal (`http://localhost:5167` by
+default), create an account, then create a workspace. Passwords need at least
+8 characters with an uppercase letter, a lowercase letter, and a digit. Workspace
+names use 4 to 15 letters, digits, `-`, or `_`.
+
+The SQLite database and tables
 are created on first launch. Configuration is in `appsettings.json`; the default
 database path is `App_Data/gbnews.db`.
 
@@ -58,3 +83,8 @@ To build the project without running it:
 ```powershell
 dotnet build DPRMS\GBNews_PRJ1.csproj
 ```
+
+## Security
+
+Request headers, including any API key or token, are stored unencrypted in the
+local SQLite database. `App_Data/` is ignored by Git: do not share or publish it.
