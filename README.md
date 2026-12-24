@@ -93,14 +93,19 @@ MCPSoftMaker is a desktop application (Avalonia) and an MCP server for Claude Co
 draw a program with the mouse, and Claude Code writes its source code in a real project
 on your disk.
 
+![A shop drawn in MCPSoftMaker](./MCPSoftMaker/Documents/images/design.png)
+
 ### How it works
 
-1. **Create** a project: choose the language, the type of program and the framework.
+1. **Create** a project: choose the language, the type of program and the framework, or import
+   one of the 47 [examples](./MCPSoftMaker/Examples/README.md).
    MCPSoftMaker writes a small program that already starts, with a Git repository.
 2. **Draw** the screens, the links between them, the functions and the data.
 3. **Ask** Claude Code to write the program, from the interface or from a Claude Code
    session. It reads the design in `.softmaker/DESIGN.md`.
-4. **Open** the project in Visual Studio Code, Cursor, Visual Studio or Rider, and
+4. **Run** and test the program from the interface, then finalize it: it joins the list of your
+   applications, where one click starts it.
+5. **Open** the project in Visual Studio Code, Cursor, Visual Studio or Rider, and
    synchronize it with GitHub if you want.
 
 ### Languages and frameworks
@@ -127,6 +132,10 @@ GitHub Actions and a Dockerfile (for web projects) can be added at creation.
 | **AGENTS** | Adds simple or recursive AI agents, with Claude or Ollama, limits and approvals |
 | **CLAUDE TOOLS** | Creates skills, sub-agents, hooks and MCP servers for Claude Code |
 | **CLAUDE CODE** | Sends the design and your request to Claude Code |
+| **RUN** | Starts, tests and finalizes the program |
+| **PROJECTS** | Duplicates, renames, exports, imports and removes the projects |
+| **EXAMPLES** | Imports a ready example, with its description |
+| **APPLICATIONS** | Starts and manages the finalized programs |
 
 Ready-made screens and plugs exist for science, administration, finance, video and audio
 editing, and video games. The financial functions of LM Market Pulse and a REST server
@@ -158,5 +167,8 @@ dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
 
 - [MCPSoftMaker/README.md](./MCPSoftMaker/README.md): all the features, the limits and
   the structure of the code.
-- User guide with screenshots: [English](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_EN.pdf),
-  [French](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_FR.pdf).
+- [User guide](./MCPSoftMaker/Documents/UserGuide.md): how to install and use it, step by step
+  ([PDF](./MCPSoftMaker/Documents/UserGuide.pdf)).
+- [Reference guide](./MCPSoftMaker/Documents/Guide.md): every page, option and format
+  ([PDF](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_EN.pdf)). The
+  [French guide](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_FR.pdf) describes the previous version.
