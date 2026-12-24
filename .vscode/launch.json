@@ -6,7 +6,7 @@
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "OmniAI Studio: Build",
-      "program": "${workspaceFolder}\\OmniAIStudio\\src\\OmniAI.Desktop\\bin\\Debug\\net10.0\\OmniAI.Desktop.dll",
+      "program": "${workspaceFolder}\\OmniAIStudio\\src\\OmniAI.Desktop\\bin\\Debug\\net11.0\\OmniAI.Desktop.dll",
       "cwd": "${workspaceFolder}\\OmniAIStudio\\src\\OmniAI.Desktop",
       "console": "internalConsole"
     }
