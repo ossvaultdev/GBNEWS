@@ -91,11 +91,18 @@ dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
 
 MCPSoftMaker is an Avalonia application and an MCP server for Claude Code:
 
-- creates desktop, web and web API projects in C#, Python, TypeScript or Java,
+- creates desktop, web, web API and mobile projects in C#, Python, TypeScript or Java,
   locally and optionally in a GitHub repository;
-- draws screens, links, functions and data sources by drag and drop;
+- draws screens, links, functions and data sources by drag and drop, with plugs and
+  ready-made screens for science, administration, finance, video and audio, and games;
+- adds small language models, AI agents, financial functions and a REST server, as
+  portable C# code;
+- adds skills, sub-agents, hooks and MCP servers for Claude Code;
 - sends the design to Claude Code, which writes the program.
 
 ```powershell
 dotnet run --project MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj
 ```
+
+User guide: [English](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_EN.pdf),
+[French](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_FR.pdf).
