@@ -1,6 +1,6 @@
 namespace MCPSoftMaker.Core;
 
-/// <summary>Writes the first files of an application for phones and tablets.</summary>
+/// <summary>Writes the first files of an application for phones and tablets, and of .NET MAUI for computers.</summary>
 internal static class MobileScaffolder
 {
     private const string Avalonia = "12.2.2", Blazor = "11.0.1", Maui = "11.0.20";
@@ -12,7 +12,7 @@ internal static class MobileScaffolder
     public static Dictionary<string, string> Files(SoftProject p, bool tests) => p.Framework switch
     {
         "avalonia-mobile" => AvaloniaFiles(p, tests),
-        "maui" => MauiFiles(p, tests),
+        "maui" or Catalog.MauiDesktop => MauiFiles(p, tests),
         "pwa" => PwaFiles(p, tests),
         "kivy" => KivyFiles(p, tests),
         "expo" => ExpoFiles(p, tests),
@@ -23,13 +23,14 @@ internal static class MobileScaffolder
     {
         "avalonia-mobile" => ("", $"dotnet run --project src/{p.Name}.Desktop", "dotnet test"),
         "maui" => ("dotnet workload install maui-android", $"dotnet build src/{p.Name} -t:Run -f {Dotnet}-android", $"dotnet test tests/{p.Name}.Tests"),
+        Catalog.MauiDesktop => ("dotnet workload install maui-windows", $"dotnet run --project src/{p.Name}", $"dotnet test tests/{p.Name}.Tests"),
         "pwa" => ("", $"dotnet run --project src/{p.Name}", "dotnet test"),
         "kivy" => ("python -m pip install -r requirements.txt", "python -m app.main", "python -m pytest"),
         "expo" => ("npm install", "npm start", "npm test"),
         _ => ("", "gradle installDebug", "gradle test")
     };
 
-    /// <summary>What the developer needs to put the program on a phone.</summary>
+    /// <summary>What the developer needs to put the program on a phone, or on a Mac.</summary>
     public static string Phone(SoftProject p) => p.Framework switch
     {
         "avalonia-mobile" => $"""
@@ -42,6 +43,11 @@ internal static class MobileScaffolder
         "maui" => """
             The Android SDK and Java come with Visual Studio (mobile development) or Android Studio. Connect a phone or start an emulator first.
             The iPhone version is built on a Mac with Xcode, after `dotnet workload install maui`.
+            """,
+        Catalog.MauiDesktop => $"""
+            On Windows, the first command asks for administrator rights. Visual Studio installs the same tools with ".NET MAUI" development.
+
+            On a Mac with Xcode, `dotnet workload install maui`, then `dotnet build src/{p.Name} -t:Run`. .NET MAUI has no Linux version.
             """,
         "pwa" => $"""
             `dotnet publish src/{p.Name} -c Release` writes a web site. Put it on a server with HTTPS, open it on the phone, then choose "Install" or
@@ -368,11 +374,7 @@ internal static class MobileScaffolder
         <dict>
           <key>CFBundleDisplayName</key>
           <string>{p.Name}</string>
-          <key>LSRequiresIPhoneOS</key>
-          <true/>
-          <key>MinimumOSVersion</key>
-          <string>{minimum}</string>
-          <key>UILaunchScreen</key>
+        {(minimum.Length == 0 ? "" : $"  <key>LSRequiresIPhoneOS</key>\n  <true/>\n  <key>MinimumOSVersion</key>\n  <string>{minimum}</string>\n")}          <key>UILaunchScreen</key>
           <dict/>
           <key>UIDeviceFamily</key>
           <array>
@@ -401,6 +403,21 @@ internal static class MobileScaffolder
     {
         var ns = Names.Identifier(p.Name);
         var root = $"src/{p.Name}/";
+        var desktop = p.Framework == Catalog.MauiDesktop;
+        // One target per computer, so that "dotnet run" needs no option. The program for Windows starts without being installed.
+        var targets = desktop
+            ? $"""
+                    <TargetFramework>{Dotnet}-windows10.0.19041.0</TargetFramework>
+                    <TargetFramework Condition="$([MSBuild]::IsOSPlatform('osx'))">{Dotnet}-maccatalyst</TargetFramework>
+                    <WindowsPackageType>None</WindowsPackageType>
+                    <WindowsAppSDKSelfContained Condition="!$([MSBuild]::IsOSPlatform('osx'))">true</WindowsAppSDKSelfContained>
+                """
+            : $"""
+                    <TargetFrameworks>{Dotnet}-android</TargetFrameworks>
+                    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('osx'))">$(TargetFrameworks);{Dotnet}-ios</TargetFrameworks>
+                """;
+        var minimums = string.Join('\n', (desktop ? new[] { ("windows", "10.0.17763.0"), ("maccatalyst", "15.0") } : [("android", "24.0"), ("ios", "15.0")]).Select(x =>
+            $"    <SupportedOSPlatformVersion Condition=\"$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == '{x.Item1}'\">{x.Item2}</SupportedOSPlatformVersion>"));
         var files = new Dictionary<string, string>
         {
             [$"{p.Name}.slnx"] = Solution($"src/{p.Name}/{p.Name}.csproj", tests ? $"tests/{p.Name}.Tests/{p.Name}.Tests.csproj" : null),
@@ -408,8 +425,7 @@ internal static class MobileScaffolder
                 <Project Sdk="Microsoft.NET.Sdk">
 
                   <PropertyGroup>
-                    <TargetFrameworks>{Dotnet}-android</TargetFrameworks>
-                    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('osx'))">$(TargetFrameworks);{Dotnet}-ios</TargetFrameworks>
+                {targets}
                     <OutputType>Exe</OutputType>
                     <RootNamespace>{ns}</RootNamespace>
                     <UseMaui>true</UseMaui>
@@ -420,8 +436,7 @@ internal static class MobileScaffolder
                     <ApplicationId>{Id(p)}</ApplicationId>
                     <ApplicationDisplayVersion>0.1</ApplicationDisplayVersion>
                     <ApplicationVersion>1</ApplicationVersion>
-                    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
-                    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+                {minimums}
                   </PropertyGroup>
 
                   <ItemGroup>
@@ -444,7 +459,7 @@ internal static class MobileScaffolder
 
                 public class App : Application
                 {
-                    protected override Window CreateWindow(IActivationState? activationState) => new(new NavigationPage(new MainPage()));
+                    protected override Window CreateWindow(IActivationState? activationState) => new(new NavigationPage(new MainPage())){{(desktop ? " { Title = AppInfo.Name, Width = 800, Height = 500 }" : "")}};
                 }
 
                 """,
@@ -466,8 +481,45 @@ internal static class MobileScaffolder
                     public MainPage() => InitializeComponent();
                 }
 
-                """,
-            [root + "Platforms/Android/MainActivity.cs"] = $$"""
+                """
+        };
+        if (desktop)
+        {
+            files[root + "Platforms/Windows/App.xaml"] = $"""
+                <maui:MauiWinUIApplication x:Class="{ns}.WinUI.App"
+                                           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                           xmlns:maui="using:Microsoft.Maui" />
+
+                """;
+            files[root + "Platforms/Windows/App.xaml.cs"] = $$"""
+                namespace {{ns}}.WinUI;
+
+                public partial class App : MauiWinUIApplication
+                {
+                    public App() => InitializeComponent();
+
+                    protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
+                }
+
+                """;
+            files[root + "Platforms/Windows/app.manifest"] = $"""
+                <?xml version="1.0" encoding="utf-8"?>
+                <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+                  <assemblyIdentity version="1.0.0.0" name="{Id(p)}" />
+                  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+                    <windowsSettings>
+                      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness>
+                      <longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
+                    </windowsSettings>
+                  </application>
+                </assembly>
+
+                """;
+        }
+        else
+        {
+            files[root + "Platforms/Android/MainActivity.cs"] = $$"""
                 using Android.App;
                 using Android.Content.PM;
                 using Android.Runtime;
@@ -485,8 +537,8 @@ internal static class MobileScaffolder
                     protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
                 }
 
-                """,
-            [root + "Platforms/Android/AndroidManifest.xml"] = """
+                """;
+            files[root + "Platforms/Android/AndroidManifest.xml"] = """
                 <?xml version="1.0" encoding="utf-8"?>
                 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
                   <application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" />
@@ -494,51 +546,52 @@ internal static class MobileScaffolder
                   <uses-permission android:name="android.permission.INTERNET" />
                 </manifest>
 
-                """,
-            [root + "Platforms/iOS/AppDelegate.cs"] = $$"""
-                using Foundation;
-                using UIKit;
+                """;
+        }
+        var apple = desktop ? "MacCatalyst" : "iOS";
+        files[root + $"Platforms/{apple}/AppDelegate.cs"] = $$"""
+            using Foundation;
+            using UIKit;
 
-                namespace {{ns}};
+            namespace {{ns}};
 
-                [Register("AppDelegate")]
-                public class AppDelegate : MauiUIApplicationDelegate
-                {
-                    protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
-                }
+            [Register("AppDelegate")]
+            public class AppDelegate : MauiUIApplicationDelegate
+            {
+                protected override MauiApp CreateMauiApp() => MauiProgram.CreateMauiApp();
+            }
 
-                [Register("SceneDelegate")]
-                public class SceneDelegate : MauiUISceneDelegate;
+            [Register("SceneDelegate")]
+            public class SceneDelegate : MauiUISceneDelegate;
 
-                public static class Program
-                {
-                    private static void Main(string[] args) => UIApplication.Main(args, null, typeof(AppDelegate));
-                }
+            public static class Program
+            {
+                private static void Main(string[] args) => UIApplication.Main(args, null, typeof(AppDelegate));
+            }
 
-                """,
-            [root + "Platforms/iOS/Info.plist"] = Plist(p, "15.0", """
-                  <key>UIApplicationSceneManifest</key>
-                  <dict>
-                    <key>UIApplicationSupportsMultipleScenes</key>
-                    <false/>
-                    <key>UISceneConfigurations</key>
+            """;
+        files[root + $"Platforms/{apple}/Info.plist"] = Plist(p, desktop ? "" : "15.0", """
+              <key>UIApplicationSceneManifest</key>
+              <dict>
+                <key>UIApplicationSupportsMultipleScenes</key>
+                <false/>
+                <key>UISceneConfigurations</key>
+                <dict>
+                  <key>UIWindowSceneSessionRoleApplication</key>
+                  <array>
                     <dict>
-                      <key>UIWindowSceneSessionRoleApplication</key>
-                      <array>
-                        <dict>
-                          <key>UISceneConfigurationName</key>
-                          <string>__MAUI_DEFAULT_SCENE_CONFIGURATION__</string>
-                          <key>UISceneDelegateClassName</key>
-                          <string>SceneDelegate</string>
-                        </dict>
-                      </array>
+                      <key>UISceneConfigurationName</key>
+                      <string>__MAUI_DEFAULT_SCENE_CONFIGURATION__</string>
+                      <key>UISceneDelegateClassName</key>
+                      <string>SceneDelegate</string>
                     </dict>
-                  </dict>
-                  <key>XSAppIconAssets</key>
-                  <string>Assets.xcassets/appicon.appiconset</string>
+                  </array>
+                </dict>
+              </dict>
+              <key>XSAppIconAssets</key>
+              <string>Assets.xcassets/appicon.appiconset</string>
 
-                """)
-        };
+            """);
         // The tests read the code itself: they run without the tools for phones.
         if (tests) Tests(p, files, $"<Compile Include=\"../../src/{p.Name}/AppInfo.cs\" />");
         return files;

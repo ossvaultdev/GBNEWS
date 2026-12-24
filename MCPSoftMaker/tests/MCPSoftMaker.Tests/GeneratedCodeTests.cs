@@ -235,10 +235,12 @@ public class GeneratedCodeTests
         Assert.DoesNotContain("#[", page);
         Assert.Contains("icon.svg", File.ReadAllText(Path.Combine(web.Folder, "site/wwwroot/service-worker-assets.js")));
 
-        // The tests of a MAUI project do not need the phone tools either.
-        var maui = await workspace.CreateAsync("My-Maui", "maui", ProjectType.Mobile);
-        var tested = await ProcessRunner.RunAsync("dotnet", ["test", "tests/My-Maui.Tests", "-m:1", "-nodeReuse:false", "-p:UseSharedCompilation=false"], maui.Folder, timeout: TimeSpan.FromMinutes(5));
-        Assert.True(tested.Success, tested.Output);
+        // The tests of a MAUI project need neither the phone tools nor the MAUI workload.
+        foreach (var maui in new[] { await workspace.CreateAsync("My-Maui", "maui", ProjectType.Mobile), await workspace.CreateAsync("My-Desk", Catalog.MauiDesktop) })
+        {
+            var tested = await ProcessRunner.RunAsync("dotnet", ["test", $"tests/{maui.Name}.Tests", "-m:1", "-nodeReuse:false", "-p:UseSharedCompilation=false"], maui.Folder, timeout: TimeSpan.FromMinutes(5));
+            Assert.True(tested.Success, tested.Output);
+        }
     }
 
     private static async Task BuildAsync(SoftProject project)

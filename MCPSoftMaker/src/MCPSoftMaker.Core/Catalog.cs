@@ -21,6 +21,9 @@ public sealed record NodeInfo(string Kind, string Description, string Category =
 /// <summary>Everything the user can choose from.</summary>
 public static class Catalog
 {
+    /// <summary>.NET MAUI for computers. "maui" is the version for phones.</summary>
+    public const string MauiDesktop = "maui-desktop";
+
     private static readonly ProjectType[] Gui = [ProjectType.Gui];
     private static readonly ProjectType[] Web = [ProjectType.WebServer];
     private static readonly ProjectType[] Servers = [ProjectType.WebServer, ProjectType.WebApi];
@@ -43,6 +46,7 @@ public static class Catalog
         new(FinanceService.Application, "Financial application: prices, forecasts, news (Avalonia)", "csharp", ProjectType.Gui, "MIT", Extensions: ["avaloniateam.vscode-avalonia"]),
         new("wpf", "WPF (Windows only)", "csharp", ProjectType.Gui, "MIT"),
         new("winforms", "Windows Forms (Windows only)", "csharp", ProjectType.Gui, "MIT"),
+        new(MauiDesktop, ".NET MAUI: Windows and Mac", "csharp", ProjectType.Gui, "MIT", Extensions: ["ms-dotnettools.dotnet-maui"]),
         new("razor", "ASP.NET Core Razor Pages", "csharp", ProjectType.WebServer, "MIT"),
         new("mvc", "ASP.NET Core MVC", "csharp", ProjectType.WebServer, "MIT"),
         new("blazor", "Blazor Server", "csharp", ProjectType.WebServer, "MIT"),

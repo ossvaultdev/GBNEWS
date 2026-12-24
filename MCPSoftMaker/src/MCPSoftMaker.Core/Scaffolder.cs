@@ -34,7 +34,9 @@ public static class Scaffolder
         return empty;
     }
 
-    private static Dictionary<string, string> Program(SoftProject p, bool tests) => p.Type == ProjectType.Mobile ? MobileScaffolder.Files(p, tests) : p.Language switch
+    private static bool Multiplatform(SoftProject p) => p.Type == ProjectType.Mobile || p.Framework == Catalog.MauiDesktop;
+
+    private static Dictionary<string, string> Program(SoftProject p, bool tests) => Multiplatform(p) ? MobileScaffolder.Files(p, tests) : p.Language switch
     {
         "csharp" => CSharp(p, tests),
         "python" => Python(p, tests),
@@ -62,7 +64,7 @@ public static class Scaffolder
                 ```
                 {(install.Length > 0 ? install + "\n" : "")}{start}
                 ```
-                {(p.Type == ProjectType.Mobile ? $"\n## On a phone\n\n{MobileScaffolder.Phone(p)}\n" : "")}{(tests ? $"\n## Test\n\n```\n{test}\n```\n" : "")}
+                {(Multiplatform(p) ? $"\n## {(p.Type == ProjectType.Mobile ? "On a phone" : "On Windows and Mac")}\n\n{MobileScaffolder.Phone(p)}\n" : "")}{(tests ? $"\n## Test\n\n```\n{test}\n```\n" : "")}
                 The design is described in `{DesignDocument.RelativePath}`, written by MCPSoftMaker.
 
                 """,
@@ -128,7 +130,7 @@ public static class Scaffolder
         {
             // Visual Studio offers to install these components when it opens the solution.
             var workload = server || p.Framework == "pwa" ? "Microsoft.VisualStudio.Workload.NetWeb"
-                : p.Type == ProjectType.Mobile ? "Microsoft.VisualStudio.Workload.NetCrossPlat" : "Microsoft.VisualStudio.Workload.ManagedDesktop";
+                : Multiplatform(p) ? "Microsoft.VisualStudio.Workload.NetCrossPlat" : "Microsoft.VisualStudio.Workload.ManagedDesktop";
             files[".vsconfig"] = $$"""
                 {
                   "version": "1.0",
@@ -159,7 +161,7 @@ public static class Scaffolder
 
     private static string Owner(SoftProject p) => p.Author.Length > 0 ? p.Author : $"The {p.Name} authors";
 
-    private static (string Install, string Start, string Test) Commands(SoftProject p) => p.Type == ProjectType.Mobile ? MobileScaffolder.Commands(p) : p.Language switch
+    private static (string Install, string Start, string Test) Commands(SoftProject p) => Multiplatform(p) ? MobileScaffolder.Commands(p) : p.Language switch
     {
         "csharp" => ("", $"dotnet run --project src/{p.Name}", "dotnet test"),
         "python" => ("python -m pip install -r requirements.txt", p.Framework == "fastapi"
@@ -995,14 +997,14 @@ public static class Scaffolder
 
     private static string Workflow(SoftProject p, bool tests)
     {
-        var os = p.Framework is "wpf" or "winforms" ? "windows-latest" : "ubuntu-latest";
+        var os = p.Framework is "wpf" or "winforms" or Catalog.MauiDesktop ? "windows-latest" : "ubuntu-latest";
         var steps = p.Language switch
         {
             "csharp" => $"""
                       - uses: actions/setup-dotnet@v5
                         with:
                           dotnet-version: {Environment.Version.Major}.0.x
-                      - run: {(p.Framework == "maui" ? tests ? $"dotnet test tests/{p.Name}.Tests" : $"dotnet workload install maui-android && dotnet build src/{p.Name}" : tests ? "dotnet test" : "dotnet build")}
+                      - run: {(p.Framework == Catalog.MauiDesktop ? $"dotnet workload install maui-windows && dotnet build src/{p.Name}{(tests ? $" && dotnet test tests/{p.Name}.Tests" : "")}" : p.Framework == "maui" ? tests ? $"dotnet test tests/{p.Name}.Tests" : $"dotnet workload install maui-android && dotnet build src/{p.Name}" : tests ? "dotnet test" : "dotnet build")}
                 """,
             "python" => $"""
                       - uses: actions/setup-python@v6
