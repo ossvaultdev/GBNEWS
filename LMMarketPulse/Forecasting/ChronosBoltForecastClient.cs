@@ -30,6 +30,8 @@ public sealed class ChronosBoltForecastClient
         "Models",
         "Chronos-Bolt-Tiny",
         "model_quantized.onnx");
+    private readonly SemaphoreSlim _sessionGate = new(1, 1);
+    private InferenceSession? _session;
 
     private static HttpClient CreateHttpClient()
     {
@@ -66,12 +68,50 @@ public sealed class ChronosBoltForecastClient
         }
 
         progress?.Invoke("Vérification du modèle Chronos-Bolt-Tiny…");
-        var modelPath = await EnsureModelCachedAsync(progress, cancellationToken);
+        var session = await GetSessionAsync(progress, cancellationToken);
         progress?.Invoke("Calcul de la prévision avec Chronos-Bolt-Tiny…");
 
+        // The inference is CPU-bound: keep it off the UI thread.
+        return await Task.Run(() => RunModel(session, observations, horizon, contextLength), cancellationToken);
+    }
+
+    // The model is verified and loaded once, then reused by the following forecasts.
+    private async Task<InferenceSession> GetSessionAsync(
+        Action<string>? progress,
+        CancellationToken cancellationToken)
+    {
+        await _sessionGate.WaitAsync(cancellationToken);
         try
         {
-            using var session = new InferenceSession(modelPath);
+            if (_session is null)
+            {
+                var modelPath = await EnsureModelCachedAsync(progress, cancellationToken);
+                _session = await Task.Run(() => new InferenceSession(modelPath), cancellationToken);
+            }
+
+            return _session;
+        }
+        catch (OnnxRuntimeException exception)
+        {
+            throw CreateRuntimeException(exception);
+        }
+        finally
+        {
+            _sessionGate.Release();
+        }
+    }
+
+    private static InvalidOperationException CreateRuntimeException(OnnxRuntimeException exception) =>
+        new($"Impossible d’exécuter Chronos-Bolt-Tiny avec ONNX Runtime : {exception.Message}", exception);
+
+    private static IReadOnlyList<double> RunModel(
+        InferenceSession session,
+        IReadOnlyList<double> observations,
+        int horizon,
+        int contextLength)
+    {
+        try
+        {
             if (!session.InputMetadata.ContainsKey("context")
                 || !session.InputMetadata.ContainsKey("mask")
                 || !session.OutputMetadata.ContainsKey("quantiles"))
@@ -116,9 +156,7 @@ public sealed class ChronosBoltForecastClient
         }
         catch (OnnxRuntimeException exception)
         {
-            throw new InvalidOperationException(
-                $"Impossible d’exécuter Chronos-Bolt-Tiny avec ONNX Runtime : {exception.Message}",
-                exception);
+            throw CreateRuntimeException(exception);
         }
     }
 

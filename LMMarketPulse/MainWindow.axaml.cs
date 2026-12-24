@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -27,9 +29,11 @@ namespace LMMarketPulse;
 
 public partial class MainWindow : Window
 {
+    private const int MaximumTooltipItems = 12;
     private static readonly CultureInfo EnglishCulture = CultureInfo.GetCultureInfo("en-US");
+    private static readonly TimeSpan ChartMarkerTolerance = TimeSpan.FromDays(4);
     private readonly YahooFinanceClient _marketDataClient = new();
-    private readonly CoinGeckoClient _coinGeckoClient = new();
+    private readonly CryptoMarketDataClient _cryptoClient = new();
     private readonly ChronosBoltForecastClient _chronosBoltForecaster = new();
     private readonly MacroEconomicClient _macroEconomicClient = new();
     private readonly MarketDataRepository _corporateRepository = new();
@@ -38,14 +42,12 @@ public partial class MainWindow : Window
         Path.Combine(AppContext.BaseDirectory, "Models", "news-sentiment.onnx"));
     private readonly ObservableCollection<FinancialNewsItem> _newsItems = new();
     private readonly ObservableCollection<FinancialNewsItem> _newsInstrumentItems = new();
-    private readonly ObservableCollection<MacroEconomicTableRow> _macroEconomicRows = new();
+    private IReadOnlyList<MacroEconomicTableRow> _macroEconomicRows = Array.Empty<MacroEconomicTableRow>();
     private readonly ObservableCollection<CorporateActionTableRow> _corporateActionRows = new();
     private IReadOnlyList<MarketBar> _newsInstrumentBars = Array.Empty<MarketBar>();
     private IReadOnlyList<MarketBar> _corporateInstrumentBars = Array.Empty<MarketBar>();
     private IReadOnlyList<(DateTimeOffset Date, string Type, double? Amount, string Details)> _corporateActions =
         Array.Empty<(DateTimeOffset Date, string Type, double? Amount, string Details)>();
-    private IReadOnlyList<(MacroEconomicSeries Series, MacroEconomicObservation Observation)> _macroEconomicMarkers =
-        Array.Empty<(MacroEconomicSeries Series, MacroEconomicObservation Observation)>();
     private MarketIndex? _selectedCorporateMarket;
     private MarketIndex? _selectedNewsMarket;
     private MarketIndex? _selectedMarket;
@@ -58,16 +60,17 @@ public partial class MainWindow : Window
     private bool _corporateWorkspaceInitialized;
     private bool _priceWorkspaceInitialized;
     private bool _isDownloadingMacroEconomicData;
+    // Incremented by each request, so that a slow answer never replaces a more recent selection.
+    private int _newsInstrumentRequest;
+    private int _corporateInstrumentRequest;
+    private int _macroEconomicRequest;
 
     public MainWindow()
     {
-        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow constructor start" + Environment.NewLine);
         InitializeComponent();
-        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow InitializeComponent complete" + Environment.NewLine);
         LiveCharts.DefaultSettings.MaxTooltipsAndLegendsLabelsWidth = 420;
         Loaded += OnLoaded;
         SeriesInput.TextChanged += OnSeriesInputChanged;
-        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow event setup complete" + Environment.NewLine);
 
         foreach (var market in MarketInstrumentCatalog.All)
         {
@@ -97,14 +100,11 @@ public partial class MainWindow : Window
             });
         }
         CorporateMarketSelector.SelectedIndex = 0;
-        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow selectors setup complete" + Environment.NewLine);
         MacroEconomicSeriesSelector.Items.Add(new ComboBoxItem
         {
             Content = "All Macro-Economic Data",
             Tag = null
         });
-        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow macro all-item added" + Environment.NewLine);
-        var macroSeriesCount = 0;
         foreach (var series in MacroEconomicClient.Catalog)
         {
             MacroEconomicSeriesSelector.Items.Add(new ComboBoxItem
@@ -112,20 +112,12 @@ public partial class MainWindow : Window
                 Content = $"{series.Category} — {series.Name}",
                 Tag = series
             });
-            macroSeriesCount++;
         }
-        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), $"MainWindow macro catalog loop complete ({macroSeriesCount})" + Environment.NewLine);
-        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow macro selection start" + Environment.NewLine);
         MacroEconomicSeriesSelector.SelectedIndex = 0;
-        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow macro selector setup complete" + Environment.NewLine);
         UpdateManualSeriesTable();
-        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow manual table complete" + Environment.NewLine);
         NewsList.ItemsSource = _newsItems;
         NewsInstrumentNewsList.ItemsSource = _newsInstrumentItems;
-        MacroEconomicDataList.ItemsSource = _macroEconomicRows;
         CorporateActionsList.ItemsSource = _corporateActionRows;
-        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow item sources complete" + Environment.NewLine);
-        File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "LMMarketPulse-startup.log"), "MainWindow constructor complete" + Environment.NewLine);
     }
 
     private async void OnLoaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -180,8 +172,6 @@ public partial class MainWindow : Window
         }
 
         _corporateWorkspaceInitialized = true;
-        LoadCachedMacroEconomicData();
-        MacroEconomicSeriesSelector.SelectedIndex = 0;
         _ = DownloadAllMacroEconomicDataAsync();
         _ = LoadCorporateInstrumentAsync();
     }
@@ -212,46 +202,49 @@ public partial class MainWindow : Window
 
     private async void OnMacroEconomicSeriesSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-        LoadCachedMacroEconomicData();
-        if (MacroEconomicSeriesSelector.SelectedItem is not ComboBoxItem
-            {
-                Tag: MacroEconomicSeries series
-            })
+        if (!_corporateWorkspaceInitialized)
         {
             return;
         }
 
-        if (_isDownloadingMacroEconomicData
-            || _corporateRepository.GetMacroEconomicObservations(series.Provider, series.Code).Count > 0)
+        var isCurrent = await LoadCachedMacroEconomicDataAsync();
+        if (isCurrent
+            && !_isDownloadingMacroEconomicData
+            && _macroEconomicRows.Count == 0
+            && MacroEconomicSeriesSelector.SelectedItem is ComboBoxItem { Tag: MacroEconomicSeries series })
         {
-            return;
+            await DownloadSelectedMacroEconomicDataAsync(series);
         }
-
-        await DownloadSelectedMacroEconomicDataAsync(series);
     }
 
     private async Task DownloadSelectedMacroEconomicDataAsync(MacroEconomicSeries series)
     {
         MacroEconomicStatus.Text = $"Downloading {series.Name}...";
+        string status;
         try
         {
-            var observations = await _macroEconomicClient.DownloadAsync(series);
-            _corporateRepository.SaveMacroEconomicObservations(
-                series.Provider,
-                series.Code,
-                observations.Select(observation =>
-                    (observation.Timestamp, observation.Value)));
-            LoadCachedMacroEconomicData();
-            MacroEconomicStatus.Text =
-                $"{observations.Count} observations downloaded and saved for {series.Name}.";
+            var count = await DownloadAndSaveMacroEconomicSeriesAsync(series);
+            status = $"{count} observations downloaded and saved for {series.Name}.";
         }
         catch (Exception exception)
         {
-            MacroEconomicStatus.Text =
-                $"Unable to download {series.Name}: {exception.Message}";
-            LoadCachedMacroEconomicData();
+            status = $"Unable to download {series.Name}: {exception.Message}";
         }
+
+        await LoadCachedMacroEconomicDataAsync(status);
     }
+
+    private Task<int> DownloadAndSaveMacroEconomicSeriesAsync(MacroEconomicSeries series) =>
+        // Saving thousands of rows would block the UI thread.
+        Task.Run(async () =>
+        {
+            var observations = await _macroEconomicClient.DownloadAsync(series);
+            _corporateRepository.SaveMacroEconomicObservations(
+                series.StorageProvider,
+                series.Code,
+                observations.Select(observation => (observation.Timestamp, observation.Value)));
+            return observations.Count;
+        });
 
     private async void OnDownloadMacroEconomicDataClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
@@ -267,93 +260,90 @@ public partial class MainWindow : Window
         }
 
         _isDownloadingMacroEconomicData = true;
-        var successes = 0;
-        var failures = new List<string>();
         try
         {
-            MacroEconomicStatus.Text =
-                $"Downloading all {MacroEconomicClient.Catalog.Count} macro-economic series...";
-            foreach (var series in MacroEconomicClient.Catalog)
-            {
-                try
+            // Show the saved data at once; the download refreshes it.
+            await LoadCachedMacroEconomicDataAsync(
+                $"Downloading all {MacroEconomicClient.Catalog.Count} macro-economic series...");
+
+            var failures = new ConcurrentQueue<string>();
+            await Parallel.ForEachAsync(
+                MacroEconomicClient.Catalog,
+                new ParallelOptions { MaxDegreeOfParallelism = 4 },
+                async (series, _) =>
                 {
-                    var observations = await _macroEconomicClient.DownloadAsync(series);
-                    _corporateRepository.SaveMacroEconomicObservations(
-                        series.Provider,
-                        series.Code,
-                        observations.Select(observation =>
-                            (observation.Timestamp, observation.Value)));
-                    successes++;
-                }
-                catch (Exception exception)
-                {
-                    failures.Add($"{series.Name}: {exception.Message}");
-                }
-            }
+                    try
+                    {
+                        await DownloadAndSaveMacroEconomicSeriesAsync(series);
+                    }
+                    catch (Exception exception)
+                    {
+                        failures.Enqueue($"{series.Name}: {exception.Message}");
+                    }
+                });
+
+            var successes = MacroEconomicClient.Catalog.Count - failures.Count;
+            await LoadCachedMacroEconomicDataAsync(failures.IsEmpty
+                ? $"{successes} macro-economic series downloaded and saved to the local database."
+                : $"{successes} series downloaded. Failures: {string.Join("; ", failures)}");
         }
         finally
         {
-            Dispatcher.UIThread.Post(() =>
-            {
-                LoadCachedMacroEconomicData();
-                MacroEconomicStatus.Text = failures.Count == 0
-                    ? $"{successes} macro-economic series downloaded and saved to the local database."
-                    : $"{successes} series downloaded. Failures: {string.Join("; ", failures)}";
-                _isDownloadingMacroEconomicData = false;
-                MacroEconomicDataList.ItemsSource = null;
-                MacroEconomicDataList.ItemsSource = _macroEconomicRows;
-            }, DispatcherPriority.Background);
+            _isDownloadingMacroEconomicData = false;
         }
     }
 
-    private void LoadCachedMacroEconomicData()
+    /// <summary>Shows the saved observations. Returns false if a newer request replaced this one.</summary>
+    private async Task<bool> LoadCachedMacroEconomicDataAsync(string? status = null)
     {
-        var selectedSeries = MacroEconomicSeriesSelector.SelectedItem is ComboBoxItem { Tag: MacroEconomicSeries series }
-            ? series
-            : null;
-        var selectedSeriesList = selectedSeries is null
-            ? MacroEconomicClient.Catalog
-            : (IReadOnlyList<MacroEconomicSeries>)[selectedSeries];
+        var request = ++_macroEconomicRequest;
+        IReadOnlyList<MacroEconomicSeries> selectedSeries =
+            MacroEconomicSeriesSelector.SelectedItem is ComboBoxItem { Tag: MacroEconomicSeries series }
+                ? [series]
+                : MacroEconomicClient.Catalog;
 
-        // Query each series once and compute the previous value in a single sorted pass.
-        // (The former per-row filter/sort/search was O(N² log N) and froze the UI thread
-        // at startup once the local database held a full macro-economic history.)
-        var rows = new List<(MacroEconomicSeries Series, DateTimeOffset Timestamp, double Value, double? Previous)>();
-        var markers = new List<(MacroEconomicSeries Series, MacroEconomicObservation Observation)>();
-        foreach (var macroSeries in selectedSeriesList)
+        IReadOnlyList<MacroEconomicTableRow> rows;
+        try
         {
-            var observations = _corporateRepository
-                .GetMacroEconomicObservations(macroSeries.Provider, macroSeries.Code)
-                .OrderBy(observation => observation.Timestamp)
-                .ToList();
+            rows = await Task.Run(() => ReadMacroEconomicRows(selectedSeries));
+        }
+        catch (Exception exception)
+        {
+            MacroEconomicStatus.Text = $"Unable to read the local database: {exception.Message}";
+            return false;
+        }
+
+        if (request != _macroEconomicRequest)
+        {
+            return false;
+        }
+
+        _macroEconomicRows = rows;
+        MacroEconomicDataList.ItemsSource = rows;
+        MacroEconomicStatus.Text = status ?? (rows.Count == 0
+            ? "No macro-economic data is available yet."
+            : $"{rows.Count} observations available in the local database.");
+        RenderCorporateInstrumentCharts();
+        return true;
+    }
+
+    private IReadOnlyList<MacroEconomicTableRow> ReadMacroEconomicRows(IReadOnlyList<MacroEconomicSeries> selectedSeries)
+    {
+        var rows = new List<MacroEconomicTableRow>();
+        foreach (var series in selectedSeries)
+        {
             double? previousValue = null;
-            foreach (var observation in observations)
+            // The repository returns the observations in chronological order.
+            foreach (var (timestamp, value) in _corporateRepository.GetMacroEconomicObservations(
+                         series.StorageProvider, series.Code))
             {
-                rows.Add((macroSeries, observation.Timestamp, observation.Value, previousValue));
-                markers.Add((macroSeries, new MacroEconomicObservation(observation.Timestamp, observation.Value)));
-                previousValue = observation.Value;
+                var (score, label) = CalculateMacroEconomicSentiment(series, value, previousValue);
+                rows.Add(new MacroEconomicTableRow(series, timestamp, value, score, label));
+                previousValue = value;
             }
         }
 
-        _macroEconomicMarkers = markers;
-
-        _macroEconomicRows.Clear();
-        foreach (var row in rows
-                     .OrderByDescending(item => item.Timestamp))
-        {
-            var (sentimentScore, sentimentLabel) =
-                CalculateMacroEconomicSentiment(row.Series, row.Value, row.Previous);
-
-            _macroEconomicRows.Add(new MacroEconomicTableRow(
-                row.Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm"),
-                $"{row.Series.Category} — {row.Series.Name}",
-                $"{row.Value.ToString("0.######", EnglishCulture)} {row.Series.Unit}",
-                $"{sentimentScore.ToString("+0.0;-0.0;0.0", EnglishCulture)}  {sentimentLabel}"));
-        }
-        MacroEconomicStatus.Text = rows.Count == 0
-            ? "No macro-economic data is available yet."
-            : $"{rows.Count} observations available in the local database.";
-        RenderCorporateInstrumentCharts();
+        return rows.OrderByDescending(row => row.Timestamp).ToArray();
     }
 
     private static (double Score, string Label) CalculateMacroEconomicSentiment(
@@ -409,8 +399,8 @@ public partial class MainWindow : Window
         {
             return;
         }
-        if (ReferenceEquals(sender, CorporateInstrumentRangeSelector)
-            || CorporateInstrumentSelector.SelectedItem is ComboBoxItem)
+        // Nothing is downloaded before the workspace is opened.
+        if (_corporateWorkspaceInitialized && CorporateInstrumentSelector.SelectedItem is ComboBoxItem)
         {
             _ = LoadCorporateInstrumentAsync();
         }
@@ -457,64 +447,113 @@ public partial class MainWindow : Window
             return;
         }
 
+        var request = ++_corporateInstrumentRequest;
         CorporateInstrumentStatus.Text = $"Loading {instrument.Name}...";
+        // The actions of the previous instrument must not stay on the chart of the new one.
+        _corporateActionRows.Clear();
+        _corporateActions = Array.Empty<(DateTimeOffset Date, string Type, double? Amount, string Details)>();
         try
         {
-            IReadOnlyList<MarketBar> bars;
-            if (instrument.Provider == MarketDataProvider.CoinGecko)
+            var bars = await DownloadMarketBarsAsync(instrument, range);
+            if (request != _corporateInstrumentRequest)
             {
-                bars = await _coinGeckoClient.GetDailyMarketDataAsync(
-                    instrument.ProviderId ?? instrument.Symbol,
-                    range);
-            }
-            else
-            {
-                bars = await _marketDataClient.GetDailyMarketDataAsync(instrument.Symbol, range);
+                return;
             }
 
             _corporateInstrumentBars = bars;
             RenderCorporateInstrumentCharts();
-            CorporateInstrumentStatus.Text =
-                $"{bars.Count} observations loaded for {instrument.Name}.";
-
-            if (instrument.Provider == MarketDataProvider.YahooFinance)
-            {
-                CorporateActionsStatus.Text = "Downloading corporate actions...";
-                var actions = await _marketDataClient.GetCorporateActionsAsync(instrument.Symbol);
-                _corporateActionRows.Clear();
-                foreach (var action in actions)
-                {
-                    _corporateActionRows.Add(new CorporateActionTableRow(
-                        action.Date.ToLocalTime().ToString("yyyy-MM-dd"),
-                        action.Type,
-                        action.Amount?.ToString("0.######", EnglishCulture) ?? "—",
-                        action.Details));
-                }
-                CorporateActionsStatus.Text = actions.Count == 0
-                    ? "No corporate actions found for the available period or in the cache."
-                    : $"{actions.Count} corporate actions available.";
-                _corporateActions = actions;
-                RenderCorporateInstrumentCharts();
-            }
-            else
-            {
-                _corporateActionRows.Clear();
-                _corporateActions =
-                    Array.Empty<(DateTimeOffset Date, string Type, double? Amount, string Details)>();
-                _corporateActionRows.Add(new CorporateActionTableRow(
-                    "—",
-                    "N/A",
-                    "—",
-                    "Cryptocurrency instruments do not have stock corporate actions."));
-                CorporateActionsStatus.Text =
-                    "N/A — corporate actions are a stock-market concept.";
-                RenderCorporateInstrumentCharts();
-            }
+            CorporateInstrumentStatus.Text = DescribeLoadedBars(bars, instrument.Name);
         }
         catch (Exception exception)
         {
-            CorporateInstrumentStatus.Text = $"Error: {exception.Message}";
+            if (request == _corporateInstrumentRequest)
+            {
+                _corporateInstrumentBars = Array.Empty<MarketBar>();
+                CorporateInstrumentPriceChart.Series = Array.Empty<ISeries>();
+                CorporateInstrumentVolumeChart.Series = Array.Empty<ISeries>();
+                CorporateInstrumentVolumeChangeChart.Series = Array.Empty<ISeries>();
+                CorporateInstrumentStatus.Text = $"Error: {exception.Message}";
+                CorporateActionsStatus.Text = string.Empty;
+            }
+
+            return;
         }
+
+        if (instrument.Provider != MarketDataProvider.YahooFinance)
+        {
+            _corporateActionRows.Add(new CorporateActionTableRow(
+                "—",
+                "N/A",
+                "—",
+                "Cryptocurrency instruments do not have stock corporate actions."));
+            CorporateActionsStatus.Text = "N/A — corporate actions are a stock-market concept.";
+            return;
+        }
+
+        CorporateActionsStatus.Text = "Downloading corporate actions...";
+        try
+        {
+            var actions = await Task.Run(() => _marketDataClient.GetCorporateActionsAsync(instrument.Symbol));
+            if (request != _corporateInstrumentRequest)
+            {
+                return;
+            }
+
+            foreach (var action in actions)
+            {
+                _corporateActionRows.Add(new CorporateActionTableRow(
+                    action.Date.ToLocalTime().ToString("yyyy-MM-dd"),
+                    action.Type,
+                    action.Amount?.ToString("0.######", EnglishCulture) ?? "—",
+                    action.Details));
+            }
+            CorporateActionsStatus.Text = actions.Count == 0
+                ? "No corporate actions found for the available period or in the cache."
+                : $"{actions.Count} corporate actions available.";
+            _corporateActions = actions;
+            RenderCorporateInstrumentCharts();
+        }
+        catch (Exception exception)
+        {
+            if (request == _corporateInstrumentRequest)
+            {
+                CorporateActionsStatus.Text = $"Unable to load corporate actions: {exception.Message}";
+            }
+        }
+    }
+
+    private Task<IReadOnlyList<MarketBar>> DownloadMarketBarsAsync(MarketInstrument instrument, string range) =>
+        instrument.Provider switch
+        {
+            MarketDataProvider.YahooFinance =>
+                _marketDataClient.GetDailyMarketDataAsync(instrument.Symbol, range),
+            MarketDataProvider.Crypto =>
+                _cryptoClient.GetDailyMarketDataAsync(
+                    instrument.Symbol, instrument.ProviderId ?? instrument.Symbol, range),
+            _ => throw new InvalidOperationException("The selected data source is not supported.")
+        };
+
+    // The latest date makes visible that saved data is shown when a provider is unavailable.
+    private static string DescribeLoadedBars(IReadOnlyList<MarketBar> bars, string instrumentName) =>
+        $"{bars.Count} observations loaded for {instrumentName} (latest: {bars[^1].Timestamp.ToLocalTime():yyyy-MM-dd}).";
+
+    private static double?[] CalculateVolumeChanges(IReadOnlyList<MarketBar> bars)
+    {
+        var changes = new double?[bars.Count];
+        for (var index = 0; index < bars.Count; index++)
+        {
+            if (index == 0)
+            {
+                changes[index] = bars[index].Volume.HasValue ? 0 : null;
+            }
+            else if (bars[index].Volume is { } current && bars[index - 1].Volume is { } previous && previous != 0)
+            {
+                var change = CalculatePercentChange(current, previous);
+                changes[index] = double.IsFinite(change) ? change : null;
+            }
+        }
+
+        return changes;
     }
 
     private void RenderCorporateInstrumentCharts()
@@ -524,29 +563,16 @@ public partial class MainWindow : Window
             return;
         }
 
-        var closes = _corporateInstrumentBars
-            .Where(bar => bar.Close.HasValue)
-            .Select(bar => bar.Close!.Value)
-            .ToArray();
-        var volumes = _corporateInstrumentBars
-            .Select(bar => bar.Volume)
-            .ToArray();
-        var volumeChanges = new double?[volumes.Length];
-        for (var index = 0; index < volumes.Length; index++)
+        // Prices, volumes and markers must share the same indexes.
+        var bars = _corporateInstrumentBars.Where(bar => bar.Close.HasValue).ToArray();
+        if (bars.Length == 0)
         {
-            if (index == 0)
-            {
-                volumeChanges[index] = volumes[index].HasValue ? 0 : null;
-            }
-            else if (volumes[index].HasValue
-                     && volumes[index - 1].HasValue
-                     && volumes[index - 1] != 0)
-            {
-                volumeChanges[index] = CalculatePercentChange(
-                    volumes[index]!.Value,
-                    volumes[index - 1]!.Value);
-            }
+            return;
         }
+
+        var closes = bars.Select(bar => bar.Close!.Value).ToArray();
+        var volumes = bars.Select(bar => bar.Volume).ToArray();
+        var volumeChanges = CalculateVolumeChanges(bars);
 
         var mode = (CorporatePriceChartModeSelector.SelectedItem as ListBoxItem)?.Tag?.ToString() switch
         {
@@ -556,7 +582,7 @@ public partial class MainWindow : Window
         };
         var data = new ForecastChartData(
             closes,
-            _corporateInstrumentBars,
+            bars,
             Array.Empty<ForecastChartProjection>(),
             Array.Empty<double>(),
             Array.Empty<double>(),
@@ -581,26 +607,21 @@ public partial class MainWindow : Window
             series.Add(CreateNewsMovingAverageSeries(closes, movingAveragePeriod));
         }
 
-        foreach (var chartSeries in series.OfType<LineSeries<double?>>())
-        {
-            chartSeries.GeometrySize = 0;
-        }
         if (CorporateActionsPointsOption.IsChecked == true)
         {
             AddCorporateActionMarkers(
                 series,
-                _corporateInstrumentBars,
+                bars,
                 _corporateActions);
         }
         if (CorporateMacroEconomicPointsOption.IsChecked == true)
         {
-            var macroEconomicMarkers = NeutralMacroEconomicPointsOption.IsChecked == true
-                ? _macroEconomicMarkers
-                : FilterNonNeutralMacroEconomicMarkers(_macroEconomicMarkers);
             AddMacroEconomicMarkers(
                 series,
-                _corporateInstrumentBars,
-                macroEconomicMarkers);
+                bars,
+                NeutralMacroEconomicPointsOption.IsChecked == true
+                    ? _macroEconomicRows
+                    : _macroEconomicRows.Where(row => row.SentimentLabel != "Neutral"));
         }
         CorporateInstrumentPriceChart.Series = series;
     }
@@ -610,54 +631,42 @@ public partial class MainWindow : Window
         IReadOnlyList<MarketBar> bars,
         IReadOnlyList<(DateTimeOffset Date, string Type, double? Amount, string Details)> actions)
     {
-        var markers = actions.Select(action =>
-        {
-            var label = action.Amount.HasValue
+        AddDatedChartMarkers(series, bars, actions, action => action.Date, action => action.Amount.HasValue
                 ? $"{action.Date.ToLocalTime():yyyy-MM-dd} — {action.Type}: {action.Amount.Value.ToString("0.######", EnglishCulture)} — {action.Details}"
-                : $"{action.Date.ToLocalTime():yyyy-MM-dd} — {action.Type}: {action.Details}";
-            return (action.Date, Label: label);
-        }).ToArray();
-        AddDatedChartMarkers(series, bars, markers, "Corporate Actions",
-            new SKColor(220, 38, 38), new SKColor(255, 255, 255), 9);
+                : $"{action.Date.ToLocalTime():yyyy-MM-dd} — {action.Type}: {action.Details}",
+            "Corporate Actions", new SKColor(220, 38, 38), new SKColor(255, 255, 255), 9);
     }
 
     private static void AddMacroEconomicMarkers(
         ICollection<ISeries> series,
         IReadOnlyList<MarketBar> bars,
-        IReadOnlyList<(MacroEconomicSeries Series, MacroEconomicObservation Observation)> observations)
+        IEnumerable<MacroEconomicTableRow> observations)
     {
-        var markers = observations.Select(item =>
-            (
-                item.Observation.Timestamp,
-                Label: $"{item.Observation.Timestamp.ToLocalTime():yyyy-MM-dd} — {item.Series.Name}: " +
-                       $"{item.Observation.Value.ToString("0.######", EnglishCulture)} {item.Series.Unit}"
-            )).ToArray();
-        AddDatedChartMarkers(series, bars, markers, "Macro-Economic Data",
-            new SKColor(145, 145, 145), new SKColor(55, 55, 55), 7);
+        AddDatedChartMarkers(series, bars, observations, row => row.Timestamp,
+            row => $"{row.Timestamp.ToLocalTime():yyyy-MM-dd} — {row.Source.Name}: {row.Value}",
+            "Macro-Economic Data", new SKColor(145, 145, 145), new SKColor(55, 55, 55), 7);
     }
 
-    private static void AddDatedChartMarkers(
+    private static void AddDatedChartMarkers<T>(
         ICollection<ISeries> series,
         IReadOnlyList<MarketBar> bars,
-        IReadOnlyList<(DateTimeOffset Date, string Label)> markers,
+        IEnumerable<T> markers,
+        Func<T, DateTimeOffset> getDate,
+        Func<T, string> getLabel,
         string name,
         SKColor fill,
         SKColor stroke,
         double geometrySize)
     {
-        if (markers.Count == 0)
-        {
-            return;
-        }
-
-        var barsSorted = IsSortedByTimestamp(bars);
+        // Older or newer events would otherwise pile up on the first or last bar.
+        var earliest = bars[0].Timestamp - ChartMarkerTolerance;
+        var latest = bars[^1].Timestamp + ChartMarkerTolerance;
+        var step = ChartSampling.Step(bars.Count);
         var grouped = markers
-            .Select(marker => (Marker: marker, Index: FindNearestBarIndex(bars, marker.Date, barsSorted)))
-            .Where(item => item.Index >= 0)
-            .GroupBy(item => item.Index)
-            .ToDictionary(
-                group => group.Key,
-                group => group.Select(item => item.Marker.Label).ToArray());
+            .Where(marker => getDate(marker) >= earliest && getDate(marker) <= latest)
+            // On long histories, one marker represents the events of one chart bucket.
+            .GroupBy(marker => FindNearestBarIndex(bars, getDate(marker)) / step * step)
+            .ToDictionary(group => group.Key, group => group.ToArray());
 
         var points = grouped
             .Where(item => bars[item.Key].Close.HasValue)
@@ -685,95 +694,43 @@ public partial class MainWindow : Window
             YToolTipLabelFormatter = point =>
             {
                 var barIndex = (int)Math.Round(point.Coordinate.SecondaryValue);
-                return grouped.TryGetValue(barIndex, out var labels)
-                    ? string.Join(Environment.NewLine + Environment.NewLine, labels)
+                return grouped.TryGetValue(barIndex, out var items)
+                    ? FormatMarkerLabels(items.Select(getLabel), items.Length)
                     : string.Empty;
             }
         });
     }
 
-    private static IReadOnlyList<(MacroEconomicSeries Series, MacroEconomicObservation Observation)>
-        FilterNonNeutralMacroEconomicMarkers(
-            IReadOnlyList<(MacroEconomicSeries Series, MacroEconomicObservation Observation)> markers)
+    // A tooltip cannot show more lines than the screen.
+    private static string FormatMarkerLabels(IEnumerable<string> labels, int count)
     {
-        // Single sorted pass per series instead of re-filtering/sorting the whole list per marker.
-        var result = new List<(MacroEconomicSeries Series, MacroEconomicObservation Observation)>();
-        foreach (var group in markers.GroupBy(marker => marker.Series.Code))
-        {
-            double? previous = null;
-            foreach (var marker in group.OrderBy(item => item.Observation.Timestamp))
-            {
-                var (_, label) = CalculateMacroEconomicSentiment(
-                    marker.Series,
-                    marker.Observation.Value,
-                    previous);
-                if (!string.Equals(label, "Neutral", StringComparison.Ordinal))
-                {
-                    result.Add(marker);
-                }
-                previous = marker.Observation.Value;
-            }
-        }
-        return result;
+        var separator = Environment.NewLine + Environment.NewLine;
+        var text = string.Join(separator, labels.Take(MaximumTooltipItems));
+        return count > MaximumTooltipItems
+            ? $"{text}{separator}… and {count - MaximumTooltipItems} more"
+            : text;
     }
 
-    private static bool IsSortedByTimestamp(IReadOnlyList<MarketBar> bars)
+    // The repository always returns the bars in chronological order.
+    private static int FindNearestBarIndex(IReadOnlyList<MarketBar> bars, DateTimeOffset date)
     {
-        for (var index = 1; index < bars.Count; index++)
+        int low = 0, high = bars.Count - 1;
+        while (low < high)
         {
-            if (bars[index].Timestamp < bars[index - 1].Timestamp)
+            var middle = (low + high) / 2;
+            if (bars[middle].Timestamp < date)
             {
-                return false;
+                low = middle + 1;
             }
-        }
-        return true;
-    }
-
-    private static int FindNearestBarIndex(IReadOnlyList<MarketBar> bars, DateTimeOffset date, bool barsSorted)
-    {
-        if (bars.Count == 0)
-        {
-            return -1;
+            else
+            {
+                high = middle;
+            }
         }
 
-        if (barsSorted)
-        {
-            // Binary search for the first bar at or after the date, then compare with its neighbour.
-            int low = 0, high = bars.Count - 1;
-            while (low < high)
-            {
-                var mid = (low + high) / 2;
-                if (bars[mid].Timestamp < date)
-                {
-                    low = mid + 1;
-                }
-                else
-                {
-                    high = mid;
-                }
-            }
-            if (low > 0
-                && (date - bars[low - 1].Timestamp).Duration() <= (bars[low].Timestamp - date).Duration())
-            {
-                return low - 1;
-            }
-            return low;
-        }
-
-        var closestIndex = -1;
-        var closestDistance = TimeSpan.MaxValue;
-        for (var index = 0; index < bars.Count; index++)
-        {
-            var distance = bars[index].Timestamp >= date
-                ? bars[index].Timestamp - date
-                : date - bars[index].Timestamp;
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closestIndex = index;
-            }
-        }
-        return closestIndex;
+        return low > 0 && (date - bars[low - 1].Timestamp).Duration() <= (bars[low].Timestamp - date).Duration()
+            ? low - 1
+            : low;
     }
 
     private void OnNewsInstrumentSelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -783,13 +740,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        if (ReferenceEquals(sender, NewsInstrumentRangeSelector))
-        {
-            _ = LoadNewsInstrumentAsync();
-            return;
-        }
-
-        if (NewsInstrumentSelector.SelectedItem is ComboBoxItem)
+        // Nothing is downloaded before the workspace is opened.
+        if (_newsWorkspaceInitialized && NewsInstrumentSelector.SelectedItem is ComboBoxItem)
         {
             _ = LoadNewsInstrumentAsync();
         }
@@ -812,27 +764,33 @@ public partial class MainWindow : Window
             return;
         }
 
+        var request = ++_newsInstrumentRequest;
         NewsInstrumentStatus.Text = $"Loading {instrumentLabel}...";
+        // The news of the previous instrument must not stay on the chart of the new one.
+        _newsInstrumentItems.Clear();
         try
         {
-            var bars = instrument.Provider switch
+            var bars = await DownloadMarketBarsAsync(instrument, range);
+            if (request != _newsInstrumentRequest)
             {
-                MarketDataProvider.YahooFinance =>
-                    await _marketDataClient.GetDailyMarketDataAsync(instrument.Symbol, range),
-                MarketDataProvider.CoinGecko =>
-                    await _coinGeckoClient.GetDailyMarketDataAsync(
-                        instrument.ProviderId ?? instrument.Symbol,
-                        range),
-                _ => throw new InvalidOperationException("The selected data source is not supported.")
-            };
+                return;
+            }
+
             _newsInstrumentBars = bars;
             RenderNewsInstrumentCharts();
-            await RefreshInstrumentNewsAsync(instrument);
-            NewsInstrumentStatus.Text = $"{bars.Count} observations loaded for {instrumentLabel}.";
+            NewsInstrumentStatus.Text = DescribeLoadedBars(bars, instrumentLabel);
+            await RefreshInstrumentNewsAsync(instrument, request);
         }
         catch (Exception exception)
         {
-            NewsInstrumentStatus.Text = $"Unable to load {instrumentLabel}: {exception.Message}";
+            if (request == _newsInstrumentRequest)
+            {
+                _newsInstrumentBars = Array.Empty<MarketBar>();
+                NewsInstrumentPriceChart.Series = Array.Empty<ISeries>();
+                NewsInstrumentVolumeChart.Series = Array.Empty<ISeries>();
+                NewsInstrumentVolumeChangeChart.Series = Array.Empty<ISeries>();
+                NewsInstrumentStatus.Text = $"Unable to load {instrumentLabel}: {exception.Message}";
+            }
         }
     }
 
@@ -869,24 +827,14 @@ public partial class MainWindow : Window
         }
 
         var bars = _newsInstrumentBars.Where(bar => bar.Close.HasValue).ToArray();
+        if (bars.Length == 0)
+        {
+            return;
+        }
+
         var closes = bars.Select(bar => bar.Close!.Value).ToArray();
         var volumes = bars.Select(bar => bar.Volume).ToArray();
-        var volumeChanges = new double?[bars.Length];
-        for (var index = 0; index < bars.Length; index++)
-        {
-            if (index == 0)
-            {
-                volumeChanges[index] = bars[index].Volume.HasValue ? 0 : null;
-            }
-            else if (bars[index].Volume.HasValue
-                     && bars[index - 1].Volume.HasValue
-                     && bars[index - 1].Volume != 0)
-            {
-                volumeChanges[index] = CalculatePercentChange(
-                    bars[index].Volume!.Value,
-                    bars[index - 1].Volume!.Value);
-            }
-        }
+        var volumeChanges = CalculateVolumeChanges(bars);
 
         var mode = (NewsPriceChartModeSelector.SelectedItem as ListBoxItem)?.Tag?.ToString() switch
         {
@@ -926,12 +874,8 @@ public partial class MainWindow : Window
             series.Add(CreateNewsMovingAverageSeries(closes, movingAveragePeriod));
         }
 
-        var (instrumentNewsByIndex, globalNewsByIndex) = CreateNewsMarkersByBarIndex(bars);
-        instrumentNewsByIndex = FilterNeutralNewsMarkers(
-            instrumentNewsByIndex,
-            NeutralNewsPointsOption.IsChecked == true);
-        globalNewsByIndex = FilterNeutralNewsMarkers(
-            globalNewsByIndex,
+        var (instrumentNewsByIndex, globalNewsByIndex) = CreateNewsMarkersByBarIndex(
+            bars,
             NeutralNewsPointsOption.IsChecked == true);
         if (GlobalNewsPointsOption.IsChecked == true)
         {
@@ -959,36 +903,6 @@ public partial class MainWindow : Window
         }
 
         NewsInstrumentPriceChart.Series = series;
-    }
-
-    private static Dictionary<int, IReadOnlyList<string>> FilterNeutralNewsMarkers(
-        IReadOnlyDictionary<int, IReadOnlyList<string>> newsByIndex,
-        bool includeNeutralNews)
-    {
-        if (includeNeutralNews)
-        {
-            return newsByIndex.ToDictionary(pair => pair.Key, pair => pair.Value);
-        }
-
-        return newsByIndex
-            .Select(pair => new
-            {
-                pair.Key,
-                News = pair.Value
-                    .Where(news =>
-                    {
-                        var sentimentLine = news
-                            .Split('\n')
-                            .LastOrDefault(line => line.StartsWith("Market sentiment:", StringComparison.Ordinal));
-                        return sentimentLine is null
-                            || !Regex.IsMatch(
-                                sentimentLine,
-                                @"(?<![\d.-])(?:0\.0|[-+]0\.0)(?![\d])");
-                    })
-                    .ToList()
-            })
-            .Where(pair => pair.News.Count > 0)
-            .ToDictionary(pair => pair.Key, pair => (IReadOnlyList<string>)pair.News);
     }
 
     private static void AddNewsMarkerSeries(
@@ -1044,97 +958,49 @@ public partial class MainWindow : Window
                 newsByIndex.TryGetValue(
                     (int)Math.Round(point.Coordinate.SecondaryValue),
                     out var news)
-                    ? string.Join(Environment.NewLine + Environment.NewLine, news)
+                    ? FormatMarkerLabels(news, news.Count)
                     : string.Empty
         });
     }
 
-    private static LineSeries<double?> CreateNewsMovingAverageSeries(
+    private static ISeries CreateNewsMovingAverageSeries(
         IReadOnlyList<double> values,
-        int period)
-    {
-        var movingAverage = new double?[values.Count];
-        for (var index = 0; index < values.Count; index++)
-        {
-            if (index + 1 < period)
-            {
-                continue;
-            }
-
-            movingAverage[index] = values
-                .Skip(index + 1 - period)
-                .Take(period)
-                .Average();
-        }
-
-        return new LineSeries<double?>
-        {
-            Name = $"Moving average ({period})",
-            Values = movingAverage,
-            Stroke = new SolidColorPaint(new SKColor(123, 92, 176), 2),
-            GeometrySize = 0,
-            Fill = null
-        };
-    }
+        int period) =>
+        ForecastChartPresenter.CreateHistoricalLineSeries(
+            $"Moving average ({period})",
+            RollingWindow.Average(values, period)
+                .Select((value, index) => index + 1 >= period ? (double?)value : null)
+                .ToArray(),
+            new SKColor(123, 92, 176),
+            2);
 
     private (
         Dictionary<int, IReadOnlyList<string>> InstrumentNews,
         Dictionary<int, IReadOnlyList<string>> GlobalNews)
-        CreateNewsMarkersByBarIndex(IReadOnlyList<MarketBar> bars)
+        CreateNewsMarkersByBarIndex(IReadOnlyList<MarketBar> bars, bool includeNeutralNews)
     {
-        var instrumentResult = new Dictionary<int, IReadOnlyList<string>>();
-        var globalResult = new Dictionary<int, IReadOnlyList<string>>();
-        var globalNews = _newsItems
-            .GroupBy(item => item.Published.ToLocalTime().Date)
-            .ToDictionary(group => group.Key, group => group.ToArray());
+        var barDates = bars.Select(bar => bar.Timestamp.ToLocalTime().Date).ToArray();
+        return (
+            Group(_newsInstrumentItems, matchPreviousBar: true),
+            Group(_newsItems, matchPreviousBar: false));
 
-        foreach (var item in _newsInstrumentItems)
+        Dictionary<int, IReadOnlyList<string>> Group(IEnumerable<FinancialNewsItem> items, bool matchPreviousBar) =>
+            items
+                .Where(item => includeNeutralNews || !item.IsNeutral)
+                .Select(item => (Item: item, Index: FindBar(item.Published.ToLocalTime().Date, matchPreviousBar)))
+                .Where(marker => marker.Index >= 0)
+                .GroupBy(marker => marker.Index)
+                .ToDictionary(
+                    group => group.Key,
+                    group => (IReadOnlyList<string>)group.Select(marker => FormatNewsMarkerTooltip(marker.Item)).ToArray());
+
+        // Instrument news published on a closed day belongs to the previous session.
+        // News older than the chart is not shown on its first bar.
+        int FindBar(DateTime date, bool matchPreviousBar)
         {
-            var newsDate = item.Published.ToLocalTime().Date;
-            var barIndex = -1;
-            for (var index = 0; index < bars.Count; index++)
-            {
-                var barDate = bars[index].Timestamp.ToLocalTime().Date;
-                if (barDate <= newsDate)
-                {
-                    barIndex = index;
-                    continue;
-                }
-
-                if (barIndex < 0)
-                {
-                    barIndex = index;
-                }
-                break;
-            }
-
-            if (barIndex < 0)
-            {
-                continue;
-            }
-
-            if (!instrumentResult.TryGetValue(barIndex, out var existing))
-            {
-                instrumentResult[barIndex] = [FormatNewsMarkerTooltip(item)];
-            }
-            else
-            {
-                instrumentResult[barIndex] =
-                    existing.Append(FormatNewsMarkerTooltip(item)).ToArray();
-            }
+            var index = Array.BinarySearch(barDates, date);
+            return index >= 0 ? index : matchPreviousBar ? ~index - 1 : -1;
         }
-
-        for (var index = 0; index < bars.Count; index++)
-        {
-            var date = bars[index].Timestamp.ToLocalTime().Date;
-
-            if (globalNews.TryGetValue(date, out var globalItems))
-            {
-                globalResult[index] = globalItems.Select(FormatNewsMarkerTooltip).ToArray();
-            }
-        }
-
-        return (instrumentResult, globalResult);
     }
 
     private static string FormatNewsMarkerTooltip(FinancialNewsItem item) =>
@@ -1144,7 +1010,7 @@ public partial class MainWindow : Window
         $"News: {item.Headline}\n" +
         $"Market sentiment: {item.SentimentText}";
 
-    private async Task RefreshInstrumentNewsAsync(MarketInstrument instrument)
+    private async Task RefreshInstrumentNewsAsync(MarketInstrument instrument, int request)
     {
         var query = Uri.EscapeDataString($"{instrument.Name} {instrument.Symbol} markets");
         var url = $"https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en";
@@ -1159,6 +1025,10 @@ public partial class MainWindow : Window
                 .Descendants("item")
                 .Select(ParseNewsItem)
                 .ToList();
+            if (request != _newsInstrumentRequest)
+            {
+                return;
+            }
 
             _newsInstrumentItems.Clear();
             foreach (var item in items)
@@ -1174,14 +1044,17 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
+            if (request != _newsInstrumentRequest)
+            {
+                return;
+            }
+
             _newsInstrumentItems.Clear();
             NewsInstrumentNewsStatus.Text =
                 $"Unable to load instrument news: {exception.Message}";
         }
-        finally
-        {
-            RenderNewsInstrumentCharts();
-        }
+
+        RenderNewsInstrumentCharts();
     }
 
     private async void OnRefreshNewsClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -1274,7 +1147,9 @@ public partial class MainWindow : Window
             headline = rawHeadline;
         }
 
-        var description = item.Element("description")?.Value ?? string.Empty;
+        // The description is HTML: its links must not be searched for instrument names.
+        var description = WebUtility.HtmlDecode(
+            Regex.Replace(item.Element("description")?.Value ?? string.Empty, "<[^>]+>", " "));
         var underlying = ExtractUnderlyings($"{headline} {description}");
         var source = item.Element("source")?.Value?.Trim();
         if (string.IsNullOrWhiteSpace(source))
@@ -1285,36 +1160,41 @@ public partial class MainWindow : Window
         return new FinancialNewsItem(published, source, underlying, headline);
     }
 
+    // Whole words only: "Gold" must not match "Goldman", nor "Meta" match "metals".
+    private static readonly (Regex Pattern, string Symbol)[] KnownUnderlyings =
+        new (string Name, string Symbol)[]
+        {
+            ("S&P 500", "S&P 500"),
+            ("NASDAQ", "NASDAQ"),
+            ("Dow Jones", "Dow Jones"),
+            ("EUR/USD", "EUR/USD"),
+            ("USD/EUR", "USD/EUR"),
+            ("Bitcoin", "Bitcoin"),
+            ("BTC", "BTC"),
+            ("Gold", "Gold"),
+            ("Crude Oil", "Crude Oil"),
+            ("Apple", "AAPL"),
+            ("Microsoft", "MSFT"),
+            ("Tesla", "TSLA"),
+            ("Nvidia", "NVDA"),
+            ("Amazon", "AMZN"),
+            ("Meta", "META"),
+            ("Alphabet", "GOOGL"),
+            ("JPMorgan", "JPM")
+        }
+        .Select(item => (
+            new Regex($@"(?<!\w){Regex.Escape(item.Name)}(?!\w)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant),
+            item.Symbol))
+        .ToArray();
+
     private static string ExtractUnderlyings(string text)
     {
         var underlyings = new List<string>();
-        var knownUnderlyings = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        foreach (var (pattern, symbol) in KnownUnderlyings)
         {
-            ["S&P 500"] = "S&P 500",
-            ["NASDAQ"] = "NASDAQ",
-            ["Dow Jones"] = "Dow Jones",
-            ["EUR/USD"] = "EUR/USD",
-            ["USD/EUR"] = "USD/EUR",
-            ["Bitcoin"] = "Bitcoin",
-            ["BTC"] = "BTC",
-            ["Gold"] = "Gold",
-            ["Crude Oil"] = "Crude Oil",
-            ["Apple"] = "AAPL",
-            ["Microsoft"] = "MSFT",
-            ["Tesla"] = "TSLA",
-            ["Nvidia"] = "NVDA",
-            ["Amazon"] = "AMZN",
-            ["Meta"] = "META",
-            ["Alphabet"] = "GOOGL",
-            ["JPMorgan"] = "JPM"
-        };
-
-        foreach (var known in knownUnderlyings)
-        {
-            if (text.Contains(known.Key, StringComparison.OrdinalIgnoreCase) &&
-                !underlyings.Contains(known.Value, StringComparer.OrdinalIgnoreCase))
+            if (pattern.IsMatch(text) && !underlyings.Contains(symbol, StringComparer.OrdinalIgnoreCase))
             {
-                underlyings.Add(known.Value);
+                underlyings.Add(symbol);
             }
         }
 
@@ -1530,38 +1410,26 @@ public partial class MainWindow : Window
         MainChartLegend.Children.Clear();
         IchimokuChartLegend.Children.Clear();
 
-        if (MovingAverageModelOption.IsChecked == true)
+        // Describe the calculated forecasts: the inputs may have been edited, or be invalid, since then.
+        foreach (var name in _forecastChartData!.Projections.Select(projection => projection.Name))
         {
-            var period = ParseIntegerParameters(
-                MovingAveragePeriodInput.Text,
-                "Moyenne mobile",
-                (1, 100000))[0];
-            AddMainChartLegendItem($"Moving average ({period})", "#7B5CB0");
-        }
-
-        if (EmaModelOption.IsChecked == true)
-        {
-            var parameters = ParseIntegerParameters(
-                EmaPeriodsInput.Text,
-                "EMA",
-                (2, 10000),
-                (2, 10000));
-            AddMainChartLegendItem($"EMA rapide ({parameters[0]})", "#174A7E");
-            AddMainChartLegendItem($"EMA lente ({parameters[1]})", "#DD6E1F");
-        }
-
-        if (IchimokuModelOption.IsChecked == true)
-        {
-            var parameters = ParseIntegerParameters(
-                IchimokuPeriodsInput.Text,
-                "Ichimoku",
-                (1, 10000),
-                (1, 10000),
-                (1, 10000));
-            AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku conversion", "#174A7E");
-            AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku base", "#DD6E1F");
-            AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku span A", "#228B66");
-            AddMainChartLegendItem(IchimokuChartLegend, $"Ichimoku span B ({parameters[2]})", "#B04C4C");
+            var periods = Regex.Matches(name.Split('—')[0], @"\d+").Select(match => match.Value).ToArray();
+            if (name.StartsWith("Moving average", StringComparison.Ordinal))
+            {
+                AddMainChartLegendItem($"Moving average ({periods[0]})", "#7B5CB0");
+            }
+            else if (name.StartsWith("EMA", StringComparison.Ordinal))
+            {
+                AddMainChartLegendItem($"EMA rapide ({periods[0]})", "#174A7E");
+                AddMainChartLegendItem($"EMA lente ({periods[1]})", "#DD6E1F");
+            }
+            else if (name.StartsWith("Ichimoku", StringComparison.Ordinal))
+            {
+                AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku conversion", "#174A7E");
+                AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku base", "#DD6E1F");
+                AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku span A", "#228B66");
+                AddMainChartLegendItem(IchimokuChartLegend, $"Ichimoku span B ({periods[2]})", "#B04C4C");
+            }
         }
     }
 
@@ -1694,7 +1562,7 @@ public partial class MainWindow : Window
     {
         if (isFirst)
         {
-            return "0,00 %";
+            return "0.00 %";
         }
 
         if (!current.HasValue || !previous.HasValue || previous.Value == 0)
@@ -1784,16 +1652,7 @@ public partial class MainWindow : Window
 
         try
         {
-            var marketBars = instrument.Provider switch
-            {
-                MarketDataProvider.YahooFinance =>
-                    await _marketDataClient.GetDailyMarketDataAsync(instrument.Symbol, range),
-                MarketDataProvider.CoinGecko =>
-                    await _coinGeckoClient.GetDailyMarketDataAsync(
-                        instrument.ProviderId ?? instrument.Symbol,
-                        range),
-                _ => throw new InvalidOperationException("The selected data source is not supported.")
-            };
+            var marketBars = await DownloadMarketBarsAsync(instrument, range);
             var closingPrices = marketBars
                 .Where(bar => bar.Close.HasValue)
                 .Select(bar => bar.Close!.Value)
@@ -1822,7 +1681,7 @@ public partial class MainWindow : Window
             UpdateMarketDataTables(marketBars);
             SeriesTabs.SelectedIndex = 1;
             MarketDataStatus.Text =
-                $"{closingPrices.Length} closing prices loaded for {instrumentLabel}, with OHLC and volume fields available.";
+                $"{closingPrices.Length} closing prices loaded for {instrumentLabel} (latest: {marketBars[^1].Timestamp.ToLocalTime():yyyy-MM-dd}), with OHLC and volume fields available.";
             await CalculateSelectedForecastsAsync();
         }
         catch (HttpRequestException exception)
@@ -1840,6 +1699,11 @@ public partial class MainWindow : Window
         catch (InvalidOperationException exception)
         {
             MarketDataStatus.Text = exception.Message;
+        }
+        catch (Exception exception)
+        {
+            // An unhandled exception in an event handler would close the application.
+            MarketDataStatus.Text = $"Unable to load prices: {exception.Message}";
         }
         finally
         {
@@ -2322,6 +2186,11 @@ public partial class MainWindow : Window
         {
             ForecastOutput.Text = exception.Message;
         }
+        catch (Exception exception)
+        {
+            // An unhandled exception in an event handler would close the application.
+            ForecastOutput.Text = $"Unable to calculate the forecasts: {exception.Message}";
+        }
         finally
         {
             ForecastButton.IsEnabled = true;
@@ -2393,23 +2262,7 @@ public partial class MainWindow : Window
             .Where(bar => bar.Close.HasValue)
             .ToArray() ?? Array.Empty<MarketBar>();
         var volumes = marketBars.Select(bar => bar.Volume).ToArray();
-        var volumeChanges = new double?[marketBars.Length];
-        for (var index = 0; index < marketBars.Length; index++)
-        {
-            if (index == 0)
-            {
-                volumeChanges[index] = marketBars[index].Volume.HasValue ? 0 : null;
-                continue;
-            }
-
-            var currentVolume = marketBars[index].Volume;
-            var previousVolume = marketBars[index - 1].Volume;
-            if (currentVolume.HasValue && previousVolume.HasValue && previousVolume.Value != 0)
-            {
-                var change = CalculatePercentChange(currentVolume.Value, previousVolume.Value);
-                volumeChanges[index] = double.IsFinite(change) ? change : null;
-            }
-        }
+        var volumeChanges = CalculateVolumeChanges(marketBars);
 
         var indicatorPanels = TechnicalIndicatorChartFactory.Create(
             closes,
@@ -2650,14 +2503,24 @@ public sealed class FinancialNewsItem
     public double SentimentScore { get; set; }
     public string SentimentLabel { get; set; } = "Neutral (fallback)";
     public string SentimentText =>
-        $"{Underlying}: {SentimentScore:+0.0;-0.0;0.0}  {SentimentLabel}";
+        string.Create(CultureInfo.InvariantCulture, $"{Underlying}: {SentimentScore:+0.0;-0.0;0.0}  {SentimentLabel}");
+    public bool IsNeutral => Math.Abs(SentimentScore) < 0.05;
 }
 
+// The texts are created on demand: only the visible rows of a very long list need them.
 public sealed record MacroEconomicTableRow(
-    string Date,
-    string Series,
-    string Value,
-    string Sentiment);
+    MacroEconomicSeries Source,
+    DateTimeOffset Timestamp,
+    double RawValue,
+    double SentimentScore,
+    string SentimentLabel)
+{
+    public string Date => Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+    public string Series => $"{Source.Category} — {Source.Name}";
+    public string Value => string.Create(CultureInfo.InvariantCulture, $"{RawValue:0.######} {Source.Unit}");
+    public string Sentiment =>
+        string.Create(CultureInfo.InvariantCulture, $"{SentimentScore:+0.0;-0.0;0.0}  {SentimentLabel}");
+}
 
 public sealed record CorporateActionTableRow(
     string Date,

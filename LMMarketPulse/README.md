@@ -13,7 +13,9 @@ investissement ni une garantie de performance future.
 ### Données de marché
 
 - Téléchargement des historiques quotidiens depuis Yahoo Finance.
-- Téléchargement de l’historique quotidien des cryptomonnaies depuis CoinGecko.
+- Téléchargement de l’historique quotidien complet des cryptomonnaies depuis
+  Yahoo Finance, avec les données publiques de Binance en secours pour la
+  plupart d’entre elles.
 - Recherche dans un catalogue intégré d’instruments : indices, actions,
   matières premières, métaux et cryptomonnaies.
 - Choix d’une période : 1 mois, 3 mois, 6 mois, 1 an ou toutes les données
@@ -24,8 +26,9 @@ investissement ni une garantie de performance future.
 - Calcul et affichage des variations en pourcentage des cours et volumes.
 - Mise en cache locale des données téléchargées dans SQLite pour les réutiliser.
 
-Le volume Yahoo représente un volume échangé, tandis que le volume CoinGecko
-correspond à un volume agrégé sur 24 heures exprimé en USD. Les listes et
+Le volume Yahoo d’une action représente un nombre de titres échangés ; celui
+d’une cryptomonnaie est exprimé en USD. Les cours Binance sont ceux d’une seule
+plateforme, en USDT, et sont enregistrés séparément. Les listes et
 classements intégrés ne sont pas actualisés automatiquement.
 
 ### Prévisions
@@ -112,7 +115,9 @@ L’application peut afficher :
 
 - bouton **CORPORATE** à droite de **NEWS** ;
 - volet macroéconomique remplaçant les actualités mondiales : téléchargement
-  depuis FRED ou Yahoo Finance, sélection d’une série, affichage local et
+  depuis les organismes officiels américains (BEA, BLS, Census Bureau, Réserve
+  fédérale, Fed de New York) sans clé d’API ou depuis Yahoo Finance ; FRED sert
+  de secours et reste la source des inscriptions au chômage ; sélection d’une série, affichage local et
   sauvegarde des observations dans la base SQLite de l’application ;
 - téléchargement global automatique à la première ouverture du workspace
   CORPORATE, relançable à tout moment avec le bouton toujours actif DOWNLOAD ALL,
@@ -167,7 +172,7 @@ applicatif approprié à la plateforme.
 
 - `MainWindow.axaml` et `MainWindow.axaml.cs` : interface Avalonia et flux
   applicatifs.
-- `MarketData/` : clients Yahoo Finance et CoinGecko, catalogue d’instruments,
+- `MarketData/` : clients Yahoo Finance, Binance et organismes officiels, catalogue d’instruments,
   dépôt SQLite et structures des barres de marché.
 - `Forecasting/` : modèles de prévision, intégration Chronos ONNX, présentation
   des graphiques et calculs d’indicateurs techniques.
@@ -184,12 +189,13 @@ applicatif approprié à la plateforme.
 - LiveChartsCore avec SkiaSharp pour Avalonia ;
 - Microsoft.ML.OnnxRuntime ;
 - Microsoft.Data.Sqlite ;
-- Yahoo Finance, CoinGecko et Google News RSS.
+- Yahoo Finance, Binance, BEA, BLS, DBnomics, Census Bureau, Réserve fédérale,
+  FRED et Google News RSS.
 
 ## Prérequis
 
 - SDK .NET 11 ;
-- accès Internet pour Yahoo Finance, CoinGecko, Google News RSS et le
+- accès Internet pour les sources de données ci-dessus et le
   téléchargement initial de Chronos-Bolt-Tiny ;
 - prise en charge Avalonia et des dépendances natives/runtime de la plateforme.
 
@@ -212,7 +218,7 @@ dotnet build LMMarketPulse\LMMarketPulse.csproj
 
 Les informations de marché peuvent être retardées, incomplètes ou affectées par
 la disponibilité des fournisseurs et le comportement de leurs API. Yahoo
-Finance, CoinGecko, Google News et les sources de modèles doivent être utilisés
+Finance, Binance, les organismes officiels, DBnomics, FRED, Google News et les sources de modèles doivent être utilisés
 conformément à leurs conditions. Les données mises en cache et les prévisions
 peuvent être anciennes ou incomplètes.
 

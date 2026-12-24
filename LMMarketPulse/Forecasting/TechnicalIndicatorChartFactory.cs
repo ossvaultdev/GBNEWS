@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using LiveChartsCore;
+using LiveChartsCore.Defaults;
 using LiveChartsCore.Drawing;
 using LiveChartsCore.SkiaSharpView;
 using LiveChartsCore.SkiaSharpView.Painting;
@@ -143,33 +144,26 @@ public static class TechnicalIndicatorChartFactory
         return new ForecastChartPanel(title, series, labels);
     }
 
-    private static LineSeries<double?> Line(
+    private static ISeries Line(
         string name,
         IReadOnlyList<double?> values,
         SKColor color) =>
-        new()
-        {
-            Name = name,
-            Values = values.ToArray(),
-            Stroke = new SolidColorPaint(color, 2),
-            GeometrySize = 0,
-            Fill = null
-        };
+        ForecastChartPresenter.CreateHistoricalLineSeries(name, values, color, 2);
 
-    private static LineSeries<double?> Line(
+    private static ISeries Line(
         string name,
         IReadOnlyList<double> values,
         SKColor color) =>
         Line(name, values.Select(value => (double?)value).ToArray(), color);
 
-    private static ColumnSeries<double?> Columns(
+    private static ColumnSeries<ObservablePoint> Columns(
         string name,
         IReadOnlyList<double> values,
         SKColor color) =>
         new()
         {
             Name = name,
-            Values = values.Select(value => (double?)value).ToArray(),
+            Values = ChartSampling.Columns(values.Select(value => (double?)value).ToArray()),
             Fill = new SolidColorPaint(color),
             Stroke = null,
             Padding = 1,
@@ -230,31 +224,25 @@ public static class TechnicalIndicatorChartFactory
         int kSmoothing,
         int dSmoothing)
     {
-        var fastK = new double?[bars.Count];
+        var highest = RollingWindow.Max(bars.Select(bar => bar.High).ToArray(), lookback);
+        var lowest = RollingWindow.Min(bars.Select(bar => bar.Low).ToArray(), lookback);
+        var fastK = new double[bars.Count];
         for (var index = lookback - 1; index < bars.Count; index++)
         {
-            var window = bars.Skip(index - lookback + 1).Take(lookback).ToArray();
-            var highest = window.Max(bar => bar.High);
-            var lowest = window.Min(bar => bar.Low);
-            fastK[index] = highest == lowest
+            fastK[index] = highest[index] == lowest[index]
                 ? 50
-                : (bars[index].Close - lowest) / (highest - lowest) * 100;
+                : (bars[index].Close - lowest[index]) / (highest[index] - lowest[index]) * 100;
         }
 
-        var k = new double?[bars.Count];
-        for (var index = lookback + kSmoothing - 2; index < bars.Count; index++)
-        {
-            k[index] = fastK.Skip(index - kSmoothing + 1).Take(kSmoothing).Average(value => value!.Value);
-        }
-
-        var d = new double?[bars.Count];
-        for (var index = lookback + kSmoothing + dSmoothing - 3; index < bars.Count; index++)
-        {
-            d[index] = k.Skip(index - dSmoothing + 1).Take(dSmoothing).Average(value => value!.Value);
-        }
-
+        var slowK = RollingWindow.Average(fastK, kSmoothing);
+        var slowD = RollingWindow.Average(slowK, dSmoothing);
+        var k = StartingAt(slowK, lookback + kSmoothing - 2);
+        var d = StartingAt(slowD, lookback + kSmoothing + dSmoothing - 3);
         return (k, d);
     }
+
+    private static double?[] StartingAt(IReadOnlyList<double> values, int firstIndex) =>
+        values.Select((value, index) => index >= firstIndex ? (double?)value : null).ToArray();
 
     private static (double[] Macd, double[] Signal) Macd(
         IReadOnlyList<double> closes,
@@ -291,14 +279,9 @@ public static class TechnicalIndicatorChartFactory
 
     private static double?[] MidpointSeries(IReadOnlyList<PriceBar> bars, int period)
     {
-        var values = new double?[bars.Count];
-        for (var index = period - 1; index < bars.Count; index++)
-        {
-            var window = bars.Skip(index - period + 1).Take(period).ToArray();
-            values[index] = (window.Max(bar => bar.High) + window.Min(bar => bar.Low)) / 2;
-        }
-
-        return values;
+        var highest = RollingWindow.Max(bars.Select(bar => bar.High).ToArray(), period);
+        var lowest = RollingWindow.Min(bars.Select(bar => bar.Low).ToArray(), period);
+        return StartingAt(highest.Zip(lowest, (high, low) => (high + low) / 2).ToArray(), period - 1);
     }
 
     private static (double?[] PlusDi, double?[] MinusDi, double?[] Adx) Dmi(
