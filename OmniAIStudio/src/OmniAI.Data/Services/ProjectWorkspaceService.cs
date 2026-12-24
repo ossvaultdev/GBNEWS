@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using OmniAI.Core.Domain;
@@ -11,6 +12,9 @@ namespace OmniAI.Data.Services;
 
 public sealed class ProjectWorkspaceService : IProjectWorkspaceService
 {
+    private const string DatabaseFileName = "project.sqlite3";
+    private const int CopyBufferSize = 1024 * 1024;
+
     private static readonly string[] ModelFamilies =
     [
         "llm",
@@ -39,49 +43,51 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
                 "Projects");
     }
 
-    public async Task<IReadOnlyList<WorkspaceProject>> GetProjectsAsync(
-        CancellationToken cancellationToken = default)
-    {
-        if (!Directory.Exists(_projectsRoot))
-        {
-            return [];
-        }
-
-        var projects = new List<WorkspaceProject>();
-        foreach (var projectDirectory in Directory.EnumerateDirectories(_projectsRoot))
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            var rootPath = projectDirectory;
-            var databasePath = Path.Combine(rootPath, "project.sqlite3");
-            if (!File.Exists(databasePath))
+    // SQLite has no real asynchronous API: the work runs on another thread to keep the interface responsive.
+    public Task<IReadOnlyList<WorkspaceProject>> GetProjectsAsync(
+        ICollection<string>? unreadableProjects = null,
+        CancellationToken cancellationToken = default) =>
+        Task.Run<IReadOnlyList<WorkspaceProject>>(
+            () =>
             {
-                continue;
-            }
+                if (!Directory.Exists(_projectsRoot))
+                {
+                    return [];
+                }
 
-            var options = CreateDatabaseOptions(databasePath);
-            await using var database = new ProjectDbContext(options);
-            var metadata = await database.ProjectMetadata
-                .AsNoTracking()
-                .FirstOrDefaultAsync(cancellationToken);
-            if (metadata is null ||
-                !Guid.TryParseExact(metadata.ProjectId, "N", out var projectId))
-            {
-                continue;
-            }
+                var projects = new List<WorkspaceProject>();
+                foreach (var rootPath in Directory.EnumerateDirectories(_projectsRoot))
+                {
+                    cancellationToken.ThrowIfCancellationRequested();
+                    if (!File.Exists(Path.Combine(rootPath, DatabaseFileName)))
+                    {
+                        continue;
+                    }
 
-            projects.Add(CreateWorkspaceProject(
-                projectId,
-                metadata.Name,
-                rootPath,
-                metadata.CreatedAtUtc));
-        }
+                    try
+                    {
+                        projects.Add(ReadProject(rootPath));
+                    }
+                    catch (Exception exception) when (
+                        exception is SqliteException or InvalidDataException or IOException or UnauthorizedAccessException)
+                    {
+                        // One damaged project must not hide the others.
+                        unreadableProjects?.Add(rootPath);
+                    }
+                }
 
-        return projects.OrderByDescending(project => project.CreatedAtUtc).ToArray();
-    }
+                return projects.OrderByDescending(project => project.CreatedAtUtc).ToArray();
+            },
+            cancellationToken);
 
-    public async Task<WorkspaceProject> CreateProjectAsync(
+    public Task<WorkspaceProject> CreateProjectAsync(
         CreateProjectRequest request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) =>
+        Task.Run(() => CreateProjectCoreAsync(request, cancellationToken), cancellationToken);
+
+    private async Task<WorkspaceProject> CreateProjectCoreAsync(
+        CreateProjectRequest request,
+        CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
 
@@ -100,24 +106,21 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
         var rootPath = Path.Combine(_projectsRoot, $"{CreateDirectoryName(name)}-{projectId:N}");
         var dataLakePath = Path.Combine(rootPath, "datalake");
 
-        Directory.CreateDirectory(rootPath);
-        foreach (var family in ModelFamilies)
-        {
-            Directory.CreateDirectory(Path.Combine(dataLakePath, "raw_models", family));
-        }
-
-        foreach (var folder in DataLakeFolders)
-        {
-            Directory.CreateDirectory(Path.Combine(dataLakePath, folder));
-        }
-
         var createdAtUtc = DateTimeOffset.UtcNow;
-        var databasePath = Path.Combine(rootPath, "project.sqlite3");
-        var options = CreateDatabaseOptions(databasePath);
-
         try
         {
-            await using var database = new ProjectDbContext(options);
+            foreach (var family in ModelFamilies)
+            {
+                Directory.CreateDirectory(Path.Combine(dataLakePath, "raw_models", family));
+            }
+
+            foreach (var folder in DataLakeFolders)
+            {
+                Directory.CreateDirectory(Path.Combine(dataLakePath, folder));
+            }
+
+            await using var database = new ProjectDbContext(
+                CreateDatabaseOptions(Path.Combine(rootPath, DatabaseFileName)));
             await database.Database.EnsureCreatedAsync(cancellationToken);
             database.ProjectMetadata.Add(new ProjectMetadataEntity
             {
@@ -128,39 +131,37 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
             });
             await database.SaveChangesAsync(cancellationToken);
         }
-        catch (Exception exception) when (exception is DbUpdateException or SqliteException)
+        catch (Exception exception)
         {
-            throw new ProjectWorkspaceException(
-                $"Impossible d'initialiser la base SQLite du projet « {name} ».",
-                exception);
+            DeleteUnfinishedProject(rootPath);
+            if (exception is DbUpdateException or SqliteException)
+            {
+                throw new ProjectWorkspaceException(
+                    $"Impossible d'initialiser la base SQLite du projet « {name} ».",
+                    exception);
+            }
+
+            throw;
         }
 
         return CreateWorkspaceProject(projectId, name, rootPath, createdAtUtc);
     }
 
-    public async Task<WorkspaceProject> OpenProjectAsync(
+    public Task<WorkspaceProject> OpenProjectAsync(
         string projectPath,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(projectPath);
-        var rootPath = Path.GetFullPath(projectPath.Trim());
-        var databasePath = Path.Combine(rootPath, "project.sqlite3");
-        if (!File.Exists(databasePath))
-        {
-            throw new FileNotFoundException("Ce dossier ne contient pas de projet OmniAI Studio.", databasePath);
-        }
-
-        await using var database = new ProjectDbContext(CreateDatabaseOptions(databasePath));
-        var metadata = await database.ProjectMetadata
-            .AsNoTracking()
-            .FirstOrDefaultAsync(cancellationToken);
-        if (metadata is null ||
-            !Guid.TryParseExact(metadata.ProjectId, "N", out var projectId))
-        {
-            throw new InvalidDataException("La base SQLite ne contient pas de métadonnées de projet valides.");
-        }
-
-        return CreateWorkspaceProject(projectId, metadata.Name, rootPath, metadata.CreatedAtUtc);
+        return Task.Run(
+            () =>
+            {
+                var rootPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(projectPath.Trim()));
+                var databasePath = Path.Combine(rootPath, DatabaseFileName);
+                return File.Exists(databasePath)
+                    ? ReadProject(rootPath)
+                    : throw new FileNotFoundException("Ce dossier ne contient pas de projet OmniAI Studio.", databasePath);
+            },
+            cancellationToken);
     }
 
     public Task<IReadOnlyList<ProjectFileItem>> GetFilesAsync(
@@ -170,25 +171,22 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
     {
         ArgumentNullException.ThrowIfNull(project);
         var folder = GetDataLakeFolder(project, dataLakeFolder);
-        if (!Directory.Exists(folder))
-        {
-            return Task.FromResult<IReadOnlyList<ProjectFileItem>>([]);
-        }
-
         var searchOption = dataLakeFolder == "raw_models"
             ? SearchOption.AllDirectories
             : SearchOption.TopDirectoryOnly;
-        var files = Directory.EnumerateFiles(folder, "*", searchOption)
-            .Select(path => new FileInfo(path))
-            .Select(file => new ProjectFileItem(
-                file.Name,
-                file.FullName,
-                file.Length,
-                file.LastWriteTimeUtc))
-            .OrderBy(file => file.Name, StringComparer.OrdinalIgnoreCase)
-            .ToArray();
-        cancellationToken.ThrowIfCancellationRequested();
-        return Task.FromResult<IReadOnlyList<ProjectFileItem>>(files);
+        return Task.Run<IReadOnlyList<ProjectFileItem>>(
+            () => !Directory.Exists(folder)
+                ? []
+                : new DirectoryInfo(folder).EnumerateFiles("*", searchOption)
+                    .Where(file => dataLakeFolder != "raw_models" || !IsUnfinishedDownload(file.Name))
+                    .Select(file => new ProjectFileItem(
+                        file.Name,
+                        file.FullName,
+                        file.Length,
+                        file.LastWriteTimeUtc))
+                    .OrderBy(file => file.Name, StringComparer.OrdinalIgnoreCase)
+                    .ToArray(),
+            cancellationToken);
     }
 
     public async Task<ProjectFileItem> ImportDatasetAsync(
@@ -209,16 +207,19 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
         var destination = Path.Combine(
             destinationDirectory,
             $"{Path.GetFileNameWithoutExtension(source)}-{Guid.NewGuid():N}{Path.GetExtension(source)}");
-        await using (var input = File.OpenRead(source))
-        await using (var output = new FileStream(
-            destination,
-            FileMode.CreateNew,
-            FileAccess.Write,
-            FileShare.None,
-            bufferSize: 81920,
-            useAsync: true))
+        try
         {
-            await input.CopyToAsync(output, cancellationToken);
+            await using var input = new FileStream(
+                source, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 0, useAsync: true);
+            await using var output = new FileStream(
+                destination, FileMode.CreateNew, FileAccess.Write, FileShare.None, bufferSize: 0, useAsync: true);
+            await input.CopyToAsync(output, CopyBufferSize, cancellationToken);
+        }
+        catch
+        {
+            // An incomplete copy would look like a valid dataset.
+            File.Delete(destination);
+            throw;
         }
 
         var file = new FileInfo(destination);
@@ -227,8 +228,56 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
 
     private static DbContextOptions<ProjectDbContext> CreateDatabaseOptions(string databasePath) =>
         new DbContextOptionsBuilder<ProjectDbContext>()
-            .UseSqlite(new SqliteConnectionStringBuilder { DataSource = databasePath }.ToString())
+            .UseSqlite(new SqliteConnectionStringBuilder { DataSource = databasePath, Pooling = false }.ToString())
             .Options;
+
+    // Reading one row directly avoids building the whole Entity Framework model at startup.
+    // Without pooling, the folder can be moved or deleted while the application is running.
+    private static WorkspaceProject ReadProject(string rootPath)
+    {
+        using var connection = new SqliteConnection(new SqliteConnectionStringBuilder
+        {
+            DataSource = Path.Combine(rootPath, DatabaseFileName),
+            Mode = SqliteOpenMode.ReadOnly,
+            Pooling = false
+        }.ToString());
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT ProjectId, Name, CreatedAtUtc FROM ProjectMetadata ORDER BY Id LIMIT 1;";
+        using var reader = command.ExecuteReader();
+        if (!reader.Read()
+            || !Guid.TryParseExact(reader.GetString(0), "N", out var projectId)
+            || !DateTimeOffset.TryParse(
+                reader.GetString(2),
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeUniversal,
+                out var createdAtUtc))
+        {
+            throw new InvalidDataException("La base SQLite ne contient pas de métadonnées de projet valides.");
+        }
+
+        return CreateWorkspaceProject(projectId, reader.GetString(1), rootPath, createdAtUtc);
+    }
+
+    private static bool IsUnfinishedDownload(string fileName) =>
+        fileName.EndsWith(".partial", StringComparison.OrdinalIgnoreCase)
+        || fileName.EndsWith(".partial.origin", StringComparison.OrdinalIgnoreCase);
+
+    // The folder has just been created under a unique name, so it holds nothing from the user.
+    private static void DeleteUnfinishedProject(string rootPath)
+    {
+        try
+        {
+            if (Directory.Exists(rootPath))
+            {
+                Directory.Delete(rootPath, recursive: true);
+            }
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            // The original error matters more.
+        }
+    }
 
     private static WorkspaceProject CreateWorkspaceProject(
         Guid projectId,

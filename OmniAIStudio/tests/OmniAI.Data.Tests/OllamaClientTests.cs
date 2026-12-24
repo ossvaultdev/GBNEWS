@@ -46,6 +46,49 @@ public sealed class OllamaClientTests
             messages[1].GetProperty("images")[0].GetString());
     }
 
+    [Fact]
+    public async Task GetModelsAsync_AcceptsAnOllamaWithoutModels()
+    {
+        Assert.Empty(await CreateClient(HttpStatusCode.OK, """{"models":null}""").GetModelsAsync());
+    }
+
+    [Fact]
+    public async Task GenerateAsync_ReportsTheReasonGivenByOllama()
+    {
+        var client = CreateClient(HttpStatusCode.NotFound, """{"error":"model 'x' not found"}""");
+
+        var exception = await Assert.ThrowsAsync<HttpRequestException>(
+            () => client.GenerateAsync(new OllamaGenerationRequest("x", "Hello")));
+
+        Assert.Contains("model 'x' not found", exception.Message);
+    }
+
+    [Fact]
+    public async Task ComfyUi_ReportsWhyTheWorkflowWasRejected()
+    {
+        using var workflow = JsonDocument.Parse("{}");
+        var client = new ComfyUiClient(CreateHttpClient(
+            HttpStatusCode.BadRequest,
+            """{"error":{"type":"prompt_no_outputs","message":"Prompt has no outputs"},"node_errors":{}}"""));
+
+        var exception = await Assert.ThrowsAsync<HttpRequestException>(
+            () => client.QueuePromptAsync(new ComfyPromptRequest(workflow.RootElement.Clone())));
+
+        Assert.Contains("Prompt has no outputs", exception.Message);
+    }
+
+    private static OllamaClient CreateClient(HttpStatusCode status, string body) =>
+        new(CreateHttpClient(status, body));
+
+    private static HttpClient CreateHttpClient(HttpStatusCode status, string body) =>
+        new(new StubHttpMessageHandler(_ => Task.FromResult(new HttpResponseMessage(status)
+        {
+            Content = new StringContent(body, Encoding.UTF8, "application/json")
+        })))
+        {
+            BaseAddress = new Uri("http://localhost/")
+        };
+
     private sealed class StubHttpMessageHandler(
         Func<HttpRequestMessage, Task<HttpResponseMessage>> sendAsync)
         : HttpMessageHandler

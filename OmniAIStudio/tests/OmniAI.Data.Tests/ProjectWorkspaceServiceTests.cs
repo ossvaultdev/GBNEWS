@@ -67,6 +67,46 @@ public sealed class ProjectWorkspaceServiceTests : IDisposable
             () => service.OpenProjectAsync(_temporaryRoot));
     }
 
+    [Fact]
+    public async Task GetProjects_IgnoresAnUnreadableProject()
+    {
+        var service = new ProjectWorkspaceService(_temporaryRoot);
+        var created = await service.CreateProjectAsync(new CreateProjectRequest("Valid project"));
+        var damaged = Directory.CreateDirectory(Path.Combine(_temporaryRoot, "damaged")).FullName;
+        await File.WriteAllTextAsync(Path.Combine(damaged, "project.sqlite3"), new string('x', 5000));
+
+        var projects = await service.GetProjectsAsync();
+
+        Assert.Equal(created.Id, Assert.Single(projects).Id);
+    }
+
+    [Fact]
+    public async Task Projects_AreNotLockedAfterUse()
+    {
+        var service = new ProjectWorkspaceService(_temporaryRoot);
+        var project = await service.CreateProjectAsync(new CreateProjectRequest("Project"));
+        await service.GetProjectsAsync();
+        await service.OpenProjectAsync(project.RootPath);
+
+        Directory.Delete(project.RootPath, recursive: true);
+
+        Assert.False(Directory.Exists(project.RootPath));
+    }
+
+    [Fact]
+    public async Task GetFiles_HidesUnfinishedDownloads()
+    {
+        var service = new ProjectWorkspaceService(_temporaryRoot);
+        var project = await service.CreateProjectAsync(new CreateProjectRequest("Project"));
+        var folder = Path.Combine(project.DataLake.RawModelsPath, "llm");
+        await File.WriteAllTextAsync(Path.Combine(folder, "ready.gguf"), "model");
+        await File.WriteAllTextAsync(Path.Combine(folder, "other.gguf.partial"), "partial");
+
+        var files = await service.GetFilesAsync(project, "raw_models");
+
+        Assert.Equal("ready.gguf", Assert.Single(files).Name);
+    }
+
     public void Dispose()
     {
         SqliteConnection.ClearAllPools();

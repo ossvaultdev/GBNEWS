@@ -33,7 +33,8 @@ dotnet test OmniAIStudio.slnx
 - `src/OmniAI.Engines`: resumable HTTP downloads with SHA-256 verification,
   Ollama and ComfyUI clients, and transcription with Whisper.net.
 - `src/OmniAI.Desktop`: Avalonia interface and CommunityToolkit.Mvvm ViewModels.
-- `tests/OmniAI.Data.Tests`: tests for project creation, opening, and file import.
+- `tests/OmniAI.Data.Tests`: tests for projects, downloads, HTTP clients, and the
+  main ViewModel.
 
 ## Project data
 
@@ -59,14 +60,16 @@ New projects are created by default in
 
 ## Integrations and current limitations
 
-Ollama uses `http://localhost:11434/`, and ComfyUI uses
-`http://localhost:8188/`. Chat preserves conversation context and can send an
+Ollama uses `http://127.0.0.1:11434/`, and ComfyUI uses
+`http://127.0.0.1:8188/`. Chat preserves conversation context and can send an
 image to an Ollama vision model. Ollama can download a model from its name.
 `.gguf` and `.onnx` files can be downloaded by URL; their SHA-256 hashes can be
-verified before they are added to the datalake.
+verified before they are added to the datalake. An interrupted download resumes
+when the same URL and file name are used again. Downloads, answers, and
+transcriptions can be cancelled.
 
 The Audio tab uses Whisper.net on the CPU. It requires a Whisper GGML model and
-an audio file supported by Whisper.cpp (WAV/PCM recommended). On Windows,
+a 16 kHz WAV/PCM audio file. On Windows,
 Whisper CPU requires the Microsoft Visual C++ Redistributable x64 runtime and
 an AVX/AVX2-compatible processor. Use a NoAvx runtime on incompatible machines.
 

@@ -10,11 +10,12 @@ public sealed class OllamaClient(HttpClient httpClient) : IOllamaClient
     public async Task<IReadOnlyList<OllamaModelInfo>> GetModelsAsync(
         CancellationToken cancellationToken = default)
     {
-        var response = await httpClient.GetFromJsonAsync<OllamaTagsResponse>(
-            "api/tags",
-            cancellationToken);
+        using var response = await httpClient.GetAsync("api/tags", cancellationToken);
+        await HttpErrors.EnsureSuccessAsync(response, cancellationToken);
+        var tags = await response.Content.ReadFromJsonAsync<OllamaTagsResponse>(cancellationToken);
 
-        return response?.Models
+        // Ollama sends null when no model is installed.
+        return tags?.Models?
             .Select(model => new OllamaModelInfo(model.Name, model.Size, model.ModifiedAt))
             .ToArray()
             ?? [];
@@ -51,7 +52,7 @@ public sealed class OllamaClient(HttpClient httpClient) : IOllamaClient
                 stream = false
             },
             cancellationToken);
-        response.EnsureSuccessStatusCode();
+        await HttpErrors.EnsureSuccessAsync(response, cancellationToken);
 
         var result = await response.Content.ReadFromJsonAsync<OllamaChatResponse>(
             cancellationToken);
@@ -70,14 +71,13 @@ public sealed class OllamaClient(HttpClient httpClient) : IOllamaClient
         ArgumentException.ThrowIfNullOrWhiteSpace(modelName);
         using var response = await httpClient.PostAsJsonAsync(
             "api/pull",
-            new { name = modelName.Trim(), stream = false },
+            new { model = modelName.Trim(), stream = false },
             cancellationToken);
-        response.EnsureSuccessStatusCode();
-        await response.Content.LoadIntoBufferAsync(cancellationToken);
+        await HttpErrors.EnsureSuccessAsync(response, cancellationToken);
     }
 
     private sealed record OllamaTagsResponse(
-        [property: JsonPropertyName("models")] OllamaModelResponse[] Models);
+        [property: JsonPropertyName("models")] OllamaModelResponse[]? Models);
 
     private sealed record OllamaModelResponse(
         [property: JsonPropertyName("name")] string Name,

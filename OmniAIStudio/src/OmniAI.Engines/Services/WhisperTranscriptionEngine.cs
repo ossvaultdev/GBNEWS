@@ -28,7 +28,8 @@ public sealed class WhisperTranscriptionEngine : ISpeechTranscriptionEngine
             return await Task.Run(async () =>
             {
                 using var whisperFactory = WhisperFactory.FromPath(modelPath);
-                using var processor = whisperFactory.CreateBuilder()
+                // A cancelled transcription can only be released asynchronously.
+                await using var processor = whisperFactory.CreateBuilder()
                     .WithLanguage("auto")
                     .Build();
                 await using var audio = File.OpenRead(audioPath);

@@ -78,10 +78,8 @@ public partial class MainWindow : Window
     {
         var path = await PickFileAsync(
             "Choisir un fichier audio",
-            new FilePickerFileType("Fichiers audio")
-            {
-                Patterns = ["*.wav", "*.mp3", "*.flac", "*.ogg", "*.m4a"]
-            });
+            // Whisper.net only reads 16 kHz WAV files.
+            new FilePickerFileType("Fichiers WAV") { Patterns = ["*.wav"] });
         if (path is not null)
         {
             ViewModel.AudioFilePath = path;

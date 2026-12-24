@@ -15,7 +15,7 @@ public sealed class ComfyUiClient(HttpClient httpClient) : IComfyUiClient
             "prompt",
             new { prompt = request.Workflow },
             cancellationToken);
-        response.EnsureSuccessStatusCode();
+        await HttpErrors.EnsureSuccessAsync(response, cancellationToken);
 
         var result = await response.Content.ReadFromJsonAsync<ComfyPromptResponse>(
             cancellationToken);
