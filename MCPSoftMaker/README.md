@@ -4,12 +4,13 @@ MCPSoftMaker is a graphical program and an MCP server for Claude Code. You draw 
 program with the mouse, and Claude Code writes its source code in a real project
 on your disk.
 
-User guide with screenshots, in French: [Documents/MCPSoftMaker_Guide.pdf](Documents/MCPSoftMaker_Guide.pdf).
+User guide with screenshots: [English](Documents/MCPSoftMaker_Guide_EN.pdf),
+[French](Documents/MCPSoftMaker_Guide_FR.pdf).
 
 ## Features
 
-- **New project**: desktop application, web server or web API in C#, Python,
-  TypeScript or Java. Each framework shows its license, and paid components are
+- **New project**: desktop application, web server, web API or mobile application in
+  C#, Python, TypeScript or Java. Each framework shows its license, and paid components are
   marked. Tests, GitHub Actions, Dockerfile, license and README are optional or
   included.
 - **Local first**: the project lives in a local folder with a Git repository. An
@@ -25,7 +26,54 @@ User guide with screenshots, in French: [Documents/MCPSoftMaker_Guide.pdf](Docum
 - **FUNCTIONS**: steps linked to each other and to the objects of the project.
 - **DATA**: SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV or XML, with tables.
   SQLite and file storage can be created in the project folder.
+- **MODELS**: a wizard (Scenario, Data, Train, Evaluate, Use) that trains a small
+  text generator or a text classifier on your computer, or adds an existing Ollama
+  model (LLM or multimodal).
+- **AGENTS**: simple or recursive AI agents for your program, with Claude or Ollama.
+- **CLAUDE TOOLS**: skills, sub-agents, hooks and MCP servers for Claude Code.
 - **CLAUDE CODE**: a prompt that sends the design and your request to Claude Code.
+
+### Mobile applications
+
+| Framework | Language | Runs on |
+| --- | --- | --- |
+| Avalonia | C# | Android, iPhone and computer |
+| .NET MAUI | C# | Android and iPhone |
+| Blazor PWA | C# | The browser of any phone, without a store |
+| Kivy | Python | Android and iPhone |
+| Expo | TypeScript | Android and iPhone |
+| Android | Java | Android |
+
+The README of each project gives the commands for a phone. Android needs the Android
+SDK and Java; an iPhone needs a Mac with Xcode.
+
+### Plugs by field and ready-made screens
+
+The palettes of DESIGN and FUNCTIONS have plugs and steps for science,
+administration, finance, video and audio, games and mobile. **ADD READY-MADE
+SCREENS** draws the screens, links and functions of a whole field. They are a design:
+Claude Code then writes their code.
+
+### C# code added to the project
+
+This code needs neither MCPSoftMaker nor Windows. A program in another language calls
+it through the REST server.
+
+| Project | Content |
+| --- | --- |
+| `<Name>.Models` | The trained models and the Ollama clients, without any package |
+| `<Name>.Finance` | The functions of LM Market Pulse: prices, indicators, forecasts, news, economic series, dividends and splits |
+| `<Name>.Agents` | The AI agents, with their limits (turns, levels, agents, tokens, minutes) and approvals |
+| `<Name>.Api` | REST server for the models, the financial functions and the agents |
+
+A Claude agent uses the Claude API, which is billed separately from Claude Code:
+
+```powershell
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+
+Its default model, Claude Opus 5.6, needs 30-day data retention. If Claude declines a
+request, a fallback model may answer.
 
 ## Start
 
@@ -54,8 +102,8 @@ dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
 To use it from any folder, install it with `install.ps1 -ClaudeCode`.
 
 Claude can open the interface, create projects, add screens, controls, links, data
-sources and functions, read a design, and process the requests saved with
-**LEAVE FOR CLAUDE CODE**. The open interface shows its changes within two seconds.
+sources, functions, ready-made screens, models, agents, a REST server and Claude Code
+tools, read a design, and process the requests saved with **LEAVE FOR CLAUDE CODE**. The open interface shows its changes within two seconds.
 
 ## What Claude Code may do
 
@@ -70,8 +118,18 @@ language. Other commands are refused. Review the code before you publish it.
   in an editor.
 - The design is not read back from the source code. Changes made in the code do not
   appear in the interface.
-- The generated TypeScript and Java projects, and the PySide6 window, have not been
-  run yet. The C# projects, Tkinter, Flask and FastAPI have been built or tested.
+- The C# projects, Tkinter, Flask, FastAPI, the desktop version of Avalonia mobile, the
+  PWA and Expo have been built or tested. The Java projects, the TypeScript servers and
+  the PySide6, Electron and Kivy windows have not been run yet.
+- No application has been installed on a phone yet. The Android, iPhone and MAUI code
+  compiles, but the packages to install have not been built.
+- The agents have been tested with simulated Claude and Ollama servers, not with the
+  real services.
+- A small trained model imitates the style of your texts: it knows no facts. Multimodal
+  models are used through Ollama, not created.
+- A forecast is not financial advice.
+- The REST server answers only the local computer and has no sign-in. Add one, with
+  HTTPS, before you publish it.
 - Server databases are described in the design; Claude Code writes the connection.
 
 ## Storage and security
@@ -83,10 +141,15 @@ data source: neither is encrypted. The design is also written to
 
 ## Structure
 
-- `src/MCPSoftMaker.Core`: metadata, project files, Git, editors and Claude Code.
+- `src/MCPSoftMaker.Core`: metadata, project files, models, agents, finance, Git,
+  editors and Claude Code. `Portable` and `Templates` hold the code copied into projects.
 - `src/MCPSoftMaker`: Avalonia interface, and MCP server with `--mcp`.
-- `tests/MCPSoftMaker.Tests`: core, interface (simulated mouse) and MCP server tests.
+- `tests/MCPSoftMaker.Tests`: core, interface (simulated mouse), MCP server and
+  generated code tests.
 
 ```powershell
 dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
 ```
+
+The `GeneratedCodeTests` build real projects and take a few minutes. For the quick tests
+only, add `--filter "FullyQualifiedName!~GeneratedCode"`.
