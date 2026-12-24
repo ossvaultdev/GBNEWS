@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using Avalonia.Controls;
 using Avalonia.Layout;
@@ -31,6 +32,8 @@ public sealed record IndicatorChartMetadata(
 
 public static class ForecastChartPresenter
 {
+    private static readonly ConditionalWeakTable<object, Tuple<double, double>> BoundsCache = new();
+
     public static void Render(
         ForecastChartData data,
         PriceChartMode mode,
@@ -56,17 +59,11 @@ public static class ForecastChartPresenter
         var priceSeries = new List<ISeries>();
         if (mode == PriceChartMode.Close || !usableBars)
         {
-            var actual = data.Closes.Select(value => (double?)value)
-                .Concat(Enumerable.Repeat<double?>(null, data.Impulse.Count))
-                .ToArray();
-            priceSeries.Add(new LineSeries<double?>
-            {
-                Name = "Price / close",
-                Values = actual,
-                Stroke = new SolidColorPaint(new SKColor(23, 74, 126), 2),
-                GeometrySize = 0,
-                Fill = null
-            });
+            priceSeries.Add(CreateHistoricalLineSeries(
+                "Price / close",
+                data.Closes.Select(value => (double?)value).ToArray(),
+                new SKColor(23, 74, 126),
+                2));
         }
         else if (mode == PriceChartMode.Bars)
         {
@@ -118,10 +115,10 @@ public static class ForecastChartPresenter
         volumeChart.Series = data.Volume.Any(value => value.HasValue)
             ?
             [
-                new ColumnSeries<double?>
+                new ColumnSeries<ObservablePoint>
                 {
                     Name = "Volume",
-                    Values = data.Volume.ToArray(),
+                    Values = ChartSampling.Columns(data.Volume),
                     Fill = new SolidColorPaint(new SKColor(83, 145, 190)),
                     Stroke = null,
                     Padding = 1,
@@ -138,10 +135,10 @@ public static class ForecastChartPresenter
         volumeChangeChart.Series = data.VolumeChange.Any(value => value.HasValue)
             ?
             [
-                new ColumnSeries<double?>
+                new ColumnSeries<ObservablePoint>
                 {
                     Name = "Volume change (%)",
-                    Values = data.VolumeChange.ToArray(),
+                    Values = ChartSampling.Columns(data.VolumeChange),
                     Fill = new SolidColorPaint(new SKColor(109, 124, 145)),
                     Stroke = null,
                     Padding = 1,
@@ -264,18 +261,8 @@ public static class ForecastChartPresenter
 
     private static IReadOnlyList<double?> CalculateMovingAverage(
         IReadOnlyList<double> values,
-        int period)
-    {
-        var result = new double?[values.Count];
-        var window = Math.Min(period, values.Count);
-        for (var index = 0; index < values.Count; index++)
-        {
-            var start = Math.Max(0, index - window + 1);
-            result[index] = values.Skip(start).Take(index - start + 1).Average();
-        }
-
-        return result;
-    }
+        int period) =>
+        RollingWindow.Average(values, period).Select(value => (double?)value).ToArray();
 
     private static IReadOnlyList<double?> CalculateEma(
         IReadOnlyList<double> values,
@@ -324,15 +311,9 @@ public static class ForecastChartPresenter
 
         double?[] midpoint(int period)
         {
-            var result = new double?[count];
-            for (var index = 0; index < count; index++)
-            {
-                var start = Math.Max(0, index - period + 1);
-                result[index] = (highs.Skip(start).Take(index - start + 1).Max()
-                    + lows.Skip(start).Take(index - start + 1).Min()) / 2d;
-            }
-
-            return result;
+            var highest = RollingWindow.Max(highs, period);
+            var lowest = RollingWindow.Min(lows, period);
+            return highest.Zip(lowest, (high, low) => (double?)((high + low) / 2d)).ToArray();
         }
 
         var conversion = midpoint(conversionPeriod);
@@ -349,19 +330,27 @@ public static class ForecastChartPresenter
         return (conversion, baseLine, spanA, spanB);
     }
 
-    private static ISeries CreateHistoricalLineSeries(
+    internal static LineSeries<ObservablePoint> CreateHistoricalLineSeries(
         string name,
         IReadOnlyList<double?> values,
-        SKColor color)
+        SKColor color,
+        float strokeThickness = 1)
     {
-        return new LineSeries<double?>
+        var series = new LineSeries<ObservablePoint>
         {
             Name = name,
-            Values = values.ToArray(),
-            Stroke = new SolidColorPaint(color, 1),
+            Values = ChartSampling.Line(values),
+            Stroke = new SolidColorPaint(color, strokeThickness),
             GeometrySize = 0,
             Fill = null
         };
+        if (ChartSampling.Step(values.Count) > 1)
+        {
+            // Curves between the extremes of each bucket would overshoot them.
+            series.LineSmoothness = 0;
+        }
+
+        return series;
     }
 
     public static double UpdateCrosshair(
@@ -399,18 +388,10 @@ public static class ForecastChartPresenter
         int index)
     {
         var projected = CalculateAdjustedImpulseProjectedPrices(data.Closes[^1], data.Impulse);
-        var values = data.Closes.Concat(projected).ToList();
-        foreach (var bar in data.MarketBars)
-        {
-            if (bar.High.HasValue) values.Add(bar.High.Value);
-            if (bar.Low.HasValue) values.Add(bar.Low.Value);
-        }
-        var minimum = values.Min();
-        var maximum = values.Max();
-        var padding = (maximum - minimum) * 0.05;
-        if (padding == 0) padding = Math.Max(Math.Abs(minimum) * 0.05, 1);
-        minimum -= padding;
-        maximum += padding;
+        var (minimum, maximum) = GetBounds(data, () => data.Closes
+            .Concat(projected)
+            .Concat(data.MarketBars.Where(bar => bar.High.HasValue).Select(bar => bar.High!.Value))
+            .Concat(data.MarketBars.Where(bar => bar.Low.HasValue).Select(bar => bar.Low!.Value)));
 
         var xMaximum = data.Closes.Count + data.Impulse.Count - 1;
         var x = Math.Max(0, Math.Min(xMaximum, index));
@@ -420,26 +401,8 @@ public static class ForecastChartPresenter
                 : data.Closes[(int)x]
             : projected[(int)x - data.Closes.Count];
 
-        chart.Series = chart.Series.Select(series =>
-        {
-            if (series.Name == "Crosshair vertical")
-            {
-                return CreateLineCrosshairSeries(
-                    "Crosshair vertical",
-                    [new(x, minimum), new(x, maximum)],
-                    new SKColor(96, 108, 122, 170));
-            }
-
-            if (series.Name == "Crosshair horizontal")
-            {
-                return CreateLineCrosshairSeries(
-                    "Crosshair horizontal",
-                    [new(0, y), new(xMaximum, y)],
-                    new SKColor(96, 108, 122, 170));
-            }
-
-            return series;
-        }).ToArray();
+        MoveCrosshair(chart, "Crosshair vertical", new(x, minimum), new(x, maximum));
+        MoveCrosshair(chart, "Crosshair horizontal", new(0, y), new(xMaximum, y));
         return y;
     }
 
@@ -471,26 +434,10 @@ public static class ForecastChartPresenter
         }
 
         index = Math.Max(0, Math.Min(values.Count - 1, index));
-        var finiteValues = values.Where(value => value.HasValue && double.IsFinite(value.Value))
-            .Select(value => value!.Value)
-            .ToArray();
-        var minimum = finiteValues.Length > 0 ? finiteValues.Min() : 0;
-        var maximum = finiteValues.Length > 0 ? finiteValues.Max() : 1;
-        var padding = (maximum - minimum) * 0.05;
-        if (padding == 0)
-        {
-            padding = Math.Max(Math.Abs(minimum) * 0.05, 1);
-        }
-
-        minimum -= padding;
-        maximum += padding;
-        chart.Series = chart.Series.Select(series =>
-            series.Name == "Crosshair vertical"
-                ? CreateLineCrosshairSeries(
-                    "Crosshair vertical",
-                    [new(index, minimum), new(index, maximum)],
-                    new SKColor(96, 108, 122, 170))
-                : series).ToArray();
+        var (minimum, maximum) = GetBounds(values, () => values
+            .Where(value => value.HasValue && double.IsFinite(value.Value))
+            .Select(value => value!.Value));
+        MoveCrosshair(chart, "Crosshair vertical", new(index, minimum), new(index, maximum));
     }
 
     public static void UpdateVerticalCrosshair(
@@ -504,27 +451,58 @@ public static class ForecastChartPresenter
         }
 
         index = Math.Max(0, Math.Min(metadata.PointCount - 1, index));
-        var finiteValues = metadata.Series
-            .SelectMany(GetSeriesNumericValues)
-            .Where(double.IsFinite)
-            .ToArray();
-        var minimum = finiteValues.Length > 0 ? finiteValues.Min() : -1;
-        var maximum = finiteValues.Length > 0 ? finiteValues.Max() : 1;
+        var (minimum, maximum) = GetBounds(metadata, () => metadata.Series.SelectMany(GetSeriesNumericValues));
+        MoveCrosshair(chart, "Crosshair vertical", new(index, minimum), new(index, maximum));
+    }
+
+    // The bounds of a rendered series never change: they are computed once, not at every pointer move.
+    private static (double Minimum, double Maximum) GetBounds(object source, Func<IEnumerable<double>> getValues)
+    {
+        if (BoundsCache.TryGetValue(source, out var cached))
+        {
+            return (cached.Item1, cached.Item2);
+        }
+
+        var minimum = double.PositiveInfinity;
+        var maximum = double.NegativeInfinity;
+        foreach (var value in getValues())
+        {
+            minimum = Math.Min(minimum, value);
+            maximum = Math.Max(maximum, value);
+        }
+
+        if (minimum > maximum)
+        {
+            (minimum, maximum) = (0, 1);
+        }
+
         var padding = (maximum - minimum) * 0.05;
         if (padding == 0)
         {
             padding = Math.Max(Math.Abs(minimum) * 0.05, 1);
         }
+
         minimum -= padding;
         maximum += padding;
+        BoundsCache.AddOrUpdate(source, Tuple.Create(minimum, maximum));
+        return (minimum, maximum);
+    }
 
-        chart.Series = chart.Series.Select(series =>
-            series.Name == "Crosshair vertical"
-                ? CreateLineCrosshairSeries(
-                    "Crosshair vertical",
-                    [new(index, minimum), new(index, maximum)],
-                    new SKColor(96, 108, 122, 170))
-                : series).ToArray();
+    // Only the crosshair changes; replacing the whole series list would rebuild the entire chart.
+    private static void MoveCrosshair(CartesianChart chart, string name, ObservablePoint start, ObservablePoint end)
+    {
+        var crosshair = chart.Series
+            .OfType<LineSeries<ObservablePoint>>()
+            .FirstOrDefault(series => series.Name == name);
+        if (crosshair is null
+            || (crosshair.Values is ObservablePoint[] { Length: 2 } current
+                && current[0].X == start.X
+                && current[0].Y == start.Y))
+        {
+            return;
+        }
+
+        crosshair.Values = new[] { start, end };
     }
 
     private static IEnumerable<double> GetSeriesNumericValues(ISeries series)
@@ -537,7 +515,7 @@ public static class ForecastChartPresenter
 
         foreach (var value in values)
         {
-            if (value is double number && double.IsFinite(number))
+            if (value is ObservablePoint { Y: { } number } && double.IsFinite(number))
             {
                 yield return number;
             }
@@ -598,10 +576,9 @@ public static class ForecastChartPresenter
         Func<double, bool> matches,
         SKColor color)
     {
-        var values = Enumerable.Repeat<double?>(null, historyCount - 1).ToList();
-        values.Add(latestClose);
-        values.AddRange(Enumerable.Repeat<double?>(null, projectedPrices.Count));
-
+        // The first point is the latest close, at the end of the history.
+        var values = new double?[projectedPrices.Count + 1];
+        values[0] = latestClose;
         for (var index = 0; index < projectedPrices.Count; index++)
         {
             if (!matches(impulse[index]))
@@ -609,23 +586,22 @@ public static class ForecastChartPresenter
                 continue;
             }
 
-            if (index == 0 || !matches(impulse[index - 1]))
-            {
-                values[historyCount - 1] = latestClose;
-            }
-
             if (index > 0 && !matches(impulse[index - 1]))
             {
-                values[historyCount + index - 1] = projectedPrices[index - 1];
+                values[index] = projectedPrices[index - 1];
             }
 
-            values[historyCount + index] = projectedPrices[index];
+            values[index + 1] = projectedPrices[index];
         }
 
-        return new LineSeries<double?>
+        return new LineSeries<ObservablePoint>
         {
             Name = name,
-            Values = values,
+            Values = values
+                .Select((value, index) => value.HasValue
+                    ? new ObservablePoint(historyCount - 1 + index, value)
+                    : new ObservablePoint(null, null))
+                .ToArray(),
             Stroke = new SolidColorPaint(color, 2),
             GeometrySize = 0,
             Fill = null
@@ -634,18 +610,14 @@ public static class ForecastChartPresenter
 
     private static IReadOnlyList<ISeries> CreateCandlestickSeries(IReadOnlyList<MarketBar> bars)
     {
-        var wicks = new List<ObservablePoint>(bars.Count * 3);
-        var bullishBodies = new List<ObservablePoint>(bars.Count * 3);
-        var bearishBodies = new List<ObservablePoint>(bars.Count * 3);
+        var wicks = new List<ObservablePoint>();
+        var bullishBodies = new List<ObservablePoint>();
+        var bearishBodies = new List<ObservablePoint>();
 
-        for (var index = 0; index < bars.Count; index++)
+        foreach (var (index, open, high, low, close) in ChartSampling.Bars(bars))
         {
-            var bar = bars[index];
-            var open = bar.Open!.Value;
-            var close = bar.Close!.Value;
-
-            wicks.Add(new ObservablePoint(index, bar.High!.Value));
-            wicks.Add(new ObservablePoint(index, bar.Low!.Value));
+            wicks.Add(new ObservablePoint(index, high));
+            wicks.Add(new ObservablePoint(index, low));
             wicks.Add(new ObservablePoint(null, null));
 
             var bodies = close >= open ? bullishBodies : bearishBodies;
@@ -685,25 +657,21 @@ public static class ForecastChartPresenter
 
     private static IReadOnlyList<ISeries> CreateOhlcBarSeries(IReadOnlyList<MarketBar> bars)
     {
-        var bullishPoints = new List<ObservablePoint>(bars.Count * 9);
-        var bearishPoints = new List<ObservablePoint>(bars.Count * 9);
-        for (var index = 0; index < bars.Count; index++)
+        var bullishPoints = new List<ObservablePoint>();
+        var bearishPoints = new List<ObservablePoint>();
+        var tickWidth = 0.18 * ChartSampling.Step(bars.Count);
+        foreach (var (index, open, high, low, close) in ChartSampling.Bars(bars))
         {
-            var bar = bars[index];
-            var open = bar.Open!.Value;
-            var high = bar.High!.Value;
-            var low = bar.Low!.Value;
-            var close = bar.Close!.Value;
             var points = close >= open ? bullishPoints : bearishPoints;
 
             points.Add(new ObservablePoint(index, high));
             points.Add(new ObservablePoint(index, low));
             points.Add(new ObservablePoint(null, null));
-            points.Add(new ObservablePoint(index - 0.18, open));
+            points.Add(new ObservablePoint(index - tickWidth, open));
             points.Add(new ObservablePoint(index, open));
             points.Add(new ObservablePoint(null, null));
             points.Add(new ObservablePoint(index, close));
-            points.Add(new ObservablePoint(index + 0.18, close));
+            points.Add(new ObservablePoint(index + tickWidth, close));
             points.Add(new ObservablePoint(null, null));
         }
 
@@ -734,7 +702,9 @@ public static class ForecastChartPresenter
         {
             Labels = labels.ToArray(),
             LabelsRotation = 0,
-            TextSize = 10
+            TextSize = 10,
+            // Columns that represent several bars must be as wide as these bars.
+            UnitWidth = ChartSampling.Step(labels.Count)
         }
     ];
 

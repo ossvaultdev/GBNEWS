@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Microsoft.ML.OnnxRuntime;
 using Microsoft.ML.OnnxRuntime.Tensors;
 
@@ -90,12 +91,12 @@ public sealed class NewsSentimentAnalyzer : IDisposable
 
     private static NewsSentimentResult AnalyzeLexically(string headline)
     {
-        var text = $" {headline.ToLowerInvariant()} ";
+        var words = Regex.Split(headline.ToLowerInvariant(), @"\W+").ToHashSet(StringComparer.Ordinal);
         var positive = new[] { "gain", "gains", "rise", "rises", "rally", "beat", "surge", "record", "growth", "upgrade", "optimistic", "bullish" };
         var negative = new[] { "fall", "falls", "drop", "drops", "plunge", "miss", "loss", "losses", "decline", "downgrade", "warning", "bearish", "crash" };
 
-        var positiveHits = positive.Count(term => text.Contains($" {term} ", StringComparison.Ordinal));
-        var negativeHits = negative.Count(term => text.Contains($" {term} ", StringComparison.Ordinal));
+        var positiveHits = positive.Count(words.Contains);
+        var negativeHits = negative.Count(words.Contains);
         var score = Math.Clamp((positiveHits - negativeHits) * 3f, -10f, 10f);
         return ToResult(score, "lexical");
     }

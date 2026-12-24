@@ -5,7 +5,7 @@ namespace LMMarketPulse.MarketData;
 public enum MarketDataProvider
 {
     YahooFinance,
-    CoinGecko,
+    Crypto,
 }
 
 public sealed record MarketInstrument(
@@ -463,26 +463,26 @@ public static class MarketInstrumentCatalog
         }),
         new MarketIndex("Cryptomonnaies (top 20 par capitalisation)", new MarketInstrument[]
         {
-            new MarketInstrument("Bitcoin", "BTC", MarketDataProvider.CoinGecko, "bitcoin"),
-            new MarketInstrument("Ethereum", "ETH", MarketDataProvider.CoinGecko, "ethereum"),
-            new MarketInstrument("Tether", "USDT", MarketDataProvider.CoinGecko, "tether"),
-            new MarketInstrument("USDC", "USDC", MarketDataProvider.CoinGecko, "usd-coin"),
-            new MarketInstrument("BNB", "BNB", MarketDataProvider.CoinGecko, "binancecoin"),
-            new MarketInstrument("XRP", "XRP", MarketDataProvider.CoinGecko, "ripple"),
-            new MarketInstrument("Solana", "SOL", MarketDataProvider.CoinGecko, "solana"),
-            new MarketInstrument("Figure Heloc", "FIGR_HELOC", MarketDataProvider.CoinGecko, "figure-heloc"),
-            new MarketInstrument("TRON", "TRX", MarketDataProvider.CoinGecko, "tron"),
-            new MarketInstrument("Hyperliquid", "HYPE", MarketDataProvider.CoinGecko, "hyperliquid"),
-            new MarketInstrument("Zcash", "ZEC", MarketDataProvider.CoinGecko, "zcash"),
-            new MarketInstrument("LEO Token", "LEO", MarketDataProvider.CoinGecko, "leo-token"),
-            new MarketInstrument("USDS", "USDS", MarketDataProvider.CoinGecko, "usds"),
-            new MarketInstrument("Dogecoin", "DOGE", MarketDataProvider.CoinGecko, "dogecoin"),
-            new MarketInstrument("Monero", "XMR", MarketDataProvider.CoinGecko, "monero"),
-            new MarketInstrument("Chainlink", "LINK", MarketDataProvider.CoinGecko, "chainlink"),
-            new MarketInstrument("WhiteBIT Coin", "WBT", MarketDataProvider.CoinGecko, "whitebit"),
-            new MarketInstrument("Ethena USDe", "USDe", MarketDataProvider.CoinGecko, "ethena-usde"),
-            new MarketInstrument("Cardano", "ADA", MarketDataProvider.CoinGecko, "cardano"),
-            new MarketInstrument("Dai", "DAI", MarketDataProvider.CoinGecko, "dai"),
+            new MarketInstrument("Bitcoin", "BTC", MarketDataProvider.Crypto, "BTC-USD"),
+            new MarketInstrument("Ethereum", "ETH", MarketDataProvider.Crypto, "ETH-USD"),
+            new MarketInstrument("Tether", "USDT", MarketDataProvider.Crypto, "USDT-USD"),
+            new MarketInstrument("USDC", "USDC", MarketDataProvider.Crypto, "USDC-USD"),
+            new MarketInstrument("BNB", "BNB", MarketDataProvider.Crypto, "BNB-USD"),
+            new MarketInstrument("XRP", "XRP", MarketDataProvider.Crypto, "XRP-USD"),
+            new MarketInstrument("Solana", "SOL", MarketDataProvider.Crypto, "SOL-USD"),
+            new MarketInstrument("Figure Heloc", "FIGR_HELOC", MarketDataProvider.Crypto, "FIGRHELOC-USD"),
+            new MarketInstrument("TRON", "TRX", MarketDataProvider.Crypto, "TRX-USD"),
+            new MarketInstrument("Hyperliquid", "HYPE", MarketDataProvider.Crypto, "HYPE32196-USD"),
+            new MarketInstrument("Zcash", "ZEC", MarketDataProvider.Crypto, "ZEC-USD"),
+            new MarketInstrument("LEO Token", "LEO", MarketDataProvider.Crypto, "LEO-USD"),
+            new MarketInstrument("USDS", "USDS", MarketDataProvider.Crypto, "USDS33039-USD"),
+            new MarketInstrument("Dogecoin", "DOGE", MarketDataProvider.Crypto, "DOGE-USD"),
+            new MarketInstrument("Monero", "XMR", MarketDataProvider.Crypto, "XMR-USD"),
+            new MarketInstrument("Chainlink", "LINK", MarketDataProvider.Crypto, "LINK-USD"),
+            new MarketInstrument("WhiteBIT Coin", "WBT", MarketDataProvider.Crypto, "WBT-USD"),
+            new MarketInstrument("Ethena USDe", "USDe", MarketDataProvider.Crypto, "USDE29470-USD"),
+            new MarketInstrument("Cardano", "ADA", MarketDataProvider.Crypto, "ADA-USD"),
+            new MarketInstrument("Dai", "DAI", MarketDataProvider.Crypto, "DAI-USD"),
         }),
     };
 }

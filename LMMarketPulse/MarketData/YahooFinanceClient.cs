@@ -12,6 +12,7 @@ public sealed class YahooFinanceClient
 {
     private static readonly HttpClient HttpClient = CreateHttpClient();
     private static readonly MarketDataRepository Repository = new();
+    private static readonly DateTimeOffset EarliestStart = new(1900, 1, 1, 0, 0, 0, TimeSpan.Zero);
 
     private static HttpClient CreateHttpClient()
     {
@@ -29,6 +30,23 @@ public sealed class YahooFinanceClient
             CancellationToken cancellationToken = default)
     {
         var stored = Repository.GetCorporateActions(symbol);
+        try
+        {
+            return await DownloadCorporateActionsAsync(symbol, stored, cancellationToken);
+        }
+        catch (Exception exception) when (
+            stored.Count > 0 && MarketHistoryLoader.IsProviderFailure(exception, cancellationToken))
+        {
+            return stored;
+        }
+    }
+
+    private static async Task<IReadOnlyList<(DateTimeOffset Date, string Type, double? Amount, string Details)>>
+        DownloadCorporateActionsAsync(
+            string symbol,
+            IReadOnlyList<(DateTimeOffset Date, string Type, double? Amount, string Details)> stored,
+            CancellationToken cancellationToken)
+    {
         var uri = new Uri(
             $"https://query1.finance.yahoo.com/v8/finance/chart/{Uri.EscapeDataString(symbol)}" +
             "?range=5y&interval=1d&events=div%2Csplits");
@@ -58,13 +76,15 @@ public sealed class YahooFinanceClient
                         continue;
                     }
 
-                    dividend.Value.TryGetProperty("amount", out var amountValue);
-                    amountValue.TryGetDouble(out var amount);
+                    var amount = 0d;
+                    var hasAmount = dividend.Value.TryGetProperty("amount", out var amountValue)
+                        && amountValue.ValueKind == JsonValueKind.Number
+                        && amountValue.TryGetDouble(out amount);
                     actions.Add((
                         DateTimeOffset.FromUnixTimeSeconds(unixDate),
                         "Dividend",
-                        amountValue.ValueKind == JsonValueKind.Number ? amount : null,
-                        amountValue.ValueKind == JsonValueKind.Number
+                        hasAmount ? amount : null,
+                        hasAmount
                             ? $"{amount.ToString("0.######", CultureInfo.InvariantCulture)} per share"
                             : "Dividend"));
                 }
@@ -97,7 +117,7 @@ public sealed class YahooFinanceClient
                         null,
                         string.IsNullOrWhiteSpace(ratio)
                             ? numerator.HasValue && denominator.HasValue
-                                ? $"{numerator:0.######}:{denominator:0.######}"
+                                ? string.Create(CultureInfo.InvariantCulture, $"{numerator:0.######}:{denominator:0.######}")
                                 : "Stock split"
                             : ratio));
                 }
@@ -150,11 +170,10 @@ public sealed class YahooFinanceClient
                     dividendDate = lastDividendDateValue;
                 }
 
-                if (dividendAmount.HasValue || dividendDate.HasValue)
+                // Without a date, a new row would be saved at every call.
+                if (dividendDate.HasValue)
                 {
-                    var date = dividendDate.HasValue
-                        ? DateTimeOffset.FromUnixTimeSeconds(dividendDate.Value)
-                        : DateTimeOffset.UtcNow;
+                    var date = DateTimeOffset.FromUnixTimeSeconds(dividendDate.Value);
                     (DateTimeOffset Date, string Type, double? Amount, string Details)[] fallbackActions =
                     [
                         (
@@ -171,76 +190,28 @@ public sealed class YahooFinanceClient
                 }
             }
         }
-        catch (HttpRequestException)
+        catch (Exception exception) when (MarketHistoryLoader.IsProviderFailure(exception, cancellationToken))
         {
-        }
-        catch (JsonException)
-        {
+            // This summary is optional; the stored actions are returned below.
         }
 
         return stored;
     }
 
-    public async Task<IReadOnlyList<MarketBar>> GetDailyMarketDataAsync(
+    public Task<IReadOnlyList<MarketBar>> GetDailyMarketDataAsync(
         string symbol,
         string range,
-        CancellationToken cancellationToken = default)
-    {
-        var now = DateTimeOffset.UtcNow;
-        if (string.Equals(range, "all", StringComparison.OrdinalIgnoreCase))
-        {
-            var stored = Repository.GetBars("YahooFinance", symbol);
-            if (stored.Count == 0)
-            {
-                var downloaded = await FetchDailyMarketDataAsync(symbol, "max", cancellationToken);
-                Repository.SaveBars("YahooFinance", symbol, downloaded);
-                return Repository.GetBars("YahooFinance", symbol);
-            }
+        CancellationToken cancellationToken = default) =>
+        MarketHistoryLoader.LoadAsync(
+            Repository,
+            "YahooFinance",
+            symbol,
+            range,
+            EarliestStart,
+            (start, end, token) => FetchDailyMarketDataAsync(symbol, start, end, token),
+            cancellationToken);
 
-            var latest = stored[^1].Timestamp;
-            if ((now.Date - latest.Date) > TimeSpan.FromDays(2))
-            {
-                var downloaded = await FetchDailyMarketDataAsync(symbol, "1mo", cancellationToken);
-                Repository.SaveBars("YahooFinance", symbol, downloaded);
-            }
-
-            return Repository.GetBars("YahooFinance", symbol);
-        }
-
-        var months = range switch
-        {
-            "1mo" => 1,
-            "3mo" => 3,
-            "6mo" => 6,
-            "1y" => 12,
-            _ => throw new InvalidOperationException("La période d’historique sélectionnée n’est pas prise en charge.")
-        };
-        var start = now.AddMonths(-months);
-        var end = now;
-        foreach (var segment in Repository.GetMissingSegments("YahooFinance", symbol, start, end))
-        {
-            var downloaded = await FetchDailyMarketDataAsync(
-                symbol,
-                segment.Start,
-                segment.End,
-                cancellationToken);
-            Repository.SaveBars("YahooFinance", symbol, downloaded);
-        }
-
-        return Repository.GetBars("YahooFinance", symbol, start, end);
-    }
-
-    private async Task<IReadOnlyList<MarketBar>> FetchDailyMarketDataAsync(
-        string symbol,
-        string range,
-        CancellationToken cancellationToken)
-    {
-        var uri = new Uri(
-            $"https://query1.finance.yahoo.com/v8/finance/chart/{Uri.EscapeDataString(symbol)}" +
-            $"?range={Uri.EscapeDataString(range)}&interval=1d");
-        return await FetchDailyMarketDataAsync(uri, cancellationToken);
-    }
-
+    // Explicit dates are required: with range=max, Yahoo ignores interval=1d and returns quarterly bars.
     private async Task<IReadOnlyList<MarketBar>> FetchDailyMarketDataAsync(
         string symbol,
         DateTimeOffset start,
@@ -289,8 +260,13 @@ public sealed class YahooFinanceClient
         }
 
         var result = results[0];
-        if (!result.TryGetProperty("timestamp", out var timestamps)
-            || timestamps.ValueKind != JsonValueKind.Array
+        if (!result.TryGetProperty("timestamp", out var timestamps))
+        {
+            // No trading session in the requested period.
+            return Array.Empty<MarketBar>();
+        }
+
+        if (timestamps.ValueKind != JsonValueKind.Array
             || !result.TryGetProperty("indicators", out var indicators)
             || !indicators.TryGetProperty("quote", out var quotes)
             || quotes.ValueKind != JsonValueKind.Array
@@ -307,7 +283,6 @@ public sealed class YahooFinanceClient
         var volumes = GetOptionalArray(quote, "volume");
 
         var bars = new List<MarketBar>(timestamps.GetArrayLength());
-        var closingPriceCount = 0;
         for (var index = 0; index < timestamps.GetArrayLength(); index++)
         {
             if (!timestamps[index].TryGetInt64(out var unixTime))
@@ -316,11 +291,6 @@ public sealed class YahooFinanceClient
             }
 
             var close = ReadNullableNumber(closes, index, "close");
-            if (close.HasValue)
-            {
-                closingPriceCount++;
-            }
-
             bars.Add(new MarketBar(
                 DateTimeOffset.FromUnixTimeSeconds(unixTime),
                 ReadNullableNumber(opens, index, "open"),
@@ -330,11 +300,6 @@ public sealed class YahooFinanceClient
                 volumes.HasValue
                     ? ReadNullableNumber(volumes.Value, index, "volume")
                     : null));
-        }
-
-        if (closingPriceCount < 2)
-        {
-            throw new InvalidOperationException("Il faut au moins deux cours de clôture pour effectuer une prévision.");
         }
 
         return bars;

@@ -42,12 +42,13 @@ public static class TechnicalIndicatorForecaster
         var minimumBars = lookback + kSmoothing + dSmoothing - 2;
         ValidateCloses(closes, steps, minimumCount: minimumBars, "Stochastic");
         var bars = GetPriceBars(marketBars, minimumBars, "Stochastic");
+        var highs = RollingWindow.Max(bars.Select(bar => bar.High).ToArray(), lookback);
+        var lows = RollingWindow.Min(bars.Select(bar => bar.Low).ToArray(), lookback);
         var fastK = new double[bars.Length];
         for (var index = lookback - 1; index < bars.Length; index++)
         {
-            var window = bars.Skip(index - lookback + 1).Take(lookback).ToArray();
-            var highestHigh = window.Max(bar => bar.High);
-            var lowestLow = window.Min(bar => bar.Low);
+            var highestHigh = highs[index];
+            var lowestLow = lows[index];
             var range = highestHigh - lowestLow;
             fastK[index] = range == 0
                 ? 50
@@ -55,19 +56,8 @@ public static class TechnicalIndicatorForecaster
             EnsureFinite(fastK[index]);
         }
 
-        var slowK = new double[bars.Length];
-        var firstSlowKIndex = lookback + kSmoothing - 2;
-        for (var index = firstSlowKIndex; index < bars.Length; index++)
-        {
-            slowK[index] = Mean(fastK, index - kSmoothing + 1, kSmoothing);
-        }
-
-        var slowD = new double[bars.Length];
-        var firstSlowDIndex = firstSlowKIndex + dSmoothing - 1;
-        for (var index = firstSlowDIndex; index < bars.Length; index++)
-        {
-            slowD[index] = Mean(slowK, index - dSmoothing + 1, dSmoothing);
-        }
+        var slowK = RollingWindow.Average(fastK, kSmoothing);
+        var slowD = RollingWindow.Average(slowK, dSmoothing);
 
         var currentK = slowK[^1];
         var currentD = slowD[^1];
@@ -269,9 +259,6 @@ public static class TechnicalIndicatorForecaster
         return (window.Max(bar => bar.High) + window.Min(bar => bar.Low)) / 2;
     }
 
-    private static double Mean(IReadOnlyList<double> values, int startIndex, int count) =>
-        values.Skip(startIndex).Take(count).Average();
-
     private static DmiSnapshot CalculateDmi(
         IReadOnlyList<MarketBar> marketBars,
         int period,
@@ -431,12 +418,15 @@ public static class TechnicalIndicatorForecaster
         }
     }
 
-    private static void EnsureFinite(params double[] values)
+    private static void EnsureFinite(params ReadOnlySpan<double> values)
     {
-        if (values.Any(value => !double.IsFinite(value)))
+        foreach (var value in values)
         {
-            throw new InvalidOperationException(
-                "Le calcul de l’indicateur technique a dépassé la plage numérique prise en charge.");
+            if (!double.IsFinite(value))
+            {
+                throw new InvalidOperationException(
+                    "Le calcul de l’indicateur technique a dépassé la plage numérique prise en charge.");
+            }
         }
     }
 

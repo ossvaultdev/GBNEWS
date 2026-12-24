@@ -27,7 +27,7 @@ commands.
 
 LM Market Pulse est une application Avalonia d’analyse et de prévision de
 séries temporelles. Elle prend en charge la saisie manuelle, l’import de cours
-Yahoo Finance et de cryptomonnaies CoinGecko, plusieurs horizons historiques,
+Yahoo Finance et de cryptomonnaies, plusieurs horizons historiques,
 ainsi que les vues cours, OHLC, volumes et graphiques.
 
 Les fonctionnalités actuelles comprennent :

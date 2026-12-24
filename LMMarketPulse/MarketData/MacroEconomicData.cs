@@ -16,7 +16,12 @@ public sealed record MacroEconomicSeries(
     string Code,
     string Provider,
     string Category,
-    string Unit);
+    string Unit)
+{
+    // The official sources publish the same series as FRED, with the same codes, dates and units:
+    // the history already saved under the FRED name stays valid.
+    public string StorageProvider => Provider == "YahooFinance" ? Provider : "FRED";
+}
 
 public sealed record MacroEconomicObservation(DateTimeOffset Timestamp, double Value);
 
@@ -26,32 +31,32 @@ public sealed class MacroEconomicClient
 
     public static IReadOnlyList<MacroEconomicSeries> Catalog { get; } =
     [
-        new("US GDP", "GDP", "FRED", "Growth", "USD billions"),
-        new("US Consumer Price Index", "CPIAUCSL", "FRED", "Inflation", "Index"),
-        new("US Core CPI", "CPILFESL", "FRED", "Inflation", "Index"),
-        new("US PCE Price Index", "PCEPI", "FRED", "Inflation", "Index"),
-        new("US 10-Year Breakeven Inflation Rate", "T10YIE", "FRED", "Inflation", "Percent"),
-        new("US 5-Year Breakeven Inflation Rate", "T5YIE", "FRED", "Inflation", "Percent"),
-        new("US Unemployment Rate", "UNRATE", "FRED", "Labor", "Percent"),
-        new("US Nonfarm Payrolls", "PAYEMS", "FRED", "Labor", "Thousands of persons"),
-        new("US Labor Force Participation Rate", "CIVPART", "FRED", "Labor", "Percent"),
+        new("US GDP", "GDP", "BEA", "Growth", "USD billions"),
+        new("US Consumer Price Index", "CPIAUCSL", "BLS", "Inflation", "Index"),
+        new("US Core CPI", "CPILFESL", "BLS", "Inflation", "Index"),
+        new("US PCE Price Index", "PCEPI", "BEA", "Inflation", "Index"),
+        new("US 10-Year Breakeven Inflation Rate", "T10YIE", "Federal Reserve", "Inflation", "Percent"),
+        new("US 5-Year Breakeven Inflation Rate", "T5YIE", "Federal Reserve", "Inflation", "Percent"),
+        new("US Unemployment Rate", "UNRATE", "BLS", "Labor", "Percent"),
+        new("US Nonfarm Payrolls", "PAYEMS", "BLS", "Labor", "Thousands of persons"),
+        new("US Labor Force Participation Rate", "CIVPART", "BLS", "Labor", "Percent"),
         new("US Initial Jobless Claims", "ICSA", "FRED", "Labor", "Persons"),
-        new("US Employment-Population Ratio", "EMRATIO", "FRED", "Labor", "Percent"),
-        new("Federal Funds Effective Rate", "DFF", "FRED", "Monetary Policy", "Percent"),
-        new("Federal Funds Target Range - Upper Limit", "DFEDTARU", "FRED", "Monetary Policy", "Percent"),
-        new("Federal Reserve Balance Sheet", "WALCL", "FRED", "Monetary Policy", "USD millions"),
-        new("US 3-Month Treasury Yield", "DGS3MO", "FRED", "Interest Rate", "Percent"),
-        new("US 2-Year Treasury Yield", "DGS2", "FRED", "Interest Rate", "Percent"),
-        new("US 10-Year Treasury Yield", "DGS10", "FRED", "Interest Rate", "Percent"),
-        new("US 10-Year minus 2-Year Treasury Spread", "T10Y2Y", "FRED", "Interest Rate", "Percent"),
-        new("US Industrial Production", "INDPRO", "FRED", "Production", "Index"),
-        new("US Manufacturing Industrial Production", "IPMAN", "FRED", "Production", "Index"),
-        new("US Housing Starts", "HOUST", "FRED", "Production", "Thousands of units"),
-        new("US Trade Balance", "BOPGSTB", "FRED", "External Sector", "USD millions"),
-        new("US Real Net Exports", "NETEXP", "FRED", "External Sector", "Billions of chained 2017 USD"),
-        new("US Goods Exports", "EXPGSC1", "FRED", "External Sector", "Billions of chained 2017 USD"),
-        new("US Goods Imports", "IMPGSC1", "FRED", "External Sector", "Billions of chained 2017 USD"),
-        new("US Trade Weighted U.S. Dollar Index", "DTWEXBGS", "FRED", "External Sector", "Index"),
+        new("US Employment-Population Ratio", "EMRATIO", "BLS", "Labor", "Percent"),
+        new("Federal Funds Effective Rate", "DFF", "Federal Reserve", "Monetary Policy", "Percent"),
+        new("Federal Funds Target Range - Upper Limit", "DFEDTARU", "New York Fed", "Monetary Policy", "Percent"),
+        new("Federal Reserve Balance Sheet", "WALCL", "Federal Reserve", "Monetary Policy", "USD millions"),
+        new("US 3-Month Treasury Yield", "DGS3MO", "Federal Reserve", "Interest Rate", "Percent"),
+        new("US 2-Year Treasury Yield", "DGS2", "Federal Reserve", "Interest Rate", "Percent"),
+        new("US 10-Year Treasury Yield", "DGS10", "Federal Reserve", "Interest Rate", "Percent"),
+        new("US 10-Year minus 2-Year Treasury Spread", "T10Y2Y", "Federal Reserve", "Interest Rate", "Percent"),
+        new("US Industrial Production", "INDPRO", "Federal Reserve", "Production", "Index"),
+        new("US Manufacturing Industrial Production", "IPMAN", "Federal Reserve", "Production", "Index"),
+        new("US Housing Starts", "HOUST", "Census", "Production", "Thousands of units"),
+        new("US Trade Balance", "BOPGSTB", "Census", "External Sector", "USD millions"),
+        new("US Net Exports", "NETEXP", "BEA", "External Sector", "USD billions"),
+        new("US Real Exports (Goods and Services)", "EXPGSC1", "BEA", "External Sector", "Billions of chained 2017 USD"),
+        new("US Real Imports (Goods and Services)", "IMPGSC1", "BEA", "External Sector", "Billions of chained 2017 USD"),
+        new("US Trade Weighted U.S. Dollar Index", "DTWEXBGS", "Federal Reserve", "External Sector", "Index"),
         new("S&P 500", "^GSPC", "YahooFinance", "Equity market", "Index"),
         new("US Dollar Index", "DX-Y.NYB", "YahooFinance", "Currency", "Index"),
         new("Crude Oil (WTI)", "CL=F", "YahooFinance", "Commodity", "USD/barrel"),
@@ -78,9 +83,34 @@ public sealed class MacroEconomicClient
         MacroEconomicSeries series,
         CancellationToken cancellationToken = default)
     {
-        return series.Provider == "FRED"
-            ? await DownloadFredAsync(series.Code, cancellationToken)
-            : await DownloadYahooAsync(series.Code, cancellationToken);
+        if (series.Provider == "YahooFinance")
+        {
+            return await DownloadYahooAsync(series.Code, cancellationToken);
+        }
+
+        if (!OfficialMacroSources.Supports(series.Code))
+        {
+            return await DownloadFredAsync(series.Code, cancellationToken);
+        }
+
+        try
+        {
+            return await OfficialMacroSources.DownloadAsync(series.Code, cancellationToken);
+        }
+        catch (Exception officialFailure) when (!cancellationToken.IsCancellationRequested)
+        {
+            // FRED is only the backup.
+            try
+            {
+                return await DownloadFredAsync(series.Code, cancellationToken);
+            }
+            catch (Exception fredFailure) when (!cancellationToken.IsCancellationRequested)
+            {
+                throw new InvalidOperationException(
+                    $"{series.Provider}: {officialFailure.Message} FRED: {fredFailure.Message}",
+                    officialFailure);
+            }
+        }
     }
 
     private static async Task<IReadOnlyList<MacroEconomicObservation>> DownloadFredAsync(
@@ -89,7 +119,6 @@ public sealed class MacroEconomicClient
     {
         var uri = new Uri(
             $"https://fred.stlouisfed.org/graph/fredgraph.csv?id={Uri.EscapeDataString(code)}");
-        HttpResponseMessage? response = null;
         string? csv = null;
 
         if (OperatingSystem.IsWindows())
@@ -106,7 +135,7 @@ public sealed class MacroEconomicClient
                     using var request = new HttpRequestMessage(HttpMethod.Get, uri);
                     request.Version = new Version(1, 1);
                     request.VersionPolicy = HttpVersionPolicy.RequestVersionExact;
-                    response = await HttpClient.SendAsync(request, cancellationToken);
+                    using var response = await HttpClient.SendAsync(request, cancellationToken);
                     if (response.IsSuccessStatusCode)
                     {
                         csv = await response.Content.ReadAsStringAsync(cancellationToken);
@@ -172,14 +201,12 @@ public sealed class MacroEconomicClient
         {
             FileName = executable,
             RedirectStandardOutput = true,
-            RedirectStandardError = true,
             UseShellExecute = false,
             CreateNoWindow = true
         };
         startInfo.ArgumentList.Add("--fail");
         startInfo.ArgumentList.Add("--location");
         startInfo.ArgumentList.Add("--silent");
-        startInfo.ArgumentList.Add("--show-error");
         startInfo.ArgumentList.Add("--max-time");
         startInfo.ArgumentList.Add("45");
         startInfo.ArgumentList.Add(uri.AbsoluteUri);

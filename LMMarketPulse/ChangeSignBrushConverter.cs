@@ -17,10 +17,9 @@ public sealed class ChangeSignBrushConverter : IValueConverter
         var numericText = text
             .Replace("%", string.Empty)
             .Replace("\u00a0", string.Empty)
-            .Trim()
-            .Replace(',', '.');
+            .Trim();
 
-        if (!double.TryParse(numericText, NumberStyles.Float, CultureInfo.InvariantCulture, out var change))
+        if (!double.TryParse(numericText, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out var change))
         {
             return Brushes.Gray;
         }

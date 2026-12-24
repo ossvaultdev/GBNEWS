@@ -147,11 +147,14 @@ public static class AdditionalForecastModels
         }
     }
 
-    private static void EnsureFinite(params double[] values)
+    private static void EnsureFinite(params ReadOnlySpan<double> values)
     {
-        if (values.Any(value => !double.IsFinite(value)))
+        foreach (var value in values)
         {
-            throw new InvalidOperationException("Le calcul du modèle a dépassé la plage numérique prise en charge.");
+            if (!double.IsFinite(value))
+            {
+                throw new InvalidOperationException("Le calcul du modèle a dépassé la plage numérique prise en charge.");
+            }
         }
     }
 }
