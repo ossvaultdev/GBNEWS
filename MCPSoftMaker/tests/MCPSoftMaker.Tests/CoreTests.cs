@@ -28,6 +28,31 @@ public class CoreTests
     }
 
     [Fact]
+    public async Task Maui_exists_for_computers_and_for_phones()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var desktop = (await workspace.CreateAsync("Desk", Catalog.MauiDesktop)).Folder;
+        var phone = (await workspace.CreateAsync("Phone", "maui", ProjectType.Mobile)).Folder;
+
+        var (computer, mobile) = (File.ReadAllText(Path.Combine(desktop, "src/Desk/Desk.csproj")), File.ReadAllText(Path.Combine(phone, "src/Phone/Phone.csproj")));
+        Assert.Contains("-windows10.0", computer);
+        Assert.Contains("-maccatalyst", computer);
+        Assert.DoesNotContain("android", computer);
+        Assert.Contains("-android", mobile);
+        Assert.DoesNotContain("windows", mobile);
+        Assert.Equal(["MacCatalyst", "Windows"], Directory.GetDirectories(Path.Combine(desktop, "src/Desk/Platforms")).Select(Path.GetFileName).Order());
+        Assert.Equal(["Android", "iOS"], Directory.GetDirectories(Path.Combine(phone, "src/Phone/Platforms")).Select(Path.GetFileName).Order());
+        foreach (var file in new[] { desktop, phone }.SelectMany(f => Directory.GetFiles(Path.Combine(f, "src"), "*.*", SearchOption.AllDirectories))
+                     .Where(f => Path.GetExtension(f) is ".csproj" or ".xaml" or ".xml" or ".manifest" or ".svg"))
+        {
+            System.Xml.Linq.XDocument.Load(file);
+        }
+        Assert.DoesNotContain("LSRequiresIPhoneOS", File.ReadAllText(Path.Combine(desktop, "src/Desk/Platforms/MacCatalyst/Info.plist")));
+        Assert.Contains("maui-windows", File.ReadAllText(Path.Combine(desktop, ".github/workflows/build.yml")));
+        Assert.Contains("windows-latest", File.ReadAllText(Path.Combine(desktop, ".github/workflows/build.yml")));
+    }
+
+    [Fact]
     public async Task An_existing_folder_is_never_overwritten()
     {
         using var workspace = new TemporaryWorkspace();
