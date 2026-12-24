@@ -5,7 +5,7 @@ This repository contains four independent .NET 11 applications:
 | Project | Type | Purpose | Documentation |
 | --- | --- | --- | --- |
 | **DPRMS** | Web (ASP.NET Core Razor Pages) | Acquire data from APIs, transform it, and export it | [DPRMS/README.md](./DPRMS/README.md) |
-| **LM Market Pulse** | Desktop (Avalonia) | Analyze and forecast market series, with news and macroeconomic data | [LMMarketPulse/README.md](./LMMarketPulse/README.md) (in French) |
+| **LM Market Pulse** | Desktop (Avalonia) | Analyze and forecast market series, with news and macroeconomic data | [LMMarketPulse/README.md](./LMMarketPulse/README.md) |
 | **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects and use local models | [OmniAIStudio/README.md](./OmniAIStudio/README.md) |
 | **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with the mouse and have Claude Code write them | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
 
@@ -89,20 +89,74 @@ dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
 
 ## MCPSoftMaker
 
-MCPSoftMaker is an Avalonia application and an MCP server for Claude Code:
+MCPSoftMaker is a desktop application (Avalonia) and an MCP server for Claude Code. You
+draw a program with the mouse, and Claude Code writes its source code in a real project
+on your disk.
 
-- creates desktop, web, web API and mobile projects in C#, Python, TypeScript or Java,
-  locally and optionally in a GitHub repository;
-- draws screens, links, functions and data sources by drag and drop, with plugs and
-  ready-made screens for science, administration, finance, video and audio, and games;
-- adds small language models, AI agents, financial functions and a REST server, as
-  portable C# code;
-- adds skills, sub-agents, hooks and MCP servers for Claude Code;
-- sends the design to Claude Code, which writes the program.
+### How it works
+
+1. **Create** a project: choose the language, the type of program and the framework.
+   MCPSoftMaker writes a small program that already starts, with a Git repository.
+2. **Draw** the screens, the links between them, the functions and the data.
+3. **Ask** Claude Code to write the program, from the interface or from a Claude Code
+   session. It reads the design in `.softmaker/DESIGN.md`.
+4. **Open** the project in Visual Studio Code, Cursor, Visual Studio or Rider, and
+   synchronize it with GitHub if you want.
+
+### Languages and frameworks
+
+| | C# | Python | TypeScript / JavaScript | Java |
+| --- | --- | --- | --- | --- |
+| **Desktop** | Avalonia, .NET MAUI, WPF, Windows Forms | Tkinter, PySide6 | Electron | Swing |
+| **Web site** | Blazor, Razor Pages, MVC | Django, Flask with Jinja2, FastAPI with Jinja2 | React (TSX or JSX), Express with EJS | Spring Boot with Thymeleaf |
+| **Web API** | Minimal API, Controllers | FastAPI | Express | Spring Boot REST |
+| **Mobile** | Avalonia, .NET MAUI, Blazor PWA | Kivy | Expo (React Native) | Android views |
+
+Each framework and component shows its license, and paid components are marked. Tests,
+GitHub Actions and a Dockerfile (for web projects) can be added at creation.
+
+### Main features
+
+| Page | What it does |
+| --- | --- |
+| **DESIGN** | Places controls or API endpoints on a screen by drag and drop, and links them |
+| **LINKS** | Shows the map of the windows, dialogs, pages or resources |
+| **FUNCTIONS** | Describes what the program does, as steps linked to each other |
+| **DATA** | Describes SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV or XML data |
+| **MODELS** | Trains a small text generator or a text classifier on your computer, or adds an Ollama model |
+| **AGENTS** | Adds simple or recursive AI agents, with Claude or Ollama, limits and approvals |
+| **CLAUDE TOOLS** | Creates skills, sub-agents, hooks and MCP servers for Claude Code |
+| **CLAUDE CODE** | Sends the design and your request to Claude Code |
+
+Ready-made screens and plugs exist for science, administration, finance, video and audio
+editing, and video games. The financial functions of LM Market Pulse and a REST server
+can be added to a project as C# code.
+
+### Start
+
+You need the .NET 11 SDK, Git, and Claude Code signed in to your account. Each framework
+also needs its own tools, such as Python, Node.js or Java.
 
 ```powershell
 dotnet run --project MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj
 ```
 
-User guide: [English](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_EN.pdf),
-[French](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_FR.pdf).
+To install it with an icon on the desktop:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+
+To use it from Claude Code in this repository, build the server once, restart Claude Code,
+approve the `softmaker` server, then type `/softmaker`:
+
+```powershell
+dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
+```
+
+### Documentation
+
+- [MCPSoftMaker/README.md](./MCPSoftMaker/README.md): all the features, the limits and
+  the structure of the code.
+- User guide with screenshots: [English](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_EN.pdf),
+  [French](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_FR.pdf).

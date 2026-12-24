@@ -10,9 +10,9 @@ User guide with screenshots: [English](Documents/MCPSoftMaker_Guide_EN.pdf),
 ## Features
 
 - **New project**: desktop application, web server, web API or mobile application in
-  C#, Python, TypeScript or Java. Each framework shows its license, and paid components are
-  marked. Tests, GitHub Actions, Dockerfile, license and README are optional or
-  included.
+  C#, Python, TypeScript, JavaScript or Java. Each framework shows its license, and
+  paid components are marked. Tests, GitHub Actions, Dockerfile, license and README are
+  optional or included.
 - **Local first**: the project lives in a local folder with a Git repository. An
   existing GitHub repository can be connected and synchronized.
 - **Editor**: finds Visual Studio Code, Cursor, Visual Studio and Rider, and
@@ -44,6 +44,20 @@ User guide with screenshots: [English](Documents/MCPSoftMaker_Guide_EN.pdf),
 
 A .NET MAUI project needs one more installation, which asks for administrator rights:
 `dotnet workload install maui-windows`.
+
+### Web sites and web APIs
+
+| Language | Web site | Web API |
+| --- | --- | --- |
+| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers |
+| Python | Django, Flask with Jinja2, FastAPI with Jinja2 | FastAPI |
+| TypeScript or JavaScript | React (TSX or JSX), Express with EJS | Express |
+| Java | Spring Boot with Thymeleaf | Spring Boot REST |
+
+- **Django** comes with its administration site and SQLite. On a real server, set
+  `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` and, behind HTTPS, `DJANGO_TRUSTED_ORIGINS`.
+- **React** uses Vite. The pages run in the browser: their data comes from a web API.
+  The Dockerfile serves them with nginx.
 
 ### Mobile applications
 
@@ -130,9 +144,10 @@ language. Other commands are refused. Review the code before you publish it.
   in an editor.
 - The design is not read back from the source code. Changes made in the code do not
   appear in the interface.
-- The C# projects, Tkinter, Flask, FastAPI, the desktop version of Avalonia mobile, the
-  PWA and Expo have been built or tested. The Java projects, the TypeScript servers and
-  the PySide6, Electron and Kivy windows have not been run yet.
+- The C#, Django, Flask, FastAPI, React, Express, Swing and Spring Boot projects, Tkinter,
+  the desktop version of Avalonia mobile, the PWA and Expo have been built or tested. The
+  PySide6, Electron and Kivy windows and the Android Java project have not been run yet.
+- The Dockerfiles and the GitHub Actions workflows have not been run yet.
 - No application has been installed on a phone yet. The Android, iPhone and mobile MAUI
   code compiles, but the packages to install have not been built.
 - .NET MAUI for computers has been built and started on Windows, not on a Mac.
