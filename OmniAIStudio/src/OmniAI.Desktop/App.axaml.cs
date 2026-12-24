@@ -29,13 +29,15 @@ public partial class App : Application
             var services = new ServiceCollection();
             services.AddSingleton<IProjectWorkspaceService, ProjectWorkspaceService>();
             services.AddHttpClient<IModelDownloader, HttpModelDownloader>();
+            // Both servers listen on IPv4 only by default. "localhost" tries IPv6 first,
+            // which costs two seconds for every new connection on Windows.
             services.AddHttpClient<IOllamaClient, OllamaClient>(client =>
             {
-                client.BaseAddress = new Uri("http://localhost:11434/");
+                client.BaseAddress = new Uri("http://127.0.0.1:11434/");
                 client.Timeout = Timeout.InfiniteTimeSpan;
             });
             services.AddHttpClient<IComfyUiClient, ComfyUiClient>(client =>
-                client.BaseAddress = new Uri("http://localhost:8188/"));
+                client.BaseAddress = new Uri("http://127.0.0.1:8188/"));
             services.AddSingleton<ISpeechTranscriptionEngine, WhisperTranscriptionEngine>();
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<MainWindow>();

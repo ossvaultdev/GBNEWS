@@ -1,15 +1,15 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using OmniAI.Core.Domain;
 using OmniAI.Core.DTOs;
-using OmniAI.Core.Exceptions;
 using OmniAI.Core.Interfaces;
 
 namespace OmniAI.Desktop.ViewModels;
@@ -25,6 +25,8 @@ public partial class MainViewModel : ViewModelBase
         "embeddings",
         "other"
     ];
+
+    private const string OllamaFailure = "Ollama ne répond pas correctement. Vérifiez qu'il est lancé sur localhost:11434";
 
     private readonly IProjectWorkspaceService _workspaceService;
     private readonly IOllamaClient _ollamaClient;
@@ -141,6 +143,13 @@ public partial class MainViewModel : ViewModelBase
     {
         ProjectPath = value?.RootPath ?? string.Empty;
         OnPropertyChanged(nameof(HasSelectedProject));
+        // The lists must never show the files of the previous project.
+        ModelFiles.Clear();
+        DatasetFiles.Clear();
+        if (value is not null)
+        {
+            _ = RunAsync("Impossible de lire les fichiers du projet", RefreshProjectFilesAsync);
+        }
     }
 
     partial void OnTranscriptionResultChanged(string? value) =>
@@ -153,421 +162,369 @@ public partial class MainViewModel : ViewModelBase
         !IsCreatingProject && !string.IsNullOrWhiteSpace(ProjectName);
 
     [RelayCommand]
-    private async Task LoadProjectsAsync()
+    private Task LoadProjectsAsync() => RunAsync("Impossible de lire la liste des projets", async () =>
     {
-        try
+        var unreadable = new List<string>();
+        var projects = await _workspaceService.GetProjectsAsync(unreadable);
+
+        // Emptying the list resets the selection of the ComboBox, so the active project is restored afterwards.
+        var active = SelectedProject;
+        var listed = projects.FirstOrDefault(project => IsSameFolder(project, active));
+        Projects.Clear();
+        foreach (var project in projects)
         {
-            Projects.Clear();
-            foreach (var project in await _workspaceService.GetProjectsAsync())
+            Projects.Add(project);
+        }
+
+        if (active is not null)
+        {
+            if (listed is null)
             {
-                Projects.Add(project);
+                // Opened from another folder.
+                Projects.Add(active);
             }
 
-            StatusMessage = Projects.Count == 0
-                ? "Aucun projet enregistré. Créez-en un ou ouvrez un dossier existant."
-                : $"{Projects.Count} projet(s) trouvé(s).";
-            ErrorMessage = null;
+            SelectedProject = listed ?? active;
         }
-        catch (IOException exception)
+
+        StatusMessage = Projects.Count == 0
+            ? "Aucun projet enregistré. Créez-en un ou ouvrez un dossier existant."
+            : $"{Projects.Count} projet(s) trouvé(s).";
+        if (unreadable.Count > 0)
         {
-            ErrorMessage = $"Impossible de lire la liste des projets : {exception.Message}";
+            ErrorMessage = $"Projet(s) illisible(s) : {string.Join(", ", unreadable)}";
         }
-        catch (UnauthorizedAccessException exception)
-        {
-            ErrorMessage = $"Accès à la liste des projets refusé : {exception.Message}";
-        }
-        catch (Microsoft.Data.Sqlite.SqliteException exception)
-        {
-            ErrorMessage = $"Une base de projet est illisible : {exception.Message}";
-        }
-    }
+    });
 
     [RelayCommand]
-    private async Task OpenSelectedProjectAsync()
-    {
-        if (SelectedProject is null)
-        {
-            ErrorMessage = "Sélectionnez un projet dans la liste.";
-            return;
-        }
-
-        await OpenProjectAtPathAsync(SelectedProject.RootPath);
-    }
+    private Task OpenSelectedProjectAsync() => SelectedProject is null
+        ? ShowErrorAsync("Sélectionnez un projet dans la liste.")
+        : OpenProjectAtPathAsync(SelectedProject.RootPath);
 
     [RelayCommand]
-    private async Task OpenProjectFromPathAsync()
+    private Task OpenProjectFromPathAsync() => string.IsNullOrWhiteSpace(ProjectPath)
+        ? ShowErrorAsync("Indiquez le chemin du dossier du projet.")
+        : OpenProjectAtPathAsync(CleanPath(ProjectPath));
+
+    private Task OpenProjectAtPathAsync(string path) => RunAsync("Impossible d'ouvrir le projet", async () =>
     {
-        if (string.IsNullOrWhiteSpace(ProjectPath))
+        var opened = await _workspaceService.OpenProjectAsync(path);
+        var project = Projects.FirstOrDefault(item => IsSameFolder(item, opened));
+        if (project is null)
         {
-            ErrorMessage = "Indiquez le chemin du dossier du projet.";
-            return;
+            // The ComboBox rejects a selection that is not in its list.
+            project = opened;
+            Projects.Insert(0, project);
         }
 
-        await OpenProjectAtPathAsync(ProjectPath);
-    }
-
-    private async Task OpenProjectAtPathAsync(string path)
-    {
-        try
-        {
-            SelectedProject = await _workspaceService.OpenProjectAsync(path);
-            await RefreshProjectFilesAsync();
-            StatusMessage = $"Projet « {SelectedProject.Name} » ouvert.";
-            ErrorMessage = null;
-        }
-        catch (IOException exception)
-        {
-            ErrorMessage = $"Impossible d'ouvrir le projet : {exception.Message}";
-        }
-        catch (UnauthorizedAccessException exception)
-        {
-            ErrorMessage = $"Accès au projet refusé : {exception.Message}";
-        }
-        catch (Microsoft.Data.Sqlite.SqliteException exception)
-        {
-            ErrorMessage = $"La base SQLite du projet est illisible : {exception.Message}";
-        }
-        catch (ArgumentException exception)
-        {
-            ErrorMessage = exception.Message;
-        }
-    }
+        SelectedProject = project;
+        await RefreshProjectFilesAsync();
+        StatusMessage = $"Projet « {project.Name} » ouvert.";
+    });
 
     [RelayCommand(CanExecute = nameof(CanCreateProject))]
     private async Task CreateProjectAsync()
     {
         IsCreatingProject = true;
-        ErrorMessage = null;
-        StatusMessage = null;
-
-        try
+        await RunAsync("Impossible de créer le projet", async () =>
         {
             var project = await _workspaceService.CreateProjectAsync(
                 new CreateProjectRequest(ProjectName));
             Projects.Insert(0, project);
             SelectedProject = project;
             ProjectName = string.Empty;
-            await RefreshProjectFilesAsync();
             StatusMessage = $"Projet « {project.Name} » créé et ouvert.";
-        }
-        catch (ArgumentException exception)
-        {
-            ErrorMessage = exception.Message;
-        }
-        catch (ProjectWorkspaceException exception)
-        {
-            ErrorMessage = exception.Message;
-        }
-        catch (IOException exception)
-        {
-            ErrorMessage = $"Impossible de créer le dossier du projet : {exception.Message}";
-        }
-        catch (UnauthorizedAccessException exception)
-        {
-            ErrorMessage = $"Accès au dossier de projets refusé : {exception.Message}";
-        }
-        finally
-        {
-            IsCreatingProject = false;
-        }
+        });
+        IsCreatingProject = false;
     }
 
     [RelayCommand]
-    private async Task RefreshOllamaModelsAsync()
+    private Task RefreshOllamaModelsAsync() => RunAsync(OllamaFailure, LoadOllamaModelsAsync);
+
+    private async Task LoadOllamaModelsAsync()
     {
-        try
+        var models = await _ollamaClient.GetModelsAsync();
+        var selectedModelName = SelectedModel?.Name;
+        OllamaModels.Clear();
+        foreach (var model in models)
         {
-            var selectedModelName = SelectedModel?.Name;
-            OllamaModels.Clear();
-            foreach (var model in await _ollamaClient.GetModelsAsync())
-            {
-                OllamaModels.Add(model);
-            }
+            OllamaModels.Add(model);
+        }
 
-            SelectedModel = OllamaModels.FirstOrDefault(model => model.Name == selectedModelName)
-                ?? OllamaModels.FirstOrDefault();
-            StatusMessage = $"{OllamaModels.Count} modèle(s) Ollama disponible(s).";
-            ErrorMessage = null;
-        }
-        catch (HttpRequestException exception)
-        {
-            ErrorMessage = $"Ollama ne répond pas. Vérifiez qu'il est lancé sur localhost:11434. {exception.Message}";
-        }
-        catch (IOException exception)
-        {
-            ErrorMessage = $"Impossible de lire les modèles Ollama : {exception.Message}";
-        }
+        SelectedModel = OllamaModels.FirstOrDefault(model => model.Name == selectedModelName)
+            ?? OllamaModels.FirstOrDefault();
+        StatusMessage = $"{OllamaModels.Count} modèle(s) Ollama disponible(s).";
     }
 
-    [RelayCommand]
-    private async Task PullOllamaModelAsync()
+    [RelayCommand(IncludeCancelCommand = true)]
+    private Task PullOllamaModelAsync(CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(ModelToPull))
         {
-            ErrorMessage = "Saisissez le nom d'un modèle Ollama, par exemple llama3.2.";
-            return;
+            return ShowErrorAsync("Saisissez le nom d'un modèle Ollama, par exemple llama3.2.");
         }
 
-        try
+        return RunAsync("Ollama n'a pas pu télécharger le modèle", async () =>
         {
-            StatusMessage = $"Téléchargement de « {ModelToPull} » par Ollama…";
-            ErrorMessage = null;
-            await _ollamaClient.PullModelAsync(ModelToPull);
+            var modelName = ModelToPull.Trim();
+            StatusMessage = $"Téléchargement de « {modelName} » par Ollama…";
+            await _ollamaClient.PullModelAsync(modelName, cancellationToken);
             ModelToPull = string.Empty;
-            await RefreshOllamaModelsAsync();
-            if (!HasError)
-            {
-                StatusMessage = "Téléchargement Ollama terminé.";
-            }
-        }
-        catch (HttpRequestException exception)
-        {
-            ErrorMessage = $"Ollama n'a pas pu télécharger le modèle : {exception.Message}";
-        }
-        catch (IOException exception)
-        {
-            ErrorMessage = $"Erreur pendant le téléchargement Ollama : {exception.Message}";
-        }
+            await LoadOllamaModelsAsync();
+            StatusMessage = "Téléchargement Ollama terminé.";
+        }, cancellationToken);
     }
 
-    [RelayCommand]
-    private async Task DownloadModelAsync()
+    [RelayCommand(IncludeCancelCommand = true)]
+    private Task DownloadModelAsync(CancellationToken cancellationToken)
     {
         if (SelectedProject is null)
         {
-            ErrorMessage = "Ouvrez d'abord un projet pour choisir l'emplacement du modèle.";
-            return;
+            return ShowErrorAsync("Ouvrez d'abord un projet pour choisir l'emplacement du modèle.");
         }
 
-        if (!Uri.TryCreate(ModelDownloadUrl, UriKind.Absolute, out var source) ||
+        if (!Uri.TryCreate(ModelDownloadUrl.Trim(), UriKind.Absolute, out var source) ||
             source.Scheme is not ("http" or "https"))
         {
-            ErrorMessage = "Saisissez une URL HTTP ou HTTPS valide.";
-            return;
+            return ShowErrorAsync("Saisissez une URL HTTP ou HTTPS valide.");
         }
 
-        if (string.IsNullOrWhiteSpace(ModelDownloadFileName) ||
-            Path.GetFileName(ModelDownloadFileName) != ModelDownloadFileName)
+        var fileName = ModelDownloadFileName.Trim();
+        if (fileName.Length == 0 || Path.GetFileName(fileName) != fileName)
         {
-            ErrorMessage = "Saisissez un nom de fichier simple, par exemple modele.gguf.";
-            return;
+            return ShowErrorAsync("Saisissez un nom de fichier simple, par exemple modele.gguf.");
         }
 
         if (!ModelFamilies.Contains(SelectedModelFamily, StringComparer.Ordinal))
         {
-            ErrorMessage = "Choisissez une famille de modèle valide.";
-            return;
+            return ShowErrorAsync("Choisissez une famille de modèle valide.");
         }
 
         var target = Path.Combine(SelectedProject.DataLake.RawModelsPath, SelectedModelFamily);
-        try
+        return RunAsync("Le téléchargement a échoué", async () =>
         {
             DownloadProgress = 0;
-            ErrorMessage = null;
             StatusMessage = "Téléchargement du modèle…";
             var progress = new Progress<double>(value => DownloadProgress = value * 100);
             var result = await _modelDownloader.DownloadAsync(
                 source,
                 target,
-                ModelDownloadFileName,
+                fileName,
                 string.IsNullOrWhiteSpace(ExpectedSha256) ? null : ExpectedSha256,
-                progress);
-            StatusMessage = $"Modèle téléchargé. SHA-256 : {result.Sha256}";
+                progress,
+                cancellationToken);
             ModelDownloadUrl = string.Empty;
             ExpectedSha256 = string.Empty;
             await RefreshProjectFilesAsync();
-        }
-        catch (HttpRequestException exception)
-        {
-            ErrorMessage = $"Le téléchargement a échoué : {exception.Message}";
-        }
-        catch (IOException exception)
-        {
-            ErrorMessage = $"Impossible d'enregistrer le modèle : {exception.Message}";
-        }
-        catch (ArgumentException exception)
-        {
-            ErrorMessage = exception.Message;
-        }
+            StatusMessage = $"Modèle téléchargé. SHA-256 : {result.Sha256}";
+        }, cancellationToken);
     }
 
-    [RelayCommand]
-    private async Task SendPromptAsync()
+    [RelayCommand(IncludeCancelCommand = true)]
+    private Task SendPromptAsync(CancellationToken cancellationToken)
     {
-        if (SelectedModel is null)
+        if (SelectedModel is not { } model)
         {
-            ErrorMessage = "Actualisez les modèles puis sélectionnez un modèle Ollama.";
-            return;
+            return ShowErrorAsync("Actualisez les modèles puis sélectionnez un modèle Ollama.");
         }
 
         if (string.IsNullOrWhiteSpace(Prompt))
         {
-            ErrorMessage = "Saisissez une question ou une instruction.";
-            return;
+            return ShowErrorAsync("Saisissez une question ou une instruction.");
         }
 
-        try
+        // The fields can be edited while the answer is being generated.
+        var prompt = Prompt;
+        var imagePath = ImagePath;
+        return RunAsync("Échec de la génération Ollama", async () =>
         {
-            string[]? images = null;
-            if (!string.IsNullOrWhiteSpace(ImagePath))
-            {
-                var image = Path.GetFullPath(ImagePath.Trim());
-                if (!File.Exists(image))
-                {
-                    ErrorMessage = "Le fichier image indiqué est introuvable.";
-                    return;
-                }
-
-                if (new FileInfo(image).Length > 20 * 1024 * 1024)
-                {
-                    ErrorMessage = "L'image dépasse la limite de 20 Mo.";
-                    return;
-                }
-
-                images = [Convert.ToBase64String(await File.ReadAllBytesAsync(image))];
-            }
-
+            var images = string.IsNullOrWhiteSpace(imagePath)
+                ? null
+                : new[] { await ReadImageAsync(CleanPath(imagePath), cancellationToken) };
             StatusMessage = "Génération en cours…";
-            ErrorMessage = null;
             var history = ChatHistory
                 .Select(turn => new OllamaChatMessage(turn.Role, turn.Content, turn.Images))
                 .ToArray();
             var result = await _ollamaClient.GenerateAsync(
-                new OllamaGenerationRequest(SelectedModel.Name, Prompt, images, history));
-            ChatHistory.Add(new ChatTurn("user", Prompt, images));
+                new OllamaGenerationRequest(model.Name, prompt, images, history),
+                cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+            ChatHistory.Add(new ChatTurn("user", prompt, images));
             ChatHistory.Add(new ChatTurn("assistant", result.Response));
-            Prompt = string.Empty;
+            if (Prompt == prompt)
+            {
+                Prompt = string.Empty;
+            }
+
+            if (ImagePath == imagePath)
+            {
+                // The image stays in the conversation: it must not be sent again with each message.
+                ImagePath = string.Empty;
+            }
+
             StatusMessage = $"Réponse générée par {result.Model}.";
-        }
-        catch (HttpRequestException exception)
+        }, cancellationToken);
+    }
+
+    private static async Task<string> ReadImageAsync(string path, CancellationToken cancellationToken)
+    {
+        var image = new FileInfo(path);
+        if (!image.Exists)
         {
-            ErrorMessage = $"Échec de la génération Ollama : {exception.Message}";
+            throw new FileNotFoundException("Le fichier image indiqué est introuvable.");
         }
-        catch (IOException exception)
+
+        if (image.Length > 20 * 1024 * 1024)
         {
-            ErrorMessage = $"Impossible de lire le fichier image : {exception.Message}";
+            throw new IOException("L'image dépasse la limite de 20 Mo.");
         }
-        catch (ArgumentException exception)
-        {
-            ErrorMessage = exception.Message;
-        }
+
+        return Convert.ToBase64String(await File.ReadAllBytesAsync(path, cancellationToken));
     }
 
     [RelayCommand]
     private void ClearChat()
     {
+        // An answer still being generated belongs to the erased conversation.
+        SendPromptCancelCommand.Execute(null);
         ChatHistory.Clear();
+        ErrorMessage = null;
         StatusMessage = "Conversation effacée.";
     }
 
     [RelayCommand]
-    private async Task ImportDatasetAsync()
+    private Task ImportDatasetAsync()
     {
-        if (SelectedProject is null)
+        if (SelectedProject is not { } project)
         {
-            ErrorMessage = "Ouvrez d'abord un projet.";
-            return;
+            return ShowErrorAsync("Ouvrez d'abord un projet.");
         }
 
-        try
+        if (string.IsNullOrWhiteSpace(DatasetSourcePath))
         {
-            var imported = await _workspaceService.ImportDatasetAsync(
-                SelectedProject,
-                DatasetSourcePath);
+            return ShowErrorAsync("Choisissez un fichier à importer.");
+        }
+
+        return RunAsync("Impossible d'importer le fichier", async () =>
+        {
+            StatusMessage = "Import du fichier…";
+            var imported = await _workspaceService.ImportDatasetAsync(project, CleanPath(DatasetSourcePath));
             DatasetSourcePath = string.Empty;
-            DatasetFiles.Insert(0, imported);
+            await RefreshProjectFilesAsync();
             StatusMessage = $"Fichier importé : {imported.Name}";
-            ErrorMessage = null;
-        }
-        catch (IOException exception)
-        {
-            ErrorMessage = $"Impossible d'importer le fichier : {exception.Message}";
-        }
-        catch (UnauthorizedAccessException exception)
-        {
-            ErrorMessage = $"Accès au fichier refusé : {exception.Message}";
-        }
-        catch (ArgumentException exception)
-        {
-            ErrorMessage = exception.Message;
-        }
+        });
     }
 
-    [RelayCommand]
-    private async Task TranscribeAudioAsync()
+    [RelayCommand(IncludeCancelCommand = true)]
+    private Task TranscribeAudioAsync(CancellationToken cancellationToken)
     {
-        try
+        if (string.IsNullOrWhiteSpace(WhisperModelPath) || string.IsNullOrWhiteSpace(AudioFilePath))
+        {
+            return ShowErrorAsync("Choisissez un modèle Whisper et un fichier audio.");
+        }
+
+        return RunAsync("La transcription a échoué", async () =>
         {
             StatusMessage = "Transcription audio en cours…";
-            ErrorMessage = null;
-            TranscriptionResult = await _transcriptionEngine.TranscribeAsync(
-                WhisperModelPath,
-                AudioFilePath);
-            StatusMessage = "Transcription terminée.";
-        }
-        catch (IOException exception)
-        {
-            ErrorMessage = $"Impossible d'ouvrir le modèle Whisper ou le fichier audio : {exception.Message}";
-        }
-        catch (ArgumentException exception)
-        {
-            ErrorMessage = exception.Message;
-        }
-        catch (InvalidOperationException exception)
-        {
-            ErrorMessage = $"Whisper n'a pas pu traiter ce fichier audio : {exception.Message}";
-        }
+            TranscriptionResult = null;
+            var text = await _transcriptionEngine.TranscribeAsync(
+                CleanPath(WhisperModelPath),
+                CleanPath(AudioFilePath),
+                cancellationToken);
+            TranscriptionResult = text;
+            StatusMessage = string.IsNullOrWhiteSpace(text)
+                ? "Transcription terminée : aucune parole détectée."
+                : "Transcription terminée.";
+        }, cancellationToken);
     }
 
     [RelayCommand]
-    private async Task QueueComfyWorkflowAsync()
+    private Task QueueComfyWorkflowAsync()
     {
-        try
+        if (string.IsNullOrWhiteSpace(ComfyWorkflowPath))
         {
-            var workflowPath = Path.GetFullPath(ComfyWorkflowPath.Trim());
-            var workflowJson = await File.ReadAllTextAsync(workflowPath);
+            return ShowErrorAsync("Choisissez un fichier de workflow ComfyUI.");
+        }
+
+        return RunAsync("Impossible d'envoyer le workflow à ComfyUI (localhost:8188)", async () =>
+        {
+            ComfyPromptId = null;
+            var workflowJson = await File.ReadAllTextAsync(CleanPath(ComfyWorkflowPath));
             using var document = JsonDocument.Parse(workflowJson);
             var result = await _comfyUiClient.QueuePromptAsync(
                 new ComfyPromptRequest(document.RootElement.Clone()));
             ComfyPromptId = result.PromptId;
             StatusMessage = $"Workflow envoyé à ComfyUI. ID : {result.PromptId}";
-            ErrorMessage = null;
-        }
-        catch (HttpRequestException exception)
-        {
-            ErrorMessage = $"ComfyUI ne répond pas sur localhost:8188 : {exception.Message}";
-        }
-        catch (IOException exception)
-        {
-            ErrorMessage = $"Impossible de lire le fichier de workflow : {exception.Message}";
-        }
-        catch (JsonException exception)
-        {
-            ErrorMessage = $"Le workflow ou la réponse de ComfyUI contient un JSON invalide : {exception.Message}";
-        }
-        catch (ArgumentException exception)
-        {
-            ErrorMessage = exception.Message;
-        }
+        });
     }
 
     private async Task RefreshProjectFilesAsync()
     {
-        if (SelectedProject is null)
+        if (SelectedProject is not { } project)
         {
             return;
         }
 
-        ModelFiles.Clear();
-        DatasetFiles.Clear();
-        foreach (var file in await _workspaceService.GetFilesAsync(SelectedProject, "raw_models"))
+        var models = await _workspaceService.GetFilesAsync(project, "raw_models");
+        var datasets = await _workspaceService.GetFilesAsync(project, "datasets");
+        if (!ReferenceEquals(project, SelectedProject))
         {
-            ModelFiles.Add(file);
+            // Another project was selected in the meantime.
+            return;
         }
 
-        foreach (var file in await _workspaceService.GetFilesAsync(SelectedProject, "datasets"))
+        Replace(ModelFiles, models);
+        Replace(DatasetFiles, datasets);
+    }
+
+    private static void Replace(ObservableCollection<ProjectFileItem> target, IReadOnlyList<ProjectFileItem> files)
+    {
+        target.Clear();
+        foreach (var file in files)
         {
-            DatasetFiles.Add(file);
+            target.Add(file);
         }
     }
+
+    /// <summary>
+    /// Runs an operation and shows its failure. Every exception is caught: one that escapes a command
+    /// closes the application.
+    /// </summary>
+    private async Task RunAsync(
+        string failure,
+        Func<Task> operation,
+        CancellationToken cancellationToken = default)
+    {
+        ErrorMessage = null;
+        try
+        {
+            await operation();
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            StatusMessage = "Opération annulée.";
+        }
+        catch (OperationCanceledException)
+        {
+            StatusMessage = null;
+            ErrorMessage = $"{failure} : le délai d'attente est dépassé.";
+        }
+        catch (Exception exception)
+        {
+            StatusMessage = null;
+            ErrorMessage = $"{failure} : {exception.Message}";
+        }
+    }
+
+    private Task ShowErrorAsync(string message)
+    {
+        ErrorMessage = message;
+        return Task.CompletedTask;
+    }
+
+    private static bool IsSameFolder(WorkspaceProject project, WorkspaceProject? other) =>
+        string.Equals(project.RootPath, other?.RootPath, StringComparison.OrdinalIgnoreCase);
+
+    // The Windows "Copy as path" command adds quotation marks.
+    private static string CleanPath(string path) => path.Trim().Trim('"');
 }

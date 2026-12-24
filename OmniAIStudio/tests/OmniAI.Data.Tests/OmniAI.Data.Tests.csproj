@@ -22,6 +22,7 @@
     <ProjectReference Include="..\..\src\OmniAI.Core\OmniAI.Core.csproj" />
     <ProjectReference Include="..\..\src\OmniAI.Data\OmniAI.Data.csproj" />
     <ProjectReference Include="..\..\src\OmniAI.Engines\OmniAI.Engines.csproj" />
+    <ProjectReference Include="..\..\src\OmniAI.Desktop\OmniAI.Desktop.csproj" />
   </ItemGroup>
 
 </Project>

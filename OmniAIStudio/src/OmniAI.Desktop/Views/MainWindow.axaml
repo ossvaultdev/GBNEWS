@@ -208,12 +208,18 @@
                                         Content="Choisir une image…"
                                         Click="BrowseImage_Click" />
                             </Grid>
-                            <Button Content="Envoyer"
-                                    Command="{Binding SendPromptCommand}"
-                                    HorizontalAlignment="Left"
-                                    Padding="18,10"
-                                    Background="#245A91"
-                                    Foreground="White" />
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Button Content="Envoyer"
+                                        Command="{Binding SendPromptCommand}"
+                                        HorizontalAlignment="Left"
+                                        Padding="18,10"
+                                        Background="#245A91"
+                                        Foreground="White" />
+                                <Button Content="Annuler"
+                                        Command="{Binding SendPromptCancelCommand}"
+                                        IsVisible="{Binding SendPromptCommand.IsRunning}"
+                                        Padding="16,9" />
+                            </StackPanel>
                         </StackPanel>
                     </ScrollViewer>
                 </TabItem>
@@ -249,10 +255,16 @@
                                     </Grid>
                                     <TextBox Text="{Binding ExpectedSha256}"
                                              PlaceholderText="SHA-256 attendu (facultatif)" />
-                                    <Button Content="Télécharger et vérifier"
-                                            Command="{Binding DownloadModelCommand}"
-                                            HorizontalAlignment="Left"
-                                            Padding="16,9" />
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Button Content="Télécharger et vérifier"
+                                                Command="{Binding DownloadModelCommand}"
+                                                HorizontalAlignment="Left"
+                                                Padding="16,9" />
+                                        <Button Content="Annuler"
+                                                Command="{Binding DownloadModelCancelCommand}"
+                                                IsVisible="{Binding DownloadModelCommand.IsRunning}"
+                                                Padding="16,9" />
+                                    </StackPanel>
                                     <ProgressBar Value="{Binding DownloadProgress}"
                                                  Maximum="100"
                                                  Height="8" />
@@ -269,13 +281,17 @@
                                                FontWeight="SemiBold" />
                                     <TextBlock Text="Exemple : llama3.2, qwen2.5:7b ou llava."
                                                Foreground="#68778D" />
-                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
                                         <TextBox Grid.Column="0"
                                                  Text="{Binding ModelToPull}"
                                                  PlaceholderText="Nom du modèle Ollama" />
                                         <Button Grid.Column="1"
                                                 Content="Télécharger"
                                                 Command="{Binding PullOllamaModelCommand}" />
+                                        <Button Grid.Column="2"
+                                                Content="Annuler"
+                                                Command="{Binding PullOllamaModelCancelCommand}"
+                                                IsVisible="{Binding PullOllamaModelCommand.IsRunning}" />
                                     </Grid>
                                 </StackPanel>
                             </Border>
@@ -359,7 +375,7 @@
                                        FontSize="25"
                                        FontWeight="Bold"
                                        Foreground="#17263D" />
-                            <TextBlock Text="Transcription locale via Whisper.net. Téléchargez un modèle GGML dans la famille audio, puis sélectionnez-le ici. Formats acceptés selon le modèle Whisper : WAV/PCM."
+                            <TextBlock Text="Transcription locale via Whisper.net. Téléchargez un modèle GGML dans la famille audio, puis sélectionnez-le ici. Format accepté : WAV/PCM à 16 kHz."
                                        Foreground="#68778D"
                                        TextWrapping="Wrap" />
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
@@ -378,12 +394,18 @@
                                         Content="Choisir l'audio…"
                                         Click="BrowseAudio_Click" />
                             </Grid>
-                            <Button Content="Transcrire"
-                                    Command="{Binding TranscribeAudioCommand}"
-                                    HorizontalAlignment="Left"
-                                    Padding="18,10"
-                                    Background="#245A91"
-                                    Foreground="White" />
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Button Content="Transcrire"
+                                        Command="{Binding TranscribeAudioCommand}"
+                                        HorizontalAlignment="Left"
+                                        Padding="18,10"
+                                        Background="#245A91"
+                                        Foreground="White" />
+                                <Button Content="Annuler"
+                                        Command="{Binding TranscribeAudioCancelCommand}"
+                                        IsVisible="{Binding TranscribeAudioCommand.IsRunning}"
+                                        Padding="16,9" />
+                            </StackPanel>
                             <Border IsVisible="{Binding HasTranscriptionResult}"
                                     Background="White"
                                     BorderBrush="#E1E6ED"

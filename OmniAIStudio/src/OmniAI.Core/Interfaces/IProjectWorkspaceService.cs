@@ -6,6 +6,7 @@ namespace OmniAI.Core.Interfaces;
 public interface IProjectWorkspaceService
 {
     Task<IReadOnlyList<WorkspaceProject>> GetProjectsAsync(
+        ICollection<string>? unreadableProjects = null,
         CancellationToken cancellationToken = default);
 
     Task<WorkspaceProject> CreateProjectAsync(
