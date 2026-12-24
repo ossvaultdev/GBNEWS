@@ -119,6 +119,22 @@ public sealed class DataSource : IEntity
     public string Notes { get; set; } = "";
 }
 
+/// <summary>A language model of the created program.</summary>
+public sealed class AiModel : IEntity
+{
+    public long Id { get; set; }
+    public long ProjectId { get; set; }
+    /// <summary>Also the name of its C# class.</summary>
+    public string Name { get; set; } = "";
+    public string Kind { get; set; } = "";
+    /// <summary>The file it has learned from, or its name in Ollama.</summary>
+    public string Source { get; set; } = "";
+    /// <summary>Its size and its measured quality.</summary>
+    public string Details { get; set; } = "";
+    public string Notes { get; set; } = "";
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+}
+
 /// <summary>A prompt sent to Claude Code, or waiting for a Claude Code session.</summary>
 public sealed class ClaudeRequest : IEntity
 {

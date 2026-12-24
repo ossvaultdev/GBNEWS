@@ -254,6 +254,9 @@ public static class Scaffolder
 
         switch (p.Framework)
         {
+            case FinanceService.Application:
+                foreach (var (path, content) in FinanceService.ApplicationFiles(p)) files[root + path] = content;
+                break;
             case "avalonia":
                 files[root + "Program.cs"] = $$"""
                     using Avalonia;

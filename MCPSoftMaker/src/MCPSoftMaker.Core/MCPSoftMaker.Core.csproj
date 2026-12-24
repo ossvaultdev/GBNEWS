@@ -11,4 +11,16 @@
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.50.3" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="MCPSoftMaker.Tests" />
+    <!-- These sources run here and are also copied as they are into the projects of the user. -->
+    <EmbeddedResource Include="Portable\*.cs" LogicalName="%(Filename)%(Extension)" />
+    <Compile Remove="Templates\**" />
+    <EmbeddedResource Include="Templates\*.cs" LogicalName="%(Filename)%(Extension)" />
+    <!-- LM Market Pulse, for the financial functions and the financial application. -->
+    <EmbeddedResource Include="..\..\..\LMMarketPulse\**\*.cs;..\..\..\LMMarketPulse\**\*.axaml;..\..\..\LMMarketPulse\app.manifest;..\..\..\LMMarketPulse\LMMarketPulse.csproj"
+                      Exclude="..\..\..\LMMarketPulse\bin\**;..\..\..\LMMarketPulse\obj\**"
+                      LogicalName="Finance/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

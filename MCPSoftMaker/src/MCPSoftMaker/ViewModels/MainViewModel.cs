@@ -51,6 +51,12 @@ public sealed partial class MainViewModel : ObservableObject
             Refresh(busy.Project.Id);
             return;
         }
+        if (Page is NewProjectViewModel { IsBusy: true } creation)
+        {
+            creation.Error = "Wait until the project is created, or cancel, before opening a workspace.";
+            Refresh(null);
+            return;
+        }
         Page = new WorkspaceViewModel(value.Project, value.Number, _design, _projects, _editors, Confirm, () => Refresh(value.Project.Id));
     }
 
@@ -72,6 +78,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             SelectedGroup = AllGroups;
             Refresh(null);
+            Page = null;
             SelectedProject = Projects.First(p => p.Project.Id == project.Id);
             if (warnings.Count > 0 && Page is WorkspaceViewModel workspace)
             {

@@ -102,6 +102,12 @@ public static class EditorService
             : folder;
         var start = new ProcessStartInfo(editor.Program) { UseShellExecute = false };
         start.ArgumentList.Add(target);
+        // Set when Claude Code opened this interface from an editor: they would tie the new window to that editor.
+        foreach (var name in start.Environment.Keys
+                     .Where(n => n == "ELECTRON_RUN_AS_NODE" || n.StartsWith("VSCODE_", StringComparison.OrdinalIgnoreCase)).ToArray())
+        {
+            start.Environment.Remove(name);
+        }
         Process.Start(start)?.Dispose();
     }
 

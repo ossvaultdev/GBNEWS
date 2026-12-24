@@ -32,6 +32,11 @@ public static class GitService
     /// </summary>
     public static async Task<string> SynchronizeAsync(string folder, string message, CancellationToken token)
     {
+        // Without its own repository, Git would commit into the one of a parent folder.
+        if (!Path.Exists(Path.Combine(folder, ".git")))
+        {
+            throw new InvalidOperationException($"{folder} is not a Git repository. Run \"git init -b main\" in it first.");
+        }
         await RunAsync(folder, token, "add", "--all");
         var committed = false;
         if (!(await TryAsync(folder, token, "diff", "--cached", "--quiet")).Success)
@@ -71,7 +76,18 @@ public static class GitService
             : throw new InvalidOperationException($"git {arguments[0]}: {result.Message}");
     }
 
-    private static Task<ProcessResult> TryAsync(string? folder, CancellationToken token, params string[] arguments) =>
-        ProcessRunner.RunAsync("git", arguments, folder, TimeSpan.FromMinutes(3),
-            environment: variables => variables["GIT_TERMINAL_PROMPT"] = "0", cancellationToken: token);
+    private static async Task<ProcessResult> TryAsync(string? folder, CancellationToken token, params string[] arguments)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            var result = await ProcessRunner.RunAsync("git", arguments, folder, TimeSpan.FromMinutes(3),
+                environment: variables => variables["GIT_TERMINAL_PROMPT"] = "0", cancellationToken: token);
+            // An antivirus can hold a file that Git has just created. These commands can safely run again.
+            var blocked = result.Interrupted && arguments[0] is not "commit"
+                          || !result.Success && result.Message.Contains("Permission denied", StringComparison.Ordinal)
+                                             && !result.Message.Contains("publickey", StringComparison.Ordinal);
+            if (!blocked || attempt == 7 || arguments[0] is "clone" or "rebase") return result;
+            await Task.Delay(300 * attempt, token);
+        }
+    }
 }

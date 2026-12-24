@@ -3,6 +3,7 @@
              xmlns:vm="using:MCPSoftMaker.ViewModels"
              xmlns:c="using:MCPSoftMaker.Controls"
              xmlns:core="using:MCPSoftMaker.Core"
+             xmlns:v="using:MCPSoftMaker.Views"
              x:Class="MCPSoftMaker.Views.WorkspaceView"
              x:DataType="vm:WorkspaceViewModel">
   <Panel>
@@ -17,6 +18,8 @@
             <ListBoxItem>LINKS</ListBoxItem>
             <ListBoxItem>FUNCTIONS</ListBoxItem>
             <ListBoxItem>DATA</ListBoxItem>
+            <ListBoxItem>MODELS</ListBoxItem>
+            <ListBoxItem>CLAUDE TOOLS</ListBoxItem>
             <ListBoxItem>CLAUDE CODE</ListBoxItem>
           </ListBox>
           <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
@@ -86,6 +89,8 @@
           <Grid ColumnDefinitions="*,Auto" Margin="12,8" MinHeight="32">
             <TextBlock Classes="title" Text="{Binding StageTitle}" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+              <Button Content="ADD FINANCIAL FRAME" Command="{Binding AddFinanceCommand}" IsVisible="{Binding IsDesign}"
+                      ToolTip.Tip="Adds the functions of LM Market Pulse and the screens that use them." />
               <Button Content="NEW FUNCTION" Command="{Binding AddFunctionCommand}" IsVisible="{Binding IsFunctions}" />
               <Button Content="WRITE WITH CLAUDE" Classes="primary" Command="{Binding PromptFunctionCommand}" IsVisible="{Binding IsFunctions}" />
               <Button Content="CREATE THE FILE" Command="{Binding CreateDataFileCommand}" IsVisible="{Binding IsData}" />
@@ -115,6 +120,10 @@
               </ListBox.ItemTemplate>
             </ListBox>
           </Border>
+          <v:ModelsView Grid.Row="1" DataContext="{Binding Models}" IsVisible="{Binding Workspace.IsModels}" />
+          <ScrollViewer Grid.Row="1" Margin="12,0,12,12" IsVisible="{Binding IsTools}">
+            <v:ClaudeToolsView DataContext="{Binding ClaudeTools}" />
+          </ScrollViewer>
           <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*" RowSpacing="8" Margin="12,0,12,12" IsVisible="{Binding IsClaude}">
             <TextBox x:Name="PromptBox" Text="{Binding Prompt}" AcceptsReturn="True" TextWrapping="Wrap" Height="120"
                      PlaceholderText="Example: when the user clicks Save, check the fields, add the customer to the database and refresh the list."

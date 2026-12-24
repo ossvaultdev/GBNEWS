@@ -19,6 +19,12 @@ public sealed record NewProjectOptions
     public bool Tests { get; init; } = true;
     public bool ContinuousIntegration { get; init; } = true;
     public bool Docker { get; init; }
+    /// <summary>Adds a C# REST server beside the program, ready to serve the AI models of the project.</summary>
+    public bool ApiServer { get; init; }
+    /// <summary>Adds the financial functions of LM Market Pulse, with their screens.</summary>
+    public bool Finance { get; init; }
+    /// <summary>The skills, sub-agents, hooks and MCP servers that Claude Code will find in the project.</summary>
+    public IReadOnlyList<ClaudeToolOptions> ClaudeTools { get; init; } = [];
     public EditorInfo? Editor { get; init; }
     public bool InstallExtensions { get; init; } = true;
 }
@@ -39,6 +45,7 @@ public sealed class ProjectService(DesignService design)
         {
             throw new InvalidOperationException($"{framework.Name} cannot create this type of project in this language.");
         }
+        foreach (var tool in options.ClaudeTools) ClaudeTools.Check(tool);
         var navigation = options.Navigation ?? Catalog.NavigationFor(options.Type)[0];
         if (!Catalog.NavigationFor(options.Type).Contains(navigation))
         {
@@ -99,6 +106,18 @@ public sealed class ProjectService(DesignService design)
         {
             design.AddDataSource(project, options.Storage, "MainData");
         }
+        if (options.Finance || project.Framework == FinanceService.Application) new FinanceService(design).AddFrame(project);
+        if (options.ApiServer) new ModelService(design).CreateServer(project);
+        foreach (var tool in options.ClaudeTools)
+        {
+            // A cloned repository can already contain one with the same name.
+            await Try(tool.Name, () =>
+            {
+                var result = ClaudeTools.Add(project, tool);
+                progress?.Report(result);
+                return Task.CompletedTask;
+            });
+        }
         DesignDocument.Write(design, project);
 
         await Try("Synchronization", async () =>
@@ -149,9 +168,9 @@ public sealed class ProjectService(DesignService design)
         {
             throw new InvalidOperationException("This request is already being processed.");
         }
-        DesignDocument.Write(design, project);
         try
         {
+            DesignDocument.Write(design, project);
             var result = await ClaudeService.RunAsync(project, DesignDocument.Prompt(request.Prompt), progress, token);
             // A session that cannot be resumed would block every later request.
             // The user may have changed the workspace settings in the meantime: only this value is replaced.

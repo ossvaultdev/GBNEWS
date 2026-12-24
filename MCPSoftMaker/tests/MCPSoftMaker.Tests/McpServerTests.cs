@@ -33,9 +33,16 @@ public class McpServerTests
             ["project"] = "Shop", ["name"] = "SaveCustomer",
             ["steps"] = new[] { "Event | HomeWorkspace.Save | Click", "Write data | Data | Customers", "Show message | | Saved" }
         });
+        await Call("add_financial_frame", new() { ["project"] = "Shop" });
+        await Call("create_api_server", new() { ["project"] = "Shop" });
+        await Call("add_skill", new() { ["project"] = "Shop", ["name"] = "review", ["description"] = "Reviews", ["instructions"] = "Review." });
+        await Call("add_subagent", new() { ["project"] = "Shop", ["name"] = "tester", ["description"] = "Tests", ["instructions"] = "Test.", ["maxTurns"] = 5 });
+        await Call("add_hook", new() { ["project"] = "Shop", ["eventName"] = "Stop", ["action"] = "echo done" });
+        await Call("add_mcp_server", new() { ["project"] = "Shop", ["name"] = "stock", ["serverTools"] = "count(id:int): Counts" });
         var design = await Call("get_design", new() { ["project"] = "Shop" });
         Assert.Contains("1. Event: HomeWorkspace.Save: Click -> then step 2", design);
         Assert.Contains("2. Write data: Data: Customers -> then step 3", design);
+        foreach (var expected in new[] { "Market.HistoryAsync", "Skill review", "Sub-agent tester", "MCP server stock" }) Assert.Contains(expected, design);
 
         var project = workspace.Store.Projects().Single();
         workspace.Store.Add(new ClaudeRequest { ProjectId = project.Id, Prompt = "Write the program" });
