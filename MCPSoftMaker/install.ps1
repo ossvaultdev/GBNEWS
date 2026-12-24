@@ -9,7 +9,9 @@ if (Get-Process MCPSoftMaker -ErrorAction SilentlyContinue | Where-Object { $_.P
     throw 'Close MCPSoftMaker, and the Claude Code sessions that use it, before installing.'
 }
 
-dotnet publish (Join-Path $PSScriptRoot 'src\MCPSoftMaker\MCPSoftMaker.csproj') -c Release -o $target
+# Built in a folder of its own: an open Claude Code session holds the files of the usual one.
+$build = Join-Path ([IO.Path]::GetTempPath()) 'MCPSoftMaker-build'
+dotnet publish (Join-Path $PSScriptRoot 'src\MCPSoftMaker\MCPSoftMaker.csproj') -c Release -o $target --artifacts-path $build
 if ($LASTEXITCODE -ne 0) { throw 'The program could not be built.' }
 
 $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut(
