@@ -20,6 +20,13 @@
         {
             <a class="dprm-primary" asp-page="/Account/Login">Sign in</a>
             <a class="dprm-secondary" asp-page="/Account/Register">Create account</a>
+            @if (Model.IsTestLoginEnabled)
+            {
+                <form method="post" asp-page-handler="TestLogin" class="dprm-test-login">
+                    <button type="submit" class="dprm-secondary">Automatic test login</button>
+                </form>
+            }
+            <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
         }
     </div>
     <div class="dprm-process" aria-label="DPRM process">
