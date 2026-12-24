@@ -4,8 +4,41 @@ MCPSoftMaker is a graphical program and an MCP server for Claude Code. You draw 
 program with the mouse, and Claude Code writes its source code in a real project
 on your disk.
 
-User guide with screenshots: [English](Documents/MCPSoftMaker_Guide_EN.pdf),
-[French](Documents/MCPSoftMaker_Guide_FR.pdf).
+![A shop drawn in MCPSoftMaker: the design, the palette and the properties](Documents/images/design.png)
+
+| Document | Content |
+| --- | --- |
+| [User guide](Documents/UserGuide.md) ([PDF](Documents/UserGuide.pdf)) | How to install and use the program, step by step |
+| [Reference guide](Documents/Guide.md) ([PDF](Documents/MCPSoftMaker_Guide_EN.pdf)) | Every page, option, format and limit |
+| [Examples](Examples/README.md) | 47 projects to import |
+| [French guide](Documents/MCPSoftMaker_Guide_FR.pdf) | The previous version, without PROJECTS, EXAMPLES, APPLICATIONS and RUN |
+
+## A tour in images
+
+**1. Start from an example, or from a new project.** 14 examples are complete programs with their tests, and 33
+are designs to change and to have written.
+
+![The EXAMPLES page](Documents/images/examples.png)
+
+**2. Draw the screens and say what happens.** A function is a chain of steps; a condition has two paths.
+
+![The FUNCTIONS page](Documents/images/functions.png)
+
+**3. Ask Claude Code to write the program.** It reads the design, writes the code, builds it and tests it.
+
+![The CLAUDE CODE page](Documents/images/claude-code.png)
+
+**4. Run it, test it and finalize it.** At any moment, from the first minute of the project.
+
+![The RUN page](Documents/images/run.png)
+
+**5. Use the finished programs.** One click starts them, and web programs show their output.
+
+![The APPLICATIONS page](Documents/images/applications.png)
+
+**6. Manage all the projects.** Duplicate, rename, export to one file, import and remove.
+
+![The PROJECTS page](Documents/images/projects.png)
 
 ## Features
 
@@ -32,6 +65,15 @@ User guide with screenshots: [English](Documents/MCPSoftMaker_Guide_EN.pdf),
 - **AGENTS**: simple or recursive AI agents for your program, with Claude or Ollama.
 - **CLAUDE TOOLS**: skills, sub-agents, hooks and MCP servers for Claude Code.
 - **CLAUDE CODE**: a prompt that sends the design and your request to Claude Code.
+- **RUN**: starts and tests the program at any moment, installs the packages of Python and
+  Node.js projects, and opens a web program in the browser. After a failure, one click
+  prepares the request that asks Claude Code to correct it.
+- **APPLICATIONS**: the finalized programs, with their version and notes, to launch, stop,
+  update or remove.
+- **PROJECTS**: duplicate, rename, export, import or remove the projects of the database.
+  An exported project is one `.softmaker` file, with or without its source code. Secrets
+  and files ignored by Git stay out of it.
+- **EXAMPLES**: 47 projects for every framework, in the [Examples](Examples/README.md) folder.
 
 ### Desktop applications
 
@@ -127,7 +169,7 @@ dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
 
 To use it from any folder, install it with `install.ps1 -ClaudeCode`.
 
-Claude can open the interface, create projects, add screens, controls, links, data
+Claude can open the interface, import an example, create, duplicate and export projects, add screens, controls, links, data
 sources, functions, ready-made screens, models, agents, a REST server and Claude Code
 tools, read a design, and process the requests saved with **LEAVE FOR CLAUDE CODE**. The open interface shows its changes within two seconds.
 
@@ -139,6 +181,11 @@ language. Other commands are refused. Review the code before you publish it.
 
 ## Limits
 
+- RUN and FINALIZE have been tested with C# and Python projects. The commands for Node.js and
+  Java have not been tried from RUN. An application for a phone cannot be finalized.
+- The programs that Claude Code writes from the 33 design examples have not been tested.
+- An imported project holds code that somebody else may have written: run it only if you trust
+  its author.
 - The GitHub repository must already exist: MCPSoftMaker does not create it.
 - A synchronization conflict is never forced: it is cancelled and must be resolved
   in an editor.
@@ -163,21 +210,24 @@ language. Other commands are refused. Review the code before you publish it.
 ## Storage and security
 
 Workspaces are stored in `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db` (SQLite). Set
-`MCPSOFTMAKER_DB` to use another file. Never write a password in a prompt or in a
+`MCPSOFTMAKER_DB` to use another file. The finalized C# programs are in the `apps` folder beside it. Never write a password in a prompt or in a
 data source: neither is encrypted. The design is also written to
 `.softmaker/DESIGN.md` in the project, so it is sent to its GitHub repository.
 
 ## Structure
 
-- `src/MCPSoftMaker.Core`: metadata, project files, models, agents, finance, Git,
+- `src/MCPSoftMaker.Core`: metadata, project files, packages, run, applications, models, agents, finance, Git,
   editors and Claude Code. `Portable` and `Templates` hold the code copied into projects.
 - `src/MCPSoftMaker`: Avalonia interface, and MCP server with `--mcp`.
-- `tests/MCPSoftMaker.Tests`: core, interface (simulated mouse), MCP server and
-  generated code tests.
+- `Examples`: one folder for each example, copied beside the program.
+- `Documents`: the guides in Markdown. `python build.py` writes their PDF files.
+- `tests/MCPSoftMaker.Tests`: core, packages, interface (simulated mouse), MCP server,
+  generated code and examples. `Screenshots.cs` draws the images of the guides again.
 
 ```powershell
 dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
 ```
 
-The `GeneratedCodeTests` build real projects and take a few minutes. For the quick tests
-only, add `--filter "FullyQualifiedName!~GeneratedCode"`.
+The `GeneratedCodeTests` and the `ExampleRunTests` build and run real projects, and take
+several minutes. The second ones need Python 3. For the quick tests only, add
+`--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
