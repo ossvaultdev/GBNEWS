@@ -1,0 +1,26 @@
+@page
+@inject NoteStore Notes
+@{
+    ViewData["Title"] = "Notes";
+    var words = Request.Query["words"].ToString();
+    var notes = Notes.Search(words);
+}
+
+<h1>Notes</h1>
+<form method="get" class="bar">
+    <input name="words" value="@words" placeholder="Search" aria-label="Search" />
+    <button>Search</button>
+    <a asp-page="/Edit" class="button">New note</a>
+</form>
+@if (notes.Count == 0)
+{
+    <p>No note was found.</p>
+}
+@foreach (var note in notes)
+{
+    <a class="card" asp-page="/Edit" asp-route-id="@note.Id">
+        <strong>@note.Title</strong>
+        <span>@note.ChangedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</span>
+        <p>@(note.Text.Length > 160 ? note.Text[..160] + "..." : note.Text)</p>
+    </a>
+}

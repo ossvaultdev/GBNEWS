@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "name": "Calculator",
+  "category": "Getting started",
+  "description": "A calculator for the mouse and the keyboard, with exact decimal numbers.",
+  "guide": "Run it, then read Engine.cs: the rules are separate from the window, so the tests use them directly. Try to ask Claude Code for a percent key or a history.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "winforms",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The display and the keys. The keyboard works too.",
+      "width": 560,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Label", "name": "Display", "text": "0", "notes": "Shows the number being typed, then the result.", "x": 24, "y": 24, "width": 120, "height": 24},
+        {"kind": "Button", "name": "Digits", "text": "0 to 9", "x": 24, "y": 64, "width": 112, "height": 32},
+        {"kind": "Button", "name": "Operations", "text": "+ - * /", "x": 152, "y": 64, "width": 112, "height": 32},
+        {"kind": "Button", "name": "EqualsKey", "text": "=", "x": 280, "y": 64, "width": 112, "height": 32},
+        {"kind": "Button", "name": "ClearKey", "text": "C", "x": 408, "y": 64, "width": 112, "height": 32}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "PressKey",
+      "notes": "Every key goes through Engine.Press.",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.Digits", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Calculate", "detail": "Engine.Press", "x": 260, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.Display", "detail": "Engine.Display", "x": 480, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}]
+    },
+    {
+      "name": "ComputeResult",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.EqualsKey", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Calculate", "detail": "Left number, operation, right number", "x": 260, "y": 40},
+        {"kind": "Condition", "detail": "Division by zero?", "x": 480, "y": 40},
+        {"kind": "Show message", "detail": "Division by zero", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.Display", "detail": "Result", "x": 700, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3, "label": "yes"}, {"from": 2, "to": 4, "label": "no"}]
+    }
+  ]
+}

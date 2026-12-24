@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ name }}</title>
+  <link rel="stylesheet" href="{% static 'site.css' %}">
+</head>
+<body>
+  <main>
+    <h1>{{ name }}</h1>
+    <p>Value of the stock: {{ value|floatformat:2 }}. <a href="{% url 'admin:index' %}">Change the stock</a></p>
+    <table>
+      <tr><th>Item</th><th>Category</th><th>Quantity</th><th>Price</th></tr>
+      {% for item in items %}
+      <tr{% if item.is_low %} class="low"{% endif %}>
+        <td>{{ item.name }}</td><td>{{ item.category }}</td><td>{{ item.quantity }}{% if item.is_low %} (order it){% endif %}</td><td>{{ item.price }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">The stock is empty. Create an administrator with "python manage.py createsuperuser", then add items.</td></tr>
+      {% endfor %}
+    </table>
+  </main>
+</body>
+</html>

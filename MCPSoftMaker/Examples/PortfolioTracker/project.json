@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "name": "PortfolioTracker",
+  "category": "Finance",
+  "description": "Shares and funds: value, gains, share of each one and history.",
+  "guide": "The prices come from a web API: put its address and its key in a server, never in the pages. The data stays in the browser.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "typescript",
+  "framework": "react",
+  "tools": "Plotly.js (MIT)",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The portfolio.",
+      "width": 960,
+      "height": 600,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "KpiTile", "name": "ValueTile", "text": "Value", "x": 24, "y": 24, "width": 288, "height": 96},
+        {"kind": "KpiTile", "name": "GainTile", "text": "Gain", "x": 328, "y": 24, "width": 288, "height": 96},
+        {"kind": "KpiTile", "name": "DayTile", "text": "Today", "x": 632, "y": 24, "width": 288, "height": 96},
+        {"kind": "PortfolioTable", "name": "PositionTable", "x": 24, "y": 136, "width": 576, "height": 184},
+        {"kind": "Chart", "name": "ShareChart", "text": "Share of each position", "x": 616, "y": 136, "width": 320, "height": 184},
+        {"kind": "MarketChart", "name": "HistoryChart", "text": "Value over time", "x": 24, "y": 336, "width": 912, "height": 240}
+      ]
+    },
+    {
+      "name": "Order",
+      "kind": "Page",
+      "notes": "A purchase or a sale.",
+      "width": 960,
+      "height": 320,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "InstrumentPicker", "name": "SymbolPicker", "x": 24, "y": 24, "width": 200, "height": 32},
+        {"kind": "TextBox", "name": "QuantityBox", "text": "Quantity", "x": 24, "y": 72, "width": 176, "height": 32},
+        {"kind": "TextBox", "name": "PriceBox", "text": "Price", "x": 216, "y": 72, "width": 176, "height": 32},
+        {"kind": "DatePicker", "name": "DayPicker", "x": 408, "y": 72, "width": 176, "height": 32},
+        {"kind": "Button", "name": "SaveButton", "text": "Save", "x": 24, "y": 120, "width": 112, "height": 32}
+      ]
+    }
+  ],
+  "links": [{"from": "Home", "to": "Order", "label": "New order"}],
+  "functions": [
+    {
+      "name": "SaveOrder",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Order.SaveButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Quantity and price above zero?", "x": 260, "y": 40},
+        {"kind": "Write data", "detail": "Storage of the browser", "x": 480, "y": 40},
+        {"kind": "Value portfolio", "detail": "Value and gain", "x": 700, "y": 40},
+        {"kind": "Open screen", "target": "screen:Home", "x": 920, "y": 40},
+        {"kind": "Show message", "detail": "Check the numbers", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 5, "label": "no"}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ]
+}

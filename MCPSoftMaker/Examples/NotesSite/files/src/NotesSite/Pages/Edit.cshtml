@@ -1,0 +1,22 @@
+@page "{id:guid?}"
+@model EditModel
+@{
+    ViewData["Title"] = "Note";
+}
+
+<h1>@(Model.Id is null ? "New note" : "Change the note")</h1>
+<form method="post" class="note">
+    <div asp-validation-summary="All" class="error"></div>
+    <label asp-for="Title">Title</label>
+    <input asp-for="Title" />
+    <label asp-for="Text">Text</label>
+    <textarea asp-for="Text" rows="12"></textarea>
+    <div class="bar">
+        <button>Save</button>
+        @if (Model.Id is not null)
+        {
+            <button asp-page-handler="Delete" formnovalidate class="danger">Delete</button>
+        }
+        <a asp-page="/Index">Cancel</a>
+    </div>
+</form>

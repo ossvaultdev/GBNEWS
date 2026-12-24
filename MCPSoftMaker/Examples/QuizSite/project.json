@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "name": "QuizSite",
+  "category": "Science and education",
+  "description": "A quiz with its score and an explanation for each answer.",
+  "guide": "Run it and answer the questions. Change the ones of quiz.py to make your own quiz.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "python",
+  "framework": "fastapi-jinja2",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The questions.",
+      "width": 960,
+      "height": 416,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Form", "name": "QuestionForm", "text": "Question | Choices", "x": 24, "y": 24, "width": 912, "height": 320},
+        {"kind": "Button", "name": "ScoreButton", "text": "Show my score", "x": 24, "y": 360, "width": 112, "height": 32}
+      ]
+    },
+    {
+      "name": "Result",
+      "kind": "Page",
+      "notes": "The score and the right answers.",
+      "width": 960,
+      "height": 408,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Label", "name": "ScoreText", "text": "3 correct answers out of 4", "x": 24, "y": 24, "width": 400, "height": 24},
+        {"kind": "ListBox", "name": "AnswerList", "text": "Question | Answer | Reason", "x": 24, "y": 64, "width": 912, "height": 280},
+        {"kind": "Link", "name": "AgainLink", "text": "Try again", "x": 24, "y": 360, "width": 120, "height": 24}
+      ]
+    }
+  ],
+  "links": [{"from": "Home", "to": "Result", "control": "ScoreButton", "label": "Answered"}, {"from": "Result", "to": "Home", "control": "AgainLink", "label": "Again"}],
+  "functions": [
+    {
+      "name": "ComputeScore",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Home.ScoreButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:Home.QuestionForm", "detail": "Answers", "x": 260, "y": 40},
+        {"kind": "Calculate", "detail": "quiz.correct", "x": 480, "y": 40},
+        {"kind": "Open screen", "target": "screen:Result", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:Result.ScoreText", "detail": "Score", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ]
+}

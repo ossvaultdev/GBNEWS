@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "name": "PhotoAlbum",
+  "category": "Media",
+  "description": "Sorts photos by date and place, with albums, ratings and simple corrections.",
+  "guide": "Start with ScanFolder and a small folder. The corrections are saved beside the photo, which never changes.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "winforms",
+  "tools": "SkiaSharp (MIT)",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The library.",
+      "width": 960,
+      "height": 496,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Button", "name": "ScanButton", "text": "Add a folder", "x": 24, "y": 24, "width": 112, "height": 32},
+        {"kind": "TextBox", "name": "SearchBox", "x": 152, "y": 24, "width": 176, "height": 32},
+        {"kind": "ComboBox", "name": "RatingBox", "text": "1 star | 3 stars | 5 stars", "x": 344, "y": 24, "width": 176, "height": 32},
+        {"kind": "TreeView", "name": "AlbumTree", "text": "Years and albums", "x": 24, "y": 72, "width": 220, "height": 400},
+        {"kind": "ListBox", "name": "PhotoList", "text": "Thumbnails", "x": 260, "y": 72, "width": 672, "height": 400}
+      ]
+    },
+    {
+      "name": "PhotoWindow",
+      "kind": "Window",
+      "notes": "One photo.",
+      "width": 960,
+      "height": 496,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Image", "name": "Photo", "x": 24, "y": 24, "width": 640, "height": 400},
+        {"kind": "ColorPanel", "name": "Colors", "x": 680, "y": 24, "width": 256, "height": 400},
+        {"kind": "Button", "name": "PreviousButton", "text": "Previous", "x": 24, "y": 440, "width": 112, "height": 32},
+        {"kind": "Button", "name": "NextButton", "text": "Next", "x": 152, "y": 440, "width": 112, "height": 32},
+        {"kind": "Button", "name": "SaveCopyButton", "text": "Save a copy", "x": 280, "y": 440, "width": 112, "height": 32}
+      ]
+    }
+  ],
+  "links": [{"from": "MainWindow", "to": "PhotoWindow", "control": "PhotoList", "label": "Open"}],
+  "functions": [
+    {
+      "name": "ScanFolder",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.ScanButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Loop", "detail": "Each picture of the folder", "x": 260, "y": 40},
+        {"kind": "Import media", "detail": "Date, place and size", "x": 480, "y": 40},
+        {"kind": "Write data", "target": "data:Library", "detail": "Photos not yet known", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.PhotoList", "detail": "Thumbnails", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Library",
+      "kind": "SQLite",
+      "location": "data/Library.db",
+      "tables": "Photos: Id integer, Path text, TakenAt date, Place text, Rating integer\nAlbums: Id integer, Name text\nAlbumPhotos: AlbumId integer, PhotoId integer"
+    }
+  ]
+}

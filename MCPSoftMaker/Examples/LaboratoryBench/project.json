@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "name": "LaboratoryBench",
+  "category": "Science and education",
+  "description": "Reads measurements, draws them, finds the nearest curve and writes a report.",
+  "guide": "Give it a CSV file with x, y and the error. The formula of the user is parsed, never run as code.",
+  "type": "Gui",
+  "navigation": "Mdi",
+  "language": "python",
+  "framework": "pyside6",
+  "tools": "NumPy (BSD-3-Clause), SciPy (BSD-3-Clause), Matplotlib (PSF-based)",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "MDI container",
+      "notes": "Holds the documents.",
+      "width": 960,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Menu", "name": "MainMenu", "text": "File | Analysis | Window", "x": 24, "y": 24, "width": 400, "height": 32},
+        {"kind": "StatusBar", "name": "StatusText", "x": 24, "y": 72, "width": 400, "height": 24}
+      ]
+    },
+    {
+      "name": "DataWindow",
+      "kind": "MDI child",
+      "notes": "A series of measurements.",
+      "width": 960,
+      "height": 384,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Button", "name": "LoadButton", "text": "Load a file", "x": 24, "y": 24, "width": 112, "height": 32},
+        {"kind": "SensorInput", "name": "Sensor", "x": 152, "y": 24, "width": 240, "height": 40},
+        {"kind": "DataGrid", "name": "MeasureGrid", "text": "x | y | error", "x": 24, "y": 80, "width": 360, "height": 280},
+        {"kind": "StatisticsPanel", "name": "Summary", "x": 400, "y": 80, "width": 536, "height": 280}
+      ]
+    },
+    {
+      "name": "FitWindow",
+      "kind": "MDI child",
+      "notes": "The curve.",
+      "width": 960,
+      "height": 440,
+      "mapX": 560,
+      "mapY": 40,
+      "controls": [
+        {"kind": "FormulaEditor", "name": "FormulaBox", "text": "a * exp(-b * x) + c", "x": 24, "y": 24, "width": 480, "height": 48},
+        {"kind": "Button", "name": "FitButton", "text": "Fit", "x": 520, "y": 24, "width": 112, "height": 32},
+        {"kind": "ScatterPlot", "name": "Plot", "x": 24, "y": 88, "width": 576, "height": 280},
+        {"kind": "Histogram", "name": "Residuals", "text": "Difference with the curve", "x": 616, "y": 88, "width": 320, "height": 280},
+        {"kind": "Button", "name": "ReportButton", "text": "Write the report", "x": 24, "y": 384, "width": 160, "height": 32}
+      ]
+    }
+  ],
+  "links": [{"from": "MainWindow", "to": "DataWindow", "label": "Open"}, {"from": "DataWindow", "to": "FitWindow", "label": "Analyze"}],
+  "functions": [
+    {
+      "name": "LoadFile",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:DataWindow.LoadButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read measurements", "target": "data:Measures", "detail": "x, y, error", "x": 260, "y": 40},
+        {"kind": "Statistics", "detail": "Mean, deviation, quartiles", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:DataWindow.Summary", "detail": "Summary", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    },
+    {
+      "name": "FitData",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:FitWindow.FitButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:FitWindow.FormulaBox", "detail": "Formula and its unknowns", "x": 260, "y": 40},
+        {"kind": "Fit curve", "detail": "Least squares with the errors", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:FitWindow.Plot", "detail": "Points and curve", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:FitWindow.Residuals", "detail": "Differences", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ],
+  "data": [{"name": "Measures", "kind": "CSV file", "location": "data/Measures.csv", "tables": "Measures: x real, y real, error real"}]
+}

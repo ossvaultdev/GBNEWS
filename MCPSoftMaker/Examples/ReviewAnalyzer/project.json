@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "name": "ReviewAnalyzer",
+  "category": "Artificial intelligence",
+  "description": "Reads the opinions of customers and shows what they like and dislike.",
+  "guide": "First train a classifier in MODELS with a CSV file of opinions already sorted, named Opinion. The Python program then asks it through the REST server.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "python",
+  "framework": "tkinter",
+  "tools": "Matplotlib (PSF-based)",
+  "apiServer": true,
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The opinions.",
+      "width": 960,
+      "height": 436,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Button", "name": "LoadButton", "text": "Load a file", "x": 24, "y": 24, "width": 112, "height": 32},
+        {"kind": "Button", "name": "AnalyzeButton", "text": "Analyze", "x": 152, "y": 24, "width": 112, "height": 32},
+        {"kind": "ProgressBar", "name": "Progress", "x": 280, "y": 24, "width": 176, "height": 16},
+        {"kind": "DataGrid", "name": "ReviewGrid", "text": "Opinion | Result | Certainty", "x": 24, "y": 72, "width": 576, "height": 340},
+        {"kind": "Chart", "name": "ShareChart", "text": "Good and bad opinions", "x": 616, "y": 72, "width": 320, "height": 340}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "AnalyzeReviews",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.AnalyzeButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Reviews", "detail": "Texts", "x": 260, "y": 40},
+        {"kind": "Loop", "detail": "Each text", "x": 480, "y": 40},
+        {"kind": "Call API", "detail": "POST http://127.0.0.1:5080/api/models/Opinion/classify", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.ReviewGrid", "detail": "Result", "x": 920, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.ShareChart", "detail": "Shares", "x": 1140, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}, {"from": 4, "to": 5}]
+    }
+  ],
+  "data": [{"name": "Reviews", "kind": "CSV file", "location": "data/Reviews.csv", "tables": "Reviews: Text text, Day date"}]
+}

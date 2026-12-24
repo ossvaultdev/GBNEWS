@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "name": "KanbanBoard",
+  "category": "Web sites",
+  "description": "A board of cards to organize the work of a team, by drag and drop.",
+  "guide": "The board first works alone in the browser. Then ask Claude Code for an API to share it: the function ShareBoard describes it.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "typescript",
+  "framework": "react",
+  "apiServer": true,
+  "screens": [
+    {
+      "name": "Board",
+      "kind": "Page",
+      "notes": "The columns.",
+      "width": 960,
+      "height": 520,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "NavBar", "name": "MainBar", "text": "Board | Archive", "x": 24, "y": 24, "width": 560, "height": 48},
+        {"kind": "ListBox", "name": "TodoList", "text": "To do", "x": 24, "y": 88, "width": 288, "height": 360},
+        {"kind": "ListBox", "name": "DoingList", "text": "In progress", "notes": "At most three cards.", "x": 328, "y": 88, "width": 288, "height": 360},
+        {"kind": "ListBox", "name": "DoneList", "text": "Done", "x": 632, "y": 88, "width": 288, "height": 360},
+        {"kind": "Button", "name": "NewCardButton", "text": "New card", "x": 24, "y": 464, "width": 112, "height": 32}
+      ]
+    },
+    {
+      "name": "Card",
+      "kind": "Page",
+      "notes": "One card.",
+      "width": 960,
+      "height": 320,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "TitleBox", "text": "Title", "x": 24, "y": 24, "width": 600, "height": 32},
+        {"kind": "TextArea", "name": "TextBox", "text": "Description", "x": 24, "y": 72, "width": 912, "height": 96},
+        {"kind": "ComboBox", "name": "PersonBox", "text": "Person", "x": 24, "y": 184, "width": 176, "height": 32},
+        {"kind": "DatePicker", "name": "DuePicker", "text": "Due day", "x": 216, "y": 184, "width": 176, "height": 32},
+        {"kind": "ComboBox", "name": "ColorBox", "text": "Color", "x": 408, "y": 184, "width": 176, "height": 32},
+        {"kind": "Button", "name": "SaveButton", "text": "Save", "x": 24, "y": 232, "width": 112, "height": 32}
+      ]
+    }
+  ],
+  "links": [{"from": "Board", "to": "Card", "control": "NewCardButton", "label": "New"}, {"from": "Card", "to": "Board", "control": "SaveButton", "label": "Saved"}],
+  "functions": [
+    {
+      "name": "MoveCard",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Board.TodoList", "detail": "A card is dropped in another column", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Is there room in this column?", "x": 260, "y": 40},
+        {"kind": "Write data", "detail": "Storage of the browser", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:Board.DoingList", "detail": "Card at its new place", "x": 700, "y": 40},
+        {"kind": "Show message", "detail": "At most three cards in progress", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 4, "label": "no"}, {"from": 2, "to": 3}]
+    },
+    {
+      "name": "ShareBoard",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Card.SaveButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Call API", "detail": "PUT /api/cards/{id}, with the version to notice two changes at the same time", "x": 260, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}]
+    }
+  ]
+}

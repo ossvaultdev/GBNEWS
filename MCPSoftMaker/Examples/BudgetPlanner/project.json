@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "name": "BudgetPlanner",
+  "category": "Finance",
+  "description": "The budget of a family: accounts, categories, planned and real expenses.",
+  "guide": "Import the CSV file of your bank with ImportStatement: adapt the columns to your bank. A model could sort the expenses: see MODELS, Text classification.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "avalonia",
+  "tools": "LiveCharts2 (MIT), CommunityToolkit.Mvvm (MIT)",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The month.",
+      "width": 960,
+      "height": 408,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "ComboBox", "name": "MonthBox", "text": "Month", "x": 24, "y": 24, "width": 176, "height": 32},
+        {"kind": "Button", "name": "ImportButton", "text": "Import a statement", "x": 216, "y": 24, "width": 160, "height": 32},
+        {"kind": "KpiTile", "name": "IncomeTile", "text": "Income", "x": 24, "y": 72, "width": 288, "height": 96},
+        {"kind": "KpiTile", "name": "ExpenseTile", "text": "Expenses", "x": 328, "y": 72, "width": 288, "height": 96},
+        {"kind": "KpiTile", "name": "SavedTile", "text": "Saved", "x": 632, "y": 72, "width": 288, "height": 96},
+        {"kind": "BudgetTable", "name": "BudgetTable", "x": 24, "y": 184, "width": 536, "height": 200},
+        {"kind": "Chart", "name": "CategoryChart", "text": "Expenses by category", "x": 576, "y": 184, "width": 360, "height": 200}
+      ]
+    },
+    {
+      "name": "AccountWindow",
+      "kind": "Window",
+      "notes": "The movements of an account.",
+      "width": 960,
+      "height": 456,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "LedgerTable", "name": "MovementTable", "text": "Day | Text | Amount | Category", "x": 24, "y": 24, "width": 912, "height": 360},
+        {"kind": "ComboBox", "name": "CategoryBox", "text": "Category", "x": 24, "y": 400, "width": 176, "height": 32}
+      ]
+    }
+  ],
+  "links": [{"from": "MainWindow", "to": "AccountWindow", "control": "CategoryChart", "label": "Details"}],
+  "functions": [
+    {
+      "name": "ImportStatement",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.ImportButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Statement", "detail": "Lines", "x": 260, "y": 40},
+        {"kind": "Loop", "detail": "Each line", "x": 480, "y": 40},
+        {"kind": "Condition", "detail": "Already imported?", "x": 700, "y": 40},
+        {"kind": "Write data", "target": "data:Budget", "detail": "Movements", "x": 920, "y": 40},
+        {"kind": "Calculate", "detail": "Totals by category", "x": 1140, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.BudgetTable", "detail": "Planned and real", "x": 1360, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4, "label": "no"}, {"from": 4, "to": 5}, {"from": 5, "to": 6}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Budget",
+      "kind": "SQLite",
+      "location": "data/Budget.db",
+      "tables": "Accounts: Id integer, Name text, Balance real\nMovements: Id integer, AccountId integer, Day date, Text text, Amount real, CategoryId integer\nCategories: Id integer, Name text, Planned real"
+    },
+    {
+      "name": "Statement",
+      "kind": "CSV file",
+      "location": "data/Statement.csv",
+      "tables": "Statement: Day date, Text text, Amount real",
+      "notes": "The file downloaded from the bank."
+    }
+  ]
+}

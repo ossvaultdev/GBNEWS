@@ -1,0 +1,23 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:TaskList"
+        x:Class="TaskList.MainWindow"
+        Title="TaskList" Width="560" Height="560" MinWidth="360" MinHeight="320">
+  <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12" Margin="16">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+      <TextBox x:Name="TitleBox" PlaceholderText="What must be done?" MaxLength="200" />
+      <Button Grid.Column="1" x:Name="AddButton" Content="Add" IsDefault="True" Click="OnAdd" />
+    </Grid>
+    <ListBox x:Name="ItemList" Grid.Row="1">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="local:TaskItem">
+          <CheckBox Content="{Binding Title}" IsChecked="{Binding IsDone}" IsCheckedChanged="OnChecked" />
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+      <TextBlock x:Name="CountText" VerticalAlignment="Center" />
+      <Button Grid.Column="1" x:Name="ClearButton" Content="Remove finished tasks" Click="OnClear" />
+    </Grid>
+  </Grid>
+</Window>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='site.css').path }}">
+</head>
+<body>
+  <main>
+    <h1>{{ name }}</h1>
+    {% if answers is not none %}
+    <p class="score">{{ score }} correct answers out of {{ questions | length }}. <a href="/">Try again</a></p>
+    {% endif %}
+    <form action="/result">
+      {% for question in questions %}
+      {% set number = loop.index0 %}
+      <fieldset{% if answers is not none %} disabled class="{{ 'right' if answers.get(number) == question.answer else 'wrong' }}"{% endif %}>
+        <legend>{{ loop.index }}. {{ question.text }}</legend>
+        {% for choice in question.choices %}
+        <label><input type="radio" name="q{{ number }}" value="{{ loop.index0 }}" required{% if answers and answers.get(number) == loop.index0 %} checked{% endif %}> {{ choice }}</label>
+        {% endfor %}
+        {% if answers is not none %}<p>{{ question.choices[question.answer] }}. {{ question.reason }}</p>{% endif %}
+      </fieldset>
+      {% endfor %}
+      {% if answers is none %}<button>Show my score</button>{% endif %}
+    </form>
+  </main>
+</body>
+</html>

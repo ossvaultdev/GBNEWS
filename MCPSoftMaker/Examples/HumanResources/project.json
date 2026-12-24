@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "name": "HumanResources",
+  "category": "Business",
+  "description": "Employees, leave requests and their approval.",
+  "guide": "Follow a leave request from Leave to Approvals. Each person sees only what their role allows.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "java",
+  "framework": "spring-thymeleaf",
+  "tools": "Hibernate ORM (Apache-2.0), Apache POI (Excel files) (Apache-2.0)",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The day of the employee.",
+      "width": 960,
+      "height": 480,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "KpiTile", "name": "DaysTile", "text": "Days left", "x": 24, "y": 24, "width": 448, "height": 96},
+        {"kind": "KpiTile", "name": "WaitingTile", "text": "Waiting requests", "x": 488, "y": 24, "width": 448, "height": 96},
+        {"kind": "CalendarView", "name": "TeamCalendar", "text": "Who is away", "x": 24, "y": 136, "width": 912, "height": 320}
+      ]
+    },
+    {
+      "name": "Employees",
+      "kind": "Page",
+      "notes": "For the human resources team.",
+      "width": 960,
+      "height": 464,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "SearchBox", "x": 24, "y": 24, "width": 300, "height": 32},
+        {"kind": "EmployeeTable", "name": "EmployeeTable", "x": 24, "y": 72, "width": 912, "height": 320},
+        {"kind": "Button", "name": "ExportButton", "text": "Export to Excel", "x": 24, "y": 408, "width": 160, "height": 32}
+      ]
+    },
+    {
+      "name": "Leave",
+      "kind": "Page",
+      "notes": "Asks for days off.",
+      "width": 960,
+      "height": 320,
+      "mapX": 300,
+      "mapY": 150,
+      "controls": [
+        {"kind": "DatePicker", "name": "FromPicker", "text": "First day", "x": 24, "y": 24, "width": 176, "height": 32},
+        {"kind": "DatePicker", "name": "ToPicker", "text": "Last day", "x": 216, "y": 24, "width": 176, "height": 32},
+        {"kind": "ComboBox", "name": "ReasonBox", "text": "Holiday | Family | Training", "x": 408, "y": 24, "width": 176, "height": 32},
+        {"kind": "TextArea", "name": "CommentBox", "text": "Comment", "x": 24, "y": 72, "width": 912, "height": 96},
+        {"kind": "Button", "name": "AskButton", "text": "Send the request", "x": 24, "y": 184, "width": 160, "height": 32}
+      ]
+    },
+    {
+      "name": "Approvals",
+      "kind": "Page",
+      "notes": "For the managers.",
+      "width": 960,
+      "height": 368,
+      "mapX": 300,
+      "mapY": 260,
+      "controls": [{"kind": "ApprovalList", "name": "ApprovalList", "x": 24, "y": 24, "width": 912, "height": 320}]
+    }
+  ],
+  "links": [
+    {"from": "Home", "to": "Leave", "label": "Ask"},
+    {"from": "Home", "to": "Approvals", "label": "Manager"},
+    {"from": "Home", "to": "Employees", "label": "Human resources"}
+  ],
+  "functions": [
+    {
+      "name": "AskLeave",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Leave.AskButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Calculate", "detail": "Working days between the dates", "x": 260, "y": 40},
+        {"kind": "Condition", "detail": "Enough days left?", "x": 480, "y": 40},
+        {"kind": "Write data", "target": "data:Staff", "detail": "Leaves: waiting", "x": 700, "y": 40},
+        {"kind": "Send email", "detail": "Manager", "x": 920, "y": 40},
+        {"kind": "Show message", "detail": "Not enough days", "x": 700, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3, "label": "yes"}, {"from": 2, "to": 5, "label": "no"}, {"from": 3, "to": 4}]
+    },
+    {
+      "name": "Decide",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Approvals.ApprovalList", "detail": "Decided", "x": 40, "y": 40},
+        {"kind": "Check permission", "detail": "Manager of this employee", "x": 260, "y": 40},
+        {"kind": "Approve or refuse", "detail": "With a comment", "x": 480, "y": 40},
+        {"kind": "Write data", "target": "data:Staff", "detail": "Leaves and DaysLeft", "x": 700, "y": 40},
+        {"kind": "Write audit log", "detail": "Decision", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Staff",
+      "kind": "PostgreSQL",
+      "location": "",
+      "tables": "Employees: Id integer, Name text, Department text, ManagerId integer, Start date, DaysLeft integer\nLeaves: Id integer, EmployeeId integer, FirstDay date, LastDay date, Reason text, State text"
+    }
+  ]
+}

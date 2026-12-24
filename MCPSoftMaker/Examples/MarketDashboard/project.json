@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "name": "MarketDashboard",
+  "category": "Finance",
+  "description": "The whole LM Market Pulse application under your own name: prices, forecasts, news and economy.",
+  "guide": "This one needs no writing: run it, then change it. It reads free Internet services. A forecast is not financial advice.",
+  "type": "Gui",
+  "navigation": "Workspace",
+  "language": "csharp",
+  "framework": "marketpulse",
+  "screens": [
+    {
+      "name": "MarketScreen",
+      "kind": "Workspace",
+      "notes": "Prices of an instrument and their forecast.",
+      "width": 960,
+      "height": 488,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "InstrumentPicker", "name": "MarketInstrument", "x": 24, "y": 24, "width": 200, "height": 32},
+        {"kind": "ComboBox", "name": "RangeBox", "text": "1mo | 3mo | 1y", "x": 240, "y": 24, "width": 176, "height": 32},
+        {"kind": "Button", "name": "LoadButton", "text": "Load", "x": 432, "y": 24, "width": 112, "height": 32},
+        {"kind": "MarketChart", "name": "PriceChart", "x": 24, "y": 72, "width": 616, "height": 240},
+        {"kind": "ForecastPanel", "name": "ForecastPanel", "x": 656, "y": 72, "width": 280, "height": 240},
+        {"kind": "IndicatorChart", "name": "IndicatorChart", "x": 24, "y": 328, "width": 912, "height": 136}
+      ]
+    },
+    {
+      "name": "NewsScreen",
+      "kind": "Workspace",
+      "notes": "Headlines with their sentiment.",
+      "width": 960,
+      "height": 416,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "InstrumentPicker", "name": "NewsInstrument", "x": 24, "y": 24, "width": 200, "height": 32},
+        {"kind": "Button", "name": "RefreshButton", "text": "Refresh", "x": 240, "y": 24, "width": 112, "height": 32},
+        {"kind": "NewsTable", "name": "NewsTable", "x": 24, "y": 72, "width": 912, "height": 320}
+      ]
+    }
+  ],
+  "links": [{"from": "MarketScreen", "to": "NewsScreen", "label": "News"}],
+  "functions": [
+    {
+      "name": "LoadPrices",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MarketScreen.LoadButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:MarketScreen.MarketInstrument", "detail": "Symbol", "x": 260, "y": 40},
+        {"kind": "Market data", "detail": "Prices", "x": 480, "y": 40},
+        {"kind": "Forecast", "detail": "Chosen models", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:MarketScreen.PriceChart", "detail": "Prices and forecast", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ]
+}

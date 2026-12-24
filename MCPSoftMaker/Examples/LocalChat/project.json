@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "name": "LocalChat",
+  "category": "Artificial intelligence",
+  "description": "A chat with a language model that runs on your own computer, without any cost.",
+  "guide": "Install Ollama, then download the model: ollama pull llama3.2. No text leaves your computer.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "csharp",
+  "framework": "blazor",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The conversation.",
+      "width": 960,
+      "height": 456,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "AiChat", "name": "Chat", "text": "Ask a question", "x": 24, "y": 24, "width": 912, "height": 360},
+        {"kind": "ComboBox", "name": "ModelBox", "text": "Assistant | Reader", "x": 24, "y": 400, "width": 176, "height": 32},
+        {"kind": "Button", "name": "ClearButton", "text": "New conversation", "x": 216, "y": 400, "width": 180, "height": 32}
+      ]
+    },
+    {
+      "name": "Pictures",
+      "kind": "Page",
+      "notes": "Asks about a picture.",
+      "width": 960,
+      "height": 376,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "FileUpload", "name": "PictureUpload", "x": 24, "y": 24, "width": 224, "height": 32},
+        {"kind": "Image", "name": "Picture", "x": 24, "y": 72, "width": 360, "height": 280},
+        {"kind": "TextViewer", "name": "DescriptionViewer", "text": "What the model sees", "x": 400, "y": 72, "width": 536, "height": 280}
+      ]
+    }
+  ],
+  "links": [{"from": "Home", "to": "Pictures", "label": "Pictures"}],
+  "functions": [
+    {
+      "name": "Ask",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Home.Chat", "detail": "Message sent", "x": 40, "y": 40},
+        {"kind": "Ask model", "target": "model:Assistant", "detail": "Whole conversation", "x": 260, "y": 40},
+        {"kind": "Set value", "target": "control:Home.Chat", "detail": "Answer, word by word", "x": 480, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}]
+    },
+    {
+      "name": "DescribePicture",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Pictures.PictureUpload", "detail": "FileSelected", "x": 40, "y": 40},
+        {"kind": "Set value", "target": "control:Pictures.Picture", "detail": "Picture", "x": 260, "y": 40},
+        {"kind": "Ask model", "target": "model:Reader", "detail": "Describe this picture", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:Pictures.DescriptionViewer", "detail": "Description", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ],
+  "models": [
+    {"name": "Assistant", "kind": "Ollama model", "source": "llama3.2", "notes": "Answers the questions."},
+    {"name": "Reader", "kind": "Ollama model", "source": "llava:7b", "notes": "Describes a picture."}
+  ]
+}

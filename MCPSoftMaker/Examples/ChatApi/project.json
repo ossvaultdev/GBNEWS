@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "name": "ChatApi",
+  "category": "Web APIs",
+  "description": "Rooms, messages and presence for a chat program, with live messages.",
+  "guide": "The messages arrive through a WebSocket, the history through requests. Limit the number of messages of each user.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "typescript",
+  "framework": "express",
+  "tools": "Prisma ORM (Apache-2.0)",
+  "docker": true,
+  "screens": [
+    {
+      "name": "Rooms",
+      "kind": "Resource",
+      "notes": "The rooms.",
+      "width": 800,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "GET", "name": "ListRooms", "text": "/api/rooms", "x": 24, "y": 24, "width": 520, "height": 40},
+        {"kind": "POST", "name": "CreateRoom", "text": "/api/rooms", "x": 24, "y": 80, "width": 520, "height": 40},
+        {"kind": "POST", "name": "JoinRoom", "text": "/api/rooms/{id}/members", "x": 24, "y": 136, "width": 520, "height": 40}
+      ]
+    },
+    {
+      "name": "Messages",
+      "kind": "Resource",
+      "notes": "The messages.",
+      "width": 800,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 150,
+      "controls": [
+        {"kind": "GET", "name": "ReadMessages", "text": "/api/rooms/{id}/messages?before=1000&count=50", "x": 24, "y": 24, "width": 520, "height": 40},
+        {"kind": "POST", "name": "SendMessage", "text": "/api/rooms/{id}/messages", "x": 24, "y": 80, "width": 520, "height": 40},
+        {"kind": "DELETE", "name": "DeleteMessage", "text": "/api/messages/{id}", "x": 24, "y": 136, "width": 520, "height": 40},
+        {"kind": "GET", "name": "LiveMessages", "text": "/api/rooms/{id}/live", "notes": "WebSocket.", "x": 24, "y": 192, "width": 520, "height": 40}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "Send",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Messages.SendMessage", "detail": "Request", "x": 40, "y": 40},
+        {"kind": "Check permission", "detail": "Member of the room", "x": 260, "y": 40},
+        {"kind": "Condition", "detail": "Fewer than 20 messages in the last minute?", "x": 480, "y": 40},
+        {"kind": "Write data", "target": "data:Chat", "detail": "Messages", "x": 700, "y": 40},
+        {"kind": "Loop", "detail": "Each open connection of the room", "x": 920, "y": 40},
+        {"kind": "Set value", "target": "control:Messages.LiveMessages", "detail": "New message", "x": 1140, "y": 40},
+        {"kind": "Set value", "detail": "429", "x": 700, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3, "label": "yes"}, {"from": 2, "to": 6, "label": "no"}, {"from": 3, "to": 4}, {"from": 4, "to": 5}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Chat",
+      "kind": "PostgreSQL",
+      "location": "",
+      "tables": "Rooms: Id integer, Name text\nMembers: RoomId integer, UserId integer\nMessages: Id integer, RoomId integer, UserId integer, Text text, SentAt date"
+    }
+  ]
+}
