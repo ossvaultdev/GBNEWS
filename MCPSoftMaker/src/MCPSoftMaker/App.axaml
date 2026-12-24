@@ -55,9 +55,9 @@
       <Setter Property="Background" Value="#7A1F1F" />
     </Style>
     <Style Selector="ListBox.stages ListBoxItem">
-      <Setter Property="MinWidth" Value="104" />
-      <Setter Property="Margin" Value="0,0,6,0" />
-      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="MinWidth" Value="76" />
+      <Setter Property="Margin" Value="0,0,4,0" />
+      <Setter Property="Padding" Value="8,8" />
       <Setter Property="CornerRadius" Value="2" />
       <Setter Property="Background" Value="#A0A8A4" />
       <Setter Property="Foreground" Value="#111111" />

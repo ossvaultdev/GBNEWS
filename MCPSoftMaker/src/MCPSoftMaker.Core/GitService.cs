@@ -86,8 +86,8 @@ public static class GitService
             var blocked = result.Interrupted && arguments[0] is not "commit"
                           || !result.Success && result.Message.Contains("Permission denied", StringComparison.Ordinal)
                                              && !result.Message.Contains("publickey", StringComparison.Ordinal);
-            if (!blocked || attempt == 7 || arguments[0] is "clone" or "rebase") return result;
-            await Task.Delay(300 * attempt, token);
+            if (!blocked || attempt == 12 || arguments[0] is "clone" or "rebase") return result;
+            await Task.Delay(Math.Min(300 * attempt, 2000), token);
         }
     }
 }

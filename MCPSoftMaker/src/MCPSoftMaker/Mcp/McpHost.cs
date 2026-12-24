@@ -21,6 +21,7 @@ public static class McpHost
         builder.Services.AddSingleton<ProjectService>();
         builder.Services.AddSingleton<ModelService>();
         builder.Services.AddSingleton<FinanceService>();
+        builder.Services.AddSingleton<AgentService>();
         builder.Services
             .AddMcpServer()
             .WithStdioServerTransport()

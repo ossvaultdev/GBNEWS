@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using MCPSoftMaker.Controls;
+using MCPSoftMaker.Core;
 using MCPSoftMaker.ViewModels;
 
 namespace MCPSoftMaker.Views;
@@ -139,6 +140,12 @@ public partial class WorkspaceView : UserControl
             Stage.Links or Stage.Functions => GraphSurface.ToGraph(point),
             _ => point
         });
+    }
+
+    private void OnDomain(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: Domain domain }) _model?.AddDomainCommand.Execute(domain);
+        DomainButton.Flyout?.Hide();
     }
 
     private void EndDrag()

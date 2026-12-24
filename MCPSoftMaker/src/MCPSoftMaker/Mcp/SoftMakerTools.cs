@@ -7,7 +7,7 @@ namespace MCPSoftMaker.Mcp;
 
 /// <summary>What Claude can do with MCPSoftMaker. The open interface shows each change within two seconds.</summary>
 [McpServerToolType]
-public sealed class SoftMakerTools(MetadataStore store, DesignService design, ProjectService projects, ModelService models, FinanceService finance)
+public sealed class SoftMakerTools(MetadataStore store, DesignService design, ProjectService projects, ModelService models, FinanceService finance, AgentService agents)
 {
     [McpServerTool(Name = "open_interface"), Description("Opens the MCPSoftMaker graphical interface on the user's computer.")]
     public static string OpenInterface()
@@ -32,7 +32,8 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
         "\n\nStorage: " + string.Join(", ", Catalog.StorageKinds) +
         string.Concat(Enum.GetValues<ProjectType>().Select(t =>
             $"\n\n{t} screens: {string.Join(", ", Catalog.ScreenKinds(t))}\n{t} controls: {string.Join(", ", Catalog.ControlsFor(t).Select(c => c.Kind))}")) +
-        "\n\nFunction steps: " + string.Join(", ", Catalog.Nodes.Select(n => n.Kind));
+        "\n\nFunction steps: " + string.Join(", ", Catalog.Nodes.Select(n => n.Kind)) +
+        "\n\nReady-made screens: " + string.Join(", ", DomainService.Domains.Select(d => d.Name));
 
     [McpServerTool(Name = "get_design", ReadOnly = true), Description("Returns the complete design of a project: screens, controls, links, data and functions.")]
     public string GetDesign([Description("Project name")] string project) => Run(() => DesignDocument.Build(design, Project(project)));
@@ -44,10 +45,11 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
         [Description("Framework id from list_options")] string framework,
         [Description("What the program does")] string description = "",
         [Description("Optional address of an existing GitHub repository")] string remoteUrl = "",
-        [Description("For a GUI: Windows, Mdi or Workspace")] string navigation = "",
+        [Description("For a GUI: Windows, Mdi or Workspace. For a mobile application: Stack or BottomTabs")] string navigation = "",
         [Description("Optional storage kind from list_options")] string storage = "",
         [Description("True to add a C# REST API server beside the program")] bool apiServer = false,
         [Description("True to add the financial functions and their screens")] bool financial = false,
+        [Description("Optional ready-made screens: Science, Administration, Video and audio editing, Video game")] string[]? readyScreens = null,
         CancellationToken cancellationToken = default)
     {
         try
@@ -60,12 +62,12 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
             }
             NavigationMode? mode = navigation.Length == 0 ? null
                 : Enum.TryParse<NavigationMode>(navigation, true, out var parsed) ? parsed
-                : throw new InvalidOperationException("Navigation: Windows, Mdi or Workspace.");
+                : throw new InvalidOperationException("Navigation: Windows, Mdi, Workspace, Stack or BottomTabs.");
             var created = await projects.CreateAsync(new NewProjectOptions
             {
                 Name = name, ParentFolder = parentFolder, Description = description, RemoteUrl = remoteUrl,
                 Language = info.Language, Framework = info.Id, Type = info.Type, Navigation = mode, Storage = storage,
-                ApiServer = apiServer, Finance = financial, InstallExtensions = false
+                ApiServer = apiServer, Finance = financial, Domains = readyScreens ?? [], InstallExtensions = false
             }, token: cancellationToken);
             return $"{name} was created in {created.Project.Folder}." +
                    string.Concat(created.Warnings.Select(w => $"\nWarning: {w}"));
@@ -174,6 +176,33 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
     [McpServerTool(Name = "add_financial_frame"), Description("Adds the financial functions of LM Market Pulse as a C# library (prices, 12 forecast models, technical indicators, news sentiment, economic series, dividends) and the screens that use them. For a complete ready-made program, use create_project with the framework marketpulse instead.")]
     public string AddFinancialFrame(string project) =>
         Run(() => $"Added. The design now holds {finance.AddFrame(Project(project)).Name}; get_design shows how to call the functions.");
+
+    [McpServerTool(Name = "add_ready_screens"), Description("Draws ready-made screens with their functions, to change afterwards: Science, Administration, Finance, Video and audio editing, Video game.")]
+    public string AddReadyScreens(string project, [Description("One of the five names")] string domain) =>
+        Run(() => $"Added, starting with {new DomainService(design).AddScreens(Project(project), domain).Name}. get_design shows the screens, the functions and the rules to respect.");
+
+    [McpServerTool(Name = "create_agent"), Description("Adds an AI agent to the user's program, as C# code: a simple one, or a recursive one that gives work to other agents. The same name changes its parameters.")]
+    public string CreateAgent(
+        string project, [Description("Name of its C# class")] string name, [Description("What the agent does, and how")] string instructions,
+        [Description("True when it can give parts of its work to other agents")] bool recursive = false,
+        [Description("Claude (the user needs an API key, and pays for it) or Ollama (free, on this computer)")] string provider = AgentService.Claude,
+        [Description("Such as claude-opus-5-6 or qwen3; empty for the default")] string model = "", [Description("Claude only: low, medium, high, xhigh, max")] string effort = "",
+        [Description("Its own tools, one per line: name(parameter:type, other:int?): description. Write ! before the colon when the person must approve each use")] string tools = "",
+        bool readFiles = false, bool writeFiles = false, [Description("Work folder for the files")] string folder = "agent-files",
+        int maxTurns = 20, [Description("Recursive: levels of agents, 1 to 5")] int maxDepth = 2, [Description("Recursive: agents in all")] int maxAgents = 8,
+        int totalTokens = 200_000, int answerTokens = 16_000, int minutes = 10, int parallel = 3, [Description("True to draw its screen in the design")] bool screen = true) =>
+        Run(() =>
+        {
+            var target = Project(project);
+            var agent = agents.Add(target, new AgentDefinition
+            {
+                Name = name, Instructions = instructions, Recursive = recursive, Provider = provider, Effort = effort, Tools = tools, ReadFiles = readFiles, WriteFiles = writeFiles,
+                Model = model.Length > 0 ? model : provider == AgentService.Ollama ? AgentService.OllamaModels[0] : AgentService.ClaudeModels[0],
+                Folder = folder, MaxTurns = maxTurns, MaxDepth = maxDepth, MaxAgents = maxAgents, TotalTokens = totalTokens, AnswerTokens = answerTokens,
+                Minutes = minutes, Parallel = parallel, Screen = screen
+            });
+            return $"{agent.Kind} {agent.Name} is in the project. {agent.Details} Try it: dotnet run --project src/{target.Name}.AgentApp -- {agent.Name} \"task\"";
+        });
 
     [McpServerTool(Name = "add_skill"), Description("Adds a Claude Code skill to a project, in .claude/skills. Never replaces an existing one.")]
     public string AddSkill(

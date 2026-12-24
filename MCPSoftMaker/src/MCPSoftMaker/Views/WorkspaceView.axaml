@@ -10,7 +10,7 @@
     <Grid RowDefinitions="Auto,Auto,*,Auto">
       <Border Background="#302C2C" Padding="14,10">
         <Grid ColumnDefinitions="*,Auto">
-          <ListBox x:Name="Stages" Classes="stages" Background="Transparent" SelectedIndex="{Binding StageIndex}" AutomationProperties.Name="Stages">
+          <ListBox x:Name="Stages" Classes="stages" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectedIndex="{Binding StageIndex}" AutomationProperties.Name="Stages">
             <ListBox.ItemsPanel>
               <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
             </ListBox.ItemsPanel>
@@ -19,6 +19,7 @@
             <ListBoxItem>FUNCTIONS</ListBoxItem>
             <ListBoxItem>DATA</ListBoxItem>
             <ListBoxItem>MODELS</ListBoxItem>
+            <ListBoxItem>AGENTS</ListBoxItem>
             <ListBoxItem>CLAUDE TOOLS</ListBoxItem>
             <ListBoxItem>CLAUDE CODE</ListBoxItem>
           </ListBox>
@@ -72,7 +73,7 @@
           <Grid RowDefinitions="Auto,Auto,*" RowSpacing="6">
             <TextBlock Text="PALETTE" FontWeight="Bold" Margin="2,2,0,0" />
             <ComboBox Grid.Row="1" ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" HorizontalAlignment="Stretch"
-                      Background="White" IsVisible="{Binding IsDesign}" AutomationProperties.Name="Plug category" />
+                      Background="White" IsVisible="{Binding HasCategories}" AutomationProperties.Name="Plug category" />
             <ListBox x:Name="PaletteList" Grid.Row="2" ItemsSource="{Binding Palette}" Background="Transparent" AutomationProperties.Name="Palette">
               <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="vm:PaletteItem">
@@ -89,8 +90,25 @@
           <Grid ColumnDefinitions="*,Auto" Margin="12,8" MinHeight="32">
             <TextBlock Classes="title" Text="{Binding StageTitle}" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
-              <Button Content="ADD FINANCIAL FRAME" Command="{Binding AddFinanceCommand}" IsVisible="{Binding IsDesign}"
-                      ToolTip.Tip="Adds the functions of LM Market Pulse and the screens that use them." />
+              <Button x:Name="DomainButton" Content="ADD READY-MADE SCREENS" IsVisible="{Binding IsDesign}"
+                      ToolTip.Tip="Science, administration, finance, video and audio, games: screens and functions to change as you like.">
+                <Button.Flyout>
+                  <Flyout Placement="BottomEdgeAlignedRight">
+                    <ItemsControl ItemsSource="{Binding Domains}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="core:Domain">
+                          <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,2" Click="OnDomain" AutomationProperties.Name="{Binding Name}">
+                            <StackPanel Spacing="2">
+                              <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                              <TextBlock Classes="hint" Text="{Binding Description}" />
+                            </StackPanel>
+                          </Button>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </Flyout>
+                </Button.Flyout>
+              </Button>
               <Button Content="NEW FUNCTION" Command="{Binding AddFunctionCommand}" IsVisible="{Binding IsFunctions}" />
               <Button Content="WRITE WITH CLAUDE" Classes="primary" Command="{Binding PromptFunctionCommand}" IsVisible="{Binding IsFunctions}" />
               <Button Content="CREATE THE FILE" Command="{Binding CreateDataFileCommand}" IsVisible="{Binding IsData}" />
@@ -121,6 +139,9 @@
             </ListBox>
           </Border>
           <v:ModelsView Grid.Row="1" DataContext="{Binding Models}" IsVisible="{Binding Workspace.IsModels}" />
+          <ScrollViewer Grid.Row="1" Margin="12,0,12,12" IsVisible="{Binding IsAgents}">
+            <v:AgentsView DataContext="{Binding Agents}" />
+          </ScrollViewer>
           <ScrollViewer Grid.Row="1" Margin="12,0,12,12" IsVisible="{Binding IsTools}">
             <v:ClaudeToolsView DataContext="{Binding ClaudeTools}" />
           </ScrollViewer>

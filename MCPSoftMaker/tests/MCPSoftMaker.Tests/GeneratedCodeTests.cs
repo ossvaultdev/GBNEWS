@@ -90,6 +90,157 @@ public class GeneratedCodeTests
             .Where(f => !f.Contains("obj")), f => File.ReadAllText(f).Contains("LMMarketPulse"));
     }
 
+    /// <summary>Two local servers answer like Claude and Ollama: no key and no internet are needed.</summary>
+    [Fact]
+    public async Task The_agents_of_a_project_work()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var created = await workspace.Projects.CreateAsync(workspace.Options("My-Agents", "avalonia", ProjectType.Gui) with
+        {
+            ApiServer = true,
+            Agents =
+            [
+                AgentService.Examples[0] with { AnswerTokens = 32_000, Effort = "high", Tools = AgentService.Examples[0].Tools + "\nset_price(value:number, final:bool?)!: Changes a \"price\" {0}" },
+                AgentService.Examples[1] with { Name = "Local", Provider = AgentService.Ollama, Model = "qwen3", Screen = false }
+            ]
+        });
+        Assert.True(created.Warnings.Count == 0, string.Join('\n', created.Warnings));
+        var project = created.Project;
+        await BuildAsync(project);
+        var files = Directory.CreateDirectory(Path.Combine(project.Folder, "agent-files"));
+        File.WriteAllText(Path.Combine(files.FullName, "facts.txt"), "The sky is blue.");
+
+        // Claude: it reads a file, asks to write another one, then answers.
+        using (var claude = new FakeServer(5988, body => body["messages"]!.AsArray().Count switch
+               {
+                   1 => Claude("tool_use", """{"type":"thinking","thinking":"","signature":"abc"}""", Use("a", "read_file", """{"path":"facts.txt"}"""), Use("b", "read_file", """{"path":"../My-Agents.slnx"}""")),
+                   3 => Claude("tool_use", Use("c", "write_file", """{"path":"out/report.txt","content":"Blue"}"""), Use("d", "find_customer", """{"name":"A"}""")),
+                   _ => Claude("end_turn", """{"type":"text","text":"It is done."}""")
+               }))
+        {
+            var run = await RunAgentAsync(project, "Assistant", "y\n", new() { ["ANTHROPIC_BASE_URL"] = "http://127.0.0.1:5988", ["ANTHROPIC_API_KEY"] = "test" });
+            Assert.True(run.Success, run.Output);
+            Assert.Contains("It is done.", run.Output);
+            Assert.Equal("Blue", File.ReadAllText(Path.Combine(files.FullName, "out", "report.txt")));
+            Assert.Equal(3, claude.Requests.Count);
+            var (first, second, third) = (claude.Requests[0], claude.Requests[1], claude.Requests[2]);
+            Assert.Equal("claude-opus-5-6", (string?)first["model"]);
+            Assert.Equal("high", (string?)first["output_config"]!["effort"]);
+            Assert.Equal("default", (string?)first["fallbacks"]);
+            Assert.Null(first["temperature"]);
+            Assert.Equal(["current_time", "list_files", "read_file", "write_file", "find_customer", "set_price"], first["tools"]!.AsArray().Select(t => (string)t!["name"]!));
+            Assert.Equal("number", (string?)first["tools"]![5]!["input_schema"]!["properties"]!["value"]!["type"]);
+            Assert.Equal("abc", (string?)second["messages"]![1]!["content"]![0]!["signature"]);
+            Assert.Contains("The sky is blue.", second["messages"]![2]!.ToJsonString());
+            Assert.Contains("outside the work folder", second["messages"]![2]!["content"]![1]!.ToJsonString());
+            Assert.Contains("not written yet", third["messages"]![4]!["content"]![1]!.ToJsonString());
+        }
+
+        // Ollama: the first agent gives the work to a second one.
+        using (var ollama = new FakeServer(11434, body => (string?)body["messages"]!.AsArray().Last()!["content"] switch
+               {
+                   "part" => """{"message":{"role":"assistant","content":"The part is ready."},"done_reason":"stop","eval_count":5}""",
+                   "The part is ready." => """{"message":{"role":"assistant","content":"All is ready."},"done_reason":"stop","eval_count":5}""",
+                   _ => """{"message":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"delegate","arguments":{"task":"part"}}}]},"done_reason":"stop"}"""
+               }))
+        {
+            var run = await RunAgentAsync(project, "Local", "", []);
+            Assert.True(run.Success, run.Output);
+            Assert.Contains("All is ready.", run.Output);
+            Assert.Contains("2 agents, 3 turns, 10 tokens", run.Output);
+
+            // Over HTTP.
+            using var server = Process.Start(new ProcessStartInfo("dotnet", ["run", "--no-build", "--project", "src/My-Agents.Api", "--urls", "http://127.0.0.1:5989"])
+            {
+                WorkingDirectory = project.Folder, UseShellExecute = false, Environment = { ["API_KEY"] = "secret" }
+            })!;
+            try
+            {
+                using var http = new HttpClient { BaseAddress = new Uri("http://127.0.0.1:5989") };
+                await WaitAsync(http);
+                Assert.Equal(HttpStatusCode.Unauthorized, (await http.PostAsJsonAsync("/api/agents/Local/run", new { task = "work" })).StatusCode);
+                http.DefaultRequestHeaders.Add("X-Api-Key", "secret");
+                Assert.Contains("All is ready.", await (await http.PostAsJsonAsync("/api/agents/Local/run", new { task = "work" })).Content.ReadAsStringAsync());
+                Assert.Equal(HttpStatusCode.BadRequest, (await http.PostAsJsonAsync("/api/agents/Local/run", new { task = "" })).StatusCode);
+            }
+            finally
+            {
+                server.Kill(true);
+                await server.WaitForExitAsync();
+            }
+        }
+
+        static string Use(string id, string name, string input) => $$"""{"type":"tool_use","id":"{{id}}","name":"{{name}}","input":{{input}}}""";
+        static string Claude(string stop, params string[] blocks) =>
+            $$"""{"id":"m","type":"message","role":"assistant","model":"claude-opus-5-6","stop_reason":"{{stop}}","stop_sequence":null,"content":[{{string.Join(',', blocks)}}],"usage":{"input_tokens":10,"output_tokens":5} }""";
+    }
+
+    private static async Task<(bool Success, string Output)> RunAgentAsync(SoftProject project, string agent, string input, Dictionary<string, string> environment)
+    {
+        var start = new ProcessStartInfo("dotnet", ["run", "--no-build", "--project", "src/My-Agents.AgentApp", "--", agent, "do", "the", "work"])
+        {
+            WorkingDirectory = project.Folder, UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true
+        };
+        foreach (var (key, value) in environment) start.Environment[key] = value;
+        using var process = Process.Start(start)!;
+        var (output, errors) = (process.StandardOutput.ReadToEndAsync(), process.StandardError.ReadToEndAsync());
+        await process.StandardInput.WriteAsync(input);
+        process.StandardInput.Close();
+        await process.WaitForExitAsync().WaitAsync(TimeSpan.FromMinutes(2));
+        return (process.ExitCode == 0, await output + await errors);
+    }
+
+    /// <summary>Answers each JSON request with a prepared JSON text.</summary>
+    private sealed class FakeServer : IDisposable
+    {
+        private readonly HttpListener _listener = new();
+        public List<JsonNode> Requests { get; } = [];
+
+        public FakeServer(int port, Func<JsonNode, string> answer)
+        {
+            _listener.Prefixes.Add($"http://127.0.0.1:{port}/");
+            _listener.Start();
+            _ = Task.Run(async () =>
+            {
+                while (true)
+                {
+                    var context = await _listener.GetContextAsync();
+                    var body = (await JsonNode.ParseAsync(context.Request.InputStream))!;
+                    lock (Requests) Requests.Add(body);
+                    context.Response.ContentType = "application/json";
+                    await context.Response.OutputStream.WriteAsync(System.Text.Encoding.UTF8.GetBytes(answer(body)));
+                    context.Response.Close();
+                }
+            });
+        }
+
+        public void Dispose() => _listener.Close();
+    }
+
+    /// <summary>The parts of a mobile application that need no phone tools: the shared code, the computer version and the web version.</summary>
+    [Fact]
+    public async Task The_mobile_applications_build()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var avalonia = (await workspace.Projects.CreateAsync(workspace.Options("My-Phone", "avalonia-mobile", ProjectType.Mobile) with { Finance = true, Agents = [AgentService.Examples[0]] })).Project;
+        await BuildAsync(avalonia);
+        var program = File.ReadAllText(Path.Combine(avalonia.Folder, "src/My-Phone/My-Phone.csproj"));
+        Assert.DoesNotContain("Finance", program);
+        Assert.DoesNotContain("Agents", program);
+
+        var web = await workspace.CreateAsync("My-Web", "pwa", ProjectType.Mobile);
+        var published = await ProcessRunner.RunAsync("dotnet", ["publish", "src/My-Web", "-c", "Release", "-m:1", "-nodeReuse:false", "-warnaserror", "-p:UseSharedCompilation=false", "-o", "site"], web.Folder, timeout: TimeSpan.FromMinutes(8));
+        Assert.True(published.Success, published.Output[Math.Max(0, published.Output.Length - 3000)..]);
+        var page = File.ReadAllText(Path.Combine(web.Folder, "site/wwwroot/index.html"));
+        Assert.DoesNotContain("#[", page);
+        Assert.Contains("icon.svg", File.ReadAllText(Path.Combine(web.Folder, "site/wwwroot/service-worker-assets.js")));
+
+        // The tests of a MAUI project do not need the phone tools either.
+        var maui = await workspace.CreateAsync("My-Maui", "maui", ProjectType.Mobile);
+        var tested = await ProcessRunner.RunAsync("dotnet", ["test", "tests/My-Maui.Tests", "-m:1", "-nodeReuse:false", "-p:UseSharedCompilation=false"], maui.Folder, timeout: TimeSpan.FromMinutes(5));
+        Assert.True(tested.Success, tested.Output);
+    }
+
     private static async Task BuildAsync(SoftProject project)
     {
         var result = await ProcessRunner.RunAsync("dotnet", ["build", "-m:1", "-nodeReuse:false", "-warnaserror", "-p:UseSharedCompilation=false"], project.Folder, timeout: TimeSpan.FromMinutes(8));

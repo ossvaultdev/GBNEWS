@@ -468,14 +468,15 @@ public static partial class ClaudeTools
         }
     }
 
-    /// <summary>Reads the tools of a new server: name(parameter:type, parameter:type?): description.</summary>
-    public static IReadOnlyList<McpToolInfo> ParseServerTools(string text)
+    /// <summary>Reads the tools of a new server or agent: name(parameter:type, parameter:type?): description.</summary>
+    /// <param name="approvals">Accepts "!" before the colon: the person must approve each use.</param>
+    public static IReadOnlyList<McpToolInfo> ParseServerTools(string text, bool approvals = false)
     {
         var tools = new List<McpToolInfo>();
         foreach (var line in text.Split('\n', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
         {
             var match = ToolPattern().Match(line);
-            if (!match.Success) throw new InvalidOperationException($"\"{line}\": write name(parameter:type): description. Example: find_customer(name:string, limit:int?): Finds the customers.");
+            if (!match.Success || match.Groups[3].Length > 0 && !approvals) throw new InvalidOperationException($"\"{line}\": write name(parameter:type): description. Example: find_customer(name:string, limit:int?): Finds the customers.");
             var parameters = new List<McpParameter>();
             foreach (var parameter in match.Groups[2].Value.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
             {
@@ -485,7 +486,7 @@ public static partial class ClaudeTools
                 parameters.Add(new(parts.Groups[1].Value, parts.Groups[2].Value is "number" ? "double" : parts.Groups[2].Value, parts.Groups[3].Length > 0));
             }
             // Optional parameters come last in C#.
-            tools.Add(new(match.Groups[1].Value, match.Groups[3].Value.Trim(), parameters.OrderBy(p => p.Optional).ToArray()));
+            tools.Add(new(match.Groups[1].Value, match.Groups[4].Value.Trim(), parameters.OrderBy(p => p.Optional).ToArray(), match.Groups[3].Length > 0));
         }
         if (tools.Count == 0) throw new InvalidOperationException("Write at least one tool, such as get_status(): Tells whether the program works.");
         var repeated = tools.GroupBy(t => t.MethodName, StringComparer.OrdinalIgnoreCase).FirstOrDefault(g => g.Count() > 1);
@@ -553,14 +554,14 @@ public static partial class ClaudeTools
     [GeneratedRegex("^[A-Za-z0-9_-]{1,64}$")] private static partial Regex ServerPattern();
     [GeneratedRegex("^[A-Za-z_][A-Za-z0-9_-]*$")] private static partial Regex PairPattern();
     [GeneratedRegex("key|token|secret|password|authorization", RegexOptions.IgnoreCase)] private static partial Regex SecretPattern();
-    [GeneratedRegex(@"^([A-Za-z][A-Za-z0-9_]{0,63})\s*\(([^)]*)\)\s*:\s*(.+)$")] private static partial Regex ToolPattern();
+    [GeneratedRegex(@"^([A-Za-z][A-Za-z0-9_]{0,63})\s*\(([^)]*)\)\s*(!)?\s*:\s*(.+)$")] private static partial Regex ToolPattern();
     [GeneratedRegex(@"^([A-Za-z][A-Za-z0-9_]*)\s*:\s*(string|int|number|bool)(\?)?$")] private static partial Regex ParameterPattern();
     [GeneratedRegex(@"\A---\r?\n(?:.*\r?\n)*?description:[ \t]*(.*)")] private static partial Regex DescriptionPattern();
 }
 
 public sealed record McpParameter(string Name, string Type, bool Optional);
 
-public sealed record McpToolInfo(string Name, string Description, IReadOnlyList<McpParameter> Parameters)
+public sealed record McpToolInfo(string Name, string Description, IReadOnlyList<McpParameter> Parameters, bool NeedsApproval = false)
 {
     public string MethodName => string.Concat(Name.Split('_', StringSplitOptions.RemoveEmptyEntries).Select(w => char.ToUpperInvariant(w[0]) + w[1..]));
 }

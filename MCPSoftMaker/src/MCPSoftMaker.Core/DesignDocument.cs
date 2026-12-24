@@ -57,6 +57,19 @@ public static class DesignDocument
             }
         }
 
+        var used = allControls.Select(c => c.Kind).Distinct().Select(Catalog.Control).ToArray();
+        if (used.Any(c => c.Description.Length > 0))
+        {
+            text.AppendLine().AppendLine("## Meaning of the controls").AppendLine();
+            foreach (var control in used.Where(c => c.Description.Length > 0)) Item(control.Kind, control.Description);
+        }
+        var categories = used.Select(c => c.Category).Append(project.Type == ProjectType.Mobile ? "Mobile" : "").Distinct().Where(DomainService.Rules.ContainsKey).ToArray();
+        if (categories.Length > 0)
+        {
+            text.AppendLine().AppendLine("## Rules to respect").AppendLine();
+            foreach (var category in categories) Item(category, DomainService.Rules[category]);
+        }
+
         var names = screens.ToDictionary(x => x.Id, x => x.Name);
         var links = store.ScreenLinks(project.Id);
         if (links.Count > 0)
@@ -84,6 +97,8 @@ public static class DesignDocument
             }
         }
 
+        var agents = models.Where(AgentService.IsAgent).ToArray();
+        models = models.Except(agents).ToArray();
         if (models.Count > 0 || ModelProject.HasServer(project))
         {
             text.AppendLine().AppendLine("## AI models").AppendLine();
@@ -102,6 +117,24 @@ public static class DesignDocument
             }
         }
 
+        if (agents.Length > 0)
+        {
+            text.AppendLine().AppendLine("## AI agents").AppendLine();
+            text.AppendLine($"They are ready in the C# library `src/{project.Name}.Agents`: use them, do not write another loop. Their parameters are changed in MCPSoftMaker.");
+            text.AppendLine("Show the steps, let the user stop the work, and ask the user in a dialog when `approve` is called. Progress can come from another thread.");
+            foreach (var agent in agents)
+            {
+                text.AppendLine().AppendLine($"### {agent.Name} ({agent.Kind})").AppendLine();
+                if (project.Type != ProjectType.Mobile) text.AppendLine($"- In C#: `{ModelProject.Usage(project, agent)}`");
+                if (ModelProject.HasServer(project)) text.AppendLine($"- Over HTTP: `POST {ModelProject.AgentRoute(agent)}` with a `task`");
+                text.AppendLine($"- In a terminal: `dotnet run --project src/{project.Name}.AgentApp -- {agent.Name} \"task\"`");
+                if (File.Exists(Path.Combine(project.Folder, $"src/{project.Name}.Agents/{agent.Name}Tools.cs")))
+                    text.AppendLine($"- Its own tools are in `{agent.Name}Tools.cs`: write their work there, and check the values, which come from a model.");
+                Item("Parameters", agent.Details);
+                Item("Notes", agent.Notes);
+            }
+        }
+
         if (project.Framework == FinanceService.Application)
         {
             text.AppendLine().AppendLine("## Financial functions").AppendLine();
@@ -111,6 +144,7 @@ public static class DesignDocument
         else if (ModelProject.HasFinance(project))
         {
             text.AppendLine().AppendLine("## Financial functions").AppendLine();
+            if (project.Type == ProjectType.Mobile) text.AppendLine("The phone calls them over HTTP. The C# library belongs to the REST server.").AppendLine();
             text.AppendLine($"They are ready in the C# library `src/{project.Name}.Finance`: call the class `{ModelProject.FinanceNamespace(project)}.Market`, do not write them again.").AppendLine();
             text.AppendLine("- Instruments: `Market.Search(\"apple\")`");
             text.AppendLine("- Prices: `await Market.HistoryAsync(\"AAPL\", \"1y\")`");

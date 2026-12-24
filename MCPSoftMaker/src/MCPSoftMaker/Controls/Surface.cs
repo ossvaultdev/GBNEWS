@@ -53,14 +53,23 @@ public abstract class Surface : Control
         }
     }
 
+    /// <summary>The two points that bend a wire. A wire that goes back passes below the objects, not through their text.</summary>
+    protected static (Point First, Point Second) Bends(Point from, Point to)
+    {
+        var back = to.X < from.X;
+        var bend = back ? Math.Clamp((from.X - to.X) / 2, 30, 120) : Math.Max(30, (to.X - from.X) / 2);
+        var drop = back ? Math.Max(0, 44 - Math.Abs(to.Y - from.Y)) : 0;
+        return (from + new Vector(bend, drop), to + new Vector(-bend, drop));
+    }
+
     protected static void DrawWire(DrawingContext context, Point from, Point to, IPen? pen = null)
     {
-        var bend = Math.Max(30, Math.Abs(to.X - from.X) / 2);
+        var (first, second) = Bends(from, to);
         var geometry = new StreamGeometry();
         using (var path = geometry.Open())
         {
             path.BeginFigure(from, false);
-            path.CubicBezierTo(from + new Vector(bend, 0), to - new Vector(bend, 0), to);
+            path.CubicBezierTo(first, second, to);
             path.EndFigure(false);
         }
         context.DrawGeometry(null, pen ?? Wire, geometry);

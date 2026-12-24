@@ -1,9 +1,9 @@
 namespace MCPSoftMaker.Core;
 
-public enum ProjectType { Gui, WebServer, WebApi }
+public enum ProjectType { Gui, WebServer, WebApi, Mobile }
 
 /// <summary>How the screens of the project are presented to its users.</summary>
-public enum NavigationMode { Windows, Mdi, Workspace, Pages, Resources }
+public enum NavigationMode { Windows, Mdi, Workspace, Pages, Resources, Stack, BottomTabs }
 
 public enum RequestStatus { Pending, Running, Done, Failed }
 

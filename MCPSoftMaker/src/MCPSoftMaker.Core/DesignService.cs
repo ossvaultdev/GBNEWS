@@ -27,8 +27,8 @@ public sealed class DesignService(MetadataStore store)
             Kind = kind,
             Name = Available(name, kind.Replace(" ", ""), screens.Select(x => x.Name)),
             Notes = notes,
-            Width = kind is "Dialog" ? 480 : 800,
-            Height = kind is "Dialog" ? 320 : 500,
+            Width = project.Type == ProjectType.Mobile ? 390 : kind is "Dialog" ? 480 : 800,
+            Height = project.Type == ProjectType.Mobile ? 780 : kind is "Dialog" ? 320 : 500,
             MapX = 40 + screens.Count % 4 * 220,
             MapY = 40 + screens.Count / 4 * 120
         };
