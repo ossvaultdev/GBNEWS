@@ -8,7 +8,10 @@ public static class DesignDocument
 {
     public const string RelativePath = ".softmaker/DESIGN.md";
 
-    public static string Build(DesignService design, SoftProject project)
+    public static string Build(DesignService design, SoftProject project) =>
+        design.Store.Read(() => BuildText(design, project));
+
+    private static string BuildText(DesignService design, SoftProject project)
     {
         var store = design.Store;
         var framework = Catalog.Framework(project.Framework);
@@ -24,13 +27,18 @@ public static class DesignDocument
         Item("Project license", project.License);
 
         var screens = store.Screens(project.Id);
+        var allControls = store.ProjectControls(project.Id);
+        var controlsByScreen = allControls.ToLookup(c => c.ScreenId);
+        var sources = store.DataSources(project.Id);
+        var models = store.Models(project.Id);
+        var targets = DesignService.TargetNames(screens, allControls, sources, models);
         text.AppendLine().AppendLine("## Screens");
         foreach (var screen in screens)
         {
             text.AppendLine().AppendLine($"### {screen.Name} ({screen.Kind}, {N(screen.Width)} x {N(screen.Height)})");
             Paragraph(screen.Notes);
-            var controls = store.Controls(screen.Id);
-            if (controls.Count == 0) continue;
+            var controls = controlsByScreen[screen.Id];
+            if (!controls.Any()) continue;
             text.AppendLine();
             if (project.Type == ProjectType.WebApi)
             {
@@ -56,12 +64,11 @@ public static class DesignDocument
             text.AppendLine().AppendLine("## Links between screens").AppendLine();
             foreach (var link in links)
             {
-                var trigger = link.ControlId is { } id ? $", opened by {design.DescribeTarget($"control:{id}")}" : "";
+                var trigger = link.ControlId is { } id ? $", opened by {DesignService.DescribeTarget(targets, $"control:{id}")}" : "";
                 text.AppendLine($"- {names[link.FromScreenId]} -> {names[link.ToScreenId]}{trigger}{Suffix(link.Label)}");
             }
         }
 
-        var sources = store.DataSources(project.Id);
         if (sources.Count > 0)
         {
             text.AppendLine().AppendLine("## Data");
@@ -77,25 +84,80 @@ public static class DesignDocument
             }
         }
 
+        if (models.Count > 0 || ModelProject.HasServer(project))
+        {
+            text.AppendLine().AppendLine("## AI models").AppendLine();
+            text.AppendLine($"They are ready in the C# library `src/{project.Name}.Models`: use them, do not write them again.");
+            if (ModelProject.HasServer(project))
+            {
+                text.AppendLine($"The REST server `src/{project.Name}.Api` serves them. Add your own routes in its Program.cs, not in ModelEndpoints.cs.");
+            }
+            foreach (var model in models)
+            {
+                text.AppendLine().AppendLine($"### {model.Name} ({model.Kind})").AppendLine();
+                text.AppendLine($"- In C#: `{ModelProject.Usage(project, model)}`");
+                if (ModelProject.HasServer(project)) text.AppendLine($"- Over HTTP: `POST {ModelProject.Route(model)}`");
+                Item("Measured", model.Details);
+                Item("Notes", model.Notes);
+            }
+        }
+
+        if (project.Framework == FinanceService.Application)
+        {
+            text.AppendLine().AppendLine("## Financial functions").AppendLine();
+            text.AppendLine("The program is a complete copy of LM Market Pulse: MarketScreen, NewsScreen and CorporateScreen are its PRICE, NEWS and CORPORATE " +
+                            "workspaces, already written in MainWindow. Change them only when the request says so.");
+        }
+        else if (ModelProject.HasFinance(project))
+        {
+            text.AppendLine().AppendLine("## Financial functions").AppendLine();
+            text.AppendLine($"They are ready in the C# library `src/{project.Name}.Finance`: call the class `{ModelProject.FinanceNamespace(project)}.Market`, do not write them again.").AppendLine();
+            text.AppendLine("- Instruments: `Market.Search(\"apple\")`");
+            text.AppendLine("- Prices: `await Market.HistoryAsync(\"AAPL\", \"1y\")`");
+            text.AppendLine("- Forecasts: `await Market.ForecastAsync(prices, \"Average\", steps: 5)`, `Market.Compare(prices, 5)`, models in `Market.Models`");
+            text.AppendLine("- News and sentiment: `await Market.NewsAsync(\"AAPL\")`, `Market.AnalyzeSentiment(\"headline\")`");
+            text.AppendLine("- Economic series: `Market.MacroSeries`, `await Market.MacroAsync(\"UNRATE\")`");
+            text.AppendLine("- Dividends and splits: `await Market.CorporateActionsAsync(\"AAPL\")`");
+            if (ModelProject.HasServer(project)) text.AppendLine("- Over HTTP: `/api/market/...` and `/api/macro/...`, in FinanceEndpoints.cs");
+            text.AppendLine("- Show with each forecast that it is an estimate, not investment advice.");
+        }
+
+        var claude = ClaudeItems(project);
+        if (claude.Count > 0)
+        {
+            text.AppendLine().AppendLine("## Claude Code tools").AppendLine();
+            foreach (var tool in claude)
+            {
+                text.AppendLine($"- {tool.Kind switch { ClaudeToolKind.Agent => "Sub-agent", ClaudeToolKind.McpServer => "MCP server", _ => "Skill" }} {tool.Name}{Suffix(tool.Summary)}");
+            }
+            if (Directory.Exists(Path.Combine(project.Folder, "src")) && Directory.EnumerateDirectories(Path.Combine(project.Folder, "src"), "*.Mcp").Any())
+            {
+                text.AppendLine().AppendLine("The user's own MCP servers are the C# projects `src/*.Mcp`. When a request concerns them, write the work of the tools in ServerTools.cs. " +
+                                             "Nothing but the protocol may go to their standard output.");
+            }
+        }
+
         var functions = store.Functions(project.Id);
         if (functions.Count > 0)
         {
             text.AppendLine().AppendLine("## Functions");
+            var nodesByFunction = store.ProjectNodes(project.Id).ToLookup(n => n.FunctionId);
+            var linksByNode = store.ProjectNodeLinks(project.Id).ToLookup(l => l.FromNodeId);
             foreach (var function in functions)
             {
                 text.AppendLine().AppendLine($"### {function.Name}");
                 Paragraph(function.Notes);
-                var nodes = store.Nodes(function.Id);
+                var nodes = nodesByFunction[function.Id];
                 var numbers = nodes.Select((node, index) => (node.Id, Number: index + 1)).ToDictionary(x => x.Id, x => x.Number);
-                var nodeLinks = store.NodeLinks(function.Id);
+
                 text.AppendLine();
                 foreach (var node in nodes)
                 {
-                    var next = nodeLinks.Where(x => x.FromNodeId == node.Id)
+                    var next = linksByNode[node.Id]
                         .Select(x => $"step {numbers[x.ToNodeId]}" + (x.Label.Length > 0 ? $" ({x.Label})" : ""))
                         .ToArray();
                     text.AppendLine(
-                        $"{numbers[node.Id]}. {node.Kind}{Suffix(design.DescribeTarget(node.Target))}{Suffix(node.Detail)}" +
+                        $"{numbers[node.Id]}. {node.Kind}{Suffix(DesignService.DescribeTarget(targets, node.Target))}{Suffix(node.Detail)}" +
                         (next.Length > 0 ? $" -> then {string.Join(", ", next)}" : ""));
                 }
             }
@@ -113,8 +175,25 @@ public static class DesignDocument
         }
     }
 
+    private static IReadOnlyList<ClaudeTool> ClaudeItems(SoftProject project)
+    {
+        try
+        {
+            return ClaudeTools.List(project).Where(t => t.Kind != ClaudeToolKind.Hook).ToArray();
+        }
+        catch (Exception exception) when (Failures.IsExpected(exception))
+        {
+            // A settings file that the user is changing must not prevent the design from being written.
+            return [];
+        }
+    }
+
     public static void Write(DesignService design, SoftProject project)
     {
+        if (!Directory.Exists(project.Folder))
+        {
+            throw new InvalidOperationException($"The folder {project.Folder} no longer exists.");
+        }
         var path = Path.Combine(project.Folder, RelativePath);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, Build(design, project));

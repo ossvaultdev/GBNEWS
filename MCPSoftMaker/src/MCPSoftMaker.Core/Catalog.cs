@@ -37,6 +37,7 @@ public static class Catalog
     public static IReadOnlyList<FrameworkInfo> Frameworks { get; } =
     [
         new("avalonia", "Avalonia", "csharp", ProjectType.Gui, "MIT", Extensions: ["avaloniateam.vscode-avalonia"]),
+        new(FinanceService.Application, "Financial application: prices, forecasts, news (Avalonia)", "csharp", ProjectType.Gui, "MIT", Extensions: ["avaloniateam.vscode-avalonia"]),
         new("wpf", "WPF (Windows only)", "csharp", ProjectType.Gui, "MIT"),
         new("winforms", "Windows Forms (Windows only)", "csharp", ProjectType.Gui, "MIT"),
         new("razor", "ASP.NET Core Razor Pages", "csharp", ProjectType.WebServer, "MIT"),
@@ -63,6 +64,9 @@ public static class Catalog
     [
         new("CommunityToolkit.Mvvm", "csharp", Gui, "MIT", false),
         new("LiveCharts2", "csharp", Gui, "MIT", false),
+        new("ML.NET", "csharp", All, "MIT", false),
+        new("ONNX Runtime", "csharp", All, "MIT", false),
+        new("LLamaSharp", "csharp", All, "MIT", false),
         new("Entity Framework Core", "csharp", All, "MIT", false),
         new("Serilog", "csharp", All, "Apache-2.0", false),
         new("Bootstrap", "csharp", Web, "MIT", false),
@@ -71,12 +75,14 @@ public static class Catalog
         new("DevExpress", "csharp", [ProjectType.Gui, ProjectType.WebServer], "commercial", true),
         new("Syncfusion", "csharp", [ProjectType.Gui, ProjectType.WebServer], "commercial, free community edition under conditions", true),
         new("SQLAlchemy", "python", All, "MIT", false),
+        new("Hugging Face Transformers", "python", All, "Apache-2.0", false),
         new("Matplotlib", "python", Gui, "PSF-based", false),
         new("Bootstrap", "python", Web, "MIT", false),
         new("Prisma ORM", "typescript", Servers, "Apache-2.0", false),
         new("Bootstrap", "typescript", Web, "MIT", false),
         new("AG Grid Enterprise", "typescript", [ProjectType.Gui, ProjectType.WebServer], "commercial", true),
         new("Hibernate ORM", "java", All, "Apache-2.0", false),
+        new("LangChain4j", "java", All, "Apache-2.0", false),
         new("FlatLaf", "java", Gui, "Apache-2.0", false),
         new("Bootstrap", "java", Web, "MIT", false)
     ];
@@ -109,7 +115,17 @@ public static class Catalog
         new("Structure", "Tabs", 320, 200, "SelectionChanged", "Tab 1 | Tab 2"),
         new("Data", "FileViewer", 280, 152, "FileChanged"),
         new("Service", "Scheduler", 200, 40, "Tick", "Every 10 minutes"),
-        new("Service", "WebRequest", 240, 40, "Response", "GET https://")
+        new("Service", "WebRequest", 240, 40, "Response", "GET https://"),
+        new("AI", "AiModel", 240, 40, "Answer", "AI model"),
+        new("AI", "AiChat", 320, 240, "Answer", "Ask a question"),
+        new("Finance", "InstrumentPicker", 200, 32, "InstrumentSelected", "Choose an instrument"),
+        new("Finance", "MarketChart", 480, 240, "PointSelected", "Prices: line, OHLC or candlesticks"),
+        new("Finance", "VolumeChart", 480, 96, "PointSelected", "Volume"),
+        new("Finance", "IndicatorChart", 480, 136, "PointSelected", "RSI, MACD, Ichimoku, ADX"),
+        new("Finance", "ForecastPanel", 280, 240, "ForecastReady", "Forecast models"),
+        new("Finance", "NewsTable", 360, 184, "SelectionChanged", "Date | Headline | Sentiment"),
+        new("Finance", "MacroTable", 360, 184, "SelectionChanged", "Date | Series | Value"),
+        new("Finance", "CorporateActions", 360, 160, "SelectionChanged", "Date | Dividend or split")
     ];
 
     private static readonly ControlInfo[] GuiOnly =
@@ -147,6 +163,10 @@ public static class Catalog
         new("Loop", "Repeats the next steps"),
         new("Calculate", "Computes a result"),
         new("Call API", "Calls a web service"),
+        new("Ask model", "Sends a text to an AI model of the project"),
+        new("Market data", "Reads prices, an economic series, dividends or splits"),
+        new("Forecast", "Estimates the next prices"),
+        new("News sentiment", "Reads financial news and their sentiment"),
         new("Show message", "Informs the user"),
         new("Instruction", "Any other step, described in your own words")
     ];

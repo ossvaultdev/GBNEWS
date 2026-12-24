@@ -16,7 +16,7 @@ public class CoreTests
         var created = await workspace.Projects.CreateAsync(
             workspace.Options("My-App", id, framework.Type, framework.Language) with { Docker = true, Storage = "SQLite" });
 
-        Assert.Empty(created.Warnings);
+        Assert.True(created.Warnings.Count == 0, string.Join('\n', created.Warnings));
         var folder = created.Project.Folder;
         foreach (var file in new[] { "README.md", "LICENSE", ".gitignore", ".editorconfig", ".vscode/extensions.json", ".github/workflows/build.yml", DesignDocument.RelativePath })
         {
@@ -99,6 +99,8 @@ public class CoreTests
         var remote = Path.Combine(workspace.Folder, "remote.git");
         var seed = Directory.CreateDirectory(Path.Combine(workspace.Folder, "seed")).FullName;
         await TemporaryWorkspace.GitAsync(workspace.Folder, "init", "--bare", "-b", "main", remote);
+        // One pack instead of many small files, which an antivirus can hold while the tests load the computer.
+        await TemporaryWorkspace.GitAsync(remote, "config", "receive.unpackLimit", "1");
         await GitService.InitializeAsync(seed, default);
         await TemporaryWorkspace.GitAsync(seed, "remote", "add", "origin", remote);
         File.WriteAllText(Path.Combine(seed, "app.py"), "print(1)");
@@ -186,6 +188,76 @@ public class CoreTests
         source.Location = "../outside.db";
         Assert.Throws<InvalidOperationException>(() => DataFiles.Create(workspace.Folder, source));
         Assert.Throws<InvalidOperationException>(() => DataFiles.Parse("Customers; DROP: Id integer"));
+        Assert.Throws<InvalidOperationException>(() => DataFiles.Parse("Customers: Id integer\ncustomers: Id integer"));
+        source.Location = " ";
+        Assert.Throws<InvalidOperationException>(() => DataFiles.Create(workspace.Folder, source));
+    }
+
+    [Fact]
+    public void A_database_that_fails_leaves_no_file()
+    {
+        using var workspace = new TemporaryWorkspace();
+        // SQLite reserves the names that start with sqlite_.
+        var source = new DataSource { Kind = "SQLite", Location = "data/a.db", Tables = "sqlite_a: Id integer" };
+
+        Assert.Throws<SqliteException>(() => DataFiles.Create(workspace.Folder, source));
+
+        Assert.False(File.Exists(Path.Combine(workspace.Folder, "data", "a.db")));
+    }
+
+    [Fact]
+    public async Task A_step_never_follows_a_deleted_object_to_a_new_one()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+        var screen = workspace.Store.Screens(project.Id)[0];
+        var button = workspace.Design.AddControl(project, screen, "Button", 0, 0);
+        workspace.Design.AddNode(workspace.Design.AddFunction(project), "Event", 0, 0, $"control:{button.Id}");
+        workspace.Store.Delete(button);
+
+        var other = workspace.Design.AddControl(project, screen, "Button", 0, 0, "Other");
+
+        Assert.Equal(button.Id, other.Id);
+        Assert.Contains("1. Event: (deleted object)", DesignDocument.Build(workspace.Design, project));
+    }
+
+    [Fact]
+    public async Task A_small_control_keeps_its_place_near_the_edge()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+
+        var control = workspace.Design.AddControl(
+            project, workspace.Store.Screens(project.Id)[0], "Button", 760, 10, width: 40, height: 20);
+
+        Assert.Equal((760, 40), (control.X, control.Width));
+    }
+
+    [Fact]
+    public async Task Synchronizing_never_uses_the_repository_of_a_parent_folder()
+    {
+        using var workspace = new TemporaryWorkspace();
+        await GitService.InitializeAsync(workspace.Folder, default);
+        var inside = Directory.CreateDirectory(Path.Combine(workspace.Folder, "inside")).FullName;
+        File.WriteAllText(Path.Combine(inside, "a.txt"), "a");
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => GitService.SynchronizeAsync(inside, "Wrong", default));
+
+        Assert.Equal("", await TemporaryWorkspace.GitAsync(workspace.Folder, "diff", "--cached", "--name-only"));
+    }
+
+    [Fact]
+    public async Task A_request_that_cannot_start_is_not_left_running()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+        var request = workspace.Store.Add(new ClaudeRequest { ProjectId = project.Id, Prompt = "Work" });
+        project.Folder = Path.Combine(workspace.Folder, "missing");
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => workspace.Projects.GenerateAsync(project, request, null, default));
+
+        Assert.Equal(RequestStatus.Failed, workspace.Store.Find<ClaudeRequest>(request.Id)!.Status);
+        Assert.False(Directory.Exists(project.Folder));
     }
 
     [Fact]
@@ -217,9 +289,11 @@ public class CoreTests
     {
         var remote = Path.Combine(workspace.Folder, "remote.git");
         await TemporaryWorkspace.GitAsync(workspace.Folder, "init", "--bare", "-b", "main", remote);
+        // One pack instead of many small files, which an antivirus can hold while the tests load the computer.
+        await TemporaryWorkspace.GitAsync(remote, "config", "receive.unpackLimit", "1");
         var created = await workspace.Projects.CreateAsync(
             workspace.Options("Sample", "avalonia", ProjectType.Gui) with { RemoteUrl = remote });
-        Assert.Empty(created.Warnings);
+        Assert.True(created.Warnings.Count == 0, string.Join('\n', created.Warnings));
         return (remote, Path.Combine(workspace.Folder, "other"), created.Project);
     }
 }

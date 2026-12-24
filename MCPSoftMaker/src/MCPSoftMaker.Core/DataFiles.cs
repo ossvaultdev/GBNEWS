@@ -21,6 +21,10 @@ public static class DataFiles
         _ => null
     };
 
+    /// <summary>The file proposed for a new data source, or nothing for a database server.</summary>
+    public static string DefaultLocation(string kind, string name) =>
+        Extension(kind) is { } extension ? $"data/{name}{extension}" : "";
+
     public static IReadOnlyList<DataTable> Parse(string text)
     {
         var tables = new List<DataTable>();
@@ -40,7 +44,12 @@ public static class DataFiles
             {
                 throw new InvalidOperationException($"Table \"{parts[0]}\" has two fields named {twice.Key}.");
             }
-            tables.Add(new DataTable(Names.Item(parts[0]), fields));
+            var table = new DataTable(Names.Item(parts[0]), fields);
+            if (tables.Any(x => x.Name.Equals(table.Name, StringComparison.OrdinalIgnoreCase)))
+            {
+                throw new InvalidOperationException($"Two tables are named {table.Name}.");
+            }
+            tables.Add(table);
         }
         return tables;
 
@@ -62,13 +71,17 @@ public static class DataFiles
             throw new InvalidOperationException($"{source.Kind} runs on a server: Claude Code creates its tables from the design.");
         }
 
+        if (source.Location.Trim().Length == 0)
+        {
+            throw new InvalidOperationException("Enter the location of the file in the project first.");
+        }
         var root = Path.GetFullPath(projectFolder) + Path.DirectorySeparatorChar;
         var path = Path.GetFullPath(Path.Combine(root, source.Location));
         if (!path.StartsWith(root, StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidOperationException("The file must be inside the project folder.");
         }
-        if (File.Exists(path))
+        if (Path.Exists(path))
         {
             throw new InvalidOperationException($"{source.Location} already exists. It was not changed.");
         }
@@ -83,7 +96,16 @@ public static class DataFiles
         switch (source.Kind)
         {
             case "SQLite":
-                CreateDatabase(path, tables);
+                try
+                {
+                    CreateDatabase(path, tables);
+                }
+                catch (SqliteException)
+                {
+                    // An incomplete database would prevent a second attempt.
+                    File.Delete(path);
+                    throw;
+                }
                 break;
             case "JSON file":
                 File.WriteAllText(path, "{\n" + string.Join(",\n", tables.Select(t => $"  \"{t.Name}\": []")) + "\n}\n");

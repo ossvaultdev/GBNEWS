@@ -36,7 +36,8 @@ public sealed class DesignService(MetadataStore store)
     }
 
     public ScreenControl AddControl(
-        SoftProject project, Screen screen, string kind, double x, double y, string? name = null, string? text = null)
+        SoftProject project, Screen screen, string kind, double x, double y, string? name = null, string? text = null,
+        double width = 0, double height = 0, string notes = "")
     {
         EnsureUnlocked(project.Id);
         var kinds = Catalog.ControlsFor(project.Type);
@@ -51,8 +52,9 @@ public sealed class DesignService(MetadataStore store)
             Text = text ?? info.DefaultText,
             X = x,
             Y = y,
-            Width = info.Width,
-            Height = info.Height
+            Width = width > 0 ? width : info.Width,
+            Height = height > 0 ? height : info.Height,
+            Notes = notes
         };
         KeepInside(screen, control);
         return Store.Add(control);
@@ -137,30 +139,23 @@ public sealed class DesignService(MetadataStore store)
         return Store.Add(new DataSource
         {
             ProjectId = project.Id, Kind = kind, Name = name, Tables = tables,
-            Location = DataFiles.Extension(kind) is { } extension ? $"data/{name}{extension}" : ""
+            Location = DataFiles.DefaultLocation(kind, name)
         });
     }
 
-    /// <summary>The readable name of a node target.</summary>
-    public string DescribeTarget(string target)
+    /// <summary>The readable name of every object that a step can use, by target.</summary>
+    public static IReadOnlyDictionary<string, string> TargetNames(
+        IReadOnlyList<Screen> screens, IEnumerable<ScreenControl> controls, IEnumerable<DataSource> sources, IEnumerable<AiModel> models)
     {
-        var parts = target.Split(':');
-        if (parts.Length != 2 || !long.TryParse(parts[1], out var id))
-        {
-            return "";
-        }
-        switch (parts[0])
-        {
-            case "control" when Store.Find<ScreenControl>(id) is { } control:
-                return $"{Store.Find<Screen>(control.ScreenId)?.Name}.{control.Name}";
-            case "screen" when Store.Find<Screen>(id) is { } screen:
-                return screen.Name;
-            case "data" when Store.Find<DataSource>(id) is { } data:
-                return data.Name;
-            default:
-                return "(deleted object)";
-        }
+        var names = screens.ToDictionary(s => $"screen:{s.Id}", s => s.Name);
+        foreach (var control in controls) names[$"control:{control.Id}"] = $"{names[$"screen:{control.ScreenId}"]}.{control.Name}";
+        foreach (var source in sources) names[$"data:{source.Id}"] = source.Name;
+        foreach (var model in models) names[$"model:{model.Id}"] = model.Name;
+        return names;
     }
+
+    public static string DescribeTarget(IReadOnlyDictionary<string, string> names, string target) =>
+        target.Length == 0 ? "" : names.GetValueOrDefault(target, "(deleted object)");
 
     private static string Available(string? name, string prefix, IEnumerable<string> existing)
     {

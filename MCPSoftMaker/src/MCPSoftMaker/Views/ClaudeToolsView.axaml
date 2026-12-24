@@ -1,0 +1,150 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MCPSoftMaker.ViewModels"
+             x:Class="MCPSoftMaker.Views.ClaudeToolsView"
+             x:DataType="vm:ClaudeToolsViewModel">
+  <Grid ColumnDefinitions="3*,2*" ColumnSpacing="16">
+    <StackPanel Spacing="8">
+      <UniformGrid Rows="1" ColumnSpacing="8">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Kind" />
+          <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind}" HorizontalAlignment="Stretch" AutomationProperties.Name="Kind" />
+        </StackPanel>
+        <StackPanel Spacing="4">
+          <TextBlock Text="Start from" />
+          <ComboBox ItemsSource="{Binding Examples}" SelectedItem="{Binding Example}" HorizontalAlignment="Stretch" AutomationProperties.Name="Start from" />
+        </StackPanel>
+      </UniformGrid>
+      <TextBlock Classes="hint" Text="{Binding Hint}" />
+      <StackPanel Spacing="4" IsVisible="{Binding IsServer}">
+        <TextBlock Text="Server" />
+        <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding Source}" HorizontalAlignment="Stretch" AutomationProperties.Name="Server" />
+      </StackPanel>
+      <StackPanel Spacing="4" IsVisible="{Binding HasName}">
+        <TextBlock Text="Name" TextWrapping="Wrap" />
+        <TextBox Text="{Binding Name}" PlaceholderText="code-reviewer" AutomationProperties.Name="Tool name" />
+      </StackPanel>
+      <StackPanel Spacing="4" IsVisible="{Binding HasDescription}">
+        <TextBlock Text="Description: what it does and when Claude must use it" TextWrapping="Wrap" />
+        <TextBox Text="{Binding Description}" AcceptsReturn="True" TextWrapping="Wrap" Height="56" AutomationProperties.Name="Tool description" />
+      </StackPanel>
+      <StackPanel Spacing="4" IsVisible="{Binding IsText}">
+        <TextBlock Text="Instructions" TextWrapping="Wrap" />
+        <TextBox Text="{Binding Instructions}" AcceptsReturn="True" TextWrapping="Wrap" Height="120" AutomationProperties.Name="Instructions" />
+      </StackPanel>
+      <StackPanel Spacing="4" IsVisible="{Binding IsText}">
+        <TextBlock Text="{Binding ToolsLabel}" TextWrapping="Wrap" />
+        <TextBox Text="{Binding Tools}" PlaceholderText="Read, Grep, Bash(git log:*)" AutomationProperties.Name="Allowed tools" />
+      </StackPanel>
+      <UniformGrid Rows="1" ColumnSpacing="8">
+        <StackPanel Spacing="4" IsVisible="{Binding HasModel}">
+          <TextBlock Text="Model (empty: usual one)" />
+          <ComboBox ItemsSource="{Binding Models}" SelectedItem="{Binding Model}" HorizontalAlignment="Stretch" AutomationProperties.Name="Model (empty: usual one)" />
+        </StackPanel>
+        <StackPanel Spacing="4" IsVisible="{Binding IsText}">
+          <TextBlock Text="Effort (empty: usual one)" />
+          <ComboBox ItemsSource="{Binding Efforts}" SelectedItem="{Binding Effort}" HorizontalAlignment="Stretch" AutomationProperties.Name="Effort (empty: usual one)" />
+        </StackPanel>
+      </UniformGrid>
+      <StackPanel Spacing="6" IsVisible="{Binding IsSkill}">
+        <StackPanel Spacing="4">
+          <TextBlock Text="What the user can write after /name (optional)" TextWrapping="Wrap" />
+          <TextBox Text="{Binding ArgumentHint}" PlaceholderText="[file]" AutomationProperties.Name="Argument" />
+        </StackPanel>
+        <CheckBox Content="Only I start it, with /name" IsChecked="{Binding ManualOnly}" />
+        <CheckBox Content="Run it apart, in a sub-agent" IsChecked="{Binding Isolated}" />
+      </StackPanel>
+      <UniformGrid Rows="1" ColumnSpacing="8" IsVisible="{Binding IsAgent}">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Permissions (empty: usual ones)" />
+          <ComboBox ItemsSource="{Binding PermissionModes}" SelectedItem="{Binding PermissionMode}" HorizontalAlignment="Stretch" AutomationProperties.Name="Permissions (empty: usual ones)" />
+        </StackPanel>
+        <StackPanel Spacing="4">
+          <TextBlock Text="Maximum number of turns (optional)" TextWrapping="Wrap" />
+          <TextBox Text="{Binding MaxTurns}" AutomationProperties.Name="Turns" />
+        </StackPanel>
+      </UniformGrid>
+      <StackPanel Spacing="8" IsVisible="{Binding IsHook}">
+        <UniformGrid Rows="1" ColumnSpacing="8">
+          <StackPanel Spacing="4">
+            <TextBlock Text="Event" />
+            <ComboBox ItemsSource="{Binding Events}" SelectedItem="{Binding Event}" HorizontalAlignment="Stretch" AutomationProperties.Name="Event" />
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Text="Action" />
+            <ComboBox ItemsSource="{Binding Handlers}" SelectedItem="{Binding Handler}" HorizontalAlignment="Stretch" AutomationProperties.Name="Action" />
+          </StackPanel>
+        </UniformGrid>
+        <StackPanel Spacing="4">
+          <TextBlock Text="Filter" />
+          <TextBox Text="{Binding Matcher}" IsEnabled="{Binding HasMatcher}" AutomationProperties.Name="Filter" />
+          <TextBlock Classes="hint" Text="{Binding MatcherHint}" />
+        </StackPanel>
+        <StackPanel Spacing="4">
+          <TextBlock Text="{Binding ActionLabel}" TextWrapping="Wrap" />
+          <TextBox Text="{Binding Action}" AcceptsReturn="True" TextWrapping="Wrap" Height="80" AutomationProperties.Name="Hook action" />
+        </StackPanel>
+        <UniformGrid Rows="1" ColumnSpacing="8">
+          <StackPanel Spacing="4" IsVisible="{Binding HasShell}">
+            <TextBlock Text="Shell (empty: usual one)" />
+            <ComboBox ItemsSource="{Binding Shells}" SelectedItem="{Binding Shell}" HorizontalAlignment="Stretch" AutomationProperties.Name="Shell (empty: usual one)" />
+          </StackPanel>
+          <StackPanel Spacing="4">
+            <TextBlock Text="Time limit in seconds (optional)" TextWrapping="Wrap" />
+            <TextBox Text="{Binding Timeout}" AutomationProperties.Name="Time limit" />
+          </StackPanel>
+        </UniformGrid>
+      </StackPanel>
+      <StackPanel Spacing="4" IsVisible="{Binding IsNewServer}">
+        <TextBlock Text="Tools of the server, one per line: name(parameter:type): description. Types: string, int, number, bool; add ? when optional." TextWrapping="Wrap" />
+        <TextBox Text="{Binding ServerTools}" AcceptsReturn="True" TextWrapping="Wrap" Height="90" PlaceholderText="find_customer(name:string, limit:int?): Finds the customers" AutomationProperties.Name="Server tools" />
+      </StackPanel>
+      <StackPanel Spacing="8" IsVisible="{Binding IsProgram}">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Command" TextWrapping="Wrap" />
+          <TextBox Text="{Binding Command}" PlaceholderText="npx" AutomationProperties.Name="Server command" />
+        </StackPanel>
+        <StackPanel Spacing="4">
+          <TextBlock Text="Arguments, one per line" TextWrapping="Wrap" />
+          <TextBox Text="{Binding Arguments}" AcceptsReturn="True" TextWrapping="Wrap" Height="70" AutomationProperties.Name="Server arguments" />
+        </StackPanel>
+      </StackPanel>
+      <StackPanel Spacing="4" IsVisible="{Binding HasVariables}">
+        <TextBlock Text="Environment variables, one NAME=value per line. Write a secret as ${NAME}." TextWrapping="Wrap" />
+        <TextBox Text="{Binding Variables}" AcceptsReturn="True" TextWrapping="Wrap" Height="56" AutomationProperties.Name="Variables" />
+      </StackPanel>
+      <StackPanel Spacing="8" IsVisible="{Binding IsRemote}">
+        <StackPanel Spacing="4">
+          <TextBlock Text="Address" TextWrapping="Wrap" />
+          <TextBox Text="{Binding Address}" PlaceholderText="https://example.com/mcp" AutomationProperties.Name="Server address" />
+        </StackPanel>
+        <StackPanel Spacing="4">
+          <TextBlock Text="Headers, one Name: value per line. Write a secret as ${NAME}." TextWrapping="Wrap" />
+          <TextBox Text="{Binding Headers}" AcceptsReturn="True" TextWrapping="Wrap" Height="56" AutomationProperties.Name="Headers" />
+        </StackPanel>
+      </StackPanel>
+      <CheckBox Content="Let Claude use its tools without asking" IsChecked="{Binding AllowTools}" IsVisible="{Binding IsServer}" />
+      <Button x:Name="AddButton" Content="{Binding AddText}" Classes="primary" Command="{Binding AddCommand}" />
+      <TextBlock Text="{Binding Error}" Foreground="#8C2525" FontWeight="SemiBold" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      <TextBlock Text="{Binding Message}" TextWrapping="Wrap" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+    </StackPanel>
+    <StackPanel Grid.Column="1" Spacing="8">
+      <TextBlock Text="Tools of the project" FontWeight="SemiBold" />
+      <ListBox x:Name="ToolList" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" MinHeight="120" MaxHeight="280" AutomationProperties.Name="Tools of the project">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:ClaudeToolItem">
+            <StackPanel Spacing="2">
+              <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+              <TextBlock Classes="hint" Text="{Binding Summary}" MaxLines="2" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <TextBox Text="{Binding Content}" IsVisible="{Binding CanEdit}" AcceptsReturn="True" TextWrapping="Wrap" Height="240" FontFamily="Consolas" AutomationProperties.Name="Text of the tool" />
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <Button Content="SAVE" Command="{Binding SaveCommand}" IsVisible="{Binding CanEdit}" />
+        <Button Content="DELETE" Foreground="#8C2525" Command="{Binding DeleteCommand}" IsVisible="{Binding HasSelection}" />
+      </StackPanel>
+    </StackPanel>
+  </Grid>
+</UserControl>

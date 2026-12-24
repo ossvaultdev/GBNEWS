@@ -33,8 +33,22 @@ public sealed class ScreenSurface : Surface
         _screen = screen;
         _controls = controls;
         _wires = wires;
+        var before = _selected;
         _selected = controls.FirstOrDefault(c => c.Id == selected);
-        _drag = Drag.None;
+        if (_drag != Drag.None && _selected is { } now && now.Id == before?.Id)
+        {
+            // Leaving a property field saves it and reloads just after the mouse has taken a control: the drag goes on.
+            var saved = new Rect(now.X, now.Y, now.Width, now.Height);
+            if (new Rect(before.X, before.Y, before.Width, before.Height) != _initial)
+            {
+                (now.X, now.Y, now.Width, now.Height) = (before.X, before.Y, before.Width, before.Height);
+            }
+            _initial = saved;
+        }
+        else
+        {
+            _drag = Drag.None;
+        }
         Width = (screen?.Width ?? 0) + 2 * Margins;
         Height = (screen?.Height ?? 0) + 2 * Margins + TitleHeight;
         InvalidateVisual();
@@ -125,6 +139,11 @@ public sealed class ScreenSurface : Surface
     protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
     {
         base.OnPointerCaptureLost(e);
+        // An interrupted drag is not saved, so it must not stay on the drawing either.
+        if (_drag is Drag.Move or Drag.Resize && _selected is { } control)
+        {
+            (control.X, control.Y, control.Width, control.Height) = (_initial.X, _initial.Y, _initial.Width, _initial.Height);
+        }
         _drag = Drag.None;
         InvalidateVisual();
     }
@@ -211,7 +230,7 @@ public sealed class ScreenSurface : Surface
                 context.DrawRectangle(Brushes.White, Line, mark, radius, radius);
                 DrawText(context, text, new Rect(mark.Right + 8, area.Y, Math.Max(0, area.Right - mark.Right - 16), area.Height));
                 break;
-            case "ComboBox" or "DatePicker":
+            case "ComboBox" or "DatePicker" or "InstrumentPicker":
                 Box();
                 DrawText(context, text, inner.WithWidth(Math.Max(0, inner.Width - 16)), 12, Soft);
                 DrawText(context, "v", new Rect(area.Right - 24, area.Y, 14, area.Height), 12, Soft);
@@ -221,7 +240,7 @@ public sealed class ScreenSurface : Surface
                 context.FillRectangle(Accent, new Rect(area.X + 8, area.Center.Y - 2, Math.Max(0, area.Width / 2 - 8), 4));
                 if (c.Kind == "Slider") context.DrawEllipse(Accent, null, area.Center, 7, 7);
                 break;
-            case "DataGrid":
+            case "DataGrid" or "NewsTable" or "MacroTable" or "CorporateActions":
                 Box();
                 context.FillRectangle(Brush.Parse("#E5E6E5"), new Rect(area.X, area.Y, area.Width, Math.Min(26, area.Height)));
                 for (var y = area.Y + 26; y < area.Bottom; y += 26) context.DrawLine(Line, new Point(area.X, y), new Point(area.Right, y));
@@ -238,13 +257,28 @@ public sealed class ScreenSurface : Surface
                 }
                 DrawText(context, text, new Rect(inner.X, area.Y + 4, inner.Width, 20), 12, Ink, true);
                 break;
+            case "MarketChart" or "IndicatorChart" or "VolumeChart":
+                Box();
+                if (area.Height > 60)
+                {
+                    var previous = new Point(area.X + 12, area.Bottom - 20);
+                    for (var i = 1; i <= 16; i++)
+                    {
+                        var next = new Point(area.X + 12 + i * (area.Width - 24) / 16, area.Bottom - 20 - (area.Height - 56) * (0.5 + 0.03 * i * Math.Sin(i * 1.7) + 0.02 * (i - 8)));
+                        if (c.Kind == "VolumeChart") context.FillRectangle(PlugIn, new Rect(next.X - 4, next.Y, 6, area.Bottom - 8 - next.Y));
+                        else context.DrawLine(Wire, previous, next);
+                        previous = next;
+                    }
+                }
+                DrawText(context, text, new Rect(inner.X, area.Y + 4, inner.Width, 20), 12, Ink, true);
+                break;
             case "Image":
                 Box();
                 context.DrawLine(Line, area.TopLeft, area.BottomRight);
                 context.DrawLine(Line, area.TopRight, area.BottomLeft);
                 DrawText(context, text, inner, 12, Soft, true);
                 break;
-            case "Scheduler" or "WebRequest":
+            case "Scheduler" or "WebRequest" or "AiModel":
                 Box();
                 context.DrawEllipse(PlugIn, null, new Point(area.X + 20, area.Center.Y), 5, 5);
                 DrawText(context, text, new Rect(area.X + 34, area.Y, Math.Max(0, area.Width - 48), area.Height));

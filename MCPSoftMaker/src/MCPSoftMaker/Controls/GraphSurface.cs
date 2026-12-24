@@ -42,9 +42,20 @@ public sealed class GraphSurface : Surface
     {
         _nodes = nodes;
         _edges = edges;
+        var before = _node;
         _node = nodes.FirstOrDefault(n => n.Id == node);
         _edge = edges.FirstOrDefault(e => e.Id == edge);
-        _moving = _plugging = false;
+        if (IsInteracting && _node is { } now && now.Id == before?.Id)
+        {
+            // Leaving a property field saves it and reloads just after the mouse has taken a box: the drag goes on.
+            var saved = new Point(now.X, now.Y);
+            if (new Point(before.X, before.Y) != _initial) (now.X, now.Y) = (before.X, before.Y);
+            _initial = saved;
+        }
+        else
+        {
+            _moving = _plugging = false;
+        }
         Resize();
         InvalidateVisual();
     }
@@ -127,6 +138,8 @@ public sealed class GraphSurface : Surface
     protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
     {
         base.OnPointerCaptureLost(e);
+        // An interrupted drag is not saved, so it must not stay on the drawing either.
+        if (_moving && _node is { } node) (node.X, node.Y) = (_initial.X, _initial.Y);
         _moving = _plugging = false;
         InvalidateVisual();
     }

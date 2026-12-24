@@ -7,7 +7,7 @@ namespace MCPSoftMaker.Mcp;
 
 /// <summary>What Claude can do with MCPSoftMaker. The open interface shows each change within two seconds.</summary>
 [McpServerToolType]
-public sealed class SoftMakerTools(MetadataStore store, DesignService design, ProjectService projects)
+public sealed class SoftMakerTools(MetadataStore store, DesignService design, ProjectService projects, ModelService models, FinanceService finance)
 {
     [McpServerTool(Name = "open_interface"), Description("Opens the MCPSoftMaker graphical interface on the user's computer.")]
     public static string OpenInterface()
@@ -46,6 +46,8 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
         [Description("Optional address of an existing GitHub repository")] string remoteUrl = "",
         [Description("For a GUI: Windows, Mdi or Workspace")] string navigation = "",
         [Description("Optional storage kind from list_options")] string storage = "",
+        [Description("True to add a C# REST API server beside the program")] bool apiServer = false,
+        [Description("True to add the financial functions and their screens")] bool financial = false,
         CancellationToken cancellationToken = default)
     {
         try
@@ -63,14 +65,14 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
             {
                 Name = name, ParentFolder = parentFolder, Description = description, RemoteUrl = remoteUrl,
                 Language = info.Language, Framework = info.Id, Type = info.Type, Navigation = mode, Storage = storage,
-                InstallExtensions = false
+                ApiServer = apiServer, Finance = financial, InstallExtensions = false
             }, token: cancellationToken);
             return $"{name} was created in {created.Project.Folder}." +
                    string.Concat(created.Warnings.Select(w => $"\nWarning: {w}"));
         }
-        catch (InvalidOperationException exception)
+        catch (Exception exception) when (Failures.IsExpected(exception))
         {
-            throw new McpException(exception.Message);
+            throw new McpException(Failures.Explain(exception));
         }
     }
 
@@ -86,13 +88,8 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
         Run(() =>
         {
             var owner = Project(project);
-            var page = Screen(owner, screen);
-            var control = design.AddControl(owner, page, kind, x, y, name, text.Length > 0 ? text : null);
-            if (width > 0) control.Width = width;
-            if (height > 0) control.Height = height;
-            control.Notes = notes;
-            DesignService.KeepInside(page, control);
-            store.Update(control);
+            var control = design.AddControl(
+                owner, Screen(owner, screen), kind, x, y, name, text.Length > 0 ? text : null, width, height, notes);
             return $"{control.Kind} {control.Name} added to {screen}.";
         });
 
@@ -115,7 +112,7 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
     [McpServerTool(Name = "add_function"), Description("Adds a function made of steps that run one after the other.")]
     public string AddFunction(
         string project, string name,
-        [Description("One step per item: kind | target | detail. The target is Screen.Control, a screen, a data source or empty.")] string[] steps,
+        [Description("One step per item: kind | target | detail. The target is Screen.Control, a screen, a data source, an AI model or empty.")] string[] steps,
         string notes = "") =>
         Run(() =>
         {
@@ -141,16 +138,109 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
             return $"Function {function.Name} added with {parsed.Length} steps.";
         });
 
+    [McpServerTool(Name = "create_text_generator"), Description("Trains a small language model on the user's own texts, on this computer, and adds it to the project as portable C# code. Takes the given number of minutes. It imitates a style: it does not know facts or answer questions.")]
+    public Task<string> CreateTextGenerator(
+        string project, string name, [Description("Full path of a text file, or of a folder of .txt and .md files")] string dataPath,
+        [Description("1 to 60")] double minutes = 2, [Description("Small, Medium or Large")] string size = "Small", CancellationToken cancellationToken = default) =>
+        TrainAsync(project, name, dataPath, () =>
+        {
+            if (!(minutes is >= 0.05 and <= 60)) throw new InvalidOperationException("Use 1 to 60 minutes.");
+            var chosen = ModelService.Sizes.FirstOrDefault(s => s.Name.Equals(size, StringComparison.OrdinalIgnoreCase))
+                ?? throw new InvalidOperationException("Sizes: Small, Medium or Large.");
+            var trained = ModelService.TrainGenerator(ModelService.ReadText(dataPath), chosen, TimeSpan.FromMinutes(minutes), null, cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+            return trained;
+        });
+
+    [McpServerTool(Name = "create_text_classifier"), Description("Trains a model that sorts texts into categories, from a CSV file, and adds it to the project as portable C# code.")]
+    public Task<string> CreateTextClassifier(
+        string project, string name, [Description("Full path of a CSV file whose first line names the columns")] string dataPath,
+        string textColumn, string labelColumn, CancellationToken cancellationToken = default) =>
+        TrainAsync(project, name, dataPath, () => ModelService.TrainClassifier(
+            ModelService.Examples(ModelService.ReadSheet(dataPath), textColumn, labelColumn), null, cancellationToken));
+
+    [McpServerTool(Name = "add_ollama_model"), Description("Adds the C# client of an existing large model (LLM, or multimodal) run by Ollama. It does not download the model.")]
+    public string AddOllamaModel(string project, string name, [Description("Name in Ollama, such as llama3.2")] string ollamaModel) =>
+        Run(() =>
+        {
+            var owner = Project(project);
+            return $"Added. In C#: {ModelProject.Usage(owner, models.AddOllama(owner, name, ollamaModel))}";
+        });
+
+    [McpServerTool(Name = "create_api_server"), Description("Adds a C# REST API server to the project, with one route for each of its AI models, or updates these routes.")]
+    public string CreateApiServer(string project) =>
+        Run(() => $"The server is in {models.CreateServer(Project(project))}. Start it with dotnet run: it listens on http://127.0.0.1:5080.");
+
+    [McpServerTool(Name = "add_financial_frame"), Description("Adds the financial functions of LM Market Pulse as a C# library (prices, 12 forecast models, technical indicators, news sentiment, economic series, dividends) and the screens that use them. For a complete ready-made program, use create_project with the framework marketpulse instead.")]
+    public string AddFinancialFrame(string project) =>
+        Run(() => $"Added. The design now holds {finance.AddFrame(Project(project)).Name}; get_design shows how to call the functions.");
+
+    [McpServerTool(Name = "add_skill"), Description("Adds a Claude Code skill to a project, in .claude/skills. Never replaces an existing one.")]
+    public string AddSkill(
+        string project, [Description("Small letters, digits and '-'")] string name, [Description("What it does and when Claude must use it")] string description,
+        [Description("What Claude must do; $ARGUMENTS holds what the user writes after the name")] string instructions,
+        [Description("Tools used without asking, such as Read, Bash(git log:*)")] string allowedTools = "", string argumentHint = "",
+        [Description("True when only the user starts it")] bool manualOnly = false, [Description("True to run it in a sub-agent")] bool isolated = false,
+        string model = "", string effort = "") =>
+        AddTool(project, new()
+        {
+            Kind = ClaudeToolKind.Skill, Name = name, Description = description, Instructions = instructions, Tools = allowedTools, ArgumentHint = argumentHint,
+            ManualOnly = manualOnly, Isolated = isolated, Model = model, Effort = effort
+        });
+
+    [McpServerTool(Name = "add_subagent"), Description("Adds a Claude Code sub-agent to a project, in .claude/agents. Never replaces an existing one.")]
+    public string AddSubagent(
+        string project, [Description("Small letters, digits and '-'")] string name, [Description("When Claude must give it work")] string description, string instructions,
+        [Description("The only tools it may use; empty for all")] string tools = "", string model = "", string effort = "",
+        [Description("default, acceptEdits, auto, dontAsk or plan")] string permissionMode = "", int? maxTurns = null) =>
+        AddTool(project, new()
+        {
+            Kind = ClaudeToolKind.Agent, Name = name, Description = description, Instructions = instructions, Tools = tools, Model = model, Effort = effort,
+            PermissionMode = permissionMode, MaxTurns = maxTurns
+        });
+
+    [McpServerTool(Name = "add_hook"), Description("Adds a hook to .claude/settings.json: an action that Claude Code runs by itself at an event. Use it only when the user asked for it.")]
+    public string AddHook(
+        string project, [Description("Event, such as PreToolUse, PostToolUse, SessionStart or Stop")] string eventName,
+        [Description("The command, the question to the model, or the address")] string action,
+        [Description("Filter, such as Edit|Write; empty for all")] string matcher = "", [Description("command, prompt, agent or http")] string type = "command",
+        [Description("bash, powershell, or empty for the default")] string shell = "", [Description("Seconds")] int? timeout = null) =>
+        AddTool(project, new()
+        {
+            Kind = ClaudeToolKind.Hook, Event = eventName, Action = action, Matcher = matcher, Handler = type, Shell = shell, Timeout = timeout
+        });
+
+    [McpServerTool(Name = "add_mcp_server"), Description("Declares an MCP server in .mcp.json: a new C# server written for the project (give serverTools), an existing program (give command) or a remote server (give url).")]
+    public string AddMcpServer(
+        string project, string name, string description = "",
+        [Description("New server: one tool per line, such as find_customer(name:string, limit:int?): Finds the customers")] string serverTools = "",
+        string command = "", [Description("One argument per line")] string arguments = "",
+        [Description("One NAME=value per line; write secrets as ${NAME}")] string variables = "", string url = "", [Description("One Name: value per line")] string headers = "") =>
+        AddTool(project, new()
+        {
+            Kind = ClaudeToolKind.McpServer, Name = name, Description = description, ServerTools = serverTools, Command = command, Arguments = arguments,
+            Variables = variables, Address = url, Headers = headers,
+            Source = url.Length > 0 ? McpServerSource.Remote : command.Length > 0 ? McpServerSource.Program : McpServerSource.NewServer
+        });
+
+    private string AddTool(string project, ClaudeToolOptions options) => Run(() =>
+    {
+        var target = Project(project);
+        design.EnsureUnlocked(target.Id);
+        return ClaudeTools.Add(target, options);
+    });
+
     [McpServerTool(Name = "get_next_request"), Description("Takes the oldest request that the user left for Claude Code in the interface. Do the work in the project folder, then call complete_request.")]
     public string GetNextRequest([Description("Project name, or empty for any project")] string project = "") =>
         Run(() =>
         {
-            foreach (var owner in project.Length > 0 ? [Project(project)] : store.Projects())
+            foreach (var owner in project.Length > 0 ? [Project(project)] : store.Projects().Where(p => Directory.Exists(p.Folder)))
             {
                 foreach (var request in store.Requests(owner.Id).Where(r => r.Status == RequestStatus.Pending))
                 {
-                    if (!store.TryStart(request)) continue;
+                    // Written first: a request taken without its design would stay "Running" forever.
                     DesignDocument.Write(design, owner);
+                    if (!store.TryStart(request)) continue;
                     return $"Request {request.Id}\nProject folder: {owner.Folder}\n\n{DesignDocument.Prompt(request.Prompt)}";
                 }
             }
@@ -169,6 +259,24 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
             projects.Finish(request, success, summary);
             return "Result recorded.";
         });
+
+    private async Task<string> TrainAsync(string project, string name, string dataPath, Func<TrainedModel> train)
+    {
+        try
+        {
+            // Checked first: a long training must not end with a refusal.
+            var owner = Project(project);
+            design.EnsureUnlocked(owner.Id);
+            ModelProject.ClassName(owner, name);
+            var trained = await Task.Run(train);
+            var model = models.Add(owner, name, trained, dataPath);
+            return $"{model.Name} was added. {model.Details}\nIn C#: {ModelProject.Usage(owner, model)}";
+        }
+        catch (Exception exception) when (Failures.IsExpected(exception))
+        {
+            throw new McpException(Failures.Explain(exception));
+        }
+    }
 
     private SoftProject Project(string name) =>
         store.Projects().FirstOrDefault(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
@@ -191,6 +299,10 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
         {
             return $"data:{data.Id}";
         }
+        if (store.Models(project.Id).FirstOrDefault(m => m.Name.Equals(name, StringComparison.OrdinalIgnoreCase)) is { } model)
+        {
+            return $"model:{model.Id}";
+        }
         return $"screen:{Screen(project, name).Id}";
     }
 
@@ -201,9 +313,9 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
         {
             return action();
         }
-        catch (InvalidOperationException exception)
+        catch (Exception exception) when (Failures.IsExpected(exception))
         {
-            throw new McpException(exception.Message);
+            throw new McpException(Failures.Explain(exception));
         }
     }
 }

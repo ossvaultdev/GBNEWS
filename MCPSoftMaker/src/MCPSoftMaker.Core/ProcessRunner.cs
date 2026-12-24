@@ -7,13 +7,19 @@ namespace MCPSoftMaker.Core;
 public sealed record ProcessResult(int ExitCode, string Output, string Error)
 {
     public bool Success => ExitCode == 0;
+
+    /// <summary>Windows cut the output of the program, although nobody stopped it.</summary>
+    public bool Interrupted { get; init; }
     public string Message => string.Join(Environment.NewLine,
         new[] { Error.Trim(), Output.Trim() }.Where(x => x.Length > 0));
 }
 
 public static class ProcessRunner
 {
-    /// <summary>Runs a program without a shell, so an argument is never interpreted as a command.</summary>
+    /// <summary>
+    /// Runs a program without a shell, so an argument is never interpreted as a command.
+    /// The output goes line by line to <paramref name="onOutput"/> when there is one, otherwise into the result.
+    /// </summary>
     public static async Task<ProcessResult> RunAsync(
         string program,
         IEnumerable<string> arguments,
@@ -58,6 +64,8 @@ public static class ProcessRunner
             limit.CancelAfter(timeout.Value);
         }
 
+        // Stopped at the moment of the cancellation: when the window closes, the code after an await may never run.
+        using var stop = limit.Token.Register(Kill);
         var output = new StringBuilder();
         try
         {
@@ -84,24 +92,33 @@ public static class ProcessRunner
         }
         catch (OperationCanceledException)
         {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (!limit.IsCancellationRequested)
+            {
+                Kill();
+                return new ProcessResult(-1, output.ToString(), $"The output of {Path.GetFileName(program)} was interrupted.") { Interrupted = true };
+            }
+            return new ProcessResult(-1, output.ToString(), $"{Path.GetFileName(program)} did not answer in time.");
+        }
+
+        void Kill()
+        {
             try
             {
                 process.Kill(entireProcessTree: true);
             }
-            catch (Exception exception) when (exception is InvalidOperationException or Win32Exception)
+            catch (Exception exception) when (exception is InvalidOperationException or Win32Exception or AggregateException)
             {
                 // It has just ended.
             }
-            cancellationToken.ThrowIfCancellationRequested();
-            return new ProcessResult(-1, output.ToString(), $"{Path.GetFileName(program)} did not answer in time.");
         }
 
         async Task ReadOutputAsync()
         {
             while (await process.StandardOutput.ReadLineAsync(limit.Token) is { } line)
             {
-                output.AppendLine(line);
-                onOutput?.Invoke(line);
+                if (onOutput is null) output.AppendLine(line);
+                else onOutput(line);
             }
         }
     }

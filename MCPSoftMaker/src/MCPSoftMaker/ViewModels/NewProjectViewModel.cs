@@ -46,6 +46,7 @@ public sealed partial class NewProjectViewModel : ObservableObject
     public ObservableCollection<FrameworkInfo> Frameworks { get; } = [];
     public ObservableCollection<Choice<NavigationMode>> Navigations { get; } = [];
     public ObservableCollection<ToolChoice> Tools { get; } = [];
+    public ClaudeToolsViewModel ClaudeTools { get; } = new();
 
     [ObservableProperty] public partial string Name { get; set; } = "";
     [ObservableProperty] public partial string Description { get; set; } = "";
@@ -59,6 +60,8 @@ public sealed partial class NewProjectViewModel : ObservableObject
     [ObservableProperty] public partial bool Tests { get; set; } = true;
     [ObservableProperty] public partial bool ContinuousIntegration { get; set; } = true;
     [ObservableProperty] public partial bool Docker { get; set; }
+    [ObservableProperty] public partial bool ApiServer { get; set; }
+    [ObservableProperty] public partial bool Finance { get; set; }
     [ObservableProperty] public partial bool InstallExtensions { get; set; } = true;
     [ObservableProperty] public partial bool FreeOnly { get; set; } = true;
     [ObservableProperty] public partial LanguageInfo? SelectedLanguage { get; set; }
@@ -136,7 +139,8 @@ public sealed partial class NewProjectViewModel : ObservableObject
                 Language = SelectedLanguage.Id, Framework = SelectedFramework.Id,
                 Tools = Tools.Where(t => t.IsChosen).Select(t => $"{t.Tool.Name} ({t.Tool.License})").ToArray(),
                 Storage = Storage == "None" ? "" : Storage, License = License, Author = Author, Tests = Tests,
-                ContinuousIntegration = ContinuousIntegration, Docker = Docker && IsServer,
+                ContinuousIntegration = ContinuousIntegration, Docker = Docker && IsServer, ApiServer = ApiServer, Finance = Finance,
+                ClaudeTools = ClaudeTools.Chosen,
                 Editor = SelectedEditor == NoEditor ? null : SelectedEditor, InstallExtensions = InstallExtensions
             };
             var created = await _projects.CreateAsync(
@@ -147,9 +151,9 @@ public sealed partial class NewProjectViewModel : ObservableObject
         {
             Error = "Creation stopped. Files already written were kept.";
         }
-        catch (Exception exception) when (exception is InvalidOperationException or IOException or UnauthorizedAccessException)
+        catch (Exception exception) when (Failures.IsExpected(exception))
         {
-            Error = exception.Message;
+            Error = Failures.Explain(exception);
         }
         finally
         {

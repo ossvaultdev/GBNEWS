@@ -6,16 +6,16 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCPSoftMaker.Controls;
 using MCPSoftMaker.Core;
-using Microsoft.Data.Sqlite;
+
 
 namespace MCPSoftMaker.ViewModels;
 
-public enum Stage { Design, Links, Functions, Data, Claude }
+public enum Stage { Design, Links, Functions, Data, Models, Tools, Claude }
 
 public sealed partial class TreeItem(string title, object? entity, string key) : ObservableObject
 {
-    public string Title { get; } = title;
-    public object? Entity { get; } = entity;
+    [ObservableProperty] public partial string Title { get; set; } = title;
+    public object? Entity { get; set; } = entity;
     public string Key { get; } = key;
     public ObservableCollection<TreeItem> Children { get; } = [];
     [ObservableProperty] public partial bool IsExpanded { get; set; } = true;
@@ -34,12 +34,16 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     private readonly IReadOnlyList<EditorInfo> _editors;
     private readonly Func<string, Task<bool>> _confirm;
     private readonly Action _projectChanged;
-    private readonly HashSet<string> _collapsed = [];
+
     private CancellationTokenSource? _cancellation;
     private bool _loading;
     private object? _selection;
     private long? _screenId;
     private long? _functionId;
+    private ClaudeRequest? _running;
+    private IReadOnlyList<Screen> _screens = [];
+    private ILookup<long, ScreenControl> _controls = Array.Empty<ScreenControl>().ToLookup(c => c.ScreenId);
+    private IReadOnlyDictionary<string, string> _targets = new Dictionary<string, string>();
 
     public WorkspaceViewModel(
         SoftProject project, int number, DesignService design, ProjectService projects,
@@ -52,6 +56,8 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         _editors = editors;
         _confirm = confirm;
         _projectChanged = projectChanged;
+        Models = new ModelsViewModel(this, new ModelService(design), WorkAsync);
+        ClaudeTools = new ClaudeToolsViewModel(project, () => _design.EnsureUnlocked(project.Id), confirm);
         Status = Directory.Exists(project.Folder)
             ? "Drag a plug from the palette onto the screen. Drag from an orange point to a control to link them."
             : $"The folder {project.Folder} no longer exists.";
@@ -67,6 +73,10 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     public string Number { get; }
     public string Summary => $"{Catalog.Describe(Project.Type)}  |  {Catalog.Framework(Project.Framework).Display}  |  {Project.Folder}";
     public string LockText => Project.Locked ? "UNLOCK" : "LOCK";
+
+    /// <summary>The wizard of the MODELS stage.</summary>
+    public ModelsViewModel Models { get; }
+    public ClaudeToolsViewModel ClaudeTools { get; }
 
     public ObservableCollection<TreeItem> Tree { get; } = [];
     public ObservableCollection<PropertyField> Fields { get; } = [];
@@ -90,6 +100,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(GenerateCommand))]
     [NotifyCanExecuteChangedFor(nameof(SynchronizeCommand))]
     [NotifyCanExecuteChangedFor(nameof(StopCommand))]
+    [NotifyPropertyChangedFor(nameof(IsIdle))]
     public partial bool IsBusy { get; set; }
 
     public int StageIndex
@@ -102,8 +113,11 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     public bool IsLinks => Stage == Stage.Links;
     public bool IsFunctions => Stage == Stage.Functions;
     public bool IsData => Stage == Stage.Data;
+    public bool IsModels => Stage == Stage.Models;
+    public bool IsTools => Stage == Stage.Tools;
     public bool IsClaude => Stage == Stage.Claude;
-    public bool HasPalette => Stage != Stage.Claude;
+    public bool IsIdle => !IsBusy;
+    public bool HasPalette => Stage is not (Stage.Models or Stage.Tools or Stage.Claude);
 
     public Screen? CurrentScreen { get; private set; }
     public IReadOnlyList<ScreenControl> CurrentControls { get; private set; } = [];
@@ -119,6 +133,8 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         Stage.Links => "LINKS - map of the screens",
         Stage.Functions => CurrentFunction is null ? "No function: click NEW FUNCTION or drag a step." : $"FUNCTION - {CurrentFunction.Name}",
         Stage.Data => "DATA - databases and files",
+        Stage.Models => "MODELS - create or use a language model",
+        Stage.Tools => "CLAUDE TOOLS - skills, sub-agents, hooks and MCP servers of the project",
         _ => "CLAUDE CODE - describe what the program must do"
     };
 
@@ -127,10 +143,11 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     partial void OnStageChanged(Stage value)
     {
         OnPropertyChanged(nameof(StageIndex));
-        foreach (var name in new[] { nameof(IsDesign), nameof(IsLinks), nameof(IsFunctions), nameof(IsData), nameof(IsClaude), nameof(HasPalette), nameof(StageTitle) })
+        foreach (var name in new[] { nameof(IsDesign), nameof(IsLinks), nameof(IsFunctions), nameof(IsData), nameof(IsModels), nameof(IsTools), nameof(IsClaude), nameof(HasPalette), nameof(StageTitle) })
         {
             OnPropertyChanged(name);
         }
+        if (value == Stage.Tools) ClaudeTools.Load();
         LoadPalette();
         SurfacesChanged?.Invoke();
     }
@@ -149,6 +166,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
             ScreenLink => Stage.Links,
             SoftFunction or FunctionNode => Stage.Functions,
             DataSource => Stage.Data,
+            AiModel => Stage.Models,
             _ => null
         });
     }
@@ -198,34 +216,35 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         OnPropertyChanged(nameof(Summary));
         OnPropertyChanged(nameof(LockText));
 
-        var screens = Store.Screens(project.Id);
-        var controls = screens.ToDictionary(s => s.Id, s => Store.Controls(s.Id));
-        var links = Store.ScreenLinks(project.Id);
-        var functions = Store.Functions(project.Id);
-        var nodes = functions.ToDictionary(f => f.Id, f => Store.Nodes(f.Id));
-        var nodeLinks = functions.ToDictionary(f => f.Id, f => Store.NodeLinks(f.Id));
-        var sources = Store.DataSources(project.Id);
+        var (screens, allControls, links, functions, allNodes, allNodeLinks, sources, models, requests) = Store.Read(() => (
+            Store.Screens(project.Id), Store.ProjectControls(project.Id), Store.ScreenLinks(project.Id),
+            Store.Functions(project.Id), Store.ProjectNodes(project.Id), Store.ProjectNodeLinks(project.Id),
+            Store.DataSources(project.Id), Store.Models(project.Id), Store.Requests(project.Id)));
+        var controls = allControls.ToLookup(c => c.ScreenId);
+        var nodes = allNodes.ToLookup(n => n.FunctionId);
+        (_screens, _controls, _targets) = (screens, controls, DesignService.TargetNames(screens, allControls, sources, models));
 
         // The selected object is replaced by its current version, or forgotten when it was deleted.
         _selection = _selection switch
         {
             Screen x => (object?)screens.FirstOrDefault(s => s.Id == x.Id),
-            ScreenControl x => controls.Values.SelectMany(c => c).FirstOrDefault(c => c.Id == x.Id),
+            ScreenControl x => allControls.FirstOrDefault(c => c.Id == x.Id),
             ScreenLink x => links.FirstOrDefault(l => l.Id == x.Id),
             SoftFunction x => functions.FirstOrDefault(f => f.Id == x.Id),
-            FunctionNode x => nodes.Values.SelectMany(n => n).FirstOrDefault(n => n.Id == x.Id),
-            NodeLink x => nodeLinks.Values.SelectMany(l => l).FirstOrDefault(l => l.Id == x.Id),
+            FunctionNode x => allNodes.FirstOrDefault(n => n.Id == x.Id),
+            NodeLink x => allNodeLinks.FirstOrDefault(l => l.Id == x.Id),
             DataSource x => sources.FirstOrDefault(d => d.Id == x.Id),
+            AiModel x => models.FirstOrDefault(m => m.Id == x.Id),
             _ => null
         } ?? project;
 
         CurrentScreen = screens.FirstOrDefault(s => s.Id == _screenId) ?? screens.FirstOrDefault();
-        CurrentControls = CurrentScreen is null ? [] : controls[CurrentScreen.Id];
+        CurrentControls = CurrentScreen is null ? [] : controls[CurrentScreen.Id].ToArray();
         CurrentFunction = functions.FirstOrDefault(f => f.Id == _functionId) ?? functions.FirstOrDefault();
 
         MapNodes = screens.Select(s => new GraphNode
         {
-            Id = s.Id, Title = s.Name, Subtitle = $"{s.Kind}, {controls[s.Id].Count} plugs", X = s.MapX, Y = s.MapY
+            Id = s.Id, Title = s.Name, Subtitle = $"{s.Kind}, {controls[s.Id].Count()} plugs", X = s.MapX, Y = s.MapY
         }).ToArray();
         MapEdges = links.Select(l => new GraphEdge(l.Id, l.FromScreenId, l.ToScreenId, LinkText(l))).ToArray();
         StepNodes = CurrentFunction is null ? [] : nodes[CurrentFunction.Id].Select(n => new GraphNode
@@ -233,13 +252,12 @@ public sealed partial class WorkspaceViewModel : ObservableObject
             Id = n.Id, Title = n.Kind, Subtitle = StepText(n), X = n.X, Y = n.Y,
             Color = n.Kind switch { "Event" => "#E07A1F", "Condition" or "Loop" => "#7A5195", "Instruction" => "#8C2525", _ => "#2A9D8F" }
         }).ToArray();
-        StepEdges = CurrentFunction is null ? [] : nodeLinks[CurrentFunction.Id]
+        StepEdges = CurrentFunction is null ? [] : allNodeLinks.Where(l => l.FunctionId == CurrentFunction.Id)
             .Select(l => new GraphEdge(l.Id, l.FromNodeId, l.ToNodeId, l.Label)).ToArray();
 
         // A wire between two controls exists when a function goes from the first one to the second one.
-        CurrentWires = functions.SelectMany(f => nodeLinks[f.Id].Select(l => (
-                From: ControlOf(nodes[f.Id].First(n => n.Id == l.FromNodeId)),
-                To: ControlOf(nodes[f.Id].First(n => n.Id == l.ToNodeId)))))
+        var controlOfNode = allNodes.ToDictionary(n => n.Id, ControlOf);
+        CurrentWires = allNodeLinks.Select(l => (From: controlOfNode[l.FromNodeId], To: controlOfNode[l.ToNodeId]))
             .Where(w => w is { From: not null, To: not null })
             .Select(w => (w.From!.Value, w.To!.Value)).Distinct().ToArray();
 
@@ -248,7 +266,8 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         SelectedPlug = Plugs.FirstOrDefault(p => p.Control == _selection);
         Replace(DataSources, sources);
         SelectedDataSource = _selection as DataSource;
-        Replace(Requests, Store.Requests(project.Id).Reverse());
+        Models.Load(models, _selection as AiModel);
+        Replace(Requests, requests.Reverse());
         LoadFields();
         _loading = false;
         LoadPalette();
@@ -257,8 +276,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
 
         void LoadTree()
         {
-            Remember(Tree);
-            Tree.Clear();
+
             var root = Item(project.Name, project, "project");
             var screenRoot = Item(project.Type == ProjectType.WebApi ? "Resources" : project.Type == ProjectType.WebServer ? "Pages" : "Screens", null, "screens");
             foreach (var screen in screens)
@@ -288,25 +306,68 @@ public sealed partial class WorkspaceViewModel : ObservableObject
             }
             var dataRoot = Item("Data", null, "data");
             foreach (var source in sources) dataRoot.Children.Add(Item($"{source.Name}  ({source.Kind})", source, $"source{source.Id}"));
-            foreach (var item in new[] { screenRoot, linkRoot, functionRoot, dataRoot }) root.Children.Add(item);
-            Tree.Add(root);
-            SelectedTreeItem = Flatten(Tree).FirstOrDefault(i => i.Entity == _selection);
+            var modelRoot = Item("Models", null, "models");
+            foreach (var model in models) modelRoot.Children.Add(Item($"{model.Name}  ({model.Kind})", model, $"model{model.Id}"));
+            foreach (var item in new[] { screenRoot, linkRoot, functionRoot, dataRoot, modelRoot }) root.Children.Add(item);
+            // A large project opens with its long branches closed: drawing a thousand lines takes seconds.
+            if (screens.Count + allControls.Count + functions.Count + allNodes.Count > 150)
+            {
+                foreach (var branch in root.Children)
+                {
+                    branch.IsExpanded = branch.Children.Count <= 50;
+                    foreach (var item in branch.Children) item.IsExpanded = false;
+                }
+            }
+            Merge(Tree, [root]);
+            SelectInTree();
         }
 
-        TreeItem Item(string title, object? entity, string key) => new(title, entity, key) { IsExpanded = !_collapsed.Contains(key) };
+        static TreeItem Item(string title, object? entity, string key) => new(title, entity, key);
+    }
 
-        void Remember(IEnumerable<TreeItem> items)
+    /// <summary>
+    /// Updates the tree in place: only what was added or removed is drawn again, and the tree keeps its
+    /// scroll position and its closed branches. Both lists are in the same order, by creation.
+    /// </summary>
+    private static void Merge(ObservableCollection<TreeItem> current, IReadOnlyList<TreeItem> items)
+    {
+        var kept = items.Select(i => i.Key).ToHashSet();
+        for (var index = current.Count - 1; index >= 0; index--)
         {
-            foreach (var item in Flatten(items))
+            if (!kept.Contains(current[index].Key)) current.RemoveAt(index);
+        }
+        for (var index = 0; index < items.Count; index++)
+        {
+            if (index == current.Count || current[index].Key != items[index].Key)
             {
-                if (item.IsExpanded) _collapsed.Remove(item.Key);
-                else _collapsed.Add(item.Key);
+                current.Insert(index, items[index]);
+                continue;
             }
+            current[index].Title = items[index].Title;
+            current[index].Entity = items[index].Entity;
+            Merge(current[index].Children, items[index].Children);
         }
     }
 
-    private static IEnumerable<TreeItem> Flatten(IEnumerable<TreeItem> items) =>
-        items.SelectMany(i => Flatten(i.Children).Prepend(i));
+    /// <summary>Shows the selection in the tree. The branches that hold it are opened when it changes only.</summary>
+    private void SelectInTree()
+    {
+        var path = _selection is IEntity selected ? Path(Tree, selected) : [];
+        var item = path.LastOrDefault();
+        if (item == SelectedTreeItem) return;
+        foreach (var parent in path.SkipLast(1)) parent.IsExpanded = true;
+        SelectedTreeItem = item;
+
+        static IReadOnlyList<TreeItem> Path(IEnumerable<TreeItem> items, IEntity entity)
+        {
+            foreach (var item in items)
+            {
+                if (item.Entity is IEntity found && found.GetType() == entity.GetType() && found.Id == entity.Id) return [item];
+                if (Path(item.Children, entity) is { Count: > 0 } below) return [item, .. below];
+            }
+            return [];
+        }
+    }
 
     private static void Replace<T>(ObservableCollection<T> target, IEnumerable<T> items)
     {
@@ -320,10 +381,10 @@ public sealed partial class WorkspaceViewModel : ObservableObject
 
     private string LinkText(ScreenLink link) =>
         link.Label.Length > 0 ? link.Label
-        : link.ControlId is { } id ? Store.Find<ScreenControl>(id)?.Name ?? "" : "";
+        : link.ControlId is { } id ? _controls[link.FromScreenId].FirstOrDefault(c => c.Id == id)?.Name ?? "" : "";
 
     private string StepText(FunctionNode node) =>
-        string.Join(" ", new[] { _design.DescribeTarget(node.Target), node.Detail }.Where(t => t.Length > 0));
+        string.Join(" ", new[] { DesignService.DescribeTarget(_targets, node.Target), node.Detail }.Where(t => t.Length > 0));
 
     // ---------------------------------------------------------- Palette
 
@@ -346,7 +407,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
                 items = Catalog.Nodes.Select(n => new PaletteItem(n.Kind, n.Description, n.Kind)).Concat(Objects().Select(o =>
                     new PaletteItem(o.Text, "Object of the project", o.Target.Split(':')[0] switch
                     {
-                        "control" => "Event", "screen" => "Open screen", _ => "Read data"
+                        "control" => "Event", "screen" => "Open screen", "model" => "Ask model", _ => "Read data"
                     }, o.Target)));
                 break;
             case Stage.Data:
@@ -368,12 +429,13 @@ public sealed partial class WorkspaceViewModel : ObservableObject
 
     private IEnumerable<(string Text, string Target)> Objects()
     {
-        foreach (var screen in Store.Screens(Project.Id))
+        foreach (var screen in _screens)
         {
             yield return (screen.Name, $"screen:{screen.Id}");
-            foreach (var control in Store.Controls(screen.Id)) yield return ($"{screen.Name}.{control.Name}", $"control:{control.Id}");
+            foreach (var control in _controls[screen.Id]) yield return ($"{screen.Name}.{control.Name}", $"control:{control.Id}");
         }
-        foreach (var source in Store.DataSources(Project.Id)) yield return ($"{source.Name} ({source.Kind})", $"data:{source.Id}");
+        foreach (var source in DataSources) yield return ($"{source.Name} ({source.Kind})", $"data:{source.Id}");
+        foreach (var model in Models.Items) yield return ($"{model.Name} ({model.Kind})", $"model:{model.Id}");
     }
 
     /// <summary>Adds a palette item where it was dropped.</summary>
@@ -429,14 +491,9 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         {
             action();
         }
-        catch (InvalidOperationException exception)
+        catch (Exception exception) when (Failures.IsExpected(exception))
         {
-            Status = exception.Message;
-            Reload();
-        }
-        catch (SqliteException exception)
-        {
-            Status = exception.SqliteErrorCode == 19 ? "This name is already used." : $"Database: {exception.Message}";
+            Status = Failures.Explain(exception);
             Reload();
         }
     }
@@ -448,7 +505,17 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         Reload();
     }
 
-    public void SaveControl(ScreenControl control) => Change(() => Save(control));
+    /// <summary>Saves the place and size only: Claude Code may have changed the rest in the meantime.</summary>
+    public void SaveControl(ScreenControl control) => Change(() =>
+    {
+        if (Store.Find<ScreenControl>(control.Id) is not { } saved)
+        {
+            Reload();
+            return;
+        }
+        (saved.X, saved.Y, saved.Width, saved.Height) = (control.X, control.Y, control.Width, control.Height);
+        Save(saved);
+    });
 
     public void SavePosition(GraphNode node) => Change(() =>
     {
@@ -479,8 +546,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         _selection = entity ?? Project;
         if (entity is Screen screen) _screenId = screen.Id;
         _loading = true;
-        SelectedTreeItem = Flatten(Tree).FirstOrDefault(i =>
-            i.Entity is IEntity a && _selection is IEntity b && a.GetType() == b.GetType() && a.Id == b.Id);
+        SelectInTree();
         SelectedPlug = Plugs.FirstOrDefault(p => p.Control.Id == (entity as ScreenControl)?.Id);
         LoadFields();
         _loading = false;
@@ -526,6 +592,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
                 case FunctionNode x: Store.Delete(x); break;
                 case NodeLink x: Store.Delete(x); break;
                 case DataSource x: Store.Delete(x); break;
+                case AiModel x: Store.Delete(x); break;
             }
             _selection = null;
             Reload();
@@ -535,9 +602,18 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     [RelayCommand]
     private void AddFunction() => Change(() => Select(_design.AddFunction(Project), Stage.Functions));
 
+    /// <summary>Adds the financial library and its screens.</summary>
+    [RelayCommand]
+    private void AddFinance() => Change(() =>
+    {
+        Select(new FinanceService(_design).AddFrame(Project), Stage.Design);
+        Status = "The financial functions and screens are in the project. Change them as you like, then ask Claude Code to write the program.";
+    });
+
     [RelayCommand]
     private void ToggleLock() => Change(() =>
     {
+        Store.Refresh(Project);
         Project.Locked = !Project.Locked;
         Store.Update(Project);
         Reload();
@@ -614,7 +690,15 @@ public sealed partial class WorkspaceViewModel : ObservableObject
             case DataSource source:
                 PropertiesTitle = $"data {source.Name}";
                 Text("Name", source.Name, v => source.Name = Names.Item(v), source);
-                Pick("Kind", source.Kind, Catalog.StorageKinds, v => source.Kind = v, source);
+                Pick("Kind", source.Kind, Catalog.StorageKinds, v =>
+                {
+                    // The proposed location follows the kind; one written by the user is kept.
+                    if (source.Location == DataFiles.DefaultLocation(source.Kind, source.Name))
+                    {
+                        source.Location = DataFiles.DefaultLocation(v, source.Name);
+                    }
+                    source.Kind = v;
+                }, source);
                 Text(DataFiles.Extension(source.Kind) is null ? "Server and database, without password" : "File in the project",
                     source.Location, v => source.Location = v, source);
                 Long("Tables, one per line. Example:\nCustomers: Id integer, Name text", source.Tables, v =>
@@ -624,14 +708,20 @@ public sealed partial class WorkspaceViewModel : ObservableObject
                 }, source);
                 Long("Notes", source.Notes, v => source.Notes = v, source);
                 break;
+            case AiModel model:
+                PropertiesTitle = $"model {model.Name}";
+                Long("What it is for", model.Notes, v => model.Notes = v, model);
+                break;
         }
         Replace(Fields, fields);
 
         void Field<T>(string label, string value, Action<string> set, T entity, IReadOnlyList<string>? options, bool multiline, Action? after)
-            where T : IEntity =>
+            where T : class, IEntity, new() =>
             fields.Add(new PropertyField(label, value, text => Change(() =>
             {
                 if (entity is not SoftProject) _design.EnsureUnlocked(Project.Id);
+                // Only this field changes: the others keep what Claude Code may have written while the user was typing.
+                if (!Store.Refresh(entity)) throw new InvalidOperationException("This object was deleted.");
                 set(text);
                 if (entity is ScreenControl control && Store.Find<Screen>(control.ScreenId) is { } owner)
                 {
@@ -642,8 +732,9 @@ public sealed partial class WorkspaceViewModel : ObservableObject
                 {
                     foreach (var inside in Store.Controls(changed.Id))
                     {
+                        var before = (inside.X, inside.Y, inside.Width, inside.Height);
                         DesignService.KeepInside(changed, inside);
-                        Store.Update(inside);
+                        if (before != (inside.X, inside.Y, inside.Width, inside.Height)) Store.Update(inside);
                     }
                 }
                 // Rebuilding the list of fields inside its own event would lose the next click.
@@ -654,15 +745,15 @@ public sealed partial class WorkspaceViewModel : ObservableObject
                 });
             }), options, multiline));
 
-        void Text<T>(string label, string value, Action<string> set, T entity, Action? after = null) where T : IEntity =>
+        void Text<T>(string label, string value, Action<string> set, T entity, Action? after = null) where T : class, IEntity, new() =>
             Field(label, value, set, entity, null, false, after);
-        void Long<T>(string label, string value, Action<string> set, T entity) where T : IEntity =>
+        void Long<T>(string label, string value, Action<string> set, T entity) where T : class, IEntity, new() =>
             Field(label, value, set, entity, null, true, null);
-        void Pick<T>(string label, string value, IReadOnlyList<string> options, Action<string> set, T entity) where T : IEntity =>
+        void Pick<T>(string label, string value, IReadOnlyList<string> options, Action<string> set, T entity) where T : class, IEntity, new() =>
             Field(label, value, set, entity, options, false, null);
-        void Yes<T>(string label, bool value, Action<bool> set, T entity) where T : IEntity =>
+        void Yes<T>(string label, bool value, Action<bool> set, T entity) where T : class, IEntity, new() =>
             Field(label, value ? "Yes" : "No", v => set(v == "Yes"), entity, ["Yes", "No"], false, null);
-        void Size<T>(string label, double value, double minimum, double maximum, Action<double> set, T entity) where T : IEntity =>
+        void Size<T>(string label, double value, double minimum, double maximum, Action<double> set, T entity) where T : class, IEntity, new() =>
             Field(label, value.ToString("0", CultureInfo.InvariantCulture), v => set(
                 double.TryParse(v, NumberStyles.Integer, CultureInfo.InvariantCulture, out var number) && number >= minimum && number <= maximum
                     ? number
@@ -696,10 +787,12 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     [RelayCommand]
     private void OpenFolder()
     {
-        if (Directory.Exists(Project.Folder))
+        if (!Directory.Exists(Project.Folder))
         {
-            Process.Start(new ProcessStartInfo(Project.Folder) { UseShellExecute = true })?.Dispose();
+            Status = $"The folder {Project.Folder} no longer exists.";
+            return;
         }
+        Process.Start(new ProcessStartInfo(Project.Folder) { UseShellExecute = true })?.Dispose();
     }
 
     [RelayCommand(CanExecute = nameof(IsIdle))]
@@ -741,6 +834,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         Output = $"Request: {request.Prompt}{Environment.NewLine}{Environment.NewLine}";
         Status = "Claude Code is working. You can keep reading the design.";
         ClaudeResult result;
+        _running = request;
         try
         {
             result = await _projects.GenerateAsync(Project, request,
@@ -748,6 +842,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         }
         finally
         {
+            _running = null;
             Reload();
         }
         if (!result.Success)
@@ -769,9 +864,15 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(IsBusy))]
     private void Stop() => _cancellation?.Cancel();
 
-    public void StopWork() => _cancellation?.Cancel();
+    /// <summary>The window is closing: nothing after an await will run, so the request is ended here.</summary>
+    public void StopWork()
+    {
+        var request = _running;
+        _cancellation?.Cancel();
+        if (request is { Status: RequestStatus.Running }) _projects.Finish(request, false, "Stopped: MCPSoftMaker was closed.");
+    }
 
-    private bool IsIdle() => !IsBusy;
+
 
     private ClaudeRequest? NewRequest()
     {
@@ -795,9 +896,9 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         {
             Status = "Stopped. Files already changed were kept.";
         }
-        catch (Exception exception) when (exception is InvalidOperationException or IOException or UnauthorizedAccessException)
+        catch (Exception exception) when (Failures.IsExpected(exception))
         {
-            Status = exception.Message;
+            Status = Failures.Explain(exception);
         }
         finally
         {

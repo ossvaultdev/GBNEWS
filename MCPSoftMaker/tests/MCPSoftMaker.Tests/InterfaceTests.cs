@@ -150,6 +150,218 @@ public class InterfaceTests
         window.Close();
     });
 
+    [Fact]
+    public Task Leaving_a_field_does_not_stop_the_drag_that_follows() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+        var screen = workspace.Store.Screens(project.Id)[0];
+        var control = workspace.Design.AddControl(project, screen, "Button", 80, 80);
+        var (window, model) = Open(workspace);
+        model.SelectedProject = model.Projects.Single();
+        var page = (WorkspaceViewModel)model.Page!;
+        page.Select(control, Stage.Design);
+        Settle();
+        var surface = window.GetVisualDescendants().OfType<ScreenSurface>().Single();
+        var field = window.GetVisualDescendants().OfType<TextBox>()
+            .Single(t => t.IsVisible && (t.DataContext as PropertyField)?.Label == "Text");
+        field.Focus();
+        field.Text = "Save";
+
+        var from = surface.TranslatePoint(Center(control), window)!.Value;
+        window.MouseMove(from);
+        window.MouseDown(from, MouseButton.Left);
+        Settle();
+        window.MouseMove(from + new Vector(80, 40));
+        window.MouseUp(from + new Vector(80, 40), MouseButton.Left);
+        Settle();
+
+        var saved = workspace.Store.Find<ScreenControl>(control.Id)!;
+        Assert.Equal(("Save", 160, 120), (saved.Text, saved.X, saved.Y));
+        window.Close();
+    });
+
+    [Fact]
+    public Task Changes_of_Claude_are_kept_when_the_user_edits_the_same_object() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+        var control = workspace.Design.AddControl(project, workspace.Store.Screens(project.Id)[0], "Button", 0, 0);
+        var (window, model) = Open(workspace);
+        model.SelectedProject = model.Projects.Single();
+        var page = (WorkspaceViewModel)model.Page!;
+        page.Select(control, Stage.Design);
+        using var other = new MetadataStore(workspace.Store.DatabasePath);
+        var theirs = other.Find<ScreenControl>(control.Id)!;
+        theirs.Notes = "Written by Claude";
+        other.Update(theirs);
+
+        page.Fields.Single(f => f.Label == "Text").Value = "Save";
+        Settle();
+
+        var saved = workspace.Store.Find<ScreenControl>(control.Id)!;
+        Assert.Equal(("Save", "Written by Claude"), (saved.Text, saved.Notes));
+        window.Close();
+    });
+
+    [Fact]
+    public Task The_tree_keeps_its_items_and_its_closed_branches() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+        var screen = workspace.Store.Screens(project.Id)[0];
+        var first = workspace.Design.AddControl(project, screen, "Button", 0, 0);
+        workspace.Design.AddControl(project, screen, "Button", 0, 80);
+        var (window, model) = Open(workspace);
+        model.SelectedProject = model.Projects.Single();
+        var page = (WorkspaceViewModel)model.Page!;
+        var branch = page.Tree[0].Children[0].Children[0];
+        branch.IsExpanded = false;
+
+        workspace.Store.Delete(first);
+        workspace.Design.AddControl(project, screen, "Label", 0, 160);
+        page.Reload();
+
+        Assert.Same(branch, page.Tree[0].Children[0].Children[0]);
+        Assert.False(branch.IsExpanded);
+        Assert.Equal(["Button2  (Button)", "Label1  (Label)"], branch.Children.Select(i => i.Title));
+        page.SelectQuietly(page.CurrentControls[1]);
+        Assert.True(branch.IsExpanded);
+        Assert.Equal("Label1  (Label)", page.SelectedTreeItem!.Title);
+        window.Close();
+    });
+
+    [Fact]
+    public Task A_data_file_that_cannot_be_created_is_explained() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+        var source = workspace.Design.AddDataSource(project, "SQLite", "Shop", "Customers: Id integer");
+        var (window, model) = Open(workspace);
+        model.SelectedProject = model.Projects.Single();
+        var page = (WorkspaceViewModel)model.Page!;
+        page.Select(source, Stage.Data);
+        page.Fields.Single(f => f.Label == "Kind").Value = "JSON file";
+        Settle();
+        Assert.Equal("data/Shop.json", workspace.Store.Find<DataSource>(source.Id)!.Location);
+
+        // A file stands where the folder should be created.
+        File.WriteAllText(Path.Combine(project.Folder, "data"), "");
+        page.CreateDataFileCommand.Execute(null);
+
+        Assert.DoesNotContain("was created", page.Status);
+        window.Close();
+    });
+
+    [Fact]
+    public Task Closing_the_window_stops_Claude_and_ends_its_request() => RunAsync(async () =>
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+        var (started, finished) = (Path.Combine(workspace.Folder, "started"), Path.Combine(workspace.Folder, "finished"));
+        var program = Path.Combine(workspace.Folder, "claude.cmd");
+        File.WriteAllText(program, $"@echo x>\"{started}\"\r\n@ping -n 4 127.0.0.1 >nul\r\n@echo x>\"{finished}\"\r\n");
+        var (window, model) = Open(workspace);
+        model.SelectedProject = model.Projects.Single();
+        var page = (WorkspaceViewModel)model.Page!;
+        Environment.SetEnvironmentVariable("MCPSOFTMAKER_CLAUDE", program);
+        try
+        {
+            page.Prompt = "Write the program";
+            page.GenerateCommand.Execute(null);
+            for (var i = 0; i < 100 && !File.Exists(started); i++) await Task.Delay(50);
+            Assert.True(File.Exists(started));
+
+            window.Close();
+
+            Assert.Equal(RequestStatus.Failed, workspace.Store.Requests(project.Id).Single().Status);
+            await Task.Delay(4500);
+            Assert.False(File.Exists(finished));
+            Assert.False(page.IsBusy);
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("MCPSOFTMAKER_CLAUDE", null);
+        }
+    });
+
+    [Fact]
+    public Task Claude_tools_are_chosen_before_and_after_the_creation() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var form = new NewProjectViewModel(workspace.Projects, Path.Combine(workspace.Folder, "projects"), [], (_, _) => Task.CompletedTask) { Name = "Sample" };
+        form.SelectedFramework = form.Frameworks.First(f => f.Id == "avalonia");
+        form.ClaudeTools.Example = "check-design";
+        form.ClaudeTools.AddCommand.Execute(null);
+        form.ClaudeTools.AddCommand.Execute(null);
+        Assert.NotEqual("", form.ClaudeTools.Error);
+        await form.CreateCommand.ExecuteAsync(null);
+        Assert.Equal("", form.Error);
+        var project = workspace.Store.Projects().Single();
+        Assert.Contains("Skill check-design", File.ReadAllText(Path.Combine(project.Folder, DesignDocument.RelativePath)));
+
+        var (window, model) = Open(workspace);
+        model.SelectedProject = model.Projects.Single();
+        var page = (WorkspaceViewModel)model.Page!;
+        page.Stage = Stage.Tools;
+        Settle();
+        var tools = page.ClaudeTools;
+        Assert.Equal("Skill: check-design", tools.Items.Single().Title);
+        tools.Kind = tools.Kinds.Single(k => k.Value == ClaudeToolKind.Hook);
+        Settle();
+        tools.Example = "Protect the secret files";
+        Settle();
+        tools.AddCommand.Execute(null);
+        Assert.Equal("", tools.Error);
+        tools.Selected = tools.Items.Single(i => i.Written!.Kind == ClaudeToolKind.Hook);
+        Settle();
+        tools.Content = tools.Content.Replace("10", "20");
+        tools.SaveCommand.Execute(null);
+        Assert.Contains("\"timeout\": 20", tools.Items.Last().Written!.Content);
+
+        page.ToggleLockCommand.Execute(null);
+        tools.Selected = tools.Items[0];
+        tools.SaveCommand.Execute(null);
+        Assert.NotEqual("", tools.Error);
+        window.Close();
+    });
+
+    [Fact]
+    public Task A_classifier_is_created_with_the_wizard() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+        var data = Path.Combine(workspace.Folder, "data.csv");
+        File.WriteAllLines(data, ["text,label", .. Enumerable.Range(0, 80).Select(i => i % 2 == 0 ? $"great phone number {i},good" : $"awful phone number {i},bad")]);
+        var (window, model) = Open(workspace);
+        model.SelectedProject = model.Projects.Single();
+        var page = (WorkspaceViewModel)model.Page!;
+        page.Stage = Stage.Models;
+        Settle();
+        var wizard = page.Models;
+        wizard.Kind = wizard.Kinds.Single(k => k.Name == ModelService.Classification);
+        wizard.NextCommand.Execute(null);
+        wizard.NextCommand.Execute(null);
+        Assert.True(wizard.IsData);
+        Assert.NotEqual("", wizard.Message);
+        wizard.SourcePath = data;
+        wizard.NextCommand.Execute(null);
+        Assert.Equal(("text", "label"), (wizard.TextColumn, wizard.LabelColumn));
+        Assert.True(wizard.IsTrain);
+        await wizard.TrainCommand.ExecuteAsync(null);
+        wizard.Step = 3;
+        wizard.TryText = "great phone";
+        await wizard.TryCommand.ExecuteAsync(null);
+        Assert.Contains("good", wizard.Answer);
+        wizard.Name = "Opinion";
+        wizard.AddToProjectCommand.Execute(null);
+        Settle();
+        Assert.Equal("Opinion", workspace.Store.Models(project.Id).Single().Name);
+        Assert.True(File.Exists(Path.Combine(project.Folder, "src/Sample.Models/Opinion.cs")), wizard.Message);
+        window.Close();
+    });
+
     private static Task RunAsync(Func<Task> test) => Session.Dispatch(async () =>
     {
         await test();

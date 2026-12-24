@@ -27,7 +27,8 @@ public sealed class MetadataStore : IDisposable
             DefaultTimeout = 10
         }.ToString());
         _connection.Open();
-        Execute("PRAGMA journal_mode=WAL;");
+        // With a write-ahead log, NORMAL keeps the database consistent without waiting for the disk at every change.
+        Execute("PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;");
         Execute(Schema);
     }
 
@@ -54,18 +55,47 @@ public sealed class MetadataStore : IDisposable
         }
     }
 
+    /// <summary>Several reads that must agree with each other, whatever another process writes in the meantime.</summary>
+    public T Read<T>(Func<T> read)
+    {
+        lock (_lock)
+        {
+            Execute("BEGIN;");
+            try
+            {
+                return read();
+            }
+            finally
+            {
+                Execute("COMMIT;");
+            }
+        }
+    }
+
     public IReadOnlyList<SoftProject> Projects() => Query<SoftProject>("ORDER BY GroupName COLLATE NOCASE, Name COLLATE NOCASE");
     public IReadOnlyList<Screen> Screens(long projectId) => Children<Screen>("ProjectId", projectId);
     public IReadOnlyList<ScreenControl> Controls(long screenId) => Children<ScreenControl>("ScreenId", screenId);
+    public IReadOnlyList<ScreenControl> ProjectControls(long projectId) => Grandchildren<ScreenControl>("ScreenId", "Screen", projectId);
     public IReadOnlyList<ScreenLink> ScreenLinks(long projectId) => Children<ScreenLink>("ProjectId", projectId);
     public IReadOnlyList<SoftFunction> Functions(long projectId) => Children<SoftFunction>("ProjectId", projectId);
     public IReadOnlyList<FunctionNode> Nodes(long functionId) => Children<FunctionNode>("FunctionId", functionId);
     public IReadOnlyList<NodeLink> NodeLinks(long functionId) => Children<NodeLink>("FunctionId", functionId);
+    public IReadOnlyList<FunctionNode> ProjectNodes(long projectId) => Grandchildren<FunctionNode>("FunctionId", "SoftFunction", projectId);
+    public IReadOnlyList<NodeLink> ProjectNodeLinks(long projectId) => Grandchildren<NodeLink>("FunctionId", "SoftFunction", projectId);
     public IReadOnlyList<DataSource> DataSources(long projectId) => Children<DataSource>("ProjectId", projectId);
+    public IReadOnlyList<AiModel> Models(long projectId) => Children<AiModel>("ProjectId", projectId);
     public IReadOnlyList<ClaudeRequest> Requests(long projectId) => Children<ClaudeRequest>("ProjectId", projectId);
 
     public T? Find<T>(long id) where T : class, IEntity, new() =>
         Query<T>("WHERE Id = $value", id).FirstOrDefault();
+
+    /// <summary>Reads the saved values into the object again. Returns false when the row was deleted.</summary>
+    public bool Refresh<T>(T entity) where T : class, IEntity, new()
+    {
+        if (Find<T>(entity.Id) is not { } saved) return false;
+        foreach (var column in ColumnsOf(typeof(T))) column.SetValue(entity, column.GetValue(saved));
+        return true;
+    }
 
     public T Add<T>(T entity) where T : IEntity
     {
@@ -126,6 +156,9 @@ public sealed class MetadataStore : IDisposable
 
     private IReadOnlyList<T> Children<T>(string column, long id) where T : IEntity, new() =>
         Query<T>($"WHERE {column} = $value ORDER BY Id", id);
+
+    private IReadOnlyList<T> Grandchildren<T>(string column, string parent, long projectId) where T : IEntity, new() =>
+        Query<T>($"WHERE {column} IN (SELECT Id FROM {parent} WHERE ProjectId = $value) ORDER BY Id", projectId);
 
     private IReadOnlyList<T> Query<T>(string suffix, long? value = null) where T : IEntity, new()
     {
@@ -234,8 +267,25 @@ public sealed class MetadataStore : IDisposable
             Id INTEGER PRIMARY KEY, ProjectId INTEGER NOT NULL REFERENCES SoftProject(Id) ON DELETE CASCADE,
             Name TEXT NOT NULL, Kind TEXT NOT NULL, Location TEXT NOT NULL, Tables TEXT NOT NULL,
             Notes TEXT NOT NULL, UNIQUE (ProjectId, Name));
+        CREATE TABLE IF NOT EXISTS AiModel (
+            Id INTEGER PRIMARY KEY, ProjectId INTEGER NOT NULL REFERENCES SoftProject(Id) ON DELETE CASCADE,
+            Name TEXT NOT NULL COLLATE NOCASE, Kind TEXT NOT NULL, Source TEXT NOT NULL, Details TEXT NOT NULL,
+            Notes TEXT NOT NULL, CreatedAt TEXT NOT NULL, UNIQUE (ProjectId, Name));
         CREATE TABLE IF NOT EXISTS ClaudeRequest (
             Id INTEGER PRIMARY KEY, ProjectId INTEGER NOT NULL REFERENCES SoftProject(Id) ON DELETE CASCADE,
             Prompt TEXT NOT NULL, Status TEXT NOT NULL, Result TEXT NOT NULL, CreatedAt TEXT NOT NULL);
+        CREATE INDEX IF NOT EXISTS FunctionNodeByFunction ON FunctionNode (FunctionId);
+        CREATE INDEX IF NOT EXISTS NodeLinkByFunction ON NodeLink (FunctionId);
+        CREATE INDEX IF NOT EXISTS NodeLinkByTarget ON NodeLink (ToNodeId);
+        CREATE INDEX IF NOT EXISTS ClaudeRequestByProject ON ClaudeRequest (ProjectId);
+        -- SQLite gives the number of a deleted row to the next one: a step must not follow it to another object.
+        CREATE TRIGGER IF NOT EXISTS ForgetControl AFTER DELETE ON ScreenControl BEGIN
+            UPDATE FunctionNode SET Target = 'control:0' WHERE Target = 'control:' || OLD.Id; END;
+        CREATE TRIGGER IF NOT EXISTS ForgetScreen AFTER DELETE ON Screen BEGIN
+            UPDATE FunctionNode SET Target = 'screen:0' WHERE Target = 'screen:' || OLD.Id; END;
+        CREATE TRIGGER IF NOT EXISTS ForgetData AFTER DELETE ON DataSource BEGIN
+            UPDATE FunctionNode SET Target = 'data:0' WHERE Target = 'data:' || OLD.Id; END;
+        CREATE TRIGGER IF NOT EXISTS ForgetModel AFTER DELETE ON AiModel BEGIN
+            UPDATE FunctionNode SET Target = 'model:0' WHERE Target = 'model:' || OLD.Id; END;
         """;
 }
