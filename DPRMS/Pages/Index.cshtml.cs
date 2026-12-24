@@ -25,10 +25,17 @@ public class IndexModel : PageModel
         _db = db;
         _users = users;
         _signInManager = signInManager;
+#if DEBUG
+        IsTestLoginEnabled = true;
+#else
         IsTestLoginEnabled = environment.IsDevelopment();
+#endif
     }
 
-    /// <summary>The test login needs no password: it only exists in the Development environment.</summary>
+    /// <summary>
+    /// The test login needs no password: a Release build only offers it in the Development environment.
+    /// Never put a Debug build online.
+    /// </summary>
     public bool IsTestLoginEnabled { get; }
 
     public IActionResult OnGet()

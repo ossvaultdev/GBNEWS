@@ -9,8 +9,9 @@ results.
 - **Accounts and workspaces**: registration, login, and individual workspaces.
   Each user only sees their own workspaces, and the active one is remembered.
 - **Automatic test login**: a button on the home page opens the `TEST` workspace
-  of a local test user, without a password. It is only available in the
-  Development environment, which `dotnet run` uses by default.
+  of a local test user, without a password. It is available in every
+  Debug build, and in a Release build only in the Development environment. Never
+  put a Debug build online: anyone could sign in.
 - **Data acquisition**: save HTTP(S) requests (`GET`, `POST`, `PUT`, `DELETE`) with
   headers and query parameters, then run them one by one or all together.
   Responses are saved and JSON tables are displayed.
