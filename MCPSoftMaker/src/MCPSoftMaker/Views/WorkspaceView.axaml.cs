@@ -62,10 +62,9 @@ public partial class WorkspaceView : UserControl
 
     private void OnModelChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(WorkspaceViewModel.Output) && _model is { IsBusy: true })
-        {
-            OutputBox.CaretIndex = _model.Output.Length;
-        }
+        if (_model is not { IsBusy: true }) return;
+        if (e.PropertyName == nameof(WorkspaceViewModel.Output)) OutputBox.CaretIndex = _model.Output.Length;
+        if (e.PropertyName == nameof(WorkspaceViewModel.RunOutput)) RunOutputBox.CaretIndex = _model.RunOutput.Length;
     }
 
     private void Draw()

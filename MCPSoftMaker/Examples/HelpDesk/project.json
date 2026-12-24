@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "name": "HelpDesk",
+  "category": "Business",
+  "description": "The requests of users: priorities, answers, delays and statistics.",
+  "guide": "Try the live list: with Blazor, a new request appears without reloading the page. Change the delays in the function WatchDelays.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "csharp",
+  "framework": "blazor",
+  "tools": "MudBlazor (MIT), Entity Framework Core (MIT)",
+  "docker": true,
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "For the user who needs help.",
+      "width": 960,
+      "height": 332,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "SubjectBox", "notes": "Subject", "x": 24, "y": 24, "width": 600, "height": 32},
+        {"kind": "TextArea", "name": "ProblemBox", "notes": "What happens", "x": 24, "y": 72, "width": 912, "height": 140},
+        {"kind": "ComboBox", "name": "PriorityBox", "text": "Low | Normal | Urgent", "x": 24, "y": 228, "width": 176, "height": 32},
+        {"kind": "FileUpload", "name": "PictureUpload", "text": "Screen picture", "x": 216, "y": 228, "width": 224, "height": 32},
+        {"kind": "Button", "name": "SendButton", "text": "Send the request", "x": 24, "y": 276, "width": 160, "height": 32}
+      ]
+    },
+    {
+      "name": "Tickets",
+      "kind": "Page",
+      "notes": "For the support team.",
+      "width": 960,
+      "height": 456,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "ComboBox", "name": "StateBox", "text": "Open | Waiting | Closed", "x": 24, "y": 24, "width": 176, "height": 32},
+        {"kind": "ComboBox", "name": "AgentBox", "text": "Assigned to", "x": 216, "y": 24, "width": 176, "height": 32},
+        {"kind": "DataGrid", "name": "TicketGrid", "text": "Number | Subject | Priority | Age", "x": 24, "y": 72, "width": 912, "height": 360}
+      ]
+    },
+    {
+      "name": "Ticket",
+      "kind": "Page",
+      "notes": "One request with its conversation.",
+      "width": 960,
+      "height": 448,
+      "mapX": 560,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextViewer", "name": "History", "text": "Messages", "x": 24, "y": 24, "width": 912, "height": 240},
+        {"kind": "TextArea", "name": "AnswerBox", "text": "Answer", "x": 24, "y": 280, "width": 912, "height": 96},
+        {"kind": "Button", "name": "AnswerButton", "text": "Answer", "x": 24, "y": 392, "width": 112, "height": 32},
+        {"kind": "Button", "name": "CloseButton", "text": "Close", "x": 152, "y": 392, "width": 112, "height": 32}
+      ]
+    },
+    {
+      "name": "Statistics",
+      "kind": "Page",
+      "notes": "For the manager.",
+      "width": 960,
+      "height": 344,
+      "mapX": 560,
+      "mapY": 150,
+      "controls": [
+        {"kind": "KpiTile", "name": "OpenTile", "text": "Open", "x": 24, "y": 24, "width": 288, "height": 96},
+        {"kind": "KpiTile", "name": "LateTile", "text": "Late", "x": 328, "y": 24, "width": 288, "height": 96},
+        {"kind": "KpiTile", "name": "TimeTile", "text": "Average time", "x": 632, "y": 24, "width": 288, "height": 96},
+        {"kind": "Chart", "name": "WeekChart", "text": "Requests by week", "x": 24, "y": 136, "width": 912, "height": 184}
+      ]
+    }
+  ],
+  "links": [
+    {"from": "Home", "to": "Tickets", "label": "Team"},
+    {"from": "Tickets", "to": "Ticket", "control": "TicketGrid", "label": "Open"},
+    {"from": "Tickets", "to": "Statistics", "label": "Figures"}
+  ],
+  "functions": [
+    {
+      "name": "CreateTicket",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Home.SendButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:Home.ProblemBox", "detail": "Text", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Support", "detail": "Tickets and Messages", "x": 480, "y": 40},
+        {"kind": "Send email", "detail": "Number of the request", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:Tickets.TicketGrid", "detail": "New line for the whole team", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    },
+    {
+      "name": "WatchDelays",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "detail": "Every 10 minutes", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Support", "detail": "Urgent requests without an answer for one hour", "x": 260, "y": 40},
+        {"kind": "Loop", "detail": "Each late request", "x": 480, "y": 40},
+        {"kind": "Send email", "detail": "Person in charge", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Support",
+      "kind": "SQL Server",
+      "location": "",
+      "tables": "Tickets: Id integer, Subject text, Priority text, State text, UserId integer, AgentId integer, CreatedAt date\nMessages: Id integer, TicketId integer, WriterId integer, Text text, CreatedAt date\nUsers: Id integer, Name text, Email text, Role text"
+    }
+  ]
+}

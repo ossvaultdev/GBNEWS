@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "name": "FieldInspection",
+  "category": "Mobile applications",
+  "description": "Inspections of buildings: check list, photos, remarks and report.",
+  "guide": "Change the points of the check list for your work: they are data, not code.",
+  "type": "Mobile",
+  "navigation": "Stack",
+  "language": "csharp",
+  "framework": "maui",
+  "screens": [
+    {
+      "name": "VisitScreen",
+      "kind": "Screen",
+      "notes": "The visits.",
+      "width": 390,
+      "height": 780,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "AppBar", "name": "TitleBar", "text": "Visits", "x": 16, "y": 16, "width": 358, "height": 56},
+        {"kind": "CalendarView", "name": "Agenda", "x": 16, "y": 84, "width": 358, "height": 300},
+        {"kind": "FloatingButton", "name": "NewButton", "x": 16, "y": 396, "width": 56, "height": 56}
+      ]
+    },
+    {
+      "name": "CheckScreen",
+      "kind": "Screen",
+      "notes": "The check list.",
+      "width": 390,
+      "height": 780,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Label", "name": "PointText", "text": "Point to check", "x": 16, "y": 16, "width": 358, "height": 24},
+        {"kind": "RadioButton", "name": "GoodChoice", "text": "Good", "x": 16, "y": 52, "width": 358, "height": 24},
+        {"kind": "RadioButton", "name": "RepairChoice", "text": "To repair", "x": 16, "y": 88, "width": 358, "height": 24},
+        {"kind": "TextArea", "name": "RemarkBox", "text": "Remark", "x": 16, "y": 124, "width": 358, "height": 96},
+        {"kind": "CameraView", "name": "Photo", "x": 16, "y": 232, "width": 358, "height": 300},
+        {"kind": "Button", "name": "NextButton", "text": "Next point", "x": 16, "y": 544, "width": 358, "height": 44}
+      ]
+    },
+    {
+      "name": "ReportScreen",
+      "kind": "Screen",
+      "notes": "The report.",
+      "width": 390,
+      "height": 780,
+      "mapX": 560,
+      "mapY": 40,
+      "controls": [
+        {"kind": "PrintPreview", "name": "Report", "x": 16, "y": 16, "width": 358, "height": 300},
+        {"kind": "SignatureBox", "name": "Signature", "x": 16, "y": 328, "width": 358, "height": 96},
+        {"kind": "ShareButton", "name": "ShareButton", "x": 16, "y": 436, "width": 56, "height": 48}
+      ]
+    }
+  ],
+  "links": [
+    {"from": "VisitScreen", "to": "CheckScreen", "control": "NewButton", "label": "New"},
+    {"from": "CheckScreen", "to": "ReportScreen", "control": "NextButton", "label": "Last point"}
+  ],
+  "functions": [
+    {
+      "name": "SavePoint",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:CheckScreen.NextButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:CheckScreen.RemarkBox", "detail": "Remark", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Inspections", "detail": "Points", "x": 480, "y": 40},
+        {"kind": "Condition", "detail": "Last point?", "x": 700, "y": 40},
+        {"kind": "Create PDF", "detail": "Report with the photos", "x": 920, "y": 40},
+        {"kind": "Open screen", "target": "screen:ReportScreen", "x": 1140, "y": 40},
+        {"kind": "Set value", "target": "control:CheckScreen.PointText", "detail": "Next point", "x": 920, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4, "label": "yes"}, {"from": 3, "to": 6, "label": "no"}, {"from": 4, "to": 5}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Inspections",
+      "kind": "SQLite",
+      "location": "data/Inspections.db",
+      "tables": "Visits: Id integer, Place text, Day date\nPoints: Id integer, VisitId integer, Name text, State text, Remark text, Photo text"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ using MCPSoftMaker.Core;
 
 namespace MCPSoftMaker.ViewModels;
 
-public enum Stage { Design, Links, Functions, Data, Models, Agents, Tools, Claude }
+public enum Stage { Design, Links, Functions, Data, Models, Agents, Tools, Claude, Run }
 
 public sealed partial class TreeItem(string title, object? entity, string key) : ObservableObject
 {
@@ -26,7 +26,7 @@ public sealed record PaletteItem(string Title, string Subtitle, string Kind, str
 
 public sealed record PlugEntry(ScreenControl Control, string Text);
 
-public sealed partial class WorkspaceViewModel : ObservableObject
+public sealed partial class WorkspaceViewModel : ObservableObject, IPage
 {
     private const string AllCategories = "All plugs", ProjectObjects = "Objects of the project";
     private IReadOnlyList<AiModel> _agents = [];
@@ -35,6 +35,8 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     private readonly IReadOnlyList<EditorInfo> _editors;
     private readonly Func<string, Task<bool>> _confirm;
     private readonly Action _projectChanged;
+    private readonly AppService _apps;
+    private readonly OutputBuffer _claudeOutput, _runOutput;
 
     private CancellationTokenSource? _cancellation;
     private bool _loading;
@@ -48,7 +50,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
 
     public WorkspaceViewModel(
         SoftProject project, int number, DesignService design, ProjectService projects,
-        IReadOnlyList<EditorInfo> editors, Func<string, Task<bool>> confirm, Action projectChanged)
+        IReadOnlyList<EditorInfo> editors, Func<string, Task<bool>> confirm, Action projectChanged, AppService apps)
     {
         Project = project;
         Number = number.ToString("000", CultureInfo.InvariantCulture);
@@ -57,6 +59,11 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         _editors = editors;
         _confirm = confirm;
         _projectChanged = projectChanged;
+        _apps = apps;
+        _claudeOutput = new OutputBuffer(text => Output = text);
+        _runOutput = new OutputBuffer(text => RunOutput = text);
+        RunTargets = RunService.Targets(project);
+        RunTarget = RunTargets[0];
         Models = new ModelsViewModel(this, new ModelService(design), WorkAsync);
         Agents = new AgentsViewModel(project, new AgentService(design), confirm, agent =>
         {
@@ -107,6 +114,9 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(GenerateCommand))]
     [NotifyCanExecuteChangedFor(nameof(SynchronizeCommand))]
     [NotifyCanExecuteChangedFor(nameof(StopCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RunCommand))]
+    [NotifyCanExecuteChangedFor(nameof(TestCommand))]
+    [NotifyCanExecuteChangedFor(nameof(FinishCommand))]
     [NotifyPropertyChangedFor(nameof(IsIdle))]
     public partial bool IsBusy { get; set; }
 
@@ -124,9 +134,10 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     public bool IsAgents => Stage == Stage.Agents;
     public bool IsTools => Stage == Stage.Tools;
     public bool IsClaude => Stage == Stage.Claude;
+    public bool IsRun => Stage == Stage.Run;
     public bool IsIdle => !IsBusy;
     public bool HasCategories => Stage is Stage.Design or Stage.Functions;
-    public bool HasPalette => Stage is not (Stage.Models or Stage.Agents or Stage.Tools or Stage.Claude);
+    public bool HasPalette => Stage is not (Stage.Models or Stage.Agents or Stage.Tools or Stage.Claude or Stage.Run);
 
     public Screen? CurrentScreen { get; private set; }
     public IReadOnlyList<ScreenControl> CurrentControls { get; private set; } = [];
@@ -145,6 +156,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         Stage.Models => "MODELS - create or use a language model",
         Stage.Agents => "AGENTS - AI agents that work in your program",
         Stage.Tools => "CLAUDE TOOLS - skills, sub-agents, hooks and MCP servers of the project",
+        Stage.Run => "RUN - start, test and finalize the program",
         _ => "CLAUDE CODE - describe what the program must do"
     };
 
@@ -153,11 +165,12 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     partial void OnStageChanged(Stage value)
     {
         OnPropertyChanged(nameof(StageIndex));
-        foreach (var name in new[] { nameof(IsDesign), nameof(IsLinks), nameof(IsFunctions), nameof(IsData), nameof(IsModels), nameof(IsAgents), nameof(IsTools), nameof(IsClaude), nameof(HasPalette), nameof(HasCategories), nameof(StageTitle) })
+        foreach (var name in new[] { nameof(IsDesign), nameof(IsLinks), nameof(IsFunctions), nameof(IsData), nameof(IsModels), nameof(IsAgents), nameof(IsTools), nameof(IsClaude), nameof(IsRun), nameof(HasPalette), nameof(HasCategories), nameof(StageTitle) })
         {
             OnPropertyChanged(name);
         }
         if (value == Stage.Tools) ClaudeTools.Load();
+        if (value == Stage.Run) LoadRun();
         if (value == Stage.Agents) Agents.Load(_selection as AiModel);
         LoadPalette();
         SurfacesChanged?.Invoke();
@@ -850,18 +863,19 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     private Task GenerateAsync() => WorkAsync(async token =>
     {
         if (NewRequest() is not { } request) return;
-        Output = $"Request: {request.Prompt}{Environment.NewLine}{Environment.NewLine}";
+        _claudeOutput.Start($"Request: {request.Prompt}{Environment.NewLine}{Environment.NewLine}");
         Status = "Claude Code is working. You can keep reading the design.";
         ClaudeResult result;
         _running = request;
         try
         {
             result = await _projects.GenerateAsync(Project, request,
-                new Progress<string>(line => Output += line + Environment.NewLine), token);
+                _claudeOutput, token);
         }
         finally
         {
             _running = null;
+            _claudeOutput.Flush();
             Reload();
         }
         if (!result.Success)
@@ -883,6 +897,10 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(IsBusy))]
     private void Stop() => _cancellation?.Cancel();
 
+    public void RefuseToLeave() => Status = IsRun
+        ? "The program is running: STOP it before opening another page."
+        : "Wait until the current work ends, or stop it, before opening another page.";
+
     /// <summary>The window is closing: nothing after an await will run, so the request is ended here.</summary>
     public void StopWork()
     {
@@ -890,8 +908,6 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         _cancellation?.Cancel();
         if (request is { Status: RequestStatus.Running }) _projects.Finish(request, false, "Stopped: MCPSoftMaker was closed.");
     }
-
-
 
     private ClaudeRequest? NewRequest()
     {

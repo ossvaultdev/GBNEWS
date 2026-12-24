@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "name": "SnakeGame",
+  "category": "Games",
+  "description": "The classic snake: eat, grow and avoid the walls.",
+  "guide": "Run it and use the arrow keys. game.py holds the rules without any drawing. Ask Claude Code for obstacles, levels or a saved best score.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "python",
+  "framework": "tkinter",
+  "screens": [
+    {
+      "name": "PlayWindow",
+      "kind": "Window",
+      "notes": "The game and its score.",
+      "width": 960,
+      "height": 536,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Hud", "name": "GameHud", "text": "Score | Best | Space: pause", "x": 24, "y": 24, "width": 640, "height": 40},
+        {"kind": "GameCanvas", "name": "GameCanvas", "text": "24 x 18 cells", "x": 24, "y": 80, "width": 912, "height": 432}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "PlayGame",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:PlayWindow.GameCanvas", "detail": "Frame", "x": 40, "y": 40},
+        {"kind": "Read player input", "detail": "Arrow keys, two turns kept at most", "x": 260, "y": 40},
+        {"kind": "Move object", "detail": "Head, then tail", "x": 480, "y": 40},
+        {"kind": "Detect collision", "detail": "Wall, body or food", "x": 700, "y": 40},
+        {"kind": "Change score", "detail": "One point for each food", "x": 920, "y": 40},
+        {"kind": "Set value", "target": "control:PlayWindow.GameHud", "detail": "Score", "x": 1140, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}, {"from": 4, "to": 5}]
+    }
+  ]
+}

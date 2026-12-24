@@ -11,12 +11,35 @@ public sealed record ProjectEntry(SoftProject Project, int Number)
     public string Subtitle => $"{Project.GroupName}  |  {Catalog.Framework(Project.Framework).Name}{(Project.Locked ? "  |  LOCKED" : "")}";
 }
 
+/// <summary>A page that can be in the middle of a work that must not be lost.</summary>
+public interface IPage
+{
+    bool IsBusy { get; }
+    /// <summary>Tells the user why another page cannot be opened now.</summary>
+    void RefuseToLeave();
+    void StopWork();
+}
+
+/// <summary>The questions that a page asks to the user. Without a window, each one is cancelled.</summary>
+public sealed class Dialogs
+{
+    public Func<string, Task<bool>> Confirm { get; set; } = _ => Task.FromResult(false);
+    /// <summary>Asks for a text, from a proposed one. Returns nothing when the user cancels.</summary>
+    public Func<string, string, Task<string?>> AskText { get; set; } = (_, _) => Task.FromResult<string?>(null);
+    /// <summary>The file to write, from the name of the project.</summary>
+    public Func<string, Task<string?>> ChooseExport { get; set; } = _ => Task.FromResult<string?>(null);
+    public Func<Task<string?>> ChooseImport { get; set; } = () => Task.FromResult<string?>(null);
+    public Func<Task<string?>> ChooseFolder { get; set; } = () => Task.FromResult<string?>(null);
+}
+
 public sealed partial class MainViewModel : ObservableObject
 {
     private const string AllGroups = "ALL GROUPS";
     private readonly MetadataStore _store;
     private readonly DesignService _design;
     private readonly ProjectService _projects;
+    private readonly PackageService _packages;
+    private readonly AppService _apps;
     private readonly IReadOnlyList<EditorInfo> _editors;
     private long _version;
     private bool _refreshing;
@@ -26,14 +49,16 @@ public sealed partial class MainViewModel : ObservableObject
         _store = store;
         _design = new DesignService(store);
         _projects = new ProjectService(_design);
+        _packages = new PackageService(_design, _projects);
+        _apps = new AppService(_design);
         _editors = editors ?? EditorService.Detect();
         _version = store.ExternalVersion;
         Refresh(null);
         NewProject();
     }
 
-    /// <summary>Asks the user to confirm. Set by the window.</summary>
-    public Func<string, Task<bool>> Confirm { get; set; } = _ => Task.FromResult(false);
+    /// <summary>The questions asked to the user. Set by the window.</summary>
+    public Dialogs Dialogs { get; } = new();
 
     public ObservableCollection<ProjectEntry> Projects { get; } = [];
     public ObservableCollection<string> Groups { get; } = [];
@@ -44,20 +69,12 @@ public sealed partial class MainViewModel : ObservableObject
     partial void OnSelectedProjectChanged(ProjectEntry? value)
     {
         if (_refreshing || value is null) return;
-        if (Page is WorkspaceViewModel { IsBusy: true } busy)
+        if (!CanLeave())
         {
-            // Claude Code is working: its output must stay visible.
-            busy.Status = "Wait until the current work ends, or stop it, before changing workspace.";
-            Refresh(busy.Project.Id);
+            Refresh((Page as WorkspaceViewModel)?.Project.Id);
             return;
         }
-        if (Page is NewProjectViewModel { IsBusy: true } creation)
-        {
-            creation.Error = "Wait until the project is created, or cancel, before opening a workspace.";
-            Refresh(null);
-            return;
-        }
-        Page = new WorkspaceViewModel(value.Project, value.Number, _design, _projects, _editors, Confirm, () => Refresh(value.Project.Id));
+        Page = new WorkspaceViewModel(value.Project, value.Number, _design, _projects, _editors, question => Dialogs.Confirm(question), () => Refresh(value.Project.Id), _apps);
     }
 
     partial void OnSelectedGroupChanged(string value)
@@ -65,41 +82,67 @@ public sealed partial class MainViewModel : ObservableObject
         if (!_refreshing && value is not null) Refresh(SelectedProject?.Project.Id);
     }
 
+    /// <summary>The work in progress keeps its page: its output must stay visible.</summary>
+    private bool CanLeave()
+    {
+        if (Page is not IPage { IsBusy: true } busy) return true;
+        busy.RefuseToLeave();
+        return false;
+    }
+
+    /// <summary>Where the last project was created.</summary>
+    private string ParentFolder() => _store.Projects().MaxBy(p => p.CreatedAt) is { } last
+        ? Path.GetDirectoryName(last.Folder)!
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "source", "repos");
+
     [RelayCommand]
     private void NewProject()
     {
-        if (Page is WorkspaceViewModel { IsBusy: true } or NewProjectViewModel { IsBusy: true }) return;
+        if (!CanLeave()) return;
         SelectedProject = null;
-        var last = _store.Projects().MaxBy(p => p.CreatedAt);
-        var parent = last is null
-            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "source", "repos")
-            : Path.GetDirectoryName(last.Folder)!;
-        Page = new NewProjectViewModel(_projects, parent, _editors, (project, warnings) =>
+        Page = new NewProjectViewModel(_projects, ParentFolder(), _editors, (project, warnings) =>
         {
-            SelectedGroup = AllGroups;
-            Refresh(null);
-            Page = null;
-            SelectedProject = Projects.First(p => p.Project.Id == project.Id);
-            if (warnings.Count > 0 && Page is WorkspaceViewModel workspace)
-            {
-                workspace.Status = "Project created. " + string.Join("  ", warnings);
-            }
+            Open(project, warnings.Count > 0 ? "Project created. " + string.Join("  ", warnings) : null);
             return Task.CompletedTask;
         });
     }
 
     [RelayCommand]
-    private async Task RemoveProjectAsync()
+    private void ShowProjects() => Show(() => new ProjectsViewModel(_design, _packages, _apps, Dialogs, ParentFolder, id => Refresh(id), p => Open(p)));
+
+    [RelayCommand]
+    private void ShowExamples() => Show(() => new ExamplesViewModel(_packages, ParentFolder(), Dialogs, (project, status) => Open(project, status)));
+
+    [RelayCommand]
+    private void ShowApplications() => Show(() => new ApplicationsViewModel(_store, _apps, Dialogs, (project, stage) => Open(project, null, stage)));
+
+    private void Show(Func<object> page)
     {
-        if (SelectedProject is not { Project: var project } || Page is WorkspaceViewModel { IsBusy: true }) return;
-        if (!await Confirm($"Remove {project.Name} from MCPSoftMaker? Its screens, links and functions are deleted from the " +
-                           $"database. The files in {project.Folder} and on GitHub are kept."))
+        if (!CanLeave()) return;
+        SelectedProject = null;
+        Page = page();
+    }
+
+    private void Open(SoftProject project, string? status = null, Stage? stage = null)
+    {
+        SelectedGroup = AllGroups;
+        Refresh(null);
+        Page = null;
+        SelectedProject = Projects.FirstOrDefault(p => p.Project.Id == project.Id);
+        if (Page is not WorkspaceViewModel workspace)
         {
+            NewProject();
             return;
         }
-        _store.Delete(project);
-        Refresh(null);
-        NewProject();
+        if (status is not null) workspace.Status = status;
+        if (stage.HasValue) workspace.Stage = stage.Value;
+    }
+
+    /// <summary>The window is closing. The applications that have their own window stay open.</summary>
+    public void Close()
+    {
+        (Page as IPage)?.StopWork();
+        _apps.StopServers();
     }
 
     /// <summary>Shows what a Claude Code session has changed through the MCP server.</summary>
@@ -113,6 +156,11 @@ public sealed partial class MainViewModel : ObservableObject
         {
             if (_store.Find<SoftProject>(workspace.Project.Id) is null) NewProject();
             else workspace.Reload();
+        }
+        else
+        {
+            (Page as ProjectsViewModel)?.Load();
+            (Page as ApplicationsViewModel)?.Load();
         }
     }
 

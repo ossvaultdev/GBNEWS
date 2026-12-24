@@ -7,7 +7,7 @@ namespace MCPSoftMaker.Mcp;
 
 /// <summary>What Claude can do with MCPSoftMaker. The open interface shows each change within two seconds.</summary>
 [McpServerToolType]
-public sealed class SoftMakerTools(MetadataStore store, DesignService design, ProjectService projects, ModelService models, FinanceService finance, AgentService agents)
+public sealed class SoftMakerTools(MetadataStore store, DesignService design, ProjectService projects, PackageService packages, ModelService models, FinanceService finance, AgentService agents)
 {
     [McpServerTool(Name = "open_interface"), Description("Opens the MCPSoftMaker graphical interface on the user's computer.")]
     public static string OpenInterface()
@@ -25,6 +25,47 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
         return lines.Length > 0 ? string.Join('\n', lines) : "There is no project yet.";
     }
 
+    [McpServerTool(Name = "list_applications", ReadOnly = true), Description("Lists the finalized programs that the user starts from the APPLICATIONS page.")]
+    public string ListApplications()
+    {
+        var projects = store.Projects().ToDictionary(p => p.Id);
+        var lines = store.Apps().Where(a => projects.ContainsKey(a.ProjectId)).Select(a => $"- {projects[a.ProjectId].Name} {a.Version}, finalized on {a.FinishedAt:yyyy-MM-dd}. {a.Notes}".TrimEnd()).ToArray();
+        return lines.Length > 0 ? string.Join('\n', lines) : "No program is finalized yet. The user does it in the RUN tab.";
+    }
+
+    [McpServerTool(Name = "list_examples", ReadOnly = true), Description("Lists the ready examples that import_project can bring in, with their framework and what they hold.")]
+    public static string ListExamples() => PackageService.Examples() is { Count: > 0 } examples
+        ? string.Join('\n', examples.Select(e => $"- {e.Name} ({e.Document.Category}, {e.Document.Framework}, {(e.HasCode ? "working program" : "design to write")}): {e.Document.Description}"))
+        : "The examples are not installed.";
+
+    [McpServerTool(Name = "import_project"), Description("Creates a project from an example of list_examples, or from a .softmaker file exported by MCPSoftMaker. Never overwrites an existing folder. The code of a file can come from anybody: read it before running it.")]
+    public Task<string> ImportProject(
+        [Description("Name of an example, or full path of a .softmaker file")] string source,
+        [Description("Full path of the folder that will contain the project folder")] string parentFolder,
+        [Description("Name of the new project; empty for the original one")] string name = "", CancellationToken cancellationToken = default) =>
+        RunAsync(async () =>
+        {
+            var example = PackageService.Examples().FirstOrDefault(e => e.Name.Equals(source.Trim(), StringComparison.OrdinalIgnoreCase));
+            if (example is null && !Path.IsPathFullyQualified(source)) throw new InvalidOperationException($"No example is named \"{source}\". Use list_examples, or give the full path of a file.");
+            return Created(await packages.ImportAsync(example?.Folder ?? source, parentFolder, name, token: cancellationToken));
+        });
+
+    [McpServerTool(Name = "export_project"), Description("Writes a project to one .softmaker file, to keep it or to give it to somebody. Files ignored by Git and files that hold secrets are left out.")]
+    public Task<string> ExportProject(
+        string project, [Description("Full path of the .softmaker file to write. An existing file is refused")] string path,
+        [Description("False to export the design without the source code")] bool withFiles = true, CancellationToken cancellationToken = default) =>
+        RunAsync(async () =>
+        {
+            if (!path.EndsWith(PackageService.Extension, StringComparison.OrdinalIgnoreCase)) path += PackageService.Extension;
+            if (File.Exists(path)) throw new InvalidOperationException($"{path} already exists. Choose another name.");
+            var exported = await packages.ExportAsync(Project(project), path, withFiles, cancellationToken);
+            return $"The design and {exported.Files} source files are in {exported.Path}." + (exported.LeftOut.Count > 0 ? $" Left out: {string.Join(", ", exported.LeftOut)}." : "");
+        });
+
+    [McpServerTool(Name = "duplicate_project"), Description("Copies a project, with its design and its source code, into a new folder beside the original.")]
+    public Task<string> DuplicateProject(string project, [Description("Name of the copy")] string name, CancellationToken cancellationToken = default) =>
+        RunAsync(async () => Created(await packages.DuplicateAsync(Project(project), name, token: cancellationToken)));
+
     [McpServerTool(Name = "list_options", ReadOnly = true), Description("Lists the languages, frameworks with their licenses, storage kinds, controls and function steps.")]
     public static string ListOptions() =>
         "Frameworks (id, language, type, license):\n" +
@@ -39,7 +80,7 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
     public string GetDesign([Description("Project name")] string project) => Run(() => DesignDocument.Build(design, Project(project)));
 
     [McpServerTool(Name = "create_project"), Description("Creates a project on the local disk, with its first files and a Git repository. Never overwrites an existing folder.")]
-    public async Task<string> CreateProject(
+    public Task<string> CreateProject(
         [Description("Project name: letters, digits, '-' or '_'")] string name,
         [Description("Full path of the folder that will contain the project folder")] string parentFolder,
         [Description("Framework id from list_options")] string framework,
@@ -50,9 +91,8 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
         [Description("True to add a C# REST API server beside the program")] bool apiServer = false,
         [Description("True to add the financial functions and their screens")] bool financial = false,
         [Description("Optional ready-made screens: Science, Administration, Video and audio editing, Video game")] string[]? readyScreens = null,
-        CancellationToken cancellationToken = default)
-    {
-        try
+        CancellationToken cancellationToken = default) =>
+        RunAsync(async () =>
         {
             var info = Catalog.Frameworks.FirstOrDefault(f => f.Id == framework)
                 ?? throw new InvalidOperationException("Unknown framework: use an id from list_options.");
@@ -69,14 +109,11 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
                 Language = info.Language, Framework = info.Id, Type = info.Type, Navigation = mode, Storage = storage,
                 ApiServer = apiServer, Finance = financial, Domains = readyScreens ?? [], InstallExtensions = false
             }, token: cancellationToken);
-            return $"{name} was created in {created.Project.Folder}." +
-                   string.Concat(created.Warnings.Select(w => $"\nWarning: {w}"));
-        }
-        catch (Exception exception) when (Failures.IsExpected(exception))
-        {
-            throw new McpException(Failures.Explain(exception));
-        }
-    }
+            return Created(created);
+        });
+
+    private static string Created(CreatedProject created) =>
+        $"{created.Project.Name} was created in {created.Project.Folder}." + string.Concat(created.Warnings.Select(w => $"\nWarning: {w}"));
 
     [McpServerTool(Name = "add_screen"), Description("Adds a window, web page or API resource to a design.")]
     public string AddScreen(string project, [Description("Screen kind from list_options")] string kind, string name, string notes = "") =>
@@ -201,7 +238,7 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
                 Folder = folder, MaxTurns = maxTurns, MaxDepth = maxDepth, MaxAgents = maxAgents, TotalTokens = totalTokens, AnswerTokens = answerTokens,
                 Minutes = minutes, Parallel = parallel, Screen = screen
             });
-            return $"{agent.Kind} {agent.Name} is in the project. {agent.Details} Try it: dotnet run --project src/{target.Name}.AgentApp -- {agent.Name} \"task\"";
+            return $"{agent.Kind} {agent.Name} is in the project. {agent.Details} Try it: dotnet run --project src/{target.Code}.AgentApp -- {agent.Name} \"task\"";
         });
 
     [McpServerTool(Name = "add_skill"), Description("Adds a Claude Code skill to a project, in .claude/skills. Never replaces an existing one.")]
@@ -289,9 +326,8 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
             return "Result recorded.";
         });
 
-    private async Task<string> TrainAsync(string project, string name, string dataPath, Func<TrainedModel> train)
-    {
-        try
+    private Task<string> TrainAsync(string project, string name, string dataPath, Func<TrainedModel> train) =>
+        RunAsync(async () =>
         {
             // Checked first: a long training must not end with a refusal.
             var owner = Project(project);
@@ -300,12 +336,7 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
             var trained = await Task.Run(train);
             var model = models.Add(owner, name, trained, dataPath);
             return $"{model.Name} was added. {model.Details}\nIn C#: {ModelProject.Usage(owner, model)}";
-        }
-        catch (Exception exception) when (Failures.IsExpected(exception))
-        {
-            throw new McpException(Failures.Explain(exception));
-        }
-    }
+        });
 
     private SoftProject Project(string name) =>
         store.Projects().FirstOrDefault(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
@@ -336,11 +367,13 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
     }
 
     // Only the message of an McpException reaches Claude.
-    private static string Run(Func<string> action)
+    private static string Run(Func<string> action) => RunAsync(() => Task.FromResult(action())).GetAwaiter().GetResult();
+
+    private static async Task<string> RunAsync(Func<Task<string>> action)
     {
         try
         {
-            return action();
+            return await action();
         }
         catch (Exception exception) when (Failures.IsExpected(exception))
         {

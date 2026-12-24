@@ -22,6 +22,7 @@
             <ListBoxItem>AGENTS</ListBoxItem>
             <ListBoxItem>CLAUDE TOOLS</ListBoxItem>
             <ListBoxItem>CLAUDE CODE</ListBoxItem>
+            <ListBoxItem>RUN</ListBoxItem>
           </ListBox>
           <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
             <Button Content="OPEN EDITOR" Background="#9EA3A1" Command="{Binding OpenEditorCommand}" />
@@ -166,6 +167,34 @@
             </Grid>
             <TextBox x:Name="OutputBox" Grid.Row="2" Text="{Binding Output, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
                      FontFamily="Consolas" VerticalContentAlignment="Top" AutomationProperties.Name="Claude Code output" />
+          </Grid>
+          <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" RowSpacing="8" Margin="12,0,12,12" IsVisible="{Binding IsRun}">
+            <StackPanel Spacing="6">
+              <WrapPanel ItemSpacing="6" LineSpacing="6">
+                <ComboBox ItemsSource="{Binding RunTargets}" SelectedItem="{Binding RunTarget}" MinWidth="150" AutomationProperties.Name="What to run" />
+                <Button x:Name="RunButton" Content="RUN" Classes="primary" Command="{Binding RunCommand}" />
+                <Button Content="TEST" Command="{Binding TestCommand}" ToolTip.Tip="Runs the automated tests of the project." />
+                <Button Content="STOP" Command="{Binding StopCommand}" />
+                <Button Content="OPEN IN BROWSER" Command="{Binding OpenAddressCommand}" IsVisible="{Binding Address, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Button Content="ASK CLAUDE TO FIX" Command="{Binding PromptFixCommand}" IsVisible="{Binding HasFailed}"
+                        ToolTip.Tip="Prepares a request with the end of this output." />
+              </WrapPanel>
+              <TextBlock Classes="hint" Text="{Binding RunHint}" />
+            </StackPanel>
+            <TextBox x:Name="RunOutputBox" Grid.Row="1" Text="{Binding RunOutput, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                     FontFamily="Consolas" VerticalContentAlignment="Top" PlaceholderText="The output of the program appears here."
+                     AutomationProperties.Name="Program output" />
+            <Border Grid.Row="2" Classes="card">
+              <StackPanel Spacing="6">
+                <TextBlock Classes="section" Text="Finalize" />
+                <TextBlock Classes="hint" Text="{Binding FinishHint}" />
+                <Grid ColumnDefinitions="90,*,Auto" ColumnSpacing="6">
+                  <TextBox Text="{Binding Version}" PlaceholderText="1.0" AutomationProperties.Name="Version" />
+                  <TextBox Grid.Column="1" Text="{Binding ReleaseNotes}" PlaceholderText="What is new in this version" AutomationProperties.Name="Release notes" />
+                  <Button Grid.Column="2" x:Name="FinishButton" Content="FINALIZE" Classes="primary" Command="{Binding FinishCommand}" />
+                </Grid>
+              </StackPanel>
+            </Border>
           </Grid>
         </Grid>
         <Border Grid.Column="4" Background="White" BorderBrush="#D0D2D1" BorderThickness="1,0,0,0" Padding="12,10">

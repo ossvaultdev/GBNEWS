@@ -162,7 +162,7 @@ public static class Scaffolder
 
     private static string Owner(SoftProject p) => p.Author.Length > 0 ? p.Author : $"The {p.Name} authors";
 
-    private static (string Install, string Start, string Test) Commands(SoftProject p) => Multiplatform(p) ? MobileScaffolder.Commands(p) : p.Language switch
+    internal static (string Install, string Start, string Test) Commands(SoftProject p) => Multiplatform(p) ? MobileScaffolder.Commands(p) : p.Language switch
     {
         "csharp" => ("", $"dotnet run --project src/{p.Name}", "dotnet test"),
         "python" when p.Framework == "django" => ("python -m pip install -r requirements.txt\npython manage.py migrate", "python manage.py runserver", "python -m pytest"),

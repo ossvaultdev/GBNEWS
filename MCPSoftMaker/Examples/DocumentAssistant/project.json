@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "name": "DocumentAssistant",
+  "category": "Artificial intelligence",
+  "description": "An agent that reads the documents of a folder and answers questions about them.",
+  "guide": "The agent is already written: put texts in agent-files, set ANTHROPIC_API_KEY, then follow the AGENTS tab. Claude is billed for each use. Choose Ollama to stay on your computer, for free.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "avalonia",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "Ask a question and read the answer with its sources.",
+      "width": 960,
+      "height": 508,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextArea", "name": "QuestionBox", "text": "Your question", "x": 24, "y": 24, "width": 912, "height": 96},
+        {"kind": "Button", "name": "AskButton", "text": "Ask", "x": 24, "y": 136, "width": 112, "height": 32},
+        {"kind": "Button", "name": "StopButton", "text": "Stop", "x": 152, "y": 136, "width": 112, "height": 32},
+        {"kind": "Button", "name": "FolderButton", "text": "Open the documents", "x": 280, "y": 136, "width": 180, "height": 32},
+        {"kind": "TextViewer", "name": "AnswerViewer", "text": "Answer", "x": 24, "y": 184, "width": 616, "height": 300},
+        {"kind": "ListBox", "name": "StepList", "text": "Files read", "x": 656, "y": 184, "width": 280, "height": 300}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "AskQuestion",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.AskButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:MainWindow.QuestionBox", "detail": "Question", "x": 260, "y": 40},
+        {"kind": "Run agent", "target": "model:Librarian", "detail": "With progress, and STOP", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.StepList", "detail": "Each step", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.AnswerViewer", "detail": "Answer", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ],
+  "agents": [
+    {
+      "name": "Librarian",
+      "instructions": "You answer questions about the documents of the work folder. List the files, read the ones that can hold the answer, then answer briefly in the language of the question. Name the file that proves each fact. Say that you did not find it when no file holds the answer.",
+      "readFiles": true
+    }
+  ]
+}

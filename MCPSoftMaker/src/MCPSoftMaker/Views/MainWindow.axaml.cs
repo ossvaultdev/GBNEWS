@@ -1,9 +1,12 @@
+using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using MCPSoftMaker.Controls;
+using MCPSoftMaker.Core;
 using MCPSoftMaker.ViewModels;
 
 namespace MCPSoftMaker.Views;
@@ -26,17 +29,18 @@ public partial class MainWindow : Window
     protected override void OnDataContextChanged(EventArgs e)
     {
         base.OnDataContextChanged(e);
-        if (DataContext is MainViewModel model) model.Confirm = AskAsync;
+        if (DataContext is not MainViewModel model) return;
+        model.Dialogs.Confirm = AskAsync;
+        model.Dialogs.AskText = AskTextAsync;
+        model.Dialogs.ChooseExport = ChooseExportAsync;
+        model.Dialogs.ChooseImport = ChooseImportAsync;
+        model.Dialogs.ChooseFolder = ChooseFolderAsync;
     }
 
     protected override void OnClosed(EventArgs e)
     {
         _timer.Stop();
-        switch ((DataContext as MainViewModel)?.Page)
-        {
-            case WorkspaceViewModel workspace: workspace.StopWork(); break;
-            case NewProjectViewModel creation: creation.CancelCommand.Execute(null); break;
-        }
+        (DataContext as MainViewModel)?.Close();
         base.OnClosed(e);
     }
 
@@ -58,10 +62,17 @@ public partial class MainWindow : Window
         }), null, Timeout.Infinite, executeOnlyOnce: false);
     }
 
-    private async Task<bool> AskAsync(string question)
+    private async Task<bool> AskAsync(string question) => await ShowAsync(question, null) is not null;
+
+    private Task<string?> AskTextAsync(string question, string value) => ShowAsync(question, value);
+
+    /// <summary>Returns nothing when the user refuses, otherwise the text, which is empty for a question without one.</summary>
+    private async Task<string?> ShowAsync(string question, string? value)
     {
-        var yes = new Button { Content = "YES", MinWidth = 80, HorizontalContentAlignment = HorizontalAlignment.Center };
-        var no = new Button { Content = "NO", MinWidth = 80, HorizontalContentAlignment = HorizontalAlignment.Center, IsCancel = true };
+        var box = new TextBox { Text = value, IsVisible = value is not null };
+        AutomationProperties.SetName(box, question);
+        var yes = new Button { Content = value is null ? "YES" : "OK", MinWidth = 80, HorizontalContentAlignment = HorizontalAlignment.Center, IsDefault = value is not null };
+        var no = new Button { Content = value is null ? "NO" : "CANCEL", MinWidth = 80, HorizontalContentAlignment = HorizontalAlignment.Center, IsCancel = true };
         var dialog = new Window
         {
             Title = "MCPSoftMaker", Width = 440, SizeToContent = SizeToContent.Height, CanResize = false,
@@ -71,7 +82,7 @@ public partial class MainWindow : Window
                 Margin = new Avalonia.Thickness(20), Spacing = 18,
                 Children =
                 {
-                    new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap },
+                    new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap }, box,
                     new StackPanel
                     {
                         Orientation = Orientation.Horizontal, Spacing = 8,
@@ -80,8 +91,37 @@ public partial class MainWindow : Window
                 }
             }
         };
-        yes.Click += (_, _) => dialog.Close(true);
-        no.Click += (_, _) => dialog.Close(false);
-        return await dialog.ShowDialog<bool>(this);
+        yes.Click += (_, _) => dialog.Close(box.Text ?? "");
+        no.Click += (_, _) => dialog.Close(null);
+        dialog.Opened += (_, _) =>
+        {
+            if (value is null) return;
+            box.Focus();
+            box.SelectAll();
+        };
+        return await dialog.ShowDialog<string?>(this);
+    }
+
+    private static readonly FilePickerFileType PackageType = new("MCPSoftMaker project") { Patterns = ["*" + PackageService.Extension] };
+
+    private async Task<string?> ChooseExportAsync(string name)
+    {
+        var file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = "Export the project", SuggestedFileName = name + PackageService.Extension, DefaultExtension = PackageService.Extension[1..], FileTypeChoices = [PackageType]
+        });
+        return file?.TryGetLocalPath();
+    }
+
+    private async Task<string?> ChooseImportAsync()
+    {
+        var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = "Import a project", FileTypeFilter = [PackageType] });
+        return files.Count > 0 ? files[0].TryGetLocalPath() : null;
+    }
+
+    private async Task<string?> ChooseFolderAsync()
+    {
+        var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = "Folder that will contain the project" });
+        return folders.Count > 0 ? folders[0].TryGetLocalPath() : null;
     }
 }

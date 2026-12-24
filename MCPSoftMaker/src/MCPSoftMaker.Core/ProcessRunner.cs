@@ -19,6 +19,7 @@ public static class ProcessRunner
     /// <summary>
     /// Runs a program without a shell, so an argument is never interpreted as a command.
     /// The output goes line by line to <paramref name="onOutput"/> when there is one, otherwise into the result.
+    /// The errors go there too with <paramref name="showErrors"/>, for a program that is watched while it runs.
     /// </summary>
     public static async Task<ProcessResult> RunAsync(
         string program,
@@ -28,6 +29,7 @@ public static class ProcessRunner
         string? input = null,
         Action<string>? onOutput = null,
         Action<IDictionary<string, string?>>? environment = null,
+        bool showErrors = false,
         CancellationToken cancellationToken = default)
     {
         var start = new ProcessStartInfo(program)
@@ -71,7 +73,7 @@ public static class ProcessRunner
         {
             // The output is read while the input is written: a full pipe would block both sides.
             var reading = ReadOutputAsync();
-            var errors = process.StandardError.ReadToEndAsync(limit.Token);
+            var errors = showErrors && onOutput is not null ? ShowErrorsAsync(onOutput) : process.StandardError.ReadToEndAsync(limit.Token);
             try
             {
                 if (input is not null)
@@ -111,6 +113,12 @@ public static class ProcessRunner
             {
                 // It has just ended.
             }
+        }
+
+        async Task<string> ShowErrorsAsync(Action<string> show)
+        {
+            while (await process.StandardError.ReadLineAsync(limit.Token) is { } line) show(line);
+            return "";
         }
 
         async Task ReadOutputAsync()

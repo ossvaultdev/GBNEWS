@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "name": "ShortLinkApi",
+  "category": "Web APIs",
+  "description": "Makes short addresses, redirects to the long ones and counts the visits.",
+  "guide": "A small API that is easy to finish in one request: a good first try with Claude Code. Refuse the addresses that are not http or https.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "csharp",
+  "framework": "minimalapi",
+  "docker": true,
+  "screens": [
+    {
+      "name": "Links",
+      "kind": "Resource",
+      "notes": "The short links.",
+      "width": 800,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "POST", "name": "CreateLink", "text": "/api/links", "notes": "Answers the short address.", "x": 24, "y": 24, "width": 520, "height": 40},
+        {"kind": "GET", "name": "GetLink", "text": "/api/links/{code}", "notes": "Visits by day.", "x": 24, "y": 80, "width": 520, "height": 40},
+        {"kind": "DELETE", "name": "DeleteLink", "text": "/api/links/{code}", "x": 24, "y": 136, "width": 520, "height": 40},
+        {"kind": "GET", "name": "Redirect", "text": "/{code}", "notes": "302 to the long address.", "x": 24, "y": 192, "width": 520, "height": 40}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "Create",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Links.CreateLink", "detail": "Request", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Is it an http or https address?", "x": 260, "y": 40},
+        {"kind": "Calculate", "detail": "Seven random letters, not already used", "x": 480, "y": 40},
+        {"kind": "Write data", "target": "data:Links", "detail": "Links", "x": 700, "y": 40},
+        {"kind": "Set value", "detail": "400", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 4, "label": "no"}, {"from": 2, "to": 3}]
+    },
+    {
+      "name": "Follow",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Links.Redirect", "detail": "Request", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Links", "detail": "Links", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Links", "detail": "Visits: one more", "x": 480, "y": 40},
+        {"kind": "Set value", "detail": "302", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Links",
+      "kind": "SQLite",
+      "location": "data/Links.db",
+      "tables": "Links: Id integer, Code text, Address text, CreatedAt date\nVisits: Id integer, LinkId integer, Day date, Count integer"
+    }
+  ]
+}

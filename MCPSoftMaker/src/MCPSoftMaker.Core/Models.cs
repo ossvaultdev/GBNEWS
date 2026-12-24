@@ -35,6 +35,31 @@ public sealed class SoftProject : IEntity
     public bool ShowGrid { get; set; } = true;
     public bool ConfirmDelete { get; set; } = true;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    /// <summary>The name used in the source code, when it is not the one of the project: a copy keeps the names of its original.</summary>
+    public string CodeName { get; set; } = "";
+    public string Code => CodeName.Length > 0 ? CodeName : Name;
+
+    /// <summary>The same project under the name used in its source code.</summary>
+    internal SoftProject ForCode()
+    {
+        var copy = (SoftProject)MemberwiseClone();
+        copy.Name = Code;
+        return copy;
+    }
+}
+
+/// <summary>A finished program, ready to be used from the APPLICATIONS page.</summary>
+public sealed class SoftApp : IEntity
+{
+    public long Id { get; set; }
+    public long ProjectId { get; set; }
+    public string Version { get; set; } = "";
+    public string Notes { get; set; } = "";
+    /// <summary>The built program, or nothing when it starts from the folder of its project.</summary>
+    public string Program { get; set; } = "";
+    public DateTime FinishedAt { get; set; } = DateTime.UtcNow;
+    public long Launches { get; set; }
+    public DateTime? LastLaunchedAt { get; set; }
 }
 
 /// <summary>A window, web page or API resource.</summary>

@@ -30,6 +30,7 @@ public sealed class MetadataStore : IDisposable
         // With a write-ahead log, NORMAL keeps the database consistent without waiting for the disk at every change.
         Execute("PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;");
         Execute(Schema);
+        AddCodeName();
     }
 
     public static string DefaultPath =>
@@ -72,6 +73,48 @@ public sealed class MetadataStore : IDisposable
         }
     }
 
+    /// <summary>Several changes that succeed or fail together.</summary>
+    public T Write<T>(Func<T> write)
+    {
+        lock (_lock)
+        {
+            Execute("BEGIN IMMEDIATE;");
+            try
+            {
+                var result = write();
+                Execute("COMMIT;");
+                return result;
+            }
+            catch
+            {
+                Execute("ROLLBACK;");
+                throw;
+            }
+        }
+    }
+
+    /// <summary>A database made by an earlier version has no code names.</summary>
+    private void AddCodeName()
+    {
+        if (Exists()) return;
+        try
+        {
+            Execute("ALTER TABLE SoftProject ADD COLUMN CodeName TEXT NOT NULL DEFAULT '';");
+        }
+        catch (SqliteException) when (Exists())
+        {
+            // The MCP server or the interface has just added it.
+        }
+
+        bool Exists()
+        {
+            using var command = CreateCommand("SELECT COUNT(*) FROM pragma_table_info('SoftProject') WHERE name = 'CodeName';");
+            return (long)command.ExecuteScalar()! > 0;
+        }
+    }
+
+    public IReadOnlyList<SoftApp> Apps() => Query<SoftApp>("ORDER BY Id");
+    public SoftApp? App(long projectId) => Children<SoftApp>("ProjectId", projectId).FirstOrDefault();
     public IReadOnlyList<SoftProject> Projects() => Query<SoftProject>("ORDER BY GroupName COLLATE NOCASE, Name COLLATE NOCASE");
     public IReadOnlyList<Screen> Screens(long projectId) => Children<Screen>("ProjectId", projectId);
     public IReadOnlyList<ScreenControl> Controls(long screenId) => Children<ScreenControl>("ScreenId", screenId);
@@ -190,6 +233,7 @@ public sealed class MetadataStore : IDisposable
     private static object? Read(SqliteDataReader reader, int index, Type type)
     {
         if (reader.IsDBNull(index)) return null;
+        type = Nullable.GetUnderlyingType(type) ?? type;
         if (type == typeof(string)) return reader.GetString(index);
         if (type == typeof(double)) return reader.GetDouble(index);
         if (type == typeof(bool)) return reader.GetInt64(index) != 0;
@@ -238,7 +282,11 @@ public sealed class MetadataStore : IDisposable
             Folder TEXT NOT NULL UNIQUE COLLATE NOCASE, RemoteUrl TEXT NOT NULL, AutoSync INTEGER NOT NULL,
             Editor TEXT NOT NULL, License TEXT NOT NULL, Author TEXT NOT NULL, ClaudeSession TEXT NOT NULL,
             GroupName TEXT NOT NULL, Locked INTEGER NOT NULL, ShowGrid INTEGER NOT NULL, ConfirmDelete INTEGER NOT NULL,
-            CreatedAt TEXT NOT NULL);
+            CreatedAt TEXT NOT NULL, CodeName TEXT NOT NULL DEFAULT '');
+        CREATE TABLE IF NOT EXISTS SoftApp (
+            Id INTEGER PRIMARY KEY, ProjectId INTEGER NOT NULL UNIQUE REFERENCES SoftProject(Id) ON DELETE CASCADE,
+            Version TEXT NOT NULL, Notes TEXT NOT NULL, Program TEXT NOT NULL, FinishedAt TEXT NOT NULL,
+            Launches INTEGER NOT NULL, LastLaunchedAt TEXT);
         CREATE TABLE IF NOT EXISTS Screen (
             Id INTEGER PRIMARY KEY, ProjectId INTEGER NOT NULL REFERENCES SoftProject(Id) ON DELETE CASCADE,
             Name TEXT NOT NULL, Kind TEXT NOT NULL, Notes TEXT NOT NULL, Width REAL NOT NULL, Height REAL NOT NULL,

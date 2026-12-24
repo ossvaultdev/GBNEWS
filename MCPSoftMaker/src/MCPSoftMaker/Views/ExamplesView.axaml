@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MCPSoftMaker.ViewModels"
+             xmlns:core="using:MCPSoftMaker.Core"
+             x:Class="MCPSoftMaker.Views.ExamplesView"
+             x:DataType="vm:ExamplesViewModel">
+  <UserControl.Styles>
+    <Style Selector="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Border Background="#302C2C" Padding="18,14">
+      <TextBlock Text="EXAMPLES" Foreground="White" FontSize="18" FontWeight="Bold" />
+    </Border>
+    <Grid Grid.Row="1" ColumnDefinitions="220,*" ColumnSpacing="8" Margin="18,14,18,8">
+      <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" HorizontalAlignment="Stretch" AutomationProperties.Name="Example category" />
+      <TextBox Grid.Column="1" Text="{Binding Search}" PlaceholderText="Search a subject, a language or a framework" AutomationProperties.Name="Search examples" />
+    </Grid>
+    <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="14" Margin="18,0,18,14">
+      <Border Classes="card" Padding="0">
+        <ListBox x:Name="ExampleList" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" Background="Transparent" AutomationProperties.Name="Examples">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="core:ExampleInfo">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <StackPanel>
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                  <TextBlock Classes="hint" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"><Run Text="{Binding Document.Category}" /><Run Text="  |  " /><Run Text="{Binding Framework}" /></TextBlock>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{Binding Kind}" FontSize="10" FontWeight="SemiBold" Foreground="#206939" VerticalAlignment="Center" IsVisible="{Binding HasCode}" />
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+      <Border Grid.Column="1" Classes="card" IsVisible="{Binding HasSelection}">
+        <Grid RowDefinitions="*,Auto" RowSpacing="12">
+          <ScrollViewer>
+            <StackPanel Spacing="10">
+              <TextBlock Classes="title" Text="{Binding Selected.Name}" />
+              <TextBlock Text="{Binding Selected.Document.Description}" TextWrapping="Wrap" />
+              <TextBlock Classes="section" Text="What to do with it" />
+              <TextBlock Text="{Binding Selected.Document.Guide}" TextWrapping="Wrap" />
+              <TextBlock Classes="section" Text="What it holds" />
+              <TextBlock Text="{Binding Content}" TextWrapping="Wrap" />
+              <TextBlock Classes="hint" IsVisible="{Binding Selected.HasCode}" Text="WORKING PROGRAM: its code is included. Import it, then start it in RUN." />
+              <TextBlock Classes="hint" IsVisible="{Binding !Selected.HasCode}" Text="DESIGN: the screens, functions and data are drawn, with a small program that starts. Claude Code writes the rest." />
+            </StackPanel>
+          </ScrollViewer>
+          <StackPanel Grid.Row="1" Spacing="6">
+            <TextBlock Text="Name of your project" />
+            <TextBox Text="{Binding Name}" AutomationProperties.Name="Project name" />
+            <TextBlock Text="Local folder (the project gets its own folder inside)" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <TextBox Text="{Binding ParentFolder}" AutomationProperties.Name="Local folder" />
+              <Button Grid.Column="1" Content="BROWSE" Command="{Binding BrowseCommand}" />
+            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+              <Button x:Name="ImportButton" Classes="primary" Content="IMPORT THIS EXAMPLE" Command="{Binding ImportCommand}" IsEnabled="{Binding IsIdle}" />
+              <Button Content="CANCEL" Command="{Binding CancelCommand}" IsVisible="{Binding IsBusy}" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </Grid>
+    <Border Grid.Row="3" Background="#E1E3E1" Padding="18,8" MinHeight="32">
+      <SelectableTextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+    </Border>
+  </Grid>
+</UserControl>

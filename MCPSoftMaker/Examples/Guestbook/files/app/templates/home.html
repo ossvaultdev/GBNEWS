@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+<body>
+  <main>
+    <h1>{{ name }}</h1>
+    <form method="post">
+      {% if error %}<p class="error">{{ error }}</p>{% endif %}
+      <label>Your name <input name="name" maxlength="60" required value="{{ form.name }}"></label>
+      <label>Your message <textarea name="text" maxlength="1000" rows="4" required>{{ form.text }}</textarea></label>
+      <button>Sign</button>
+    </form>
+    {% for message in messages %}
+    <article>
+      <strong>{{ message.name }}</strong> <time>{{ message.day }}</time>
+      <p>{{ message.text }}</p>
+    </article>
+    {% else %}
+    <p>Be the first to sign.</p>
+    {% endfor %}
+  </main>
+</body>
+</html>

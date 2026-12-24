@@ -19,6 +19,7 @@ public static class McpHost
         builder.Services.AddSingleton(_ => new MetadataStore());
         builder.Services.AddSingleton<DesignService>();
         builder.Services.AddSingleton<ProjectService>();
+        builder.Services.AddSingleton<PackageService>();
         builder.Services.AddSingleton<ModelService>();
         builder.Services.AddSingleton<FinanceService>();
         builder.Services.AddSingleton<AgentService>();

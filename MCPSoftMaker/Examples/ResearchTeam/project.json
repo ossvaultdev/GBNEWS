@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "name": "ResearchTeam",
+  "category": "Artificial intelligence",
+  "description": "A recursive agent that divides a study between other agents and writes the report.",
+  "guide": "Read the limits in AGENTS before you run it: levels, agents and tokens keep the cost under control.",
+  "type": "Gui",
+  "navigation": "Workspace",
+  "language": "csharp",
+  "framework": "wpf",
+  "screens": [
+    {
+      "name": "StudyWorkspace",
+      "kind": "Workspace",
+      "notes": "The study.",
+      "width": 960,
+      "height": 528,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextArea", "name": "SubjectBox", "text": "Subject of the study", "x": 24, "y": 24, "width": 912, "height": 96},
+        {"kind": "Button", "name": "StartButton", "text": "Start", "x": 24, "y": 136, "width": 112, "height": 32},
+        {"kind": "Button", "name": "StopButton", "text": "Stop", "x": 152, "y": 136, "width": 112, "height": 32},
+        {"kind": "ProgressBar", "name": "TokenBar", "text": "Tokens used", "x": 280, "y": 136, "width": 176, "height": 16},
+        {"kind": "TreeView", "name": "AgentTree", "text": "Agents and their tasks", "x": 24, "y": 184, "width": 300, "height": 320},
+        {"kind": "TextViewer", "name": "ReportViewer", "text": "Report", "x": 340, "y": 184, "width": 592, "height": 320}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "StartStudy",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:StudyWorkspace.StartButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:StudyWorkspace.SubjectBox", "detail": "Subject", "x": 260, "y": 40},
+        {"kind": "Run agent", "target": "model:Director", "detail": "Ask before each file is written", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:StudyWorkspace.AgentTree", "detail": "Agents", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:StudyWorkspace.ReportViewer", "detail": "Report", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ],
+  "agents": [
+    {
+      "name": "Director",
+      "recursive": true,
+      "instructions": "You lead a study of the files of the work folder. Divide the subject into independent parts, give each part to another agent, compare their answers, check the important facts yourself, then write the report in report.md. Name the file that proves each fact.",
+      "readFiles": true,
+      "writeFiles": true,
+      "maxDepth": 2,
+      "maxAgents": 6,
+      "totalTokens": 300000,
+      "minutes": 20
+    }
+  ]
+}

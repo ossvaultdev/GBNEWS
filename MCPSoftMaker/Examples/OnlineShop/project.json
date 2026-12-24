@@ -1,0 +1,146 @@
+{
+  "format": 1,
+  "name": "OnlineShop",
+  "category": "Business",
+  "description": "A shop on the web: catalog, basket, order and administration.",
+  "guide": "Start with the pages of the customer, then the ones of the administrator. Use a payment service: never store a card number.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "csharp",
+  "framework": "mvc",
+  "tools": "Entity Framework Core (MIT), Bootstrap (MIT)",
+  "docker": true,
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The catalog.",
+      "width": 960,
+      "height": 520,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "NavBar", "name": "MainBar", "text": "Shop | Basket | My orders | Sign in", "x": 24, "y": 24, "width": 560, "height": 48},
+        {"kind": "TextBox", "name": "SearchBox", "x": 24, "y": 88, "width": 360, "height": 32},
+        {"kind": "ComboBox", "name": "CategoryBox", "text": "Category", "x": 400, "y": 88, "width": 176, "height": 32},
+        {"kind": "Button", "name": "SearchButton", "text": "Search", "x": 592, "y": 88, "width": 112, "height": 32},
+        {"kind": "ListBox", "name": "ProductList", "text": "Picture | Name | Price", "notes": "Pages of 24 products.", "x": 24, "y": 136, "width": 912, "height": 360}
+      ]
+    },
+    {
+      "name": "Product",
+      "kind": "Page",
+      "notes": "One product.",
+      "width": 960,
+      "height": 396,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Image", "name": "ProductPicture", "x": 24, "y": 24, "width": 400, "height": 300},
+        {"kind": "TextViewer", "name": "ProductText", "text": "Description and price", "x": 440, "y": 24, "width": 496, "height": 300},
+        {"kind": "Button", "name": "BasketButton", "text": "Add to the basket", "x": 24, "y": 340, "width": 160, "height": 32}
+      ]
+    },
+    {
+      "name": "Basket",
+      "kind": "Page",
+      "notes": "What the customer will buy.",
+      "width": 960,
+      "height": 320,
+      "mapX": 560,
+      "mapY": 40,
+      "controls": [
+        {"kind": "DataGrid", "name": "BasketGrid", "text": "Product | Quantity | Price", "x": 24, "y": 24, "width": 912, "height": 168},
+        {"kind": "Label", "name": "TotalText", "text": "Total with delivery", "x": 24, "y": 208, "width": 300, "height": 24},
+        {"kind": "Button", "name": "OrderButton", "text": "Order", "x": 24, "y": 248, "width": 112, "height": 32}
+      ]
+    },
+    {
+      "name": "Checkout",
+      "kind": "Page",
+      "notes": "Address, then payment by the payment service.",
+      "width": 960,
+      "height": 320,
+      "mapX": 820,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Form", "name": "AddressForm", "text": "Name | Street | City | Country", "x": 24, "y": 24, "width": 912, "height": 224},
+        {"kind": "Button", "name": "PayButton", "text": "Pay", "x": 24, "y": 264, "width": 112, "height": 32}
+      ]
+    },
+    {
+      "name": "SignIn",
+      "kind": "Page",
+      "notes": "Customers and administrators.",
+      "width": 960,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 150,
+      "controls": [{"kind": "LoginForm", "name": "LoginForm", "x": 24, "y": 24, "width": 912, "height": 200}]
+    },
+    {
+      "name": "Orders",
+      "kind": "Page",
+      "notes": "For administrators.",
+      "width": 960,
+      "height": 320,
+      "mapX": 300,
+      "mapY": 150,
+      "controls": [
+        {"kind": "DataGrid", "name": "OrderGrid", "text": "Number | Customer | Total | State", "x": 24, "y": 24, "width": 912, "height": 168},
+        {"kind": "Button", "name": "ShipButton", "text": "Mark as shipped", "x": 24, "y": 208, "width": 160, "height": 32}
+      ]
+    }
+  ],
+  "links": [
+    {"from": "Home", "to": "Product", "control": "ProductList", "label": "Product"},
+    {"from": "Product", "to": "Basket", "control": "BasketButton", "label": "Added"},
+    {"from": "Basket", "to": "Checkout", "control": "OrderButton", "label": "Order"},
+    {"from": "SignIn", "to": "Orders", "label": "Administrator"}
+  ],
+  "functions": [
+    {
+      "name": "PlaceOrder",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Checkout.PayButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:Checkout.AddressForm", "detail": "Address", "x": 260, "y": 40},
+        {"kind": "Read data", "target": "data:Shop", "detail": "Products: stock and current price", "x": 480, "y": 40},
+        {"kind": "Condition", "detail": "Is everything in stock?", "x": 700, "y": 40},
+        {"kind": "Call API", "detail": "Payment service", "x": 920, "y": 40},
+        {"kind": "Write data", "target": "data:Shop", "detail": "Orders and OrderLines", "x": 1140, "y": 40},
+        {"kind": "Send email", "detail": "Confirmation", "x": 1360, "y": 40},
+        {"kind": "Show message", "detail": "The product that is missing", "x": 920, "y": 160}
+      ],
+      "links": [
+        {"from": 0, "to": 1},
+        {"from": 1, "to": 2},
+        {"from": 2, "to": 3},
+        {"from": 3, "to": 4, "label": "yes"},
+        {"from": 3, "to": 7, "label": "no"},
+        {"from": 4, "to": 5},
+        {"from": 5, "to": 6}
+      ]
+    },
+    {
+      "name": "ShipOrder",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Orders.ShipButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Check permission", "detail": "Administrator", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Shop", "detail": "Orders: shipped", "x": 480, "y": 40},
+        {"kind": "Write audit log", "detail": "Who shipped it", "x": 700, "y": 40},
+        {"kind": "Send email", "detail": "Tracking number", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Shop",
+      "kind": "PostgreSQL",
+      "location": "",
+      "tables": "Products: Id integer, Name text, Description text, Price real, Stock integer, Category text\nCustomers: Id integer, Email text, PasswordHash text\nOrders: Id integer, CustomerId integer, Day date, Total real, State text\nOrderLines: Id integer, OrderId integer, ProductId integer, Quantity integer, Price real"
+    }
+  ]
+}

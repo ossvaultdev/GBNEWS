@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "name": "HotelBooking",
+  "category": "Business",
+  "description": "Rooms, availability, reservations and arrivals of a hotel.",
+  "guide": "Look at BookRoom: two people must never get the same room. Keep this rule in the database, not only in the page.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "csharp",
+  "framework": "razor",
+  "tools": "Entity Framework Core (MIT)",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "Search for a room.",
+      "width": 960,
+      "height": 416,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "DatePicker", "name": "ArrivalPicker", "text": "Arrival", "x": 24, "y": 24, "width": 176, "height": 32},
+        {"kind": "DatePicker", "name": "DeparturePicker", "text": "Departure", "x": 216, "y": 24, "width": 176, "height": 32},
+        {"kind": "ComboBox", "name": "GuestsBox", "text": "1 | 2 | 3 | 4", "x": 408, "y": 24, "width": 176, "height": 32},
+        {"kind": "Button", "name": "FindButton", "text": "Find", "x": 600, "y": 24, "width": 112, "height": 32},
+        {"kind": "ListBox", "name": "RoomList", "text": "Picture | Room | Price", "x": 24, "y": 72, "width": 912, "height": 320}
+      ]
+    },
+    {
+      "name": "Booking",
+      "kind": "Page",
+      "notes": "The guest.",
+      "width": 960,
+      "height": 360,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Form", "name": "GuestForm", "text": "Name | E-mail | Phone", "x": 24, "y": 24, "width": 912, "height": 224},
+        {"kind": "Label", "name": "PriceText", "text": "Total price", "x": 24, "y": 264, "width": 300, "height": 24},
+        {"kind": "Button", "name": "BookButton", "text": "Book", "x": 24, "y": 304, "width": 112, "height": 32}
+      ]
+    },
+    {
+      "name": "Planning",
+      "kind": "Page",
+      "notes": "For the reception.",
+      "width": 960,
+      "height": 416,
+      "mapX": 40,
+      "mapY": 150,
+      "controls": [
+        {"kind": "CalendarView", "name": "RoomCalendar", "text": "Rooms by day", "x": 24, "y": 24, "width": 912, "height": 320},
+        {"kind": "Button", "name": "ArrivalButton", "text": "Arrival", "x": 24, "y": 360, "width": 112, "height": 32},
+        {"kind": "Button", "name": "DepartureButton", "text": "Departure", "x": 152, "y": 360, "width": 112, "height": 32},
+        {"kind": "Button", "name": "CancelButton", "text": "Cancel", "x": 280, "y": 360, "width": 112, "height": 32}
+      ]
+    }
+  ],
+  "links": [{"from": "Home", "to": "Booking", "control": "RoomList", "label": "Choose"}, {"from": "Booking", "to": "Home", "control": "BookButton", "label": "Booked"}],
+  "functions": [
+    {
+      "name": "FindRooms",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Home.FindButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Is the departure after the arrival?", "x": 260, "y": 40},
+        {"kind": "Read data", "target": "data:Hotel", "detail": "Rooms without a booking on these days", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:Home.RoomList", "detail": "Free rooms", "x": 700, "y": 40},
+        {"kind": "Show message", "detail": "Check the dates", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 4, "label": "no"}, {"from": 2, "to": 3}]
+    },
+    {
+      "name": "BookRoom",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Booking.BookButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Hotel", "detail": "Is the room still free? In the same transaction", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Hotel", "detail": "Guests and Bookings", "x": 480, "y": 40},
+        {"kind": "Send email", "detail": "Confirmation", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Hotel",
+      "kind": "SQLite",
+      "location": "data/Hotel.db",
+      "tables": "Rooms: Id integer, Number text, Beds integer, Price real\nBookings: Id integer, RoomId integer, GuestId integer, Arrival date, Departure date, State text\nGuests: Id integer, Name text, Email text, Phone text"
+    }
+  ]
+}

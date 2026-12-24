@@ -20,25 +20,25 @@ public static class ModelProject
         "ClaudeAgentModel", "OllamaAgentModel", "Program", "Task", "Lazy", "Action", "Func", "System", "Microsoft"
     };
 
-    private static string Library(SoftProject p) => $"src/{p.Name}.Models/";
-    private static string Server(SoftProject p) => $"src/{p.Name}.Api/";
-    private static string Agents(SoftProject p) => $"src/{p.Name}.Agents/";
-    private static string AgentsNamespace(SoftProject p) => Names.Identifier(p.Name) + ".Agents";
-    private static string Namespace(SoftProject p) => Names.Identifier(p.Name) + ".Models";
+    private static string Library(SoftProject p) => $"src/{p.Code}.Models/";
+    private static string Server(SoftProject p) => $"src/{p.Code}.Api/";
+    private static string Agents(SoftProject p) => $"src/{p.Code}.Agents/";
+    private static string AgentsNamespace(SoftProject p) => Names.Identifier(p.Code) + ".Agents";
+    private static string Namespace(SoftProject p) => Names.Identifier(p.Code) + ".Models";
 
     public static bool HasServer(SoftProject project) => File.Exists(Path.Combine(project.Folder, Server(project), "Program.cs"));
 
     public static bool HasFinance(SoftProject project) => File.Exists(Path.Combine(project.Folder, Finance(project), "Market.cs"));
 
-    private static string Finance(SoftProject p) => $"src/{p.Name}.Finance/";
-    public static string FinanceNamespace(SoftProject p) => Names.Identifier(p.Name) + ".Finance";
+    private static string Finance(SoftProject p) => $"src/{p.Code}.Finance/";
+    public static string FinanceNamespace(SoftProject p) => Names.Identifier(p.Code) + ".Finance";
 
     /// <summary>The name of a model is the name of a C# class.</summary>
     public static string ClassName(SoftProject project, string name)
     {
         name = Names.Item(name);
         name = char.ToUpperInvariant(name[0]) + name[1..];
-        return !Reserved.Contains(name) && !name.Equals(Names.Identifier(project.Name), StringComparison.OrdinalIgnoreCase)
+        return !Reserved.Contains(name) && !name.Equals(Names.Identifier(project.Code), StringComparison.OrdinalIgnoreCase)
             ? name
             : throw new InvalidOperationException($"The name \"{name}\" is reserved. Choose another one, such as {name}Model.");
     }
@@ -107,12 +107,12 @@ public static class ModelProject
         WriteLibrary(project);
         var models = all.Where(m => !AgentService.IsAgent(m)).ToArray();
         var agents = all.Where(AgentService.IsAgent).ToArray();
-        var (folder, name) = (Server(project), Names.Identifier(project.Name));
+        var (folder, name) = (Server(project), Names.Identifier(project.Code));
         if (Directory.Exists(Path.Combine(project.Folder, folder)) && !HasServer(project))
         {
             throw new InvalidOperationException($"{folder} already exists and was not written by MCPSoftMaker.");
         }
-        WriteOnce(project, folder + $"{project.Name}.Api.csproj", $"""
+        WriteOnce(project, folder + $"{project.Code}.Api.csproj", $"""
             <Project Sdk="Microsoft.NET.Sdk.Web">
 
               <PropertyGroup>
@@ -123,7 +123,7 @@ public static class ModelProject
               </PropertyGroup>
 
               <ItemGroup>
-                <ProjectReference Include="../{project.Name}.Models/{project.Name}.Models.csproj" />
+                <ProjectReference Include="../{project.Code}.Models/{project.Code}.Models.csproj" />
               </ItemGroup>
 
             </Project>
@@ -170,11 +170,11 @@ public static class ModelProject
         var finance = HasFinance(project);
         if (finance)
         {
-            AddReference(Path.Combine(project.Folder, folder, $"{project.Name}.Api.csproj"), $"{project.Name}.Finance");
+            AddReference(Path.Combine(project.Folder, folder, $"{project.Code}.Api.csproj"), $"{project.Code}.Finance");
             Write(project, folder + "FinanceEndpoints.cs", FinanceRoutes(name));
         }
 
-        if (agents.Length > 0) AddReference(Path.Combine(project.Folder, folder, $"{project.Name}.Api.csproj"), $"{project.Name}.Agents");
+        if (agents.Length > 0) AddReference(Path.Combine(project.Folder, folder, $"{project.Code}.Api.csproj"), $"{project.Code}.Agents");
         if (agents.Length > 0) Write(project, folder + "AgentEndpoints.cs", AgentRoutes(project, agents));
         else File.Delete(Path.Combine(project.Folder, folder, "AgentEndpoints.cs"));
 
@@ -244,7 +244,7 @@ public static class ModelProject
                 _ => "{ \"question\": \"Hello\" }\n"
             })) + (finance ? "\n###\nGET {{server}}/api/market/AAPL/forecast?model=Average&steps=5\n\n###\nGET {{server}}/api/market/AAPL/news\n\n###\nGET {{server}}/api/macro/UNRATE\n" : "") +
             string.Concat(agents.Select(a => $"\n###\nPOST {{{{server}}}}{AgentRoute(a)}\nContent-Type: application/json\n\n{{ \"task\": \"What can you do?\" }}\n")));
-        AddToSolution(project, $"{folder}{project.Name}.Api.csproj");
+        AddToSolution(project, $"{folder}{project.Code}.Api.csproj");
         return Path.GetFullPath(Path.Combine(project.Folder, folder));
     }
 
@@ -252,7 +252,7 @@ public static class ModelProject
     {
         if (!Directory.Exists(project.Folder)) throw new InvalidOperationException($"The folder {project.Folder} no longer exists.");
         var folder = Library(project);
-        var file = $"{project.Name}.Models.csproj";
+        var file = $"{project.Code}.Models.csproj";
         WriteOnce(project, folder + file, $"""
             <Project Sdk="Microsoft.NET.Sdk">
 
@@ -277,7 +277,7 @@ public static class ModelProject
             Write(project, folder + source, Replaced + reader.ReadToEnd().Replace("MCPSoftMaker.Core.Portable", Namespace(project)));
         }
         AddToSolution(project, folder + file);
-        AddReference(Program(project), $"{project.Name}.Models");
+        AddReference(Program(project), $"{project.Code}.Models");
     }
 
     /// <summary>Writes the library of financial functions.</summary>
@@ -285,7 +285,7 @@ public static class ModelProject
     {
         if (!Directory.Exists(project.Folder)) throw new InvalidOperationException($"The folder {project.Folder} no longer exists.");
         var folder = Finance(project);
-        var file = $"{project.Name}.Finance.csproj";
+        var file = $"{project.Code}.Finance.csproj";
         WriteOnce(project, folder + file, $"""
             <Project Sdk="Microsoft.NET.Sdk">
 
@@ -306,7 +306,7 @@ public static class ModelProject
         foreach (var (path, content) in files) Write(project, folder + path, Replaced + content);
         AddToSolution(project, folder + file);
         // A phone cannot run this library: it asks the REST server.
-        if (project.Type != ProjectType.Mobile) AddReference(Program(project), $"{project.Name}.Finance");
+        if (project.Type != ProjectType.Mobile) AddReference(Program(project), $"{project.Code}.Finance");
     }
 
     // ------------------------------------------------------------ Agents
@@ -318,7 +318,7 @@ public static class ModelProject
     {
         if (!Directory.Exists(project.Folder)) throw new InvalidOperationException($"The folder {project.Folder} no longer exists.");
         var (folder, space) = (Agents(project), AgentsNamespace(project));
-        WriteOnce(project, $"{folder}{project.Name}.Agents.csproj", $"""
+        WriteOnce(project, $"{folder}{project.Code}.Agents.csproj", $"""
             <Project Sdk="Microsoft.NET.Sdk">
 
               <PropertyGroup>
@@ -402,8 +402,8 @@ public static class ModelProject
             }
             Write(project, path, text);
         }
-        AddToSolution(project, $"{folder}{project.Name}.Agents.csproj");
-        if (project.Type != ProjectType.Mobile) AddReference(Program(project), $"{project.Name}.Agents");
+        AddToSolution(project, $"{folder}{project.Code}.Agents.csproj");
+        if (project.Type != ProjectType.Mobile) AddReference(Program(project), $"{project.Code}.Agents");
 
         static string Reader(McpParameter p) => p.Type switch { "int" => "Integer", "double" => "Number", "bool" => "Flag", _ => "Text" } + (p.Optional ? "OrNull" : "");
     }
@@ -413,7 +413,7 @@ public static class ModelProject
     /// <summary>Writes the program that runs the agents in a terminal.</summary>
     public static void WriteAgentProgram(SoftProject project, IReadOnlyList<AiModel> agents)
     {
-        var name = $"{project.Name}.AgentApp";
+        var name = $"{project.Code}.AgentApp";
         var folder = $"src/{name}/";
         WriteOnce(project, $"{folder}{name}.csproj", $"""
             <Project Sdk="Microsoft.NET.Sdk">
@@ -421,13 +421,13 @@ public static class ModelProject
               <PropertyGroup>
                 <OutputType>Exe</OutputType>
                 <TargetFramework>{Dotnet}</TargetFramework>
-                <RootNamespace>{Names.Identifier(project.Name)}.AgentApp</RootNamespace>
+                <RootNamespace>{Names.Identifier(project.Code)}.AgentApp</RootNamespace>
                 <Nullable>enable</Nullable>
                 <ImplicitUsings>enable</ImplicitUsings>
               </PropertyGroup>
 
               <ItemGroup>
-                <ProjectReference Include="../{project.Name}.Agents/{project.Name}.Agents.csproj" />
+                <ProjectReference Include="../{project.Code}.Agents/{project.Code}.Agents.csproj" />
               </ItemGroup>
 
             </Project>
@@ -505,7 +505,7 @@ public static class ModelProject
         {{Replaced.TrimEnd()}}
         using {{AgentsNamespace(project)}};
 
-        namespace {{Names.Identifier(project.Name)}}.Api;
+        namespace {{Names.Identifier(project.Code)}}.Api;
 
         public sealed record AgentRequest(string? Task);
 
@@ -540,10 +540,10 @@ public static class ModelProject
     /// <returns>Its folder in the project.</returns>
     public static string WriteMcpServer(SoftProject project, string server, string description, IReadOnlyList<McpToolInfo> tools)
     {
-        var name = $"{project.Name}.{Names.Identifier(server)}.Mcp";
+        var name = $"{project.Code}.{Names.Identifier(server)}.Mcp";
         var folder = $"src/{name}";
         if (Directory.Exists(Path.Combine(project.Folder, folder))) throw new InvalidOperationException($"{folder} already exists. Choose another name for the server.");
-        var space = Names.Identifier(project.Name) + "." + Names.Identifier(server) + "Server";
+        var space = Names.Identifier(project.Code) + "." + Names.Identifier(server) + "Server";
         Write(project, $"{folder}/{name}.csproj", $"""
             <Project Sdk="Microsoft.NET.Sdk">
 
@@ -653,7 +653,7 @@ public static class ModelProject
 
         """;
 
-    private static string Program(SoftProject project) => Path.Combine(project.Folder, "src", project.Name, project.Name + ".csproj");
+    private static string Program(SoftProject project) => Path.Combine(project.Folder, "src", project.Code, project.Code + ".csproj");
 
     /// <summary>Lets a C# program call a library that stands beside it.</summary>
     private static void AddReference(string program, string library)
@@ -668,7 +668,7 @@ public static class ModelProject
 
     private static void AddToSolution(SoftProject project, string path)
     {
-        var solution = Directory.EnumerateFiles(project.Folder, "*.slnx").FirstOrDefault() ?? Path.Combine(project.Folder, project.Name + ".slnx");
+        var solution = Directory.EnumerateFiles(project.Folder, "*.slnx").FirstOrDefault() ?? Path.Combine(project.Folder, project.Code + ".slnx");
         var text = File.Exists(solution) ? File.ReadAllText(solution) : "<Solution>\n</Solution>\n";
         var end = text.LastIndexOf("</Solution>", StringComparison.Ordinal);
         if (end < 0 || text.Replace('\\', '/').Contains(path, StringComparison.OrdinalIgnoreCase)) return;

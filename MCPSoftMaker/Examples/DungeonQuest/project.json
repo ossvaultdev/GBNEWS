@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "name": "DungeonQuest",
+  "category": "Games",
+  "description": "An adventure on a map: rooms, enemies, objects, dialogues and saved games.",
+  "guide": "The map and the dialogues are data files: write your own story without changing the code.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "typescript",
+  "framework": "electron",
+  "tools": "Phaser (MIT)",
+  "screens": [
+    {
+      "name": "PlayWindow",
+      "kind": "Window",
+      "notes": "The world.",
+      "width": 960,
+      "height": 596,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Hud", "name": "GameHud", "text": "Health | Gold | Key", "x": 24, "y": 24, "width": 912, "height": 40},
+        {"kind": "TileMap", "name": "World", "x": 24, "y": 80, "width": 656, "height": 380},
+        {"kind": "Inventory", "name": "Inventory", "x": 696, "y": 80, "width": 240, "height": 380},
+        {"kind": "DialogueBox", "name": "Dialogue", "x": 24, "y": 476, "width": 912, "height": 96}
+      ]
+    },
+    {
+      "name": "MenuWindow",
+      "kind": "Window",
+      "notes": "Start, load and settings.",
+      "width": 960,
+      "height": 328,
+      "mapX": 40,
+      "mapY": 150,
+      "controls": [{"kind": "GameMenu", "name": "MainMenu", "x": 24, "y": 24, "width": 912, "height": 280}]
+    }
+  ],
+  "links": [{"from": "MenuWindow", "to": "PlayWindow", "control": "MainMenu", "label": "Play"}],
+  "functions": [
+    {
+      "name": "TalkToCharacter",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:PlayWindow.World", "detail": "The player is beside a character", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:World", "detail": "Characters", "x": 260, "y": 40},
+        {"kind": "Set value", "target": "control:PlayWindow.Dialogue", "detail": "Text and choices", "x": 480, "y": 40},
+        {"kind": "Condition", "detail": "Does the answer give an object?", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:PlayWindow.Inventory", "detail": "New object", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4, "label": "yes"}]
+    },
+    {
+      "name": "KeepGame",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MenuWindow.MainMenu", "detail": "Save", "x": 40, "y": 40},
+        {"kind": "Save game", "target": "data:Saves", "detail": "Saves", "x": 260, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}]
+    }
+  ],
+  "data": [
+    {
+      "name": "World",
+      "kind": "JSON file",
+      "location": "data/World.json",
+      "tables": "Rooms: Name text, Map text\nCharacters: Name text, Room text, Dialogue text\nObjects: Name text, Room text, Effect text"
+    },
+    {"name": "Saves", "kind": "JSON file", "location": "data/Saves.json", "tables": "Saves: Name text, Room text, Health integer, Gold integer, Day date"}
+  ]
+}

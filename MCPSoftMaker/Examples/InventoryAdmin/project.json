@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "name": "InventoryAdmin",
+  "category": "Business",
+  "description": "The stock of a small company, with the administration site of Django.",
+  "guide": "Run it once, then create your account in a terminal: python manage.py createsuperuser, with the Python of the .venv folder. Add categories and items in /admin.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "python",
+  "framework": "django",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "What everybody sees.",
+      "width": 960,
+      "height": 448,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Label", "name": "ValueText", "text": "Value of the stock", "x": 24, "y": 24, "width": 400, "height": 24},
+        {
+          "kind": "StockTable",
+          "name": "ItemTable",
+          "text": "Item | Category | Quantity | Price",
+          "notes": "The items to order are in red.",
+          "x": 24,
+          "y": 64,
+          "width": 912,
+          "height": 320
+        },
+        {"kind": "Link", "name": "AdminLink", "text": "Change the stock", "x": 24, "y": 400, "width": 120, "height": 24}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "ShowStock",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Home.ItemTable", "detail": "Page opened", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Stock", "detail": "Item and Category", "x": 260, "y": 40},
+        {"kind": "Calculate", "detail": "Quantity x price", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:Home.ValueText", "detail": "Total", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Stock",
+      "kind": "SQLite",
+      "location": "site.db",
+      "tables": "Category: id integer, name text\nItem: id integer, name text, category_id integer, quantity integer, minimum integer, price real"
+    }
+  ]
+}
