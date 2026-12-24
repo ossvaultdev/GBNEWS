@@ -101,6 +101,10 @@ public static class DatabaseSchemaInitializer
                     "CreatedAt" TEXT NOT NULL,
                     FOREIGN KEY ("WorkspaceId") REFERENCES "DprmWorkspaces" ("Id") ON DELETE CASCADE
                 );
+                CREATE INDEX IF NOT EXISTS "IX_DprmWorkspaces_UserId" ON "DprmWorkspaces" ("UserId");
+                CREATE INDEX IF NOT EXISTS "IX_DprmApiRequests_WorkspaceId" ON "DprmApiRequests" ("WorkspaceId");
+                CREATE INDEX IF NOT EXISTS "IX_DprmAcquisitionResults_WorkspaceId" ON "DprmAcquisitionResults" ("WorkspaceId");
+                CREATE INDEX IF NOT EXISTS "IX_DprmTransformationDataSets_WorkspaceId" ON "DprmTransformationDataSets" ("WorkspaceId");
                 """;
             await command.ExecuteNonQueryAsync();
         }

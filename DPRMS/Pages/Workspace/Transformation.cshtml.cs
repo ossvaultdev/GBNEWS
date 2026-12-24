@@ -14,6 +14,9 @@ public class TransformationModel : PageModel
 {
     private const int PreviewRowLimit = 100;
     private const int TransformationRowLimit = 50_000;
+    private const int DataSetNameLimit = 100;
+
+    private static readonly JsonElement NullElement = JsonSerializer.SerializeToElement<object?>(null);
 
     private readonly ApplicationDbContext _db;
     private readonly UserManager<ApplicationUser> _users;
@@ -28,7 +31,6 @@ public class TransformationModel : PageModel
     public int WorkspaceId { get; set; }
 
     public DprmWorkspace? Workspace { get; private set; }
-    public List<DprmAcquisitionResult> Results { get; private set; } = [];
     public List<SourceTable> SourceTables { get; private set; } = [];
     public List<DprmTransformationDataSet> SavedDataSets { get; private set; } = [];
     public DprmTransformationDataSet? ActiveDataSet { get; private set; }
@@ -65,11 +67,6 @@ public class TransformationModel : PageModel
 
         Status = TempData["TransformationStatus"] as string ?? string.Empty;
         await LoadSourcesAsync();
-        SavedDataSets = await _db.DprmTransformationDataSets
-            .Where(x => x.WorkspaceId == WorkspaceId)
-            .OrderByDescending(x => x.CreatedAt)
-            .Take(20)
-            .ToListAsync();
 
         ActiveDataSet = datasetId.HasValue
             ? SavedDataSets.FirstOrDefault(x => x.Id == datasetId.Value)
@@ -87,9 +84,8 @@ public class TransformationModel : PageModel
         var workspace = await GetOwnedWorkspaceAsync();
         if (workspace is null) return RedirectToPage("/Workspace/Index");
 
-        await LoadSourcesAsync();
-        var left = SourceTables.FirstOrDefault(x => x.Key == Join.SourceA);
-        var right = SourceTables.FirstOrDefault(x => x.Key == Join.SourceB);
+        var left = await FindSourceAsync(Join.SourceA);
+        var right = Join.SourceB == Join.SourceA ? left : await FindSourceAsync(Join.SourceB);
         if (left is null || right is null)
         {
             return Fail("Select two tables acquired in this workspace.");
@@ -117,7 +113,7 @@ public class TransformationModel : PageModel
         }
 
         var name = string.IsNullOrWhiteSpace(Join.Name)
-            ? $"{left.Name}_{right.Name}_JOIN"
+            ? DefaultName($"{left.Name}_{right.Name}", "_JOIN")
             : Join.Name.Trim();
         return await SaveAndRedirectAsync(workspace, name, joined, joined.SourceResultIds);
     }
@@ -127,8 +123,7 @@ public class TransformationModel : PageModel
         var workspace = await GetOwnedWorkspaceAsync();
         if (workspace is null) return RedirectToPage("/Workspace/Index");
 
-        await LoadSourcesAsync();
-        var source = SourceTables.FirstOrDefault(x => x.Key == Calculation.Source);
+        var source = await FindSourceAsync(Calculation.Source);
         if (source is null) return Fail("Select a source table.");
         if (!source.Columns.Contains(Calculation.Column))
         {
@@ -174,7 +169,7 @@ public class TransformationModel : PageModel
             return Fail(ex.Message);
         }
         return await SaveAndRedirectAsync(workspace,
-            string.IsNullOrWhiteSpace(Calculation.Name) ? $"{source.Name}_CALCULATED" : Calculation.Name.Trim(),
+            string.IsNullOrWhiteSpace(Calculation.Name) ? DefaultName(source.Name, "_CALCULATED") : Calculation.Name.Trim(),
             calculated,
             source.SourceResultIds);
     }
@@ -184,8 +179,7 @@ public class TransformationModel : PageModel
         var workspace = await GetOwnedWorkspaceAsync();
         if (workspace is null) return RedirectToPage("/Workspace/Index");
 
-        await LoadSourcesAsync();
-        var source = SourceTables.FirstOrDefault(x => x.Key == Aggregate.Source);
+        var source = await FindSourceAsync(Aggregate.Source);
         if (source is null) return Fail("Select a source table.");
         if (!source.Columns.Contains(Aggregate.GroupColumn))
         {
@@ -204,7 +198,7 @@ public class TransformationModel : PageModel
         {
             var grouped = AggregateRows(source, Aggregate);
             return await SaveAndRedirectAsync(workspace,
-                string.IsNullOrWhiteSpace(Aggregate.Name) ? $"{source.Name}_AGGREGATED" : Aggregate.Name.Trim(),
+                string.IsNullOrWhiteSpace(Aggregate.Name) ? DefaultName(source.Name, "_AGGREGATED") : Aggregate.Name.Trim(),
                 grouped,
                 source.SourceResultIds);
         }
@@ -220,21 +214,22 @@ public class TransformationModel : PageModel
         var workspace = await GetOwnedWorkspaceAsync();
         if (workspace is null) return RedirectToPage("/Workspace/Index");
 
-        await LoadSourcesAsync();
-        var source = SourceTables.FirstOrDefault(x => x.Key == Filter.Source);
+        var source = await FindSourceAsync(Filter.Source);
         if (source is null) return Fail("Select a source table.");
         if (!source.Columns.Contains(Filter.Column))
         {
             return Fail("Choose a valid column to filter.");
         }
 
-        var filtered = CloneTable(source);
-        filtered.Rows.RemoveAll(row =>
-            !row.TryGetValue(Filter.Column, out var value) ||
-            !value.ToString().Contains(Filter.Contains, StringComparison.OrdinalIgnoreCase));
+        // Model binding turns an empty form field into null; an empty text matches every row.
+        var text = Filter.Contains ?? string.Empty;
+        var filtered = CopyHeader(source);
+        filtered.Rows.AddRange(source.Rows.Where(row =>
+            row.TryGetValue(Filter.Column, out var value) &&
+            value.ToString().Contains(text, StringComparison.OrdinalIgnoreCase)));
 
         return await SaveAndRedirectAsync(workspace,
-            string.IsNullOrWhiteSpace(Filter.Name) ? $"{source.Name}_FILTERED" : Filter.Name.Trim(),
+            string.IsNullOrWhiteSpace(Filter.Name) ? DefaultName(source.Name, "_FILTERED") : Filter.Name.Trim(),
             filtered,
             source.SourceResultIds);
     }
@@ -248,122 +243,138 @@ public class TransformationModel : PageModel
             .FirstOrDefaultAsync(x => x.Id == WorkspaceId && x.UserId == user.Id);
     }
 
+    // Lists the available tables with their columns and row counts, without keeping the rows.
     private async Task LoadSourcesAsync()
     {
-        Results = await _db.DprmAcquisitionResults
+        var results = await _db.DprmAcquisitionResults
             .Where(x => x.WorkspaceId == WorkspaceId)
             .OrderByDescending(x => x.ExecutedAt)
             .Take(20)
+            .Select(x => new { x.Id, x.RequestName, x.Content })
             .ToListAsync();
 
         SourceTables = [];
-        foreach (var result in Results)
+        foreach (var result in results)
         {
             try
             {
-                using var document = JsonDocument.Parse(result.Content);
-                ExtractSourceTables(document.RootElement, result, string.Empty);
+                SourceTables.AddRange(ParseResult(result.Id, result.RequestName, result.Content, includeRows: false));
             }
             catch (JsonException)
             {
                 AddStatus($"Acquisition result '{result.RequestName}' contains invalid JSON and was skipped.");
-                continue;
             }
         }
 
-        var savedDataSets = await _db.DprmTransformationDataSets
+        SavedDataSets = await _db.DprmTransformationDataSets
+            .AsNoTracking()
             .Where(x => x.WorkspaceId == WorkspaceId)
             .OrderByDescending(x => x.CreatedAt)
             .Take(20)
             .ToListAsync();
-        foreach (var dataSet in savedDataSets)
+        foreach (var dataSet in SavedDataSets)
         {
             try
             {
-                var table = ParseDataSet(dataSet);
-                table.Key = $"dataset|{dataSet.Id}";
-                table.Name = $"TRANSFORMED / {dataSet.Name}";
-                SourceTables.Add(table);
+                SourceTables.Add(ParseDataSet(dataSet, includeRows: false));
             }
             catch (JsonException)
             {
                 AddStatus($"Saved dataset '{dataSet.Name}' contains invalid JSON and was skipped.");
-                continue;
             }
         }
     }
 
-    private void ExtractSourceTables(JsonElement element, DprmAcquisitionResult result, string path)
+    // Loads only the table that an operation uses. Keys are "dataset|id" or "resultId|path".
+    private async Task<SourceTable?> FindSourceAsync(string? key)
     {
-        if (element.ValueKind == JsonValueKind.Object)
+        var parts = key?.Split('|', 2);
+        if (parts is not { Length: 2 }) return null;
+
+        try
         {
-            foreach (var property in element.EnumerateObject())
+            if (parts[0] == "dataset")
             {
-                ExtractSourceTables(
-                    property.Value,
-                    result,
-                    string.IsNullOrEmpty(path) ? property.Name : $"{path}.{property.Name}");
+                if (!int.TryParse(parts[1], out var dataSetId)) return null;
+                var dataSet = await _db.DprmTransformationDataSets
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(x => x.Id == dataSetId && x.WorkspaceId == WorkspaceId);
+                return dataSet is null ? null : ParseDataSet(dataSet, includeRows: true);
             }
-            return;
+
+            if (!int.TryParse(parts[0], out var resultId)) return null;
+            var result = await _db.DprmAcquisitionResults
+                .Where(x => x.Id == resultId && x.WorkspaceId == WorkspaceId)
+                .Select(x => new { x.Id, x.RequestName, x.Content })
+                .FirstOrDefaultAsync();
+            return result is null
+                ? null
+                : ParseResult(result.Id, result.RequestName, result.Content, includeRows: true)
+                    .FirstOrDefault(x => x.Key == key);
         }
-
-        if (element.ValueKind != JsonValueKind.Array)
+        catch (JsonException)
         {
-            return;
+            return null;
         }
+    }
 
-        var table = new SourceTable
-        {
-            Key = $"{result.Id}|{path}",
-            ResultId = result.Id,
-            Name = $"{result.RequestName} / {path}"
-        };
-        table.SourceResultIds.Add(result.Id);
+    private static List<SourceTable> ParseResult(int resultId, string requestName, string content, bool includeRows)
+    {
+        var tables = new List<SourceTable>();
+        var tablesByPath = new Dictionary<string, SourceTable>(StringComparer.Ordinal);
+        Extract(JsonElement.Parse(content), string.Empty);
+        return tables.Where(x => x.Columns.Count > 0).ToList();
 
-        foreach (var item in element.EnumerateArray())
+        void Extract(JsonElement element, string path)
         {
-            if (item.ValueKind == JsonValueKind.Object)
+            if (element.ValueKind == JsonValueKind.Object)
             {
-                var row = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
-                foreach (var property in item.EnumerateObject())
+                foreach (var property in element.EnumerateObject())
                 {
-                    if (!table.Columns.Contains(property.Name, StringComparer.Ordinal))
+                    Extract(property.Value, ChildPath(path, property.Name));
+                }
+                return;
+            }
+
+            if (element.ValueKind != JsonValueKind.Array) return;
+
+            // Arrays found at the same path under different parents belong to one table.
+            if (!tablesByPath.TryGetValue(path, out var table))
+            {
+                table = new SourceTable { Key = $"{resultId}|{path}", Name = $"{requestName} / {path}" };
+                table.SourceResultIds.Add(resultId);
+                tablesByPath.Add(path, table);
+                tables.Add(table);
+            }
+
+            foreach (var item in element.EnumerateArray())
+            {
+                if (item.ValueKind == JsonValueKind.Array)
+                {
+                    Extract(item, path);
+                    continue;
+                }
+
+                if (item.ValueKind == JsonValueKind.Object)
+                {
+                    table.AddRow(item, includeRows);
+                    foreach (var property in item.EnumerateObject())
                     {
-                        table.Columns.Add(property.Name);
-                    }
-                    row[property.Name] = property.Value.Clone();
-                }
-                table.Rows.Add(row);
-
-                foreach (var property in item.EnumerateObject())
-                {
-                    if (property.Value.ValueKind is JsonValueKind.Array or JsonValueKind.Object)
-                    {
-                        ExtractSourceTables(property.Value, result, $"{path}.{property.Name}");
+                        if (property.Value.ValueKind is JsonValueKind.Array or JsonValueKind.Object)
+                        {
+                            Extract(property.Value, ChildPath(path, property.Name));
+                        }
                     }
                 }
-            }
-            else if (item.ValueKind is not (JsonValueKind.Array or JsonValueKind.Object))
-            {
-                if (!table.Columns.Contains("Value", StringComparer.Ordinal))
+                else
                 {
-                    table.Columns.Add("Value");
+                    table.AddValue(item, includeRows);
                 }
-                table.Rows.Add(new Dictionary<string, JsonElement>(StringComparer.Ordinal)
-                {
-                    ["Value"] = item.Clone()
-                });
-            }
-            else
-            {
-                ExtractSourceTables(item, result, path);
             }
         }
 
-        if (table.Columns.Count > 0 && !SourceTables.Any(x => x.Key == table.Key))
-        {
-            SourceTables.Add(table);
-        }
+        static string ChildPath(string path, string name) =>
+            string.IsNullOrEmpty(path) ? name : $"{path}.{name}";
     }
 
     private static SourceTable JoinTables(
@@ -375,12 +386,12 @@ public class TransformationModel : PageModel
     {
         var joined = new SourceTable
         {
-            Name = $"{left.Name} + {right.Name}",
-            ResultId = left.ResultId
+            Name = $"{left.Name} + {right.Name}"
         };
         joined.SourceResultIds.AddRange(left.SourceResultIds.Concat(right.SourceResultIds).Distinct());
-        joined.Columns.AddRange(left.Columns.Select(column => $"left.{column}"));
-        joined.Columns.AddRange(right.Columns.Select(column => $"right.{column}"));
+        var leftColumns = left.Columns.Select(column => (Source: column, Output: $"left.{column}")).ToList();
+        var rightColumns = right.Columns.Select(column => (Source: column, Output: $"right.{column}")).ToList();
+        joined.Columns.AddRange(leftColumns.Concat(rightColumns).Select(column => column.Output));
 
         var rightByKey = right.Rows
             .Where(row => row.TryGetValue(keyB, out var value) && !string.IsNullOrEmpty(value.ToString()))
@@ -401,7 +412,7 @@ public class TransformationModel : PageModel
                     throw new InvalidOperationException(
                         $"The join exceeds the {TransformationRowLimit:N0}-row processing limit.");
                 }
-                joined.Rows.Add(CreateJoinedRow(left, leftRow, right, null));
+                joined.Rows.Add(CreateJoinedRow(leftColumns, leftRow, rightColumns, null));
                 continue;
             }
 
@@ -412,7 +423,7 @@ public class TransformationModel : PageModel
                     throw new InvalidOperationException(
                         $"The join exceeds the {TransformationRowLimit:N0}-row processing limit.");
                 }
-                joined.Rows.Add(CreateJoinedRow(left, leftRow, right, rightRow));
+                joined.Rows.Add(CreateJoinedRow(leftColumns, leftRow, rightColumns, rightRow));
             }
         }
 
@@ -420,30 +431,29 @@ public class TransformationModel : PageModel
     }
 
     private static Dictionary<string, JsonElement> CreateJoinedRow(
-        SourceTable left,
+        List<(string Source, string Output)> leftColumns,
         Dictionary<string, JsonElement> leftRow,
-        SourceTable right,
+        List<(string Source, string Output)> rightColumns,
         Dictionary<string, JsonElement>? rightRow)
     {
-        var output = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
-        foreach (var column in left.Columns)
+        var output = new Dictionary<string, JsonElement>(
+            leftColumns.Count + rightColumns.Count, StringComparer.Ordinal);
+        foreach (var column in leftColumns)
         {
-            output[$"left.{column}"] = leftRow.TryGetValue(column, out var value)
-                ? value
-                : JsonSerializer.SerializeToElement<object?>(null);
+            output[column.Output] = leftRow.TryGetValue(column.Source, out var value) ? value : NullElement;
         }
-        foreach (var column in right.Columns)
+        foreach (var column in rightColumns)
         {
-            output[$"right.{column}"] = rightRow is not null && rightRow.TryGetValue(column, out var value)
+            output[column.Output] = rightRow is not null && rightRow.TryGetValue(column.Source, out var value)
                 ? value
-                : JsonSerializer.SerializeToElement<object?>(null);
+                : NullElement;
         }
         return output;
     }
 
     private static SourceTable CalculateColumn(SourceTable source, CalculationInput input)
     {
-        var output = CloneTable(source);
+        var output = CopyHeader(source);
         var rows = OrderRows(source.Rows, input.SortBy, input.SortDescending);
         var operand = double.TryParse(input.Operand, NumberStyles.Float, CultureInfo.InvariantCulture, out var parsedOperand)
             ? parsedOperand
@@ -501,12 +511,11 @@ public class TransformationModel : PageModel
             }
 
             row[input.NewColumn] = double.IsNaN(result)
-                ? JsonSerializer.SerializeToElement<object?>(null)
+                ? NullElement
                 : JsonSerializer.SerializeToElement(result);
             previous = value;
         }
 
-        output.Rows.Clear();
         output.Rows.AddRange(rows);
         output.Columns.Add(input.NewColumn);
         return output;
@@ -514,9 +523,10 @@ public class TransformationModel : PageModel
 
     private static SourceTable AggregateRows(SourceTable source, AggregateInput input)
     {
-        var output = new SourceTable { Name = source.Name, ResultId = source.ResultId };
+        var output = new SourceTable { Name = source.Name };
         output.SourceResultIds.AddRange(source.SourceResultIds);
         var aggregateColumn = input.Function == "count" ? "count" : $"{input.Function}_{input.ValueColumn}";
+        if (aggregateColumn == input.GroupColumn) aggregateColumn += "_value";
         output.Columns.Add(input.GroupColumn);
         output.Columns.Add(aggregateColumn);
 
@@ -597,14 +607,19 @@ public class TransformationModel : PageModel
         return orderedRows.Select(row => new Dictionary<string, JsonElement>(row, StringComparer.Ordinal)).ToList();
     }
 
-    private static SourceTable CloneTable(SourceTable source)
+    private static SourceTable CopyHeader(SourceTable source)
     {
-        var clone = new SourceTable { Key = source.Key, Name = source.Name, ResultId = source.ResultId };
-        clone.SourceResultIds.AddRange(source.SourceResultIds);
-        clone.Columns.AddRange(source.Columns);
-        clone.Rows.AddRange(source.Rows.Select(row =>
-            new Dictionary<string, JsonElement>(row, StringComparer.Ordinal)));
-        return clone;
+        var copy = new SourceTable { Name = source.Name };
+        copy.SourceResultIds.AddRange(source.SourceResultIds);
+        copy.Columns.AddRange(source.Columns);
+        return copy;
+    }
+
+    // Keeps generated names within the dataset name limit, even after many chained operations.
+    private static string DefaultName(string name, string suffix)
+    {
+        var maxLength = DataSetNameLimit - suffix.Length;
+        return (name.Length > maxLength ? name[..maxLength] : name) + suffix;
     }
 
     private async Task<IActionResult> SaveAndRedirectAsync(
@@ -613,7 +628,7 @@ public class TransformationModel : PageModel
         SourceTable table,
         IReadOnlyCollection<int> sourceResultIds)
     {
-        if (string.IsNullOrWhiteSpace(name) || name.Length > 100)
+        if (string.IsNullOrWhiteSpace(name) || name.Length > DataSetNameLimit)
         {
             return Fail("Enter a dataset name of at most 100 characters.");
         }
@@ -656,12 +671,13 @@ public class TransformationModel : PageModel
             using var document = JsonDocument.Parse(content);
             if (document.RootElement.ValueKind != JsonValueKind.Array) return;
 
+            var columnNames = new HashSet<string>(StringComparer.Ordinal);
             foreach (var row in document.RootElement.EnumerateArray())
             {
                 if (row.ValueKind != JsonValueKind.Object) continue;
                 foreach (var property in row.EnumerateObject())
                 {
-                    if (!PreviewColumns.Contains(property.Name, StringComparer.Ordinal))
+                    if (columnNames.Add(property.Name))
                     {
                         PreviewColumns.Add(property.Name);
                     }
@@ -683,38 +699,67 @@ public class TransformationModel : PageModel
         }
     }
 
-    private static SourceTable ParseDataSet(DprmTransformationDataSet dataSet)
+    private static SourceTable ParseDataSet(DprmTransformationDataSet dataSet, bool includeRows)
     {
-        using var document = JsonDocument.Parse(dataSet.Content);
-        var table = new SourceTable { Name = dataSet.Name };
+        var table = new SourceTable
+        {
+            Key = $"dataset|{dataSet.Id}",
+            Name = dataSet.Name,
+            LabelPrefix = "TRANSFORMED / "
+        };
         table.SourceResultIds.AddRange(dataSet.SourceResultIds
             .Split(',', StringSplitOptions.RemoveEmptyEntries)
             .Select(value => int.TryParse(value, out var id) ? id : 0)
             .Where(id => id > 0));
-        if (document.RootElement.ValueKind != JsonValueKind.Array) return table;
-        foreach (var rowElement in document.RootElement.EnumerateArray())
+
+        var root = JsonElement.Parse(dataSet.Content);
+        if (root.ValueKind != JsonValueKind.Array) return table;
+        foreach (var row in root.EnumerateArray())
         {
-            if (rowElement.ValueKind != JsonValueKind.Object) continue;
-            var row = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
-            foreach (var property in rowElement.EnumerateObject())
-            {
-                if (!table.Columns.Contains(property.Name, StringComparer.Ordinal))
-                    table.Columns.Add(property.Name);
-                row[property.Name] = property.Value.Clone();
-            }
-            table.Rows.Add(row);
+            if (row.ValueKind == JsonValueKind.Object) table.AddRow(row, includeRows);
         }
         return table;
     }
 
     public class SourceTable
     {
-        public string Key { get; set; } = string.Empty;
-        public int ResultId { get; set; }
-        public string Name { get; set; } = string.Empty;
+        private readonly HashSet<string> _columnNames = new(StringComparer.Ordinal);
+
+        public string Key { get; init; } = string.Empty;
+        public string Name { get; init; } = string.Empty;
+        public string LabelPrefix { get; init; } = string.Empty;
+        public string Label => $"{LabelPrefix}{Name} ({RowCount} rows; fields: {string.Join(", ", Columns)})";
+        public int RowCount { get; private set; }
         public List<int> SourceResultIds { get; } = [];
         public List<string> Columns { get; } = [];
         public List<Dictionary<string, JsonElement>> Rows { get; } = [];
+
+        public void AddRow(JsonElement item, bool keepRow)
+        {
+            var row = keepRow ? new Dictionary<string, JsonElement>(StringComparer.Ordinal) : null;
+            foreach (var property in item.EnumerateObject())
+            {
+                AddColumn(property.Name);
+                if (row is not null) row[property.Name] = property.Value;
+            }
+            RowCount++;
+            if (row is not null) Rows.Add(row);
+        }
+
+        public void AddValue(JsonElement value, bool keepRow)
+        {
+            AddColumn("Value");
+            RowCount++;
+            if (keepRow)
+            {
+                Rows.Add(new Dictionary<string, JsonElement>(StringComparer.Ordinal) { ["Value"] = value });
+            }
+        }
+
+        private void AddColumn(string name)
+        {
+            if (_columnNames.Add(name)) Columns.Add(name);
+        }
     }
 
     public class JoinInput
@@ -753,7 +798,7 @@ public class TransformationModel : PageModel
     {
         public string Source { get; set; } = string.Empty;
         public string Column { get; set; } = string.Empty;
-        public string Contains { get; set; } = string.Empty;
+        public string? Contains { get; set; }
         public string Name { get; set; } = string.Empty;
     }
 }

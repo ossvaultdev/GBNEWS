@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using GBNews_PRJ1.Data;
+using GBNews_PRJ1.Pages.Workspace;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,7 +48,12 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddRazorPages();
-builder.Services.AddHttpClient();
+builder.Services.AddHttpClient(AcquisitionModel.HttpClientName, client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(30);
+    // Stop downloading oversized responses instead of buffering them entirely.
+    client.MaxResponseContentBufferSize = AcquisitionModel.MaxResponseBytes;
+});
 
 var app = builder.Build();
 
