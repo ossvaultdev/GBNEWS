@@ -16,6 +16,7 @@
     <Window.Resources>
         <local:ChangeSignBrushConverter x:Key="ChangeSignBrushConverter" />
         <local:SentimentSignBrushConverter x:Key="SentimentSignBrushConverter" />
+        <local:SentimentBoundTextConverter x:Key="SentimentBoundTextConverter" />
     </Window.Resources>
     <Window.Styles>
         <Style Selector="ListBox#SeriesDataList ListBoxItem">
@@ -944,7 +945,7 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto"
                               HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Margin="12" Spacing="10">
-                        <TextBlock Text="Instrument workspace"
+                        <TextBlock Text="Instrument Workspace"
                                    FontSize="16"
                                    FontWeight="SemiBold"
                                    Foreground="#172B4D" />
@@ -1011,26 +1012,53 @@
                                     <ComboBoxItem Content="100" Tag="100" />
                                     <ComboBoxItem Content="200" Tag="200" />
                                 </ComboBox>
-                                <CheckBox x:Name="GlobalNewsPointsOption"
-                                          Content="Global News"
-                                          IsChecked="True"
-                                          VerticalAlignment="Center"
-                                          Margin="4,5.6,0,0"
-                                          Click="OnGlobalNewsPointsChanged" />
-                                <CheckBox x:Name="InstrumentNewsPointsOption"
-                                          Content="Instrument news"
-                                          IsChecked="True"
-                                          VerticalAlignment="Center"
-                                          Margin="4,5.6,0,0"
-                                          Click="OnInstrumentNewsPointsChanged" />
-                                <CheckBox x:Name="NeutralNewsPointsOption"
-                                          Content="Neutral News"
-                                          IsChecked="False"
-                                          VerticalAlignment="Center"
-                                          Margin="4,5.6,0,0"
-                                          Click="OnNeutralNewsPointsChanged" />
                             </StackPanel>
                         </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <CheckBox x:Name="GlobalNewsPointsOption"
+                                      Content="Global News"
+                                      IsChecked="True"
+                                      VerticalAlignment="Center"
+                                      Click="OnGlobalNewsPointsChanged" />
+                            <CheckBox x:Name="InstrumentNewsPointsOption"
+                                      Content="Instrument news"
+                                      IsChecked="True"
+                                      VerticalAlignment="Center"
+                                      Click="OnInstrumentNewsPointsChanged" />
+                            <CheckBox x:Name="NeutralNewsPointsOption"
+                                      Content="Neutral News"
+                                      IsChecked="False"
+                                      VerticalAlignment="Center"
+                                      Click="OnNeutralNewsPointsChanged" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="Sentiment from" VerticalAlignment="Center" />
+                            <NumericUpDown x:Name="NewsSentimentMinimumInput"
+                                           Width="195"
+                                           Minimum="-10"
+                                           Maximum="10"
+                                           Increment="0.1"
+                                           Value="-10"
+                                           ClipValueToMinMax="True"
+                                           TextConverter="{StaticResource SentimentBoundTextConverter}"
+                                           AutomationProperties.Name="Lowest sentiment"
+                                           ValueChanged="OnNewsSentimentRangeChanged" />
+                            <TextBlock Text="to" VerticalAlignment="Center" />
+                            <NumericUpDown x:Name="NewsSentimentMaximumInput"
+                                           Width="195"
+                                           Minimum="-10"
+                                           Maximum="10"
+                                           Increment="0.1"
+                                           Value="10"
+                                           ClipValueToMinMax="True"
+                                           TextConverter="{StaticResource SentimentBoundTextConverter}"
+                                           AutomationProperties.Name="Highest sentiment"
+                                           ValueChanged="OnNewsSentimentRangeChanged" />
+                        </StackPanel>
+                        <TextBlock x:Name="NewsSentimentFilterStatus"
+                                   FontSize="10"
+                                   Foreground="#68778D"
+                                   TextWrapping="Wrap" />
 
                         <Border BorderBrush="#374151"
                                 BorderThickness="1"
@@ -1271,26 +1299,53 @@
                                     <ComboBoxItem Content="100" Tag="100" />
                                     <ComboBoxItem Content="200" Tag="200" />
                                 </ComboBox>
-                                <CheckBox x:Name="CorporateMacroEconomicPointsOption"
-                                          Content="Macro-Economic"
-                                          IsChecked="True"
-                                          VerticalAlignment="Center"
-                                          Margin="4,5.6,0,0"
-                                          Click="OnCorporateMacroEconomicPointsChanged" />
-                                <CheckBox x:Name="CorporateActionsPointsOption"
-                                          Content="Corporate"
-                                          IsChecked="True"
-                                          VerticalAlignment="Center"
-                                          Margin="4,5.6,0,0"
-                                          Click="OnCorporateActionsPointsChanged" />
-                                <CheckBox x:Name="NeutralMacroEconomicPointsOption"
-                                          Content="Neutral Macro"
-                                          IsChecked="False"
-                                          VerticalAlignment="Center"
-                                          Margin="4,5.6,0,0"
-                                          Click="OnNeutralMacroEconomicPointsChanged" />
                             </StackPanel>
                         </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <CheckBox x:Name="CorporateMacroEconomicPointsOption"
+                                      Content="Macro-Economic"
+                                      IsChecked="True"
+                                      VerticalAlignment="Center"
+                                      Click="OnCorporateMacroEconomicPointsChanged" />
+                            <CheckBox x:Name="CorporateActionsPointsOption"
+                                      Content="Corporate"
+                                      IsChecked="True"
+                                      VerticalAlignment="Center"
+                                      Click="OnCorporateActionsPointsChanged" />
+                            <CheckBox x:Name="NeutralMacroEconomicPointsOption"
+                                      Content="Neutral Macro"
+                                      IsChecked="False"
+                                      VerticalAlignment="Center"
+                                      Click="OnNeutralMacroEconomicPointsChanged" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="Sentiment from" VerticalAlignment="Center" />
+                            <NumericUpDown x:Name="CorporateSentimentMinimumInput"
+                                           Width="195"
+                                           Minimum="-10"
+                                           Maximum="10"
+                                           Increment="0.1"
+                                           Value="-10"
+                                           ClipValueToMinMax="True"
+                                           TextConverter="{StaticResource SentimentBoundTextConverter}"
+                                           AutomationProperties.Name="Lowest sentiment"
+                                           ValueChanged="OnCorporateSentimentRangeChanged" />
+                            <TextBlock Text="to" VerticalAlignment="Center" />
+                            <NumericUpDown x:Name="CorporateSentimentMaximumInput"
+                                           Width="195"
+                                           Minimum="-10"
+                                           Maximum="10"
+                                           Increment="0.1"
+                                           Value="10"
+                                           ClipValueToMinMax="True"
+                                           TextConverter="{StaticResource SentimentBoundTextConverter}"
+                                           AutomationProperties.Name="Highest sentiment"
+                                           ValueChanged="OnCorporateSentimentRangeChanged" />
+                        </StackPanel>
+                        <TextBlock x:Name="CorporateSentimentFilterStatus"
+                                   FontSize="10"
+                                   Foreground="#68778D"
+                                   TextWrapping="Wrap" />
 
                         <Border BorderBrush="#374151"
                                 BorderThickness="1"

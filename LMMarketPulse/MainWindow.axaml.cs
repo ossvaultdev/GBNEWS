@@ -431,6 +431,11 @@ public partial class MainWindow : Window
         RenderCorporateInstrumentCharts();
     }
 
+    private void OnCorporateSentimentRangeChanged(object? sender, NumericUpDownValueChangedEventArgs e)
+    {
+        RenderCorporateInstrumentCharts();
+    }
+
     private async void OnLoadCorporateInstrumentClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         await LoadCorporateInstrumentAsync();
@@ -614,14 +619,18 @@ public partial class MainWindow : Window
                 bars,
                 _corporateActions);
         }
+        var macroEconomicRows = FilterBySentiment(
+            _macroEconomicRows,
+            row => row.SentimentScore,
+            row => row.SentimentLabel == "Neutral",
+            NeutralMacroEconomicPointsOption.IsChecked == true,
+            CorporateSentimentMinimumInput,
+            CorporateSentimentMaximumInput,
+            CorporateSentimentFilterStatus,
+            "observations");
         if (CorporateMacroEconomicPointsOption.IsChecked == true)
         {
-            AddMacroEconomicMarkers(
-                series,
-                bars,
-                NeutralMacroEconomicPointsOption.IsChecked == true
-                    ? _macroEconomicRows
-                    : _macroEconomicRows.Where(row => row.SentimentLabel != "Neutral"));
+            AddMacroEconomicMarkers(series, bars, macroEconomicRows);
         }
         CorporateInstrumentPriceChart.Series = series;
     }
@@ -819,6 +828,46 @@ public partial class MainWindow : Window
         RenderNewsInstrumentCharts();
     }
 
+    private void OnNewsSentimentRangeChanged(object? sender, NumericUpDownValueChangedEventArgs e)
+    {
+        RenderNewsInstrumentCharts();
+    }
+
+    /// <summary>
+    /// Keeps the items whose sentiment, as displayed with one decimal, lies between both bounds.
+    /// The status tells how many are left, and how many of them the neutral option still hides.
+    /// </summary>
+    private static T[] FilterBySentiment<T>(
+        IReadOnlyCollection<T> items,
+        Func<T, double> getScore,
+        Func<T, bool> isNeutral,
+        bool includeNeutral,
+        NumericUpDown minimumInput,
+        NumericUpDown maximumInput,
+        TextBlock status,
+        string itemName)
+    {
+        var first = minimumInput.Value ?? minimumInput.Minimum;
+        var second = maximumInput.Value ?? maximumInput.Maximum;
+        var (minimum, maximum) = first <= second ? (first, second) : (second, first);
+
+        var inRange = items
+            .Where(item =>
+            {
+                var score = Math.Round((decimal)getScore(item), 1, MidpointRounding.AwayFromZero);
+                return score >= minimum && score <= maximum;
+            })
+            .ToArray();
+        var visible = includeNeutral ? inRange : inRange.Where(item => !isNeutral(item)).ToArray();
+
+        var hiddenNeutral = inRange.Length - visible.Length;
+        status.Text =
+            $"{inRange.Length} of {items.Count} {itemName} from {SentimentBoundTextConverter.Format(minimum)} " +
+            $"to {SentimentBoundTextConverter.Format(maximum)}" +
+            (hiddenNeutral > 0 ? $", including {hiddenNeutral} neutral hidden." : ".");
+        return visible;
+    }
+
     private void RenderNewsInstrumentCharts()
     {
         if (_newsInstrumentBars.Count == 0)
@@ -874,9 +923,16 @@ public partial class MainWindow : Window
             series.Add(CreateNewsMovingAverageSeries(closes, movingAveragePeriod));
         }
 
-        var (instrumentNewsByIndex, globalNewsByIndex) = CreateNewsMarkersByBarIndex(
-            bars,
-            NeutralNewsPointsOption.IsChecked == true);
+        var visibleNews = FilterBySentiment(
+            _newsInstrumentItems.Concat(_newsItems).ToArray(),
+            item => item.SentimentScore,
+            item => item.IsNeutral,
+            NeutralNewsPointsOption.IsChecked == true,
+            NewsSentimentMinimumInput,
+            NewsSentimentMaximumInput,
+            NewsSentimentFilterStatus,
+            "news").ToHashSet();
+        var (instrumentNewsByIndex, globalNewsByIndex) = CreateNewsMarkersByBarIndex(bars, visibleNews);
         if (GlobalNewsPointsOption.IsChecked == true)
         {
             AddNewsMarkerSeries(
@@ -977,7 +1033,7 @@ public partial class MainWindow : Window
     private (
         Dictionary<int, IReadOnlyList<string>> InstrumentNews,
         Dictionary<int, IReadOnlyList<string>> GlobalNews)
-        CreateNewsMarkersByBarIndex(IReadOnlyList<MarketBar> bars, bool includeNeutralNews)
+        CreateNewsMarkersByBarIndex(IReadOnlyList<MarketBar> bars, IReadOnlySet<FinancialNewsItem> visibleNews)
     {
         var barDates = bars.Select(bar => bar.Timestamp.ToLocalTime().Date).ToArray();
         return (
@@ -986,7 +1042,7 @@ public partial class MainWindow : Window
 
         Dictionary<int, IReadOnlyList<string>> Group(IEnumerable<FinancialNewsItem> items, bool matchPreviousBar) =>
             items
-                .Where(item => includeNeutralNews || !item.IsNeutral)
+                .Where(visibleNews.Contains)
                 .Select(item => (Item: item, Index: FindBar(item.Published.ToLocalTime().Date, matchPreviousBar)))
                 .Where(marker => marker.Index >= 0)
                 .GroupBy(marker => marker.Index)
