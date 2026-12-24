@@ -16,6 +16,13 @@ public sealed partial class ToolChoice(ToolInfo tool) : ObservableObject
     [ObservableProperty] public partial bool IsChosen { get; set; }
 }
 
+public sealed partial class DomainChoice(Domain domain) : ObservableObject
+{
+    public Domain Domain { get; } = domain;
+    public string Text => $"{Domain.Name}: {char.ToLowerInvariant(Domain.Description[0])}{Domain.Description[1..]}";
+    [ObservableProperty] public partial bool IsChosen { get; set; }
+}
+
 /// <summary>The first page: everything needed to create a professional project.</summary>
 public sealed partial class NewProjectViewModel : ObservableObject
 {
@@ -46,7 +53,10 @@ public sealed partial class NewProjectViewModel : ObservableObject
     public ObservableCollection<FrameworkInfo> Frameworks { get; } = [];
     public ObservableCollection<Choice<NavigationMode>> Navigations { get; } = [];
     public ObservableCollection<ToolChoice> Tools { get; } = [];
+    /// <summary>Ready-made screens. The financial ones have their own option, because they bring a library.</summary>
+    public IReadOnlyList<DomainChoice> Domains { get; } = DomainService.Domains.Where(d => d.Name != DomainService.Finance).Select(d => new DomainChoice(d)).ToArray();
     public ClaudeToolsViewModel ClaudeTools { get; } = new();
+    public AgentsViewModel Agents { get; } = new();
 
     [ObservableProperty] public partial string Name { get; set; } = "";
     [ObservableProperty] public partial string Description { get; set; } = "";
@@ -76,7 +86,7 @@ public sealed partial class NewProjectViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(CancelCommand))]
     public partial bool IsBusy { get; set; }
 
-    public bool IsServer => SelectedType?.Value != ProjectType.Gui;
+    public bool IsServer => SelectedType is { } type && Catalog.IsServer(type.Value);
     public string ExtensionList => SelectedEditor.CommandLine is null
         ? SelectedEditor.Id == "visualstudio"
             ? "Visual Studio proposes the missing components when it opens the project."
@@ -140,7 +150,8 @@ public sealed partial class NewProjectViewModel : ObservableObject
                 Tools = Tools.Where(t => t.IsChosen).Select(t => $"{t.Tool.Name} ({t.Tool.License})").ToArray(),
                 Storage = Storage == "None" ? "" : Storage, License = License, Author = Author, Tests = Tests,
                 ContinuousIntegration = ContinuousIntegration, Docker = Docker && IsServer, ApiServer = ApiServer, Finance = Finance,
-                ClaudeTools = ClaudeTools.Chosen,
+                Domains = Domains.Where(d => d.IsChosen).Select(d => d.Domain.Name).ToArray(),
+                ClaudeTools = ClaudeTools.Chosen, Agents = Agents.Items.ToArray(),
                 Editor = SelectedEditor == NoEditor ? null : SelectedEditor, InstallExtensions = InstallExtensions
             };
             var created = await _projects.CreateAsync(

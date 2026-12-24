@@ -22,7 +22,7 @@ public class CoreTests
         {
             Assert.True(File.Exists(Path.Combine(folder, file)), file);
         }
-        Assert.Equal(framework.Type != ProjectType.Gui, File.Exists(Path.Combine(folder, "Dockerfile")));
+        Assert.Equal(Catalog.IsServer(framework.Type), File.Exists(Path.Combine(folder, "Dockerfile")));
         Assert.Equal("", await TemporaryWorkspace.GitAsync(folder, "status", "--porcelain"));
         Assert.NotEmpty(workspace.Store.Screens(created.Project.Id));
     }

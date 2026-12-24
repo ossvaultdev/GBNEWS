@@ -10,7 +10,7 @@ using MCPSoftMaker.Core;
 
 namespace MCPSoftMaker.ViewModels;
 
-public enum Stage { Design, Links, Functions, Data, Models, Tools, Claude }
+public enum Stage { Design, Links, Functions, Data, Models, Agents, Tools, Claude }
 
 public sealed partial class TreeItem(string title, object? entity, string key) : ObservableObject
 {
@@ -28,7 +28,8 @@ public sealed record PlugEntry(ScreenControl Control, string Text);
 
 public sealed partial class WorkspaceViewModel : ObservableObject
 {
-    private const string AllCategories = "All plugs";
+    private const string AllCategories = "All plugs", ProjectObjects = "Objects of the project";
+    private IReadOnlyList<AiModel> _agents = [];
     private readonly DesignService _design;
     private readonly ProjectService _projects;
     private readonly IReadOnlyList<EditorInfo> _editors;
@@ -57,6 +58,11 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         _confirm = confirm;
         _projectChanged = projectChanged;
         Models = new ModelsViewModel(this, new ModelService(design), WorkAsync);
+        Agents = new AgentsViewModel(project, new AgentService(design), confirm, agent =>
+        {
+            Select(agent, null);
+            DesignDocument.Write(design, Project);
+        });
         ClaudeTools = new ClaudeToolsViewModel(project, () => _design.EnsureUnlocked(project.Id), confirm);
         Status = Directory.Exists(project.Folder)
             ? "Drag a plug from the palette onto the screen. Drag from an orange point to a control to link them."
@@ -76,6 +82,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
 
     /// <summary>The wizard of the MODELS stage.</summary>
     public ModelsViewModel Models { get; }
+    public AgentsViewModel Agents { get; }
     public ClaudeToolsViewModel ClaudeTools { get; }
 
     public ObservableCollection<TreeItem> Tree { get; } = [];
@@ -114,10 +121,12 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     public bool IsFunctions => Stage == Stage.Functions;
     public bool IsData => Stage == Stage.Data;
     public bool IsModels => Stage == Stage.Models;
+    public bool IsAgents => Stage == Stage.Agents;
     public bool IsTools => Stage == Stage.Tools;
     public bool IsClaude => Stage == Stage.Claude;
     public bool IsIdle => !IsBusy;
-    public bool HasPalette => Stage is not (Stage.Models or Stage.Tools or Stage.Claude);
+    public bool HasCategories => Stage is Stage.Design or Stage.Functions;
+    public bool HasPalette => Stage is not (Stage.Models or Stage.Agents or Stage.Tools or Stage.Claude);
 
     public Screen? CurrentScreen { get; private set; }
     public IReadOnlyList<ScreenControl> CurrentControls { get; private set; } = [];
@@ -134,6 +143,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         Stage.Functions => CurrentFunction is null ? "No function: click NEW FUNCTION or drag a step." : $"FUNCTION - {CurrentFunction.Name}",
         Stage.Data => "DATA - databases and files",
         Stage.Models => "MODELS - create or use a language model",
+        Stage.Agents => "AGENTS - AI agents that work in your program",
         Stage.Tools => "CLAUDE TOOLS - skills, sub-agents, hooks and MCP servers of the project",
         _ => "CLAUDE CODE - describe what the program must do"
     };
@@ -143,11 +153,12 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     partial void OnStageChanged(Stage value)
     {
         OnPropertyChanged(nameof(StageIndex));
-        foreach (var name in new[] { nameof(IsDesign), nameof(IsLinks), nameof(IsFunctions), nameof(IsData), nameof(IsModels), nameof(IsTools), nameof(IsClaude), nameof(HasPalette), nameof(StageTitle) })
+        foreach (var name in new[] { nameof(IsDesign), nameof(IsLinks), nameof(IsFunctions), nameof(IsData), nameof(IsModels), nameof(IsAgents), nameof(IsTools), nameof(IsClaude), nameof(HasPalette), nameof(HasCategories), nameof(StageTitle) })
         {
             OnPropertyChanged(name);
         }
         if (value == Stage.Tools) ClaudeTools.Load();
+        if (value == Stage.Agents) Agents.Load(_selection as AiModel);
         LoadPalette();
         SurfacesChanged?.Invoke();
     }
@@ -166,7 +177,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
             ScreenLink => Stage.Links,
             SoftFunction or FunctionNode => Stage.Functions,
             DataSource => Stage.Data,
-            AiModel => Stage.Models,
+            AiModel x => AgentService.IsAgent(x) ? Stage.Agents : Stage.Models,
             _ => null
         });
     }
@@ -266,7 +277,8 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         SelectedPlug = Plugs.FirstOrDefault(p => p.Control == _selection);
         Replace(DataSources, sources);
         SelectedDataSource = _selection as DataSource;
-        Models.Load(models, _selection as AiModel);
+        _agents = models.Where(AgentService.IsAgent).ToArray();
+        Models.Load(models.Where(m => !AgentService.IsAgent(m)).ToArray(), _selection is AiModel one && !AgentService.IsAgent(one) ? one : null);
         Replace(Requests, requests.Reverse());
         LoadFields();
         _loading = false;
@@ -306,7 +318,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
             }
             var dataRoot = Item("Data", null, "data");
             foreach (var source in sources) dataRoot.Children.Add(Item($"{source.Name}  ({source.Kind})", source, $"source{source.Id}"));
-            var modelRoot = Item("Models", null, "models");
+            var modelRoot = Item("Models and agents", null, "models");
             foreach (var model in models) modelRoot.Children.Add(Item($"{model.Name}  ({model.Kind})", model, $"model{model.Id}"));
             foreach (var item in new[] { screenRoot, linkRoot, functionRoot, dataRoot, modelRoot }) root.Children.Add(item);
             // A large project opens with its long branches closed: drawing a thousand lines takes seconds.
@@ -398,16 +410,19 @@ public sealed partial class WorkspaceViewModel : ObservableObject
                 var controls = Catalog.ControlsFor(Project.Type);
                 categories = [AllCategories, .. controls.Select(c => c.Category).Distinct()];
                 items = controls.Where(c => Category == AllCategories || !categories.Contains(Category) || c.Category == Category)
-                    .Select(c => new PaletteItem(c.Kind, c.Category, c.Kind));
+                    .Select(c => new PaletteItem(c.Kind, c.Description.Length > 0 ? c.Description : c.Category, c.Kind));
                 break;
             case Stage.Links:
                 items = Catalog.ScreenKinds(Project.Type).Select(k => new PaletteItem(k, "New screen", k));
                 break;
             case Stage.Functions:
-                items = Catalog.Nodes.Select(n => new PaletteItem(n.Kind, n.Description, n.Kind)).Concat(Objects().Select(o =>
-                    new PaletteItem(o.Text, "Object of the project", o.Target.Split(':')[0] switch
+                var steps = Catalog.NodesFor(Project.Type);
+                categories = [AllCategories, .. steps.Select(n => n.Category).Distinct(), ProjectObjects];
+                var category = categories.Contains(Category) ? Category : AllCategories;
+                items = steps.Where(n => category == AllCategories || n.Category == category).Select(n => new PaletteItem(n.Kind, n.Description, n.Kind));
+                if (category is AllCategories or ProjectObjects) items = items.Concat(Objects().Select(o => new PaletteItem(o.Text, "Object of the project", o.Target.Split(':')[0] switch
                     {
-                        "control" => "Event", "screen" => "Open screen", "model" => "Ask model", _ => "Read data"
+                        "control" => "Event", "screen" => "Open screen", "model" => _agents.Any(a => o.Target == $"model:{a.Id}") ? "Run agent" : "Ask model", _ => "Read data"
                     }, o.Target)));
                 break;
             case Stage.Data:
@@ -416,11 +431,11 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         }
         if (!categories.SequenceEqual(Categories))
         {
-            var category = Category;
+            var previous = Category;
             _loading = true;
             Categories = categories;
             OnPropertyChanged(nameof(Categories));
-            Category = categories.Contains(category) ? category : AllCategories;
+            Category = categories.Contains(previous) ? previous : AllCategories;
             _loading = false;
         }
         var list = items.ToArray();
@@ -436,6 +451,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
         }
         foreach (var source in DataSources) yield return ($"{source.Name} ({source.Kind})", $"data:{source.Id}");
         foreach (var model in Models.Items) yield return ($"{model.Name} ({model.Kind})", $"model:{model.Id}");
+        foreach (var agent in _agents) yield return ($"{agent.Name} ({agent.Kind})", $"model:{agent.Id}");
     }
 
     /// <summary>Adds a palette item where it was dropped.</summary>
@@ -592,6 +608,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
                 case FunctionNode x: Store.Delete(x); break;
                 case NodeLink x: Store.Delete(x); break;
                 case DataSource x: Store.Delete(x); break;
+                case AiModel x when AgentService.IsAgent(x): new AgentService(_design).Remove(Project, x); break;
                 case AiModel x: Store.Delete(x); break;
             }
             _selection = null;
@@ -602,12 +619,14 @@ public sealed partial class WorkspaceViewModel : ObservableObject
     [RelayCommand]
     private void AddFunction() => Change(() => Select(_design.AddFunction(Project), Stage.Functions));
 
-    /// <summary>Adds the financial library and its screens.</summary>
+    public IReadOnlyList<Domain> Domains => DomainService.Domains;
+
+    /// <summary>Adds the ready-made screens of a field of work. The financial ones bring their library.</summary>
     [RelayCommand]
-    private void AddFinance() => Change(() =>
+    private void AddDomain(Domain domain) => Change(() =>
     {
-        Select(new FinanceService(_design).AddFrame(Project), Stage.Design);
-        Status = "The financial functions and screens are in the project. Change them as you like, then ask Claude Code to write the program.";
+        Select(new DomainService(_design).AddScreens(Project, domain.Name), Stage.Design);
+        Status = $"{domain.Name}: the screens and functions are in the project. Change them as you like, then ask Claude Code to write the program.";
     });
 
     [RelayCommand]
@@ -709,7 +728,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject
                 Long("Notes", source.Notes, v => source.Notes = v, source);
                 break;
             case AiModel model:
-                PropertiesTitle = $"model {model.Name}";
+                PropertiesTitle = $"{model.Kind} {model.Name}";
                 Long("What it is for", model.Notes, v => model.Notes = v, model);
                 break;
         }

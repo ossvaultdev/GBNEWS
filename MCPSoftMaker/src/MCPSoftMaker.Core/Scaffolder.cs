@@ -34,7 +34,7 @@ public static class Scaffolder
         return empty;
     }
 
-    private static Dictionary<string, string> Program(SoftProject p, bool tests) => p.Language switch
+    private static Dictionary<string, string> Program(SoftProject p, bool tests) => p.Type == ProjectType.Mobile ? MobileScaffolder.Files(p, tests) : p.Language switch
     {
         "csharp" => CSharp(p, tests),
         "python" => Python(p, tests),
@@ -45,7 +45,7 @@ public static class Scaffolder
     private static Dictionary<string, string> Common(SoftProject p, bool tests, bool ci, bool docker, string storage)
     {
         var (install, start, test) = Commands(p);
-        var server = p.Type != ProjectType.Gui;
+        var server = Catalog.IsServer(p.Type);
         var files = new Dictionary<string, string>
         {
             ["README.md"] = $"""
@@ -62,7 +62,7 @@ public static class Scaffolder
                 ```
                 {(install.Length > 0 ? install + "\n" : "")}{start}
                 ```
-                {(tests ? $"\n## Test\n\n```\n{test}\n```\n" : "")}
+                {(p.Type == ProjectType.Mobile ? $"\n## On a phone\n\n{MobileScaffolder.Phone(p)}\n" : "")}{(tests ? $"\n## Test\n\n```\n{test}\n```\n" : "")}
                 The design is described in `{DesignDocument.RelativePath}`, written by MCPSoftMaker.
 
                 """,
@@ -86,6 +86,18 @@ public static class Scaffolder
                 __pycache__/
                 .venv/
                 .pytest_cache/
+                .gradle/
+                /build/
+                /app/build/
+                .expo/
+                .buildozer/
+
+                # Phones
+                *.apk
+                *.aab
+                *.jks
+                *.keystore
+                local.properties
 
                 # Editors
                 .vs/
@@ -115,7 +127,8 @@ public static class Scaffolder
         if (p.Language == "csharp")
         {
             // Visual Studio offers to install these components when it opens the solution.
-            var workload = server ? "Microsoft.VisualStudio.Workload.NetWeb" : "Microsoft.VisualStudio.Workload.ManagedDesktop";
+            var workload = server || p.Framework == "pwa" ? "Microsoft.VisualStudio.Workload.NetWeb"
+                : p.Type == ProjectType.Mobile ? "Microsoft.VisualStudio.Workload.NetCrossPlat" : "Microsoft.VisualStudio.Workload.ManagedDesktop";
             files[".vsconfig"] = $$"""
                 {
                   "version": "1.0",
@@ -146,7 +159,7 @@ public static class Scaffolder
 
     private static string Owner(SoftProject p) => p.Author.Length > 0 ? p.Author : $"The {p.Name} authors";
 
-    private static (string Install, string Start, string Test) Commands(SoftProject p) => p.Language switch
+    private static (string Install, string Start, string Test) Commands(SoftProject p) => p.Type == ProjectType.Mobile ? MobileScaffolder.Commands(p) : p.Language switch
     {
         "csharp" => ("", $"dotnet run --project src/{p.Name}", "dotnet test"),
         "python" => ("python -m pip install -r requirements.txt", p.Framework == "fastapi"
@@ -193,7 +206,7 @@ public static class Scaffolder
                 $"  <Project Path=\"src/{p.Name}/{p.Name}.csproj\" />\n" +
                 (tests ? $"  <Project Path=\"tests/{p.Name}.Tests/{p.Name}.Tests.csproj\" />\n" : "") + "</Solution>\n",
             [root + $"{p.Name}.csproj"] = $"""
-                <Project Sdk="Microsoft.NET.Sdk{(p.Type == ProjectType.Gui ? "" : ".Web")}">
+                <Project Sdk="Microsoft.NET.Sdk{(Catalog.IsServer(p.Type) ? ".Web" : "")}">
 
                   <PropertyGroup>
                     <TargetFramework>{target}</TargetFramework>{extra.TrimEnd()}
@@ -783,9 +796,23 @@ public static class Scaffolder
 
     // -------------------------------------------------------------- Java
 
+    private static readonly HashSet<string> JavaWords =
+    [
+        "assert", "boolean", "extends", "final", "implements", "import", "instanceof", "native", "package", "strictfp", "super", "synchronized", "throws", "transient",
+        "abstract", "break", "byte", "case", "catch", "char", "class", "const", "continue", "default", "do", "double", "else", "enum", "false", "finally", "float", "for", "goto",
+        "if", "int", "interface", "long", "new", "null", "private", "protected", "public", "return", "short", "static", "switch", "this", "throw", "true", "try", "void", "volatile", "while"
+    ];
+
+    /// <summary>The package of the Java code, also used to identify a program on a phone.</summary>
+    internal static string JavaPackage(SoftProject p)
+    {
+        var name = p.Name.Replace('-', '_').ToLowerInvariant();
+        return "app." + (JavaWords.Contains(name) ? name + "_app" : name);
+    }
+
     private static Dictionary<string, string> Java(SoftProject p, bool tests)
     {
-        var package = "app." + p.Name.Replace("-", "_").ToLowerInvariant();
+        var package = JavaPackage(p);
         var folder = "src/main/java/" + package.Replace('.', '/') + "/";
         var artifact = p.Name.ToLowerInvariant();
         var spring = p.Framework != "swing";
@@ -975,7 +1002,7 @@ public static class Scaffolder
                       - uses: actions/setup-dotnet@v5
                         with:
                           dotnet-version: {Environment.Version.Major}.0.x
-                      - run: dotnet {(tests ? "test" : "build")}
+                      - run: {(p.Framework == "maui" ? tests ? $"dotnet test tests/{p.Name}.Tests" : $"dotnet workload install maui-android && dotnet build src/{p.Name}" : tests ? "dotnet test" : "dotnet build")}
                 """,
             "python" => $"""
                       - uses: actions/setup-python@v6
@@ -991,12 +1018,12 @@ public static class Scaffolder
                       - run: npm install
                       - run: npm run build{(tests ? "\n      - run: npm test" : "")}
                 """,
-            _ => """
+            _ => $"""
                       - uses: actions/setup-java@v5
                         with:
                           distribution: temurin
                           java-version: 21
-                      - run: mvn --batch-mode verify
+                      - run: {(p.Type == ProjectType.Mobile ? $"gradle --no-daemon {(tests ? "test" : "assembleDebug")}" : "mvn --batch-mode verify")}
                 """
         };
         return $"""

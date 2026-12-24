@@ -39,10 +39,12 @@ public class McpServerTests
         await Call("add_subagent", new() { ["project"] = "Shop", ["name"] = "tester", ["description"] = "Tests", ["instructions"] = "Test.", ["maxTurns"] = 5 });
         await Call("add_hook", new() { ["project"] = "Shop", ["eventName"] = "Stop", ["action"] = "echo done" });
         await Call("add_mcp_server", new() { ["project"] = "Shop", ["name"] = "stock", ["serverTools"] = "count(id:int): Counts" });
+        await Call("add_ready_screens", new() { ["project"] = "Shop", ["domain"] = "science" });
+        await Call("create_agent", new() { ["project"] = "Shop", ["name"] = "helper", ["instructions"] = "Help.", ["recursive"] = true, ["provider"] = "Ollama" });
         var design = await Call("get_design", new() { ["project"] = "Shop" });
         Assert.Contains("1. Event: HomeWorkspace.Save: Click -> then step 2", design);
         Assert.Contains("2. Write data: Data: Customers -> then step 3", design);
-        foreach (var expected in new[] { "Market.HistoryAsync", "Skill review", "Sub-agent tester", "MCP server stock" }) Assert.Contains(expected, design);
+        foreach (var expected in new[] { "Market.HistoryAsync", "Skill review", "Sub-agent tester", "MCP server stock", "LabScreen (Workspace", "Keep the unit", "Helper (Recursive AI agent)", "/api/agents/Helper/run" }) Assert.Contains(expected, design);
 
         var project = workspace.Store.Projects().Single();
         workspace.Store.Add(new ClaudeRequest { ProjectId = project.Id, Prompt = "Write the program" });

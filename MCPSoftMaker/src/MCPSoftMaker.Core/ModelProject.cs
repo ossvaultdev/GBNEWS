@@ -15,11 +15,15 @@ public static class ModelProject
     private static readonly HashSet<string> Reserved = new(StringComparer.OrdinalIgnoreCase)
     {
         "TextGenerator", "TextGeneratorTrainer", "TextGeneratorOptions", "TextGeneratorProgress", "TrainedTextGenerator",
-        "TextClassifier", "TrainedTextClassifier", "TextPrediction", "LabeledText", "OllamaChat", "Models", "Api", "Finance", "System", "Microsoft"
+        "TextClassifier", "TrainedTextClassifier", "TextPrediction", "LabeledText", "OllamaChat", "Models", "Api", "Finance", "Agents",
+        "Agent", "AgentArguments", "AgentCall", "AgentCallResult", "AgentOptions", "AgentParameter", "AgentResult", "AgentStep", "AgentTool", "AgentTurn",
+        "ClaudeAgentModel", "OllamaAgentModel", "Program", "Task", "Lazy", "Action", "Func", "System", "Microsoft"
     };
 
     private static string Library(SoftProject p) => $"src/{p.Name}.Models/";
     private static string Server(SoftProject p) => $"src/{p.Name}.Api/";
+    private static string Agents(SoftProject p) => $"src/{p.Name}.Agents/";
+    private static string AgentsNamespace(SoftProject p) => Names.Identifier(p.Name) + ".Agents";
     private static string Namespace(SoftProject p) => Names.Identifier(p.Name) + ".Models";
 
     public static bool HasServer(SoftProject project) => File.Exists(Path.Combine(project.Folder, Server(project), "Program.cs"));
@@ -40,7 +44,9 @@ public static class ModelProject
     }
 
     /// <summary>How to call a model from the program.</summary>
-    public static string Usage(SoftProject project, AiModel model) => $"{Namespace(project)}.{model.Name}." + model.Kind switch
+    public static string Usage(SoftProject project, AiModel model) => AgentService.IsAgent(model)
+        ? $"await {AgentsNamespace(project)}.{model.Name}.Create(progress, approve).RunAsync(\"task\", cancellationToken)"
+        : $"{Namespace(project)}.{model.Name}." + model.Kind switch
     {
         ModelService.Generation => "Generate(\"Once upon a time\", length: 200)",
         ModelService.Classification => "Predict(\"text to sort\").Label",
@@ -96,9 +102,11 @@ public static class ModelProject
     }
 
     /// <summary>Program.cs and appsettings.json are written once: they belong to the user.</summary>
-    public static string WriteServer(SoftProject project, IReadOnlyList<AiModel> models)
+    public static string WriteServer(SoftProject project, IReadOnlyList<AiModel> all)
     {
         WriteLibrary(project);
+        var models = all.Where(m => !AgentService.IsAgent(m)).ToArray();
+        var agents = all.Where(AgentService.IsAgent).ToArray();
         var (folder, name) = (Server(project), Names.Identifier(project.Name));
         if (Directory.Exists(Path.Combine(project.Folder, folder)) && !HasServer(project))
         {
@@ -166,6 +174,10 @@ public static class ModelProject
             Write(project, folder + "FinanceEndpoints.cs", FinanceRoutes(name));
         }
 
+        if (agents.Length > 0) AddReference(Path.Combine(project.Folder, folder, $"{project.Name}.Api.csproj"), $"{project.Name}.Agents");
+        if (agents.Length > 0) Write(project, folder + "AgentEndpoints.cs", AgentRoutes(project, agents));
+        else File.Delete(Path.Combine(project.Folder, folder, "AgentEndpoints.cs"));
+
         var routes = string.Concat(models.Select(m => m.Kind switch
         {
             ModelService.Generation => $$"""
@@ -216,7 +228,7 @@ public static class ModelProject
 
                 public static void MapModels(this WebApplication app)
                 {
-                    app.MapGet("/api/models", () => List);{{(finance ? "\n        app.MapFinance();" : "")}}
+                    app.MapGet("/api/models", () => List);{{(finance ? "\n        app.MapFinance();" : "")}}{{(agents.Length > 0 ? "\n        app.MapAgents();" : "")}}
             {{routes.TrimEnd()}}
                 }
             }
@@ -230,7 +242,8 @@ public static class ModelProject
                 ModelService.Generation => "{ \"prompt\": \"Once upon a time\", \"length\": 200 }\n",
                 ModelService.Classification => "{ \"text\": \"text to sort\" }\n",
                 _ => "{ \"question\": \"Hello\" }\n"
-            })) + (finance ? "\n###\nGET {{server}}/api/market/AAPL/forecast?model=Average&steps=5\n\n###\nGET {{server}}/api/market/AAPL/news\n\n###\nGET {{server}}/api/macro/UNRATE\n" : ""));
+            })) + (finance ? "\n###\nGET {{server}}/api/market/AAPL/forecast?model=Average&steps=5\n\n###\nGET {{server}}/api/market/AAPL/news\n\n###\nGET {{server}}/api/macro/UNRATE\n" : "") +
+            string.Concat(agents.Select(a => $"\n###\nPOST {{{{server}}}}{AgentRoute(a)}\nContent-Type: application/json\n\n{{ \"task\": \"What can you do?\" }}\n")));
         AddToSolution(project, $"{folder}{project.Name}.Api.csproj");
         return Path.GetFullPath(Path.Combine(project.Folder, folder));
     }
@@ -292,8 +305,236 @@ public static class ModelProject
             """);
         foreach (var (path, content) in files) Write(project, folder + path, Replaced + content);
         AddToSolution(project, folder + file);
-        AddReference(Program(project), $"{project.Name}.Finance");
+        // A phone cannot run this library: it asks the REST server.
+        if (project.Type != ProjectType.Mobile) AddReference(Program(project), $"{project.Name}.Finance");
     }
+
+    // ------------------------------------------------------------ Agents
+
+    public static string AgentRoute(AiModel agent) => $"/api/agents/{agent.Name}/run";
+
+    /// <summary>Writes the library of the agents and one of them. The file of its own tools belongs to the user: only missing tools are added to it.</summary>
+    public static void WriteAgent(SoftProject project, AgentDefinition d)
+    {
+        if (!Directory.Exists(project.Folder)) throw new InvalidOperationException($"The folder {project.Folder} no longer exists.");
+        var (folder, space) = (Agents(project), AgentsNamespace(project));
+        WriteOnce(project, $"{folder}{project.Name}.Agents.csproj", $"""
+            <Project Sdk="Microsoft.NET.Sdk">
+
+              <PropertyGroup>
+                <TargetFramework>{Dotnet}</TargetFramework>
+                <RootNamespace>{space}</RootNamespace>
+                <Nullable>enable</Nullable>
+                <ImplicitUsings>enable</ImplicitUsings>
+              </PropertyGroup>
+
+              <ItemGroup>
+                <PackageReference Include="Anthropic" Version="13.25.0" />
+              </ItemGroup>
+
+            </Project>
+
+            """);
+        foreach (var source in new[] { "Agent.cs", "OllamaAgentModel.cs", "ClaudeAgentModel.cs" })
+        {
+            using var reader = new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream(source)!);
+            Write(project, folder + source, Replaced + reader.ReadToEnd().Replace("MCPSoftMaker.Core.Portable", space).Replace("LMMarketPulse", space));
+        }
+
+        var own = AgentService.ParseTools(d);
+        var tools = new List<string> { "AgentTools.CurrentTime" };
+        if (d.ReadFiles) tools.Add($".. AgentTools.ReadFiles({Literal(d.Folder)})");
+        if (d.WriteFiles) tools.Add($"AgentTools.WriteFile({Literal(d.Folder)})");
+        tools.AddRange(own.Select(t =>
+            $"new({Literal(t.Name)}, {Literal(t.Description)}, [{string.Join(", ", t.Parameters.Select(p => $"new(\"{p.Name}\", \"{(p.Type == "double" ? "number" : p.Type)}\"{(p.Optional ? ", true" : "")})"))}],\n" +
+            $"            (arguments, token) => {d.Name}Tools.{t.MethodName}({string.Concat(t.Parameters.Select(p => $"arguments.{Reader(p)}(\"{p.Name}\"), "))}token){(t.NeedsApproval ? ", NeedsApproval: true" : "")})"));
+        var model = d.Provider == AgentService.Claude
+            ? $"new ClaudeAgentModel({Literal(d.Model)}, {d.AnswerTokens}, {Literal(d.Effort)})"
+            : $"new OllamaAgentModel({Literal(d.Model)}, {d.AnswerTokens})";
+        Write(project, $"{folder}{d.Name}.cs", $$"""
+            {{Replaced.TrimEnd()}}
+            namespace {{space}};
+
+            /// <summary>{{(d.Recursive ? "A recursive AI agent: it can give parts of its work to other agents." : "A simple AI agent.")}}</summary>
+            public static class {{d.Name}}
+            {
+                private static readonly Lazy<IAgentModel> Model = new(() => {{model}});
+
+                public static AgentOptions Options { get; } = new()
+                {
+                    Instructions = {{Literal(d.Instructions)}},
+                    MaxTurns = {{d.MaxTurns}}, MaxDepth = {{(d.Recursive ? d.MaxDepth : 0)}}, MaxAgents = {{(d.Recursive ? d.MaxAgents : 1)}}, MaxTokens = {{d.TotalTokens}},
+                    TimeLimit = TimeSpan.FromMinutes({{d.Minutes}}), MaxParallel = {{d.Parallel}}
+                };
+
+                public static IReadOnlyList<AgentTool> Tools { get; } =
+                [
+                    {{string.Join(",\n        ", tools)}}
+                ];
+
+                /// <param name="progress">Receives each step, possibly from several threads.</param>
+                /// <param name="approve">Asks the person before a sensitive tool runs. Without it, these tools are refused.</param>
+                public static Agent Create(Action<AgentStep>? progress = null, Func<AgentCall, CancellationToken, Task<bool>>? approve = null) =>
+                    new(Model.Value, Options, Tools) { Progress = progress, Approve = approve };
+            }
+
+            """);
+
+        if (own.Count > 0)
+        {
+            var path = $"{folder}{d.Name}Tools.cs";
+            WriteOnce(project, path, $"namespace {space};\n\n/// <summary>The own tools of {d.Name}. This file is yours: MCPSoftMaker only adds the missing tools to it.</summary>\npublic static class {d.Name}Tools\n{{\n}}\n");
+            var text = File.ReadAllText(Path.Combine(project.Folder, path)).ReplaceLineEndings("\n");
+            foreach (var tool in own.Where(t => !text.Contains($" {t.MethodName}(", StringComparison.Ordinal)))
+            {
+                var end = text.LastIndexOf('}');
+                if (end < 0) throw new InvalidOperationException($"{path} is not complete: correct it first.");
+                text = text.Insert(end, $$"""
+
+                        /// <summary>{{System.Security.SecurityElement.Escape(tool.Description)}}</summary>
+                        public static Task<string> {{tool.MethodName}}({{string.Concat(tool.Parameters.Select(p => $"{p.Type}{(p.Optional ? "?" : "")} @{p.Name}, "))}}CancellationToken cancellationToken)
+                        {
+                            // To do: write the work of this tool. Check the values: they come from a model.
+                            throw new NotImplementedException("{{tool.Name}} is not written yet.");
+                        }
+
+                    """.ReplaceLineEndings("\n"));
+            }
+            Write(project, path, text);
+        }
+        AddToSolution(project, $"{folder}{project.Name}.Agents.csproj");
+        if (project.Type != ProjectType.Mobile) AddReference(Program(project), $"{project.Name}.Agents");
+
+        static string Reader(McpParameter p) => p.Type switch { "int" => "Integer", "double" => "Number", "bool" => "Flag", _ => "Text" } + (p.Optional ? "OrNull" : "");
+    }
+
+    public static void DeleteAgent(SoftProject project, string name) => File.Delete(Path.Combine(project.Folder, Agents(project), name + ".cs"));
+
+    /// <summary>Writes the program that runs the agents in a terminal.</summary>
+    public static void WriteAgentProgram(SoftProject project, IReadOnlyList<AiModel> agents)
+    {
+        var name = $"{project.Name}.AgentApp";
+        var folder = $"src/{name}/";
+        WriteOnce(project, $"{folder}{name}.csproj", $"""
+            <Project Sdk="Microsoft.NET.Sdk">
+
+              <PropertyGroup>
+                <OutputType>Exe</OutputType>
+                <TargetFramework>{Dotnet}</TargetFramework>
+                <RootNamespace>{Names.Identifier(project.Name)}.AgentApp</RootNamespace>
+                <Nullable>enable</Nullable>
+                <ImplicitUsings>enable</ImplicitUsings>
+              </PropertyGroup>
+
+              <ItemGroup>
+                <ProjectReference Include="../{project.Name}.Agents/{project.Name}.Agents.csproj" />
+              </ItemGroup>
+
+            </Project>
+
+            """);
+        Write(project, folder + "Program.cs", $$"""
+            {{Replaced.TrimEnd()}}
+            using System.Text;
+            using {{AgentsNamespace(project)}};
+
+            var agents = new Dictionary<string, Func<Action<AgentStep>, Func<AgentCall, CancellationToken, Task<bool>>, Agent>>(StringComparer.OrdinalIgnoreCase)
+            {
+                {{string.Join(",\n    ", agents.Select(a => $"[\"{a.Name}\"] = {a.Name}.Create"))}}
+            };
+            Console.OutputEncoding = Encoding.UTF8;
+            if (args.Length == 0 || !agents.TryGetValue(args[0], out var create))
+            {
+                Console.Error.WriteLine($"Usage: dotnet run --project src/{{name}} -- <agent> [task]\nAgents: {string.Join(", ", agents.Keys)}");
+                return 2;
+            }
+
+            using var stop = new CancellationTokenSource();
+            Console.CancelKeyPress += (_, e) =>
+            {
+                e.Cancel = true;
+                stop.Cancel();
+            };
+            var screen = new Lock();
+            var agent = create(Show, Ask);
+            if (args.Length > 1) return await RunAsync(string.Join(' ', args.Skip(1)));
+
+            Console.WriteLine("Write a task, or nothing to leave.");
+            while (Console.ReadLine() is { } task && !string.IsNullOrWhiteSpace(task) && !stop.IsCancellationRequested) await RunAsync(task);
+            return 0;
+
+            async Task<int> RunAsync(string task)
+            {
+                try
+                {
+                    var result = await agent.RunAsync(task, stop.Token);
+                    Console.WriteLine(result.Answer);
+                    Console.Error.WriteLine($"[{(result.Finished ? "Finished" : $"Not finished: {result.Reason}")} {result.Agents} agents, {result.Turns} turns, {result.Tokens} tokens]");
+                    return result.Finished ? 0 : 1;
+                }
+                catch (InvalidOperationException exception)
+                {
+                    Console.Error.WriteLine(exception.Message);
+                    return 1;
+                }
+                catch (OperationCanceledException)
+                {
+                    Console.Error.WriteLine("Stopped.");
+                    return 1;
+                }
+            }
+
+            void Show(AgentStep step)
+            {
+                if (step.Kind is "task" or "answer" && step.Depth == 0) return;
+                var text = step.Text.ReplaceLineEndings(" ");
+                lock (screen) Console.Error.WriteLine($"{new string(' ', step.Depth * 2)}[{step.Agent}] {step.Kind}: {(text.Length > 200 ? text[..200] + "..." : text)}");
+            }
+
+            Task<bool> Ask(AgentCall call, CancellationToken token)
+            {
+                lock (screen) Console.Error.Write($"Allow {call.Tool} {string.Join(", ", call.Arguments.Select(a => $"{a.Key}={a.Value}"))}? (y/n) ");
+                return Task.FromResult(Console.ReadLine()?.Trim().StartsWith("y", StringComparison.OrdinalIgnoreCase) == true);
+            }
+
+            """);
+        AddToSolution(project, $"{folder}{name}.csproj");
+    }
+
+    private static string AgentRoutes(SoftProject project, IReadOnlyList<AiModel> agents) => $$"""
+        {{Replaced.TrimEnd()}}
+        using {{AgentsNamespace(project)}};
+
+        namespace {{Names.Identifier(project.Name)}}.Api;
+
+        public sealed record AgentRequest(string? Task);
+
+        public static class AgentEndpoints
+        {
+            private const int MaximumText = 20_000;
+
+            /// <summary>Nobody can approve an action here: the tools that need an approval are refused.</summary>
+            public static void MapAgents(this WebApplication app)
+            {
+        {{string.Join("\n", agents.Select(a => $"        app.MapPost(\"{AgentRoute(a)}\", (AgentRequest request, CancellationToken token) => RunAsync({a.Name}.Create(), request, token));"))}}
+            }
+
+            private static async Task<IResult> RunAsync(Agent agent, AgentRequest request, CancellationToken token)
+            {
+                if (string.IsNullOrWhiteSpace(request.Task) || request.Task.Length > MaximumText)
+                    return Results.BadRequest(new { error = $"Send a task of {MaximumText} characters at most." });
+                try
+                {
+                    return Results.Ok(await agent.RunAsync(request.Task, token));
+                }
+                catch (InvalidOperationException exception)
+                {
+                    return Results.Problem(exception.Message, statusCode: StatusCodes.Status502BadGateway);
+                }
+            }
+        }
+
+        """;
 
     /// <summary>Writes a new MCP server, in C# whatever the language of the program. Its files belong to the user.</summary>
     /// <returns>Its folder in the project.</returns>

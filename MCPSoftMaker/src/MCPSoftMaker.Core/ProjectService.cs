@@ -23,8 +23,11 @@ public sealed record NewProjectOptions
     public bool ApiServer { get; init; }
     /// <summary>Adds the financial functions of LM Market Pulse, with their screens.</summary>
     public bool Finance { get; init; }
+    /// <summary>Ready-made screens to draw: names from <see cref="DomainService.Domains"/>.</summary>
+    public IReadOnlyList<string> Domains { get; init; } = [];
     /// <summary>The skills, sub-agents, hooks and MCP servers that Claude Code will find in the project.</summary>
     public IReadOnlyList<ClaudeToolOptions> ClaudeTools { get; init; } = [];
+    public IReadOnlyList<AgentDefinition> Agents { get; init; } = [];
     public EditorInfo? Editor { get; init; }
     public bool InstallExtensions { get; init; } = true;
 }
@@ -46,6 +49,8 @@ public sealed class ProjectService(DesignService design)
             throw new InvalidOperationException($"{framework.Name} cannot create this type of project in this language.");
         }
         foreach (var tool in options.ClaudeTools) ClaudeTools.Check(tool);
+        foreach (var agent in options.Agents) AgentService.Check(agent);
+        foreach (var domain in options.Domains) DomainService.Find(domain);
         var navigation = options.Navigation ?? Catalog.NavigationFor(options.Type)[0];
         if (!Catalog.NavigationFor(options.Type).Contains(navigation))
         {
@@ -106,7 +111,9 @@ public sealed class ProjectService(DesignService design)
         {
             design.AddDataSource(project, options.Storage, "MainData");
         }
+        foreach (var domain in options.Domains) new DomainService(design).AddScreens(project, domain);
         if (options.Finance || project.Framework == FinanceService.Application) new FinanceService(design).AddFrame(project);
+        foreach (var agent in options.Agents) new AgentService(design).Add(project, agent);
         if (options.ApiServer) new ModelService(design).CreateServer(project);
         foreach (var tool in options.ClaudeTools)
         {
@@ -204,6 +211,8 @@ public sealed class ProjectService(DesignService design)
             NavigationMode.Mdi => [("MDI container", "MainWindow"), ("MDI child", "Document")],
             NavigationMode.Workspace => [("Window", "MainWindow"), ("Workspace", "HomeWorkspace")],
             NavigationMode.Pages => [("Page", "Home")],
+            NavigationMode.Stack => [("Screen", "HomeScreen")],
+            NavigationMode.BottomTabs => [("Tab", "HomeTab"), ("Tab", "SettingsTab")],
             _ => [("Resource", "Status")]
         };
         var added = screens.Select(x => design.AddScreen(project, x.Kind, x.Name)).ToArray();

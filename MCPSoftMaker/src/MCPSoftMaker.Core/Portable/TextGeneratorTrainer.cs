@@ -14,7 +14,7 @@ public sealed record TextGeneratorOptions(int Width = 64, int Layers = 2, int Co
 
 /// <param name="Done">From 0 to 1.</param>
 /// <param name="Loss">Error on text that the model has not learned from: lower is better.</param>
-public sealed record TextGeneratorProgress(int Step, double Done, double Loss);
+public sealed record TextGeneratorProgress(int Step, double Done, double Loss, double Best);
 
 /// <param name="Accuracy">Share of the next characters guessed right, on text that the model has not learned from.</param>
 /// <param name="Baseline">The same share when always answering the most frequent character.</param>
@@ -26,7 +26,10 @@ public static class TextGeneratorTrainer
     public const int MinimumLength = 2000;
     private const int MaximumLetters = 256;
 
-    /// <summary>Cancelling stops the training and keeps the best model found so far.</summary>
+    /// <summary>
+    /// Cancelling stops the training and keeps the best model found so far. It also stops by itself when the error on
+    /// text kept aside stays clearly above the best one: the text is then too short for more learning.
+    /// </summary>
     public static TrainedTextGenerator Train(
         string text, TextGeneratorOptions? options = null, IProgress<TextGeneratorProgress>? progress = null, CancellationToken cancellationToken = default)
     {
@@ -61,10 +64,10 @@ public static class TextGeneratorTrainer
         var (best, bestWeights) = (Measure().Loss, weights.ToArray());
         var clock = Stopwatch.StartNew();
         var nextMeasure = TimeSpan.FromSeconds(2);
-        var step = 0;
+        var (step, worse) = (0, 0);
         double done;
-        progress?.Report(new TextGeneratorProgress(0, 0, best));
-        while ((done = Done()) < 1 && !cancellationToken.IsCancellationRequested)
+        progress?.Report(new TextGeneratorProgress(0, 0, best, best));
+        while ((done = Done()) < 1 && worse < 8 && !cancellationToken.IsCancellationRequested)
         {
             step++;
             var starts = Enumerable.Range(0, options.Batch).Select(_ => random.Next(learned.Length - options.Context)).ToArray();
@@ -98,7 +101,9 @@ public static class TextGeneratorTrainer
                 best = loss;
                 weights.CopyTo(bestWeights, 0);
             }
-            progress?.Report(new TextGeneratorProgress(step, Done(), loss));
+            // The model now learns the text by heart: going on would only waste time.
+            worse = loss > best * 1.1 ? worse + 1 : 0;
+            progress?.Report(new TextGeneratorProgress(step, Done(), loss, best));
             nextMeasure = clock.Elapsed + TimeSpan.FromSeconds(2);
         }
 

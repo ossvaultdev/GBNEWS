@@ -328,6 +328,91 @@ public class InterfaceTests
     });
 
     [Fact]
+    public Task Agents_are_made_before_and_after_the_creation() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var form = new NewProjectViewModel(workspace.Projects, Path.Combine(workspace.Folder, "projects"), [], (_, _) => Task.CompletedTask) { Name = "Sample" };
+        form.SelectedFramework = form.Frameworks.First(f => f.Id == "avalonia");
+        form.Agents.Example = form.Agents.Examples[1];
+        form.Agents.AddCommand.Execute(null);
+        form.Agents.AddCommand.Execute(null);
+        Assert.Single(form.Agents.Items);
+        await form.CreateCommand.ExecuteAsync(null);
+        Assert.Equal("", form.Error);
+
+        var (window, model) = Open(workspace);
+        model.SelectedProject = model.Projects.Single();
+        var page = (WorkspaceViewModel)model.Page!;
+        page.Stage = Stage.Agents;
+        Settle();
+        var agents = page.Agents;
+        agents.Selected = agents.Items.Single();
+        Settle();
+        Assert.Equal("Assistant", agents.Name);
+        agents.Example = agents.Examples[2];
+        Settle();
+        agents.Provider = AgentService.Ollama;
+        Settle();
+        Assert.Equal(AgentService.OllamaModels[0], agents.Model);
+        agents.MaxTurns = "many";
+        agents.AddCommand.Execute(null);
+        Assert.NotEqual("", agents.Error);
+        agents.MaxTurns = "12";
+        agents.AddCommand.Execute(null);
+        Settle();
+        Assert.Equal("", agents.Error);
+        Assert.Equal(["Assistant", "Researcher"], agents.Items.Select(i => i.Name).Order());
+        Assert.Equal(12, agents.Items.Single(i => i.Name == "Researcher").MaxTurns);
+        Assert.Equal(Stage.Agents, page.Stage);
+        Assert.Empty(page.Models.Items);
+        page.ToggleLockCommand.Execute(null);
+        agents.AddCommand.Execute(null);
+        Assert.NotEqual("", agents.Error);
+        window.Close();
+    });
+
+    [Fact]
+    public Task A_mobile_application_uses_the_plugs_of_its_field() => RunAsync(async () =>
+    {
+        using var workspace = new TemporaryWorkspace();
+        var form = new NewProjectViewModel(workspace.Projects, Path.Combine(workspace.Folder, "projects"), [], (_, _) => Task.CompletedTask) { Name = "Sample" };
+        form.SelectedType = form.Types.Single(t => t.Value == ProjectType.Mobile);
+        Assert.False(form.IsServer);
+        Assert.Equal("avalonia-mobile", form.SelectedFramework?.Id);
+        form.SelectedNavigation = form.Navigations.Single(n => n.Value == NavigationMode.BottomTabs);
+        form.Domains.Single(d => d.Domain.Name == DomainService.Game).IsChosen = true;
+        await form.CreateCommand.ExecuteAsync(null);
+        Assert.Equal("", form.Error);
+
+        var (window, model) = Open(workspace);
+        model.SelectedProject = model.Projects.Single();
+        var page = (WorkspaceViewModel)model.Page!;
+        page.Stage = Stage.Design;
+        page.Category = "Mobile";
+        Settle();
+        Assert.All(page.Palette, p => Assert.Equal("Mobile", Catalog.Control(p.Kind).Category));
+        page.Select(workspace.Store.Screens(page.Project.Id).Single(s => s.Name == "PlayScreen"), Stage.Design);
+        page.Add(page.Palette.Single(p => p.Kind == "VirtualJoystick" || p.Kind == "CameraView"));
+        Settle();
+        Assert.Contains(page.CurrentControls, c => c.Kind == "CameraView");
+        page.AddDomainCommand.Execute(DomainService.Find(DomainService.Science));
+        Settle();
+        Assert.Contains(workspace.Store.Screens(page.Project.Id), s => s is { Name: "LabScreen", Width: 390 });
+
+        page.Stage = Stage.Functions;
+        page.Category = "Games";
+        Settle();
+        Assert.Equal(Catalog.Nodes.Count(n => n.Category == "Games"), page.Palette.Count);
+        page.Category = "Objects of the project";
+        Settle();
+        Assert.Contains(page.Palette, p => p.Title.StartsWith("PlayScreen", StringComparison.Ordinal));
+        page.Stage = Stage.Data;
+        Settle();
+        Assert.NotEmpty(page.Palette);
+        window.Close();
+    });
+
+    [Fact]
     public Task A_classifier_is_created_with_the_wizard() => RunAsync(async () =>
     {
         using var workspace = new TemporaryWorkspace();

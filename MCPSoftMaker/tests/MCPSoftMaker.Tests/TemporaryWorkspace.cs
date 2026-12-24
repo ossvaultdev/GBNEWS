@@ -42,6 +42,18 @@ public sealed class TemporaryWorkspace : IDisposable
         {
             File.SetAttributes(file, FileAttributes.Normal);
         }
-        Directory.Delete(Folder, true);
+        // Windows holds the file of a program for a moment after its end.
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                Directory.Delete(Folder, true);
+                return;
+            }
+            catch (Exception exception) when (attempt < 20 && exception is IOException or UnauthorizedAccessException)
+            {
+                Thread.Sleep(500);
+            }
+        }
     }
 }

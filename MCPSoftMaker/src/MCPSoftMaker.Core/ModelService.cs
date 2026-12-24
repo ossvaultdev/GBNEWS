@@ -137,7 +137,7 @@ public sealed class ModelService(DesignService design)
         string text, ModelSize size, TimeSpan duration, IProgress<(double Done, string Text)>? progress, CancellationToken token)
     {
         var trained = TextGeneratorTrainer.Train(text, size.Options with { Duration = duration },
-            progress is null ? null : new Relay<TextGeneratorProgress>(p => progress.Report((p.Done, Invariant($"Step {p.Step}: error {p.Loss:0.000}")))), token);
+            progress is null ? null : new Relay<TextGeneratorProgress>(p => progress.Report((p.Done, Invariant($"Step {p.Step}: error {p.Loss:0.000}, best {p.Best:0.000}")))), token);
         using var file = new MemoryStream();
         trained.Model.Save(file);
         return new TrainedModel(Generation, file.ToArray(),

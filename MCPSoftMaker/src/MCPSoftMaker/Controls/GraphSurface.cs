@@ -153,8 +153,8 @@ public sealed class GraphSurface : Surface
 
     private static Point OnCurve(Point from, Point to, double t)
     {
-        var bend = new Vector(Math.Max(30, Math.Abs(to.X - from.X) / 2), 0);
-        var (a, b, u) = (from + bend, to - bend, 1 - t);
+        var (a, b) = Bends(from, to);
+        var u = 1 - t;
         return new Point(
             u * u * u * from.X + 3 * u * u * t * a.X + 3 * u * t * t * b.X + t * t * t * to.X,
             u * u * u * from.Y + 3 * u * u * t * a.Y + 3 * u * t * t * b.Y + t * t * t * to.Y);
