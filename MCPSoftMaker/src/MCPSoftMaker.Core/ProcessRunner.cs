@@ -1,0 +1,114 @@
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Text;
+
+namespace MCPSoftMaker.Core;
+
+public sealed record ProcessResult(int ExitCode, string Output, string Error)
+{
+    public bool Success => ExitCode == 0;
+    public string Message => string.Join(Environment.NewLine,
+        new[] { Error.Trim(), Output.Trim() }.Where(x => x.Length > 0));
+}
+
+public static class ProcessRunner
+{
+    /// <summary>Runs a program without a shell, so an argument is never interpreted as a command.</summary>
+    public static async Task<ProcessResult> RunAsync(
+        string program,
+        IEnumerable<string> arguments,
+        string? folder = null,
+        TimeSpan? timeout = null,
+        string? input = null,
+        Action<string>? onOutput = null,
+        Action<IDictionary<string, string?>>? environment = null,
+        CancellationToken cancellationToken = default)
+    {
+        var start = new ProcessStartInfo(program)
+        {
+            WorkingDirectory = folder ?? "",
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            RedirectStandardInput = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            StandardInputEncoding = new UTF8Encoding(false),
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8
+        };
+        foreach (var argument in arguments)
+        {
+            start.ArgumentList.Add(argument);
+        }
+        environment?.Invoke(start.Environment);
+
+        using var process = new Process { StartInfo = start };
+        try
+        {
+            process.Start();
+        }
+        catch (Win32Exception exception)
+        {
+            return new ProcessResult(-1, "", $"Unable to start {program}: {exception.Message}");
+        }
+
+        using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        if (timeout.HasValue)
+        {
+            limit.CancelAfter(timeout.Value);
+        }
+
+        var output = new StringBuilder();
+        try
+        {
+            // The output is read while the input is written: a full pipe would block both sides.
+            var reading = ReadOutputAsync();
+            var errors = process.StandardError.ReadToEndAsync(limit.Token);
+            try
+            {
+                if (input is not null)
+                {
+                    await process.StandardInput.WriteAsync(input.AsMemory(), limit.Token);
+                }
+                process.StandardInput.Close();
+            }
+            catch (IOException)
+            {
+                // The program ended without reading its input; its exit code tells why.
+            }
+
+            await reading;
+            var error = await errors;
+            await process.WaitForExitAsync(limit.Token);
+            return new ProcessResult(process.ExitCode, output.ToString(), error);
+        }
+        catch (OperationCanceledException)
+        {
+            try
+            {
+                process.Kill(entireProcessTree: true);
+            }
+            catch (Exception exception) when (exception is InvalidOperationException or Win32Exception)
+            {
+                // It has just ended.
+            }
+            cancellationToken.ThrowIfCancellationRequested();
+            return new ProcessResult(-1, output.ToString(), $"{Path.GetFileName(program)} did not answer in time.");
+        }
+
+        async Task ReadOutputAsync()
+        {
+            while (await process.StandardOutput.ReadLineAsync(limit.Token) is { } line)
+            {
+                output.AppendLine(line);
+                onOutput?.Invoke(line);
+            }
+        }
+    }
+
+    public static string? FindOnPath(params string[] names) =>
+        (Environment.GetEnvironmentVariable("PATH") ?? "")
+            .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .SelectMany(folder => names.Select(name => Path.Combine(folder.Trim('"'), name)))
+            .FirstOrDefault(File.Exists);
+}

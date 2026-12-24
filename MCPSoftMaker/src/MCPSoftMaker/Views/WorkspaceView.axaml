@@ -1,0 +1,175 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MCPSoftMaker.ViewModels"
+             xmlns:c="using:MCPSoftMaker.Controls"
+             xmlns:core="using:MCPSoftMaker.Core"
+             x:Class="MCPSoftMaker.Views.WorkspaceView"
+             x:DataType="vm:WorkspaceViewModel">
+  <Panel>
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+      <Border Background="#302C2C" Padding="14,10">
+        <Grid ColumnDefinitions="*,Auto">
+          <ListBox x:Name="Stages" Classes="stages" Background="Transparent" SelectedIndex="{Binding StageIndex}" AutomationProperties.Name="Stages">
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBoxItem>DESIGN</ListBoxItem>
+            <ListBoxItem>LINKS</ListBoxItem>
+            <ListBoxItem>FUNCTIONS</ListBoxItem>
+            <ListBoxItem>DATA</ListBoxItem>
+            <ListBoxItem>CLAUDE CODE</ListBoxItem>
+          </ListBox>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Button Content="OPEN EDITOR" Background="#9EA3A1" Command="{Binding OpenEditorCommand}" />
+            <Button Content="FOLDER" Background="#9EA3A1" Command="{Binding OpenFolderCommand}" />
+            <Button Content="SYNCHRONIZE" Background="#9EA3A1" Command="{Binding SynchronizeCommand}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Border Grid.Row="1" Background="#E5E6E5" BorderBrush="#D0D2D1" BorderThickness="0,0,0,1" Padding="14,6">
+        <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto" ColumnSpacing="10">
+          <Border Background="#8C2525" CornerRadius="2" Padding="8,4" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Number}" Foreground="White" FontWeight="Bold" />
+          </Border>
+          <TextBlock Grid.Column="1" Text="{Binding Project.GroupName}" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="2" Text="{Binding Project.Name}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="3" Text="{Binding Summary}" Classes="hint" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6">
+            <TextBlock Text="PLUG LIST" VerticalAlignment="Center" FontWeight="SemiBold" />
+            <ComboBox Width="190" ItemsSource="{Binding Plugs}" SelectedItem="{Binding SelectedPlug}" PlaceholderText="Choose a plug" AutomationProperties.Name="Plug list">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:PlugEntry"><TextBlock Text="{Binding Text}" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+          <Button Grid.Column="5" Content="{Binding LockText}" Command="{Binding ToggleLockCommand}" />
+        </Grid>
+      </Border>
+      <Grid Grid.Row="2" ColumnDefinitions="220,4,Auto,*,220">
+        <Border Background="White" BorderBrush="#D0D2D1" BorderThickness="0,0,1,0">
+          <Grid RowDefinitions="Auto,*">
+            <TextBlock Classes="section" Text="PROJECT" Margin="12,10,12,4" />
+            <TreeView Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemsSource="{Binding Tree}" SelectedItem="{Binding SelectedTreeItem}" AutomationProperties.Name="Project tree">
+              <TreeView.Styles>
+                <Style Selector="TreeViewItem" x:DataType="vm:TreeItem">
+                  <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+                  <Setter Property="MinHeight" Value="24" />
+                </Style>
+              </TreeView.Styles>
+              <TreeView.ItemTemplate>
+                <TreeDataTemplate x:DataType="vm:TreeItem" ItemsSource="{Binding Children}">
+                  <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Title}" />
+                </TreeDataTemplate>
+              </TreeView.ItemTemplate>
+            </TreeView>
+          </Grid>
+        </Border>
+        <GridSplitter Grid.Column="1" Background="Transparent" />
+        <Border Grid.Column="2" Width="170" Classes="panel" Padding="8" IsVisible="{Binding HasPalette}">
+          <Grid RowDefinitions="Auto,Auto,*" RowSpacing="6">
+            <TextBlock Text="PALETTE" FontWeight="Bold" Margin="2,2,0,0" />
+            <ComboBox Grid.Row="1" ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" HorizontalAlignment="Stretch"
+                      Background="White" IsVisible="{Binding IsDesign}" AutomationProperties.Name="Plug category" />
+            <ListBox x:Name="PaletteList" Grid.Row="2" ItemsSource="{Binding Palette}" Background="Transparent" AutomationProperties.Name="Palette">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:PaletteItem">
+                  <StackPanel ToolTip.Tip="{Binding Subtitle}">
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Subtitle}" FontSize="10" Opacity="0.8" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+        </Border>
+        <Grid Grid.Column="3" RowDefinitions="Auto,*">
+          <Grid ColumnDefinitions="*,Auto" Margin="12,8" MinHeight="32">
+            <TextBlock Classes="title" Text="{Binding StageTitle}" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+              <Button Content="NEW FUNCTION" Command="{Binding AddFunctionCommand}" IsVisible="{Binding IsFunctions}" />
+              <Button Content="WRITE WITH CLAUDE" Classes="primary" Command="{Binding PromptFunctionCommand}" IsVisible="{Binding IsFunctions}" />
+              <Button Content="CREATE THE FILE" Command="{Binding CreateDataFileCommand}" IsVisible="{Binding IsData}" />
+            </StackPanel>
+          </Grid>
+          <ScrollViewer x:Name="ScreenScroll" Grid.Row="1" HorizontalScrollBarVisibility="Auto" IsVisible="{Binding IsDesign}">
+            <c:ScreenSurface x:Name="ScreenSurface" HorizontalAlignment="Left" VerticalAlignment="Top" />
+          </ScrollViewer>
+          <ScrollViewer x:Name="MapScroll" Grid.Row="1" HorizontalScrollBarVisibility="Auto" IsVisible="{Binding IsLinks}">
+            <c:GraphSurface x:Name="MapSurface" />
+          </ScrollViewer>
+          <ScrollViewer x:Name="StepScroll" Grid.Row="1" HorizontalScrollBarVisibility="Auto" IsVisible="{Binding IsFunctions}">
+            <c:GraphSurface x:Name="StepSurface" />
+          </ScrollViewer>
+          <Border x:Name="DataArea" Grid.Row="1" Background="White" IsVisible="{Binding IsData}">
+            <ListBox ItemsSource="{Binding DataSources}" SelectedItem="{Binding SelectedDataSource}" Background="Transparent" AutomationProperties.Name="Data sources">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="core:DataSource">
+                  <Border Classes="card" Margin="4">
+                    <StackPanel Spacing="4">
+                      <TextBlock FontWeight="SemiBold"><Run Text="{Binding Name}" /><Run Text="  " /><Run Text="{Binding Kind}" Foreground="#5B5F5D" /></TextBlock>
+                      <TextBlock Text="{Binding Location}" Classes="hint" />
+                      <TextBlock Text="{Binding Tables}" FontFamily="Consolas" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+          <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*" RowSpacing="8" Margin="12,0,12,12" IsVisible="{Binding IsClaude}">
+            <TextBox x:Name="PromptBox" Text="{Binding Prompt}" AcceptsReturn="True" TextWrapping="Wrap" Height="120"
+                     PlaceholderText="Example: when the user clicks Save, check the fields, add the customer to the database and refresh the list."
+                     AutomationProperties.Name="Prompt" />
+            <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,Auto,Auto,*" ColumnSpacing="6">
+              <Button x:Name="GenerateButton" Content="GENERATE" Classes="primary" Command="{Binding GenerateCommand}" />
+              <Button Grid.Column="1" Content="STOP" Command="{Binding StopCommand}" />
+              <Button Grid.Column="2" Content="WHOLE DESIGN" Command="{Binding PromptAllCommand}" />
+              <Button Grid.Column="3" Content="LEAVE FOR CLAUDE CODE" Command="{Binding QueueCommand}"
+                      ToolTip.Tip="Saves the request. An open Claude Code session takes it through the MCP server." />
+              <ComboBox Grid.Column="4" ItemsSource="{Binding Requests}" SelectedItem="{Binding SelectedRequest}" PlaceholderText="Previous requests"
+                        HorizontalAlignment="Stretch" AutomationProperties.Name="Previous requests">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="core:ClaudeRequest">
+                    <TextBlock TextTrimming="CharacterEllipsis" MaxLines="1"><Run Text="{Binding Status}" /><Run Text=": " /><Run Text="{Binding Prompt}" /></TextBlock>
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </Grid>
+            <TextBox x:Name="OutputBox" Grid.Row="2" Text="{Binding Output, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                     FontFamily="Consolas" VerticalContentAlignment="Top" AutomationProperties.Name="Claude Code output" />
+          </Grid>
+        </Grid>
+        <Border Grid.Column="4" Background="White" BorderBrush="#D0D2D1" BorderThickness="1,0,0,0" Padding="12,10">
+          <Grid RowDefinitions="Auto,*,Auto" RowSpacing="8">
+            <StackPanel>
+              <TextBlock Classes="section" Text="PROPERTIES" />
+              <TextBlock Classes="hint" Text="{Binding PropertiesTitle}" />
+            </StackPanel>
+            <ScrollViewer Grid.Row="1">
+              <ItemsControl ItemsSource="{Binding Fields}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:PropertyField">
+                    <StackPanel Spacing="3" Margin="0,0,0,8">
+                      <TextBlock Text="{Binding Label}" FontSize="11" TextWrapping="Wrap" />
+                      <TextBox Text="{Binding Value, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding IsLine}" AutomationProperties.Name="{Binding Label}" KeyDown="OnFieldKeyDown" />
+                      <TextBox Text="{Binding Value, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding IsText}" AcceptsReturn="True" TextWrapping="Wrap" Height="96" AutomationProperties.Name="{Binding Label}" />
+                      <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Value}" IsVisible="{Binding IsChoice}" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Label}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+            <Button Grid.Row="2" Content="DELETE" Foreground="#8C2525" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding DeleteCommand}" />
+          </Grid>
+        </Border>
+      </Grid>
+      <Border Grid.Row="3" Background="#E1E3E1" Padding="14,6">
+        <TextBlock Text="{Binding Status}" TextWrapping="Wrap" MaxHeight="64" />
+      </Border>
+    </Grid>
+    <Canvas x:Name="DragLayer" IsHitTestVisible="False">
+      <Border x:Name="Ghost" IsVisible="False" Background="#3F4E49" CornerRadius="3" Padding="10,5" Opacity="0.9">
+        <TextBlock x:Name="GhostText" Foreground="White" FontWeight="SemiBold" />
+      </Border>
+    </Canvas>
+  </Panel>
+</UserControl>

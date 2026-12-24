@@ -1,0 +1,131 @@
+namespace MCPSoftMaker.Core;
+
+public enum ProjectType { Gui, WebServer, WebApi }
+
+/// <summary>How the screens of the project are presented to its users.</summary>
+public enum NavigationMode { Windows, Mdi, Workspace, Pages, Resources }
+
+public enum RequestStatus { Pending, Running, Done, Failed }
+
+/// <summary>A row of the metadata database. Each property is a column of the same name.</summary>
+public interface IEntity
+{
+    long Id { get; set; }
+}
+
+public sealed class SoftProject : IEntity
+{
+    public long Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Description { get; set; } = "";
+    public ProjectType Type { get; set; }
+    public NavigationMode Navigation { get; set; }
+    public string Language { get; set; } = "";
+    public string Framework { get; set; } = "";
+    public string Tools { get; set; } = "";
+    public string Folder { get; set; } = "";
+    public string RemoteUrl { get; set; } = "";
+    public bool AutoSync { get; set; }
+    public string Editor { get; set; } = "";
+    public string License { get; set; } = "";
+    public string Author { get; set; } = "";
+    public string ClaudeSession { get; set; } = "";
+    public string GroupName { get; set; } = "GROUP 01";
+    public bool Locked { get; set; }
+    public bool ShowGrid { get; set; } = true;
+    public bool ConfirmDelete { get; set; } = true;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+}
+
+/// <summary>A window, web page or API resource.</summary>
+public sealed class Screen : IEntity
+{
+    public long Id { get; set; }
+    public long ProjectId { get; set; }
+    public string Name { get; set; } = "";
+    public string Kind { get; set; } = "";
+    public string Notes { get; set; } = "";
+    public double Width { get; set; } = 800;
+    public double Height { get; set; } = 500;
+    public double MapX { get; set; }
+    public double MapY { get; set; }
+}
+
+/// <summary>A control placed on a screen, or an endpoint of an API resource.</summary>
+public sealed class ScreenControl : IEntity
+{
+    public long Id { get; set; }
+    public long ScreenId { get; set; }
+    public string Kind { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Text { get; set; } = "";
+    public string Notes { get; set; } = "";
+    public double X { get; set; }
+    public double Y { get; set; }
+    public double Width { get; set; }
+    public double Height { get; set; }
+}
+
+/// <summary>Navigation from one screen to another, optionally triggered by a control.</summary>
+public sealed class ScreenLink : IEntity
+{
+    public long Id { get; set; }
+    public long ProjectId { get; set; }
+    public long FromScreenId { get; set; }
+    public long ToScreenId { get; set; }
+    public long? ControlId { get; set; }
+    public string Label { get; set; } = "";
+}
+
+public sealed class SoftFunction : IEntity
+{
+    public long Id { get; set; }
+    public long ProjectId { get; set; }
+    public string Name { get; set; } = "";
+    public string Notes { get; set; } = "";
+}
+
+/// <summary>A step of a function. Target is "control:1", "screen:1", "data:1" or empty.</summary>
+public sealed class FunctionNode : IEntity
+{
+    public long Id { get; set; }
+    public long FunctionId { get; set; }
+    public string Kind { get; set; } = "";
+    public string Target { get; set; } = "";
+    public string Detail { get; set; } = "";
+    public double X { get; set; }
+    public double Y { get; set; }
+}
+
+public sealed class NodeLink : IEntity
+{
+    public long Id { get; set; }
+    public long FunctionId { get; set; }
+    public long FromNodeId { get; set; }
+    public long ToNodeId { get; set; }
+    public string Label { get; set; } = "";
+}
+
+/// <summary>A database or a file where the created program stores its data.</summary>
+public sealed class DataSource : IEntity
+{
+    public long Id { get; set; }
+    public long ProjectId { get; set; }
+    public string Name { get; set; } = "";
+    public string Kind { get; set; } = "";
+    public string Location { get; set; } = "";
+    /// <summary>One table per line: "Customers: Id integer, Name text".</summary>
+    public string Tables { get; set; } = "";
+    public string Notes { get; set; } = "";
+}
+
+/// <summary>A prompt sent to Claude Code, or waiting for a Claude Code session.</summary>
+public sealed class ClaudeRequest : IEntity
+{
+    public long Id { get; set; }
+    public long ProjectId { get; set; }
+    public string Prompt { get; set; } = "";
+    public RequestStatus Status { get; set; }
+    public string Result { get; set; } = "";
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+}

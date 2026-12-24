@@ -1,0 +1,225 @@
+using MCPSoftMaker.Core;
+using Microsoft.Data.Sqlite;
+
+namespace MCPSoftMaker.Tests;
+
+public class CoreTests
+{
+    public static TheoryData<string> Frameworks => new(Catalog.Frameworks.Select(f => f.Id));
+
+    [Theory, MemberData(nameof(Frameworks))]
+    public async Task Every_framework_creates_a_committed_project(string id)
+    {
+        using var workspace = new TemporaryWorkspace();
+        var framework = Catalog.Framework(id);
+
+        var created = await workspace.Projects.CreateAsync(
+            workspace.Options("My-App", id, framework.Type, framework.Language) with { Docker = true, Storage = "SQLite" });
+
+        Assert.Empty(created.Warnings);
+        var folder = created.Project.Folder;
+        foreach (var file in new[] { "README.md", "LICENSE", ".gitignore", ".editorconfig", ".vscode/extensions.json", ".github/workflows/build.yml", DesignDocument.RelativePath })
+        {
+            Assert.True(File.Exists(Path.Combine(folder, file)), file);
+        }
+        Assert.Equal(framework.Type != ProjectType.Gui, File.Exists(Path.Combine(folder, "Dockerfile")));
+        Assert.Equal("", await TemporaryWorkspace.GitAsync(folder, "status", "--porcelain"));
+        Assert.NotEmpty(workspace.Store.Screens(created.Project.Id));
+    }
+
+    [Fact]
+    public async Task An_existing_folder_is_never_overwritten()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var folder = Directory.CreateDirectory(Path.Combine(workspace.Folder, "projects", "Sample")).FullName;
+        File.WriteAllText(Path.Combine(folder, "mine.txt"), "mine");
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => workspace.CreateAsync());
+
+        Assert.Equal(["mine.txt"], Directory.GetFileSystemEntries(folder).Select(Path.GetFileName));
+        Assert.Empty(workspace.Store.Projects());
+    }
+
+    [Theory]
+    [InlineData("../escape")]
+    [InlineData("a b")]
+    [InlineData("System")]
+    [InlineData("con")]
+    [InlineData("1app")]
+    public void Unsafe_project_names_are_refused(string name) =>
+        Assert.Throws<InvalidOperationException>(() => Names.Project(name));
+
+    [Theory]
+    [InlineData("--upload-pack=calc")]
+    [InlineData("ext::sh -c calc")]
+    [InlineData("http://example.com/a.git")]
+    [InlineData("https://user:secret@github.com/a/b.git")]
+    public void Unsafe_repository_addresses_are_refused(string url) =>
+        Assert.Throws<InvalidOperationException>(() => GitService.ValidateRemote(url));
+
+    [Fact]
+    public async Task Local_and_remote_changes_are_exchanged()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var (remote, other, project) = await WithRemoteAsync(workspace);
+        await TemporaryWorkspace.GitAsync(workspace.Folder, "clone", remote, other);
+        File.WriteAllText(Path.Combine(other, "colleague.txt"), "hello");
+        await GitService.SynchronizeAsync(other, "Colleague", default);
+        File.WriteAllText(Path.Combine(project.Folder, "local.txt"), "mine");
+
+        await workspace.Projects.SynchronizeAsync(project, "Local", default);
+
+        Assert.True(File.Exists(Path.Combine(project.Folder, "colleague.txt")));
+        await GitService.SynchronizeAsync(other, "Again", default);
+        Assert.True(File.Exists(Path.Combine(other, "local.txt")));
+    }
+
+    [Fact]
+    public async Task A_conflict_keeps_the_local_work()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var (remote, other, project) = await WithRemoteAsync(workspace);
+        await TemporaryWorkspace.GitAsync(workspace.Folder, "clone", remote, other);
+        File.WriteAllText(Path.Combine(other, "README.md"), "theirs");
+        await GitService.SynchronizeAsync(other, "Theirs", default);
+        var readme = Path.Combine(project.Folder, "README.md");
+        File.WriteAllText(readme, "mine");
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => workspace.Projects.SynchronizeAsync(project, "Mine", default));
+
+        Assert.Equal("mine", File.ReadAllText(readme));
+        Assert.Equal("main", await TemporaryWorkspace.GitAsync(project.Folder, "symbolic-ref", "--short", "HEAD"));
+        Assert.Equal("", await TemporaryWorkspace.GitAsync(project.Folder, "status", "--porcelain"));
+    }
+
+    [Fact]
+    public async Task A_repository_with_a_program_keeps_its_files()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var remote = Path.Combine(workspace.Folder, "remote.git");
+        var seed = Directory.CreateDirectory(Path.Combine(workspace.Folder, "seed")).FullName;
+        await TemporaryWorkspace.GitAsync(workspace.Folder, "init", "--bare", "-b", "main", remote);
+        await GitService.InitializeAsync(seed, default);
+        await TemporaryWorkspace.GitAsync(seed, "remote", "add", "origin", remote);
+        File.WriteAllText(Path.Combine(seed, "app.py"), "print(1)");
+        File.WriteAllText(Path.Combine(seed, "README.md"), "original");
+        await GitService.SynchronizeAsync(seed, "Seed", default);
+
+        var created = await workspace.Projects.CreateAsync(
+            workspace.Options("Sample", "avalonia", ProjectType.Gui) with { RemoteUrl = remote });
+
+        Assert.Single(created.Warnings);
+        Assert.Equal("original", File.ReadAllText(Path.Combine(created.Project.Folder, "README.md")));
+        Assert.False(Directory.Exists(Path.Combine(created.Project.Folder, "src")));
+    }
+
+    [Fact]
+    public async Task The_design_document_describes_everything()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var design = workspace.Design;
+        var project = await workspace.CreateAsync();
+        var main = workspace.Store.Screens(project.Id)[0];
+        var details = design.AddScreen(project, "Dialog", "Details");
+        var save = design.AddControl(project, main, "Button", 10, 20, "Save", "Save | close");
+        var viewer = design.AddControl(project, main, "TextViewer", 200, 20, "Result");
+        design.LinkScreens(project, main, details, save);
+        design.ConnectControls(project, save, viewer);
+        design.AddDataSource(project, "SQLite", "Shop", "Customers: Id integer, Name text");
+
+        var text = DesignDocument.Build(design, project);
+
+        Assert.Contains("| Save | Button | Save \\| close | 10, 20 |", text);
+        Assert.Contains("- MainWindow -> Details, opened by MainWindow.Save", text);
+        Assert.Contains("### SaveToResult", text);
+        Assert.Contains("1. Event: MainWindow.Save: Click -> then step 2", text);
+        Assert.Contains("- Table Customers: Id integer, Name text", text);
+    }
+
+    [Fact]
+    public async Task Deleting_a_screen_removes_what_depends_on_it()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+        var main = workspace.Store.Screens(project.Id)[0];
+        var other = workspace.Design.AddScreen(project, "Window", "Other");
+        var button = workspace.Design.AddControl(project, main, "Button", 0, 0);
+        workspace.Design.LinkScreens(project, main, other, button);
+
+        workspace.Store.Delete(button);
+        Assert.Null(Assert.Single(workspace.Store.ScreenLinks(project.Id)).ControlId);
+        workspace.Store.Delete(main);
+        Assert.Empty(workspace.Store.ScreenLinks(project.Id));
+        workspace.Store.Delete(project);
+        Assert.Empty(workspace.Store.Screens(project.Id));
+        Assert.True(Directory.Exists(project.Folder));
+    }
+
+    [Fact]
+    public async Task A_locked_workspace_refuses_changes()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+        project.Locked = true;
+        workspace.Store.Update(project);
+
+        Assert.Throws<InvalidOperationException>(() => workspace.Design.AddScreen(project, "Window"));
+        Assert.Throws<InvalidOperationException>(() => workspace.Design.AddFunction(project));
+    }
+
+    [Fact]
+    public void Data_files_are_created_once_and_inside_the_project()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var source = new DataSource { Kind = "SQLite", Name = "Shop", Location = "data/shop.db", Tables = "Customers: Id integer, Name text\nOrders: Id integer, Total real" };
+
+        var path = DataFiles.Create(workspace.Folder, source);
+
+        using (var connection = new SqliteConnection($"Data Source={path};Pooling=False"))
+        {
+            connection.Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = "INSERT INTO Customers (Name) VALUES ('A'); SELECT COUNT(*) FROM sqlite_master WHERE type = 'table';";
+            Assert.Equal(2L, command.ExecuteScalar());
+        }
+        Assert.Throws<InvalidOperationException>(() => DataFiles.Create(workspace.Folder, source));
+        source.Location = "../outside.db";
+        Assert.Throws<InvalidOperationException>(() => DataFiles.Create(workspace.Folder, source));
+        Assert.Throws<InvalidOperationException>(() => DataFiles.Parse("Customers; DROP: Id integer"));
+    }
+
+    [Fact]
+    public void Claude_output_is_read_line_by_line()
+    {
+        string session = "", answer = "";
+        var failed = true;
+        Assert.Equal(["Hello", "  > Write a.cs"], ClaudeService.Read(
+            """{"type":"assistant","session_id":"s1","message":{"content":[{"type":"text","text":"Hello"},{"type":"tool_use","name":"Write","input":{"file_path":"a.cs"}}]}}""",
+            ref session, ref answer, ref failed));
+        Assert.Empty(ClaudeService.Read("not json", ref session, ref answer, ref failed));
+        ClaudeService.Read("""{"type":"result","is_error":false,"result":"Done","session_id":"s1"}""", ref session, ref answer, ref failed);
+        Assert.Equal(("s1", "Done", false), (session, answer, failed));
+    }
+
+    [Fact]
+    public async Task A_request_is_taken_only_once()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync();
+        workspace.Store.Add(new ClaudeRequest { ProjectId = project.Id, Prompt = "Work" });
+        using var second = new MetadataStore(workspace.Store.DatabasePath);
+
+        Assert.True(second.TryStart(second.Requests(project.Id)[0]));
+        Assert.False(workspace.Store.TryStart(new ClaudeRequest { Id = 1 }));
+    }
+
+    private static async Task<(string Remote, string Other, SoftProject Project)> WithRemoteAsync(TemporaryWorkspace workspace)
+    {
+        var remote = Path.Combine(workspace.Folder, "remote.git");
+        await TemporaryWorkspace.GitAsync(workspace.Folder, "init", "--bare", "-b", "main", remote);
+        var created = await workspace.Projects.CreateAsync(
+            workspace.Options("Sample", "avalonia", ProjectType.Gui) with { RemoteUrl = remote });
+        Assert.Empty(created.Warnings);
+        return (remote, Path.Combine(workspace.Folder, "other"), created.Project);
+    }
+}

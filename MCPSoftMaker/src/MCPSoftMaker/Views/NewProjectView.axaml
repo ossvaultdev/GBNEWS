@@ -1,0 +1,136 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MCPSoftMaker.ViewModels"
+             xmlns:core="using:MCPSoftMaker.Core"
+             x:Class="MCPSoftMaker.Views.NewProjectView"
+             x:DataType="vm:NewProjectViewModel">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Background="#302C2C" Padding="18,14">
+      <TextBlock Text="NEW PROJECT" Foreground="White" FontSize="18" FontWeight="Bold" />
+    </Border>
+    <ScrollViewer Grid.Row="1">
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="14" Margin="18" MaxWidth="1200">
+        <StackPanel Spacing="14">
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="section" Text="Project" />
+              <TextBlock Text="Name" />
+              <TextBox x:Name="NameBox" Text="{Binding Name}" PlaceholderText="CustomerManager" AutomationProperties.Name="Project name" />
+              <TextBlock Text="Description" />
+              <TextBox Text="{Binding Description}" AcceptsReturn="True" TextWrapping="Wrap" Height="70"
+                       PlaceholderText="What the program must do" AutomationProperties.Name="Description" />
+              <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="Workspace group" />
+                  <TextBox Text="{Binding Group}" AutomationProperties.Name="Workspace group" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4">
+                  <TextBlock Text="Author" />
+                  <TextBox Text="{Binding Author}" AutomationProperties.Name="Author" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Spacing="4">
+                  <TextBlock Text="Project license" />
+                  <ComboBox ItemsSource="{Binding Licenses}" SelectedItem="{Binding License}" HorizontalAlignment="Stretch" AutomationProperties.Name="Project license" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="section" Text="Location" />
+              <TextBlock Text="Local folder (the project gets its own folder inside)" />
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <TextBox Text="{Binding ParentFolder}" AutomationProperties.Name="Local folder" />
+                <Button Grid.Column="1" Content="BROWSE" Click="OnBrowse" />
+              </Grid>
+              <TextBlock Text="GitHub repository (optional, must already exist)" />
+              <TextBox Text="{Binding RemoteUrl}" PlaceholderText="https://github.com/name/repository.git" AutomationProperties.Name="GitHub repository" />
+              <CheckBox Content="Synchronize automatically after each generation" IsChecked="{Binding AutoSync}" />
+            </StackPanel>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="section" Text="Professional options" Margin="0,0,0,4" />
+              <CheckBox Content="Automated tests" IsChecked="{Binding Tests}" />
+              <CheckBox Content="Build on GitHub at each push (GitHub Actions)" IsChecked="{Binding ContinuousIntegration}" />
+              <CheckBox Content="Dockerfile (servers only)" IsChecked="{Binding Docker}" IsEnabled="{Binding IsServer}" />
+              <TextBlock Classes="hint" Text="README, .gitignore, .editorconfig and a Git repository are always created." />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="14">
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="section" Text="Technology" />
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="Language" />
+                  <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" HorizontalAlignment="Stretch" AutomationProperties.Name="Language">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="core:LanguageInfo"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="4">
+                  <TextBlock Text="Type of project" />
+                  <ComboBox ItemsSource="{Binding Types}" SelectedItem="{Binding SelectedType}" HorizontalAlignment="Stretch" AutomationProperties.Name="Type of project" />
+                </StackPanel>
+              </Grid>
+              <TextBlock Text="Framework and page system, with its license" />
+              <ComboBox ItemsSource="{Binding Frameworks}" SelectedItem="{Binding SelectedFramework}" HorizontalAlignment="Stretch" AutomationProperties.Name="Framework">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="core:FrameworkInfo"><TextBlock Text="{Binding Display}" /></DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <TextBlock Text="Screen system" />
+              <ComboBox ItemsSource="{Binding Navigations}" SelectedItem="{Binding SelectedNavigation}" HorizontalAlignment="Stretch" AutomationProperties.Name="Screen system" />
+              <TextBlock Text="Main data storage (more can be added later)" />
+              <ComboBox ItemsSource="{Binding Storages}" SelectedItem="{Binding Storage}" HorizontalAlignment="Stretch" AutomationProperties.Name="Data storage" />
+            </StackPanel>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="6">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="section" Text="Optional components" VerticalAlignment="Center" />
+                <CheckBox Grid.Column="1" Content="Free only" IsChecked="{Binding FreeOnly}" />
+              </Grid>
+              <ItemsControl ItemsSource="{Binding Tools}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:ToolChoice">
+                    <CheckBox Content="{Binding Tool.Display}" IsChecked="{Binding IsChosen}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Classes="hint" Text="Claude Code adds the chosen components when it writes the program. A paid component needs your own license." />
+            </StackPanel>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="section" Text="Editor" />
+              <ComboBox ItemsSource="{Binding Editors}" SelectedItem="{Binding SelectedEditor}" HorizontalAlignment="Stretch" AutomationProperties.Name="Editor">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="core:EditorInfo"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+              <CheckBox Content="Install the extensions of the language automatically" IsChecked="{Binding InstallExtensions}" />
+              <TextBlock Classes="hint" Text="{Binding ExtensionList}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+    <Border Grid.Row="2" Background="White" BorderBrush="#D0D2D1" BorderThickness="0,1,0,0" Padding="18,12">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Text="{Binding Error}" Foreground="#8C2525" FontWeight="SemiBold" TextWrapping="Wrap"
+                     IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <ScrollViewer x:Name="LogScroll" MaxHeight="90" IsVisible="{Binding Log, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock x:Name="LogText" Text="{Binding Log}" Classes="hint" />
+          </ScrollViewer>
+        </StackPanel>
+        <Button Grid.Column="1" Content="CANCEL" Command="{Binding CancelCommand}" IsVisible="{Binding IsBusy}" VerticalAlignment="Center" />
+        <Button Grid.Column="2" x:Name="CreateButton" Classes="primary" Content="CREATE PROJECT" Command="{Binding CreateCommand}" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

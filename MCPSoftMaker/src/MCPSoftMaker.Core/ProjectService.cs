@@ -1,0 +1,200 @@
+namespace MCPSoftMaker.Core;
+
+public sealed record NewProjectOptions
+{
+    public required string Name { get; init; }
+    public string Description { get; init; } = "";
+    public required string ParentFolder { get; init; }
+    public string RemoteUrl { get; init; } = "";
+    public bool AutoSync { get; init; } = true;
+    public ProjectType Type { get; init; }
+    public NavigationMode? Navigation { get; init; }
+    public string Language { get; init; } = "csharp";
+    public required string Framework { get; init; }
+    public IReadOnlyList<string> Tools { get; init; } = [];
+    public string Storage { get; init; } = "";
+    public string License { get; init; } = "MIT";
+    public string Author { get; init; } = "";
+    public string Group { get; init; } = "GROUP 01";
+    public bool Tests { get; init; } = true;
+    public bool ContinuousIntegration { get; init; } = true;
+    public bool Docker { get; init; }
+    public EditorInfo? Editor { get; init; }
+    public bool InstallExtensions { get; init; } = true;
+}
+
+/// <param name="Warnings">Steps that failed without preventing the creation of the project.</param>
+public sealed record CreatedProject(SoftProject Project, IReadOnlyList<string> Warnings);
+
+public sealed class ProjectService(DesignService design)
+{
+    private readonly MetadataStore _store = design.Store;
+
+    public async Task<CreatedProject> CreateAsync(
+        NewProjectOptions options, IProgress<string>? progress = null, CancellationToken token = default)
+    {
+        var name = Names.Project(options.Name);
+        var framework = Catalog.Framework(options.Framework);
+        if (framework.Language != options.Language || framework.Type != options.Type)
+        {
+            throw new InvalidOperationException($"{framework.Name} cannot create this type of project in this language.");
+        }
+        var navigation = options.Navigation ?? Catalog.NavigationFor(options.Type)[0];
+        if (!Catalog.NavigationFor(options.Type).Contains(navigation))
+        {
+            throw new InvalidOperationException("This navigation does not fit the type of project.");
+        }
+        if (!Path.IsPathFullyQualified(options.ParentFolder))
+        {
+            throw new InvalidOperationException("Choose the full path of the folder that will contain the project.");
+        }
+        var remote = options.RemoteUrl.Trim();
+        if (remote.Length > 0)
+        {
+            GitService.ValidateRemote(remote);
+        }
+
+        var folder = Path.GetFullPath(Path.Combine(options.ParentFolder, name));
+        if (Directory.Exists(folder) && Directory.EnumerateFileSystemEntries(folder).Any())
+        {
+            throw new InvalidOperationException($"{folder} already exists and is not empty. Choose another name or folder.");
+        }
+        if (_store.Projects().Any(x => x.Folder.Equals(folder, StringComparison.OrdinalIgnoreCase)))
+        {
+            throw new InvalidOperationException($"A project already uses {folder}. Remove it from the list first.");
+        }
+
+        var project = new SoftProject
+        {
+            Name = name, Description = options.Description.Trim(), Type = options.Type, Navigation = navigation,
+            Language = options.Language, Framework = options.Framework, Tools = string.Join(", ", options.Tools),
+            Folder = folder, RemoteUrl = remote, AutoSync = options.AutoSync && remote.Length > 0,
+            Editor = options.Editor?.Id ?? "", License = options.License, Author = options.Author.Trim(),
+            GroupName = options.Group.Trim().Length > 0 ? options.Group.Trim() : "GROUP 01"
+        };
+        var warnings = new List<string>();
+
+        Directory.CreateDirectory(options.ParentFolder);
+        if (remote.Length > 0)
+        {
+            progress?.Report("Cloning the repository...");
+            await GitService.CloneAsync(remote, folder, token);
+        }
+        else
+        {
+            Directory.CreateDirectory(folder);
+            await Try("Git", () => GitService.InitializeAsync(folder, token));
+        }
+
+        progress?.Report("Writing the project files...");
+        var written = Scaffolder.Write(project, options.Tests, options.ContinuousIntegration, options.Docker, options.Storage);
+        if (!written)
+        {
+            warnings.Add("The repository already contains a program: its files were kept and no starting code was added.");
+        }
+
+        _store.Add(project);
+        AddFirstScreens(project);
+        if (options.Storage.Length > 0)
+        {
+            design.AddDataSource(project, options.Storage, "MainData");
+        }
+        DesignDocument.Write(design, project);
+
+        await Try("Synchronization", async () =>
+        {
+            var result = await GitService.SynchronizeAsync(folder, $"Create {name} with MCPSoftMaker", token);
+            progress?.Report(result);
+        });
+
+        if (options is { InstallExtensions: true, Editor: { } editor })
+        {
+            await Try("Extensions", async () =>
+            {
+                var extensions = EditorService.ExtensionsFor(project, options.Docker, [options.Storage]);
+                var failures = await EditorService.InstallExtensionsAsync(editor, extensions, progress, token);
+                if (failures.Count > 0)
+                {
+                    warnings.Add($"Extensions not installed: {string.Join(", ", failures)}.");
+                }
+            });
+        }
+        progress?.Report($"{name} is ready in {folder}.");
+        return new CreatedProject(project, warnings);
+
+        async Task Try(string step, Func<Task> action)
+        {
+            try
+            {
+                await action();
+            }
+            catch (InvalidOperationException exception)
+            {
+                warnings.Add($"{step}: {exception.Message}");
+            }
+        }
+    }
+
+    public Task<string> SynchronizeAsync(SoftProject project, string message, CancellationToken token)
+    {
+        DesignDocument.Write(design, project);
+        return GitService.SynchronizeAsync(project.Folder, message, token);
+    }
+
+    /// <summary>Sends a request to Claude Code and records its answer.</summary>
+    public async Task<ClaudeResult> GenerateAsync(
+        SoftProject project, ClaudeRequest request, IProgress<string>? progress, CancellationToken token)
+    {
+        if (!_store.TryStart(request))
+        {
+            throw new InvalidOperationException("This request is already being processed.");
+        }
+        DesignDocument.Write(design, project);
+        try
+        {
+            var result = await ClaudeService.RunAsync(project, DesignDocument.Prompt(request.Prompt), progress, token);
+            // A session that cannot be resumed would block every later request.
+            // The user may have changed the workspace settings in the meantime: only this value is replaced.
+            if (_store.Find<SoftProject>(project.Id) is { } current)
+            {
+                current.ClaudeSession = result.Success ? result.Session : "";
+                _store.Update(current);
+            }
+            Finish(request, result.Success, result.Text);
+            return result;
+        }
+        catch (Exception exception)
+        {
+            Finish(request, false, exception is OperationCanceledException ? "Stopped by the user." : exception.Message);
+            throw;
+        }
+    }
+
+    public void Finish(ClaudeRequest request, bool success, string result)
+    {
+        request.Status = success ? RequestStatus.Done : RequestStatus.Failed;
+        request.Result = result;
+        _store.Update(request);
+    }
+
+    private void AddFirstScreens(SoftProject project)
+    {
+        (string Kind, string Name)[] screens = project.Navigation switch
+        {
+            NavigationMode.Windows => [("Window", "MainWindow")],
+            NavigationMode.Mdi => [("MDI container", "MainWindow"), ("MDI child", "Document")],
+            NavigationMode.Workspace => [("Window", "MainWindow"), ("Workspace", "HomeWorkspace")],
+            NavigationMode.Pages => [("Page", "Home")],
+            _ => [("Resource", "Status")]
+        };
+        var added = screens.Select(x => design.AddScreen(project, x.Kind, x.Name)).ToArray();
+        if (added.Length > 1)
+        {
+            design.LinkScreens(project, added[0], added[1]);
+        }
+        if (project.Type == ProjectType.WebApi)
+        {
+            design.AddControl(project, added[0], "GET", 40, 40, "GetStatus", "/api/status");
+        }
+    }
+}
