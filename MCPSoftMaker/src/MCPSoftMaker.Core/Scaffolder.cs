@@ -78,6 +78,7 @@ public static class Scaffolder
                 *.db
                 *.db-shm
                 *.db-wal
+                /staticfiles/
 
                 # Build output
                 bin/
@@ -117,7 +118,7 @@ public static class Scaffolder
                 indent_style = space
                 indent_size = 4
 
-                [*.{ts,js,json,yml,html,csproj,xml}]
+                [*.{ts,tsx,js,jsx,json,yml,html,css,csproj,xml}]
                 indent_size = 2
 
                 """,
@@ -164,7 +165,8 @@ public static class Scaffolder
     private static (string Install, string Start, string Test) Commands(SoftProject p) => Multiplatform(p) ? MobileScaffolder.Commands(p) : p.Language switch
     {
         "csharp" => ("", $"dotnet run --project src/{p.Name}", "dotnet test"),
-        "python" => ("python -m pip install -r requirements.txt", p.Framework == "fastapi"
+        "python" when p.Framework == "django" => ("python -m pip install -r requirements.txt\npython manage.py migrate", "python manage.py runserver", "python -m pytest"),
+        "python" => ("python -m pip install -r requirements.txt", p.Framework is "fastapi" or "fastapi-jinja2"
             ? "python -m uvicorn app.main:app --reload"
             : "python -m app.main", "python -m pytest"),
         "typescript" => ("npm install", "npm start", "npm test"),
@@ -262,6 +264,23 @@ public static class Scaffolder
                 {
                     [Fact]
                     public void Name_is_the_project_name() => Assert.Equal("{{p.Name}}", AppInfo.Name);
+                }
+
+                """;
+        }
+
+        if (Catalog.IsServer(p.Type))
+        {
+            // Without this file, "dotnet run" starts in production mode, where the script of Blazor is missing.
+            files[root + "Properties/launchSettings.json"] = $$"""
+                {
+                  "profiles": {
+                    "{{p.Name}}": {
+                      "commandName": "Project",
+                      "applicationUrl": "http://localhost:5000",
+                      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+                    }
+                  }
                 }
 
                 """;
@@ -563,14 +582,16 @@ public static class Scaffolder
 
     private static Dictionary<string, string> Python(SoftProject p, bool tests)
     {
+        if (p.Framework == "django") return Django(p, tests);
         var requirements = p.Framework switch
         {
             "pyside6" => "PySide6>=6.10\n",
             "flask" => "Flask>=3.1\n",
-            "fastapi" => "fastapi>=0.120\nuvicorn>=0.38\n",
+            "fastapi" => "fastapi>=0.168\nuvicorn>=0.38\n",
+            "fastapi-jinja2" => "fastapi>=0.168\nuvicorn>=0.38\nJinja2>=3.1\n",
             _ => ""
         };
-        if (tests) requirements += "pytest>=9\n" + (p.Framework == "fastapi" ? "httpx>=0.28\n" : "");
+        if (tests) requirements += "pytest>=9\n" + (p.Framework is "fastapi" or "fastapi-jinja2" ? "httpx2>=2.18\n" : "");
         var files = new Dictionary<string, string>
         {
             ["requirements.txt"] = requirements,
@@ -638,6 +659,28 @@ public static class Scaffolder
                         app.run()
 
                     """,
+                "fastapi-jinja2" => """
+                    from pathlib import Path
+
+                    from fastapi import FastAPI, Request
+                    from fastapi.responses import HTMLResponse
+                    from fastapi.staticfiles import StaticFiles
+                    from fastapi.templating import Jinja2Templates
+
+                    from app import APP_NAME
+
+                    FOLDER = Path(__file__).parent
+
+                    app = FastAPI(title=APP_NAME)
+                    app.mount("/static", StaticFiles(directory=FOLDER / "static"), name="static")
+                    templates = Jinja2Templates(directory=FOLDER / "templates")
+
+
+                    @app.get("/", response_class=HTMLResponse)
+                    def home(request: Request) -> HTMLResponse:
+                        return templates.TemplateResponse(request, "home.html", {"name": APP_NAME})
+
+                    """,
                 _ => """
                     from fastapi import FastAPI
 
@@ -653,8 +696,9 @@ public static class Scaffolder
                     """
             }
         };
-        if (p.Framework == "flask")
+        if (p.Framework is "flask" or "fastapi-jinja2")
         {
+            // Flask and FastAPI give another name to the path of a static file.
             files["app/templates/home.html"] = """
                 <!DOCTYPE html>
                 <html lang="en">
@@ -668,7 +712,7 @@ public static class Scaffolder
                 </body>
                 </html>
 
-                """;
+                """.Replace("filename='site.css')", p.Framework == "flask" ? "filename='site.css')" : "path='site.css').path");
             files["app/static/site.css"] = Css;
         }
         if (tests)
@@ -676,9 +720,294 @@ public static class Scaffolder
             files["tests/test_app.py"] = p.Framework switch
             {
                 "flask" => "from app.main import app\n\n\ndef test_home() -> None:\n    assert app.test_client().get(\"/\").status_code == 200\n",
+                "fastapi-jinja2" => "from fastapi.testclient import TestClient\n\nfrom app import APP_NAME\nfrom app.main import app\n\n\ndef test_home() -> None:\n    client = TestClient(app)\n    assert APP_NAME in client.get(\"/\").text\n    assert client.get(\"/static/site.css\").status_code == 200\n",
                 "fastapi" => "from fastapi.testclient import TestClient\n\nfrom app.main import app\n\n\ndef test_status() -> None:\n    assert TestClient(app).get(\"/api/status\").json()[\"state\"] == \"ok\"\n",
                 _ => $"from app import APP_NAME\n\n\ndef test_name() -> None:\n    assert APP_NAME == \"{p.Name}\"\n"
             };
+        }
+        return files;
+    }
+
+    private static Dictionary<string, string> Django(SoftProject p, bool tests)
+    {
+        var files = new Dictionary<string, string>
+        {
+            ["requirements.txt"] = "Django>=6.1,<7\ngunicorn>=23; sys_platform != \"win32\"\nwhitenoise>=6.12\n" + (tests ? "pytest>=9\npytest-django>=4.12\n" : ""),
+            ["manage.py"] = """
+                import os
+                import sys
+
+                from django.core.management import execute_from_command_line
+
+                if __name__ == "__main__":
+                    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "app.settings")
+                    # The development server shows the errors. A real server starts from app/wsgi.py, which does not.
+                    if "runserver" in sys.argv:
+                        os.environ.setdefault("DJANGO_DEBUG", "1")
+                    execute_from_command_line(sys.argv)
+
+                """,
+            ["app/__init__.py"] = $"APP_NAME = \"{p.Name}\"\n",
+            ["app/settings.py"] = """
+                import os
+                from pathlib import Path
+
+                from django.core.management.utils import get_random_secret_key
+
+                BASE_DIR = Path(__file__).resolve().parent.parent
+
+                DEBUG = os.environ.get("DJANGO_DEBUG") == "1"
+                # Without DJANGO_SECRET_KEY, each start has a new key and signs the users out.
+                SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or get_random_secret_key()
+                # The addresses of the site, separated by commas.
+                ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+                # The same with https://, needed by the forms behind an HTTPS proxy.
+                CSRF_TRUSTED_ORIGINS = [origin for origin in os.environ.get("DJANGO_TRUSTED_ORIGINS", "").split(",") if origin]
+
+                INSTALLED_APPS = [
+                    "django.contrib.admin",
+                    "django.contrib.auth",
+                    "django.contrib.contenttypes",
+                    "django.contrib.sessions",
+                    "django.contrib.messages",
+                    "django.contrib.staticfiles",
+                    "app",
+                ]
+
+                MIDDLEWARE = [
+                    "django.middleware.security.SecurityMiddleware",
+                    "whitenoise.middleware.WhiteNoiseMiddleware",
+                    "django.contrib.sessions.middleware.SessionMiddleware",
+                    "django.middleware.common.CommonMiddleware",
+                    "django.middleware.csrf.CsrfViewMiddleware",
+                    "django.contrib.auth.middleware.AuthenticationMiddleware",
+                    "django.contrib.messages.middleware.MessageMiddleware",
+                    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+                ]
+
+                ROOT_URLCONF = "app.urls"
+                WSGI_APPLICATION = "app.wsgi.application"
+
+                TEMPLATES = [
+                    {
+                        "BACKEND": "django.template.backends.django.DjangoTemplates",
+                        "APP_DIRS": True,
+                        "OPTIONS": {
+                            "context_processors": [
+                                "django.template.context_processors.request",
+                                "django.contrib.auth.context_processors.auth",
+                                "django.contrib.messages.context_processors.messages",
+                            ],
+                        },
+                    },
+                ]
+
+                DATABASES = {
+                    "default": {
+                        "ENGINE": "django.db.backends.sqlite3",
+                        "NAME": os.environ.get("DJANGO_DATABASE", BASE_DIR / "site.db"),
+                    },
+                }
+
+                AUTH_PASSWORD_VALIDATORS = [
+                    {"NAME": f"django.contrib.auth.password_validation.{name}"}
+                    for name in ("UserAttributeSimilarityValidator", "MinimumLengthValidator", "CommonPasswordValidator", "NumericPasswordValidator")
+                ]
+
+                LANGUAGE_CODE = "en-us"
+                TIME_ZONE = "UTC"
+                USE_TZ = True
+
+                STATIC_URL = "static/"
+                STATIC_ROOT = BASE_DIR / "staticfiles"
+
+                """,
+            ["app/urls.py"] = """
+                from django.contrib import admin
+                from django.urls import path
+
+                from app import views
+
+                urlpatterns = [
+                    path("", views.home, name="home"),
+                    path("admin/", admin.site.urls),
+                ]
+
+                """,
+            ["app/views.py"] = """
+                from django.http import HttpRequest, HttpResponse
+                from django.shortcuts import render
+
+                from app import APP_NAME
+
+
+                def home(request: HttpRequest) -> HttpResponse:
+                    return render(request, "home.html", {"name": APP_NAME})
+
+                """,
+            ["app/models.py"] = "from django.db import models  # noqa: F401\n",
+            ["app/migrations/__init__.py"] = "",
+            ["app/wsgi.py"] = """
+                import os
+
+                from django.core.wsgi import get_wsgi_application
+
+                os.environ.setdefault("DJANGO_SETTINGS_MODULE", "app.settings")
+                application = get_wsgi_application()
+
+                """,
+            ["app/templates/home.html"] = """
+                {% load static %}<!DOCTYPE html>
+                <html lang="en">
+                <head>
+                  <meta charset="utf-8">
+                  <title>{{ name }}</title>
+                  <link rel="stylesheet" href="{% static 'site.css' %}">
+                </head>
+                <body>
+                  <main><h1>{{ name }}</h1></main>
+                </body>
+                </html>
+
+                """,
+            ["app/static/site.css"] = Css
+        };
+        if (tests)
+        {
+            files["pytest.ini"] = "[pytest]\nDJANGO_SETTINGS_MODULE = app.settings\npythonpath = .\n# The folder is written by \"collectstatic\", for a real server only.\nfilterwarnings = ignore:No directory at\n";
+            files["tests/test_app.py"] = """
+                import pytest
+                from django.core.management import call_command
+
+                from app import APP_NAME
+
+
+                def test_home(client) -> None:
+                    assert APP_NAME in client.get("/").content.decode()
+
+
+                @pytest.mark.django_db
+                def test_the_database_matches_the_models() -> None:
+                    call_command("makemigrations", check=True, dry_run=True)
+
+                """;
+        }
+        return files;
+    }
+
+    // ------------------------------------------------------------- React
+
+    /// <summary>The pages run in the browser. Vite serves them during the work, then writes a web site in dist.</summary>
+    private static Dictionary<string, string> React(SoftProject p, bool tests)
+    {
+        var typed = p.Framework == "react";
+        var (script, page) = typed ? ("ts", "tsx") : ("js", "jsx");
+        var files = new Dictionary<string, string>
+        {
+            ["package.json"] = $$"""
+                {
+                  "name": "{{p.Name.ToLowerInvariant()}}",
+                  "version": "0.1.0",
+                  "private": true,
+                  "type": "module",
+                  "scripts": {
+                    "start": "vite",
+                    "build": "{{(typed ? "tsc && " : "")}}vite build",
+                    "preview": "vite preview"{{(tests ? ",\n    \"test\": \"vitest run\"" : "")}}
+                  },
+                  "dependencies": {
+                    "react": "^19.3.1",
+                    "react-dom": "^19.3.1"
+                  },
+                  "devDependencies": {{{(typed ? "\n    \"@types/react\": \"^19.3.4\",\n    \"@types/react-dom\": \"^19.3.0\"," : "")}}
+                    "@vitejs/plugin-react": "^6.4.0",{{(typed ? "\n    \"typescript\": \"^7.1.2\"," : "")}}
+                    "vite": "^8.4.6"{{(tests ? ",\n    \"vitest\": \"^5.1.2\"" : "")}}
+                  }
+                }
+
+                """,
+            [$"vite.config.{script}"] = """
+                import react from "@vitejs/plugin-react";
+                import { defineConfig } from "vite";
+
+                export default defineConfig({ plugins: [react()] });
+
+                """,
+            ["index.html"] = $"""
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                  <meta charset="utf-8">
+                  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                  <link rel="icon" href="data:,">
+                  <title>{p.Name}</title>
+                </head>
+                <body>
+                  <div id="root"></div>
+                  <script type="module" src="/src/main.{page}"></script>
+                </body>
+                </html>
+
+                """,
+            [$"src/info.{script}"] = $"export const appName = \"{p.Name}\";\n",
+            [$"src/main.{page}"] = $$"""
+                import { StrictMode } from "react";
+                import { createRoot } from "react-dom/client";
+                import { App } from "./App";
+                import "./site.css";
+
+                createRoot(document.getElementById("root"){{(typed ? "!" : "")}}).render(
+                  <StrictMode>
+                    <App />
+                  </StrictMode>,
+                );
+
+                """,
+            [$"src/App.{page}"] = """
+                import { appName } from "./info";
+
+                export function App() {
+                  return (
+                    <main>
+                      <h1>{appName}</h1>
+                    </main>
+                  );
+                }
+
+                """,
+            ["src/site.css"] = Css
+        };
+        if (typed)
+        {
+            files["tsconfig.json"] = """
+                {
+                  "compilerOptions": {
+                    "target": "ES2023",
+                    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+                    "module": "esnext",
+                    "moduleResolution": "bundler",
+                    "types": ["vite/client"],
+                    "jsx": "react-jsx",
+                    "strict": true,
+                    "noEmit": true,
+                    "skipLibCheck": true
+                  },
+                  "include": ["src", "tests"]
+                }
+
+                """;
+        }
+        if (tests)
+        {
+            files[$"tests/App.test.{page}"] = """
+                import { renderToString } from "react-dom/server";
+                import { expect, test } from "vitest";
+                import { App } from "../src/App";
+                import { appName } from "../src/info";
+
+                test("the page shows the name", () => expect(renderToString(<App />)).toContain(appName));
+
+                """;
         }
         return files;
     }
@@ -687,6 +1016,7 @@ public static class Scaffolder
 
     private static Dictionary<string, string> TypeScript(SoftProject p, bool tests)
     {
+        if (IsReact(p)) return React(p, tests);
         var electron = p.Framework == "electron";
         var dependencies = p.Framework switch
         {
@@ -1048,6 +1378,8 @@ public static class Scaffolder
             """;
     }
 
+    private static bool IsReact(SoftProject p) => p.Framework is "react" or "react-jsx";
+
     private static string Dockerfile(SoftProject p)
     {
         var version = $"{Environment.Version.Major}.0";
@@ -1067,6 +1399,20 @@ public static class Scaffolder
                 ENTRYPOINT ["dotnet", "{p.Name}.dll"]
 
                 """,
+            "python" when p.Framework == "django" => """
+                FROM python:3.13-slim
+                WORKDIR /app
+                COPY . .
+                RUN pip install --no-cache-dir -r requirements.txt && python manage.py collectstatic --no-input
+                RUN useradd --create-home app && mkdir /data && chown app /data
+                USER app
+                ENV DJANGO_DATABASE=/data/site.db
+                VOLUME /data
+                EXPOSE 8000
+                # Give DJANGO_SECRET_KEY and DJANGO_ALLOWED_HOSTS to the container.
+                CMD ["sh", "-c", "python manage.py migrate --no-input && exec gunicorn app.wsgi --bind 0.0.0.0:8000"]
+
+                """,
             "python" => $"""
                 FROM python:3.13-slim
                 WORKDIR /app
@@ -1078,6 +1424,17 @@ public static class Scaffolder
                 CMD {(p.Framework == "flask"
                     ? "[\"python\", \"-m\", \"flask\", \"--app\", \"app.main\", \"run\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]"
                     : "[\"python\", \"-m\", \"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]")}
+
+                """,
+            "typescript" when IsReact(p) => """
+                FROM node:24-slim AS build
+                WORKDIR /source
+                COPY . .
+                RUN npm install && npm run build
+
+                FROM nginxinc/nginx-unprivileged:stable-alpine
+                COPY --from=build /source/dist /usr/share/nginx/html
+                EXPOSE 8080
 
                 """,
             "typescript" => """

@@ -1,263 +1,240 @@
 # LMMarketPulse
 
-LMMarketPulse est une application de bureau multiplateforme d’analyse de
-séries de marché, construite avec C#, .NET 11 et Avalonia. Elle permet de
-saisir ou d’importer des données historiques, d’effectuer des prévisions,
-d’analyser des indicateurs techniques, de consulter des actualités financières
-et d’afficher les résultats sous forme de graphiques. Il s’agit d’un outil
-d’exploration : les prévisions sont des estimations, pas des conseils en
-investissement ni une garantie de performance future.
+LMMarketPulse is a cross-platform desktop application for analyzing market series, built
+with C#, .NET 11 and Avalonia. It lets you enter or import historical data, run
+forecasts, analyze technical indicators, read financial news and display the results as
+charts. It is an exploration tool: forecasts are estimates, not investment advice or a
+guarantee of future performance.
 
-## Fonctionnalités actuelles
+## Current features
 
-### Données de marché
+### Market data
 
-- Téléchargement des historiques quotidiens depuis Yahoo Finance.
-- Téléchargement de l’historique quotidien complet des cryptomonnaies depuis
-  Yahoo Finance, avec les données publiques de Binance en secours pour la
-  plupart d’entre elles.
-- Recherche dans un catalogue intégré d’instruments : indices, actions,
-  matières premières, métaux et cryptomonnaies.
-- Choix d’une période : 1 mois, 3 mois, 6 mois, 1 an ou toutes les données
-  disponibles.
-- Affichage des données Close/valeur, OHLC et volume.
-- Saisie manuelle d’une série séparée par des points-virgules, virgules,
-  espaces, tabulations ou sauts de ligne.
-- Calcul et affichage des variations en pourcentage des cours et volumes.
-- Enregistrement local des données dans SQLite : seuls les jours manquants ou
-  récents sont téléchargés, et l’historique local reste utilisable si le
-  fournisseur est indisponible. La date la plus récente est alors affichée.
+- Download of daily histories from Yahoo Finance.
+- Download of the full daily history of cryptocurrencies from Yahoo Finance, with the
+  public data of Binance as a backup for most of them.
+- Search in a built-in catalog of instruments: indices, stocks, commodities, metals and
+  cryptocurrencies.
+- Choice of a period: 1 month, 3 months, 6 months, 1 year or all available data.
+- Display of Close/value, OHLC and volume data.
+- Manual entry of a series separated by semicolons, commas, spaces, tabs or line breaks.
+- Calculation and display of the percentage changes of prices and volumes.
+- Local storage of the data in SQLite: only missing or recent days are downloaded, and
+  the local history remains usable if the provider is unavailable. The most recent date
+  is then displayed.
 
-Le volume Yahoo d’une action représente un nombre de titres échangés ; celui
-d’une cryptomonnaie est exprimé en USD. Les cours Binance sont ceux d’une seule
-plateforme, en USDT, et sont enregistrés séparément. Les listes et
-classements intégrés ne sont pas actualisés automatiquement.
+The Yahoo volume of a stock is a number of shares traded; that of a cryptocurrency is
+expressed in USD. Binance prices come from a single platform, in USDT, and are stored
+separately. The built-in lists and rankings are not updated automatically.
 
-### Prévisions
+### Forecasts
 
-LMMarketPulse peut calculer un horizon de 1 à 24 périodes avec un ou plusieurs
-des modèles suivants :
+LMMarketPulse can calculate a horizon of 1 to 24 periods with one or more of the
+following models:
 
-- Régression linéaire ;
-- moyenne mobile ;
-- EMA ;
-- Stochastic ;
-- MACD ;
-- RSI ;
-- Ichimoku ;
-- DMI ;
-- ADX ;
-- lissage exponentiel double de Holt ;
-- ARIMA (1,1,0) ;
-- Chronos-Bolt-Tiny avec inférence ONNX.
+- linear regression;
+- moving average;
+- EMA;
+- Stochastic;
+- MACD;
+- RSI;
+- Ichimoku;
+- DMI;
+- ADX;
+- Holt's double exponential smoothing;
+- ARIMA (1,1,0);
+- Chronos-Bolt-Tiny with ONNX inference.
 
-Les prévisions peuvent être calculées à partir des observations absolues ou
-des variations successives en pourcentage. En mode pourcentage, les variations
-projetées sont ramenées au dernier cours et les cours doivent être strictement
-positifs.
+Forecasts can be calculated from absolute observations or from successive percentage
+changes. In percentage mode, the projected changes are applied to the last price, and the
+prices must be strictly positive.
 
-Les modèles techniques tels que Stochastic, Ichimoku, DMI et ADX peuvent
-nécessiter des données OHLC complètes provenant d’un fournisseur plutôt qu’une
-série saisie manuellement composée uniquement de cours de clôture. L’interface
-vérifie les nombres d’observations et les paramètres avant le calcul.
+Technical models such as Stochastic, Ichimoku, DMI and ADX may need complete OHLC data
+from a provider rather than a manually entered series made only of closing prices. The
+interface checks the number of observations and the parameters before the calculation.
 
-La vue de résultats peut présenter les projections de chaque modèle, la moyenne
-des modèles sélectionnés, la dynamique projetée, les informations sur les
-modèles et les détails de calcul.
+The results view can show the projections of each model, the average of the selected
+models, the projected momentum, information about the models and the details of the
+calculation.
 
 ### Chronos-Bolt-Tiny ONNX
 
-L’option Chronos-Bolt-Tiny utilise un export communautaire ONNX quantifié et
-retourne le quantile médian (`q50`). L’application télécharge le modèle lors de
-sa première utilisation, vérifie sa taille et son empreinte SHA-256 configurées,
-puis le conserve dans le cache local. La disponibilité et les conditions de
-licence de l’export doivent être vérifiées indépendamment avant toute
-utilisation.
+The Chronos-Bolt-Tiny option uses a quantized community ONNX export and returns the median
+quantile (`q50`). The application downloads the model the first time it is used, checks
+its size and its configured SHA-256 hash, then keeps it in the local cache. The
+availability and the license terms of the export must be checked independently before any
+use.
 
-### Actualités et analyse de sentiment
+### News and sentiment analysis
 
-- Actualisation des actualités financières mondiales depuis le flux RSS de
-  Google News.
-- Affichage de la date/heure de publication, de la source, du sous-jacent
-  détecté, du titre et du sentiment.
-- Chargement des actualités propres à un instrument dans l’espace News.
-- Filtrage des points d’actualités mondiales, propres à l’instrument ou neutres
-  sur le graphique de l’instrument.
-- Filtre de sentiment dans les espaces NEWS et CORPORATE : seuls les points dont
-  le score est compris entre les deux bornes choisies, par exemple de
-  `-2.0 Negative` à `+1.2 Positive`, restent sur le graphique. Les points neutres
-  exigent aussi de cocher **Neutral News** ou **Neutral Macro**.
-- Analyse des titres avec une analyse lexicale déterministe ou un modèle ONNX
-  de sentiment compatible.
+- Refresh of world financial news from the Google News RSS feed.
+- Display of the publication date and time, the source, the detected underlying, the
+  title and the sentiment.
+- Loading of the news of an instrument in the News workspace.
+- Filtering of the world, instrument or neutral news points on the chart of the
+  instrument.
+- Sentiment filter in the NEWS and CORPORATE workspaces: only the points whose score is
+  between the two chosen bounds, for example from `-2.0 Negative` to `+1.2 Positive`,
+  remain on the chart. Neutral points also require **Neutral News** or **Neutral Macro**
+  to be checked.
+- Analysis of the titles with a deterministic lexical analysis or a compatible ONNX
+  sentiment model.
 
-Le score de sentiment est compris entre -10 (négatif) et +10 (positif). Le
-résultat lexical de secours est identifié avec `(fallback)` et n’est pas un
-grand modèle de langage.
+The sentiment score is between -10 (negative) and +10 (positive). The lexical fallback
+result is marked `(fallback)` and is not a large language model.
 
-Un modèle Microsoft.ML.OnnxRuntime optionnel peut être placé dans
-`Models/news-sentiment.onnx` relativement au répertoire de sortie/déploiement
-de l’application. L’intégration prend en charge une entrée tensorielle de
-texte et une sortie flottante à 1, 2 ou 3 valeurs. Les sorties à trois valeurs
-sont interprétées comme négatif/neutre/positif. L’architecture, le
-prétraitement, le tokenizer, l’ordre des classes, la licence et les conditions
-de redistribution du modèle doivent correspondre à l’export utilisé.
+An optional Microsoft.ML.OnnxRuntime model can be placed in `Models/news-sentiment.onnx`,
+relative to the output/deployment directory of the application. The integration supports a
+text tensor input and a float output of 1, 2 or 3 values. Outputs of three values are read
+as negative/neutral/positive. The architecture, preprocessing, tokenizer, class order,
+license and redistribution terms of the model must match the export used.
 
-LMMarketPulse n’utilise aucun runtime Python pour l’analyse de sentiment.
+LMMarketPulse uses no Python runtime for sentiment analysis.
 
-### Graphiques et espace instrument
+### Charts and instrument workspace
 
-L’application peut afficher :
+The application can display:
 
-- les cours historiques et les lignes de prévision ;
-- les cours en mode Close, barres OHLC ou chandeliers ;
-- les volumes échangés ou agrégés et leurs variations en pourcentage ;
-- les graphiques des indicateurs techniques ;
-- une moyenne mobile configurable pour l’instrument ;
-- les projections individuelles et la moyenne des modèles ;
-- les actualités propres à un instrument superposées au graphique ;
-- les news mondiales et propres à l’instrument dans l’espace News.
+- historical prices and forecast lines;
+- prices in Close mode, as OHLC bars or as candlesticks;
+- traded or aggregated volumes and their percentage changes;
+- the charts of the technical indicators;
+- a configurable moving average for the instrument;
+- the individual projections and the average of the models;
+- the news of an instrument over its chart;
+- world and instrument news in the News workspace.
 
-### Workspace CORPORATE
+### CORPORATE workspace
 
-- bouton **CORPORATE** à droite de **NEWS** ;
-- volet macroéconomique remplaçant les actualités mondiales : téléchargement
-  depuis les organismes officiels américains (BEA, BLS, Census Bureau, Réserve
-  fédérale, Fed de New York) sans clé d’API ou depuis Yahoo Finance, sélection
-  d’une série, affichage local et sauvegarde des observations dans la base
-  SQLite de l’application ;
-- téléchargement global automatique à la première ouverture du workspace
-  CORPORATE, relançable à tout moment avec le bouton toujours actif DOWNLOAD ALL,
-  avec colonnes DATE & TIME, TYPE MACRO, VALUE et SENTIMENT MARKET ;
-- le catalogue inclut plusieurs séries par catégorie pour Inflation, Labor,
-  Monetary Policy, Interest Rate, Production et External Sector ; DOWNLOAD ALL
-  télécharge et sauvegarde ces séries dans la base locale. La sélection d’une
-  série absente du cache tente aussi son téléchargement individuel ;
-- espace instrument avec graphique de cours, mais avec les actions
-  corporatives à la place des news d’instrument ;
-- téléchargement des dividendes et splits Yahoo Finance pour les instruments
-  Yahoo, avec sauvegarde des actions dans SQLite ;
-- les données de marché et actions en cache utilisent le mécanisme local commun
-  à l’application ;
-- l’espace instrument CORPORATE reprend les modes de graphique Line/OHLC/
-  Candlestick, la moyenne mobile et le graphique de volume du workspace NEWS ;
-  les actions corporatives de l’instrument sont affichées en points rouges ;
-  les observations macroéconomiques disponibles sont affichées en points gris,
-  à la date la plus proche dans le graphique. Les événements situés hors de la
-  période affichée ne sont pas montrés.
+- **CORPORATE** button to the right of **NEWS**;
+- macroeconomic panel in place of the world news: download from the official US agencies
+  (BEA, BLS, Census Bureau, Federal Reserve, New York Fed) without an API key or from
+  Yahoo Finance, selection of a series, local display, and storage of the observations in
+  the SQLite database of the application;
+- automatic global download when the CORPORATE workspace is first opened, which can be
+  restarted at any time with the always active DOWNLOAD ALL button, with the columns DATE
+  & TIME, TYPE MACRO, VALUE and SENTIMENT MARKET;
+- the catalog includes several series per category for Inflation, Labor, Monetary Policy,
+  Interest Rate, Production and External Sector; DOWNLOAD ALL downloads these series and
+  stores them in the local database. Selecting a series that is not in the cache also
+  tries to download it individually;
+- instrument workspace with a price chart, but with corporate actions in place of the
+  instrument news;
+- download of Yahoo Finance dividends and splits for Yahoo instruments, with storage of
+  the actions in SQLite;
+- cached market data and actions use the local mechanism shared by the whole application;
+- the CORPORATE instrument workspace has the Line/OHLC/Candlestick chart modes, the moving
+  average and the volume chart of the NEWS workspace; the corporate actions of the
+  instrument are shown as red points; the available macroeconomic observations are shown
+  as gray points, at the nearest date in the chart. Events outside the displayed period
+  are not shown.
 
-### Sources des données
+### Data sources
 
-| Données | Source principale | Secours |
+| Data | Main source | Backup |
 | --- | --- | --- |
-| Indices, actions, matières premières, devises | Yahoo Finance | Historique local |
-| Cryptomonnaies | Yahoo Finance | Historique local, puis Binance pour 14 des 20 cryptomonnaies |
-| PIB, inflation PCE, commerce extérieur réel, exportations nettes | BEA | FRED |
-| Inflation CPI, emploi, chômage | BLS, complété par DBnomics pour les années anciennes | FRED |
-| Taux, inflation anticipée, bilan de la Fed, production industrielle, indice du dollar pondéré | Réserve fédérale | FRED |
-| Taux cible de la Fed (depuis décembre 2008) | Fed de New York | FRED |
-| Mises en chantier, balance commerciale | Census Bureau | FRED |
-| Inscriptions hebdomadaires au chômage | FRED | Aucun |
-| Dividendes et splits | Yahoo Finance | Historique local |
-| Actualités | Google News RSS | Aucun |
+| Indices, stocks, commodities, currencies | Yahoo Finance | Local history |
+| Cryptocurrencies | Yahoo Finance | Local history, then Binance for 14 of the 20 cryptocurrencies |
+| GDP, PCE inflation, real foreign trade, net exports | BEA | FRED |
+| CPI inflation, employment, unemployment | BLS, completed by DBnomics for older years | FRED |
+| Rates, expected inflation, Fed balance sheet, industrial production, weighted dollar index | Federal Reserve | FRED |
+| Fed target rate (since December 2008) | New York Fed | FRED |
+| Housing starts, trade balance | Census Bureau | FRED |
+| Weekly unemployment claims | FRED | None |
+| Dividends and splits | Yahoo Finance | Local history |
+| News | Google News RSS | None |
 
-Aucune de ces sources ne demande de clé ni d’inscription. Le BLS limite l’accès
-sans clé à 25 demandes par jour ; l’application regroupe ses séries dans une
-seule demande par actualisation.
+None of these sources requires a key or a registration. The BLS limits access without a
+key to 25 requests per day; the application groups its series in a single request per
+refresh.
 
-### Limites connues
+### Known limits
 
-- Les cours déjà enregistrés ne sont pas réajustés après une division d’actions.
-- Au-delà de 800 barres, les graphiques sont condensés en conservant les plus
-  hauts et les plus bas. Les calculs utilisent toujours toutes les données.
-- L’historique disponible dépend de chaque instrument : par exemple, depuis 2014
-  pour Bitcoin et depuis 2017 pour Ethereum.
+- Prices already stored are not readjusted after a stock split.
+- Beyond 800 bars, the charts are condensed while keeping the highest and lowest values.
+  Calculations always use all the data.
+- The available history depends on each instrument: for example, since 2014 for Bitcoin
+  and since 2017 for Ethereum.
 
-## Fichiers locaux et emplacements
+## Local files and locations
 
-LMMarketPulse utilise `Environment.SpecialFolder.LocalApplicationData`.
+LMMarketPulse uses `Environment.SpecialFolder.LocalApplicationData`.
 
-Sous Windows, le répertoire normal est :
+On Windows, the normal directory is:
 
 ```text
 %LOCALAPPDATA%\LMMarketPulse\
 ```
 
-Emplacements actuels :
+Current locations:
 
-- Base SQLite des données de marché :
+- SQLite database of the market data:
   `%LOCALAPPDATA%\LMMarketPulse\market-data.sqlite3`
-- Modèle Chronos-Bolt-Tiny :
+- Chronos-Bolt-Tiny model:
   `%LOCALAPPDATA%\LMMarketPulse\Models\Chronos-Bolt-Tiny\model_quantized.onnx`
-- Modèle optionnel d’analyse de sentiment :
-  `Models/news-sentiment.onnx`, relativement à
-  `AppContext.BaseDirectory`
-- Journal d’un éventuel plantage :
+- Optional sentiment analysis model:
+  `Models/news-sentiment.onnx`, relative to `AppContext.BaseDirectory`
+- Log of a possible crash:
   `%LOCALAPPDATA%\LMMarketPulse\LMMarketPulse-crash.log`
 
-L’application crée le répertoire utilisateur et la base SQLite si nécessaire.
-Le modèle Chronos est téléchargé dans le cache local lors de sa première
-utilisation. Le modèle de sentiment est recherché séparément dans le répertoire
-de sortie/déploiement et n’est pas placé dans le cache LocalApplicationData.
+The application creates the user directory and the SQLite database if necessary. The
+Chronos model is downloaded to the local cache the first time it is used. The sentiment
+model is looked for separately in the output/deployment directory and is not placed in the
+LocalApplicationData cache.
 
-Sous macOS et Linux, `LocalApplicationData` est résolu vers l’emplacement
-applicatif approprié à la plateforme.
+On macOS and Linux, `LocalApplicationData` resolves to the appropriate application
+location of the platform.
 
-## Structure du projet
+## Project structure
 
-- `MainWindow.axaml` et `MainWindow.axaml.cs` : interface Avalonia et flux
-  applicatifs.
-- `MarketData/` : clients Yahoo Finance, Binance et organismes officiels,
-  catalogue d’instruments, chargement de l’historique, dépôt SQLite et structures
-  des barres de marché.
-- `Forecasting/` : modèles de prévision, intégration Chronos ONNX, présentation
-  des graphiques et calculs d’indicateurs techniques.
-- `NewsSentimentAnalyzer.cs` : analyse lexicale de secours et intégration ONNX
-  optionnelle.
-- `Documents/` : textes annexes du projet.
-- `App.axaml` et `App.axaml.cs` : ressources Avalonia et démarrage.
-- `LMMarketPulse.csproj` : configuration du projet et dépendances NuGet.
+- `MainWindow.axaml` and `MainWindow.axaml.cs`: Avalonia interface and application flows.
+- `MarketData/`: Yahoo Finance, Binance and official agency clients, instrument catalog,
+  history loading, SQLite repository and market bar structures.
+- `Forecasting/`: forecasting models, Chronos ONNX integration, chart presentation and
+  technical indicator calculations.
+- `NewsSentimentAnalyzer.cs`: lexical fallback analysis and optional ONNX integration.
+- `Documents/`: additional texts of the project.
+- `App.axaml` and `App.axaml.cs`: Avalonia resources and startup.
+- `LMMarketPulse.csproj`: project configuration and NuGet dependencies.
 
 ## Technologies
 
-- C# et .NET 11 ;
-- Avalonia 12 ;
-- LiveChartsCore avec SkiaSharp pour Avalonia ;
-- Microsoft.ML.OnnxRuntime ;
-- Microsoft.Data.Sqlite ;
-- Yahoo Finance, Binance, BEA, BLS, DBnomics, Census Bureau, Réserve fédérale,
-  FRED et Google News RSS.
+- C# and .NET 11;
+- Avalonia 12;
+- LiveChartsCore with SkiaSharp for Avalonia;
+- Microsoft.ML.OnnxRuntime;
+- Microsoft.Data.Sqlite;
+- Yahoo Finance, Binance, BEA, BLS, DBnomics, Census Bureau, Federal Reserve, FRED and
+  Google News RSS.
 
-## Prérequis
+## Prerequisites
 
-- SDK .NET 11 ;
-- accès Internet pour les sources de données ci-dessus et le
-  téléchargement initial de Chronos-Bolt-Tiny ;
-- prise en charge Avalonia et des dépendances natives/runtime de la plateforme.
+- .NET 11 SDK;
+- Internet access for the data sources above and the first download of Chronos-Bolt-Tiny;
+- support for Avalonia and its native/runtime dependencies on the platform.
 
-## Compilation et exécution
+## Build and run
 
-Depuis la racine du dépôt :
+From the root of the repository:
 
 ```powershell
 dotnet restore LMMarketPulse\LMMarketPulse.csproj
 dotnet run --project LMMarketPulse\LMMarketPulse.csproj
 ```
 
-Pour compiler sans lancer l’application :
+To build without starting the application:
 
 ```powershell
 dotnet build LMMarketPulse\LMMarketPulse.csproj
 ```
 
-## Fiabilité et données
+## Reliability and data
 
-Les informations de marché peuvent être retardées, incomplètes ou affectées par
-la disponibilité des fournisseurs et le comportement de leurs API. Yahoo
-Finance, Binance, les organismes officiels, DBnomics, FRED, Google News et les
-sources de modèles doivent être utilisés conformément à leurs conditions. Les
-données mises en cache et les prévisions peuvent être anciennes ou incomplètes.
+Market information can be delayed, incomplete or affected by the availability of the
+providers and the behavior of their APIs. Yahoo Finance, Binance, the official agencies,
+DBnomics, FRED, Google News and the model sources must be used in accordance with their
+terms. Cached data and forecasts can be old or incomplete.
 
-Les sorties des prévisions ne constituent pas des signaux de trading et ne
-remplacent pas une analyse financière professionnelle. Les résultats de
-sentiment sont exploratoires et peuvent être inexacts ; l’analyse lexicale de
-secours n’est pas un modèle de langage.
+Forecast outputs are not trading signals and do not replace professional financial
+analysis. Sentiment results are exploratory and can be inaccurate; the lexical fallback
+analysis is not a language model.
