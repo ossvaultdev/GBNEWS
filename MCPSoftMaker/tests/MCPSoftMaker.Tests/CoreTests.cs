@@ -27,6 +27,43 @@ public class CoreTests
         Assert.NotEmpty(workspace.Store.Screens(created.Project.Id));
     }
 
+    [Theory]
+    [InlineData("react", "tsx", true)]
+    [InlineData("react", "tsx", false)]
+    [InlineData("react-jsx", "jsx", true)]
+    [InlineData("react-jsx", "jsx", false)]
+    public async Task React_pages_use_the_chosen_language(string framework, string extension, bool tests)
+    {
+        using var workspace = new TemporaryWorkspace();
+        var created = await workspace.Projects.CreateAsync(workspace.Options("Pages", framework, ProjectType.WebServer, "typescript") with { Tests = tests, Docker = true });
+        var folder = created.Project.Folder;
+        Assert.True(File.Exists(Path.Combine(folder, "src", "App." + extension)));
+        Assert.Contains($"/src/main.{extension}", File.ReadAllText(Path.Combine(folder, "index.html")));
+        Assert.Equal(tests, File.Exists(Path.Combine(folder, "tests", "App.test." + extension)));
+        Assert.Equal(extension == "tsx", File.Exists(Path.Combine(folder, "tsconfig.json")));
+        var package = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(folder, "package.json")))!;
+        Assert.Equal(tests, package["scripts"]!["test"] is not null);
+        Assert.Equal(extension == "tsx", package["devDependencies"]!["typescript"] is not null);
+        Assert.Contains("nginx", File.ReadAllText(Path.Combine(folder, "Dockerfile")));
+    }
+
+    [Fact]
+    public async Task Python_sites_use_the_right_templates_and_hold_no_secret()
+    {
+        using var workspace = new TemporaryWorkspace();
+        async Task<SoftProject> Site(string framework) =>
+            (await workspace.Projects.CreateAsync(workspace.Options("Site-" + framework, framework, ProjectType.WebServer, "python") with { Docker = true })).Project;
+        var (django, fast, flask) = (await Site("django"), await Site("fastapi-jinja2"), await Site("flask"));
+
+        Assert.Contains("{% static 'site.css' %}", File.ReadAllText(Path.Combine(django.Folder, "app/templates/home.html")));
+        Assert.Contains("path='site.css').path }}", File.ReadAllText(Path.Combine(fast.Folder, "app/templates/home.html")));
+        Assert.Contains("filename='site.css') }}", File.ReadAllText(Path.Combine(flask.Folder, "app/templates/home.html")));
+        Assert.Contains("get_random_secret_key()", File.ReadAllText(Path.Combine(django.Folder, "app/settings.py")));
+        Assert.Contains("gunicorn app.wsgi", File.ReadAllText(Path.Combine(django.Folder, "Dockerfile")));
+        Assert.Contains(ClaudeService.Arguments(django), a => a.Contains("python manage.py migrate"));
+        Assert.DoesNotContain(ClaudeService.Arguments(flask), a => a.Contains("manage.py"));
+    }
+
     [Fact]
     public async Task Maui_exists_for_computers_and_for_phones()
     {

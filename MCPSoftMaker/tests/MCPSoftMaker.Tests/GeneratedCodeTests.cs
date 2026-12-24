@@ -90,6 +90,31 @@ public class GeneratedCodeTests
             .Where(f => !f.Contains("obj")), f => File.ReadAllText(f).Contains("LMMarketPulse"));
     }
 
+    /// <summary>Without its script, a Blazor page appears but its buttons do nothing.</summary>
+    [Fact]
+    public async Task A_Blazor_site_serves_its_script()
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = await workspace.CreateAsync("My-Site", "blazor", ProjectType.WebServer);
+        await BuildAsync(project);
+        using var server = Process.Start(new ProcessStartInfo("dotnet", ["run", "--no-build", "--project", "src/My-Site", "--urls", "http://127.0.0.1:5986"])
+        {
+            WorkingDirectory = project.Folder, UseShellExecute = false
+        })!;
+        try
+        {
+            using var http = new HttpClient { BaseAddress = new Uri("http://127.0.0.1:5986") };
+            await WaitAsync(http);
+            Assert.Contains("<h1>My-Site</h1>", await http.GetStringAsync("/"));
+            Assert.Equal(HttpStatusCode.OK, (await http.GetAsync("/_framework/blazor.web.js")).StatusCode);
+        }
+        finally
+        {
+            server.Kill(true);
+            await server.WaitForExitAsync();
+        }
+    }
+
     /// <summary>Two local servers answer like Claude and Ollama: no key and no internet are needed.</summary>
     [Fact]
     public async Task The_agents_of_a_project_work()
