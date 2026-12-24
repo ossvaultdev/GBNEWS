@@ -145,8 +145,8 @@ language. Other commands are refused. Review the code before you publish it.
 - The design is not read back from the source code. Changes made in the code do not
   appear in the interface.
 - The C#, Django, Flask, FastAPI, React, Express, Swing and Spring Boot projects, Tkinter,
-  the desktop version of Avalonia mobile, the PWA and Expo have been built or tested. The
-  PySide6, Electron and Kivy windows and the Android Java project have not been run yet.
+  PySide6, Electron, the desktop version of Avalonia mobile, the PWA and Expo have been
+  built or tested. The Kivy window and the Android Java project have not been run yet.
 - The Dockerfiles and the GitHub Actions workflows have not been run yet.
 - No application has been installed on a phone yet. The Android, iPhone and mobile MAUI
   code compiles, but the packages to install have not been built.
