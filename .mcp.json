@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "softmaker": {
+      "command": "dotnet",
+      "args": ["MCPSoftMaker/src/MCPSoftMaker/bin/Release/net11.0/MCPSoftMaker.dll", "--mcp"]
+    }
+  }
+}

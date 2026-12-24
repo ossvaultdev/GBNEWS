@@ -1,12 +1,13 @@
 # GBNEWS
 
-This repository contains three independent .NET 11 applications:
+This repository contains four independent .NET 11 applications:
 
 | Project | Type | Purpose | Documentation |
 | --- | --- | --- | --- |
 | **DPRMS** | Web (ASP.NET Core Razor Pages) | Acquire data from APIs, transform it, and export it | [DPRMS/README.md](./DPRMS/README.md) |
 | **LM Market Pulse** | Desktop (Avalonia) | Analyze and forecast market series, with news and macroeconomic data | [LMMarketPulse/README.md](./LMMarketPulse/README.md) (in French) |
 | **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects and use local models | [OmniAIStudio/README.md](./OmniAIStudio/README.md) |
+| **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with the mouse and have Claude Code write them | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
 
 This repository is developed within the framework of a four-month internship
 at [GB News](https://www.gbnews.ch/) toward becoming a software engineer
@@ -21,7 +22,7 @@ git clone https://github.com/ossvaultdev/GBNEWS.git
 cd GBNEWS
 ```
 
-`OmniAIStudio.slnx` contains all three applications. Build everything and run
+`OmniAIStudio.slnx` contains all four applications. Build everything and run
 the tests with:
 
 ```powershell
@@ -84,4 +85,17 @@ Chat requires Ollama and image generation requires ComfyUI; both run separately.
 
 ```powershell
 dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
+```
+
+## MCPSoftMaker
+
+MCPSoftMaker is an Avalonia application and an MCP server for Claude Code:
+
+- creates desktop, web and web API projects in C#, Python, TypeScript or Java,
+  locally and optionally in a GitHub repository;
+- draws screens, links, functions and data sources by drag and drop;
+- sends the design to Claude Code, which writes the program.
+
+```powershell
+dotnet run --project MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj
 ```

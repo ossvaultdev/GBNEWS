@@ -12,5 +12,10 @@
   <Folder Name="/OmniAIStudio/tests/">
     <Project Path="OmniAIStudio/tests/OmniAI.Data.Tests/OmniAI.Data.Tests.csproj" />
   </Folder>
+  <Folder Name="/MCPSoftMaker/">
+    <Project Path="MCPSoftMaker/src/MCPSoftMaker.Core/MCPSoftMaker.Core.csproj" />
+    <Project Path="MCPSoftMaker/src/MCPSoftMaker/MCPSoftMaker.csproj" />
+    <Project Path="MCPSoftMaker/tests/MCPSoftMaker.Tests/MCPSoftMaker.Tests.csproj" />
+  </Folder>
   <Project Path="LMMarketPulse/LMMarketPulse.csproj" />
 </Solution>
