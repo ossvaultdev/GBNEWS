@@ -1,0 +1,15 @@
+@server = http://localhost:5000
+
+GET {{server}}/api/contacts
+
+###
+POST {{server}}/api/contacts
+Content-Type: application/json
+
+{ "name": "Ada Lovelace", "email": "ada@example.com", "phone": "" }
+
+###
+GET {{server}}/api/contacts?search=ada
+
+###
+DELETE {{server}}/api/contacts/1

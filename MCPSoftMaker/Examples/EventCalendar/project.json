@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "name": "EventCalendar",
+  "category": "Web sites",
+  "description": "The events of an association: calendar, registration, places left and reminders.",
+  "guide": "Two people must not take the last place: Register checks it in a transaction. The administration site of Django manages the events.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "python",
+  "framework": "django",
+  "docker": true,
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The calendar.",
+      "width": 960,
+      "height": 432,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "NavBar", "name": "MainBar", "text": "Events | My registrations", "x": 24, "y": 24, "width": 560, "height": 48},
+        {"kind": "CalendarView", "name": "EventCalendar", "x": 24, "y": 88, "width": 912, "height": 320}
+      ]
+    },
+    {
+      "name": "Event",
+      "kind": "Page",
+      "notes": "One event.",
+      "width": 960,
+      "height": 576,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextViewer", "name": "EventText", "text": "Place, day and description", "x": 24, "y": 24, "width": 912, "height": 200},
+        {"kind": "Label", "name": "PlacesText", "text": "12 places left", "x": 24, "y": 240, "width": 300, "height": 24},
+        {"kind": "Form", "name": "RegistrationForm", "text": "Name | E-mail", "x": 24, "y": 280, "width": 912, "height": 224},
+        {"kind": "Button", "name": "RegisterButton", "text": "Register", "x": 24, "y": 520, "width": 112, "height": 32}
+      ]
+    }
+  ],
+  "links": [{"from": "Home", "to": "Event", "control": "EventCalendar", "label": "Open"}],
+  "functions": [
+    {
+      "name": "Register",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Event.RegisterButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Events", "detail": "Places left, with a lock", "x": 260, "y": 40},
+        {"kind": "Condition", "detail": "Is a place left?", "x": 480, "y": 40},
+        {"kind": "Write data", "target": "data:Events", "detail": "Registrations", "x": 700, "y": 40},
+        {"kind": "Send email", "detail": "Confirmation with a link to cancel", "x": 920, "y": 40},
+        {"kind": "Show message", "detail": "The event is full", "x": 700, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3, "label": "yes"}, {"from": 2, "to": 5, "label": "no"}, {"from": 3, "to": 4}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Events",
+      "kind": "SQLite",
+      "location": "data/Events.db",
+      "tables": "Events: Id integer, Title text, Day date, Place text, Places integer\nRegistrations: Id integer, EventId integer, Name text, Email text"
+    }
+  ]
+}

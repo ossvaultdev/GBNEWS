@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "name": "FlashCards",
+  "category": "Science and education",
+  "description": "Cards to learn words, shown again just before they are forgotten.",
+  "guide": "PlanNextDay decides when a card comes back: a right answer makes the delay longer. Import your own cards with a CSV file.",
+  "type": "Mobile",
+  "navigation": "Stack",
+  "language": "python",
+  "framework": "kivy",
+  "screens": [
+    {
+      "name": "HomeScreen",
+      "kind": "Screen",
+      "notes": "The decks.",
+      "width": 390,
+      "height": 780,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "AppBar", "name": "TitleBar", "text": "Flash cards", "x": 16, "y": 16, "width": 358, "height": 56},
+        {"kind": "ListBox", "name": "DeckList", "text": "Deck | Cards for today", "x": 16, "y": 84, "width": 358, "height": 128},
+        {"kind": "FloatingButton", "name": "AddButton", "x": 16, "y": 224, "width": 56, "height": 56}
+      ]
+    },
+    {
+      "name": "CardScreen",
+      "kind": "Screen",
+      "notes": "One card.",
+      "width": 390,
+      "height": 780,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "ProgressBar", "name": "DayProgress", "x": 16, "y": 16, "width": 358, "height": 16},
+        {"kind": "Label", "name": "QuestionText", "text": "Question", "x": 16, "y": 44, "width": 358, "height": 24},
+        {"kind": "Button", "name": "ShowButton", "text": "Show the answer", "x": 16, "y": 80, "width": 358, "height": 44},
+        {"kind": "Label", "name": "AnswerText", "text": "Answer", "x": 16, "y": 136, "width": 358, "height": 24},
+        {"kind": "Button", "name": "KnownButton", "text": "I knew it", "x": 16, "y": 172, "width": 358, "height": 44},
+        {"kind": "Button", "name": "ForgottenButton", "text": "I forgot", "x": 16, "y": 228, "width": 358, "height": 44}
+      ]
+    },
+    {
+      "name": "EditScreen",
+      "kind": "Screen",
+      "notes": "Adds a card.",
+      "width": 390,
+      "height": 780,
+      "mapX": 300,
+      "mapY": 150,
+      "controls": [
+        {"kind": "TextBox", "name": "QuestionBox", "x": 16, "y": 16, "width": 358, "height": 44},
+        {"kind": "TextBox", "name": "AnswerBox", "x": 16, "y": 72, "width": 358, "height": 44},
+        {"kind": "Button", "name": "SaveButton", "text": "Save", "x": 16, "y": 128, "width": 358, "height": 44}
+      ]
+    }
+  ],
+  "links": [
+    {"from": "HomeScreen", "to": "CardScreen", "control": "DeckList", "label": "Learn"},
+    {"from": "HomeScreen", "to": "EditScreen", "control": "AddButton", "label": "Add"}
+  ],
+  "functions": [
+    {
+      "name": "ShowCard",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:HomeScreen.DeckList", "detail": "SelectionChanged", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Cards", "detail": "Cards whose day has come", "x": 260, "y": 40},
+        {"kind": "Set value", "target": "control:CardScreen.QuestionText", "detail": "First card", "x": 480, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}]
+    },
+    {
+      "name": "PlanNextDay",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:CardScreen.KnownButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Calculate", "detail": "Delay x 2.5, or 1 day when forgotten", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Cards", "detail": "Delay and NextDay", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:CardScreen.DayProgress", "detail": "Progress", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ],
+  "data": [{"name": "Cards", "kind": "SQLite", "location": "data/Cards.db", "tables": "Cards: Id integer, Deck text, Question text, Answer text, Delay integer, NextDay date"}]
+}

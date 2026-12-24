@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "name": "BlogSite",
+  "category": "Web sites",
+  "description": "A blog with articles in Markdown, comments to approve and an RSS feed.",
+  "guide": "A comment is shown only after the author has approved it. The Markdown is cleaned before it becomes HTML.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "typescript",
+  "framework": "express-ejs",
+  "tools": "Prisma ORM (Apache-2.0)",
+  "docker": true,
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The articles.",
+      "width": 960,
+      "height": 472,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "NavBar", "name": "MainBar", "text": "Articles | About | RSS", "x": 24, "y": 24, "width": 560, "height": 48},
+        {"kind": "ListBox", "name": "ArticleList", "text": "Title | Day | Summary", "x": 24, "y": 88, "width": 912, "height": 360}
+      ]
+    },
+    {
+      "name": "Article",
+      "kind": "Page",
+      "notes": "One article.",
+      "width": 960,
+      "height": 664,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextViewer", "name": "ArticleText", "text": "Article", "x": 24, "y": 24, "width": 912, "height": 300},
+        {"kind": "ListBox", "name": "CommentList", "text": "Comments", "x": 24, "y": 340, "width": 912, "height": 140},
+        {"kind": "TextArea", "name": "CommentBox", "text": "Your comment", "x": 24, "y": 496, "width": 912, "height": 96},
+        {"kind": "Button", "name": "CommentButton", "text": "Send", "x": 24, "y": 608, "width": 112, "height": 32}
+      ]
+    },
+    {
+      "name": "Editor",
+      "kind": "Page",
+      "notes": "For the author.",
+      "width": 960,
+      "height": 464,
+      "mapX": 40,
+      "mapY": 150,
+      "controls": [
+        {"kind": "TextBox", "name": "TitleBox", "text": "Title", "x": 24, "y": 24, "width": 600, "height": 32},
+        {"kind": "TextArea", "name": "MarkdownBox", "text": "Markdown", "x": 24, "y": 72, "width": 448, "height": 320},
+        {"kind": "TextViewer", "name": "Preview", "text": "Preview", "x": 488, "y": 72, "width": 448, "height": 320},
+        {"kind": "Button", "name": "PublishButton", "text": "Publish", "x": 24, "y": 408, "width": 112, "height": 32}
+      ]
+    },
+    {
+      "name": "Moderation",
+      "kind": "Page",
+      "notes": "The comments that wait.",
+      "width": 960,
+      "height": 368,
+      "mapX": 40,
+      "mapY": 260,
+      "controls": [{"kind": "ApprovalList", "name": "CommentApprovals", "x": 24, "y": 24, "width": 912, "height": 320}]
+    }
+  ],
+  "links": [{"from": "Home", "to": "Article", "control": "ArticleList", "label": "Read"}, {"from": "Editor", "to": "Home", "control": "PublishButton", "label": "Published"}],
+  "functions": [
+    {
+      "name": "SendComment",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Article.CommentButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Write data", "target": "data:Blog", "detail": "Comments: not approved", "x": 260, "y": 40},
+        {"kind": "Show message", "detail": "It will appear after its approval", "x": 480, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}]
+    },
+    {
+      "name": "PublishArticle",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Editor.PublishButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Check permission", "detail": "Author", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Blog", "detail": "Articles", "x": 480, "y": 40},
+        {"kind": "Open screen", "target": "screen:Home", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Blog",
+      "kind": "SQLite",
+      "location": "data/Blog.db",
+      "tables": "Articles: Id integer, Title text, Slug text, Markdown text, PublishedAt date\nComments: Id integer, ArticleId integer, Name text, Text text, Approved boolean"
+    }
+  ]
+}

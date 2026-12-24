@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "name": "Guestbook",
+  "category": "Web sites",
+  "description": "A guest book whose messages are saved in SQLite.",
+  "guide": "Run it, open the page and sign. The texts of the visitors are never run as HTML. Before you publish it, ask Claude Code for a protection against forged forms and unwanted messages.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "python",
+  "framework": "flask",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The form, then the messages.",
+      "width": 960,
+      "height": 520,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "NameBox", "notes": "Your name", "x": 24, "y": 24, "width": 400, "height": 32},
+        {"kind": "TextArea", "name": "MessageBox", "notes": "Your message", "x": 24, "y": 72, "width": 912, "height": 120},
+        {"kind": "Button", "name": "SignButton", "text": "Sign", "x": 24, "y": 208, "width": 112, "height": 32},
+        {"kind": "ListBox", "name": "MessageList", "text": "Name | Day | Message", "x": 24, "y": 256, "width": 912, "height": 240}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "SignBook",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Home.SignButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Are the name and the message filled in?", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Messages", "detail": "message", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:Home.MessageList", "detail": "New message first", "x": 700, "y": 40},
+        {"kind": "Show message", "detail": "What is missing", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 4, "label": "no"}, {"from": 2, "to": 3}]
+    }
+  ],
+  "data": [{"name": "Messages", "kind": "SQLite", "location": "guestbook.db", "tables": "message: id integer, name text, text text, day date"}]
+}

@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "name": "SchoolGrades",
+  "category": "Science and education",
+  "description": "Classes, students, marks, averages and school reports.",
+  "guide": "Change the weights in ComputeAverages to follow the rules of your school. The marks are personal data: protect the file.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "java",
+  "framework": "swing",
+  "tools": "FlatLaf (Apache-2.0), Apache PDFBox (Apache-2.0)",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "A class.",
+      "width": 960,
+      "height": 672,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "ComboBox", "name": "ClassBox", "text": "Class", "x": 24, "y": 24, "width": 176, "height": 32},
+        {"kind": "ComboBox", "name": "SubjectBox", "text": "Subject", "x": 216, "y": 24, "width": 176, "height": 32},
+        {"kind": "Button", "name": "ReportButton", "text": "School reports", "x": 408, "y": 24, "width": 160, "height": 32},
+        {"kind": "DataGrid", "name": "MarkGrid", "text": "Student | Test 1 | Test 2 | Average", "x": 24, "y": 72, "width": 912, "height": 320},
+        {"kind": "Histogram", "name": "MarkChart", "text": "Marks of the class", "x": 24, "y": 408, "width": 912, "height": 240}
+      ]
+    },
+    {
+      "name": "StudentWindow",
+      "kind": "Window",
+      "notes": "One student.",
+      "width": 960,
+      "height": 384,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Label", "name": "NameText", "text": "Name", "x": 24, "y": 24, "width": 300, "height": 24},
+        {"kind": "Chart", "name": "ProgressChart", "text": "Progress during the year", "x": 24, "y": 64, "width": 912, "height": 184},
+        {"kind": "TextArea", "name": "CommentBox", "text": "Comment", "x": 24, "y": 264, "width": 912, "height": 96}
+      ]
+    }
+  ],
+  "links": [{"from": "MainWindow", "to": "StudentWindow", "control": "MarkGrid", "label": "Student"}],
+  "functions": [
+    {
+      "name": "ComputeAverages",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.MarkGrid", "detail": "A mark has changed", "x": 40, "y": 40},
+        {"kind": "Write data", "target": "data:School", "detail": "Marks", "x": 260, "y": 40},
+        {"kind": "Calculate", "detail": "Weighted average", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.MarkChart", "detail": "Distribution", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    },
+    {
+      "name": "WriteReports",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.ReportButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Loop", "detail": "Each student", "x": 260, "y": 40},
+        {"kind": "Read data", "target": "data:School", "detail": "Marks and comments", "x": 480, "y": 40},
+        {"kind": "Create PDF", "detail": "One page for each student", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ],
+  "data": [
+    {
+      "name": "School",
+      "kind": "SQLite",
+      "location": "data/School.db",
+      "tables": "Classes: Id integer, Name text\nStudents: Id integer, ClassId integer, Name text\nTests: Id integer, ClassId integer, Subject text, Day date, Weight real\nMarks: Id integer, TestId integer, StudentId integer, Value real"
+    }
+  ]
+}

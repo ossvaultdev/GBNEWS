@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "name": "BooksApi",
+  "category": "Web APIs",
+  "description": "The API of a library: books, search by page, loans and returns.",
+  "guide": "Run it, then call /api/books. Library.cs holds the rules, the controller only answers. Ask Claude Code for a due date and a list of late books.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "csharp",
+  "framework": "controllers",
+  "screens": [
+    {
+      "name": "Books",
+      "kind": "Resource",
+      "notes": "The books and their loans.",
+      "width": 800,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "GET", "name": "ListBooks", "text": "/api/books?search=austen&available=true&page=1", "x": 24, "y": 24, "width": 520, "height": 40},
+        {"kind": "GET", "name": "FindBook", "text": "/api/books/{id}", "x": 24, "y": 80, "width": 520, "height": 40},
+        {"kind": "POST", "name": "AddBook", "text": "/api/books", "x": 24, "y": 136, "width": 520, "height": 40},
+        {"kind": "PUT", "name": "LendBook", "text": "/api/books/{id}/loan", "notes": "409 when the book is already lent.", "x": 24, "y": 192, "width": 520, "height": 40},
+        {"kind": "DELETE", "name": "ReturnBook", "text": "/api/books/{id}/loan", "x": 24, "y": 248, "width": 520, "height": 40}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "LendOneBook",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Books.LendBook", "detail": "Request", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Is the book available?", "x": 260, "y": 40},
+        {"kind": "Write data", "detail": "Borrower", "x": 480, "y": 40},
+        {"kind": "Set value", "detail": "409: already lent", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 3, "label": "no"}]
+    }
+  ]
+}

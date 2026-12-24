@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "name": "QuizBattle",
+  "category": "Games",
+  "description": "Two players answer the same questions on their phones, against the clock.",
+  "guide": "The server decides the score: a phone could cheat. The API of the questions is described in the functions.",
+  "type": "Mobile",
+  "navigation": "BottomTabs",
+  "language": "typescript",
+  "framework": "expo",
+  "screens": [
+    {
+      "name": "HomeTab",
+      "kind": "Tab",
+      "notes": "Starts a game.",
+      "width": 390,
+      "height": 780,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "AppBar", "name": "TitleBar", "text": "Quiz battle", "x": 16, "y": 16, "width": 358, "height": 56},
+        {"kind": "Button", "name": "PlayButton", "text": "Find a player", "x": 16, "y": 84, "width": 358, "height": 44},
+        {"kind": "ListBox", "name": "FriendList", "text": "Friends", "x": 16, "y": 140, "width": 358, "height": 128}
+      ]
+    },
+    {
+      "name": "ScoresTab",
+      "kind": "Tab",
+      "notes": "The ranking.",
+      "width": 390,
+      "height": 780,
+      "mapX": 560,
+      "mapY": 40,
+      "controls": [{"kind": "ScoreBoard", "name": "Ranking", "x": 16, "y": 16, "width": 358, "height": 240}]
+    },
+    {
+      "name": "GameScreen",
+      "kind": "Screen",
+      "notes": "One question.",
+      "width": 390,
+      "height": 780,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "ProgressBar", "name": "TimeBar", "x": 16, "y": 16, "width": 358, "height": 16},
+        {"kind": "Label", "name": "QuestionText", "text": "Question", "x": 16, "y": 44, "width": 358, "height": 24},
+        {"kind": "Button", "name": "ChoiceA", "text": "A", "x": 16, "y": 80, "width": 358, "height": 44},
+        {"kind": "Button", "name": "ChoiceB", "text": "B", "x": 16, "y": 136, "width": 358, "height": 44},
+        {"kind": "Button", "name": "ChoiceC", "text": "C", "x": 16, "y": 192, "width": 358, "height": 44},
+        {"kind": "Label", "name": "OpponentText", "text": "Score of the other player", "x": 16, "y": 248, "width": 358, "height": 24}
+      ]
+    }
+  ],
+  "links": [{"from": "HomeTab", "to": "GameScreen", "control": "PlayButton", "label": "Play"}, {"from": "GameScreen", "to": "ScoresTab", "label": "End"}],
+  "functions": [
+    {
+      "name": "AnswerQuestion",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:GameScreen.ChoiceA", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Call API", "detail": "POST /api/games/{id}/answers", "x": 260, "y": 40},
+        {"kind": "Vibrate", "detail": "Short when right, long when wrong", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:GameScreen.OpponentText", "detail": "Both scores", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ]
+}

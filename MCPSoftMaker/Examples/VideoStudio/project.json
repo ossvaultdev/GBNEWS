@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "name": "VideoStudio",
+  "category": "Media",
+  "description": "A small video editor: import, cut, sound, subtitles and export.",
+  "guide": "The original files never change: the edit is a list of clips. Export needs FFmpeg on the computer.",
+  "type": "Gui",
+  "navigation": "Workspace",
+  "language": "csharp",
+  "framework": "avalonia",
+  "tools": "FFMpegCore (needs FFmpeg) (MIT, FFmpeg: LGPL or GPL), LibVLCSharp (LGPL-2.1)",
+  "screens": [
+    {
+      "name": "EditWorkspace",
+      "kind": "Workspace",
+      "notes": "The edit.",
+      "width": 960,
+      "height": 584,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Button", "name": "ImportButton", "text": "Import", "x": 24, "y": 24, "width": 112, "height": 32},
+        {"kind": "Button", "name": "CutButton", "text": "Cut", "x": 152, "y": 24, "width": 112, "height": 32},
+        {"kind": "Button", "name": "UndoButton", "text": "Undo", "x": 280, "y": 24, "width": 112, "height": 32},
+        {"kind": "MediaBin", "name": "MediaBin", "x": 24, "y": 72, "width": 240, "height": 272},
+        {"kind": "VideoPlayer", "name": "Preview", "x": 280, "y": 72, "width": 440, "height": 272},
+        {"kind": "EffectsPanel", "name": "Effects", "x": 736, "y": 72, "width": 200, "height": 272},
+        {"kind": "Timeline", "name": "Timeline", "x": 24, "y": 360, "width": 912, "height": 200}
+      ]
+    },
+    {
+      "name": "SoundWorkspace",
+      "kind": "Workspace",
+      "notes": "The sound.",
+      "width": 960,
+      "height": 400,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "WaveformView", "name": "Waveform", "x": 24, "y": 24, "width": 912, "height": 96},
+        {"kind": "AudioMixer", "name": "Mixer", "x": 24, "y": 136, "width": 448, "height": 240},
+        {"kind": "Equalizer", "name": "Equalizer", "x": 488, "y": 136, "width": 448, "height": 240}
+      ]
+    },
+    {
+      "name": "ExportWorkspace",
+      "kind": "Workspace",
+      "notes": "The final file.",
+      "width": 960,
+      "height": 400,
+      "mapX": 300,
+      "mapY": 150,
+      "controls": [
+        {"kind": "SubtitleEditor", "name": "Subtitles", "x": 24, "y": 24, "width": 592, "height": 320},
+        {"kind": "ExportPanel", "name": "ExportPanel", "x": 632, "y": 24, "width": 300, "height": 320},
+        {"kind": "ProgressBar", "name": "ExportProgress", "x": 24, "y": 360, "width": 900, "height": 16}
+      ]
+    }
+  ],
+  "links": [{"from": "EditWorkspace", "to": "SoundWorkspace", "label": "Sound"}, {"from": "EditWorkspace", "to": "ExportWorkspace", "label": "Export"}],
+  "functions": [
+    {
+      "name": "CutClip",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:EditWorkspace.CutButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:EditWorkspace.Timeline", "detail": "Clip and play head", "x": 260, "y": 40},
+        {"kind": "Cut clip", "detail": "Two clips of the same file", "x": 480, "y": 40},
+        {"kind": "Write data", "target": "data:Edit", "detail": "Clips, with undo", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:EditWorkspace.Timeline", "detail": "New clips", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    },
+    {
+      "name": "ExportVideo",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:ExportWorkspace.ExportPanel", "detail": "Exported", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Edit", "detail": "Clips in order", "x": 260, "y": 40},
+        {"kind": "Mix audio", "x": 480, "y": 40},
+        {"kind": "Add subtitles", "target": "control:ExportWorkspace.Subtitles", "x": 700, "y": 40},
+        {"kind": "Export media", "detail": "In the background, with a way to stop", "x": 920, "y": 40},
+        {"kind": "Set value", "target": "control:ExportWorkspace.ExportProgress", "detail": "Progress", "x": 1140, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}, {"from": 4, "to": 5}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Edit",
+      "kind": "JSON file",
+      "location": "data/Edit.json",
+      "tables": "Clips: Track text, File text, Start real, End real, Position real\nSubtitles: Start real, End real, Text text"
+    }
+  ]
+}

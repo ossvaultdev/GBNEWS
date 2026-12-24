@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "name": "InvoiceManager",
+  "category": "Business",
+  "description": "Customers, quotes, invoices, payments and reminders, for Windows and Mac.",
+  "guide": "The numbers of the invoices must follow each other without a gap: SaveInvoice does it. Adapt the taxes to your country with your accountant.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "maui-desktop",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The state of the business.",
+      "width": 960,
+      "height": 488,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "KpiTile", "name": "DueTile", "text": "To receive", "x": 24, "y": 24, "width": 288, "height": 96},
+        {"kind": "KpiTile", "name": "LateTile", "text": "Late", "x": 328, "y": 24, "width": 288, "height": 96},
+        {"kind": "KpiTile", "name": "MonthTile", "text": "This month", "x": 632, "y": 24, "width": 288, "height": 96},
+        {"kind": "DataGrid", "name": "InvoiceGrid", "text": "Number | Customer | Total | State", "x": 24, "y": 136, "width": 912, "height": 280},
+        {"kind": "Button", "name": "NewButton", "text": "New invoice", "x": 24, "y": 432, "width": 112, "height": 32},
+        {"kind": "Button", "name": "ReminderButton", "text": "Send reminders", "x": 152, "y": 432, "width": 160, "height": 32}
+      ]
+    },
+    {
+      "name": "InvoiceWindow",
+      "kind": "Window",
+      "notes": "One invoice.",
+      "width": 960,
+      "height": 584,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "ComboBox", "name": "CustomerBox", "text": "Customer", "x": 24, "y": 24, "width": 360, "height": 32},
+        {"kind": "InvoiceEditor", "name": "LineEditor", "x": 24, "y": 72, "width": 576, "height": 320},
+        {"kind": "PrintPreview", "name": "Preview", "x": 616, "y": 72, "width": 320, "height": 440},
+        {"kind": "Button", "name": "SaveButton", "text": "Save and create PDF", "x": 24, "y": 528, "width": 200, "height": 32}
+      ]
+    },
+    {
+      "name": "CustomerWindow",
+      "kind": "Window",
+      "notes": "The customers.",
+      "width": 960,
+      "height": 416,
+      "mapX": 300,
+      "mapY": 150,
+      "controls": [
+        {"kind": "DataGrid", "name": "CustomerGrid", "text": "Name | E-mail | Balance", "x": 24, "y": 24, "width": 912, "height": 320},
+        {"kind": "Button", "name": "AddCustomerButton", "text": "Add", "x": 24, "y": 360, "width": 112, "height": 32}
+      ]
+    }
+  ],
+  "links": [{"from": "MainWindow", "to": "InvoiceWindow", "control": "NewButton", "label": "New"}, {"from": "MainWindow", "to": "CustomerWindow", "label": "Customers"}],
+  "functions": [
+    {
+      "name": "SaveInvoice",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:InvoiceWindow.SaveButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:InvoiceWindow.LineEditor", "detail": "Lines", "x": 260, "y": 40},
+        {"kind": "Calculate", "detail": "Totals by tax rate, in decimal numbers", "x": 480, "y": 40},
+        {"kind": "Write data", "target": "data:Business", "detail": "Invoices, with the next number", "x": 700, "y": 40},
+        {"kind": "Create PDF", "detail": "Invoice", "x": 920, "y": 40},
+        {"kind": "Set value", "target": "control:InvoiceWindow.Preview", "detail": "PDF", "x": 1140, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}, {"from": 4, "to": 5}]
+    },
+    {
+      "name": "RemindCustomers",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.ReminderButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read data", "target": "data:Business", "detail": "Invoices late by 10 days", "x": 260, "y": 40},
+        {"kind": "Show message", "detail": "List to confirm before anything is sent", "x": 480, "y": 40},
+        {"kind": "Loop", "detail": "Each invoice", "x": 700, "y": 40},
+        {"kind": "Send email", "detail": "Reminder with the PDF", "x": 920, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    }
+  ],
+  "data": [
+    {
+      "name": "Business",
+      "kind": "SQLite",
+      "location": "data/Business.db",
+      "tables": "Customers: Id integer, Name text, Address text, Email text\nInvoices: Id integer, Number text, CustomerId integer, Day date, DueDay date, Total real, PaidDay date\nLines: Id integer, InvoiceId integer, Text text, Quantity real, Price real, TaxRate real"
+    }
+  ]
+}

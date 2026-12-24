@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "name": "DeliveryTracker",
+  "category": "Mobile applications",
+  "description": "The round of a delivery driver: addresses, map, proof and signature.",
+  "guide": "Try it in a window of the computer first. It keeps working without a network and sends the proofs later.",
+  "type": "Mobile",
+  "navigation": "Stack",
+  "language": "csharp",
+  "framework": "avalonia-mobile",
+  "tools": "CommunityToolkit.Mvvm (MIT)",
+  "apiServer": true,
+  "screens": [
+    {
+      "name": "RoundScreen",
+      "kind": "Screen",
+      "notes": "The parcels of the day.",
+      "width": 390,
+      "height": 780,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "AppBar", "name": "TitleBar", "text": "My round", "x": 16, "y": 16, "width": 358, "height": 56},
+        {"kind": "SwipeList", "name": "ParcelList", "text": "Parcel | Address | State", "x": 16, "y": 84, "width": 358, "height": 300},
+        {"kind": "Button", "name": "MapButton", "text": "Show the map", "x": 16, "y": 396, "width": 358, "height": 44}
+      ]
+    },
+    {
+      "name": "MapScreen",
+      "kind": "Screen",
+      "notes": "The next stops.",
+      "width": 390,
+      "height": 780,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "MapView", "name": "RoundMap", "x": 16, "y": 16, "width": 358, "height": 300},
+        {"kind": "Button", "name": "NextButton", "text": "Next address", "x": 16, "y": 328, "width": 358, "height": 44}
+      ]
+    },
+    {
+      "name": "ProofScreen",
+      "kind": "Screen",
+      "notes": "Proof of the delivery.",
+      "width": 390,
+      "height": 780,
+      "mapX": 300,
+      "mapY": 150,
+      "controls": [
+        {"kind": "BarcodeScanner", "name": "ParcelScanner", "x": 16, "y": 16, "width": 358, "height": 240},
+        {"kind": "CameraView", "name": "ProofCamera", "x": 16, "y": 268, "width": 358, "height": 300},
+        {"kind": "SignatureBox", "name": "CustomerSignature", "x": 16, "y": 580, "width": 358, "height": 96},
+        {"kind": "Button", "name": "DoneButton", "text": "Delivered", "x": 16, "y": 688, "width": 358, "height": 44}
+      ]
+    }
+  ],
+  "links": [
+    {"from": "RoundScreen", "to": "MapScreen", "control": "MapButton", "label": "Map"},
+    {"from": "RoundScreen", "to": "ProofScreen", "control": "ParcelList", "label": "Deliver"}
+  ],
+  "functions": [
+    {
+      "name": "Deliver",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:ProofScreen.DoneButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read position", "detail": "If the user allows it", "x": 260, "y": 40},
+        {"kind": "Write data", "target": "data:Round", "detail": "Parcels: delivered, not sent", "x": 480, "y": 40},
+        {"kind": "Condition", "detail": "Is there a network?", "x": 700, "y": 40},
+        {"kind": "Call API", "detail": "POST /api/deliveries", "x": 920, "y": 40},
+        {"kind": "Write data", "target": "data:Round", "detail": "Parcels: sent", "x": 1140, "y": 40},
+        {"kind": "Schedule task", "detail": "Send it later", "x": 920, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4, "label": "yes"}, {"from": 3, "to": 6, "label": "no"}, {"from": 4, "to": 5}]
+    }
+  ],
+  "data": [{"name": "Round", "kind": "SQLite", "location": "data/Round.db", "tables": "Parcels: Id integer, Code text, Address text, State text, DeliveredAt date, Sent boolean"}]
+}

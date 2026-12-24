@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "name": "TextEditor",
+  "category": "Getting started",
+  "description": "A text editor with its menu, shortcuts, undo and a count of the words.",
+  "guide": "Run it and open a file. document.py holds what the tests check. Ask Claude Code for a search box or a dark theme.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "python",
+  "framework": "tkinter",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The text and its state.",
+      "width": 960,
+      "height": 536,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Menu", "name": "FileMenu", "text": "New | Open | Save | Save as | Quit", "x": 24, "y": 24, "width": 400, "height": 32},
+        {"kind": "TextArea", "name": "TextBox", "notes": "The text, with undo.", "x": 24, "y": 72, "width": 912, "height": 400},
+        {"kind": "StatusBar", "name": "StatusText", "text": "Lines, words, characters", "x": 24, "y": 488, "width": 400, "height": 24}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "SaveFile",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.FileMenu", "detail": "Save, or Ctrl+S", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Does the document have a file?", "x": 260, "y": 40},
+        {"kind": "Write data", "detail": "File in UTF-8", "x": 480, "y": 40},
+        {"kind": "Instruction", "detail": "Ask where to save it", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 3, "label": "no"}]
+    },
+    {
+      "name": "CountWords",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.TextBox", "detail": "TextChanged", "x": 40, "y": 40},
+        {"kind": "Calculate", "detail": "document.count", "x": 260, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.StatusText", "detail": "Result", "x": 480, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}]
+    }
+  ]
+}

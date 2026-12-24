@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "name": "PointOfSale",
+  "category": "Business",
+  "description": "The till of a shop: bar codes, basket, payment and receipt.",
+  "guide": "Read the Checkout function: it shows a condition with two paths. Add the discounts of your shop before you ask for the program.",
+  "type": "Gui",
+  "navigation": "Workspace",
+  "language": "csharp",
+  "framework": "wpf",
+  "tools": "CommunityToolkit.Mvvm (MIT), ZXing.Net (bar codes) (Apache-2.0)",
+  "screens": [
+    {
+      "name": "SaleWorkspace",
+      "kind": "Workspace",
+      "notes": "Used all day: everything is reachable with the keyboard.",
+      "width": 960,
+      "height": 328,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "CodeBox", "notes": "Bar code read by the scanner, or typed", "x": 24, "y": 24, "width": 360, "height": 32},
+        {"kind": "Button", "name": "AddButton", "text": "Add", "x": 400, "y": 24, "width": 112, "height": 32},
+        {"kind": "ComboBox", "name": "CustomerBox", "text": "Customer", "x": 528, "y": 24, "width": 176, "height": 32},
+        {"kind": "DataGrid", "name": "BasketGrid", "text": "Item | Quantity | Price | Total", "x": 24, "y": 72, "width": 656, "height": 168},
+        {"kind": "KpiTile", "name": "TotalTile", "text": "Total", "x": 696, "y": 72, "width": 240, "height": 184},
+        {"kind": "Button", "name": "CashButton", "text": "Cash", "x": 24, "y": 272, "width": 112, "height": 32},
+        {"kind": "Button", "name": "CardButton", "text": "Card", "x": 152, "y": 272, "width": 112, "height": 32},
+        {
+          "kind": "Button",
+          "name": "CancelSaleButton",
+          "text": "Cancel the sale",
+          "notes": "Asks before it empties the basket.",
+          "x": 280,
+          "y": 272,
+          "width": 160,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ItemsWorkspace",
+      "kind": "Workspace",
+      "notes": "The items for sale.",
+      "width": 960,
+      "height": 464,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "SearchBox", "x": 24, "y": 24, "width": 360, "height": 32},
+        {"kind": "StockTable", "name": "ItemTable", "text": "Code | Name | Price | Quantity", "x": 24, "y": 72, "width": 912, "height": 320},
+        {"kind": "Button", "name": "NewItemButton", "text": "New item", "x": 24, "y": 408, "width": 112, "height": 32},
+        {"kind": "Button", "name": "PrintLabelsButton", "text": "Print labels", "x": 152, "y": 408, "width": 112, "height": 32}
+      ]
+    },
+    {
+      "name": "DayWorkspace",
+      "kind": "Workspace",
+      "notes": "The figures of the day.",
+      "width": 960,
+      "height": 392,
+      "mapX": 300,
+      "mapY": 150,
+      "controls": [
+        {"kind": "KpiTile", "name": "SalesTile", "text": "Sales", "x": 24, "y": 24, "width": 288, "height": 96},
+        {"kind": "KpiTile", "name": "ReceiptsTile", "text": "Receipts", "x": 328, "y": 24, "width": 288, "height": 96},
+        {"kind": "KpiTile", "name": "AverageTile", "text": "Average basket", "x": 632, "y": 24, "width": 288, "height": 96},
+        {"kind": "Chart", "name": "HourChart", "text": "Sales by hour", "x": 24, "y": 136, "width": 912, "height": 184},
+        {"kind": "Button", "name": "CloseDayButton", "text": "Close the day", "x": 24, "y": 336, "width": 112, "height": 32}
+      ]
+    },
+    {
+      "name": "PaymentDialog",
+      "kind": "Dialog",
+      "notes": "The payment.",
+      "width": 480,
+      "height": 320,
+      "mapX": 300,
+      "mapY": 260,
+      "controls": [
+        {"kind": "Label", "name": "DueText", "text": "To pay", "x": 24, "y": 24, "width": 300, "height": 24},
+        {"kind": "TextBox", "name": "ReceivedBox", "text": "Received", "x": 24, "y": 64, "width": 176, "height": 32},
+        {"kind": "Label", "name": "ChangeText", "text": "Change", "x": 24, "y": 112, "width": 300, "height": 24},
+        {"kind": "Button", "name": "ConfirmButton", "text": "Confirm", "x": 24, "y": 152, "width": 112, "height": 32}
+      ]
+    }
+  ],
+  "links": [
+    {"from": "SaleWorkspace", "to": "PaymentDialog", "control": "CashButton", "label": "Pay"},
+    {"from": "SaleWorkspace", "to": "ItemsWorkspace", "label": "Items"},
+    {"from": "SaleWorkspace", "to": "DayWorkspace", "label": "Day"}
+  ],
+  "functions": [
+    {
+      "name": "AddItem",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:SaleWorkspace.AddButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:SaleWorkspace.CodeBox", "detail": "Bar code", "x": 260, "y": 40},
+        {"kind": "Read data", "target": "data:Shop", "detail": "Items", "x": 480, "y": 40},
+        {"kind": "Condition", "detail": "Is the item known?", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:SaleWorkspace.BasketGrid", "detail": "One more", "x": 920, "y": 40},
+        {"kind": "Calculate", "detail": "Total, rounded to the cent", "x": 1140, "y": 40},
+        {"kind": "Set value", "target": "control:SaleWorkspace.TotalTile", "detail": "Total", "x": 1360, "y": 40},
+        {"kind": "Show message", "detail": "Unknown code", "x": 920, "y": 160}
+      ],
+      "links": [
+        {"from": 0, "to": 1},
+        {"from": 1, "to": 2},
+        {"from": 2, "to": 3},
+        {"from": 3, "to": 4, "label": "yes"},
+        {"from": 3, "to": 7, "label": "no"},
+        {"from": 4, "to": 5},
+        {"from": 5, "to": 6}
+      ]
+    },
+    {
+      "name": "Checkout",
+      "notes": "The sale and the stock change together, or not at all.",
+      "steps": [
+        {"kind": "Event", "target": "control:PaymentDialog.ConfirmButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:PaymentDialog.ReceivedBox", "detail": "Amount", "x": 260, "y": 40},
+        {"kind": "Condition", "detail": "Is it enough?", "x": 480, "y": 40},
+        {"kind": "Write data", "target": "data:Shop", "detail": "Sales and SaleLines", "x": 700, "y": 40},
+        {"kind": "Write data", "target": "data:Shop", "detail": "Items: smaller quantity", "x": 920, "y": 40},
+        {"kind": "Create PDF", "detail": "Receipt", "x": 1140, "y": 40},
+        {"kind": "Close screen", "target": "screen:PaymentDialog", "x": 1360, "y": 40},
+        {"kind": "Show message", "detail": "The amount is too small", "x": 700, "y": 160}
+      ],
+      "links": [
+        {"from": 0, "to": 1},
+        {"from": 1, "to": 2},
+        {"from": 2, "to": 3, "label": "yes"},
+        {"from": 2, "to": 7, "label": "no"},
+        {"from": 3, "to": 4},
+        {"from": 4, "to": 5},
+        {"from": 5, "to": 6}
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "Shop",
+      "kind": "SQLite",
+      "location": "data/Shop.db",
+      "tables": "Items: Id integer, Code text, Name text, Price real, Quantity integer\nSales: Id integer, Day date, CustomerId integer, Total real, Payment text\nSaleLines: Id integer, SaleId integer, ItemId integer, Quantity integer, Price real\nCustomers: Id integer, Name text, Email text"
+    }
+  ]
+}

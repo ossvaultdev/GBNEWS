@@ -1,0 +1,38 @@
+@page "/"
+@implements IDisposable
+@inject Poll Poll
+
+<PageTitle>@AppInfo.Name</PageTitle>
+
+<main>
+    <h1>@Poll.Question</h1>
+    @foreach (var (choice, votes, share) in Poll.Results())
+    {
+        <div class="card">
+            <div class="bar">
+                <strong>@choice</strong>
+                <span>@votes votes</span>
+                <button disabled="@_voted" @onclick="() => Vote(choice)">Vote</button>
+            </div>
+            <progress value="@share.ToString(System.Globalization.CultureInfo.InvariantCulture)" max="1"></progress>
+        </div>
+    }
+    <p>@(_voted ? "Thank you. The results change as the other visitors vote." : "Open this page in two windows, then vote in one of them.")</p>
+</main>
+
+@code {
+    private bool _voted;
+
+    protected override void OnInitialized() => Poll.Changed += Refresh;
+
+    private void Vote(string choice)
+    {
+        if (_voted) return;
+        _voted = true;
+        Poll.Vote(choice);
+    }
+
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Poll.Changed -= Refresh;
+}
