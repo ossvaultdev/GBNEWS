@@ -162,6 +162,14 @@ body > .container {
   color: #202222;
 }
 
+.dprm-test-login {
+  display: inline-block;
+}
+
+.dprm-test-login button {
+  border: 0;
+}
+
 .dprm-process {
   border-left: 1px solid var(--dprm-border);
 }
