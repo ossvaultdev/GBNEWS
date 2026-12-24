@@ -83,6 +83,10 @@ utilisation.
 - Chargement des actualités propres à un instrument dans l’espace News.
 - Filtrage des points d’actualités mondiales, propres à l’instrument ou neutres
   sur le graphique de l’instrument.
+- Filtre de sentiment dans les espaces NEWS et CORPORATE : seuls les points dont
+  le score est compris entre les deux bornes choisies, par exemple de
+  `-2.0 Negative` à `+1.2 Positive`, restent sur le graphique. Les points neutres
+  exigent aussi de cocher **Neutral News** ou **Neutral Macro**.
 - Analyse des titres avec une analyse lexicale déterministe ou un modèle ONNX
   de sentiment compatible.
 
