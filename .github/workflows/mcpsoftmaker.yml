@@ -44,7 +44,9 @@ jobs:
           python-version: "3.13"
       - name: Libraries of the windows
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev xvfb
+        # fonts-noto-core carries Noto Sans Devanagari, the Hindi fallback the interface asks for, so the layout
+        # test measures the Hindi writing like the other scripts instead of falling back to blank boxes.
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev xvfb fonts-noto-core
       - name: Name of the author of the commits
         run: git config --global user.name "Test" && git config --global user.email "test@example.com"
       - name: Test
