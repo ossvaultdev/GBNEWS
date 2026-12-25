@@ -1,8 +1,8 @@
 # MCPSoftMaker
 
 MCPSoftMaker is a graphical program and an MCP server for Claude Code. You draw a
-program with the mouse, and Claude Code writes its source code in a real project
-on your disk.
+program with a visual screen, and Claude Code writes its source code in a real
+project on your disk.
 
 ![A shop drawn in MCPSoftMaker: the design, the palette and the properties](Documents/images/design.png)
 

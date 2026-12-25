@@ -7,7 +7,7 @@ This repository contains four independent .NET 11 applications:
 | **DPRMS** | Web (ASP.NET Core Razor Pages) | Acquire data from APIs, transform it, and export it | [DPRMS/README.md](./DPRMS/README.md) |
 | **LM Market Pulse** | Desktop (Avalonia) | Analyze and forecast market series, with news and macroeconomic data | [LMMarketPulse/README.md](./LMMarketPulse/README.md) |
 | **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects and use local models | [OmniAIStudio/README.md](./OmniAIStudio/README.md) |
-| **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with the mouse and have Claude Code write them | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
+| **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with a visual screen and have Claude Code write them | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
 
 This repository is developed by Antonio Scrima ([GB News](https://www.gbnews.ch/)).
 
@@ -88,8 +88,8 @@ dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
 ## MCPSoftMaker
 
 MCPSoftMaker is a desktop application (Avalonia) and an MCP server for Claude Code. You
-draw a program with the mouse, and Claude Code writes its source code in a real project
-on your disk.
+draw a program with a visual screen, and Claude Code writes its source code in a real
+project on your disk.
 
 ![A shop drawn in MCPSoftMaker](./MCPSoftMaker/Documents/images/design.png)
 

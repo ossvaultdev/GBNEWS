@@ -10,7 +10,7 @@ The description of MCPSoftMaker: every page and option, how it works inside, its
 
 MCPSoftMaker is two programs in one:
 
-- a **desktop application**, where you draw a program with the mouse;
+- a **desktop application**, where you draw a program with a visual screen;
 - an **MCP server** for Claude Code, started with `--mcp`, with which Claude reads and changes the same designs.
 
 Both work on the same SQLite database. The window looks for changes and shows what Claude has done within two seconds.
