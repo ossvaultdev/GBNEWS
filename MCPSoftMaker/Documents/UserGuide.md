@@ -8,7 +8,7 @@ How to install MCPSoftMaker, then create, run, share and use your programs, step
 
 ## 1. What you can do with it
 
-MCPSoftMaker makes programs without writing their code yourself. You draw the screens, the links and the functions with the mouse. Claude Code then writes the source code in a real project on your disk, which you can run, test, change and publish.
+MCPSoftMaker makes programs without writing their code yourself. You draw the screens, the links and the functions with a visual screen. Claude Code then writes the source code in a real project on your disk, which you can run, test, change and publish.
 
 | You want to | Read |
 | --- | --- |
