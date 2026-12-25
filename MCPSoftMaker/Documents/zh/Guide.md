@@ -1,6 +1,6 @@
 # MCPSoftMaker：参考指南
 
-[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | **中文** | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | **中文** | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md) | [हिन्दी](../hi/Guide.md)
 
 > 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
 
@@ -70,7 +70,7 @@ MCPSoftMaker 是二合一的程序：
 
 ### 界面语言
 
-界面默认为英文。右上角的列表可立即将其切换为法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语或俄语。选择会保留到下次使用。
+界面默认为英文。右上角的列表可立即将其切换为法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语、俄语或印地语。选择会保留到下次使用。
 
 译文占用其英文文本的位置，较长时字号略小：每个页面在所有语言中布局相同。
 
@@ -484,7 +484,7 @@ C# 项目在最终化时还可以被**混淆和保护**。混淆会隐藏程序�
 | `src/MCPSoftMaker/Languages` | 界面的译文：每种语言一个文件，以英文文本为键 |
 | `Examples` | 示例 |
 | `tests/MCPSoftMaker.Tests` | 测试 |
-| `Documents` | 十种语言的文档、其图片，以及生成 PDF 文件的 `build.py` |
+| `Documents` | 十一种语言的文档、其图片，以及生成 PDF 文件的 `build.py` |
 
 ```
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests

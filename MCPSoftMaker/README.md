@@ -1,6 +1,6 @@
 # MCPSoftMaker
 
-**English** | [Français](Documents/fr/README.md) | [Deutsch](Documents/de/README.md) | [Italiano](Documents/it/README.md) | [Español](Documents/es/README.md) | [Português](Documents/pt/README.md) | [中文](Documents/zh/README.md) | [日本語](Documents/ja/README.md) | [العربية](Documents/ar/README.md) | [Русский](Documents/ru/README.md)
+**English** | [Français](Documents/fr/README.md) | [Deutsch](Documents/de/README.md) | [Italiano](Documents/it/README.md) | [Español](Documents/es/README.md) | [Português](Documents/pt/README.md) | [中文](Documents/zh/README.md) | [日本語](Documents/ja/README.md) | [العربية](Documents/ar/README.md) | [Русский](Documents/ru/README.md) | [हिन्दी](Documents/hi/README.md)
 
 MCPSoftMaker is a graphical program and an MCP server for Claude Code. You draw a
 program with a visual screen, and Claude Code writes its source code in a real
@@ -13,7 +13,7 @@ project on your disk. It works on Windows, Linux and macOS.
 | [User guide](Documents/UserGuide.md) ([PDF](Documents/UserGuide.pdf)) | How to install and use the program, step by step |
 | [Reference guide](Documents/Guide.md) ([PDF](Documents/MCPSoftMaker_Guide_EN.pdf)) | Every page, option, format and limit |
 | [Examples](Examples/README.md) | 53 projects to import |
-| [All the languages](Documents/README.md) | The documents in ten languages |
+| [All the languages](Documents/README.md) | The documents in eleven languages |
 
 ## A tour in images
 
@@ -75,8 +75,8 @@ are designs to change and to have written.
 - **PROJECTS**: duplicate, rename, export, import or remove the projects of the database.
   An exported project is one `.softmaker` file, with or without its source code. Secrets
   and files ignored by Git stay out of it.
-- **Ten languages**: the interface starts in English. The list at the top right changes it to French, German,
-  Italian, Spanish, Portuguese, Chinese, Japanese, Arabic or Russian, and every page keeps the same layout.
+- **Eleven languages**: the interface starts in English. The list at the top right changes it to French, German,
+  Italian, Spanish, Portuguese, Chinese, Japanese, Arabic, Russian or Hindi, and every page keeps the same layout.
 - **EXAMPLES**: 53 projects for every framework, in the [Examples](Examples/README.md) folder.
 
 ### Desktop applications
@@ -278,7 +278,7 @@ data source: neither is encrypted. The design is also written to
   editors and Claude Code. `Portable` and `Templates` hold the code copied into projects.
 - `src/MCPSoftMaker`: Avalonia interface, and MCP server with `--mcp`.
 - `Examples`: one folder for each example, copied beside the program.
-- `Documents`: the documents in ten languages, one folder for each translation.
+- `Documents`: the documents in eleven languages, one folder for each translation.
   `python build.py` writes their PDF files.
 - `tests/MCPSoftMaker.Tests`: core, packages, interface (simulated mouse), MCP server,
   generated code and examples. `Screenshots.cs` draws the images of the guides again.

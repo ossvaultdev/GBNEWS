@@ -1,6 +1,6 @@
 # MCPSoftMaker：ユーザーガイド
 
-[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | [中文](../zh/UserGuide.md) | **日本語** | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md)
+[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | [中文](../zh/UserGuide.md) | **日本語** | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md) | [हिन्दी](../hi/UserGuide.md)
 
 > 英語のインターフェースと英語のドキュメントが正式版です。翻訳は Claude が作成したもので、母語話者による確認は受けていません。
 
@@ -87,7 +87,7 @@ Linux、macOS、その他の Unix システムの場合：
 
 ### 2.4 言語を選ぶ
 
-ウィンドウ右上のリストを開きます：英語、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語、中国語、日本語、アラビア語、ロシア語。インターフェース全体がすぐに切り替わり、選択は次回も保持されます。
+ウィンドウ右上のリストを開きます：英語、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語、中国語、日本語、アラビア語、ロシア語、ヒンディー語。インターフェース全体がすぐに切り替わり、選択は次回も保持されます。
 
 あなたが書いた内容、サンプル、設計は変わりません。ドキュメントでは、画像と同じくインターフェースの用語を英語で示します。翻訳された各[リファレンスガイド](Guide.md)の付録 E に、その言語の用語があります。
 

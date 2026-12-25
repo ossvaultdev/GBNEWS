@@ -1,6 +1,6 @@
 # MCPSoftMaker: user guide
 
-**English** | [Français](fr/UserGuide.md) | [Deutsch](de/UserGuide.md) | [Italiano](it/UserGuide.md) | [Español](es/UserGuide.md) | [Português](pt/UserGuide.md) | [中文](zh/UserGuide.md) | [日本語](ja/UserGuide.md) | [العربية](ar/UserGuide.md) | [Русский](ru/UserGuide.md)
+**English** | [Français](fr/UserGuide.md) | [Deutsch](de/UserGuide.md) | [Italiano](it/UserGuide.md) | [Español](es/UserGuide.md) | [Português](pt/UserGuide.md) | [中文](zh/UserGuide.md) | [日本語](ja/UserGuide.md) | [العربية](ar/UserGuide.md) | [Русский](ru/UserGuide.md) | [हिन्दी](hi/UserGuide.md)
 
 How to install MCPSoftMaker, then create, run, share and use your programs, step by step. For the description of every page, option and format, read the [reference guide](Guide.md).
 
@@ -85,7 +85,7 @@ To try it without installing: `dotnet run --project MCPSoftMaker/src/MCPSoftMake
 
 ### 2.4 Choose your language
 
-Open the list at the top right of the window: English, French, German, Italian, Spanish, Portuguese, Chinese, Japanese, Arabic or Russian. The whole interface changes at once, and your choice is kept for the next time.
+Open the list at the top right of the window: English, French, German, Italian, Spanish, Portuguese, Chinese, Japanese, Arabic, Russian or Hindi. The whole interface changes at once, and your choice is kept for the next time.
 
 What you write, the examples and the designs stay as they are. The documents give the words of the interface in English, as in their images; Appendix E of each translated [reference guide](Guide.md) gives them in its language.
 

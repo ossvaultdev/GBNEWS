@@ -1,6 +1,6 @@
 # MCPSoftMaker: Benutzerhandbuch
 
-[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | **Deutsch** | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | [中文](../zh/UserGuide.md) | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md)
+[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | **Deutsch** | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | [中文](../zh/UserGuide.md) | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md) | [हिन्दी](../hi/UserGuide.md)
 
 > Maßgeblich sind die englische Oberfläche und die englischen Dokumente: Die Übersetzungen wurden von Claude geschrieben und nicht von Muttersprachlern geprüft.
 
@@ -87,7 +87,7 @@ Zum Ausprobieren ohne Installation: `dotnet run --project MCPSoftMaker/src/MCPSo
 
 ### 2.4 Ihre Sprache wählen
 
-Öffnen Sie die Liste oben rechts im Fenster: Englisch, Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch, Chinesisch, Japanisch, Arabisch oder Russisch. Die ganze Oberfläche wechselt sofort, und Ihre Wahl bleibt für das nächste Mal erhalten.
+Öffnen Sie die Liste oben rechts im Fenster: Englisch, Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch, Chinesisch, Japanisch, Arabisch, Russisch oder Hindi. Die ganze Oberfläche wechselt sofort, und Ihre Wahl bleibt für das nächste Mal erhalten.
 
 Was Sie schreiben, die Beispiele und die Entwürfe bleiben unverändert. Die Dokumente nennen die Wörter der Oberfläche auf Englisch, wie in ihren Bildern; Anhang E jeder übersetzten [Referenz](Guide.md) nennt sie in ihrer Sprache.
 

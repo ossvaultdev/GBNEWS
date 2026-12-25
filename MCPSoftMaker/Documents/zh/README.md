@@ -1,6 +1,6 @@
 # MCPSoftMaker
 
-[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | [Italiano](../it/README.md) | [Español](../es/README.md) | [Português](../pt/README.md) | **中文** | [日本語](../ja/README.md) | [العربية](../ar/README.md) | [Русский](../ru/README.md)
+[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | [Italiano](../it/README.md) | [Español](../es/README.md) | [Português](../pt/README.md) | **中文** | [日本語](../ja/README.md) | [العربية](../ar/README.md) | [Русский](../ru/README.md) | [हिन्दी](../hi/README.md)
 
 > 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
 
@@ -13,7 +13,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 | [用户指南](UserGuide.md) ([PDF](UserGuide.pdf)) | 如何安装和使用本程序，逐步说明 |
 | [参考指南](Guide.md) ([PDF](Guide.pdf)) | 每个页面、选项、格式和限制 |
 | [示例](../../Examples/README.md) | 53 个可导入的项目（英文） |
-| [所有语言](../README.md) | 十种语言的文档 |
+| [所有语言](../README.md) | 十一种语言的文档 |
 
 ## 图片导览
 
@@ -58,7 +58,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **RUN**：随时启动和测试程序，安装 Python 和 Node.js 项目的软件包，并在浏览器中打开网页程序。失败后，单击一下即可准备请 Claude Code 修正的请求。
 - **APPLICATIONS**：已定稿的程序及其版本和说明，可以启动、停止、更新或移除。
 - **PROJECTS**：复制、重命名、导出、导入或移除数据库中的项目。导出的项目是一个 `.softmaker` 文件，可包含或不包含源代码。机密信息和 Git 忽略的文件不会放入其中。
-- **十种语言**：界面默认为英文。右上角的列表可将其切换为法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语或俄语，每个页面的布局保持不变。
+- **十一种语言**：界面默认为英文。右上角的列表可将其切换为法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语、俄语或印地语，每个页面的布局保持不变。
 - **EXAMPLES**：覆盖所有框架的 53 个项目，位于 [Examples](../../Examples/README.md) 文件夹中。
 
 ### 桌面应用
@@ -220,7 +220,7 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 - `src/MCPSoftMaker.Core`：元数据、项目文件、软件包、运行、应用、模型、代理、金融、Git、编辑器和 Claude Code。`Portable` 和 `Templates` 存放复制到项目中的代码。
 - `src/MCPSoftMaker`：Avalonia 界面，以及使用 `--mcp` 的 MCP 服务器。
 - `Examples`：每个示例一个文件夹，会复制到程序旁边。
-- `Documents`：十种语言的文档，每种译文一个文件夹。`python build.py` 生成它们的 PDF 文件。
+- `Documents`：十一种语言的文档，每种译文一个文件夹。`python build.py` 生成它们的 PDF 文件。
 - `tests/MCPSoftMaker.Tests`：核心、软件包、界面（模拟鼠标）、MCP 服务器、生成的代码和示例。`Screenshots.cs` 会重新绘制指南中的图片。
 
 ```

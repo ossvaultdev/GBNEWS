@@ -2,7 +2,7 @@
 
 # MCPSoftMaker: دليل المستخدم
 
-[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | [中文](../zh/UserGuide.md) | [日本語](../ja/UserGuide.md) | **العربية** | [Русский](../ru/UserGuide.md)
+[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | [中文](../zh/UserGuide.md) | [日本語](../ja/UserGuide.md) | **العربية** | [Русский](../ru/UserGuide.md) | [हिन्दी](../hi/UserGuide.md)
 
 > الواجهة الإنجليزية والمستندات الإنجليزية هي المرجع: كتب Claude الترجمات ولم يراجعها متحدثون أصليون.
 
@@ -105,7 +105,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 
 ### 2.4 اختيار لغتك
 
-افتح القائمة في أعلى يمين النافذة: الإنجليزية أو الفرنسية أو الألمانية أو الإيطالية أو الإسبانية أو البرتغالية أو الصينية أو اليابانية أو العربية أو الروسية. تتغير الواجهة كلها فورًا، ويُحفظ اختيارك للمرة القادمة.
+افتح القائمة في أعلى يمين النافذة: الإنجليزية أو الفرنسية أو الألمانية أو الإيطالية أو الإسبانية أو البرتغالية أو الصينية أو اليابانية أو العربية أو الروسية أو الهندية. تتغير الواجهة كلها فورًا، ويُحفظ اختيارك للمرة القادمة.
 
 ما تكتبه والأمثلة والتصاميم تبقى كما هي. تذكر المستندات كلمات الواجهة بالإنجليزية كما في صورها؛ ويعطيها الملحق E من كل [دليل مرجعي](Guide.md) مترجم بلغته.
 

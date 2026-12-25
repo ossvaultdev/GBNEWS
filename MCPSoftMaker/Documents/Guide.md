@@ -1,6 +1,6 @@
 # MCPSoftMaker: reference guide
 
-**English** | [Français](fr/Guide.md) | [Deutsch](de/Guide.md) | [Italiano](it/Guide.md) | [Español](es/Guide.md) | [Português](pt/Guide.md) | [中文](zh/Guide.md) | [日本語](ja/Guide.md) | [العربية](ar/Guide.md) | [Русский](ru/Guide.md)
+**English** | [Français](fr/Guide.md) | [Deutsch](de/Guide.md) | [Italiano](it/Guide.md) | [Español](es/Guide.md) | [Português](pt/Guide.md) | [中文](zh/Guide.md) | [日本語](ja/Guide.md) | [العربية](ar/Guide.md) | [Русский](ru/Guide.md) | [हिन्दी](hi/Guide.md)
 
 The description of MCPSoftMaker: every page and option, how it works inside, its files, its formats and its limits. To install it and learn to use it step by step, read the [user guide](UserGuide.md).
 
@@ -68,7 +68,7 @@ Choose the name of the project, at the top of the tree, to change its group and 
 
 ### The language of the interface
 
-The interface starts in English. The list at the top right changes it at once to French, German, Italian, Spanish, Portuguese, Chinese, Japanese, Arabic or Russian. The choice is kept for the next time.
+The interface starts in English. The list at the top right changes it at once to French, German, Italian, Spanish, Portuguese, Chinese, Japanese, Arabic, Russian or Hindi. The choice is kept for the next time.
 
 A translation takes the place of its English text, and is written a little smaller when it is longer: every page keeps the same layout in every language.
 
@@ -482,7 +482,7 @@ A C# project can also be **obfuscated and protected** when it is finalized. Obfu
 | `src/MCPSoftMaker/Languages` | The translations of the interface: one file for each language, where the English text is the key |
 | `Examples` | The examples |
 | `tests/MCPSoftMaker.Tests` | The tests |
-| `Documents` | The documents in ten languages, their images and `build.py`, which writes the PDF files |
+| `Documents` | The documents in eleven languages, their images and `build.py`, which writes the PDF files |
 
 ```
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests

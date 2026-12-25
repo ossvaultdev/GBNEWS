@@ -1,6 +1,6 @@
 # MCPSoftMaker：リファレンスガイド
 
-[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | **日本語** | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | **日本語** | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md) | [हिन्दी](../hi/Guide.md)
 
 > 英語のインターフェースと英語のドキュメントが正式版です。翻訳は Claude が作成したもので、母語話者による確認は受けていません。
 
@@ -70,7 +70,7 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 
 ### インターフェースの言語
 
-インターフェースは最初は英語です。右上のリストで、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語、中国語、日本語、アラビア語、ロシア語にすぐ切り替えられます。選択は次回も保持されます。
+インターフェースは最初は英語です。右上のリストで、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語、中国語、日本語、アラビア語、ロシア語、ヒンディー語にすぐ切り替えられます。選択は次回も保持されます。
 
 翻訳は英語の文字と同じ場所に表示され、長い場合は少し小さくなります。どの言語でも各ページのレイアウトは同じです。
 
@@ -484,7 +484,7 @@ C# プロジェクトは、最終化の際に**難読化して保護**するこ�
 | `src/MCPSoftMaker/Languages` | インターフェースの翻訳：言語ごとに 1 ファイルで、英語の文字がキーです |
 | `Examples` | サンプル |
 | `tests/MCPSoftMaker.Tests` | テスト |
-| `Documents` | 10 言語のドキュメント、その画像、PDF ファイルを作成する `build.py` |
+| `Documents` | 11 言語のドキュメント、その画像、PDF ファイルを作成する `build.py` |
 
 ```
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests

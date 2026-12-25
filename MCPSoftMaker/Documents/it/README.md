@@ -1,6 +1,6 @@
 # MCPSoftMaker
 
-[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | **Italiano** | [Español](../es/README.md) | [Português](../pt/README.md) | [中文](../zh/README.md) | [日本語](../ja/README.md) | [العربية](../ar/README.md) | [Русский](../ru/README.md)
+[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | **Italiano** | [Español](../es/README.md) | [Português](../pt/README.md) | [中文](../zh/README.md) | [日本語](../ja/README.md) | [العربية](../ar/README.md) | [Русский](../ru/README.md) | [हिन्दी](../hi/README.md)
 
 > L'interfaccia e i documenti inglesi sono il riferimento: le traduzioni sono state scritte da Claude e non sono state verificate da persone madrelingua.
 
@@ -13,7 +13,7 @@ MCPSoftMaker è un programma grafico e un server MCP per Claude Code. Disegni un
 | [Guida per l'utente](UserGuide.md) ([PDF](UserGuide.pdf)) | Come installare e usare il programma, passo per passo |
 | [Guida di riferimento](Guide.md) ([PDF](Guide.pdf)) | Ogni pagina, opzione, formato e limite |
 | [Esempi](../../Examples/README.md) | 53 progetti da importare (in inglese) |
-| [Tutte le lingue](../README.md) | I documenti in dieci lingue |
+| [Tutte le lingue](../README.md) | I documenti in undici lingue |
 
 ## Visita in immagini
 
@@ -58,7 +58,7 @@ MCPSoftMaker è un programma grafico e un server MCP per Claude Code. Disegni un
 - **RUN**: avvia e prova il programma in qualsiasi momento, installa i pacchetti dei progetti Python e Node.js, e apre un programma web nel browser. Dopo un errore, un clic prepara la richiesta che chiede a Claude Code di correggerlo.
 - **APPLICATIONS**: i programmi finalizzati, con versione e note, da avviare, fermare, aggiornare o rimuovere.
 - **PROJECTS**: duplica, rinomina, esporta, importa o rimuovi i progetti del database. Un progetto esportato è un solo file `.softmaker`, con o senza il codice sorgente. I segreti e i file ignorati da Git ne restano fuori.
-- **Dieci lingue**: l'interfaccia si avvia in inglese. L'elenco in alto a destra la cambia in francese, tedesco, italiano, spagnolo, portoghese, cinese, giapponese, arabo o russo, e ogni pagina conserva la stessa disposizione.
+- **Undici lingue**: l'interfaccia si avvia in inglese. L'elenco in alto a destra la cambia in francese, tedesco, italiano, spagnolo, portoghese, cinese, giapponese, arabo, russo o hindi, e ogni pagina conserva la stessa disposizione.
 - **EXAMPLES**: 53 progetti per tutti i framework, nella cartella [Examples](../../Examples/README.md).
 
 ### Applicazioni desktop
@@ -220,7 +220,7 @@ Imposta `MCPSOFTMAKER_DB` per usare un altro file. I programmi C# e Rust finaliz
 - `src/MCPSoftMaker.Core`: metadati, file dei progetti, pacchetti, esecuzione, applicazioni, modelli, agenti, finanza, Git, editor e Claude Code. `Portable` e `Templates` contengono il codice copiato nei progetti.
 - `src/MCPSoftMaker`: interfaccia Avalonia, e server MCP con `--mcp`.
 - `Examples`: una cartella per ogni esempio, copiata accanto al programma.
-- `Documents`: i documenti in dieci lingue, una cartella per ogni traduzione. `python build.py` scrive i loro file PDF.
+- `Documents`: i documenti in undici lingue, una cartella per ogni traduzione. `python build.py` scrive i loro file PDF.
 - `tests/MCPSoftMaker.Tests`: nucleo, pacchetti, interfaccia (mouse simulato), server MCP, codice generato ed esempi. `Screenshots.cs` ridisegna le immagini delle guide.
 
 ```

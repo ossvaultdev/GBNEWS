@@ -1,6 +1,6 @@
 # MCPSoftMaker：用户指南
 
-[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | **中文** | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md)
+[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | **中文** | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md) | [हिन्दी](../hi/UserGuide.md)
 
 > 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
 
@@ -87,7 +87,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 
 ### 2.4 选择语言
 
-打开窗口右上角的列表：英语、法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语或俄语。整个界面立即切换，您的选择会保留到下次使用。
+打开窗口右上角的列表：英语、法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语、俄语或印地语。整个界面立即切换，您的选择会保留到下次使用。
 
 您编写的内容、示例和设计保持不变。文档中的界面词语为英文，与图片一致；每份译文[参考指南](Guide.md)的附录 E 给出对应语言的词语。
 

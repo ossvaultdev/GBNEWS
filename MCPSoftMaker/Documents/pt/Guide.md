@@ -1,6 +1,6 @@
 # MCPSoftMaker: guia de referência
 
-[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | **Português** | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | **Português** | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md) | [हिन्दी](../hi/Guide.md)
 
 > A interface e os documentos em inglês são a referência: as traduções foram escritas pelo Claude e não foram verificadas por falantes nativos.
 
@@ -70,7 +70,7 @@ Escolha o nome do projeto, no topo da árvore, para mudar o seu grupo e a sua de
 
 ### A língua da interface
 
-A interface começa em inglês. A lista em cima à direita muda-a de imediato para francês, alemão, italiano, espanhol, português, chinês, japonês, árabe ou russo. A escolha é guardada para a próxima vez.
+A interface começa em inglês. A lista em cima à direita muda-a de imediato para francês, alemão, italiano, espanhol, português, chinês, japonês, árabe, russo ou hindi. A escolha é guardada para a próxima vez.
 
 Uma tradução ocupa o lugar do seu texto em inglês, e é escrita um pouco mais pequena quando é mais longa: cada página mantém a mesma disposição em todas as línguas.
 
@@ -484,7 +484,7 @@ Um projeto C# também pode ser **ofuscado e protegido** na finalização. A ofus
 | `src/MCPSoftMaker/Languages` | As traduções da interface: um ficheiro por língua, em que o texto em inglês é a chave |
 | `Examples` | Os exemplos |
 | `tests/MCPSoftMaker.Tests` | Os testes |
-| `Documents` | Os documentos em dez línguas, as suas imagens e `build.py`, que escreve os ficheiros PDF |
+| `Documents` | Os documentos em onze línguas, as suas imagens e `build.py`, que escreve os ficheiros PDF |
 
 ```
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
