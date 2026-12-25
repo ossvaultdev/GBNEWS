@@ -128,6 +128,8 @@ A C# program uses them directly. A Python, TypeScript, Java or Rust program uses
 
 A **plug** is a control of a screen, or a request of a web API.
 
+In the palette, each plug, step and kind carries a small icon that recalls what it does; the icon is left out where it would crowd the label.
+
 | Action | How |
 | --- | --- |
 | Add | Drag it from the palette, double-click it, or press Enter on it |
