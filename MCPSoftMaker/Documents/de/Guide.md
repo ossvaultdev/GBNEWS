@@ -479,7 +479,7 @@ Nur für die schnellen Tests fügen Sie `--filter "FullyQualifiedName!~Generated
 - Der Entwurf wird nicht aus dem Code zurückgelesen: Eine Änderung von Hand im Code erscheint nicht in der Oberfläche.
 - Ein GitHub-Repository muss zuerst auf GitHub angelegt werden.
 - Die Plugs und die fertigen Bildschirme sind ein Entwurf: Claude Code schreibt ihren Code.
-- MCPSoftMaker wird unter Windows, Linux (Ubuntu) und macOS von GitHub Actions kompiliert, installiert und getestet. Unter Linux und macOS hat noch niemand sein Fenster von Hand benutzt. Ein anderes Unix-System wie FreeBSD braucht eine eigene Version von .NET 11 und wurde nicht ausprobiert.
+- MCPSoftMaker wird unter Windows, Linux (Ubuntu) und macOS von GitHub Actions kompiliert, installiert und getestet. Unter macOS wurden die Tests seiner Oberfläche noch nicht ausgeführt. Unter Linux und macOS hat noch niemand sein Fenster von Hand benutzt. Ein anderes Unix-System wie FreeBSD braucht eine eigene Version von .NET 11 und wurde nicht ausprobiert.
 - Unter Linux und macOS beendet **STOP** ein finalisiertes Programm mit Fenster sofort, ohne nach dem Speichern zu fragen.
 - Die 18 vollständigen Beispiele wurden kompiliert, und ihre Tests bestehen. Die 33 Entwürfe wurden importiert; die Programme, die Claude Code daraus schreibt, wurden nicht getestet.
 - RUN und FINALIZE wurden mit C#-, Python- und Rust-Projekten getestet. Die Befehle für Node.js und Java sind die ihres README, wurden aber aus RUN nicht ausprobiert.

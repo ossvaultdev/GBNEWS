@@ -479,7 +479,7 @@ Pour les tests rapides seulement, ajoutez `--filter "FullyQualifiedName!~Generat
 - Le design n'est pas relu à partir du code : un changement fait à la main dans le code n'apparaît pas dans l'interface.
 - Un dépôt GitHub doit d'abord être créé sur GitHub.
 - Les plugs et les écrans prêts à l'emploi sont un design : Claude Code écrit leur code.
-- MCPSoftMaker est compilé, installé et testé sous Windows, Linux (Ubuntu) et macOS par GitHub Actions. Sous Linux et macOS, personne n'a encore utilisé sa fenêtre à la main. Un autre système Unix, comme FreeBSD, demande une version de .NET 11 pour lui, et n'a pas été essayé.
+- MCPSoftMaker est compilé, installé et testé sous Windows, Linux (Ubuntu) et macOS par GitHub Actions. Sous macOS, les tests de son interface n'ont pas encore été exécutés. Sous Linux et macOS, personne n'a encore utilisé sa fenêtre à la main. Un autre système Unix, comme FreeBSD, demande une version de .NET 11 pour lui, et n'a pas été essayé.
 - Sous Linux et macOS, **STOP** arrête aussitôt un programme finalisé qui a une fenêtre, sans proposer d'enregistrer.
 - Les 18 exemples complets ont été compilés, et leurs tests réussissent. Les 33 designs ont été importés ; les programmes que Claude Code en écrit n'ont pas été testés.
 - RUN et FINALIZE ont été testés avec des projets C#, Python et Rust. Les commandes pour Node.js et Java sont celles de leur README, mais n'ont pas été essayées depuis RUN.

@@ -165,7 +165,7 @@ Claude puede abrir la interfaz, importar un ejemplo, crear, duplicar y exportar 
 
 ## Límites
 
-- GitHub Actions compila, instala y prueba MCPSoftMaker en Windows, Linux (Ubuntu) y macOS. En Linux y macOS, nadie ha usado todavía su ventana a mano. Otro sistema Unix, como FreeBSD, necesita una versión de .NET 11 para él, y no se ha probado.
+- GitHub Actions compila, instala y prueba MCPSoftMaker en Windows, Linux (Ubuntu) y macOS. En macOS, las pruebas de su interfaz todavía no se han ejecutado. En Linux y macOS, nadie ha usado todavía su ventana a mano. Otro sistema Unix, como FreeBSD, necesita una versión de .NET 11 para él, y no se ha probado.
 - En Linux y macOS, **STOP** cierra enseguida un programa finalizado que tiene una ventana, sin preguntar si se guarda.
 - RUN y FINALIZE se han probado con proyectos C#, Python y Rust. Los comandos para Node.js y Java no se han probado desde RUN. Una aplicación para teléfono no se puede finalizar.
 - Los programas que Claude Code escribe a partir de los 33 diseños no se han probado.
