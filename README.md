@@ -168,8 +168,8 @@ dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
 - [User guide](./MCPSoftMaker/Documents/UserGuide.md): how to install and use it, step by step
   ([PDF](./MCPSoftMaker/Documents/UserGuide.pdf)).
 - [Reference guide](./MCPSoftMaker/Documents/Guide.md): every page, option and format
-  ([PDF](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_EN.pdf)). The
-  [French guide](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_FR.pdf) describes the previous version.
+  ([PDF](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_EN.pdf)),
+  also [in French](./MCPSoftMaker/Documents/fr/Guide.md) ([PDF](./MCPSoftMaker/Documents/fr/Guide.pdf)).
 
 ## License
 
