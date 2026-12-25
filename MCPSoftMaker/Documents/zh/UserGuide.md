@@ -127,7 +127,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   
 5. 第一次构建时间稍长。服务器就绪后会出现 **OPEN IN BROWSER**：单击它。
 6. 完成后单击 **STOP**。
 
-共有 51 个示例：
+共有 53 个示例：
 
 - **WORKING PROGRAM**（18 个）：包含代码及其测试。不需要 Claude 账户。
 - **DESIGN**（33 个）：屏幕、链接、函数和数据都已绘制，项目从一个空白的首屏开始。按您的意愿修改设计，然后让 Claude Code 编写程序（第 6 章）。

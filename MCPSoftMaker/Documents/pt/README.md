@@ -12,7 +12,7 @@ O MCPSoftMaker é um programa gráfico e um servidor MCP para o Claude Code. Des
 | --- | --- |
 | [Guia do utilizador](UserGuide.md) ([PDF](UserGuide.pdf)) | Como instalar e usar o programa, passo a passo |
 | [Guia de referência](Guide.md) ([PDF](Guide.pdf)) | Cada página, opção, formato e limite |
-| [Exemplos](../../Examples/README.md) | 51 projetos para importar (em inglês) |
+| [Exemplos](../../Examples/README.md) | 53 projetos para importar (em inglês) |
 | [Todas as línguas](../README.md) | Os documentos em dez línguas |
 
 ## Uma visita em imagens
@@ -59,7 +59,7 @@ O MCPSoftMaker é um programa gráfico e um servidor MCP para o Claude Code. Des
 - **APPLICATIONS**: os programas finalizados, com a sua versão e as suas notas, para iniciar, parar, atualizar ou retirar.
 - **PROJECTS**: duplique, mude o nome, exporte, importe ou retire os projetos da base de dados. Um projeto exportado é um só ficheiro `.softmaker`, com ou sem o seu código-fonte. Os segredos e os ficheiros ignorados pelo Git ficam de fora.
 - **Dez línguas**: a interface começa em inglês. A lista em cima à direita muda-a para francês, alemão, italiano, espanhol, português, chinês, japonês, árabe ou russo, e cada página mantém a mesma disposição.
-- **EXAMPLES**: 51 projetos para todos os frameworks, na pasta [Examples](../../Examples/README.md).
+- **EXAMPLES**: 53 projetos para todos os frameworks, na pasta [Examples](../../Examples/README.md).
 
 ### Aplicações de secretária
 

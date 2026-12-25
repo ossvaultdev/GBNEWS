@@ -348,7 +348,7 @@ REMOVE apaga o projeto da base de dados, com os seus pedidos e o seu programa fi
 
 *EXAMPLES.*
 
-51 exemplos cobrem todos os frameworks e estas áreas: primeiros passos, inteligência artificial, empresa, finanças, jogos, multimédia, aplicações móveis, ciência e educação, API web e sites web. 18 são programas completos com os seus testes; 33 são designs. A lista completa está em `MCPSoftMaker/Examples/README.md`.
+53 exemplos cobrem todos os frameworks e estas áreas: primeiros passos, inteligência artificial, empresa, finanças, jogos, multimédia, aplicações móveis, ciência e educação, segurança, API web e sites web. 18 são programas completos com os seus testes; 35 são designs. A lista completa está em `MCPSoftMaker/Examples/README.md`.
 
 Um exemplo é uma pasta com o mesmo conteúdo que um projeto exportado. Para adicionar o seu:
 
@@ -497,7 +497,7 @@ Só para os testes rápidos, adicione `--filter "FullyQualifiedName!~GeneratedCo
 - Os plugs e os ecrãs já preparados são um design: o Claude Code escreve o seu código.
 - O MCPSoftMaker é compilado, instalado e testado no Windows, no Linux (Ubuntu) e no macOS pelo GitHub Actions. No macOS são executados todos os testes exceto o que verifica se a disposição é a mesma em todos os idiomas, que depende da medição do texto do sistema. No Linux e no macOS, ninguém usou ainda a sua janela à mão. Outro sistema Unix, como o FreeBSD, precisa de uma versão do .NET 11 para ele, e não foi experimentado.
 - No Linux e no macOS, **STOP** termina logo um programa finalizado que tem uma janela, sem perguntar se quer guardar.
-- Os 18 exemplos completos foram compilados, e os seus testes passam. Os 33 designs foram importados; os programas que o Claude Code escreve a partir deles não foram testados.
+- Os 18 exemplos completos foram compilados, e os seus testes passam. Os 35 designs foram importados; os programas que o Claude Code escreve a partir deles não foram testados.
 - RUN e FINALIZE foram testados com projetos C#, Python e Rust. Os comandos para Node.js e Java são os do seu README, mas não foram experimentados a partir de RUN.
 - A janela Kivy e o projeto Android Java não foram executados. Não foi instalada nenhuma aplicação num telefone. O .NET MAUI para computador foi iniciado no Windows, não num Mac.
 - Os Dockerfiles e os fluxos do GitHub Actions não foram executados.

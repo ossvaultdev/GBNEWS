@@ -348,7 +348,7 @@ REMOVE elimina il progetto dal database, con le sue richieste e il suo programma
 
 *EXAMPLES.*
 
-51 esempi coprono ogni framework e questi settori: primi passi, intelligenza artificiale, aziende, finanza, giochi, media, applicazioni mobili, scienza e istruzione, API web e siti web. 18 sono programmi funzionanti con i loro test; 33 sono disegni. L'elenco completo è in `MCPSoftMaker/Examples/README.md`.
+53 esempi coprono ogni framework e questi settori: primi passi, intelligenza artificiale, aziende, finanza, giochi, media, applicazioni mobili, scienza e istruzione, sicurezza, API web e siti web. 18 sono programmi funzionanti con i loro test; 35 sono disegni. L'elenco completo è in `MCPSoftMaker/Examples/README.md`.
 
 Un esempio è una cartella con lo stesso contenuto di un progetto esportato. Per aggiungere il tuo:
 
@@ -497,7 +497,7 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 - I plug e le schermate pronte sono un disegno: Claude Code scrive il loro codice.
 - MCPSoftMaker è compilato, installato e provato su Windows, Linux (Ubuntu) e macOS da GitHub Actions. Su macOS vengono eseguiti tutti i test tranne quello che verifica che la disposizione sia la stessa in tutte le lingue, che dipende dalla misura del testo del sistema. Su Linux e macOS nessuno ha ancora usato la sua finestra a mano. Un altro sistema Unix, come FreeBSD, richiede una versione di .NET 11 apposita, e non è stato provato.
 - Su Linux e macOS, **STOP** chiude subito un programma finalizzato con una finestra, senza chiedere di salvare.
-- I 18 esempi funzionanti sono stati compilati, e i loro test riescono. I 33 disegni sono stati importati; i programmi che Claude Code scrive a partire da essi non sono stati provati.
+- I 18 esempi funzionanti sono stati compilati, e i loro test riescono. I 35 disegni sono stati importati; i programmi che Claude Code scrive a partire da essi non sono stati provati.
 - RUN e FINALIZE sono stati provati con progetti C#, Python e Rust. I comandi per Node.js e Java sono quelli del loro README, ma non sono stati provati da RUN.
 - La finestra Kivy e il progetto Java per Android non sono stati eseguiti. Nessuna applicazione è stata installata su un telefono. .NET MAUI per computer è stato avviato su Windows, non su un Mac.
 - I Dockerfile e i workflow GitHub Actions non sono stati eseguiti.

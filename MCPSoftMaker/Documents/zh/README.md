@@ -12,7 +12,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 | --- | --- |
 | [用户指南](UserGuide.md) ([PDF](UserGuide.pdf)) | 如何安装和使用本程序，逐步说明 |
 | [参考指南](Guide.md) ([PDF](Guide.pdf)) | 每个页面、选项、格式和限制 |
-| [示例](../../Examples/README.md) | 51 个可导入的项目（英文） |
+| [示例](../../Examples/README.md) | 53 个可导入的项目（英文） |
 | [所有语言](../README.md) | 十种语言的文档 |
 
 ## 图片导览
@@ -59,7 +59,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **APPLICATIONS**：已定稿的程序及其版本和说明，可以启动、停止、更新或移除。
 - **PROJECTS**：复制、重命名、导出、导入或移除数据库中的项目。导出的项目是一个 `.softmaker` 文件，可包含或不包含源代码。机密信息和 Git 忽略的文件不会放入其中。
 - **十种语言**：界面默认为英文。右上角的列表可将其切换为法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语或俄语，每个页面的布局保持不变。
-- **EXAMPLES**：覆盖所有框架的 51 个项目，位于 [Examples](../../Examples/README.md) 文件夹中。
+- **EXAMPLES**：覆盖所有框架的 53 个项目，位于 [Examples](../../Examples/README.md) 文件夹中。
 
 ### 桌面应用
 
