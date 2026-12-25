@@ -1,6 +1,6 @@
 # MCPSoftMaker：用户指南
 
-[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | **中文** | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md)
+[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | **中文** | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md) | [हिन्दी](../hi/UserGuide.md)
 
 > 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
 
@@ -87,7 +87,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 
 ### 2.4 选择语言
 
-打开窗口右上角的列表：英语、法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语或俄语。整个界面立即切换，您的选择会保留到下次使用。
+打开窗口右上角的列表：英语、法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语、俄语或印地语。整个界面立即切换，您的选择会保留到下次使用。
 
 您编写的内容、示例和设计保持不变。文档中的界面词语为英文，与图片一致；每份译文[参考指南](Guide.md)的附录 E 给出对应语言的词语。
 
@@ -127,7 +127,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   
 5. 第一次构建时间稍长。服务器就绪后会出现 **OPEN IN BROWSER**：单击它。
 6. 完成后单击 **STOP**。
 
-共有 51 个示例：
+共有 53 个示例：
 
 - **WORKING PROGRAM**（18 个）：包含代码及其测试。不需要 Claude 账户。
 - **DESIGN**（33 个）：屏幕、链接、函数和数据都已绘制，项目从一个空白的首屏开始。按您的意愿修改设计，然后让 Claude Code 编写程序（第 6 章）。
@@ -190,6 +190,8 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   
 | Financial functions and screens<br>金融功能和屏幕 | 您需要价格、预测或金融新闻 |
 | Ready-made screens<br>现成屏幕 | 某个领域适合您：科学、行政、金融、视频和音频、游戏 |
 | AI agents, Claude Code tools<br>AI 代理、Claude Code 工具 | 您已经知道想要哪些。两者都可以以后添加 |
+| Security library<br>安全库 | 你的程序需要加密数据、通过 TCP 通信，或使用后量子密码学，且不依赖外部包 |
+| Obfuscate, Anti-tamper (C#)<br>混淆、防篡改（C#） | 完成的 C# 程序应隐藏其字符串并拒绝在调试器下运行 |
 
 ## 5. 绘制程序
 
@@ -297,6 +299,8 @@ Claude Code 可以修改项目文件，并运行其构建、测试和软件包�
 1. 输入版本（**version**），例如 `1.0`，以及其中的新内容。
 2. 单击 **FINALIZE**。首先运行测试：只要有一个失败，就不会定稿。
 3. 程序会出现在 **APPLICATIONS** 中（第 9 章）。
+
+如果你请求了混淆或防篡改，C# 程序会在此处被加固：它的字符串在一份副本上被隐藏，因此你自己的源代码绝不会被改动，而完成的程序会拒绝在调试器下运行，并用它自己的哈希封印。
 
 手机应用无法定稿，因为它在手机上运行。PWA 和 Avalonia 移动应用的电脑版本可以定稿。
 

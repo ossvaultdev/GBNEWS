@@ -1,6 +1,6 @@
 # MCPSoftMaker examples
 
-51 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
+53 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
 **IMPORT THIS EXAMPLE**. From Claude Code, ask: "import the MCPSoftMaker example Calculator in C:\Projects".
 
 ## Working programs
@@ -96,6 +96,13 @@ the program.
 | [SchoolGrades](SchoolGrades) | Java, Swing | Classes, students, marks, averages and school reports. |
 | [PlanetSimulator](PlanetSimulator) | TypeScript or JavaScript, Electron | Planets that attract each other, with their masses, speeds and paths. |
 | [FlashCards](FlashCards) | Python, Kivy | Cards to learn words, shown again just before they are forgotten. |
+
+### Security
+
+| Example | Language and framework | Description |
+| --- | --- | --- |
+| [SecureVault](SecureVault) | C#, Avalonia | A vault that encrypts your notes with a password, and signs and checks a text, with the homemade security library. |
+| [SecureLink](SecureLink) | Rust, egui | A messenger that talks over TCP through a channel keyed by post-quantum ML-KEM, in Rust, with the homemade security library. |
 
 ### Web APIs
 

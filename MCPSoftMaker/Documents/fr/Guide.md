@@ -1,6 +1,6 @@
 # MCPSoftMaker : guide de référence
 
-[English](../Guide.md) | **Français** | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+[English](../Guide.md) | **Français** | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md) | [हिन्दी](../hi/Guide.md)
 
 > L'interface et les documents anglais font référence : les traductions ont été écrites par Claude et n'ont pas été vérifiées par des personnes de langue maternelle.
 
@@ -70,7 +70,7 @@ Choisissez le nom du projet, en haut de l'arbre, pour changer son groupe et sa d
 
 ### La langue de l'interface
 
-L'interface démarre en anglais. La liste en haut à droite la change aussitôt en français, allemand, italien, espagnol, portugais, chinois, japonais, arabe ou russe. Le choix est gardé pour la prochaine fois.
+L'interface démarre en anglais. La liste en haut à droite la change aussitôt en français, allemand, italien, espagnol, portugais, chinois, japonais, arabe, russe ou hindi. Le choix est gardé pour la prochaine fois.
 
 Une traduction prend la place de son texte anglais, et s'écrit un peu plus petit quand elle est plus longue : chaque page garde la même disposition dans toutes les langues.
 
@@ -93,6 +93,7 @@ Ce que vous écrivez, le contenu des exemples, les designs de la base de donnée
 | Screen system<br>Système d'écrans | Fenêtres indépendantes, MDI ou espaces de travail pour une application de bureau ; écrans superposés ou onglets en bas pour un téléphone |
 | Main data storage<br>Stockage principal des données | SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV ou XML |
 | Optional components<br>Composants facultatifs | Bibliothèques que Claude Code ajoute quand il écrit le programme. « Free only » cache celles qui sont payantes |
+| Security<br>Sécurité | La bibliothèque de sécurité maison, et pour C# l'obscurcissement des chaînes et la protection anti-altération |
 | Editor<br>Éditeur | Visual Studio Code, Cursor, Visual Studio ou Rider, trouvé sur l'ordinateur. Les extensions du langage sont installées dans les deux premiers |
 
 ### Ce qui est écrit
@@ -117,8 +118,9 @@ La première version est enregistrée tout de suite dans Git.
 | `<Name>.Finance` | Prix, indicateurs, prévisions, actualités, séries économiques, dividendes et fractionnements d'actions |
 | `<Name>.Agents`, `<Name>.AgentApp` | Les agents IA, et un programme pour les lancer dans un terminal |
 | `<Name>.Api` | Le serveur REST pour les trois autres |
+| `<Name>.Security` | La bibliothèque de sécurité maison : chiffrements, TCP et le ML-KEM post-quantique, sans aucun paquet |
 
-Un programme C# les utilise directement. Un programme Python, TypeScript, Java ou Rust les utilise par le serveur REST.
+Un programme C# les utilise directement. Un programme Python, TypeScript, Java ou Rust les utilise via le serveur REST. La bibliothèque de sécurité est aussi écrite pour Rust, sous la forme d'un module `security` dans le projet.
 
 ## 4. DESIGN
 
@@ -127,6 +129,8 @@ Un programme C# les utilise directement. Un programme Python, TypeScript, Java o
 *DESIGN : une application mobile, avec les plugs d'un téléphone.*
 
 Un **plug** est un contrôle d'un écran, ou une requête d'une API web.
+
+Dans la palette, chaque plug, étape et type porte une petite icône qui rappelle ce qu'il fait ; l'icône est omise là où elle gênerait la lecture du label.
 
 | Action | Comment |
 | --- | --- |
@@ -346,7 +350,7 @@ REMOVE retire le projet de la base de données, avec ses demandes et son program
 
 *EXAMPLES.*
 
-51 exemples couvrent tous les frameworks et ces domaines : premiers pas, intelligence artificielle, entreprise, finance, jeux, médias, applications mobiles, science et éducation, API web et sites web. 18 sont des programmes complets avec leurs tests ; 33 sont des designs. La liste complète est dans `MCPSoftMaker/Examples/README.md`.
+53 exemples couvrent tous les frameworks et ces domaines : premiers pas, intelligence artificielle, entreprise, finance, jeux, médias, applications mobiles, science et éducation, sécurité, API web et sites web. 18 sont des programmes complets avec leurs tests ; 35 sont des designs. La liste complète est dans `MCPSoftMaker/Examples/README.md`.
 
 Un exemple est un dossier avec le même contenu qu'un projet exporté. Pour ajouter le vôtre :
 
@@ -452,10 +456,28 @@ SYNCHRONIZE enregistre les changements, reçoit ceux de GitHub, puis envoie les 
 | DataSource, AiModel | Les données, les modèles et les agents |
 | ClaudeRequest | Les demandes et leurs résultats |
 
-- Rien n'est chiffré dans la base de données : n'écrivez jamais de mot de passe dans un design ou une demande.
+- Rien n'est chiffré dans la base de données : n'écrivez jamais de mot de passe dans un design ou une demande. Pour protéger les données d'un programme fini, donnez au projet la bibliothèque de sécurité et chiffrez les données vous-même.
 - Les programmes sont démarrés sans shell, donc un nom n'est jamais lu comme une commande.
 - La base de données d'une version antérieure est mise à jour au premier démarrage.
 - MCPSoftMaker n'envoie rien de lui-même. Claude Code, GitHub, les gestionnaires de paquets et les services financiers utilisent Internet quand vous les demandez.
+
+### Sécurité, chiffrement et communication
+
+Un projet peut recevoir une bibliothèque de sécurité maison, **sans paquet externe**, écrite pour C# et pour Rust. Elle est copiée dans le projet sous le nom `<Name>.Security` (un module Rust `security`), et les palettes DESIGN et FUNCTIONS reçoivent des étapes de sécurité (chiffrer, déchiffrer, hacher, signer, vérifier une signature, échanger une clé, dériver une clé d'un mot de passe, ainsi que le serveur TCP, connecter, envoyer et recevoir).
+
+| Partie | Contenu |
+| --- | --- |
+| Chiffrements | AES-256-GCM et ChaCha20-Poly1305 (authentifiés), mots de passe PBKDF2, SHA-2, HMAC ; en C# aussi RSA-OAEP, ECDH et ECDSA |
+| Post-quantique | ML-KEM-768 (FIPS 203), écrit de zéro sur un Keccak maison, avec une enveloppe qui le combine à un chiffrement rapide. Les versions C# et Rust concordent octet pour octet |
+| Communication | Un client et un serveur TCP sur IPv4 et IPv6 à la fois, avec un mode sécurisé en option : TLS en C#, un canal chiffré par ML-KEM en Rust |
+
+Les chiffrements courants en C# utilisent la cryptographie intégrée à la plateforme, qui est éprouvée ; le ML-KEM post-quantique et les empreintes sont maison, pour qu'un programme ne dépende de rien d'extérieur. La cryptographie maison est fournie pour ce produit ; auditez-la avant un usage à fort enjeu.
+
+Un projet C# peut aussi être **obscurci et protégé** au moment de la finalisation. L'obscurcissement masque les chaînes de texte en clair du programme, sur une copie pour que votre propre source ne soit jamais modifiée. L'anti-altération construit une version Release durcie sans symboles, fait que le programme refuse de s'exécuter sous un débogueur, et le scelle avec sa propre empreinte. Un programme managé ne peut pas garder un vrai secret : cela arrête donc l'altération occasionnelle et le débogage ordinaire, pas un rétro-ingénieur patient.
+
+### E-mail
+
+La palette FUNCTIONS possède un groupe **Email** pour qu'un programme traite le courrier électronique comme client, comme serveur, ou les deux. Un client ouvre une boîte aux lettres et envoie en SMTP, lit en IMAP ou POP3, compose un message avec ses pièces jointes et le remet. Un serveur écoute les messages en SMTP sur IPv4 et IPv6 et les prend un par un. Pour le traitement, un message reçu est analysé en ses parties et le courrier entrant est filtré par des règles sur l'expéditeur, le sujet ou le contenu. Claude Code les écrit avec la bibliothèque de courrier du projet, comme MailKit pour C# ; rien n'est envoyé tant que le programme n'est pas lancé, et le design n'enregistre que l'intention et les noms, jamais un compte ni un mot de passe.
 
 ## 20. Structure du code source
 
@@ -466,7 +488,7 @@ SYNCHRONIZE enregistre les changements, reçoit ceux de GitHub, puis envoie les 
 | `src/MCPSoftMaker/Languages` | Les traductions de l'interface : un fichier par langue, où le texte anglais est la clé |
 | `Examples` | Les exemples |
 | `tests/MCPSoftMaker.Tests` | Les tests |
-| `Documents` | Les documents en dix langues, leurs images et `build.py`, qui écrit les fichiers PDF |
+| `Documents` | Les documents en onze langues, leurs images et `build.py`, qui écrit les fichiers PDF |
 
 ```
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
@@ -481,7 +503,7 @@ Pour les tests rapides seulement, ajoutez `--filter "FullyQualifiedName!~Generat
 - Les plugs et les écrans prêts à l'emploi sont un design : Claude Code écrit leur code.
 - MCPSoftMaker est compilé, installé et testé sous Windows, Linux (Ubuntu) et macOS par GitHub Actions. Sous macOS, tous les tests tournent sauf celui qui vérifie que la disposition est la même dans toutes les langues, qui dépend de la mesure du texte du système. Sous Linux et macOS, personne n'a encore utilisé sa fenêtre à la main. Un autre système Unix, comme FreeBSD, demande une version de .NET 11 pour lui, et n'a pas été essayé.
 - Sous Linux et macOS, **STOP** arrête aussitôt un programme finalisé qui a une fenêtre, sans proposer d'enregistrer.
-- Les 18 exemples complets ont été compilés, et leurs tests réussissent. Les 33 designs ont été importés ; les programmes que Claude Code en écrit n'ont pas été testés.
+- Les 18 exemples complets ont été compilés, et leurs tests réussissent. Les 35 designs ont été importés ; les programmes que Claude Code en écrit n'ont pas été testés.
 - RUN et FINALIZE ont été testés avec des projets C#, Python et Rust. Les commandes pour Node.js et Java sont celles de leur README, mais n'ont pas été essayées depuis RUN.
 - La fenêtre Kivy et le projet Android Java n'ont pas été lancés. Aucune application n'a été installée sur un téléphone. .NET MAUI pour ordinateur a été démarré sous Windows, pas sur un Mac.
 - Les Dockerfiles et les workflows GitHub Actions n'ont pas été lancés.
@@ -620,6 +642,25 @@ Pour les tests rapides seulement, ajoutez `--filter "FullyQualifiedName!~Generat
 | Mobile | Send notification | Message sur le téléphone, maintenant ou plus tard |
 | Mobile | Vibrate | Court signal dans la main |
 | Mobile | Share | Donne un texte ou un fichier à une autre application |
+| Security | Encrypt data | Chiffre un texte ou des octets, avec un chiffrement classique ou post-quantique |
+| Security | Decrypt data | Relit des données qui ont été chiffrées |
+| Security | Hash data | Calcule une empreinte des données avec SHA-2 |
+| Security | Sign data | Signe les données avec une clé privée |
+| Security | Check signature | Vérifie une signature avec une clé publique |
+| Security | Exchange key | Convient d'une clé partagée avec l'autre partie |
+| Security | Key from password | Dérive une clé d'un mot de passe avec PBKDF2 |
+| Security | Start TCP server | Écoute les connexions sur IPv4 et IPv6, avec un mode sécurisé en option |
+| Security | Connect over TCP | Ouvre une connexion vers un serveur, avec un mode sécurisé en option |
+| Security | Send over TCP | Envoie un message sur une connexion |
+| Security | Receive over TCP | Lit le message suivant d'une connexion |
+| Email | Open mailbox | Se connecte à une boîte aux lettres comme client avec SMTP, IMAP ou POP3 |
+| Email | Fetch email | Lit les messages de la boîte aux lettres, avec un filtre |
+| Email | Compose email | Construit un message avec son corps et ses pièces jointes |
+| Email | Deliver email | Envoie un message composé par la connexion |
+| Email | Parse email | Analyse un message reçu en ses parties |
+| Email | Filter email | Trie les messages entrants par des règles |
+| Email | Start email server | Reçoit des messages en SMTP sur IPv4 et IPv6 |
+| Email | Receive email | Prend le message suivant reçu par le serveur |
 | General | Show message | Informe l'utilisateur |
 | General | Instruction | Toute autre étape, décrite avec vos mots |
 

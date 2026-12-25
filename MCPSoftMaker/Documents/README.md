@@ -15,6 +15,7 @@ checked by native speakers.
 | **日本語** | [紹介](ja/README.md) | [読む](ja/UserGuide.md) - [PDF](ja/UserGuide.pdf) | [読む](ja/Guide.md) - [PDF](ja/Guide.pdf) |
 | **العربية** | [تعريف](ar/README.md) | [قراءة](ar/UserGuide.md) - [PDF](ar/UserGuide.pdf) | [قراءة](ar/Guide.md) - [PDF](ar/Guide.pdf) |
 | **Русский** | [Обзор](ru/README.md) | [Читать](ru/UserGuide.md) - [PDF](ru/UserGuide.pdf) | [Читать](ru/Guide.md) - [PDF](ru/Guide.pdf) |
+| **हिन्दी** | [परिचय](hi/README.md) | [पढ़ें](hi/UserGuide.md) - [PDF](hi/UserGuide.pdf) | [पढ़ें](hi/Guide.md) - [PDF](hi/Guide.pdf) |
 
 The [examples](../Examples/README.md) are in English.
 
