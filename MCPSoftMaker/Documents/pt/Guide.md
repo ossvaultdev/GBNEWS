@@ -479,7 +479,7 @@ Só para os testes rápidos, adicione `--filter "FullyQualifiedName!~GeneratedCo
 - O design não é lido de novo a partir do código: uma alteração feita à mão no código não aparece na interface.
 - Um repositório GitHub tem de ser criado primeiro no GitHub.
 - Os plugs e os ecrãs já preparados são um design: o Claude Code escreve o seu código.
-- O MCPSoftMaker é compilado, instalado e testado no Windows, no Linux (Ubuntu) e no macOS pelo GitHub Actions. No macOS, os testes da sua interface ainda não foram executados. No Linux e no macOS, ninguém usou ainda a sua janela à mão. Outro sistema Unix, como o FreeBSD, precisa de uma versão do .NET 11 para ele, e não foi experimentado.
+- O MCPSoftMaker é compilado, instalado e testado no Windows, no Linux (Ubuntu) e no macOS pelo GitHub Actions. No macOS são executados todos os testes exceto o que verifica se a disposição é a mesma em todos os idiomas, que depende da medição do texto do sistema. No Linux e no macOS, ninguém usou ainda a sua janela à mão. Outro sistema Unix, como o FreeBSD, precisa de uma versão do .NET 11 para ele, e não foi experimentado.
 - No Linux e no macOS, **STOP** termina logo um programa finalizado que tem uma janela, sem perguntar se quer guardar.
 - Os 18 exemplos completos foram compilados, e os seus testes passam. Os 33 designs foram importados; os programas que o Claude Code escreve a partir deles não foram testados.
 - RUN e FINALIZE foram testados com projetos C#, Python e Rust. Os comandos para Node.js e Java são os do seu README, mas não foram experimentados a partir de RUN.

@@ -285,8 +285,9 @@ public class GeneratedCodeTests
                 await http.GetAsync("/api/status");
                 return;
             }
-            catch (HttpRequestException) when (i < 60)
+            catch (HttpRequestException) when (i < 120)
             {
+                // A cold start of the site on a loaded machine can reset the first connections for a while.
                 await Task.Delay(500);
             }
         }

@@ -198,7 +198,7 @@ language. Other commands are refused. Review the code before you publish it.
 
 ## Limits
 
-- MCPSoftMaker is built, installed and tested on Windows, Linux (Ubuntu) and macOS by GitHub Actions. On macOS, the tests of its interface have not been run yet. On Linux and macOS, nobody has used
+- MCPSoftMaker is built, installed and tested on Windows, Linux (Ubuntu) and macOS by GitHub Actions. On macOS, every test runs except the one that checks the layout is the same in every language, which depends on the text measurement of the system. On Linux and macOS, nobody has used
   its window by hand yet. Another Unix system, such as FreeBSD, needs a version of .NET 11 for it, and has not been tried.
 - On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
 - RUN and FINALIZE have been tested with C#, Python and Rust projects. The commands for Node.js and
