@@ -1,5 +1,7 @@
 # MCPSoftMaker: user guide
 
+**English** | [Français](fr/UserGuide.md) | [Deutsch](de/UserGuide.md) | [Italiano](it/UserGuide.md) | [Español](es/UserGuide.md) | [Português](pt/UserGuide.md) | [中文](zh/UserGuide.md) | [日本語](ja/UserGuide.md) | [العربية](ar/UserGuide.md) | [Русский](ru/UserGuide.md)
+
 How to install MCPSoftMaker, then create, run, share and use your programs, step by step. For the description of every page, option and format, read the [reference guide](Guide.md).
 
 ![The DESIGN page of a project](images/design.png)
@@ -67,7 +69,13 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 
 To try it without installing: `dotnet run --project MCPSoftMaker\src\MCPSoftMaker`
 
-### 2.4 Connect it to Claude Code
+### 2.4 Choose your language
+
+Open the list at the top right of the window: English, French, German, Italian, Spanish, Portuguese, Chinese, Japanese, Arabic or Russian. The whole interface changes at once, and your choice is kept for the next time.
+
+What you write, the examples and the designs stay as they are. The documents give the words of the interface in English, as in their images; Appendix E of each translated [reference guide](Guide.md) gives them in its language.
+
+### 2.5 Connect it to Claude Code
 
 This is optional: it lets you create and change designs from a conversation (chapter 10).
 
@@ -77,7 +85,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1 -ClaudeCode
 
 Restart Claude Code, then ask: "open MCPSoftMaker".
 
-### 2.5 Update
+### 2.6 Update
 
 Close MCPSoftMaker and the Claude Code sessions that use it, then:
 
@@ -88,7 +96,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 
 Your projects are kept. The database of an earlier version is updated by itself at the first start.
 
-### 2.6 Remove
+### 2.7 Remove
 
 1. If you connected Claude Code, run `claude mcp remove --scope user softmaker`.
 2. Delete the desktop icon and the folder `%LOCALAPPDATA%\Programs\MCPSoftMaker`.
@@ -339,7 +347,7 @@ Click **APPLICATIONS**. The list shows each finalized program, its version, its 
 
 ## 10. Work from a conversation with Claude
 
-When MCPSoftMaker is connected to Claude Code (chapter 2.4), ask in your own words. The open window shows each change within two seconds.
+When MCPSoftMaker is connected to Claude Code (chapter 2.5), ask in your own words. The open window shows each change within two seconds.
 
 | You say | What happens |
 | --- | --- |
@@ -376,7 +384,7 @@ If the same lines changed on both sides, the exchange is cancelled and nothing i
 | A test fails, the application was not finalized | Correct the program, then finalize again |
 | The previous version is still running | Close the program, then finalize again |
 | The package is damaged, or was not exported by MCPSoftMaker | Export the project again: the file may have been cut during its transfer |
-| This package was made by a newer version | Update MCPSoftMaker (chapter 2.5) |
+| This package was made by a newer version | Update MCPSoftMaker (chapter 2.6) |
 | Git asks for a name and an e-mail | See chapter 2.1 |
 | An Ollama model does not answer | Start Ollama and download the model, for example `ollama pull llama3.2` |
 | A Claude agent does not start | Set `ANTHROPIC_API_KEY`, then start the program again |

@@ -1,0 +1,187 @@
+# MCPSoftMaker
+
+[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | [Italiano](../it/README.md) | [Español](../es/README.md) | [Português](../pt/README.md) | [中文](../zh/README.md) | **日本語** | [العربية](../ar/README.md) | [Русский](../ru/README.md)
+
+> 英語のインターフェースと英語のドキュメントが正式版です。翻訳は Claude が作成したもので、母語話者による確認は受けていません。
+
+MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code 用の MCP サーバーでもあります。ビジュアル画面でプログラムを描くと、Claude Code がディスク上の実際のプロジェクトにソースコードを書きます。
+
+![MCPSoftMaker で描いたショップ：デザイン、パレット、プロパティ](design.png)
+
+| ドキュメント | 内容 |
+| --- | --- |
+| [ユーザーガイド](UserGuide.md) ([PDF](UserGuide.pdf)) | プログラムのインストール方法と使い方を順を追って説明 |
+| [リファレンスガイド](Guide.md) ([PDF](Guide.pdf)) | すべてのページ、オプション、形式、制限 |
+| [サンプル](../../Examples/README.md) | インポートできる 47 個のプロジェクト（英語） |
+| [すべての言語](../README.md) | 10 言語のドキュメント |
+
+## 画像で見る概要
+
+**1. サンプルまたは新しいプロジェクトから始めます。** 14 個のサンプルはテスト付きの完成したプログラムで、33 個は変更して Claude Code に書かせるためのデザインです。
+
+![EXAMPLES ページ](../images/examples.png)
+
+**2. 画面を描き、何が起こるかを記述します。** 関数はステップの連なりで、条件には 2 つの経路があります。
+
+![FUNCTIONS ページ](../images/functions.png)
+
+**3. Claude Code にプログラムを書くよう依頼します。** デザインを読み、コードを書き、ビルドしてテストします。
+
+![CLAUDE CODE ページ](../images/claude-code.png)
+
+**4. 実行、テスト、ファイナライズします。** プロジェクトの最初の 1 分から、いつでも行えます。
+
+![RUN ページ](../images/run.png)
+
+**5. 完成したプログラムを使います。** クリック 1 回で起動し、Web プログラムは出力を表示します。
+
+![APPLICATIONS ページ](../images/applications.png)
+
+**6. すべてのプロジェクトを管理します。** 複製、名前の変更、1 つのファイルへのエクスポート、インポート、削除ができます。
+
+![PROJECTS ページ](../images/projects.png)
+
+## 機能
+
+- **新規プロジェクト**：C#、Python、TypeScript、JavaScript、Java によるデスクトップアプリ、Web サーバー、Web API、モバイルアプリ。各フレームワークにはライセンスが表示され、有料コンポーネントには印が付きます。テスト、GitHub Actions、Dockerfile、ライセンス、README は、任意で選ぶか、最初から含まれています。
+- **ローカル優先**：プロジェクトは Git リポジトリのあるローカルフォルダーに置かれます。既存の GitHub リポジトリを接続して同期できます。
+- **エディター**：Visual Studio Code、Cursor、Visual Studio、Rider を検出し、Visual Studio Code と Cursor には言語の拡張機能をインストールします。
+- **ワークスペース**：プロジェクトごとに 1 つあり、グループに分けられます。ツリーにプロジェクト全体が表示されます。ワークスペースはロックできます。
+- **DESIGN**：プラグ（コントロールまたはエンドポイント）を画面にドラッグし、移動やサイズ変更をしてから、オレンジ色の点を別のプラグまでドラッグしてリンクします。
+- **LINKS**：ウィンドウ、MDI 子ウィンドウ、ワークスペース、ダイアログ、ページ、リソースと、それらのリンクを示すマップ。
+- **FUNCTIONS**：互いに、またプロジェクトのオブジェクトとリンクされたステップ。
+- **DATA**：SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV、XML とそのテーブル。SQLite とファイルの保存先はプロジェクトフォルダー内に作成できます。
+- **MODELS**：小さなテキスト生成モデルやテキスト分類モデルをお使いのコンピューターで訓練するか、既存の Ollama モデル（LLM またはマルチモーダル）を追加するウィザード（Scenario、Data、Train、Evaluate、Use）。
+- **AGENTS**：Claude または Ollama を使う、プログラム用の単純または再帰的な AI エージェント。
+- **CLAUDE TOOLS**：Claude Code 用のスキル、サブエージェント、フック、MCP サーバー。
+- **CLAUDE CODE**：デザインと依頼内容を Claude Code に送ります。
+- **RUN**：いつでもプログラムを起動してテストし、Python と Node.js のプロジェクトのパッケージをインストールし、Web プログラムをブラウザーで開きます。失敗した場合は、クリック 1 回で Claude Code への修正依頼を準備します。
+- **APPLICATIONS**：ファイナライズしたプログラムとそのバージョンやメモ。起動、停止、更新、削除ができます。
+- **PROJECTS**：データベースのプロジェクトの複製、名前の変更、エクスポート、インポート、削除。エクスポートしたプロジェクトは 1 つの `.softmaker` ファイルで、ソースコードを含めるかどうかを選べます。機密情報と Git が無視するファイルは含まれません。
+- **10 言語**：インターフェースは最初は英語です。右上のリストで、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語、中国語、日本語、アラビア語、ロシア語に切り替えられ、どのページも同じレイアウトのままです。
+- **EXAMPLES**：すべてのフレームワークをカバーする 47 個のプロジェクト。[Examples](../../Examples/README.md) フォルダーにあります。
+
+### デスクトップアプリ
+
+| 言語 | フレームワーク |
+| --- | --- |
+| C# | Avalonia, .NET MAUI (Windows and Mac), WPF, Windows Forms |
+| Python | Tkinter, PySide6 |
+| TypeScript | Electron |
+| Java | Swing |
+
+.NET MAUI プロジェクトには追加のインストールが 1 つ必要で、管理者権限が求められます：`dotnet workload install maui-windows`。
+
+### Web サイトと Web API
+
+| 言語 | Web サイト | Web API |
+| --- | --- | --- |
+| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers |
+| Python | Django、Flask（Jinja2）、FastAPI（Jinja2） | FastAPI |
+| TypeScript or JavaScript | React（TSX または JSX）、Express（EJS） | Express |
+| Java | Spring Boot（Thymeleaf） | Spring Boot REST |
+
+- **Django** には管理サイトと SQLite が付属します。実際のサーバーでは `DJANGO_SECRET_KEY`、`DJANGO_ALLOWED_HOSTS` を設定し、HTTPS を使う場合は `DJANGO_TRUSTED_ORIGINS` も設定してください。
+- **React** は Vite を使います。ページはブラウザーで動作し、データは Web API から取得します。Dockerfile は nginx でページを配信します。
+
+### モバイルアプリ
+
+| フレームワーク | 言語 | 動作環境 |
+| --- | --- | --- |
+| Avalonia | C# | Android、iPhone、コンピューター |
+| .NET MAUI | C# | Android と iPhone |
+| Blazor PWA | C# | どのスマートフォンのブラウザーでも動作し、アプリストアは不要 |
+| Kivy | Python | Android と iPhone |
+| Expo | TypeScript | Android と iPhone |
+| Android | Java | Android |
+
+スマートフォン用のコマンドは各プロジェクトの README にあります。Android には Android SDK と Java が、iPhone には Xcode を入れた Mac が必要です。
+
+### 分野別のプラグと既製の画面
+
+DESIGN と FUNCTIONS のパレットには、科学、管理業務、金融、動画と音声、ゲーム、モバイル用のプラグとステップがあります。**ADD READY-MADE SCREENS** は、1 つの分野全体の画面、リンク、関数を描きます。これらはデザインであり、コードはその後 Claude Code が書きます。
+
+### プロジェクトに追加される C# コード
+
+このコードには MCPSoftMaker も Windows も必要ありません。他の言語のプログラムは REST サーバーを通じて呼び出します。
+
+| プロジェクト | 内容 |
+| --- | --- |
+| `<Name>.Models` | 訓練済みモデルと Ollama クライアント。パッケージは不要 |
+| `<Name>.Finance` | LM Market Pulse の機能：価格、指標、予測、ニュース、経済データ系列、配当、株式分割 |
+| `<Name>.Agents` | AI エージェントとその制限（ターン、階層、エージェント、トークン、分）および承認 |
+| `<Name>.Api` | モデル、金融機能、エージェント用の REST サーバー |
+
+Claude エージェントは Claude API を使い、料金は Claude Code とは別に請求されます：
+
+```powershell
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+
+既定のモデル Claude Opus 5.6 には 30 日間のデータ保持が必要です。Claude が依頼を断った場合は、代替モデルが答えることがあります。
+
+## はじめに
+
+.NET 11 SDK、Git、そしてアカウントにサインイン済みの Claude Code（またはその Visual Studio Code 拡張機能）が必要です。
+
+```powershell
+dotnet run --project MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj
+```
+
+デスクトップにアイコンを作成してプログラムをインストールするには：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+
+## Claude Code からの使用
+
+このリポジトリでは、`.mcp.json` が `softmaker` サーバーを宣言しています。一度ビルドし、Claude Code を再起動してサーバーを承認してから、`/softmaker` と入力します：
+
+```powershell
+dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
+```
+
+どのフォルダーからでも使えるようにするには、`install.ps1 -ClaudeCode` でインストールします。
+
+Claude は、インターフェースを開く、サンプルをインポートする、プロジェクトを作成、複製、エクスポートする、画面、コントロール、リンク、データソース、関数、既製の画面、モデル、エージェント、REST サーバー、Claude Code ツールを追加する、デザインを読む、**LEAVE FOR CLAUDE CODE** で保存した依頼を処理する、といったことができます。開いているインターフェースには 2 秒以内に変更が表示されます。
+
+## Claude Code ができること
+
+**GENERATE** は、お使いのアカウントとその使用制限のもとで、プロジェクトフォルダー内で Claude Code を実行します。ファイルを編集し、その言語のビルド、テスト、パッケージのコマンドを実行できます。その他のコマンドは拒否されます。公開する前にコードを確認してください。
+
+## 制限
+
+- RUN と FINALIZE は C# と Python のプロジェクトでテスト済みです。Node.js と Java のコマンドは RUN からは試していません。スマートフォン用アプリはファイナライズできません。
+- 33 個のデザインサンプルから Claude Code が書くプログラムはテストしていません。
+- インポートしたプロジェクトには他の人が書いたコードが含まれている可能性があります。作成者を信頼できる場合にのみ実行してください。
+- GitHub リポジトリはあらかじめ存在している必要があります。MCPSoftMaker は作成しません。
+- 同期の競合が強制的に処理されることはありません。同期は取り消され、エディターで解決する必要があります。
+- デザインがソースコードから読み戻されることはありません。コードに加えた変更はインターフェースに表示されません。
+- C#、Django、Flask、FastAPI、React、Express、Swing、Spring Boot のプロジェクト、Tkinter、PySide6、Electron、Avalonia モバイルのデスクトップ版、PWA、Expo は、ビルドまたはテスト済みです。Kivy のウィンドウと Android Java プロジェクトはまだ実行していません。
+- Dockerfile と GitHub Actions のワークフローはまだ実行していません。
+- スマートフォンにインストールしたアプリはまだありません。Android、iPhone、モバイル MAUI のコードはコンパイルできますが、インストール用パッケージは作成していません。
+- コンピューター用の .NET MAUI は Windows でビルドして起動しましたが、Mac では試していません。
+- エージェントは、実際のサービスではなく、模擬の Claude サーバーと Ollama サーバーでテストしました。
+- 訓練した小さなモデルは文章の文体をまねるだけで、事実は知りません。マルチモーダルモデルは Ollama を通じて使うもので、作成はしません。
+- 予測は金融上の助言ではありません。
+- REST サーバーはローカルコンピューターにのみ応答し、サインイン機能はありません。公開する前に、HTTPS とともに追加してください。
+- サーバー型データベースはデザインに記述し、接続は Claude Code が書きます。
+
+## 保存とセキュリティ
+
+ワークスペースは `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db`（SQLite）に保存されます。別のファイルを使うには `MCPSOFTMAKER_DB` を設定します。ファイナライズした C# プログラムは、その隣の `apps` フォルダーにあります。依頼やデータソースにパスワードを書かないでください。どちらも暗号化されません。デザインはプロジェクト内の `.softmaker/DESIGN.md` にも書き出されるため、GitHub リポジトリに送信されます。
+
+## 構成
+
+- `src/MCPSoftMaker.Core`：メタデータ、プロジェクトファイル、パッケージ、実行、アプリ、モデル、エージェント、金融、Git、エディター、Claude Code。`Portable` と `Templates` には、プロジェクトにコピーするコードがあります。
+- `src/MCPSoftMaker`：Avalonia のインターフェースと、`--mcp` で起動する MCP サーバー。
+- `Examples`：サンプルごとに 1 つのフォルダー。プログラムの隣にコピーされます。
+- `Documents`：10 言語のドキュメント。翻訳ごとに 1 つのフォルダーがあります。`python build.py` が PDF ファイルを作成します。
+- `tests/MCPSoftMaker.Tests`：コア、パッケージ、インターフェース（模擬マウス）、MCP サーバー、生成されたコード、サンプル。`Screenshots.cs` はガイドの画像を描き直します。
+
+```powershell
+dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+```
+
+`GeneratedCodeTests` と `ExampleRunTests` は実際のプロジェクトをビルドして実行するため、数分かかります。後者には Python 3 が必要です。短時間のテストだけを実行するには、`--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"` を追加します。
