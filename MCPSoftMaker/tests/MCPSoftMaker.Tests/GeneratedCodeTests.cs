@@ -97,13 +97,15 @@ public class GeneratedCodeTests
         using var workspace = new TemporaryWorkspace();
         var project = await workspace.CreateAsync("My-Site", "blazor", ProjectType.WebServer);
         await BuildAsync(project);
+        var log = new System.Text.StringBuilder();
+        void Collect(object? _, DataReceivedEventArgs line) { if (line.Data is { } text) lock (log) log.AppendLine(text); }
         using var server = Process.Start(new ProcessStartInfo("dotnet", ["run", "--no-build", "--project", "src/My-Site", "--urls", "http://127.0.0.1:5986"])
         {
-            // The output is read and dropped: Blazor logs a lot, and a full output pipe would stop the server from answering.
+            // The output is read and kept: Blazor logs a lot, and a full output pipe would stop the server from answering.
             WorkingDirectory = project.Folder, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true
         })!;
-        server.OutputDataReceived += (_, _) => { };
-        server.ErrorDataReceived += (_, _) => { };
+        server.OutputDataReceived += Collect;
+        server.ErrorDataReceived += Collect;
         server.BeginOutputReadLine();
         server.BeginErrorReadLine();
         try
@@ -112,6 +114,12 @@ public class GeneratedCodeTests
             await WaitAsync(http);
             Assert.Contains("<h1>My-Site</h1>", await http.GetStringAsync("/"));
             Assert.Equal(HttpStatusCode.OK, (await http.GetAsync("/_framework/blazor.web.js")).StatusCode);
+        }
+        catch (Exception problem) when (problem is not Xunit.Sdk.XunitException)
+        {
+            string exited = server.HasExited ? $"exited with code {server.ExitCode}" : "still running";
+            string text; lock (log) text = log.ToString();
+            throw new InvalidOperationException($"The Blazor server did not answer ({exited}). Its output:\n{text}", problem);
         }
         finally
         {
