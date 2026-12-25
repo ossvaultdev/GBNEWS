@@ -114,6 +114,7 @@ Ce code n'a besoin ni de MCPSoftMaker ni de Windows. Un programme dans un autre 
 | `<Name>.Finance` | Les fonctions de LM Market Pulse : prix, indicateurs, prévisions, actualités, séries économiques, dividendes et fractionnements d'actions |
 | `<Name>.Agents` | Les agents IA, avec leurs limites (tours, niveaux, agents, tokens, minutes) et leurs approbations |
 | `<Name>.Api` | Serveur REST pour les modèles, les fonctions financières et les agents |
+| `<Name>.Security` | La bibliothèque de sécurité maison : chiffrements, TCP et le ML-KEM post-quantique, sans aucun paquet |
 
 Un agent Claude utilise l'API Claude, facturée séparément de Claude Code :
 
@@ -122,6 +123,25 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 ```
 
 Son modèle par défaut, Claude Opus 5.6, demande une conservation des données de 30 jours. Si Claude refuse une demande, un modèle de secours peut répondre.
+
+### Sécurité, chiffrement et communication
+
+Un projet peut recevoir une bibliothèque de sécurité maison, **sans paquet externe**, écrite pour C# et pour Rust. Elle est copiée dans le projet sous le nom `<Name>.Security` (un module Rust `security`), et les palettes DESIGN et FUNCTIONS reçoivent des étapes de sécurité (chiffrer, déchiffrer, hacher, signer, vérifier une signature, échanger une clé, dériver une clé d'un mot de passe, ainsi que le serveur TCP, connecter, envoyer et recevoir).
+
+| Partie | Contenu |
+| --- | --- |
+| Chiffrements | AES-256-GCM et ChaCha20-Poly1305 (authentifiés), mots de passe PBKDF2, SHA-2, HMAC ; en C# aussi RSA-OAEP, ECDH et ECDSA |
+| Post-quantique | ML-KEM-768 (FIPS 203), écrit de zéro sur un Keccak maison, avec une enveloppe qui le combine à un chiffrement rapide. Les versions C# et Rust concordent octet pour octet |
+| Communication | Un client et un serveur TCP sur IPv4 et IPv6 à la fois, avec un mode sécurisé en option : TLS en C#, un canal chiffré par ML-KEM en Rust |
+
+Les chiffrements courants en C# utilisent la cryptographie intégrée à la plateforme, qui est éprouvée ; le ML-KEM post-quantique et les empreintes sont maison, pour qu'un programme ne dépende de rien d'extérieur. La cryptographie maison est fournie pour ce produit ; auditez-la avant un usage à fort enjeu.
+
+Un projet C# peut aussi être **obscurci et protégé** au moment de la finalisation :
+
+- **Obscurcir** masque les chaînes de texte en clair du programme. Le travail est fait sur une copie, donc votre propre source n'est jamais modifiée, et les endroits où une chaîne ne peut pas devenir un appel (constantes, attributs, étiquettes `case`, chaînes interpolées, verbatim et brutes) sont laissés tels quels.
+- **Anti-altération** construit une version Release durcie (sans symboles, sans prise en charge du débogueur), fait que le programme fini refuse de s'exécuter sous un débogueur, et le scelle avec sa propre empreinte afin qu'une modification ultérieure du fichier soit remarquée. Un programme managé ne peut pas garder un vrai secret : cela arrête donc l'altération occasionnelle et le débogage ordinaire, pas un rétro-ingénieur patient.
+
+Choisissez les options à la création d'un projet, ou ajoutez-les plus tard avec l'outil `add_security`.
 
 ## Démarrer
 

@@ -114,6 +114,7 @@ Dieser Code braucht weder MCPSoftMaker noch Windows. Ein Programm in einer ander
 | `<Name>.Finance` | Die Funktionen von LM Market Pulse: Kurse, Indikatoren, Prognosen, Nachrichten, Wirtschaftsreihen, Dividenden und Aktiensplits |
 | `<Name>.Agents` | Die KI-Agenten mit ihren Grenzen (Runden, Ebenen, Agenten, Tokens, Minuten) und Freigaben |
 | `<Name>.Api` | REST-Server für die Modelle, die Finanzfunktionen und die Agenten |
+| `<Name>.Security` | Die hauseigene Sicherheitsbibliothek: Chiffren, TCP und das postquantensichere ML-KEM, ohne Paket |
 
 Ein Claude-Agent verwendet die Claude-API, die getrennt von Claude Code abgerechnet wird:
 
@@ -122,6 +123,25 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 ```
 
 Sein Standardmodell, Claude Opus 5.6, verlangt eine Datenaufbewahrung von 30 Tagen. Wenn Claude eine Anfrage ablehnt, kann ein Ersatzmodell antworten.
+
+### Sicherheit, Verschlüsselung und Kommunikation
+
+Ein Projekt kann eine hauseigene Sicherheitsbibliothek erhalten, **ohne externes Paket**, geschrieben für C# und für Rust. Sie wird als `<Name>.Security` in das Projekt kopiert (ein Rust-Modul `security`), und die Paletten DESIGN und FUNCTIONS erhalten Sicherheitsschritte (verschlüsseln, entschlüsseln, hashen, signieren, eine Signatur prüfen, einen Schlüssel austauschen, einen Schlüssel aus einem Passwort ableiten sowie der TCP-Server, verbinden, senden und empfangen).
+
+| Teil | Inhalt |
+| --- | --- |
+| Chiffren | AES-256-GCM und ChaCha20-Poly1305 (authentifiziert), PBKDF2-Passwörter, SHA-2, HMAC; in C# außerdem RSA-OAEP, ECDH und ECDSA |
+| Post-Quanten | ML-KEM-768 (FIPS 203), von Grund auf auf einem hauseigenen Keccak geschrieben, mit einer Hülle, die es mit einer schnellen Chiffre verbindet. Die C#- und die Rust-Fassung stimmen Byte für Byte überein |
+| Kommunikation | Ein TCP-Client und -Server über IPv4 und IPv6 zugleich, mit einem optionalen sicheren Modus: TLS in C#, ein mit ML-KEM verschlüsselter Kanal in Rust |
+
+Die gängigen Chiffren in C# nutzen die in die Plattform eingebaute Kryptografie, die geprüft ist; das postquantensichere ML-KEM und die Hashes sind hauseigen, damit ein Programm von nichts Äußerem abhängt. Die hauseigene Kryptografie wird für dieses Produkt bereitgestellt; prüfen Sie sie vor einem sicherheitskritischen Einsatz.
+
+Ein C#-Projekt kann beim Finalisieren auch **verschleiert und geschützt** werden:
+
+- **Verschleiern** verbirgt die Klartext-Zeichenketten des Programms. Die Arbeit geschieht an einer Kopie, sodass Ihre eigene Quelle nie verändert wird, und Stellen, an denen eine Zeichenkette nicht zu einem Aufruf werden kann (Konstanten, Attribute, `case`-Marken, interpolierte, wörtliche und rohe Zeichenketten), bleiben unangetastet.
+- **Manipulationsschutz** erstellt eine gehärtete Release-Fassung (keine Symbole, keine Debugger-Unterstützung), lässt das fertige Programm die Ausführung unter einem Debugger verweigern und versiegelt es mit seinem eigenen Hash, sodass eine spätere Änderung der Datei bemerkt wird. Ein verwaltetes Programm kann kein echtes Geheimnis bewahren; das stoppt also gelegentliche Manipulation und gewöhnliches Debugging, nicht einen geduldigen Reverse-Engineer.
+
+Wählen Sie die Optionen beim Anlegen eines Projekts, oder fügen Sie sie später mit dem Werkzeug `add_security` hinzu.
 
 ## Start
 

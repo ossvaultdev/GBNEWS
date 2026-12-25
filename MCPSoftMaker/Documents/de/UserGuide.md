@@ -190,6 +190,8 @@ Das Projekt ist ein kleines Programm, das bereits startet. Sie können es sofort
 | Financial functions and screens<br>Finanzfunktionen und -bildschirme | Sie Kurse, Prognosen oder Finanznachrichten brauchen |
 | Ready-made screens<br>Fertige Bildschirme | Ein Fachgebiet zu Ihnen passt: Wissenschaft, Verwaltung, Finanzen, Video und Audio, Spiele |
 | AI agents, Claude Code tools<br>KI-Agenten, Claude-Code-Werkzeuge | Sie schon wissen, welche Sie möchten. Beides kann später hinzugefügt werden |
+| Security library<br>Sicherheitsbibliothek | Ihr Programm muss Daten verschlüsseln, über TCP kommunizieren oder postquantensichere Kryptografie nutzen, ohne externes Paket |
+| Obfuscate, Anti-tamper (C#)<br>Verschleiern, Manipulationsschutz (C#) | Das fertige C#-Programm soll seine Zeichenketten verbergen und die Ausführung unter einem Debugger verweigern |
 
 ## 5. Das Programm zeichnen
 
@@ -297,6 +299,8 @@ Wenn das Programm fertig ist:
 1. Geben Sie eine **version** ein, etwa `1.0`, und was darin neu ist.
 2. Klicken Sie auf **FINALIZE**. Zuerst laufen die Tests: Wenn einer fehlschlägt, wird nichts finalisiert.
 3. Das Programm erscheint in **APPLICATIONS** (Kapitel 9).
+
+Wenn Sie Verschleierung oder Manipulationsschutz verlangt haben, wird ein C#-Programm hier gehärtet: seine Zeichenketten werden auf einer Kopie verborgen, sodass Ihre eigene Quelle nie verändert wird, und das fertige Programm verweigert die Ausführung unter einem Debugger und wird mit seinem eigenen Hash versiegelt.
 
 Eine Telefonanwendung kann nicht finalisiert werden, weil sie auf einem Telefon läuft. Die PWA und die Computerversion einer mobilen Avalonia-Anwendung schon.
 

@@ -188,6 +188,8 @@ The project is a small program that already starts. You can check it at once: cl
 | Financial functions and screens | You need prices, forecasts or financial news |
 | Ready-made screens | A field suits you: science, administration, finance, video and audio, games |
 | AI agents, Claude Code tools | You already know which ones you want. Both can be added later |
+| Security library | Your program must encrypt data, talk over TCP, or use post-quantum cryptography, with no outside package |
+| Obfuscate, Anti-tamper (C#) | The finished C# program should hide its strings and refuse to run under a debugger |
 
 ## 5. Draw the program
 
@@ -295,6 +297,8 @@ When the program is ready:
 1. Enter a **version**, such as `1.0`, and what is new in it.
 2. Click **FINALIZE**. The tests run first: if one fails, nothing is finalized.
 3. The program appears in **APPLICATIONS** (chapter 9).
+
+If you asked for obfuscation or anti-tamper, a C# program is hardened here: its strings are hidden on a copy, so your own source is never changed, and the finished program refuses to run under a debugger and is sealed with its own hash.
 
 A phone application cannot be finalized, because it runs on a phone. The PWA and the computer version of an Avalonia mobile application can.
 

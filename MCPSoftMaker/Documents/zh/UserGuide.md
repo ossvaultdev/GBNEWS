@@ -190,6 +190,8 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   
 | Financial functions and screens<br>金融功能和屏幕 | 您需要价格、预测或金融新闻 |
 | Ready-made screens<br>现成屏幕 | 某个领域适合您：科学、行政、金融、视频和音频、游戏 |
 | AI agents, Claude Code tools<br>AI 代理、Claude Code 工具 | 您已经知道想要哪些。两者都可以以后添加 |
+| Security library<br>安全库 | 你的程序需要加密数据、通过 TCP 通信，或使用后量子密码学，且不依赖外部包 |
+| Obfuscate, Anti-tamper (C#)<br>混淆、防篡改（C#） | 完成的 C# 程序应隐藏其字符串并拒绝在调试器下运行 |
 
 ## 5. 绘制程序
 
@@ -297,6 +299,8 @@ Claude Code 可以修改项目文件，并运行其构建、测试和软件包�
 1. 输入版本（**version**），例如 `1.0`，以及其中的新内容。
 2. 单击 **FINALIZE**。首先运行测试：只要有一个失败，就不会定稿。
 3. 程序会出现在 **APPLICATIONS** 中（第 9 章）。
+
+如果你请求了混淆或防篡改，C# 程序会在此处被加固：它的字符串在一份副本上被隐藏，因此你自己的源代码绝不会被改动，而完成的程序会拒绝在调试器下运行，并用它自己的哈希封印。
 
 手机应用无法定稿，因为它在手机上运行。PWA 和 Avalonia 移动应用的电脑版本可以定稿。
 

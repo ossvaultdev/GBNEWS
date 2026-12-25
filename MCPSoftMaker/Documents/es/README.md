@@ -114,6 +114,7 @@ Este código no necesita ni MCPSoftMaker ni Windows. Un programa en otro lenguaj
 | `<Name>.Finance` | Las funciones de LM Market Pulse: precios, indicadores, previsiones, noticias, series económicas, dividendos y divisiones de acciones |
 | `<Name>.Agents` | Los agentes de IA, con sus límites (turnos, niveles, agentes, tokens, minutos) y aprobaciones |
 | `<Name>.Api` | Servidor REST para los modelos, las funciones financieras y los agentes |
+| `<Name>.Security` | La biblioteca de seguridad propia: cifrados, TCP y el ML-KEM poscuántico, sin ningún paquete |
 
 Un agente Claude usa la API de Claude, que se factura aparte de Claude Code:
 
@@ -122,6 +123,25 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 ```
 
 Su modelo predeterminado, Claude Opus 5.6, necesita una conservación de datos de 30 días. Si Claude rechaza una petición, puede responder un modelo de reserva.
+
+### Seguridad, cifrado y comunicación
+
+A un proyecto se le puede dar una biblioteca de seguridad propia, **sin paquete externo**, escrita para C# y para Rust. Se copia en el proyecto como `<Name>.Security` (un módulo Rust `security`), y las paletas DESIGN y FUNCTIONS obtienen pasos de seguridad (cifrar, descifrar, calcular una huella, firmar, verificar una firma, intercambiar una clave, derivar una clave de una contraseña, además del servidor TCP, conectar, enviar y recibir).
+
+| Parte | Contenido |
+| --- | --- |
+| Cifrados | AES-256-GCM y ChaCha20-Poly1305 (autenticados), contraseñas PBKDF2, SHA-2, HMAC; en C# también RSA-OAEP, ECDH y ECDSA |
+| Poscuántico | ML-KEM-768 (FIPS 203), escrito desde cero sobre un Keccak propio, con un sobre que lo une a un cifrado rápido. Las versiones C# y Rust coinciden byte a byte |
+| Comunicación | Un cliente y un servidor TCP sobre IPv4 e IPv6 a la vez, con un modo seguro opcional: TLS en C#, un canal cifrado con ML-KEM en Rust |
+
+Los cifrados comunes en C# usan la criptografía integrada en la plataforma, que está contrastada; el ML-KEM poscuántico y los hashes son propios, para que un programa no dependa de nada externo. La criptografía propia se ofrece para este producto; audítela antes de un uso de alto riesgo.
+
+Un proyecto C# también puede ser **ofuscado y protegido** al finalizar:
+
+- **Ofuscar** oculta las cadenas de texto en claro del programa. El trabajo se hace sobre una copia, así su propio código fuente nunca se modifica, y los lugares donde una cadena no puede convertirse en una llamada (constantes, atributos, etiquetas `case`, cadenas interpoladas, literales y en bruto) se dejan intactos.
+- **Anti-manipulación** construye una versión Release endurecida (sin símbolos, sin soporte de depurador), hace que el programa terminado se niegue a ejecutarse bajo un depurador, y lo sella con su propio hash para que un cambio posterior del archivo se note. Un programa administrado no puede guardar un secreto verdadero: esto detiene por tanto la manipulación ocasional y la depuración ordinaria, no a un ingeniero inverso paciente.
+
+Elija las opciones al crear un proyecto, o añádalas más tarde con la herramienta `add_security`.
 
 ## Inicio
 
