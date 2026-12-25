@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:MCPSoftMaker.Languages"
              xmlns:vm="using:MCPSoftMaker.ViewModels"
              xmlns:c="using:MCPSoftMaker.Controls"
              xmlns:core="using:MCPSoftMaker.Core"
@@ -10,24 +11,25 @@
     <Grid RowDefinitions="Auto,Auto,*,Auto">
       <Border Background="#302C2C" Padding="14,10">
         <Grid ColumnDefinitions="*,Auto">
-          <ListBox x:Name="Stages" Classes="stages" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectedIndex="{Binding StageIndex}" AutomationProperties.Name="Stages">
+          <ListBox x:Name="Stages" Classes="stages" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Auto" SelectedIndex="{Binding StageIndex}" AutomationProperties.Name="{l:Tr 'Stages'}">
             <ListBox.ItemsPanel>
               <ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate>
             </ListBox.ItemsPanel>
-            <ListBoxItem>DESIGN</ListBoxItem>
-            <ListBoxItem>LINKS</ListBoxItem>
-            <ListBoxItem>FUNCTIONS</ListBoxItem>
-            <ListBoxItem>DATA</ListBoxItem>
-            <ListBoxItem>MODELS</ListBoxItem>
-            <ListBoxItem>AGENTS</ListBoxItem>
-            <ListBoxItem>CLAUDE TOOLS</ListBoxItem>
-            <ListBoxItem>CLAUDE CODE</ListBoxItem>
-            <ListBoxItem>RUN</ListBoxItem>
+            <ListBoxItem Content="{l:Label 'DESIGN'}" />
+            <ListBoxItem Content="{l:Label 'LINKS'}" />
+            <ListBoxItem Content="{l:Label 'FUNCTIONS'}" />
+            <ListBoxItem Content="{l:Label 'DATA'}" />
+            <ListBoxItem Content="{l:Label 'MODELS'}" />
+            <ListBoxItem Content="{l:Label 'AGENTS'}" />
+            <ListBoxItem Content="{l:Label 'CLAUDE TOOLS'}" />
+            <ListBoxItem Content="{l:Label 'CLAUDE CODE'}" />
+            <ListBoxItem Content="{l:Label 'RUN'}" />
           </ListBox>
-          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-            <Button Content="OPEN EDITOR" Background="#9EA3A1" Command="{Binding OpenEditorCommand}" />
-            <Button Content="FOLDER" Background="#9EA3A1" Command="{Binding OpenFolderCommand}" />
-            <Button Content="SYNCHRONIZE" Background="#9EA3A1" Command="{Binding SynchronizeCommand}" />
+          <!-- The margin is the place of the choice of the language. -->
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" Margin="0,0,110,0" VerticalAlignment="Center">
+            <Button Content="{l:Label 'OPEN EDITOR'}" Background="#9EA3A1" Padding="7,5" Command="{Binding OpenEditorCommand}" />
+            <Button Content="{l:Label 'FOLDER'}" Background="#9EA3A1" Padding="7,5" Command="{Binding OpenFolderCommand}" />
+            <Button Content="{l:Label 'SYNCHRONIZE'}" Background="#9EA3A1" Padding="7,5" Command="{Binding SynchronizeCommand}" />
           </StackPanel>
         </Grid>
       </Border>
@@ -40,21 +42,21 @@
           <TextBlock Grid.Column="2" Text="{Binding Project.Name}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" />
           <TextBlock Grid.Column="3" Text="{Binding Summary}" Classes="hint" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
           <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="6">
-            <TextBlock Text="PLUG LIST" VerticalAlignment="Center" FontWeight="SemiBold" />
-            <ComboBox Width="190" ItemsSource="{Binding Plugs}" SelectedItem="{Binding SelectedPlug}" PlaceholderText="Choose a plug" AutomationProperties.Name="Plug list">
+            <l:Phrase English="PLUG LIST" VerticalAlignment="Center" FontWeight="SemiBold" />
+            <ComboBox Width="190" ItemsSource="{Binding Plugs}" SelectedItem="{Binding SelectedPlug}" PlaceholderText="{l:Tr 'Choose a plug'}" AutomationProperties.Name="{l:Tr 'Plug list'}">
               <ComboBox.ItemTemplate>
-                <DataTemplate x:DataType="vm:PlugEntry"><TextBlock Text="{Binding Text}" /></DataTemplate>
+                <DataTemplate x:DataType="vm:PlugEntry"><TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" /></DataTemplate>
               </ComboBox.ItemTemplate>
             </ComboBox>
           </StackPanel>
-          <Button Grid.Column="5" Content="{Binding LockText}" Command="{Binding ToggleLockCommand}" />
+          <Button Grid.Column="5" Command="{Binding ToggleLockCommand}"><l:Phrase English="{Binding LockText}" /></Button>
         </Grid>
       </Border>
       <Grid Grid.Row="2" ColumnDefinitions="220,4,Auto,*,220">
         <Border Background="White" BorderBrush="#D0D2D1" BorderThickness="0,0,1,0">
           <Grid RowDefinitions="Auto,*">
-            <TextBlock Classes="section" Text="PROJECT" Margin="12,10,12,4" />
-            <TreeView Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemsSource="{Binding Tree}" SelectedItem="{Binding SelectedTreeItem}" AutomationProperties.Name="Project tree">
+            <l:Phrase Classes="section" English="PROJECT" Margin="12,10,12,4" />
+            <TreeView Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemsSource="{Binding Tree}" SelectedItem="{Binding SelectedTreeItem}" AutomationProperties.Name="{l:Tr 'Project tree'}">
               <TreeView.Styles>
                 <Style Selector="TreeViewItem" x:DataType="vm:TreeItem">
                   <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
@@ -72,15 +74,15 @@
         <GridSplitter Grid.Column="1" Background="Transparent" />
         <Border Grid.Column="2" Width="170" Classes="panel" Padding="8" IsVisible="{Binding HasPalette}">
           <Grid RowDefinitions="Auto,Auto,*" RowSpacing="6">
-            <TextBlock Text="PALETTE" FontWeight="Bold" Margin="2,2,0,0" />
-            <ComboBox Grid.Row="1" ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" HorizontalAlignment="Stretch"
-                      Background="White" IsVisible="{Binding HasCategories}" AutomationProperties.Name="Plug category" />
-            <ListBox x:Name="PaletteList" Grid.Row="2" ItemsSource="{Binding Palette}" Background="Transparent" AutomationProperties.Name="Palette">
+            <l:Phrase English="PALETTE" FontWeight="Bold" Margin="2,2,0,0" />
+            <ComboBox Grid.Row="1" ItemsSource="{Binding Categories}" ItemTemplate="{StaticResource Phrases}" SelectedItem="{Binding Category}" HorizontalAlignment="Stretch"
+                      Background="White" IsVisible="{Binding HasCategories}" AutomationProperties.Name="{l:Tr 'Plug category'}" />
+            <ListBox x:Name="PaletteList" Grid.Row="2" ItemsSource="{Binding Palette}" Background="Transparent" AutomationProperties.Name="{l:Tr 'Palette'}">
               <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="vm:PaletteItem">
                   <StackPanel ToolTip.Tip="{Binding Subtitle}">
-                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Text="{Binding Subtitle}" FontSize="10" Opacity="0.8" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" LineHeight="15" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Subtitle}" LineHeight="12" FontSize="10" Opacity="0.8" TextTrimming="CharacterEllipsis" />
                   </StackPanel>
                 </DataTemplate>
               </ListBox.ItemTemplate>
@@ -89,19 +91,19 @@
         </Border>
         <Grid Grid.Column="3" RowDefinitions="Auto,*">
           <Grid ColumnDefinitions="*,Auto" Margin="12,8" MinHeight="32">
-            <TextBlock Classes="title" Text="{Binding StageTitle}" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <l:Phrase Classes="title" English="{Binding StageTitle}" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
-              <Button x:Name="DomainButton" Content="ADD READY-MADE SCREENS" IsVisible="{Binding IsDesign}"
-                      ToolTip.Tip="Science, administration, finance, video and audio, games: screens and functions to change as you like.">
+              <Button x:Name="DomainButton" Content="{l:Label 'ADD READY-MADE SCREENS'}" IsVisible="{Binding IsDesign}"
+                      ToolTip.Tip="{l:Tr 'Science, administration, finance, video and audio, games: screens and functions to change as you like.'}">
                 <Button.Flyout>
                   <Flyout Placement="BottomEdgeAlignedRight">
                     <ItemsControl ItemsSource="{Binding Domains}">
                       <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="core:Domain">
-                          <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,2" Click="OnDomain" AutomationProperties.Name="{Binding Name}">
+                          <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,2" Click="OnDomain" AutomationProperties.Name="{l:Tr {Binding Name}}">
                             <StackPanel Spacing="2">
-                              <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
-                              <TextBlock Classes="hint" Text="{Binding Description}" />
+                              <l:Phrase English="{Binding Name}" FontWeight="SemiBold" />
+                              <l:Phrase Classes="hint" English="{Binding Description}" />
                             </StackPanel>
                           </Button>
                         </DataTemplate>
@@ -110,9 +112,9 @@
                   </Flyout>
                 </Button.Flyout>
               </Button>
-              <Button Content="NEW FUNCTION" Command="{Binding AddFunctionCommand}" IsVisible="{Binding IsFunctions}" />
-              <Button Content="WRITE WITH CLAUDE" Classes="primary" Command="{Binding PromptFunctionCommand}" IsVisible="{Binding IsFunctions}" />
-              <Button Content="CREATE THE FILE" Command="{Binding CreateDataFileCommand}" IsVisible="{Binding IsData}" />
+              <Button Content="{l:Label 'NEW FUNCTION'}" Command="{Binding AddFunctionCommand}" IsVisible="{Binding IsFunctions}" />
+              <Button Content="{l:Label 'WRITE WITH CLAUDE'}" Classes="primary" Command="{Binding PromptFunctionCommand}" IsVisible="{Binding IsFunctions}" />
+              <Button Content="{l:Label 'CREATE THE FILE'}" Command="{Binding CreateDataFileCommand}" IsVisible="{Binding IsData}" />
             </StackPanel>
           </Grid>
           <ScrollViewer x:Name="ScreenScroll" Grid.Row="1" HorizontalScrollBarVisibility="Auto" IsVisible="{Binding IsDesign}">
@@ -125,12 +127,12 @@
             <c:GraphSurface x:Name="StepSurface" />
           </ScrollViewer>
           <Border x:Name="DataArea" Grid.Row="1" Background="White" IsVisible="{Binding IsData}">
-            <ListBox ItemsSource="{Binding DataSources}" SelectedItem="{Binding SelectedDataSource}" Background="Transparent" AutomationProperties.Name="Data sources">
+            <ListBox ItemsSource="{Binding DataSources}" SelectedItem="{Binding SelectedDataSource}" Background="Transparent" AutomationProperties.Name="{l:Tr 'Data sources'}">
               <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="core:DataSource">
                   <Border Classes="card" Margin="4">
                     <StackPanel Spacing="4">
-                      <TextBlock FontWeight="SemiBold"><Run Text="{Binding Name}" /><Run Text="  " /><Run Text="{Binding Kind}" Foreground="#5B5F5D" /></TextBlock>
+                      <TextBlock FontWeight="SemiBold"><Run Text="{Binding Name}" /><Run Text="  " /><Run Text="{l:Tr {Binding Kind}}" Foreground="#5B5F5D" /></TextBlock>
                       <TextBlock Text="{Binding Location}" Classes="hint" />
                       <TextBlock Text="{Binding Tables}" FontFamily="Consolas" TextWrapping="Wrap" />
                     </StackPanel>
@@ -148,50 +150,50 @@
           </ScrollViewer>
           <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*" RowSpacing="8" Margin="12,0,12,12" IsVisible="{Binding IsClaude}">
             <TextBox x:Name="PromptBox" Text="{Binding Prompt}" AcceptsReturn="True" TextWrapping="Wrap" Height="120"
-                     PlaceholderText="Example: when the user clicks Save, check the fields, add the customer to the database and refresh the list."
-                     AutomationProperties.Name="Prompt" />
+                     PlaceholderText="{l:Tr 'Example: when the user clicks Save, check the fields, add the customer to the database and refresh the list.'}"
+                     AutomationProperties.Name="{l:Tr 'Prompt'}" />
             <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,Auto,Auto,*" ColumnSpacing="6">
-              <Button x:Name="GenerateButton" Content="GENERATE" Classes="primary" Command="{Binding GenerateCommand}" />
-              <Button Grid.Column="1" Content="STOP" Command="{Binding StopCommand}" />
-              <Button Grid.Column="2" Content="WHOLE DESIGN" Command="{Binding PromptAllCommand}" />
-              <Button Grid.Column="3" Content="LEAVE FOR CLAUDE CODE" Command="{Binding QueueCommand}"
-                      ToolTip.Tip="Saves the request. An open Claude Code session takes it through the MCP server." />
-              <ComboBox Grid.Column="4" ItemsSource="{Binding Requests}" SelectedItem="{Binding SelectedRequest}" PlaceholderText="Previous requests"
-                        HorizontalAlignment="Stretch" AutomationProperties.Name="Previous requests">
+              <Button x:Name="GenerateButton" Content="{l:Label 'GENERATE'}" Classes="primary" Command="{Binding GenerateCommand}" />
+              <Button Grid.Column="1" Content="{l:Label 'STOP'}" Command="{Binding StopCommand}" />
+              <Button Grid.Column="2" Content="{l:Label 'WHOLE DESIGN'}" Command="{Binding PromptAllCommand}" />
+              <Button Grid.Column="3" Content="{l:Label 'LEAVE FOR CLAUDE CODE'}" Command="{Binding QueueCommand}"
+                      ToolTip.Tip="{l:Tr 'Saves the request. An open Claude Code session takes it through the MCP server.'}" />
+              <ComboBox Grid.Column="4" ItemsSource="{Binding Requests}" SelectedItem="{Binding SelectedRequest}" PlaceholderText="{l:Tr 'Previous requests'}"
+                        HorizontalAlignment="Stretch" AutomationProperties.Name="{l:Tr 'Previous requests'}">
                 <ComboBox.ItemTemplate>
                   <DataTemplate x:DataType="core:ClaudeRequest">
-                    <TextBlock TextTrimming="CharacterEllipsis" MaxLines="1"><Run Text="{Binding Status}" /><Run Text=": " /><Run Text="{Binding Prompt}" /></TextBlock>
+                    <TextBlock TextTrimming="CharacterEllipsis" MaxLines="1"><Run Text="{l:Tr {Binding Status}}" /><Run Text=": " /><Run Text="{Binding Prompt}" /></TextBlock>
                   </DataTemplate>
                 </ComboBox.ItemTemplate>
               </ComboBox>
             </Grid>
             <TextBox x:Name="OutputBox" Grid.Row="2" Text="{Binding Output, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
-                     FontFamily="Consolas" VerticalContentAlignment="Top" AutomationProperties.Name="Claude Code output" />
+                     FontFamily="Consolas" VerticalContentAlignment="Top" AutomationProperties.Name="{l:Tr 'Claude Code output'}" />
           </Grid>
           <Grid Grid.Row="1" RowDefinitions="Auto,*,Auto" RowSpacing="8" Margin="12,0,12,12" IsVisible="{Binding IsRun}">
             <StackPanel Spacing="6">
               <WrapPanel ItemSpacing="6" LineSpacing="6">
-                <ComboBox ItemsSource="{Binding RunTargets}" SelectedItem="{Binding RunTarget}" MinWidth="150" AutomationProperties.Name="What to run" />
-                <Button x:Name="RunButton" Content="RUN" Classes="primary" Command="{Binding RunCommand}" />
-                <Button Content="TEST" Command="{Binding TestCommand}" ToolTip.Tip="Runs the automated tests of the project." />
-                <Button Content="STOP" Command="{Binding StopCommand}" />
-                <Button Content="OPEN IN BROWSER" Command="{Binding OpenAddressCommand}" IsVisible="{Binding Address, Converter={x:Static ObjectConverters.IsNotNull}}" />
-                <Button Content="ASK CLAUDE TO FIX" Command="{Binding PromptFixCommand}" IsVisible="{Binding HasFailed}"
-                        ToolTip.Tip="Prepares a request with the end of this output." />
+                <ComboBox ItemsSource="{Binding RunTargets}" ItemTemplate="{StaticResource Phrases}" SelectedItem="{Binding RunTarget}" MinWidth="150" AutomationProperties.Name="{l:Tr 'What to run'}" />
+                <Button x:Name="RunButton" Content="{l:Label 'RUN'}" Classes="primary" Command="{Binding RunCommand}" />
+                <Button Content="{l:Label 'TEST'}" Command="{Binding TestCommand}" ToolTip.Tip="{l:Tr 'Runs the automated tests of the project.'}" />
+                <Button Content="{l:Label 'STOP'}" Command="{Binding StopCommand}" />
+                <Button Content="{l:Label 'OPEN IN BROWSER'}" Command="{Binding OpenAddressCommand}" IsVisible="{Binding Address, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <Button Content="{l:Label 'ASK CLAUDE TO FIX'}" Command="{Binding PromptFixCommand}" IsVisible="{Binding HasFailed}"
+                        ToolTip.Tip="{l:Tr 'Prepares a request with the end of this output.'}" />
               </WrapPanel>
-              <TextBlock Classes="hint" Text="{Binding RunHint}" />
+              <l:Phrase Classes="hint" English="{Binding RunHint}" />
             </StackPanel>
             <TextBox x:Name="RunOutputBox" Grid.Row="1" Text="{Binding RunOutput, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
-                     FontFamily="Consolas" VerticalContentAlignment="Top" PlaceholderText="The output of the program appears here."
-                     AutomationProperties.Name="Program output" />
+                     FontFamily="Consolas" VerticalContentAlignment="Top" PlaceholderText="{l:Tr 'The output of the program appears here.'}"
+                     AutomationProperties.Name="{l:Tr 'Program output'}" />
             <Border Grid.Row="2" Classes="card">
               <StackPanel Spacing="6">
-                <TextBlock Classes="section" Text="Finalize" />
-                <TextBlock Classes="hint" Text="{Binding FinishHint}" />
+                <l:Phrase Classes="section" English="Finalize" />
+                <l:Phrase Classes="hint" English="{Binding FinishHint}" />
                 <Grid ColumnDefinitions="90,*,Auto" ColumnSpacing="6">
-                  <TextBox Text="{Binding Version}" PlaceholderText="1.0" AutomationProperties.Name="Version" />
-                  <TextBox Grid.Column="1" Text="{Binding ReleaseNotes}" PlaceholderText="What is new in this version" AutomationProperties.Name="Release notes" />
-                  <Button Grid.Column="2" x:Name="FinishButton" Content="FINALIZE" Classes="primary" Command="{Binding FinishCommand}" />
+                  <TextBox Text="{Binding Version}" PlaceholderText="1.0" AutomationProperties.Name="{l:Tr 'Version'}" />
+                  <TextBox Grid.Column="1" Text="{Binding ReleaseNotes}" PlaceholderText="{l:Tr 'What is new in this version'}" AutomationProperties.Name="{l:Tr 'Release notes'}" />
+                  <Button Grid.Column="2" x:Name="FinishButton" Content="{l:Label 'FINALIZE'}" Classes="primary" Command="{Binding FinishCommand}" />
                 </Grid>
               </StackPanel>
             </Border>
@@ -200,7 +202,7 @@
         <Border Grid.Column="4" Background="White" BorderBrush="#D0D2D1" BorderThickness="1,0,0,0" Padding="12,10">
           <Grid RowDefinitions="Auto,*,Auto" RowSpacing="8">
             <StackPanel>
-              <TextBlock Classes="section" Text="PROPERTIES" />
+              <l:Phrase Classes="section" English="PROPERTIES" />
               <TextBlock Classes="hint" Text="{Binding PropertiesTitle}" />
             </StackPanel>
             <ScrollViewer Grid.Row="1">
@@ -208,21 +210,21 @@
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="vm:PropertyField">
                     <StackPanel Spacing="3" Margin="0,0,0,8">
-                      <TextBlock Text="{Binding Label}" FontSize="11" TextWrapping="Wrap" />
-                      <TextBox Text="{Binding Value, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding IsLine}" AutomationProperties.Name="{Binding Label}" KeyDown="OnFieldKeyDown" />
-                      <TextBox Text="{Binding Value, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding IsText}" AcceptsReturn="True" TextWrapping="Wrap" Height="96" AutomationProperties.Name="{Binding Label}" />
-                      <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Value}" IsVisible="{Binding IsChoice}" HorizontalAlignment="Stretch" AutomationProperties.Name="{Binding Label}" />
+                      <l:Phrase English="{Binding Label}" FontSize="11" TextWrapping="Wrap" />
+                      <TextBox Text="{Binding Value, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding IsLine}" AutomationProperties.Name="{l:Tr {Binding Label}}" KeyDown="OnFieldKeyDown" />
+                      <TextBox Text="{Binding Value, UpdateSourceTrigger=LostFocus}" IsVisible="{Binding IsText}" AcceptsReturn="True" TextWrapping="Wrap" Height="96" AutomationProperties.Name="{l:Tr {Binding Label}}" />
+                      <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Choice}" IsVisible="{Binding IsChoice}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:Tr {Binding Label}}" />
                     </StackPanel>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
             </ScrollViewer>
-            <Button Grid.Row="2" Content="DELETE" Foreground="#8C2525" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding DeleteCommand}" />
+            <Button Grid.Row="2" Content="{l:Label 'DELETE'}" Foreground="#8C2525" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Command="{Binding DeleteCommand}" />
           </Grid>
         </Border>
       </Grid>
       <Border Grid.Row="3" Background="#E1E3E1" Padding="14,6">
-        <TextBlock Text="{Binding Status}" TextWrapping="Wrap" MaxHeight="64" />
+        <TextBlock Text="{l:Tr {Binding Status}}" TextWrapping="Wrap" MaxHeight="64" />
       </Border>
     </Grid>
     <Canvas x:Name="DragLayer" IsHitTestVisible="False">

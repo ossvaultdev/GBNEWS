@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:MCPSoftMaker.Languages"
              xmlns:vm="using:MCPSoftMaker.ViewModels"
              xmlns:core="using:MCPSoftMaker.Core"
              x:Class="MCPSoftMaker.Views.AgentsView"
@@ -8,92 +9,92 @@
     <StackPanel Spacing="8">
       <UniformGrid Rows="1" ColumnSpacing="8">
         <StackPanel Spacing="4">
-          <TextBlock Text="Start from" />
-          <ComboBox ItemsSource="{Binding Examples}" SelectedItem="{Binding Example}" HorizontalAlignment="Stretch" AutomationProperties.Name="Start from" />
+          <l:Phrase English="Start from" />
+          <ComboBox ItemsSource="{Binding Examples}" ItemTemplate="{StaticResource Phrases}" SelectedItem="{Binding Example}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:Tr 'Start from'}" />
         </StackPanel>
         <StackPanel Spacing="4">
-          <TextBlock Text="Kind of agent" />
-          <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind}" HorizontalAlignment="Stretch" AutomationProperties.Name="Kind of agent" />
+          <l:Phrase English="Kind of agent" />
+          <ComboBox ItemsSource="{Binding Kinds}" ItemTemplate="{StaticResource Phrases}" SelectedItem="{Binding Kind}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:Tr 'Kind of agent'}" />
         </StackPanel>
       </UniformGrid>
-      <TextBlock Classes="hint" Text="{Binding Hint}" />
+      <l:Phrase Classes="hint" English="{Binding Hint}" />
       <StackPanel Spacing="4">
-        <TextBlock Text="Name" TextWrapping="Wrap" />
-        <TextBox Text="{Binding Name}" PlaceholderText="Assistant" AutomationProperties.Name="Agent name" />
+        <l:Phrase English="Name" TextWrapping="Wrap" />
+        <TextBox Text="{Binding Name}" PlaceholderText="Assistant" AutomationProperties.Name="{l:Tr 'Agent name'}" />
       </StackPanel>
       <UniformGrid Rows="1" ColumnSpacing="8">
         <StackPanel Spacing="4">
-          <TextBlock Text="Model runs with" />
-          <ComboBox ItemsSource="{Binding Providers}" SelectedItem="{Binding Provider}" HorizontalAlignment="Stretch" AutomationProperties.Name="Model runs with" />
+          <l:Phrase English="Model runs with" />
+          <ComboBox ItemsSource="{Binding Providers}" SelectedItem="{Binding Provider}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:Tr 'Model runs with'}" />
         </StackPanel>
         <StackPanel Spacing="4">
-          <TextBlock Text="Model" />
-          <AutoCompleteBox ItemsSource="{Binding Models}" Text="{Binding Model}" MinimumPrefixLength="0" AutomationProperties.Name="Agent model" />
+          <l:Phrase English="Model" />
+          <AutoCompleteBox ItemsSource="{Binding Models}" Text="{Binding Model}" MinimumPrefixLength="0" AutomationProperties.Name="{l:Tr 'Agent model'}" />
         </StackPanel>
         <StackPanel Spacing="4" IsVisible="{Binding IsClaude}">
-          <TextBlock Text="Effort (empty: usual one)" />
-          <ComboBox ItemsSource="{Binding Efforts}" SelectedItem="{Binding Effort}" HorizontalAlignment="Stretch" AutomationProperties.Name="Effort (empty: usual one)" />
+          <l:Phrase English="Effort (empty: usual one)" />
+          <ComboBox ItemsSource="{Binding Efforts}" SelectedItem="{Binding Effort}" HorizontalAlignment="Stretch" AutomationProperties.Name="{l:Tr 'Effort (empty: usual one)'}" />
         </StackPanel>
       </UniformGrid>
-      <TextBlock Classes="hint" Text="{Binding ProviderHint}" />
+      <l:Phrase Classes="hint" English="{Binding ProviderHint}" />
       <StackPanel Spacing="4">
-        <TextBlock Text="Instructions: what the agent does, and how" TextWrapping="Wrap" />
-        <TextBox Text="{Binding Instructions}" AcceptsReturn="True" TextWrapping="Wrap" Height="110" AutomationProperties.Name="Agent instructions" />
+        <l:Phrase English="Instructions: what the agent does, and how" TextWrapping="Wrap" />
+        <TextBox Text="{Binding Instructions}" AcceptsReturn="True" TextWrapping="Wrap" Height="110" AutomationProperties.Name="{l:Tr 'Agent instructions'}" />
       </StackPanel>
-      <TextBlock Text="What it may use" FontWeight="SemiBold" />
-      <CheckBox Content="Read the files of its work folder" IsChecked="{Binding ReadFiles}" />
-      <CheckBox Content="Write files there: the person approves each one" IsChecked="{Binding WriteFiles}" />
+      <l:Phrase English="What it may use" FontWeight="SemiBold" />
+      <CheckBox Content="{l:Label 'Read the files of its work folder'}" IsChecked="{Binding ReadFiles}" />
+      <CheckBox Content="{l:Label 'Write files there: the person approves each one'}" IsChecked="{Binding WriteFiles}" />
       <StackPanel Spacing="4" IsVisible="{Binding HasFiles}">
-        <TextBlock Text="Work folder" TextWrapping="Wrap" />
-        <TextBox Text="{Binding Folder}" AutomationProperties.Name="Work folder" />
+        <l:Phrase English="Work folder" TextWrapping="Wrap" />
+        <TextBox Text="{Binding Folder}" AutomationProperties.Name="{l:Tr 'Work folder'}" />
       </StackPanel>
       <StackPanel Spacing="4">
-        <TextBlock Text="Its own tools, one per line: name(parameter:type): description. Types: string, int, number, bool; ? when optional. Write ! before the colon to ask the person first." TextWrapping="Wrap" />
-        <TextBox Text="{Binding Tools}" AcceptsReturn="True" TextWrapping="Wrap" Height="74" PlaceholderText="send_mail(to:string, text:string)!: Sends a message" AutomationProperties.Name="Agent tools" />
+        <l:Phrase English="Its own tools, one per line: name(parameter:type): description. Types: string, int, number, bool; ? when optional. Write ! before the colon to ask the person first." TextWrapping="Wrap" />
+        <TextBox Text="{Binding Tools}" AcceptsReturn="True" TextWrapping="Wrap" Height="74" PlaceholderText="send_mail(to:string, text:string)!: Sends a message" AutomationProperties.Name="{l:Tr 'Agent tools'}" />
       </StackPanel>
-      <TextBlock Text="Limits: the agent stops at the first one that it reaches" FontWeight="SemiBold" />
+      <l:Phrase English="Limits: the agent stops at the first one that it reaches" FontWeight="SemiBold" />
       <UniformGrid Rows="1" ColumnSpacing="8" IsVisible="{Binding IsRecursive}">
         <StackPanel Spacing="4">
-          <TextBlock Text="Levels of agents" TextWrapping="Wrap" />
-          <TextBox Text="{Binding MaxDepth}" AutomationProperties.Name="Levels of agents" />
+          <l:Phrase English="Levels of agents" TextWrapping="Wrap" />
+          <TextBox Text="{Binding MaxDepth}" AutomationProperties.Name="{l:Tr 'Levels of agents'}" />
         </StackPanel>
         <StackPanel Spacing="4">
-          <TextBlock Text="Agents in all" TextWrapping="Wrap" />
-          <TextBox Text="{Binding MaxAgents}" AutomationProperties.Name="Agents in all" />
+          <l:Phrase English="Agents in all" TextWrapping="Wrap" />
+          <TextBox Text="{Binding MaxAgents}" AutomationProperties.Name="{l:Tr 'Agents in all'}" />
         </StackPanel>
       </UniformGrid>
       <UniformGrid Rows="1" ColumnSpacing="8">
         <StackPanel Spacing="4">
-          <TextBlock Text="Turns for each agent" TextWrapping="Wrap" />
-          <TextBox Text="{Binding MaxTurns}" AutomationProperties.Name="Turns for each agent" />
+          <l:Phrase English="Turns for each agent" TextWrapping="Wrap" />
+          <TextBox Text="{Binding MaxTurns}" AutomationProperties.Name="{l:Tr 'Turns for each agent'}" />
         </StackPanel>
         <StackPanel Spacing="4">
-          <TextBlock Text="Minutes" TextWrapping="Wrap" />
-          <TextBox Text="{Binding Minutes}" AutomationProperties.Name="Minutes" />
+          <l:Phrase English="Minutes" TextWrapping="Wrap" />
+          <TextBox Text="{Binding Minutes}" AutomationProperties.Name="{l:Tr 'Minutes'}" />
         </StackPanel>
         <StackPanel Spacing="4">
-          <TextBlock Text="Questions at the same time" TextWrapping="Wrap" />
-          <TextBox Text="{Binding Parallel}" AutomationProperties.Name="Questions at the same time" />
+          <l:Phrase English="Questions at the same time" TextWrapping="Wrap" />
+          <TextBox Text="{Binding Parallel}" AutomationProperties.Name="{l:Tr 'Questions at the same time'}" />
         </StackPanel>
       </UniformGrid>
       <UniformGrid Rows="1" ColumnSpacing="8">
         <StackPanel Spacing="4">
-          <TextBlock Text="Tokens for the whole task" TextWrapping="Wrap" />
-          <TextBox Text="{Binding TotalTokens}" AutomationProperties.Name="Tokens for the whole task" />
+          <l:Phrase English="Tokens for the whole task" TextWrapping="Wrap" />
+          <TextBox Text="{Binding TotalTokens}" AutomationProperties.Name="{l:Tr 'Tokens for the whole task'}" />
         </StackPanel>
         <StackPanel Spacing="4">
-          <TextBlock Text="Tokens for one answer" TextWrapping="Wrap" />
-          <TextBox Text="{Binding AnswerTokens}" AutomationProperties.Name="Tokens for one answer" />
+          <l:Phrase English="Tokens for one answer" TextWrapping="Wrap" />
+          <TextBox Text="{Binding AnswerTokens}" AutomationProperties.Name="{l:Tr 'Tokens for one answer'}" />
         </StackPanel>
       </UniformGrid>
-      <CheckBox Content="Draw its screen in the design" IsChecked="{Binding Screen}" />
-      <Button Content="{Binding AddText}" Classes="primary" Command="{Binding AddCommand}" />
-      <TextBlock Text="{Binding Error}" Foreground="#8C2525" FontWeight="SemiBold" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-      <TextBlock Text="{Binding Message}" TextWrapping="Wrap" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      <CheckBox Content="{l:Label 'Draw its screen in the design'}" IsChecked="{Binding Screen}" />
+      <Button Classes="primary" Command="{Binding AddCommand}"><l:Phrase English="{Binding AddText}" /></Button>
+      <TextBlock Text="{l:Tr {Binding Error}}" Foreground="#8C2525" FontWeight="SemiBold" TextWrapping="Wrap" IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      <TextBlock Text="{l:Tr {Binding Message}}" TextWrapping="Wrap" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
     </StackPanel>
     <StackPanel Grid.Column="1" Spacing="8">
-      <TextBlock Text="Agents of the project" FontWeight="SemiBold" />
-      <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" MinHeight="120" MaxHeight="280" AutomationProperties.Name="Agents of the project">
+      <l:Phrase English="Agents of the project" FontWeight="SemiBold" />
+      <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" MinHeight="120" MaxHeight="280" AutomationProperties.Name="{l:Tr 'Agents of the project'}">
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="core:AgentDefinition">
             <StackPanel Spacing="2">
@@ -103,8 +104,8 @@
           </DataTemplate>
         </ListBox.ItemTemplate>
       </ListBox>
-      <SelectableTextBlock Text="{Binding Code}" FontFamily="Consolas" TextWrapping="Wrap" IsVisible="{Binding HasSelection}" />
-      <Button Content="DELETE" Foreground="#8C2525" Command="{Binding DeleteCommand}" IsVisible="{Binding HasSelection}" />
+      <SelectableTextBlock Text="{l:Tr {Binding Code}}" FontFamily="Consolas" TextWrapping="Wrap" IsVisible="{Binding HasSelection}" />
+      <Button Content="{l:Label 'DELETE'}" Foreground="#8C2525" Command="{Binding DeleteCommand}" IsVisible="{Binding HasSelection}" />
     </StackPanel>
   </Grid>
 </UserControl>

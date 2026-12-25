@@ -1,0 +1,401 @@
+# MCPSoftMaker：用户指南
+
+[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | **中文** | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md)
+
+> 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
+
+逐步说明如何安装 MCPSoftMaker，然后创建、运行、分享和使用您的程序。有关每个页面、选项和格式的说明，请阅读[参考指南](Guide.md)。
+
+![项目的 DESIGN 页面](design.png)
+
+*工作区：项目、设计树、工具板、绘制的屏幕和属性。*
+
+## 1. 它能做什么
+
+MCPSoftMaker 无需您自己编写代码即可制作程序。您用可视化屏幕绘制屏幕、链接和函数。随后 Claude Code 在您磁盘上的真实项目中编写源代码，您可以运行、测试、修改和发布它。
+
+| 您想要 | 请阅读 |
+| --- | --- |
+| 安装程序 | 第 2 章 |
+| 在五分钟内看到一个程序运行 | 第 3 章 |
+| 制作自己的程序 | 第 4 至 7 章 |
+| 保存、复制或分享项目 | 第 8 章 |
+| 每天使用您完成的程序 | 第 9 章 |
+| 在与 Claude 的对话中工作 | 第 10 章 |
+| 解决问题 | 第 12 章 |
+
+## 2. 安装
+
+### 2.1 您需要什么
+
+| 工具 | 用途 | 在终端中检查 |
+| --- | --- | --- |
+| Windows 10 或 11 | 安装程序。本程序用 Avalonia 构建，但只在 Windows 上测试过 |  |
+| .NET 11 SDK，https://dotnet.microsoft.com | MCPSoftMaker 和 C# 项目 | `dotnet --version` |
+| Git，https://git-scm.com | 每个项目的历史记录 | `git --version` |
+| 已登录的 Claude Code 或其 Visual Studio Code 扩展 | 编写程序。完整示例不需要它 | `claude --version` |
+
+每种语言都需要自己的工具。只安装您要用的：
+
+| 语言 | 安装 |
+| --- | --- |
+| C# | 无需其他安装。在电脑上使用 .NET MAUI 时，请以管理员身份运行一次：`dotnet workload install maui-windows` |
+| Python | Python 3，来自 https://www.python.org |
+| TypeScript 或 JavaScript | Node.js，来自 https://nodejs.org |
+| Java | Java JDK 和 Maven，https://maven.apache.org |
+| Android application | Android Studio，其中包含 Java 和 Android SDK |
+| Local language models | Ollama，https://ollama.com |
+
+告诉 Git 您是谁，每台电脑只需一次：
+
+```
+git config --global user.name "Your name"
+git config --global user.email "you@example.com"
+```
+
+### 2.2 获取程序
+
+```
+git clone https://github.com/ossvaultdev/GBNEWS.git
+cd GBNEWS
+```
+
+### 2.3 安装并创建图标
+
+```
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+
+1. 脚本会构建 MCPSoftMaker，并将其连同示例复制到 `%LOCALAPPDATA%\Programs\MCPSoftMaker`。不需要管理员权限。
+2. 桌面上会出现 **MCPSoftMaker** 图标。双击它。
+
+不安装直接试用：`dotnet run --project MCPSoftMaker\src\MCPSoftMaker`
+
+### 2.4 选择语言
+
+打开窗口右上角的列表：英语、法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语或俄语。整个界面立即切换，您的选择会保留到下次使用。
+
+您编写的内容、示例和设计保持不变。文档中的界面词语为英文，与图片一致；每份译文[参考指南](Guide.md)的附录 E 给出对应语言的词语。
+
+### 2.5 连接到 Claude Code
+
+这是可选的：它让您能在对话中创建和修改设计（第 10 章）。
+
+```
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1 -ClaudeCode
+```
+
+重新启动 Claude Code，然后说：“打开 MCPSoftMaker”。
+
+### 2.6 更新
+
+关闭 MCPSoftMaker 和使用它的 Claude Code 会话，然后：
+
+```
+git pull
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+
+您的项目会保留。旧版本的数据库会在首次启动时自动更新。
+
+### 2.7 卸载
+
+1. 如果您连接过 Claude Code，请运行 `claude mcp remove --scope user softmaker`。
+2. 删除桌面图标和文件夹 `%LOCALAPPDATA%\Programs\MCPSoftMaker`。
+3. 如果还要删除项目列表、项目的设计和已定稿的程序，请删除 `%LOCALAPPDATA%\MCPSoftMaker`。您的项目文件夹在别处，会保留。
+
+## 3. 第一步：五分钟内运行一个示例
+
+![EXAMPLES 页面](../images/examples.png)
+
+*示例，以及每个示例的用法和内容。*
+
+1. 单击左侧的 **EXAMPLES**。
+2. 在第一个列表中选择 **Working programs**，然后选择 **ContactsApi**。右侧会说明该示例。
+3. 保留名称或输入您自己的名称，选择本地文件夹（**local folder**），然后单击 **IMPORT THIS EXAMPLE**。项目会在其中获得自己的文件夹。
+4. 项目的工作区会打开。单击黑色栏中的 **RUN**，然后单击 **RUN** 按钮。
+5. 第一次构建时间稍长。服务器就绪后会出现 **OPEN IN BROWSER**：单击它。
+6. 完成后单击 **STOP**。
+
+共有 47 个示例：
+
+- **WORKING PROGRAM**（14 个）：包含代码及其测试。不需要 Claude 账户。
+- **DESIGN**（33 个）：屏幕、链接、函数和数据都已绘制，项目从一个空白的首屏开始。按您的意愿修改设计，然后让 Claude Code 编写程序（第 6 章）。
+
+![浏览器中的两个示例](../images/example-sites.png)
+
+*两个完整示例：PollSite（C#、Blazor）和 QuizSite（Python、FastAPI）。*
+
+适合入门的示例：
+
+| 示例 | 您将学到 |
+| --- | --- |
+| Calculator, TaskList, TextEditor | 小型桌面程序的组织方式 |
+| NotesSite, Guestbook | 保存数据的网站 |
+| ContactsApi, WeatherStationApi | Web API 及其测试 |
+| InventoryAdmin | 带管理页面的网站。请先创建您的账户：参见其说明 |
+| PointOfSale | 完整的设计，其中的条件有两条路径 |
+| DocumentAssistant, ResearchTeam | 程序中的 AI 代理 |
+
+[示例列表](../../Examples/README.md)介绍了所有示例（英文）。
+
+## 4. 创建自己的项目
+
+![NEW PROJECT 页面](../images/new-project.png)
+
+*NEW PROJECT：名称、位置、技术和选项。*
+
+1. 单击 **NEW PROJECT**。
+2. 输入名称（**name**）：2 至 50 个字母、数字、"-" 或 "_"，以字母开头。
+3. 用一两句话写出说明（**description**）。Claude Code 会读取它：请说明谁使用该程序以及用途。
+4. 选择本地文件夹（**local folder**）。MCPSoftMaker 会拒绝已有内容的项目文件夹，因此您的任何内容都不会被覆盖。
+5. GitHub 仓库（**GitHub repository**）是可选的。它必须已经存在，最好是空的。
+6. 选择语言（**language**）、项目类型（**type of project**）和框架（**framework**）。
+7. 勾选您需要的选项，然后单击 **CREATE PROJECT**。
+
+项目是一个已经可以启动的小程序。您可以立即检查：单击 **RUN**。
+
+### 选择哪种类型和框架？
+
+| 您想要 | 选择 |
+| --- | --- |
+| 适用于 Windows、Linux 和 Mac 的程序 | GUI application, C#, Avalonia |
+| Windows 程序 | GUI application, C#, WPF or Windows Forms |
+| 简单的 Python 程序 | GUI application, Python, Tkinter |
+| 很少使用 JavaScript 的网站 | Web server, C# Razor Pages, or Python Django |
+| 无需重新加载即可变化的页面 | Web server, Blazor or React |
+| 供其他程序使用的服务 | Web API, ASP.NET Core Minimal API or FastAPI |
+| 适用于任何手机的应用，无需应用商店 | Mobile application, C#, Blazor WebAssembly |
+| 适用于 Android 和 iPhone 的应用 | Mobile application, Avalonia, .NET MAUI or Expo |
+
+### 选项
+
+| 选项 | 何时勾选 |
+| --- | --- |
+| Automated tests<br>自动化测试 | 尽可能总是勾选：RUN 和 FINALIZE 用它们检查程序 |
+| Build on GitHub at each push<br>每次推送时在 GitHub 上构建 | 项目位于 GitHub 上 |
+| Dockerfile | 您将在容器中发布 Web 服务器 |
+| REST API server in C#<br>C# 编写的 REST API 服务器 | 其他程序或手机需要使用您的模型、代理或金融功能 |
+| Financial functions and screens<br>金融功能和屏幕 | 您需要价格、预测或金融新闻 |
+| Ready-made screens<br>现成屏幕 | 某个领域适合您：科学、行政、金融、视频和音频、游戏 |
+| AI agents, Claude Code tools<br>AI 代理、Claude Code 工具 | 您已经知道想要哪些。两者都可以以后添加 |
+
+## 5. 绘制程序
+
+工作时一切都会自动保存：没有保存按钮。
+
+### 5.1 屏幕和插件：DESIGN
+
+1. 在 **PROJECT** 树中选择一个屏幕。
+2. 把插件（例如按钮或表格）从 **PALETTE** 拖到屏幕上。双击也可以添加。工具板上方的列表用于选择领域。
+3. 用鼠标或方向键移动它。拖动右下角的方块可调整大小。**Delete** 可将其移除。
+4. 在右侧给它一个清楚的名称（**name**）（用 `SaveButton`，不要用 `Button7`），并用一句话写出它的作用（**what it does**）。Claude Code 会按照这句话来编写。
+5. **ADD READY-MADE SCREENS** 会绘制整个领域的屏幕，之后您可以修改。
+
+### 5.2 从一个屏幕到另一个屏幕：LINKS
+
+![LINKS 页面](../images/links.png)
+
+*LINKS：第一个屏幕打开另外三个屏幕。*
+
+1. 从工具板拖出一种屏幕即可添加屏幕。
+2. 把一个屏幕的橙色圆点拖到另一个屏幕上：链接就创建好了。
+3. 单击链接为其命名，并选择打开它的按钮。
+
+### 5.3 会发生什么：FUNCTIONS
+
+![FUNCTIONS 页面](../images/functions.png)
+
+*FUNCTIONS：先是事件，然后是步骤。条件有两条路径，“yes”和“no”。*
+
+1. 单击 **NEW FUNCTION** 并命名，例如 `SaveCustomer`。
+2. 从工具板拖出步骤，并从橙色圆点连接到下一个步骤。
+3. 对每个步骤，在右侧选择它使用的对象，并写出详细内容。
+4. 在 **Condition** 之后，把链接命名为 `yes` 和 `no`。
+5. 没有合适的步骤时，使用 **Instruction** 并用您自己的话描述。
+
+### 5.4 数据：DATA
+
+![DATA 页面](../images/data.png)
+
+*DATA：SQLite 数据库及其表。*
+
+把一种存储拖到区域中，然后每行描述一个表：
+
+```
+Customers: Id integer, Name text, Email text, Active boolean
+Orders: Id integer, CustomerId integer, Total real, Day date
+```
+
+类型有 integer（整数）、real（小数）、text（文本）、boolean（真或假）和 date（日期）。**CREATE THE FILE** 会生成 SQLite 数据库，或 JSON、CSV、XML 文件。它绝不会替换已有文件。
+
+切勿在此处或请求中写入密码：这些文本未加密，而且设计会随项目发送到 GitHub。
+
+### 5.5 模型或代理
+
+- **MODELS** 分五步引导您：用自己的文本训练小模型，或使用 Ollama 模型。
+- **AGENTS** 用于添加 AI 代理。在 **Start from** 中选择 **Assistant** 或 **Researcher**，修改其指令和限制，然后添加。
+
+Claude 代理按每次使用计费，密钥放在变量 `ANTHROPIC_API_KEY` 中。Ollama 代理在您的电脑上运行，不产生任何费用。
+
+## 6. 让 Claude Code 编写程序
+
+![CLAUDE CODE 页面](../images/claude-code.png)
+
+*CLAUDE CODE：先是您的请求，然后是回答。*
+
+1. 打开 **CLAUDE CODE**。
+2. 单击 **WHOLE DESIGN** 请求整个程序，或写一个较小的请求，例如：“编写函数 Checkout 及其测试”。
+3. 单击 **GENERATE**。Claude Code 会读取设计、编写文件、构建并测试。
+4. 阅读它的回答：其中说明了哪些已经可用，哪些还没完成。
+5. 打开 **RUN** 试用程序（第 7 章）。
+
+建议：
+
+- 一次只请求一个函数。结果更容易检查，费用也更低。
+- 说明您的期望：“空名称必须被拒绝并显示消息”。
+- **STOP** 结束工作。已写好的文件会保留。
+- 发布代码前请先阅读。
+
+Claude Code 可以修改项目文件，并运行其构建、测试和软件包命令。任何其他命令都会被拒绝。它使用您的 Claude 账户及其限额。
+
+## 7. 运行、测试和定稿
+
+![RUN 页面](../images/run.png)
+
+*RUN：Web API 的测试已通过。*
+
+从项目的第一分钟起，您可以随时打开 **RUN**。
+
+| 按钮 | 作用 |
+| --- | --- |
+| RUN | 构建并启动程序。第一次运行时，还会在项目文件夹内安装 Python 或 Node.js 项目的软件包 |
+| TEST | 运行自动化测试 |
+| STOP | 结束程序。关闭其窗口效果相同 |
+| OPEN IN BROWSER | 网页程序就绪时出现 |
+| ASK CLAUDE TO FIX | 失败后出现。它会用输出的末尾部分准备一个请求：阅读后单击 GENERATE |
+
+如果项目有 REST API 服务器，**RUN** 左侧的列表用于选择要启动什么。
+
+程序运行时，其工作区会保持打开：打开其他页面前请先停止程序。
+
+### 定稿
+
+程序准备好之后：
+
+1. 输入版本（**version**），例如 `1.0`，以及其中的新内容。
+2. 单击 **FINALIZE**。首先运行测试：只要有一个失败，就不会定稿。
+3. 程序会出现在 **APPLICATIONS** 中（第 9 章）。
+
+手机应用无法定稿，因为它在手机上运行。PWA 和 Avalonia 移动应用的电脑版本可以定稿。
+
+## 8. 管理您的项目
+
+![PROJECTS 页面](../images/projects.png)
+
+*PROJECTS：数据库中的所有项目及其状态。*
+
+单击 **PROJECTS**，然后选择一个项目。搜索框可以查找名称、组、框架或状态。
+
+| 按钮 | 作用 | 不会做什么 |
+| --- | --- | --- |
+| OPEN | 打开工作区。双击也可以 |  |
+| DUPLICATE | 把设计和文件复制到原项目旁边的新文件夹中 | 副本没有 GitHub 仓库 |
+| RENAME | 更改 MCPSoftMaker 中的名称 | 文件夹和代码中的名称保持不变 |
+| EXPORT | 生成一个包含设计和源代码的 `.softmaker` 文件 | 不包含机密信息和 Git 忽略的文件 |
+| EXPORT DESIGN ONLY | 生成一个不含源代码的小文件 |  |
+| REMOVE | 从数据库中删除项目及其已定稿的程序 | 不会触及项目文件和 GitHub |
+
+| 状态 | 含义 |
+| --- | --- |
+| IN PROGRESS | 您正在处理它 |
+| LOCKED | 其设计无法更改。UNLOCK 位于其工作区中 |
+| FINALIZED 1.0 | 此版本位于 APPLICATIONS 中 |
+| FOLDER MISSING | 其文件夹已被移动或删除。您仍可以导出其设计，或将其移除 |
+
+### 把项目交给别人
+
+1. 选择项目并单击 **EXPORT**。底部栏会列出因可能含有机密信息而未包含的文件。
+2. 发送 `.softmaker` 文件。
+3. 对方单击 **PROJECTS**、**IMPORT A PROJECT**，选择文件，然后选择名称。
+
+项目包含会在您的电脑上运行的代码。只导入和运行您信任的人的项目；当底部栏提示项目包含钩子或 MCP 服务器时，请查看 **CLAUDE TOOLS**。
+
+### 进行备份
+
+在进行重大更改或移除项目之前，请使用 **EXPORT**。要保存全部内容，还请在 MCPSoftMaker 关闭时复制 `%LOCALAPPDATA%\MCPSoftMaker`。
+
+## 9. 使用您的应用
+
+![APPLICATIONS 页面](../images/applications.png)
+
+*APPLICATIONS：一个 Web API 正在运行。*
+
+单击 **APPLICATIONS**。列表显示每个已定稿的程序、其版本、说明和上次启动时间。
+
+| 按钮 | 作用 |
+| --- | --- |
+| LAUNCH | 启动程序。带窗口的程序会单独打开，MCPSoftMaker 关闭后仍保持打开 |
+| STOP | 关闭它 |
+| OPEN IN BROWSER | 打开网页程序的页面 |
+| OPEN WORKSPACE | 转到其设计 |
+| NEW VERSION | 打开 RUN，在那里用 FINALIZE 替换此版本 |
+| REMOVE | 将其从列表中移除。项目会保留 |
+
+- 关闭 MCPSoftMaker 时，网页程序会停止。
+- 两个 C# 网页程序可以同时运行：第二个会自动获得另一个端口。
+- 定稿新版本时，C# 程序写入自己文件夹的文件会保留。**REMOVE** 会删除它们。
+- Python、Node.js 或 Java 程序从其项目文件夹启动：请勿移动该文件夹。
+
+## 10. 在与 Claude 的对话中工作
+
+MCPSoftMaker 连接到 Claude Code 后（第 2.5 章），用您自己的话提出要求即可。打开的窗口会在两秒内显示每次更改。
+
+| 您说 | 会发生什么 |
+| --- | --- |
+| “打开 MCPSoftMaker” | 窗口打开 |
+| “哪些 MCPSoftMaker 示例与金融有关？” | Claude 读取列表 |
+| “把示例 BankApi 导入 C:\Projects，命名为 MyBank” | 项目创建完成 |
+| “创建一个名为 Shop 的 WPF 项目，带一个销售工作区” | 项目及其屏幕创建完成 |
+| “添加一个包含客户和订单的 SQLite 数据库” | 数据出现在 DATA 中 |
+| “把 Shop 复制为 ShopTest”、“把 Shop 导出到 D:\Backup\shop.softmaker” | 项目被复制或导出 |
+| “/softmaker work”，在 GBNEWS 仓库中 | Claude 处理您用 LEAVE FOR CLAUDE CODE 留下的请求 |
+
+## 11. 把项目发送到 GitHub
+
+1. 在 GitHub 上创建一个空仓库。
+2. 在 **NEW PROJECT** 中输入其地址。
+3. 单击 **SYNCHRONIZE**：先记录您的更改，再接收 GitHub 上的更改，然后发送您的更改。没有仓库时，只记录本地版本。
+
+如果两边更改了相同的行，同步会被取消，不会丢失任何内容。在编辑器中解决冲突，然后重新同步。
+
+## 12. 解决问题
+
+| 消息或情况 | 解决方法 |
+| --- | --- |
+| The program could not be built, during the installation<br>安装过程中无法构建程序 | 检查 `dotnet --version`：必须以 11 开头 |
+| Close MCPSoftMaker... before installing<br>安装前请关闭 MCPSoftMaker... | 关闭窗口和使用它的 Claude Code 会话 |
+| Claude Code was not found<br>找不到 Claude Code | 安装 Claude Code 或其 Visual Studio Code 扩展，然后登录 |
+| Python, npm or Maven was not found<br>找不到 Python、npm 或 Maven | 安装该语言的工具（第 2.1 章），然后重新启动 MCPSoftMaker |
+| No example was found<br>找不到任何示例 | 重新安装：示例会复制到程序旁边 |
+| The project folder is not empty<br>项目文件夹不是空的 | 选择其他名称或其他文件夹 |
+| A project is already named...<br>已有同名项目... | 选择其他名称，或在 PROJECTS 中重命名第一个项目 |
+| The workspace is locked<br>工作区已锁定 | 单击其标题栏中的 UNLOCK |
+| RUN: a port or an address is already in use<br>RUN：端口或地址已被占用 | 另一个程序正在使用它。请在 APPLICATIONS 或该程序自己的窗口中停止它 |
+| RUN: the build fails<br>RUN：构建失败 | 单击 ASK CLAUDE TO FIX，或打开编辑器 |
+| A test fails, the application was not finalized<br>测试失败，应用未定稿 | 修正程序，然后重新定稿 |
+| The previous version is still running<br>上一个版本仍在运行 | 关闭程序，然后重新定稿 |
+| The package is damaged, or was not exported by MCPSoftMaker<br>软件包已损坏，或不是由 MCPSoftMaker 导出的 | 重新导出项目：文件可能在传输过程中被截断 |
+| This package was made by a newer version<br>此软件包由更新的版本制作 | 更新 MCPSoftMaker（第 2.6 章） |
+| Git asks for a name and an e-mail<br>Git 要求提供姓名和电子邮件 | 参见第 2.1 章 |
+| An Ollama model does not answer<br>Ollama 模型没有响应 | 启动 Ollama 并下载模型，例如 `ollama pull llama3.2` |
+| A Claude agent does not start<br>Claude 代理无法启动 | 设置 `ANTHROPIC_API_KEY`，然后重新启动程序 |
+| The build runs out of memory<br>构建时内存不足 | 关闭其他程序 |
+
+## 13. 良好习惯
+
+- 每次向 Claude Code 提出请求后，都在 **RUN** 中试用程序。
+- 尝试重大更改之前，先对项目使用 **DUPLICATE**。
+- 把机密信息保存在环境变量中，绝不要放在设计、请求或代码里。
+- 为他人发布网页程序之前，请添加登录功能和 HTTPS。
+- 预测不构成财务建议，AI 也可能出错：请核实重要的结果。

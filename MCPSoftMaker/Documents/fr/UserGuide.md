@@ -1,0 +1,401 @@
+# MCPSoftMaker : guide d'utilisation
+
+[English](../UserGuide.md) | **Français** | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | [中文](../zh/UserGuide.md) | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md)
+
+> L'interface et les documents anglais font référence : les traductions ont été écrites par Claude et n'ont pas été vérifiées par des personnes de langue maternelle.
+
+Comment installer MCPSoftMaker, puis créer, lancer, partager et utiliser vos programmes, pas à pas. Pour la description de chaque page, option et format, lisez le [guide de référence](Guide.md).
+
+![La page DESIGN d'un projet](design.png)
+
+*Un espace de travail : les projets, l'arbre du design, la palette, l'écran dessiné et les propriétés.*
+
+## 1. Ce que vous pouvez en faire
+
+MCPSoftMaker fabrique des programmes sans que vous écriviez leur code. Vous dessinez les écrans, les liens et les fonctions avec un écran de visualisation. Claude Code écrit ensuite le code source dans un vrai projet sur votre disque, que vous pouvez lancer, tester, modifier et publier.
+
+| Vous voulez | Lisez |
+| --- | --- |
+| Installer le programme | Chapitre 2 |
+| Voir un programme fonctionner en cinq minutes | Chapitre 3 |
+| Faire votre propre programme | Chapitres 4 à 7 |
+| Garder, copier ou partager un projet | Chapitre 8 |
+| Utiliser vos programmes terminés tous les jours | Chapitre 9 |
+| Travailler depuis une conversation avec Claude | Chapitre 10 |
+| Résoudre un problème | Chapitre 12 |
+
+## 2. Installer
+
+### 2.1 Ce qu'il vous faut
+
+| Outil | Nécessaire pour | Vérifier dans un terminal |
+| --- | --- | --- |
+| Windows 10 ou 11 | L'installateur. Le programme lui-même est fait avec Avalonia, mais n'a été testé que sous Windows |  |
+| SDK .NET 11, https://dotnet.microsoft.com | MCPSoftMaker et les projets C# | `dotnet --version` |
+| Git, https://git-scm.com | L'historique de chaque projet | `git --version` |
+| Claude Code, ou son extension Visual Studio Code, connecté à votre compte | Écrire les programmes. Les exemples complets n'en ont pas besoin | `claude --version` |
+
+Chaque langage a besoin de ses propres outils. N'installez que ceux que vous utilisez :
+
+| Langage | Installez |
+| --- | --- |
+| C# | Rien de plus. Pour .NET MAUI sur ordinateur, lancez une fois en administrateur : `dotnet workload install maui-windows` |
+| Python | Python 3 depuis https://www.python.org |
+| TypeScript ou JavaScript | Node.js depuis https://nodejs.org |
+| Java | Un JDK Java et Maven, https://maven.apache.org |
+| Android application | Android Studio, qui apporte Java et le SDK Android |
+| Local language models | Ollama, https://ollama.com |
+
+Dites à Git qui vous êtes, une fois par ordinateur :
+
+```
+git config --global user.name "Your name"
+git config --global user.email "you@example.com"
+```
+
+### 2.2 Obtenir le programme
+
+```
+git clone https://github.com/ossvaultdev/GBNEWS.git
+cd GBNEWS
+```
+
+### 2.3 L'installer avec une icône
+
+```
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+
+1. Le script compile MCPSoftMaker et le copie dans `%LOCALAPPDATA%\Programs\MCPSoftMaker`, avec ses exemples. Aucun droit d'administrateur n'est nécessaire.
+2. L'icône **MCPSoftMaker** apparaît sur le bureau. Double-cliquez dessus.
+
+Pour l'essayer sans l'installer : `dotnet run --project MCPSoftMaker\src\MCPSoftMaker`
+
+### 2.4 Choisir votre langue
+
+Ouvrez la liste en haut à droite de la fenêtre : anglais, français, allemand, italien, espagnol, portugais, chinois, japonais, arabe ou russe. Toute l'interface change aussitôt, et votre choix est gardé pour la prochaine fois.
+
+Ce que vous écrivez, les exemples et les designs restent tels quels. Les documents donnent les mots de l'interface en anglais, comme dans leurs images ; l'annexe E de chaque [guide de référence](Guide.md) traduit les donne dans sa langue.
+
+### 2.5 Le relier à Claude Code
+
+C'est facultatif : cela permet de créer et de modifier des designs depuis une conversation (chapitre 10).
+
+```
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1 -ClaudeCode
+```
+
+Redémarrez Claude Code, puis demandez : « ouvre MCPSoftMaker ».
+
+### 2.6 Mettre à jour
+
+Fermez MCPSoftMaker et les sessions Claude Code qui l'utilisent, puis :
+
+```
+git pull
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+
+Vos projets sont conservés. La base de données d'une version antérieure est mise à jour toute seule au premier démarrage.
+
+### 2.7 Désinstaller
+
+1. Si vous l'avez relié à Claude Code, lancez `claude mcp remove --scope user softmaker`.
+2. Supprimez l'icône du bureau et le dossier `%LOCALAPPDATA%\Programs\MCPSoftMaker`.
+3. Pour supprimer aussi la liste de vos projets, leurs designs et les programmes finalisés, supprimez `%LOCALAPPDATA%\MCPSoftMaker`. Les dossiers de vos projets sont ailleurs et restent.
+
+## 3. Premiers pas : lancer un exemple en cinq minutes
+
+![La page EXAMPLES](../images/examples.png)
+
+*Les exemples, avec ce qu'il faut faire de chacun et ce qu'il contient.*
+
+1. Cliquez sur **EXAMPLES** à gauche.
+2. Choisissez **Working programs** dans la première liste, puis **ContactsApi**. La partie droite explique l'exemple.
+3. Gardez le nom ou entrez le vôtre, choisissez le dossier local (**local folder**) et cliquez sur **IMPORT THIS EXAMPLE**. Le projet reçoit son propre dossier à l'intérieur.
+4. L'espace de travail du projet s'ouvre. Cliquez sur **RUN** dans la barre noire, puis sur le bouton **RUN**.
+5. La première compilation est un peu plus longue. Quand le serveur est prêt, **OPEN IN BROWSER** apparaît : cliquez dessus.
+6. Cliquez sur **STOP** quand vous avez fini.
+
+Il y a 47 exemples :
+
+- **WORKING PROGRAM** (14) : le code et ses tests sont inclus. Aucun compte Claude n'est nécessaire.
+- **DESIGN** (33) : les écrans, liens, fonctions et données sont dessinés, et le projet commence par un premier écran vide. Modifiez le design comme vous voulez, puis laissez Claude Code écrire le programme (chapitre 6).
+
+![Deux exemples dans le navigateur](../images/example-sites.png)
+
+*Deux exemples complets : PollSite (C#, Blazor) et QuizSite (Python, FastAPI).*
+
+De bons exemples pour commencer :
+
+| Exemple | Vous apprenez |
+| --- | --- |
+| Calculator, TaskList, TextEditor | Comment est organisé un petit programme de bureau |
+| NotesSite, Guestbook | Un site web qui garde des données |
+| ContactsApi, WeatherStationApi | Une API web et ses tests |
+| InventoryAdmin | Un site avec une page d'administration. Créez d'abord votre compte : voyez son guide |
+| PointOfSale | Un design complet, avec une condition à deux chemins |
+| DocumentAssistant, ResearchTeam | Un agent IA dans un programme |
+
+La [liste des exemples](../../Examples/README.md) les décrit tous (en anglais).
+
+## 4. Créer votre propre projet
+
+![La page NEW PROJECT](../images/new-project.png)
+
+*NEW PROJECT : le nom, l'emplacement, la technologie et les options.*
+
+1. Cliquez sur **NEW PROJECT**.
+2. Entrez un nom (**name**) : 2 à 50 lettres, chiffres, "-" ou "_", en commençant par une lettre.
+3. Écrivez une **description** en une ou deux phrases. Claude Code la lit : dites qui utilise le programme et pour quoi faire.
+4. Choisissez le dossier local (**local folder**). MCPSoftMaker refuse un dossier de projet qui contient déjà quelque chose, donc rien de ce qui est à vous n'est écrasé.
+5. Un dépôt GitHub (**GitHub repository**) est facultatif. Il doit déjà exister, de préférence vide.
+6. Choisissez le langage (**language**), le type de projet (**type of project**) et le **framework**.
+7. Cochez les options dont vous avez besoin et cliquez sur **CREATE PROJECT**.
+
+Le projet est un petit programme qui démarre déjà. Vous pouvez le vérifier tout de suite : cliquez sur **RUN**.
+
+### Quel type et quel framework ?
+
+| Vous voulez | Choisissez |
+| --- | --- |
+| Un programme pour Windows, Linux et Mac | GUI application, C#, Avalonia |
+| Un programme Windows | GUI application, C#, WPF or Windows Forms |
+| Un programme simple en Python | GUI application, Python, Tkinter |
+| Un site web avec peu de JavaScript | Web server, C# Razor Pages, or Python Django |
+| Des pages qui changent sans se recharger | Web server, Blazor or React |
+| Un service pour d'autres programmes | Web API, ASP.NET Core Minimal API or FastAPI |
+| Une application pour tout téléphone, sans magasin d'applications | Mobile application, C#, Blazor WebAssembly |
+| Une application pour Android et iPhone | Mobile application, Avalonia, .NET MAUI or Expo |
+
+### Options
+
+| Option | Cochez-la quand |
+| --- | --- |
+| Automated tests<br>Tests automatiques | Toujours, si possible : RUN et FINALIZE s'en servent pour vérifier le programme |
+| Build on GitHub at each push<br>Compilation sur GitHub à chaque push | Le projet est sur GitHub |
+| Dockerfile | Vous publierez un serveur web dans un conteneur |
+| REST API server in C#<br>Serveur d'API REST en C# | Un autre programme ou un téléphone doit utiliser vos modèles, agents ou fonctions financières |
+| Financial functions and screens<br>Fonctions et écrans financiers | Vous avez besoin de prix, de prévisions ou d'actualités financières |
+| Ready-made screens<br>Écrans prêts à l'emploi | Un domaine vous convient : science, administration, finance, vidéo et audio, jeux |
+| AI agents, Claude Code tools<br>Agents IA, outils Claude Code | Vous savez déjà lesquels vous voulez. Les deux peuvent être ajoutés plus tard |
+
+## 5. Dessiner le programme
+
+Tout est enregistré pendant que vous travaillez : il n'y a pas de bouton pour enregistrer.
+
+### 5.1 Écrans et plugs : DESIGN
+
+1. Choisissez un écran dans l'arbre **PROJECT**.
+2. Faites glisser un plug, comme un bouton ou un tableau, de la **PALETTE** vers l'écran. Un double-clic l'ajoute aussi. La liste au-dessus de la palette choisit un domaine.
+3. Déplacez-le à la souris ou avec les flèches. Tirez le carré en bas à droite pour changer sa taille. **Delete** le retire.
+4. À droite, donnez-lui un nom (**name**) clair (`SaveButton`, pas `Button7`) et écrivez ce qu'il fait (**what it does**) en une phrase. C'est cette phrase que Claude Code suit.
+5. **ADD READY-MADE SCREENS** dessine les écrans de tout un domaine, que vous modifiez ensuite.
+
+### 5.2 D'un écran à l'autre : LINKS
+
+![La page LINKS](../images/links.png)
+
+*LINKS : le premier écran en ouvre trois autres.*
+
+1. Faites glisser un type d'écran depuis la palette pour ajouter un écran.
+2. Tirez le point orange d'un écran vers un autre : un lien est créé.
+3. Cliquez sur le lien pour le nommer et choisir le bouton qui l'ouvre.
+
+### 5.3 Ce qui se passe : FUNCTIONS
+
+![La page FUNCTIONS](../images/functions.png)
+
+*FUNCTIONS : un événement, puis les étapes. La condition a deux chemins, « yes » et « no ».*
+
+1. Cliquez sur **NEW FUNCTION** et nommez-la, par exemple `SaveCustomer`.
+2. Faites glisser les étapes depuis la palette et reliez-les, du point orange à l'étape suivante.
+3. Pour chaque étape, choisissez à droite l'objet qu'elle utilise, et écrivez le détail.
+4. Après une **Condition**, nommez les liens `yes` et `no`.
+5. Quand aucune étape ne convient, utilisez **Instruction** et décrivez-la avec vos mots.
+
+### 5.4 Les données : DATA
+
+![La page DATA](../images/data.png)
+
+*DATA : une base de données SQLite et ses tables.*
+
+Faites glisser un type de stockage dans la zone, puis décrivez une table par ligne :
+
+```
+Customers: Id integer, Name text, Email text, Active boolean
+Orders: Id integer, CustomerId integer, Total real, Day date
+```
+
+Les types sont integer (entier), real (décimal), text (texte), boolean (vrai ou faux) et date. **CREATE THE FILE** écrit la base SQLite, ou le fichier JSON, CSV ou XML. Il ne remplace jamais un fichier existant.
+
+N'écrivez jamais de mot de passe ici, ni dans une demande : ces textes ne sont pas chiffrés, et le design part sur GitHub avec le projet.
+
+### 5.5 Un modèle ou un agent
+
+- **MODELS** vous guide en cinq étapes : entraînez un petit modèle sur vos propres textes, ou utilisez un modèle Ollama.
+- **AGENTS** ajoute un agent IA. Choisissez **Assistant** ou **Researcher** dans **Start from**, changez ses instructions et ses limites, puis ajoutez-le.
+
+Un agent Claude est facturé à chaque utilisation, avec une clé dans la variable `ANTHROPIC_API_KEY`. Un agent Ollama fonctionne sur votre ordinateur sans aucun coût.
+
+## 6. Faire écrire le programme par Claude Code
+
+![La page CLAUDE CODE](../images/claude-code.png)
+
+*CLAUDE CODE : votre demande, puis la réponse.*
+
+1. Ouvrez **CLAUDE CODE**.
+2. Cliquez sur **WHOLE DESIGN** pour demander tout le programme, ou écrivez une demande plus petite, comme : « Écris la fonction Checkout et ses tests ».
+3. Cliquez sur **GENERATE**. Claude Code lit le design, écrit les fichiers, compile et teste.
+4. Lisez sa réponse : elle dit ce qui fonctionne et ce qui reste à faire.
+5. Ouvrez **RUN** et essayez le programme (chapitre 7).
+
+Conseils :
+
+- Demandez une fonction à la fois. Le résultat est plus facile à vérifier, et cela coûte moins.
+- Dites ce que vous attendez : « Un nom vide doit être refusé avec un message ».
+- **STOP** arrête le travail. Les fichiers déjà écrits sont conservés.
+- Lisez le code avant de le publier.
+
+Claude Code peut modifier les fichiers du projet et lancer ses commandes de compilation, de test et de paquets. Toute autre commande est refusée. Il utilise votre compte Claude et ses limites.
+
+## 7. Lancer, tester et finaliser
+
+![La page RUN](../images/run.png)
+
+*RUN : les tests d'une API web ont réussi.*
+
+Vous pouvez ouvrir **RUN** à tout moment, dès la première minute du projet.
+
+| Bouton | Ce qu'il fait |
+| --- | --- |
+| RUN | Compile et démarre le programme. La première fois, il installe aussi les paquets d'un projet Python ou Node.js, dans son dossier |
+| TEST | Lance les tests automatiques |
+| STOP | Arrête le programme. Fermer sa fenêtre fait la même chose |
+| OPEN IN BROWSER | Apparaît quand un programme web est prêt |
+| ASK CLAUDE TO FIX | Apparaît après un échec. Il prépare une demande avec la fin de la sortie : lisez-la, puis cliquez sur GENERATE |
+
+Si le projet a un serveur d'API REST, la liste à gauche de **RUN** choisit ce qu'il faut démarrer.
+
+Pendant qu'un programme fonctionne, son espace de travail reste ouvert : arrêtez-le avant d'ouvrir une autre page.
+
+### Finaliser
+
+Quand le programme est prêt :
+
+1. Entrez une **version**, comme `1.0`, et ce qu'elle apporte de nouveau.
+2. Cliquez sur **FINALIZE**. Les tests passent d'abord : si l'un échoue, rien n'est finalisé.
+3. Le programme apparaît dans **APPLICATIONS** (chapitre 9).
+
+Une application pour téléphone ne peut pas être finalisée, car elle fonctionne sur un téléphone. La PWA et la version ordinateur d'une application mobile Avalonia peuvent l'être.
+
+## 8. Gérer vos projets
+
+![La page PROJECTS](../images/projects.png)
+
+*PROJECTS : tous les projets de la base de données, avec leur état.*
+
+Cliquez sur **PROJECTS**, puis choisissez un projet. Le champ de recherche trouve un nom, un groupe, un framework ou un état.
+
+| Bouton | Ce qu'il fait | Ce qu'il ne fait pas |
+| --- | --- | --- |
+| OPEN | Ouvre l'espace de travail. Un double-clic le fait aussi |  |
+| DUPLICATE | Copie le design et les fichiers dans un nouveau dossier, à côté de l'original | La copie n'a pas de dépôt GitHub |
+| RENAME | Change le nom dans MCPSoftMaker | Le dossier et les noms dans le code restent les mêmes |
+| EXPORT | Écrit un seul fichier `.softmaker` avec le design et le code source | Les secrets et les fichiers ignorés par Git sont laissés de côté |
+| EXPORT DESIGN ONLY | Écrit un petit fichier sans le code source |  |
+| REMOVE | Retire le projet de la base de données, avec son programme finalisé | Les fichiers du projet et GitHub ne sont pas touchés |
+
+| État | Signification |
+| --- | --- |
+| IN PROGRESS | Vous travaillez dessus |
+| LOCKED | Son design ne peut pas être modifié. UNLOCK se trouve dans son espace de travail |
+| FINALIZED 1.0 | Cette version est dans APPLICATIONS |
+| FOLDER MISSING | Son dossier a été déplacé ou supprimé. Vous pouvez encore exporter son design, ou le retirer |
+
+### Donner un projet à quelqu'un
+
+1. Choisissez le projet et cliquez sur **EXPORT**. La barre du bas donne la liste des fichiers laissés de côté parce qu'ils peuvent contenir des secrets.
+2. Envoyez le fichier `.softmaker`.
+3. L'autre personne clique sur **PROJECTS**, **IMPORT A PROJECT**, choisit le fichier, puis un nom.
+
+Un projet contient du code qui s'exécute sur votre ordinateur. N'importez et ne lancez que les projets de personnes de confiance, et lisez **CLAUDE TOOLS** quand la barre du bas vous dit que le projet contient des hooks ou des serveurs MCP.
+
+### Faire une sauvegarde
+
+Utilisez **EXPORT** avant un grand changement ou avant de retirer un projet. Pour tout sauvegarder, copiez aussi `%LOCALAPPDATA%\MCPSoftMaker` quand MCPSoftMaker est fermé.
+
+## 9. Utiliser vos applications
+
+![La page APPLICATIONS](../images/applications.png)
+
+*APPLICATIONS : une API web est en cours d'exécution.*
+
+Cliquez sur **APPLICATIONS**. La liste montre chaque programme finalisé, sa version, ses notes et son dernier démarrage.
+
+| Bouton | Ce qu'il fait |
+| --- | --- |
+| LAUNCH | Démarre le programme. Un programme avec une fenêtre s'ouvre à part et reste ouvert quand MCPSoftMaker se ferme |
+| STOP | Le ferme |
+| OPEN IN BROWSER | Ouvre la page d'un programme web |
+| OPEN WORKSPACE | Va à son design |
+| NEW VERSION | Ouvre RUN, où FINALIZE remplace cette version |
+| REMOVE | Le retire de la liste. Le projet est conservé |
+
+- Un programme web s'arrête quand vous fermez MCPSoftMaker.
+- Deux programmes web C# peuvent fonctionner ensemble : le second reçoit tout seul un autre port.
+- Les fichiers qu'un programme C# a écrits dans son propre dossier sont conservés quand vous finalisez une nouvelle version. **REMOVE** les supprime.
+- Un programme Python, Node.js ou Java démarre depuis le dossier de son projet : ne déplacez pas ce dossier.
+
+## 10. Travailler depuis une conversation avec Claude
+
+Quand MCPSoftMaker est relié à Claude Code (chapitre 2.5), demandez avec vos propres mots. La fenêtre ouverte montre chaque changement en moins de deux secondes.
+
+| Vous dites | Ce qui se passe |
+| --- | --- |
+| « Ouvre MCPSoftMaker » | La fenêtre s'ouvre |
+| « Quels exemples de MCPSoftMaker parlent de finance ? » | Claude lit la liste |
+| « Importe l'exemple BankApi dans C:\Projects sous le nom MyBank » | Le projet est créé |
+| « Crée un projet WPF nommé Shop avec un espace de travail pour les ventes » | Le projet et ses écrans sont créés |
+| « Ajoute une base de données SQLite avec des clients et des commandes » | Les données apparaissent dans DATA |
+| « Duplique Shop sous le nom ShopTest », « Exporte Shop vers D:\Backup\shop.softmaker » | Le projet est copié ou exporté |
+| « /softmaker work », dans le dépôt GBNEWS | Claude traite les demandes que vous avez laissées avec LEAVE FOR CLAUDE CODE |
+
+## 11. Envoyer votre projet sur GitHub
+
+1. Créez un dépôt vide sur GitHub.
+2. Entrez son adresse dans **NEW PROJECT**.
+3. Cliquez sur **SYNCHRONIZE** : vos changements sont enregistrés, ceux de GitHub sont reçus, puis les vôtres sont envoyés. Sans dépôt, seule une version locale est enregistrée.
+
+Si les mêmes lignes ont changé des deux côtés, l'échange est annulé et rien n'est perdu. Résolvez le conflit dans votre éditeur, puis synchronisez à nouveau.
+
+## 12. Résoudre un problème
+
+| Message ou situation | Solution |
+| --- | --- |
+| The program could not be built, during the installation<br>Le programme n'a pas pu être compilé, pendant l'installation | Vérifiez `dotnet --version` : le numéro doit commencer par 11 |
+| Close MCPSoftMaker... before installing<br>Fermez MCPSoftMaker... avant l'installation | Fermez la fenêtre et les sessions Claude Code qui l'utilisent |
+| Claude Code was not found<br>Claude Code n'a pas été trouvé | Installez Claude Code ou son extension Visual Studio Code, puis connectez-vous |
+| Python, npm or Maven was not found<br>Python, npm ou Maven n'a pas été trouvé | Installez l'outil du langage (chapitre 2.1), puis redémarrez MCPSoftMaker |
+| No example was found<br>Aucun exemple n'a été trouvé | Installez à nouveau : les exemples sont copiés à côté du programme |
+| The project folder is not empty<br>Le dossier du projet n'est pas vide | Choisissez un autre nom ou un autre dossier |
+| A project is already named...<br>Un projet porte déjà le nom... | Choisissez un autre nom, ou renommez le premier dans PROJECTS |
+| The workspace is locked<br>L'espace de travail est verrouillé | Cliquez sur UNLOCK dans son en-tête |
+| RUN: a port or an address is already in use<br>RUN : un port ou une adresse est déjà utilisé | Un autre programme l'utilise. Arrêtez-le, dans APPLICATIONS ou dans sa propre fenêtre |
+| RUN: the build fails<br>RUN : la compilation échoue | Cliquez sur ASK CLAUDE TO FIX, ou ouvrez l'éditeur |
+| A test fails, the application was not finalized<br>Un test échoue, l'application n'a pas été finalisée | Corrigez le programme, puis finalisez à nouveau |
+| The previous version is still running<br>La version précédente est encore en cours d'exécution | Fermez le programme, puis finalisez à nouveau |
+| The package is damaged, or was not exported by MCPSoftMaker<br>Le paquet est endommagé, ou n'a pas été exporté par MCPSoftMaker | Exportez à nouveau le projet : le fichier a pu être coupé pendant son transfert |
+| This package was made by a newer version<br>Ce paquet a été fait par une version plus récente | Mettez MCPSoftMaker à jour (chapitre 2.6) |
+| Git asks for a name and an e-mail<br>Git demande un nom et une adresse e-mail | Voyez le chapitre 2.1 |
+| An Ollama model does not answer<br>Un modèle Ollama ne répond pas | Démarrez Ollama et téléchargez le modèle, par exemple `ollama pull llama3.2` |
+| A Claude agent does not start<br>Un agent Claude ne démarre pas | Définissez `ANTHROPIC_API_KEY`, puis redémarrez le programme |
+| The build runs out of memory<br>La compilation manque de mémoire | Fermez d'autres programmes |
+
+## 13. Bonnes habitudes
+
+- Essayez le programme dans **RUN** après chaque demande à Claude Code.
+- Utilisez **DUPLICATE** sur un projet avant d'essayer un grand changement.
+- Gardez les secrets dans des variables d'environnement, jamais dans un design, une demande ou le code.
+- Ajoutez une connexion par compte et HTTPS avant de publier un programme web pour d'autres personnes.
+- Une prévision n'est pas un conseil financier, et une IA peut se tromper : vérifiez les résultats importants.

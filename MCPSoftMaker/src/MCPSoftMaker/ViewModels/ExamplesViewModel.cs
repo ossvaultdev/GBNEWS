@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCPSoftMaker.Core;
+using MCPSoftMaker.Languages;
 
 namespace MCPSoftMaker.ViewModels;
 
@@ -40,13 +41,15 @@ public sealed partial class ExamplesViewModel : WorkPage
     /// <summary>What the project will hold.</summary>
     public string Content => Selected?.Document is not { } d ? "" : string.Join(Environment.NewLine, new[]
     {
-        $"{Catalog.Describe(d.Type)} in {Catalog.Language(d.Language).Name}",
+        Translator.T("{0} in {1}", Translator.T(Catalog.Describe(d.Type)), Catalog.Language(d.Language).Name),
         List(d.Type == ProjectType.WebApi ? "Resources" : d.Type == ProjectType.WebServer ? "Pages" : "Screens", d.Screens.Select(s => $"{s.Name} ({s.Controls.Count})")),
-        List("Functions", d.Functions.Select(f => f.Name)), List("Data", d.Data.Select(s => $"{s.Name} ({s.Kind})")),
-        List("Agents", d.Agents.Select(a => a.Name)), List("Models", d.Models.Select(m => m.Name)), d.Tools.Length > 0 ? $"Components: {d.Tools}" : ""
+        List("Functions", d.Functions.Select(f => f.Name)), List("Data", d.Data.Select(s => $"{s.Name} ({Translator.T(s.Kind)})")),
+        List("Agents", d.Agents.Select(a => a.Name)), List("Models", d.Models.Select(m => m.Name)), d.Tools.Length > 0 ? $"{Translator.T("Components")}: {d.Tools}" : ""
     }.Where(t => t.Length > 0));
 
-    private static string List(string title, IEnumerable<string> names) => string.Join(", ", names) is { Length: > 0 } text ? $"{title}: {text}" : "";
+    private static string List(string title, IEnumerable<string> names) => string.Join(", ", names) is { Length: > 0 } text ? $"{Translator.T(title)}: {text}" : "";
+
+    public override void Rewrite() => OnPropertyChanged(nameof(Content));
 
     partial void OnCategoryChanged(string value) => Load();
     partial void OnSearchChanged(string value) => Load();

@@ -6,7 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCPSoftMaker.Controls;
 using MCPSoftMaker.Core;
-
+using static MCPSoftMaker.Languages.Translator;
 
 namespace MCPSoftMaker.ViewModels;
 
@@ -84,7 +84,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
 
     [ObservableProperty] public partial SoftProject Project { get; private set; }
     public string Number { get; }
-    public string Summary => $"{Catalog.Describe(Project.Type)}  |  {Catalog.Framework(Project.Framework).Display}  |  {Project.Folder}";
+    public string Summary => $"{T(Catalog.Describe(Project.Type))}  |  {T(Catalog.Framework(Project.Framework).Display)}  |  {Project.Folder}";
     public string LockText => Project.Locked ? "UNLOCK" : "LOCK";
 
     /// <summary>The wizard of the MODELS stage.</summary>
@@ -209,7 +209,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
     {
         if (!_loading && !IsBusy && value is not null)
         {
-            Output = $"[{value.Status}] {value.Prompt}{Environment.NewLine}{Environment.NewLine}{value.Result}";
+            Output = $"[{T($"{value.Status}")}] {value.Prompt}{Environment.NewLine}{Environment.NewLine}{value.Result}";
         }
     }
 
@@ -268,12 +268,12 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
 
         MapNodes = screens.Select(s => new GraphNode
         {
-            Id = s.Id, Title = s.Name, Subtitle = $"{s.Kind}, {controls[s.Id].Count()} plugs", X = s.MapX, Y = s.MapY
+            Id = s.Id, Title = s.Name, Subtitle = T("{0}, {1} plugs", T(s.Kind), controls[s.Id].Count()), X = s.MapX, Y = s.MapY
         }).ToArray();
         MapEdges = links.Select(l => new GraphEdge(l.Id, l.FromScreenId, l.ToScreenId, LinkText(l))).ToArray();
         StepNodes = CurrentFunction is null ? [] : nodes[CurrentFunction.Id].Select(n => new GraphNode
         {
-            Id = n.Id, Title = n.Kind, Subtitle = StepText(n), X = n.X, Y = n.Y,
+            Id = n.Id, Title = T(n.Kind), Subtitle = StepText(n), X = n.X, Y = n.Y,
             Color = n.Kind switch { "Event" => "#E07A1F", "Condition" or "Loop" => "#7A5195", "Instruction" => "#8C2525", _ => "#2A9D8F" }
         }).ToArray();
         StepEdges = CurrentFunction is null ? [] : allNodeLinks.Where(l => l.FunctionId == CurrentFunction.Id)
@@ -286,7 +286,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
             .Select(w => (w.From!.Value, w.To!.Value)).Distinct().ToArray();
 
         LoadTree();
-        Replace(Plugs, CurrentControls.Select(c => new PlugEntry(c, $"{c.Kind.ToUpperInvariant()}: {c.Name}")));
+        Replace(Plugs, CurrentControls.Select(c => new PlugEntry(c, $"{Plug(c.Kind).ToUpperInvariant()}: {c.Name}")));
         SelectedPlug = Plugs.FirstOrDefault(p => p.Control == _selection);
         Replace(DataSources, sources);
         SelectedDataSource = _selection as DataSource;
@@ -303,36 +303,36 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
         {
 
             var root = Item(project.Name, project, "project");
-            var screenRoot = Item(project.Type == ProjectType.WebApi ? "Resources" : project.Type == ProjectType.WebServer ? "Pages" : "Screens", null, "screens");
+            var screenRoot = Item(T(project.Type == ProjectType.WebApi ? "Resources" : project.Type == ProjectType.WebServer ? "Pages" : "Screens"), null, "screens");
             foreach (var screen in screens)
             {
-                var item = Item($"{screen.Name}  ({screen.Kind})", screen, $"screen{screen.Id}");
+                var item = Item($"{screen.Name}  ({T(screen.Kind)})", screen, $"screen{screen.Id}");
                 foreach (var control in controls[screen.Id])
                 {
-                    item.Children.Add(Item($"{control.Name}  ({control.Kind})", control, $"control{control.Id}"));
+                    item.Children.Add(Item($"{control.Name}  ({Plug(control.Kind)})", control, $"control{control.Id}"));
                 }
                 screenRoot.Children.Add(item);
             }
-            var linkRoot = Item("Links", null, "links");
+            var linkRoot = Item(T("Links"), null, "links");
             var names = screens.ToDictionary(s => s.Id, s => s.Name);
             foreach (var link in links)
             {
                 linkRoot.Children.Add(Item($"{names[link.FromScreenId]} > {names[link.ToScreenId]}", link, $"link{link.Id}"));
             }
-            var functionRoot = Item("Functions", null, "functions");
+            var functionRoot = Item(T("Functions"), null, "functions");
             foreach (var function in functions)
             {
                 var item = Item(function.Name, function, $"function{function.Id}");
                 foreach (var node in nodes[function.Id])
                 {
-                    item.Children.Add(Item($"{node.Kind}  {StepText(node)}".TrimEnd(), node, $"node{node.Id}"));
+                    item.Children.Add(Item($"{T(node.Kind)}  {StepText(node)}".TrimEnd(), node, $"node{node.Id}"));
                 }
                 functionRoot.Children.Add(item);
             }
-            var dataRoot = Item("Data", null, "data");
-            foreach (var source in sources) dataRoot.Children.Add(Item($"{source.Name}  ({source.Kind})", source, $"source{source.Id}"));
-            var modelRoot = Item("Models and agents", null, "models");
-            foreach (var model in models) modelRoot.Children.Add(Item($"{model.Name}  ({model.Kind})", model, $"model{model.Id}"));
+            var dataRoot = Item(T("Data"), null, "data");
+            foreach (var source in sources) dataRoot.Children.Add(Item($"{source.Name}  ({T(source.Kind)})", source, $"source{source.Id}"));
+            var modelRoot = Item(T("Models and agents"), null, "models");
+            foreach (var model in models) modelRoot.Children.Add(Item($"{model.Name}  ({T(model.Kind)})", model, $"model{model.Id}"));
             foreach (var item in new[] { screenRoot, linkRoot, functionRoot, dataRoot, modelRoot }) root.Children.Add(item);
             // A large project opens with its long branches closed: drawing a thousand lines takes seconds.
             if (screens.Count + allControls.Count + functions.Count + allNodes.Count > 150)
@@ -348,6 +348,12 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
         }
 
         static TreeItem Item(string title, object? entity, string key) => new(title, entity, key);
+    }
+
+    public void Rewrite()
+    {
+        Reload();
+        OnPropertyChanged(nameof(Summary));
     }
 
     /// <summary>
@@ -401,6 +407,9 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
         foreach (var item in list) target.Add(item);
     }
 
+    /// <summary>The verbs of a web API are not words to translate: DELETE is also a button.</summary>
+    private static string Plug(string kind) => Catalog.Control(kind).Category == "Endpoint" ? kind : T(kind);
+
     private static long? ControlOf(FunctionNode node) =>
         node.Target.StartsWith("control:", StringComparison.Ordinal) && long.TryParse(node.Target[8..], out var id) ? id : null;
 
@@ -423,23 +432,23 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
                 var controls = Catalog.ControlsFor(Project.Type);
                 categories = [AllCategories, .. controls.Select(c => c.Category).Distinct()];
                 items = controls.Where(c => Category == AllCategories || !categories.Contains(Category) || c.Category == Category)
-                    .Select(c => new PaletteItem(c.Kind, c.Description.Length > 0 ? c.Description : c.Category, c.Kind));
+                    .Select(c => new PaletteItem(Plug(c.Kind), T(c.Description.Length > 0 ? c.Description : c.Category), c.Kind));
                 break;
             case Stage.Links:
-                items = Catalog.ScreenKinds(Project.Type).Select(k => new PaletteItem(k, "New screen", k));
+                items = Catalog.ScreenKinds(Project.Type).Select(k => new PaletteItem(T(k), T("New screen"), k));
                 break;
             case Stage.Functions:
                 var steps = Catalog.NodesFor(Project.Type);
                 categories = [AllCategories, .. steps.Select(n => n.Category).Distinct(), ProjectObjects];
                 var category = categories.Contains(Category) ? Category : AllCategories;
-                items = steps.Where(n => category == AllCategories || n.Category == category).Select(n => new PaletteItem(n.Kind, n.Description, n.Kind));
-                if (category is AllCategories or ProjectObjects) items = items.Concat(Objects().Select(o => new PaletteItem(o.Text, "Object of the project", o.Target.Split(':')[0] switch
+                items = steps.Where(n => category == AllCategories || n.Category == category).Select(n => new PaletteItem(T(n.Kind), T(n.Description), n.Kind));
+                if (category is AllCategories or ProjectObjects) items = items.Concat(Objects().Select(o => new PaletteItem(o.Text, T("Object of the project"), o.Target.Split(':')[0] switch
                     {
                         "control" => "Event", "screen" => "Open screen", "model" => _agents.Any(a => o.Target == $"model:{a.Id}") ? "Run agent" : "Ask model", _ => "Read data"
                     }, o.Target)));
                 break;
             case Stage.Data:
-                items = Catalog.StorageKinds.Select(k => new PaletteItem(k, DataFiles.Extension(k) is null ? "Database server" : "File of the project", k));
+                items = Catalog.StorageKinds.Select(k => new PaletteItem(T(k), T(DataFiles.Extension(k) is null ? "Database server" : "File of the project"), k));
                 break;
         }
         if (!categories.SequenceEqual(Categories))
@@ -462,9 +471,9 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
             yield return (screen.Name, $"screen:{screen.Id}");
             foreach (var control in _controls[screen.Id]) yield return ($"{screen.Name}.{control.Name}", $"control:{control.Id}");
         }
-        foreach (var source in DataSources) yield return ($"{source.Name} ({source.Kind})", $"data:{source.Id}");
-        foreach (var model in Models.Items) yield return ($"{model.Name} ({model.Kind})", $"model:{model.Id}");
-        foreach (var agent in _agents) yield return ($"{agent.Name} ({agent.Kind})", $"model:{agent.Id}");
+        foreach (var source in DataSources) yield return ($"{source.Name} ({T(source.Kind)})", $"data:{source.Id}");
+        foreach (var model in Models.Items) yield return ($"{model.Name} ({T(model.Kind)})", $"model:{model.Id}");
+        foreach (var agent in _agents) yield return ($"{agent.Name} ({T(agent.Kind)})", $"model:{agent.Id}");
     }
 
     /// <summary>Adds a palette item where it was dropped.</summary>
@@ -668,7 +677,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
         switch (_selection)
         {
             case SoftProject project:
-                PropertiesTitle = $"workspace {project.Name}";
+                PropertiesTitle = T("workspace {0}", project.Name);
                 Text("Group", project.GroupName, v => project.GroupName = Required(v), project, _projectChanged);
                 Long("Description", project.Description, v => project.Description = v, project);
                 Yes("Show grid", project.ShowGrid, v => project.ShowGrid = v, project);
@@ -676,7 +685,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
                 Yes("Synchronize after each generation", project.AutoSync, v => project.AutoSync = v, project);
                 break;
             case Screen screen:
-                PropertiesTitle = $"screen {screen.Name}";
+                PropertiesTitle = T("screen {0}", screen.Name);
                 Text("Name", screen.Name, v => screen.Name = Names.Item(v), screen);
                 Pick("Kind", screen.Kind, Catalog.ScreenKinds(Project.Type), v => screen.Kind = v, screen);
                 Size("Width", screen.Width, 160, 3000, v => screen.Width = v, screen);
@@ -684,7 +693,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
                 Long("What it is for", screen.Notes, v => screen.Notes = v, screen);
                 break;
             case ScreenControl control:
-                PropertiesTitle = $"{control.Kind} {control.Name}";
+                PropertiesTitle = $"{Plug(control.Kind)} {control.Name}";
                 Text("Name", control.Name, v => control.Name = Names.Item(v), control);
                 Text(Project.Type == ProjectType.WebApi ? "Route" : "Text", control.Text, v => control.Text = v, control);
                 Size("Left", control.X, 0, 3000, v => control.X = v, control);
@@ -694,33 +703,33 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
                 Long("What it does", control.Notes, v => control.Notes = v, control);
                 break;
             case ScreenLink link:
-                PropertiesTitle = "link between screens";
+                PropertiesTitle = T("link between screens");
                 Text("Label", link.Label, v => link.Label = v, link);
                 var triggers = Store.Controls(link.FromScreenId);
                 Pick("Opened by", triggers.FirstOrDefault(c => c.Id == link.ControlId)?.Name ?? "(not set)",
                     ["(not set)", .. triggers.Select(c => c.Name)],
-                    v => link.ControlId = triggers.FirstOrDefault(c => c.Name == v)?.Id, link);
+                    v => link.ControlId = triggers.FirstOrDefault(c => c.Name == v)?.Id, link, name => name);
                 break;
             case SoftFunction function:
-                PropertiesTitle = $"function {function.Name}";
+                PropertiesTitle = T("function {0}", function.Name);
                 Text("Name", function.Name, v => function.Name = Names.Item(v), function);
                 Long("What it does", function.Notes, v => function.Notes = v, function);
                 break;
             case FunctionNode node:
-                PropertiesTitle = $"step {node.Kind}";
+                PropertiesTitle = T("step {0:t}", T(node.Kind));
                 Pick("Step", node.Kind, Catalog.Nodes.Select(n => n.Kind).ToArray(), v => node.Kind = v, node);
                 var objects = Objects().ToArray();
                 Pick("Object", objects.FirstOrDefault(o => o.Target == node.Target).Text ?? "(none)",
                     ["(none)", .. objects.Select(o => o.Text)],
-                    v => node.Target = objects.FirstOrDefault(o => o.Text == v).Target ?? "", node);
+                    v => node.Target = objects.FirstOrDefault(o => o.Text == v).Target ?? "", node, name => name);
                 Long("Detail", node.Detail, v => node.Detail = v, node);
                 break;
             case NodeLink link:
-                PropertiesTitle = "link between steps";
+                PropertiesTitle = T("link between steps");
                 Text("Label, such as yes or no", link.Label, v => link.Label = v, link);
                 break;
             case DataSource source:
-                PropertiesTitle = $"data {source.Name}";
+                PropertiesTitle = T("data {0}", source.Name);
                 Text("Name", source.Name, v => source.Name = Names.Item(v), source);
                 Pick("Kind", source.Kind, Catalog.StorageKinds, v =>
                 {
@@ -741,13 +750,13 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
                 Long("Notes", source.Notes, v => source.Notes = v, source);
                 break;
             case AiModel model:
-                PropertiesTitle = $"{model.Kind} {model.Name}";
+                PropertiesTitle = $"{T(model.Kind)} {model.Name}";
                 Long("What it is for", model.Notes, v => model.Notes = v, model);
                 break;
         }
         Replace(Fields, fields);
 
-        void Field<T>(string label, string value, Action<string> set, T entity, IReadOnlyList<string>? options, bool multiline, Action? after)
+        void Field<T>(string label, string value, Action<string> set, T entity, IReadOnlyList<string>? options, bool multiline, Action? after, Func<string, string>? show = null)
             where T : class, IEntity, new() =>
             fields.Add(new PropertyField(label, value, text => Change(() =>
             {
@@ -775,14 +784,15 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
                     Reload();
                     after?.Invoke();
                 });
-            }), options, multiline));
+            }), options, multiline, show ?? Languages.Translator.T));
 
         void Text<T>(string label, string value, Action<string> set, T entity, Action? after = null) where T : class, IEntity, new() =>
             Field(label, value, set, entity, null, false, after);
         void Long<T>(string label, string value, Action<string> set, T entity) where T : class, IEntity, new() =>
             Field(label, value, set, entity, null, true, null);
-        void Pick<T>(string label, string value, IReadOnlyList<string> options, Action<string> set, T entity) where T : class, IEntity, new() =>
-            Field(label, value, set, entity, options, false, null);
+        void Pick<T>(string label, string value, IReadOnlyList<string> options, Action<string> set, T entity, Func<string, string>? show = null) where T : class, IEntity, new() =>
+            // The names given by the user are never translated, except the first line, which stands for none of them.
+            Field(label, value, set, entity, options, false, null, show is null ? null : name => name == options[0] ? Languages.Translator.T(name) : show(name));
         void Yes<T>(string label, bool value, Action<bool> set, T entity) where T : class, IEntity, new() =>
             Field(label, value ? "Yes" : "No", v => set(v == "Yes"), entity, ["Yes", "No"], false, null);
         void Size<T>(string label, double value, double minimum, double maximum, Action<double> set, T entity) where T : class, IEntity, new() =>
@@ -839,14 +849,14 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
     private void PromptFunction()
     {
         if (CurrentFunction is null) return;
-        Prompt = $"Write the function {CurrentFunction.Name} described in the design and connect it to its screens.";
+        Prompt = T("Write the function {0} described in the design and connect it to its screens.", CurrentFunction.Name);
         Stage = Stage.Claude;
     }
 
     [RelayCommand]
     private void PromptAll()
     {
-        Prompt = "Write the whole program described in the design: screens, links between screens, data and functions.";
+        Prompt = T("Write the whole program described in the design: screens, links between screens, data and functions.");
         Stage = Stage.Claude;
     }
 
@@ -863,7 +873,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
     private Task GenerateAsync() => WorkAsync(async token =>
     {
         if (NewRequest() is not { } request) return;
-        _claudeOutput.Start($"Request: {request.Prompt}{Environment.NewLine}{Environment.NewLine}");
+        _claudeOutput.Start($"{T("Request")}: {request.Prompt}{Environment.NewLine}{Environment.NewLine}");
         Status = "Claude Code is working. You can keep reading the design.";
         ClaudeResult result;
         _running = request;
@@ -880,7 +890,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
         }
         if (!result.Success)
         {
-            Output += $"{Environment.NewLine}{result.Text}";
+            Output += $"{Environment.NewLine}{T(result.Text)}";
             Status = "Claude Code could not finish. Read its answer.";
             return;
         }

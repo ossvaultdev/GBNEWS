@@ -18,6 +18,8 @@ public abstract partial class WorkPage : ObservableObject, IPage
 
     public void RefuseToLeave() => Status = "Wait until the work in progress ends, or cancel it, before opening another page.";
 
+    public virtual void Rewrite() { }
+
     public void StopWork() => _cancellation?.Cancel();
 
     [RelayCommand(CanExecute = nameof(IsBusy))]

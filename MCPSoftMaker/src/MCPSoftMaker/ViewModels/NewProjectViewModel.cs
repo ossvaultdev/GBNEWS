@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCPSoftMaker.Core;
+using MCPSoftMaker.Languages;
 
 namespace MCPSoftMaker.ViewModels;
 
@@ -155,7 +156,7 @@ public sealed partial class NewProjectViewModel : ObservableObject, IPage
                 Editor = SelectedEditor == NoEditor ? null : SelectedEditor, InstallExtensions = InstallExtensions
             };
             var created = await _projects.CreateAsync(
-                options, new Progress<string>(line => Log += line + Environment.NewLine), _cancellation.Token);
+                options, new Progress<string>(line => Log += Translator.T(line) + Environment.NewLine), _cancellation.Token);
             await _created(created.Project, created.Warnings);
         }
         catch (OperationCanceledException)

@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Input;
 using Avalonia.Media;
 using MCPSoftMaker.Core;
+using MCPSoftMaker.Languages;
 
 namespace MCPSoftMaker.Controls;
 
@@ -181,7 +182,7 @@ public sealed class ScreenSurface : Surface
         var title = new Rect(Margins, Margins, _screen.Width, TitleHeight);
         var body = new Rect(Origin, new Size(_screen.Width, _screen.Height));
         context.FillRectangle(Accent, title);
-        DrawText(context, $"{_screen.Name}  ({_screen.Kind})", title.Deflate(new Thickness(10, 0)), 12, Brushes.White, bold: true);
+        DrawText(context, $"{_screen.Name}  ({Translator.T(_screen.Kind)})", title.Deflate(new Thickness(10, 0)), 12, Brushes.White, bold: true);
         DrawGrid(context, body);
         context.DrawRectangle(Line, body);
 
@@ -300,7 +301,7 @@ public sealed class ScreenSurface : Surface
             default:
                 Box();
                 var tall = area.Height > 40;
-                DrawText(context, tall ? $"{c.Kind}: {text}" : text,
+                DrawText(context, tall ? $"{Translator.T(c.Kind)}: {text}" : text,
                     tall ? new Rect(inner.X, area.Y + 4, inner.Width, 22) : inner, 12, Soft);
                 break;
         }

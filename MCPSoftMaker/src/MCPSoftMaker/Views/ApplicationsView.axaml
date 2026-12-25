@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="using:MCPSoftMaker.Languages"
              xmlns:vm="using:MCPSoftMaker.ViewModels"
              x:Class="MCPSoftMaker.Views.ApplicationsView"
              x:DataType="vm:ApplicationsViewModel">
@@ -10,27 +11,27 @@
   </UserControl.Styles>
   <Grid RowDefinitions="Auto,Auto,*,Auto">
     <Border Background="#302C2C" Padding="18,14">
-      <TextBlock Text="APPLICATIONS" Foreground="White" FontSize="18" FontWeight="Bold" />
+      <l:Phrase English="APPLICATIONS" Foreground="White" FontSize="18" FontWeight="Bold" />
     </Border>
-    <TextBox Grid.Row="1" Margin="18,14,18,8" Text="{Binding Search}" PlaceholderText="Search an application" AutomationProperties.Name="Search applications" />
+    <TextBox Grid.Row="1" Margin="18,14,18,8" Text="{Binding Search}" PlaceholderText="{l:Tr 'Search an application'}" AutomationProperties.Name="{l:Tr 'Search applications'}" />
     <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="14" Margin="18,0,18,14">
       <Border Classes="card" Padding="0">
         <Panel>
-          <ListBox x:Name="AppList" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" Background="Transparent" AutomationProperties.Name="Applications">
+          <ListBox x:Name="AppList" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" Background="Transparent" AutomationProperties.Name="{l:Tr 'Applications'}">
             <ListBox.ItemTemplate>
               <DataTemplate x:DataType="vm:AppRow">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                   <StackPanel>
                     <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Classes="hint" Text="{Binding Subtitle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                    <l:Phrase Classes="hint" English="{Binding Subtitle}" Smallest="0.9" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
                   </StackPanel>
-                  <TextBlock Grid.Column="1" Text="RUNNING" FontSize="10" FontWeight="Bold" Foreground="#206939" VerticalAlignment="Center" IsVisible="{Binding IsRunning}" />
+                  <l:Phrase Grid.Column="1" English="RUNNING" FontSize="10" FontWeight="Bold" Foreground="#206939" VerticalAlignment="Center" IsVisible="{Binding IsRunning}" />
                 </Grid>
               </DataTemplate>
             </ListBox.ItemTemplate>
           </ListBox>
-          <TextBlock Classes="hint" Margin="20" IsVisible="{Binding IsEmpty}"
-                     Text="No application yet. Open a project, choose RUN, then click FINALIZE when its program is ready." />
+          <l:Phrase Classes="hint" Margin="20" IsVisible="{Binding IsEmpty}"
+                     English="No application yet. Open a project, choose RUN, then click FINALIZE when its program is ready." />
         </Panel>
       </Border>
       <Border Grid.Column="1" Classes="card" IsVisible="{Binding HasSelection}">
@@ -38,23 +39,23 @@
           <StackPanel Spacing="6">
             <TextBlock Classes="title" Text="{Binding Selected.Title}" />
             <TextBlock Text="{Binding Selected.Description}" TextWrapping="Wrap" />
-            <TextBlock Classes="hint" Text="{Binding Selected.Use}" />
+            <l:Phrase Classes="hint" English="{Binding Selected.Use}" />
           </StackPanel>
           <WrapPanel Grid.Row="1" ItemSpacing="6" LineSpacing="6">
-            <Button x:Name="LaunchButton" Classes="primary" Content="LAUNCH" Command="{Binding LaunchCommand}" IsEnabled="{Binding !Selected.IsRunning}" />
-            <Button Content="STOP" Command="{Binding StopCommand}" IsEnabled="{Binding Selected.IsRunning}" />
-            <Button Content="OPEN IN BROWSER" Command="{Binding OpenAddressCommand}" IsVisible="{Binding Address, Converter={x:Static ObjectConverters.IsNotNull}}" />
-            <Button Content="OPEN WORKSPACE" Command="{Binding OpenWorkspaceCommand}" />
-            <Button Content="NEW VERSION" Command="{Binding UpdateCommand}" ToolTip.Tip="Opens RUN, where FINALIZE replaces this version." />
-            <Button Content="REMOVE" Foreground="#8C2525" Command="{Binding RemoveCommand}" />
+            <Button x:Name="LaunchButton" Classes="primary" Content="{l:Label 'LAUNCH'}" Command="{Binding LaunchCommand}" IsEnabled="{Binding !Selected.IsRunning}" />
+            <Button Content="{l:Label 'STOP'}" Command="{Binding StopCommand}" IsEnabled="{Binding Selected.IsRunning}" />
+            <Button Content="{l:Label 'OPEN IN BROWSER'}" Command="{Binding OpenAddressCommand}" IsVisible="{Binding Address, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <Button Content="{l:Label 'OPEN WORKSPACE'}" Command="{Binding OpenWorkspaceCommand}" />
+            <Button Content="{l:Label 'NEW VERSION'}" Command="{Binding UpdateCommand}" ToolTip.Tip="{l:Tr 'Opens RUN, where FINALIZE replaces this version.'}" />
+            <Button Content="{l:Label 'REMOVE'}" Foreground="#8C2525" Command="{Binding RemoveCommand}" />
           </WrapPanel>
           <TextBox Grid.Row="2" Text="{Binding Output, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="Consolas"
-                   VerticalContentAlignment="Top" PlaceholderText="The output of a web program appears here." AutomationProperties.Name="Application output" />
+                   VerticalContentAlignment="Top" PlaceholderText="{l:Tr 'The output of a web program appears here.'}" AutomationProperties.Name="{l:Tr 'Application output'}" />
         </Grid>
       </Border>
     </Grid>
     <Border Grid.Row="3" Background="#E1E3E1" Padding="18,8" MinHeight="32">
-      <SelectableTextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+      <SelectableTextBlock Text="{l:Tr {Binding Status}}" TextWrapping="Wrap" />
     </Border>
   </Grid>
 </UserControl>

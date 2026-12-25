@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCPSoftMaker.Core;
+using MCPSoftMaker.Languages;
 
 namespace MCPSoftMaker.ViewModels;
 
@@ -18,6 +19,8 @@ public interface IPage
     /// <summary>Tells the user why another page cannot be opened now.</summary>
     void RefuseToLeave();
     void StopWork();
+    /// <summary>The language has changed: writes again the texts that the page puts together itself.</summary>
+    void Rewrite() { }
 }
 
 /// <summary>The questions that a page asks to the user. Without a window, each one is cancelled.</summary>
@@ -53,12 +56,29 @@ public sealed partial class MainViewModel : ObservableObject
         _apps = new AppService(_design);
         _editors = editors ?? EditorService.Detect();
         _version = store.ExternalVersion;
+        Translator.Current.Load(store);
         Refresh(null);
         NewProject();
     }
 
     /// <summary>The questions asked to the user. Set by the window.</summary>
     public Dialogs Dialogs { get; } = new();
+
+    public IReadOnlyList<InterfaceLanguage> Languages => Translator.Languages;
+
+    /// <summary>The language of the interface, kept for the next time.</summary>
+    public InterfaceLanguage Language
+    {
+        get => Translator.Current.Language;
+        set
+        {
+            if (value is null || value == Language) return;
+            Translator.Current.Use(value.Code);
+            Translator.Current.Save(_store);
+            (Page as IPage)?.Rewrite();
+            OnPropertyChanged();
+        }
+    }
 
     public ObservableCollection<ProjectEntry> Projects { get; } = [];
     public ObservableCollection<string> Groups { get; } = [];

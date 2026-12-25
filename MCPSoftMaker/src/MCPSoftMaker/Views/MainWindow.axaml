@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:MCPSoftMaker.Languages"
         xmlns:vm="using:MCPSoftMaker.ViewModels"
         xmlns:v="using:MCPSoftMaker.Views"
         x:Class="MCPSoftMaker.Views.MainWindow"
@@ -18,22 +19,26 @@
           </Border>
           <TextBlock Text="MCPSoftMaker" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
         </StackPanel>
-        <Button Grid.Row="1" Content="NEW PROJECT" FontWeight="Bold" HorizontalAlignment="Stretch"
+        <Button Grid.Row="1" Content="{l:Label 'NEW PROJECT'}" FontWeight="Bold" HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Center" Background="#9EA3A1" Foreground="#111111" Command="{Binding NewProjectCommand}" />
         <StackPanel Grid.Row="2" Spacing="4">
-          <Button Classes="menu" Content="PROJECTS" Command="{Binding ShowProjectsCommand}" ToolTip.Tip="Duplicate, rename, export, import or remove projects." />
-          <Button Classes="menu" Content="EXAMPLES" Command="{Binding ShowExamplesCommand}" ToolTip.Tip="Start from a ready example." />
-          <Button Classes="menu" Content="APPLICATIONS" Command="{Binding ShowApplicationsCommand}" ToolTip.Tip="Use the finished programs." />
+          <Button Classes="menu" Content="{l:Label 'PROJECTS'}" Command="{Binding ShowProjectsCommand}" ToolTip.Tip="{l:Tr 'Duplicate, rename, export, import or remove projects.'}" />
+          <Button Classes="menu" Content="{l:Label 'EXAMPLES'}" Command="{Binding ShowExamplesCommand}" ToolTip.Tip="{l:Tr 'Start from a ready example.'}" />
+          <Button Classes="menu" Content="{l:Label 'APPLICATIONS'}" Command="{Binding ShowApplicationsCommand}" ToolTip.Tip="{l:Tr 'Use the finished programs.'}" />
         </StackPanel>
         <ComboBox Grid.Row="3" ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedGroup}"
-                  HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="Workspace group" />
+                  HorizontalAlignment="Stretch" Background="White" AutomationProperties.Name="{l:Tr 'Workspace group'}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="x:String"><l:Phrase English="{Binding}" Only="ALL GROUPS" /></DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
         <ListBox Grid.Row="4" ItemsSource="{Binding Projects}" SelectedItem="{Binding SelectedProject}"
-                 Background="Transparent" AutomationProperties.Name="Workspaces">
+                 Background="Transparent" AutomationProperties.Name="{l:Tr 'Workspaces'}">
           <ListBox.ItemTemplate>
             <DataTemplate x:DataType="vm:ProjectEntry">
               <StackPanel>
                 <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                <TextBlock Text="{Binding Subtitle}" FontSize="10" Opacity="0.85" TextTrimming="CharacterEllipsis" />
+                <l:Phrase English="{Binding Subtitle}" Smallest="0.9" FontSize="10" Opacity="0.85" TextTrimming="CharacterEllipsis" />
               </StackPanel>
             </DataTemplate>
           </ListBox.ItemTemplate>
@@ -49,5 +54,9 @@
         <DataTemplate DataType="vm:ApplicationsViewModel"><v:ApplicationsView /></DataTemplate>
       </ContentControl.DataTemplates>
     </ContentControl>
+    <!-- Over the dark bar that every page has at its top. -->
+    <ComboBox x:Name="LanguageBox" Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}"
+              Width="104" Margin="0,14,14,0" Padding="9,5,0,5" HorizontalAlignment="Right" VerticalAlignment="Top" Background="White"
+              ToolTip.Tip="{l:Tr 'Language of the interface'}" AutomationProperties.Name="{l:Tr 'Language of the interface'}" />
   </Grid>
 </Window>

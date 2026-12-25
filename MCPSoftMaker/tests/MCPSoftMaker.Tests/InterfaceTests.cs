@@ -18,7 +18,7 @@ public static class HeadlessApp
 }
 
 /// <summary>Uses the real windows with a simulated mouse, without showing them.</summary>
-public class InterfaceTests
+public partial class InterfaceTests
 {
     internal static readonly HeadlessUnitTestSession Session = HeadlessUnitTestSession.StartNew(typeof(HeadlessApp));
 

@@ -4,6 +4,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using MCPSoftMaker.Controls;
 using MCPSoftMaker.Core;
+using MCPSoftMaker.Languages;
 using MCPSoftMaker.ViewModels;
 using MCPSoftMaker.Views;
 
@@ -11,7 +12,7 @@ namespace MCPSoftMaker.Tests;
 
 /// <summary>
 /// Draws the images of the documentation again. It does nothing in a usual run of the tests: set SOFTMAKER_IMAGES to
-/// the folder of the images, and SOFTMAKER_WORK to an empty folder with a short path, which is visible on them.
+/// the folder of the images (the first page in each language goes to the folders beside it), and SOFTMAKER_WORK to an empty folder with a short path, which is visible on them.
 /// </summary>
 public class Screenshots
 {
@@ -47,6 +48,13 @@ public class Screenshots
             var shop = Open("PointOfSale");
             shop.Select(store.Controls(store.Screens(shop.Project.Id)[0].Id).First(c => c.Name == "BasketGrid"), Stage.Design);
             Save("design");
+            foreach (var language in Translator.Languages.Skip(1))
+            {
+                model.Language = language;
+                Directory.CreateDirectory(Path.Combine(images, "..", language.Code));
+                Save(Path.Combine("..", language.Code, "design"));
+            }
+            model.Language = Translator.Languages[0];
             shop.Stage = Stage.Links;
             Save("links");
             shop.Select(store.Functions(shop.Project.Id).First(f => f.Name == "Checkout"), Stage.Functions);
