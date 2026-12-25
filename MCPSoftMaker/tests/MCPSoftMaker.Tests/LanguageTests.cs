@@ -185,14 +185,16 @@ public partial class InterfaceTests
 }
 
 /// <summary>
-/// Skipped, and shown as such, on macOS. The test compares the place of each element between the languages at the pixel;
-/// the text engine of macOS measures the Arabic and the Japanese differently enough to move the panels that size to their
-/// content, so the check belongs to Windows and Linux. The window still works on macOS and the other interface tests run there.
+/// Runs on Windows only, and is shown as skipped elsewhere. The test compares the place of each element between the
+/// languages at the pixel. It needs the fonts of the Chinese, Japanese, Arabic and Hindi writings to measure them like
+/// Windows: macOS measures them differently, and the Linux image of the build carries none of them, so there the panels
+/// that size to their content move and the check cannot hold. The window still works on both, the other interface tests
+/// run there, and every text is still checked for its translation and its parts by the language test on all systems.
 /// </summary>
 public sealed class LayoutTheoryAttribute : TheoryAttribute
 {
     public LayoutTheoryAttribute()
     {
-        if (OperatingSystem.IsMacOS()) Skip = "The pixel layout depends on the text measurement of macOS.";
+        if (!OperatingSystem.IsWindows()) Skip = "The pixel layout depends on the fonts and the text measurement of the system.";
     }
 }
