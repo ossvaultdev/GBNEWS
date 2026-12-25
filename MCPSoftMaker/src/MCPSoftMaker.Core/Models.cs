@@ -37,7 +37,18 @@ public sealed class SoftProject : IEntity
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     /// <summary>The name used in the source code, when it is not the one of the project: a copy keeps the names of its original.</summary>
     public string CodeName { get; set; } = "";
+    /// <summary>The security options, as a comma-separated list: "library", "obfuscate", "antitamper".</summary>
+    public string Security { get; set; } = "";
     public string Code => CodeName.Length > 0 ? CodeName : Name;
+
+    /// <summary>True when the homemade security library (ciphers, TCP, post-quantum ML-KEM) is added to the project.</summary>
+    public bool SecurityLibrary => Has("library") || Obfuscate || AntiTamper;
+    /// <summary>True when the plain text strings of the program are hidden before it is built.</summary>
+    public bool Obfuscate => Has("obfuscate");
+    /// <summary>True when the finished program refuses a debugger and checks its own file.</summary>
+    public bool AntiTamper => Has("antitamper");
+
+    private bool Has(string option) => Security.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Contains(option);
 
     /// <summary>The same project under the name used in its source code.</summary>
     internal SoftProject ForCode()

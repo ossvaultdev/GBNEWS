@@ -356,12 +356,39 @@ public static class Catalog
         new("Send notification", "Message on the phone, now or later", "Mobile"),
         new("Vibrate", "Short signal in the hand", "Mobile"),
         new("Share", "Gives a text or a file to another application", "Mobile"),
+        new("Encrypt data", "Hides data with AES-GCM or ChaCha20-Poly1305, or seals it for an ML-KEM public key (post-quantum)", "Security"),
+        new("Decrypt data", "Reveals data that was encrypted, and checks it was not changed", "Security"),
+        new("Hash data", "Computes a SHA-256 or SHA-512 fingerprint of data", "Security"),
+        new("Sign data", "Signs data with a private key so a change is caught and the author is proven", "Security"),
+        new("Check signature", "Verifies a signature against a public key", "Security"),
+        new("Exchange key", "Agrees on a shared secret with ML-KEM (post-quantum) or ECDH", "Security"),
+        new("Key from password", "Turns a password into a key with PBKDF2, with a salt", "Security"),
+        new("Start TCP server", "Listens for connections over IPv4 and IPv6, with an optional secure (TLS) mode", "Security"),
+        new("Connect over TCP", "Opens a connection to a server, with an optional secure (TLS) mode", "Security"),
+        new("Send over TCP", "Sends a whole message on an open connection", "Security"),
+        new("Receive over TCP", "Waits for the next whole message on an open connection", "Security"),
+        new("Open mailbox", "Connects to a mailbox as a client: SMTP to send, IMAP or POP3 to read", "Email"),
+        new("Fetch email", "Reads messages from the mailbox, filtered by sender, subject or date", "Email"),
+        new("Compose email", "Builds a message: recipients, subject, a text or HTML body and attachments", "Email"),
+        new("Deliver email", "Sends a composed message through the connection", "Email"),
+        new("Parse email", "Reads a received message into its sender, subject, body and attachments", "Email"),
+        new("Filter email", "Sorts incoming messages by rules on the sender, the subject or the content", "Email"),
+        new("Start email server", "Runs a mail server that receives messages over SMTP on IPv4 and IPv6", "Email"),
+        new("Receive email", "Takes the next message the mail server has received", "Email"),
         new("Show message", "Informs the user"),
         new("Instruction", "Any other step, described in your own words")
     ];
 
     /// <summary>The steps offered for a type of project: the ones of a phone only for a phone.</summary>
     public static IReadOnlyList<NodeInfo> NodesFor(ProjectType type) => Nodes.Where(n => n.Category != "Mobile" || type == ProjectType.Mobile).ToArray();
+
+    /// <summary>The group a control or a step belongs to, used to choose its icon; empty when the kind is unknown.</summary>
+    public static string CategoryOf(string kind)
+    {
+        foreach (var c in ScreenControls) if (c.Kind == kind) return c.Category;
+        foreach (var n in Nodes) if (n.Kind == kind) return n.Category;
+        return "";
+    }
 
     public static LanguageInfo Language(string id) => Languages.First(x => x.Id == id);
 

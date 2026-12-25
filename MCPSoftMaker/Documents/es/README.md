@@ -1,6 +1,6 @@
 # MCPSoftMaker
 
-[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | [Italiano](../it/README.md) | **Español** | [Português](../pt/README.md) | [中文](../zh/README.md) | [日本語](../ja/README.md) | [العربية](../ar/README.md) | [Русский](../ru/README.md)
+[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | [Italiano](../it/README.md) | **Español** | [Português](../pt/README.md) | [中文](../zh/README.md) | [日本語](../ja/README.md) | [العربية](../ar/README.md) | [Русский](../ru/README.md) | [हिन्दी](../hi/README.md)
 
 > La interfaz y los documentos en inglés son la referencia: las traducciones las escribió Claude y no las han revisado hablantes nativos.
 
@@ -12,8 +12,8 @@ MCPSoftMaker es un programa gráfico y un servidor MCP para Claude Code. Usted d
 | --- | --- |
 | [Guía de usuario](UserGuide.md) ([PDF](UserGuide.pdf)) | Cómo instalar y usar el programa, paso a paso |
 | [Guía de referencia](Guide.md) ([PDF](Guide.pdf)) | Cada página, opción, formato y límite |
-| [Ejemplos](../../Examples/README.md) | 51 proyectos para importar (en inglés) |
-| [Todos los idiomas](../README.md) | Los documentos en diez idiomas |
+| [Ejemplos](../../Examples/README.md) | 53 proyectos para importar (en inglés) |
+| [Todos los idiomas](../README.md) | Los documentos en once idiomas |
 
 ## Un recorrido en imágenes
 
@@ -58,8 +58,8 @@ MCPSoftMaker es un programa gráfico y un servidor MCP para Claude Code. Usted d
 - **RUN**: inicia y prueba el programa en cualquier momento, instala los paquetes de los proyectos Python y Node.js, y abre un programa web en el navegador. Tras un fallo, un clic prepara la petición para que Claude Code lo corrija.
 - **APPLICATIONS**: los programas finalizados, con su versión y sus notas, para iniciar, detener, actualizar o quitar.
 - **PROJECTS**: duplique, cambie el nombre, exporte, importe o quite los proyectos de la base de datos. Un proyecto exportado es un solo archivo `.softmaker`, con o sin su código fuente. Los secretos y los archivos ignorados por Git quedan fuera.
-- **Diez idiomas**: la interfaz empieza en inglés. La lista de arriba a la derecha la cambia a francés, alemán, italiano, español, portugués, chino, japonés, árabe o ruso, y cada página conserva la misma disposición.
-- **EXAMPLES**: 51 proyectos para todos los frameworks, en la carpeta [Examples](../../Examples/README.md).
+- **Once idiomas**: la interfaz empieza en inglés. La lista de arriba a la derecha la cambia a francés, alemán, italiano, español, portugués, chino, japonés, árabe, ruso o hindi, y cada página conserva la misma disposición.
+- **EXAMPLES**: 53 proyectos para todos los frameworks, en la carpeta [Examples](../../Examples/README.md).
 
 ### Aplicaciones de escritorio
 
@@ -102,7 +102,7 @@ El README de cada proyecto da los comandos para un teléfono. Android necesita e
 
 ### Plugs por campo y pantallas ya preparadas
 
-Las paletas de DESIGN y FUNCTIONS tienen plugs y pasos para ciencia, administración, finanzas, vídeo y audio, juegos y móvil. **ADD READY-MADE SCREENS** dibuja las pantallas, los enlaces y las funciones de todo un campo. Son un diseño: Claude Code escribe después su código.
+Las paletas de DESIGN y FUNCTIONS tienen plugs y pasos para ciencia, administración, finanzas, vídeo y audio, juegos, correo electrónico y móvil. **ADD READY-MADE SCREENS** dibuja las pantallas, los enlaces y las funciones de todo un campo. Son un diseño: Claude Code escribe después su código.
 
 ### Código C# añadido al proyecto
 
@@ -114,6 +114,7 @@ Este código no necesita ni MCPSoftMaker ni Windows. Un programa en otro lenguaj
 | `<Name>.Finance` | Las funciones de LM Market Pulse: precios, indicadores, previsiones, noticias, series económicas, dividendos y divisiones de acciones |
 | `<Name>.Agents` | Los agentes de IA, con sus límites (turnos, niveles, agentes, tokens, minutos) y aprobaciones |
 | `<Name>.Api` | Servidor REST para los modelos, las funciones financieras y los agentes |
+| `<Name>.Security` | La biblioteca de seguridad propia: cifrados, TCP y el ML-KEM poscuántico, sin ningún paquete |
 
 Un agente Claude usa la API de Claude, que se factura aparte de Claude Code:
 
@@ -122,6 +123,29 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 ```
 
 Su modelo predeterminado, Claude Opus 5.6, necesita una conservación de datos de 30 días. Si Claude rechaza una petición, puede responder un modelo de reserva.
+
+### Seguridad, cifrado y comunicación
+
+A un proyecto se le puede dar una biblioteca de seguridad propia, **sin paquete externo**, escrita para C# y para Rust. Se copia en el proyecto como `<Name>.Security` (un módulo Rust `security`), y las paletas DESIGN y FUNCTIONS obtienen pasos de seguridad (cifrar, descifrar, calcular una huella, firmar, verificar una firma, intercambiar una clave, derivar una clave de una contraseña, además del servidor TCP, conectar, enviar y recibir).
+
+| Parte | Contenido |
+| --- | --- |
+| Cifrados | AES-256-GCM y ChaCha20-Poly1305 (autenticados), contraseñas PBKDF2, SHA-2, HMAC; en C# también RSA-OAEP, ECDH y ECDSA |
+| Poscuántico | ML-KEM-768 (FIPS 203), escrito desde cero sobre un Keccak propio, con un sobre que lo une a un cifrado rápido. Las versiones C# y Rust coinciden byte a byte |
+| Comunicación | Un cliente y un servidor TCP sobre IPv4 e IPv6 a la vez, con un modo seguro opcional: TLS en C#, un canal cifrado con ML-KEM en Rust |
+
+Los cifrados comunes en C# usan la criptografía integrada en la plataforma, que está contrastada; el ML-KEM poscuántico y los hashes son propios, para que un programa no dependa de nada externo. La criptografía propia se ofrece para este producto; audítela antes de un uso de alto riesgo.
+
+Un proyecto C# también puede ser **ofuscado y protegido** al finalizar:
+
+- **Ofuscar** oculta las cadenas de texto en claro del programa. El trabajo se hace sobre una copia, así su propio código fuente nunca se modifica, y los lugares donde una cadena no puede convertirse en una llamada (constantes, atributos, etiquetas `case`, cadenas interpoladas, literales y en bruto) se dejan intactos.
+- **Anti-manipulación** construye una versión Release endurecida (sin símbolos, sin soporte de depurador), hace que el programa terminado se niegue a ejecutarse bajo un depurador, y lo sella con su propio hash para que un cambio posterior del archivo se note. Un programa administrado no puede guardar un secreto verdadero: esto detiene por tanto la manipulación ocasional y la depuración ordinaria, no a un ingeniero inverso paciente.
+
+Elija las opciones al crear un proyecto, o añádalas más tarde con la herramienta `add_security`.
+
+### Correo electrónico
+
+La paleta FUNCTIONS tiene un grupo **Email** para que un programa use el correo como cliente, como servidor o ambos: abrir un buzón y enviar con SMTP, recuperar y leer con IMAP o POP3, componer un mensaje con sus adjuntos, ejecutar un servidor que recibe por SMTP en IPv4 e IPv6, y procesar el correo entrante analizándolo y filtrándolo por reglas. Claude Code los escribe con la biblioteca de correo del proyecto, como MailKit para C#; el diseño solo registra la intención y los nombres, nunca una cuenta ni una contraseña.
 
 ## Inicio
 
@@ -200,7 +224,7 @@ Defina `MCPSOFTMAKER_DB` para usar otro archivo. Los programas C# y Rust finaliz
 - `src/MCPSoftMaker.Core`: metadatos, archivos de proyecto, paquetes, ejecución, aplicaciones, modelos, agentes, finanzas, Git, editores y Claude Code. `Portable` y `Templates` contienen el código que se copia en los proyectos.
 - `src/MCPSoftMaker`: interfaz Avalonia, y servidor MCP con `--mcp`.
 - `Examples`: una carpeta para cada ejemplo, copiada junto al programa.
-- `Documents`: los documentos en diez idiomas, una carpeta para cada traducción. `python build.py` escribe sus archivos PDF.
+- `Documents`: los documentos en once idiomas, una carpeta para cada traducción. `python build.py` escribe sus archivos PDF.
 - `tests/MCPSoftMaker.Tests`: núcleo, paquetes, interfaz (ratón simulado), servidor MCP, código generado y ejemplos. `Screenshots.cs` vuelve a dibujar las imágenes de las guías.
 
 ```

@@ -1,6 +1,6 @@
 # MCPSoftMaker
 
-[English](../../README.md) | **Français** | [Deutsch](../de/README.md) | [Italiano](../it/README.md) | [Español](../es/README.md) | [Português](../pt/README.md) | [中文](../zh/README.md) | [日本語](../ja/README.md) | [العربية](../ar/README.md) | [Русский](../ru/README.md)
+[English](../../README.md) | **Français** | [Deutsch](../de/README.md) | [Italiano](../it/README.md) | [Español](../es/README.md) | [Português](../pt/README.md) | [中文](../zh/README.md) | [日本語](../ja/README.md) | [العربية](../ar/README.md) | [Русский](../ru/README.md) | [हिन्दी](../hi/README.md)
 
 > L'interface et les documents anglais font référence : les traductions ont été écrites par Claude et n'ont pas été vérifiées par des personnes de langue maternelle.
 
@@ -12,8 +12,8 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 | --- | --- |
 | [Guide d'utilisation](UserGuide.md) ([PDF](UserGuide.pdf)) | Comment installer et utiliser le programme, pas à pas |
 | [Guide de référence](Guide.md) ([PDF](Guide.pdf)) | Chaque page, option, format et limite |
-| [Exemples](../../Examples/README.md) | 51 projets à importer (en anglais) |
-| [Toutes les langues](../README.md) | Les documents en dix langues |
+| [Exemples](../../Examples/README.md) | 53 projets à importer (en anglais) |
+| [Toutes les langues](../README.md) | Les documents en onze langues |
 
 ## Visite en images
 
@@ -58,8 +58,8 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 - **RUN** : démarre et teste le programme à tout moment, installe les paquets des projets Python et Node.js, et ouvre un programme web dans le navigateur. Après un échec, un clic prépare la demande de correction pour Claude Code.
 - **APPLICATIONS** : les programmes finalisés, avec leur version et leurs notes, à lancer, arrêter, mettre à jour ou retirer.
 - **PROJECTS** : dupliquez, renommez, exportez, importez ou retirez les projets de la base de données. Un projet exporté est un seul fichier `.softmaker`, avec ou sans son code source. Les secrets et les fichiers ignorés par Git n'y sont pas.
-- **Dix langues** : l'interface démarre en anglais. La liste en haut à droite la change en français, allemand, italien, espagnol, portugais, chinois, japonais, arabe ou russe, et chaque page garde la même disposition.
-- **EXAMPLES** : 51 projets pour tous les frameworks, dans le dossier [Examples](../../Examples/README.md).
+- **Onze langues** : l'interface démarre en anglais. La liste en haut à droite la change en français, allemand, italien, espagnol, portugais, chinois, japonais, arabe, russe ou hindi, et chaque page garde la même disposition.
+- **EXAMPLES** : 53 projets pour tous les frameworks, dans le dossier [Examples](../../Examples/README.md).
 
 ### Applications de bureau
 
@@ -102,7 +102,7 @@ Le README de chaque projet donne les commandes pour un téléphone. Android dema
 
 ### Plugs par domaine et écrans prêts à l'emploi
 
-Les palettes de DESIGN et FUNCTIONS ont des plugs et des étapes pour la science, l'administration, la finance, la vidéo et l'audio, les jeux et le mobile. **ADD READY-MADE SCREENS** dessine les écrans, liens et fonctions de tout un domaine. C'est un design : Claude Code écrit ensuite le code.
+Les palettes de DESIGN et FUNCTIONS ont des plugs et des étapes pour la science, l'administration, la finance, la vidéo et l'audio, les jeux, l'e-mail et le mobile. **ADD READY-MADE SCREENS** dessine les écrans, liens et fonctions de tout un domaine. C'est un design : Claude Code écrit ensuite le code.
 
 ### Code C# ajouté au projet
 
@@ -114,6 +114,7 @@ Ce code n'a besoin ni de MCPSoftMaker ni de Windows. Un programme dans un autre 
 | `<Name>.Finance` | Les fonctions de LM Market Pulse : prix, indicateurs, prévisions, actualités, séries économiques, dividendes et fractionnements d'actions |
 | `<Name>.Agents` | Les agents IA, avec leurs limites (tours, niveaux, agents, tokens, minutes) et leurs approbations |
 | `<Name>.Api` | Serveur REST pour les modèles, les fonctions financières et les agents |
+| `<Name>.Security` | La bibliothèque de sécurité maison : chiffrements, TCP et le ML-KEM post-quantique, sans aucun paquet |
 
 Un agent Claude utilise l'API Claude, facturée séparément de Claude Code :
 
@@ -122,6 +123,29 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 ```
 
 Son modèle par défaut, Claude Opus 5.6, demande une conservation des données de 30 jours. Si Claude refuse une demande, un modèle de secours peut répondre.
+
+### Sécurité, chiffrement et communication
+
+Un projet peut recevoir une bibliothèque de sécurité maison, **sans paquet externe**, écrite pour C# et pour Rust. Elle est copiée dans le projet sous le nom `<Name>.Security` (un module Rust `security`), et les palettes DESIGN et FUNCTIONS reçoivent des étapes de sécurité (chiffrer, déchiffrer, hacher, signer, vérifier une signature, échanger une clé, dériver une clé d'un mot de passe, ainsi que le serveur TCP, connecter, envoyer et recevoir).
+
+| Partie | Contenu |
+| --- | --- |
+| Chiffrements | AES-256-GCM et ChaCha20-Poly1305 (authentifiés), mots de passe PBKDF2, SHA-2, HMAC ; en C# aussi RSA-OAEP, ECDH et ECDSA |
+| Post-quantique | ML-KEM-768 (FIPS 203), écrit de zéro sur un Keccak maison, avec une enveloppe qui le combine à un chiffrement rapide. Les versions C# et Rust concordent octet pour octet |
+| Communication | Un client et un serveur TCP sur IPv4 et IPv6 à la fois, avec un mode sécurisé en option : TLS en C#, un canal chiffré par ML-KEM en Rust |
+
+Les chiffrements courants en C# utilisent la cryptographie intégrée à la plateforme, qui est éprouvée ; le ML-KEM post-quantique et les empreintes sont maison, pour qu'un programme ne dépende de rien d'extérieur. La cryptographie maison est fournie pour ce produit ; auditez-la avant un usage à fort enjeu.
+
+Un projet C# peut aussi être **obscurci et protégé** au moment de la finalisation :
+
+- **Obscurcir** masque les chaînes de texte en clair du programme. Le travail est fait sur une copie, donc votre propre source n'est jamais modifiée, et les endroits où une chaîne ne peut pas devenir un appel (constantes, attributs, étiquettes `case`, chaînes interpolées, verbatim et brutes) sont laissés tels quels.
+- **Anti-altération** construit une version Release durcie (sans symboles, sans prise en charge du débogueur), fait que le programme fini refuse de s'exécuter sous un débogueur, et le scelle avec sa propre empreinte afin qu'une modification ultérieure du fichier soit remarquée. Un programme managé ne peut pas garder un vrai secret : cela arrête donc l'altération occasionnelle et le débogage ordinaire, pas un rétro-ingénieur patient.
+
+Choisissez les options à la création d'un projet, ou ajoutez-les plus tard avec l'outil `add_security`.
+
+### E-mail
+
+La palette FUNCTIONS possède un groupe **Email** pour qu'un programme traite le courrier électronique comme client, comme serveur, ou les deux : ouvrir une boîte aux lettres et envoyer en SMTP, récupérer et lire en IMAP ou POP3, composer un message avec ses pièces jointes, faire tourner un serveur qui reçoit en SMTP sur IPv4 et IPv6, et traiter le courrier entrant en l'analysant et en le filtrant par des règles. Claude Code les écrit avec la bibliothèque de courrier du projet, comme MailKit pour C# ; le design n'enregistre que l'intention et les noms, jamais un compte ni un mot de passe.
 
 ## Démarrer
 
@@ -200,7 +224,7 @@ Définissez `MCPSOFTMAKER_DB` pour utiliser un autre fichier. Les programmes C# 
 - `src/MCPSoftMaker.Core` : métadonnées, fichiers des projets, paquets, exécution, applications, modèles, agents, finance, Git, éditeurs et Claude Code. `Portable` et `Templates` contiennent le code copié dans les projets.
 - `src/MCPSoftMaker` : interface Avalonia, et serveur MCP avec `--mcp`.
 - `Examples` : un dossier par exemple, copié à côté du programme.
-- `Documents` : les documents en dix langues, un dossier par traduction. `python build.py` écrit leurs fichiers PDF.
+- `Documents` : les documents en onze langues, un dossier par traduction. `python build.py` écrit leurs fichiers PDF.
 - `tests/MCPSoftMaker.Tests` : noyau, paquets, interface (souris simulée), serveur MCP, code généré et exemples. `Screenshots.cs` redessine les images des guides.
 
 ```

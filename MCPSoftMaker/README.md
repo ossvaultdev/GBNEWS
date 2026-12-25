@@ -1,6 +1,6 @@
 # MCPSoftMaker
 
-**English** | [Français](Documents/fr/README.md) | [Deutsch](Documents/de/README.md) | [Italiano](Documents/it/README.md) | [Español](Documents/es/README.md) | [Português](Documents/pt/README.md) | [中文](Documents/zh/README.md) | [日本語](Documents/ja/README.md) | [العربية](Documents/ar/README.md) | [Русский](Documents/ru/README.md)
+**English** | [Français](Documents/fr/README.md) | [Deutsch](Documents/de/README.md) | [Italiano](Documents/it/README.md) | [Español](Documents/es/README.md) | [Português](Documents/pt/README.md) | [中文](Documents/zh/README.md) | [日本語](Documents/ja/README.md) | [العربية](Documents/ar/README.md) | [Русский](Documents/ru/README.md) | [हिन्दी](Documents/hi/README.md)
 
 MCPSoftMaker is a graphical program and an MCP server for Claude Code. You draw a
 program with a visual screen, and Claude Code writes its source code in a real
@@ -12,8 +12,8 @@ project on your disk. It works on Windows, Linux and macOS.
 | --- | --- |
 | [User guide](Documents/UserGuide.md) ([PDF](Documents/UserGuide.pdf)) | How to install and use the program, step by step |
 | [Reference guide](Documents/Guide.md) ([PDF](Documents/MCPSoftMaker_Guide_EN.pdf)) | Every page, option, format and limit |
-| [Examples](Examples/README.md) | 51 projects to import |
-| [All the languages](Documents/README.md) | The documents in ten languages |
+| [Examples](Examples/README.md) | 53 projects to import |
+| [All the languages](Documents/README.md) | The documents in eleven languages |
 
 ## A tour in images
 
@@ -75,9 +75,9 @@ are designs to change and to have written.
 - **PROJECTS**: duplicate, rename, export, import or remove the projects of the database.
   An exported project is one `.softmaker` file, with or without its source code. Secrets
   and files ignored by Git stay out of it.
-- **Ten languages**: the interface starts in English. The list at the top right changes it to French, German,
-  Italian, Spanish, Portuguese, Chinese, Japanese, Arabic or Russian, and every page keeps the same layout.
-- **EXAMPLES**: 51 projects for every framework, in the [Examples](Examples/README.md) folder.
+- **Eleven languages**: the interface starts in English. The list at the top right changes it to French, German,
+  Italian, Spanish, Portuguese, Chinese, Japanese, Arabic, Russian or Hindi, and every page keeps the same layout.
+- **EXAMPLES**: 53 projects for every framework, in the [Examples](Examples/README.md) folder.
 
 ### Desktop applications
 
@@ -125,7 +125,7 @@ SDK and Java; an iPhone needs a Mac with Xcode.
 ### Plugs by field and ready-made screens
 
 The palettes of DESIGN and FUNCTIONS have plugs and steps for science,
-administration, finance, video and audio, games and mobile. **ADD READY-MADE
+administration, finance, video and audio, games, email and mobile. **ADD READY-MADE
 SCREENS** draws the screens, links and functions of a whole field. They are a design:
 Claude Code then writes their code.
 
@@ -140,6 +140,7 @@ it through the REST server.
 | `<Name>.Finance` | The functions of LM Market Pulse: prices, indicators, forecasts, news, economic series, dividends and splits |
 | `<Name>.Agents` | The AI agents, with their limits (turns, levels, agents, tokens, minutes) and approvals |
 | `<Name>.Api` | REST server for the models, the financial functions and the agents |
+| `<Name>.Security` | The homemade security library: ciphers, TCP, and the post-quantum ML-KEM, with no package |
 
 A Claude agent uses the Claude API, which is billed separately from Claude Code:
 
@@ -149,6 +150,45 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 Its default model, Claude Opus 5.6, needs 30-day data retention. If Claude declines a
 request, a fallback model may answer.
+
+### Security, encryption and communication
+
+A project can be given a homemade security library, with **no outside package**, written
+for C# and for Rust. It is copied into the project as `<Name>.Security` (a Rust module
+`security`), and the DESIGN and FUNCTIONS palettes gain security steps (encrypt, decrypt,
+hash, sign, check a signature, exchange a key, key from a password, and the TCP server,
+connect, send and receive).
+
+| Part | Content |
+| --- | --- |
+| Ciphers | AES-256-GCM and ChaCha20-Poly1305 (authenticated), PBKDF2 passwords, SHA-2, HMAC; in C# also RSA-OAEP, ECDH and ECDSA |
+| Post-quantum | ML-KEM-768 (FIPS 203), written from scratch on a homemade Keccak, with an envelope that joins it to a fast cipher. The C# and Rust builds agree byte for byte |
+| Communication | A TCP client and server over IPv4 and IPv6 at once, with an optional secure mode: TLS in C#, an ML-KEM-keyed channel in Rust |
+
+The common ciphers in C# use the cryptography built into the platform, which is vetted; the
+post-quantum ML-KEM and the hashes are homemade so a program depends on nothing outside. The
+homemade cryptography is provided for this product; audit it before a high-stakes use.
+
+A C# project can also be **obfuscated and protected** when it is finalized:
+
+- **Obfuscate** hides the plain text strings of the program. The work is done on a copy, so
+  your own source is never changed, and places where a string cannot become a call (constants,
+  attributes, `case` labels, interpolated, verbatim and raw strings) are left alone.
+- **Anti-tamper** builds a hardened Release (no symbols, no debugger support), makes the
+  finished program refuse to run under a debugger, and seals it with its own hash so a later
+  change to the file is noticed. A managed program cannot keep a true secret, so these stop
+  casual tampering and ordinary debugging, not a patient reverse-engineer.
+
+Choose the options when you create a project, or add them later with the `add_security` tool.
+
+### Email
+
+The FUNCTIONS palette has an **Email** group so a program can work with email as a client,
+as a server, or both: open a mailbox and deliver with SMTP, fetch and read with IMAP or
+POP3, compose a message with its attachments, run a server that receives over SMTP on IPv4
+and IPv6, and process the incoming mail by parsing it and filtering it by rules. Claude Code
+writes these with the mail library of the project, such as MailKit for C#; the design only
+records the intent and the names, never an account or a password.
 
 ## Start
 
@@ -247,7 +287,7 @@ data source: neither is encrypted. The design is also written to
   editors and Claude Code. `Portable` and `Templates` hold the code copied into projects.
 - `src/MCPSoftMaker`: Avalonia interface, and MCP server with `--mcp`.
 - `Examples`: one folder for each example, copied beside the program.
-- `Documents`: the documents in ten languages, one folder for each translation.
+- `Documents`: the documents in eleven languages, one folder for each translation.
   `python build.py` writes their PDF files.
 - `tests/MCPSoftMaker.Tests`: core, packages, interface (simulated mouse), MCP server,
   generated code and examples. `Screenshots.cs` draws the images of the guides again.

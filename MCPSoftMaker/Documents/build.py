@@ -18,8 +18,8 @@ from pypdf import PdfReader
 
 HERE = Path(__file__).parent
 CONTENTS = {"en": "Contents", "fr": "Sommaire", "de": "Inhalt", "it": "Indice", "es": "Índice", "pt": "Índice", "zh": "目录", "ja": "目次",
-            "ar": "المحتويات", "ru": "Содержание"}
-FONTS = {"zh": '"Microsoft YaHei", "Noto Sans CJK SC"', "ja": '"Yu Gothic", "Noto Sans CJK JP"', "ar": '"Segoe UI", Tahoma, "Noto Sans Arabic"'}
+            "ar": "المحتويات", "ru": "Содержание", "hi": "विषय-सूची"}
+FONTS = {"zh": '"Microsoft YaHei", "Noto Sans CJK SC"', "ja": '"Yu Gothic", "Noto Sans CJK JP"', "ar": '"Segoe UI", Tahoma, "Noto Sans Arabic"', "hi": '"Nirmala UI", "Noto Sans Devanagari"'}
 STYLE = """
 @page { size: A4; margin: 20mm 20mm 18mm; @bottom-left { content: "%(title)s"; font: 8pt %(font)s; color: #5B5F5D }
         @bottom-right { content: counter(page); font: 8pt %(font)s; color: #5B5F5D } }

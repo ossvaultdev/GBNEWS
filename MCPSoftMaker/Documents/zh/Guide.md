@@ -1,6 +1,6 @@
 # MCPSoftMaker：参考指南
 
-[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | **中文** | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | **中文** | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md) | [हिन्दी](../hi/Guide.md)
 
 > 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
 
@@ -70,7 +70,7 @@ MCPSoftMaker 是二合一的程序：
 
 ### 界面语言
 
-界面默认为英文。右上角的列表可立即将其切换为法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语或俄语。选择会保留到下次使用。
+界面默认为英文。右上角的列表可立即将其切换为法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语、俄语或印地语。选择会保留到下次使用。
 
 译文占用其英文文本的位置，较长时字号略小：每个页面在所有语言中布局相同。
 
@@ -93,6 +93,7 @@ MCPSoftMaker 是二合一的程序：
 | Screen system<br>屏幕系统 | 桌面应用可用独立窗口、MDI 或工作区；手机可用层叠屏幕或底部选项卡 |
 | Main data storage<br>主要数据存储 | SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV 或 XML |
 | Optional components<br>可选组件 | Claude Code 编写程序时添加的库。“Free only”会隐藏付费组件 |
+| Security<br>安全 | 自制的安全库，对 C# 还包括字符串的混淆和防篡改保护 |
 | Editor<br>编辑器 | 在电脑上找到的 Visual Studio Code、Cursor、Visual Studio 或 Rider。前两者会安装该语言的扩展 |
 
 ### 会写出什么
@@ -117,8 +118,9 @@ MCPSoftMaker 是二合一的程序：
 | `<Name>.Finance` | 价格、指标、预测、新闻、经济数据序列、股息和拆股 |
 | `<Name>.Agents`, `<Name>.AgentApp` | AI 代理，以及在终端中运行它们的程序 |
 | `<Name>.Api` | 供其他三者使用的 REST 服务器 |
+| `<Name>.Security` | 自制的安全库：各种密码、TCP 以及后量子 ML-KEM，不依赖任何包 |
 
-C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 REST 服务器使用它们。
+C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 REST 服务器使用它们。安全库也为 Rust 编写，作为项目中的 `security` 模块。
 
 ## 4. DESIGN
 
@@ -127,6 +129,8 @@ C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 R
 *DESIGN：移动应用，带有手机插件。*
 
 **插件**是屏幕的控件，或 Web API 的请求。
+
+在调色板中，每个插件、步骤和种类都带有一个小图标来提示其作用；当图标会挤占标签时则不显示。
 
 | 操作 | 方法 |
 | --- | --- |
@@ -346,7 +350,7 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 
 *EXAMPLES.*
 
-51 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、Web API 和网站。18 个是带测试的完整程序；33 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
+53 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、安全、Web API 和网站。18 个是带测试的完整程序；35 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
 
 示例是一个文件夹，其内容与导出的项目相同。要添加您自己的示例：
 
@@ -452,10 +456,28 @@ SYNCHRONIZE 会记录更改，获取 GitHub 上的更改，然后发送您的更
 | DataSource, AiModel | 数据、模型和代理 |
 | ClaudeRequest | 请求及其结果 |
 
-- 数据库中的任何内容都未加密：切勿在设计或请求中写入密码。
+- 数据库中没有任何内容被加密：绝不要在设计或请求中写入口令。要保护完成的程序的数据，请为项目加入安全库并自行加密数据。
 - 程序启动时不使用 shell，因此名称绝不会被当作命令读取。
 - 旧版本的数据库会在首次启动时更新。
 - MCPSoftMaker 不会自行发送任何内容。只有在您要求时，Claude Code、GitHub、软件包管理器和金融服务才会使用互联网。
+
+### 安全、加密与通信
+
+可以为项目加入一个自制的安全库，**不依赖外部包**，为 C# 和 Rust 编写。它会以 `<Name>.Security` 复制到项目中（Rust 中为 `security` 模块），并且 DESIGN 和 FUNCTIONS 调色板会获得安全步骤（加密、解密、哈希、签名、验证签名、交换密钥、由密码派生密钥，以及 TCP 服务器、连接、发送和接收）。
+
+| 部分 | 内容 |
+| --- | --- |
+| 密码 | AES-256-GCM 和 ChaCha20-Poly1305（带认证）、PBKDF2 口令、SHA-2、HMAC；在 C# 中还有 RSA-OAEP、ECDH 和 ECDSA |
+| 后量子 | ML-KEM-768（FIPS 203），在自制的 Keccak 上从零编写，并用一个信封将它与快速密码结合。C# 和 Rust 的构建逐字节一致 |
+| 通信 | 同时在 IPv4 和 IPv6 上的 TCP 客户端与服务器，带可选的安全模式：C# 中用 TLS，Rust 中用以 ML-KEM 为密钥的通道 |
+
+C# 中常见的密码使用平台内置的、经过验证的密码学；后量子 ML-KEM 和哈希是自制的，使程序不依赖任何外部之物。自制的密码学是为本产品提供的；在高风险使用之前请先审计它。
+
+C# 项目在最终化时还可以被**混淆和保护**。混淆会隐藏程序的明文字符串，在一份副本上进行，使你自己的源代码绝不会被改动。防篡改会构建一个无符号的加固 Release 版本，使程序拒绝在调试器下运行，并用它自己的哈希封印它。托管程序无法保守真正的秘密：因此这些只能阻止随意的篡改和普通的调试，而不能阻止有耐心的逆向工程师。
+
+### 电子邮件
+
+FUNCTIONS 工具板有一个 **Email** 组，让程序能够以客户端、服务器或两者的方式处理电子邮件。客户端打开邮箱并通过 SMTP 发送，通过 IMAP 或 POP3 读取，编写带附件的邮件并将其投递。服务器在 IPv4 和 IPv6 上通过 SMTP 侦听消息，并逐条接收。在处理方面，收到的消息会被解析为各个部分，收到的邮件会按发件人、主题或内容的规则进行过滤。Claude Code 会用项目的邮件库来编写它们，例如用于 C# 的 MailKit；在程序运行之前不会发送任何内容，设计只记录意图和名称，绝不记录账户或密码。
 
 ## 20. 源代码结构
 
@@ -466,7 +488,7 @@ SYNCHRONIZE 会记录更改，获取 GitHub 上的更改，然后发送您的更
 | `src/MCPSoftMaker/Languages` | 界面的译文：每种语言一个文件，以英文文本为键 |
 | `Examples` | 示例 |
 | `tests/MCPSoftMaker.Tests` | 测试 |
-| `Documents` | 十种语言的文档、其图片，以及生成 PDF 文件的 `build.py` |
+| `Documents` | 十一种语言的文档、其图片，以及生成 PDF 文件的 `build.py` |
 
 ```
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
@@ -481,7 +503,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - 插件和现成屏幕只是设计：其代码由 Claude Code 编写。
 - GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
-- 18 个完整示例已构建，测试通过。33 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
+- 18 个完整示例已构建，测试通过。35 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
 - RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令与其 README 中的相同，但尚未从 RUN 中试过。
 - Kivy 窗口和 Android Java 项目尚未运行过。尚未在手机上安装过任何应用。用于电脑的 .NET MAUI 已在 Windows 上启动，未在 Mac 上测试。
 - Dockerfile 和 GitHub Actions 工作流尚未运行过。
@@ -620,6 +642,25 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Mobile | Send notification | 手机上的消息，立即或稍后 |
 | Mobile | Vibrate | 手中的短促信号 |
 | Mobile | Share | 把文本或文件交给其他应用 |
+| Security | Encrypt data | 用经典或后量子密码加密文本或字节 |
+| Security | Decrypt data | 读回已加密的数据 |
+| Security | Hash data | 用 SHA-2 计算数据的指纹 |
+| Security | Sign data | 用私钥签名数据 |
+| Security | Check signature | 用公钥验证签名 |
+| Security | Exchange key | 与对方协商一个共享密钥 |
+| Security | Key from password | 用 PBKDF2 由口令派生密钥 |
+| Security | Start TCP server | 在 IPv4 和 IPv6 上监听连接，带可选的安全模式 |
+| Security | Connect over TCP | 打开到服务器的连接，带可选的安全模式 |
+| Security | Send over TCP | 在连接上发送一条消息 |
+| Security | Receive over TCP | 从连接读取下一条消息 |
+| Email | Open mailbox | 作为客户端通过 SMTP、IMAP 或 POP3 连接到邮箱 |
+| Email | Fetch email | 带过滤条件地从邮箱读取消息 |
+| Email | Compose email | 构建带正文和附件的邮件 |
+| Email | Deliver email | 通过连接发送已编写的邮件 |
+| Email | Parse email | 将收到的邮件解析为各个部分 |
+| Email | Filter email | 按规则对收到的邮件进行分类 |
+| Email | Start email server | 在 IPv4 和 IPv6 上通过 SMTP 接收消息 |
+| Email | Receive email | 取服务器收到的下一条消息 |
 | General | Show message | 通知用户 |
 | General | Instruction | 任何其他步骤，用您自己的话描述 |
 

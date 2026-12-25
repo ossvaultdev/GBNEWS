@@ -22,7 +22,11 @@ public sealed partial class TreeItem(string title, object? entity, string key) :
 }
 
 /// <summary>Something that can be dragged from the palette onto the drawing area.</summary>
-public sealed record PaletteItem(string Title, string Subtitle, string Kind, string Target = "");
+public sealed record PaletteItem(string Title, string Subtitle, string Kind, string Target = "")
+{
+    /// <summary>A small glyph that describes the kind, or null to show the label alone.</summary>
+    public Avalonia.Media.StreamGeometry? Icon => Iconography.For(Kind);
+}
 
 public sealed record PlugEntry(ScreenControl Control, string Text);
 

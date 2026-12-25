@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "name": "SecureLink",
+  "category": "Security",
+  "description": "A messenger that talks over TCP through a channel keyed by post-quantum ML-KEM, in Rust, with the homemade security library.",
+  "guide": "The Security library is already turned on for Rust. One side starts the server, the other connects; both agree on a key with ML-KEM, then every message is encrypted with ChaCha20-Poly1305. It works over IPv4 and IPv6.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "rust",
+  "framework": "egui",
+  "security": "library",
+  "screens": [
+    {
+      "name": "Chat",
+      "kind": "Window",
+      "notes": "Start a server or connect to one, then send and receive encrypted messages.",
+      "width": 960,
+      "height": 480,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "HostBox", "text": "Host and port", "x": 24, "y": 24, "width": 280, "height": 32},
+        {"kind": "Button", "name": "ListenButton", "text": "Start server", "x": 320, "y": 24, "width": 130, "height": 32},
+        {"kind": "Button", "name": "ConnectButton", "text": "Connect", "x": 466, "y": 24, "width": 130, "height": 32},
+        {"kind": "Button", "name": "ReceiveButton", "text": "Receive", "x": 612, "y": 24, "width": 130, "height": 32},
+        {"kind": "TextViewer", "name": "MessagesViewer", "text": "Messages", "x": 24, "y": 72, "width": 912, "height": 320},
+        {"kind": "TextBox", "name": "MessageBox", "text": "Your message", "x": 24, "y": 408, "width": 760, "height": 32},
+        {"kind": "Button", "name": "SendButton", "text": "Send", "x": 800, "y": 408, "width": 136, "height": 32}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "Listen",
+      "notes": "Listen for a connection, then agree on a key with ML-KEM.",
+      "steps": [
+        {"kind": "Event", "target": "control:Chat.ListenButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Start TCP server", "target": "", "detail": "IPv4 and IPv6, secure mode", "x": 240, "y": 40},
+        {"kind": "Exchange key", "target": "", "detail": "ML-KEM with the client", "x": 440, "y": 40},
+        {"kind": "Set value", "target": "control:Chat.MessagesViewer", "detail": "Waiting for a message", "x": 640, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    },
+    {
+      "name": "Join",
+      "notes": "Connect to a server, then agree on a key with ML-KEM.",
+      "steps": [
+        {"kind": "Event", "target": "control:Chat.ConnectButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:Chat.HostBox", "detail": "Host and port", "x": 240, "y": 40},
+        {"kind": "Connect over TCP", "target": "", "detail": "Secure mode", "x": 440, "y": 40},
+        {"kind": "Exchange key", "target": "", "detail": "ML-KEM with the server", "x": 640, "y": 40},
+        {"kind": "Set value", "target": "control:Chat.MessagesViewer", "detail": "Connected", "x": 840, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    },
+    {
+      "name": "SendMessage",
+      "notes": "Encrypt the message, then send it on the open connection.",
+      "steps": [
+        {"kind": "Event", "target": "control:Chat.SendButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:Chat.MessageBox", "detail": "The message", "x": 240, "y": 40},
+        {"kind": "Encrypt data", "target": "", "detail": "ChaCha20-Poly1305 with the shared key", "x": 440, "y": 40},
+        {"kind": "Send over TCP", "target": "", "detail": "On the open connection", "x": 640, "y": 40},
+        {"kind": "Set value", "target": "control:Chat.MessagesViewer", "detail": "Sent", "x": 840, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+    },
+    {
+      "name": "ReceiveMessage",
+      "notes": "Read the next message, then decrypt it.",
+      "steps": [
+        {"kind": "Event", "target": "control:Chat.ReceiveButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Receive over TCP", "target": "", "detail": "The next whole message", "x": 240, "y": 40},
+        {"kind": "Decrypt data", "target": "", "detail": "With the shared key", "x": 440, "y": 40},
+        {"kind": "Set value", "target": "control:Chat.MessagesViewer", "detail": "The message", "x": 640, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ]
+}

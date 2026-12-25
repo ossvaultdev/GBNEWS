@@ -146,7 +146,7 @@ public sealed class AppService(DesignService design)
             var rust = project.Language == "rust";
             var program = (rust ? RustScaffolder.Package(project.ForCode()) : project.Code) + (OperatingSystem.IsWindows() ? ".exe" : "");
             if (rust) await BuildRustAsync(project, program, next, output, token);
-            else await RunService.CheckedAsync(project, new RunCommand("dotnet", "publish", $"src/{project.Code}", "-c", "Release", "-o", next), output, token);
+            else await PublishDotnetAsync(project, next, output, token);
             if (!File.Exists(Path.Combine(next, program))) throw new InvalidOperationException($"The build did not write {program}.");
             var files = Files(next);
 
@@ -186,6 +186,73 @@ public sealed class AppService(DesignService design)
         }
 
         static string[] Files(string root) => Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(root, f)).ToArray();
+    }
+
+    /// <summary>
+    /// Publishes a C# program in Release. When the project asks for obfuscation or anti-tamper, the work is done on
+    /// a copy, so the source of the user is never changed: its strings are hidden in the copy, the program is built,
+    /// and (for anti-tamper) sealed with its own hash and built again so the hash takes hold.
+    /// </summary>
+    private static async Task PublishDotnetAsync(SoftProject project, string next, Action<string> output, CancellationToken token)
+    {
+        if (project.Language != "csharp" || !(project.Obfuscate || project.AntiTamper))
+        {
+            await RunService.CheckedAsync(project, new RunCommand("dotnet", "publish", $"src/{project.Code}", "-c", "Release", "-o", next), output, token);
+            return;
+        }
+
+        var copyRoot = next + ".src";
+        Folders.Delete(copyRoot);
+        try
+        {
+            output("> preparing a hardened copy of the project");
+            CopyProject(project.Folder, copyRoot);
+            var build = project.ForCode();
+            build.Folder = copyRoot;
+            SecurityService.PrepareProject(build);
+            if (project.Obfuscate)
+            {
+                var hidden = SecurityService.ObfuscateSources(build);
+                output($"> hid {hidden} string(s) in the copy");
+            }
+
+            await RunService.CheckedAsync(build, new RunCommand("dotnet", "publish", $"src/{build.Code}", "-c", "Release", "-o", next), output, token);
+            if (project.AntiTamper && SecurityService.Seal(build, Path.Combine(next, project.Code + ".dll")))
+            {
+                output("> sealing the program against tampering");
+                Folders.Delete(next);
+                await RunService.CheckedAsync(build, new RunCommand("dotnet", "publish", $"src/{build.Code}", "-c", "Release", "-o", next), output, token);
+            }
+        }
+        finally
+        {
+            Folders.Delete(copyRoot);
+        }
+    }
+
+    private static readonly string[] SkippedFolders = ["bin", "obj", ".git", ".vs", "target", ".venv", "node_modules"];
+
+    /// <summary>Copies a project folder for a hardened build, leaving out the build outputs and the version control.</summary>
+    private static void CopyProject(string from, string to)
+    {
+        foreach (var directory in Directory.EnumerateDirectories(from, "*", SearchOption.AllDirectories))
+        {
+            var relative = Path.GetRelativePath(from, directory);
+            if (IsSkipped(relative)) continue;
+            Directory.CreateDirectory(Path.Combine(to, relative));
+        }
+        Directory.CreateDirectory(to);
+        foreach (var file in Directory.EnumerateFiles(from, "*", SearchOption.AllDirectories))
+        {
+            var relative = Path.GetRelativePath(from, file);
+            if (IsSkipped(relative)) continue;
+            var target = Path.Combine(to, relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            File.Copy(file, target, overwrite: true);
+        }
+
+        static bool IsSkipped(string relative) =>
+            relative.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Any(part => SkippedFolders.Contains(part));
     }
 
     private static async Task BuildRustAsync(SoftProject project, string program, string folder, Action<string> output, CancellationToken token)

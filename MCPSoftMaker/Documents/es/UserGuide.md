@@ -1,6 +1,6 @@
 # MCPSoftMaker: guía de usuario
 
-[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | **Español** | [Português](../pt/UserGuide.md) | [中文](../zh/UserGuide.md) | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md)
+[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | **Español** | [Português](../pt/UserGuide.md) | [中文](../zh/UserGuide.md) | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md) | [हिन्दी](../hi/UserGuide.md)
 
 > La interfaz y los documentos en inglés son la referencia: las traducciones las escribió Claude y no las han revisado hablantes nativos.
 
@@ -87,7 +87,7 @@ Para probarlo sin instalarlo: `dotnet run --project MCPSoftMaker/src/MCPSoftMake
 
 ### 2.4 Elegir su idioma
 
-Abra la lista de arriba a la derecha de la ventana: inglés, francés, alemán, italiano, español, portugués, chino, japonés, árabe o ruso. Toda la interfaz cambia al instante, y su elección se conserva para la próxima vez.
+Abra la lista de arriba a la derecha de la ventana: inglés, francés, alemán, italiano, español, portugués, chino, japonés, árabe, ruso o hindi. Toda la interfaz cambia al instante, y su elección se conserva para la próxima vez.
 
 Lo que usted escribe, los ejemplos y los diseños quedan como están. Los documentos dan las palabras de la interfaz en inglés, como en sus imágenes; el apéndice E de cada [guía de referencia](Guide.md) traducida las da en su idioma.
 
@@ -127,7 +127,7 @@ Sus proyectos se conservan. La base de datos de una versión anterior se actuali
 5. La primera compilación tarda un poco más. Cuando el servidor está listo, aparece **OPEN IN BROWSER**: haga clic en él.
 6. Haga clic en **STOP** cuando haya terminado.
 
-Hay 51 ejemplos:
+Hay 53 ejemplos:
 
 - **WORKING PROGRAM** (18): el código y sus pruebas están incluidos. No necesitan cuenta de Claude.
 - **DESIGN** (33): las pantallas, los enlaces, las funciones y los datos están dibujados, y el proyecto empieza con una primera pantalla vacía. Cambie el diseño como quiera y deje que Claude Code escriba el programa (capítulo 6).
@@ -190,6 +190,8 @@ El proyecto es un pequeño programa que ya arranca. Puede comprobarlo enseguida:
 | Financial functions and screens<br>Funciones y pantallas financieras | Necesita precios, previsiones o noticias financieras |
 | Ready-made screens<br>Pantallas ya preparadas | Un campo le conviene: ciencia, administración, finanzas, vídeo y audio, juegos |
 | AI agents, Claude Code tools<br>Agentes de IA, herramientas de Claude Code | Ya sabe cuáles quiere. Ambos se pueden añadir más tarde |
+| Security library<br>Biblioteca de seguridad | Su programa debe cifrar datos, comunicarse por TCP, o usar criptografía poscuántica, sin paquete externo |
+| Obfuscate, Anti-tamper (C#)<br>Ofuscar, Anti-manipulación (C#) | El programa C# terminado debe ocultar sus cadenas y negarse a ejecutarse bajo un depurador |
 
 ## 5. Dibujar el programa
 
@@ -297,6 +299,8 @@ Cuando el programa está listo:
 1. Escriba una versión (**version**), como `1.0`, y qué hay de nuevo en ella.
 2. Haga clic en **FINALIZE**. Primero se ejecutan las pruebas: si una falla, no se finaliza nada.
 3. El programa aparece en **APPLICATIONS** (capítulo 9).
+
+Si pidió la ofuscación o la anti-manipulación, un programa C# se endurece aquí: sus cadenas se ocultan sobre una copia, así su propio código fuente nunca se modifica, y el programa terminado se niega a ejecutarse bajo un depurador y se sella con su propio hash.
 
 Una aplicación para teléfono no se puede finalizar, porque funciona en un teléfono. La PWA y la versión de ordenador de una aplicación móvil Avalonia sí.
 

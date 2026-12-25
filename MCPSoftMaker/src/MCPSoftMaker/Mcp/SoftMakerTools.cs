@@ -74,7 +74,8 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
         string.Concat(Enum.GetValues<ProjectType>().Select(t =>
             $"\n\n{t} screens: {string.Join(", ", Catalog.ScreenKinds(t))}\n{t} controls: {string.Join(", ", Catalog.ControlsFor(t).Select(c => c.Kind))}")) +
         "\n\nFunction steps: " + string.Join(", ", Catalog.Nodes.Select(n => n.Kind)) +
-        "\n\nReady-made screens: " + string.Join(", ", DomainService.Domains.Select(d => d.Name));
+        "\n\nReady-made screens: " + string.Join(", ", DomainService.Domains.Select(d => d.Name)) +
+        "\n\nSecurity (C#): library, obfuscate, antitamper";
 
     [McpServerTool(Name = "get_design", ReadOnly = true), Description("Returns the complete design of a project: screens, controls, links, data and functions.")]
     public string GetDesign([Description("Project name")] string project) => Run(() => DesignDocument.Build(design, Project(project)));
@@ -91,6 +92,7 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
         [Description("True to add a C# REST API server beside the program")] bool apiServer = false,
         [Description("True to add the financial functions and their screens")] bool financial = false,
         [Description("Optional ready-made screens: Science, Administration, Video and audio editing, Video game")] string[]? readyScreens = null,
+        [Description("Optional security, comma-separated (C#): library (ciphers, TCP, post-quantum ML-KEM), obfuscate (hide strings), antitamper (no debugger, checks its own file)")] string security = "",
         CancellationToken cancellationToken = default) =>
         RunAsync(async () =>
         {
@@ -107,9 +109,40 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
             {
                 Name = name, ParentFolder = parentFolder, Description = description, RemoteUrl = remoteUrl,
                 Language = info.Language, Framework = info.Id, Type = info.Type, Navigation = mode, Storage = storage,
-                ApiServer = apiServer, Finance = financial, Domains = readyScreens ?? [], InstallExtensions = false
+                ApiServer = apiServer, Finance = financial, Domains = readyScreens ?? [], InstallExtensions = false,
+                Security = CheckSecurity(security, info.Language)
             }, token: cancellationToken);
             return Created(created);
+        });
+
+    private static readonly string[] SecurityOptions = ["library", "obfuscate", "antitamper"];
+
+    private static string CheckSecurity(string security, string language)
+    {
+        var chosen = security.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Select(s => s.ToLowerInvariant()).ToArray();
+        if (chosen.FirstOrDefault(s => !SecurityOptions.Contains(s)) is { } unknown)
+            throw new InvalidOperationException($"Security options: {string.Join(", ", SecurityOptions)}. Unknown: {unknown}.");
+        if (chosen.Length > 0 && language != "csharp" && language != "rust")
+            throw new InvalidOperationException("The security library is written for C# and Rust projects.");
+        if (language == "rust" && chosen.Any(s => s != "library"))
+            throw new InvalidOperationException("For Rust, only the security library is available; obfuscate and antitamper are for C#.");
+        return string.Join(',', chosen);
+    }
+
+    [McpServerTool(Name = "add_security"), Description("Adds the homemade security to an existing C# project: library (ciphers, TCP over IPv4 and IPv6 with optional TLS, post-quantum ML-KEM), obfuscate (hide the plain text strings when the program is finalized), antitamper (the finished program refuses a debugger and checks its own file). Pass the wanted options comma-separated.")]
+    public string AddSecurity(string project, [Description("Comma-separated: library, obfuscate, antitamper")] string options) =>
+        Run(() =>
+        {
+            var owner = Project(project);
+            var wanted = CheckSecurity(options, owner.Language);
+            if (wanted.Length == 0) throw new InvalidOperationException($"Choose at least one of: {string.Join(", ", SecurityOptions)}.");
+            var set = owner.Security.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)
+                .Concat(wanted.Split(',')).Distinct().ToArray();
+            owner.Security = string.Join(',', set);
+            store.Update(owner);
+            SecurityService.PrepareProject(owner);
+            return $"Security on {owner.Name}: {owner.Security}. The library is in src/{owner.Code}.Security. " +
+                   "Call Protection.Guard() at the start of the program; obfuscation and the tamper seal are applied when you finalize.";
         });
 
     private static string Created(CreatedProject created) =>

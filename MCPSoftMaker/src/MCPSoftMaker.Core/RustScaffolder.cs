@@ -1,8 +1,23 @@
+using System.Reflection;
+
 namespace MCPSoftMaker.Core;
 
 /// <summary>Writes the first files of a Rust project: a library that holds the program, tested apart, and a short main.rs.</summary>
 internal static class RustScaffolder
 {
+    /// <summary>Copies the homemade security module into a Rust project and declares it in the library.</summary>
+    internal static void WriteSecurity(SoftProject project)
+    {
+        using var reader = new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("security.rs")!);
+        ModelProject.Write(project, "src/security.rs", reader.ReadToEnd());
+        var libPath = Path.Combine(project.Folder, "src", "lib.rs");
+        var text = File.Exists(libPath) ? File.ReadAllText(libPath).ReplaceLineEndings("\n") : "";
+        if (!text.Contains("pub mod security;", StringComparison.Ordinal))
+        {
+            ModelProject.Write(project, "src/lib.rs", "pub mod security;\n" + text);
+        }
+    }
+
     /// <summary>Where a web program listens, unless this variable says otherwise.</summary>
     internal const string AddressVariable = "APP_ADDRESS";
 

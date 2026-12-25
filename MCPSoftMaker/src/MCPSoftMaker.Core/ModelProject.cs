@@ -309,6 +309,45 @@ public static class ModelProject
         if (project.Type != ProjectType.Mobile) AddReference(Program(project), $"{project.Code}.Finance");
     }
 
+    // ------------------------------------------------------------ Security
+
+    private static readonly string[] SecuritySources = ["Keccak.cs", "MlKem.cs", "ChaChaPoly.cs", "Crypto.cs", "TcpChannel.cs", "Protection.cs"];
+
+    private static string Security(SoftProject p) => $"src/{p.Code}.Security/";
+    public static string SecurityNamespace(SoftProject p) => Names.Identifier(p.Code) + ".Security";
+    public static bool HasSecurity(SoftProject project) => File.Exists(Path.Combine(project.Folder, Security(project), "Crypto.cs"));
+
+    /// <summary>
+    /// Writes the homemade security library into the project: the ciphers, the TCP channel, the post-quantum
+    /// ML-KEM and the anti-debug guard, with no outside package. A phone asks the REST server instead of holding it.
+    /// </summary>
+    public static void WriteSecurity(SoftProject project)
+    {
+        if (!Directory.Exists(project.Folder)) throw new InvalidOperationException($"The folder {project.Folder} no longer exists.");
+        var (folder, space) = (Security(project), SecurityNamespace(project));
+        var file = $"{project.Code}.Security.csproj";
+        WriteOnce(project, folder + file, $"""
+            <Project Sdk="Microsoft.NET.Sdk">
+
+              <PropertyGroup>
+                <TargetFramework>{Dotnet}</TargetFramework>
+                <RootNamespace>{space}</RootNamespace>
+                <Nullable>enable</Nullable>
+                <ImplicitUsings>enable</ImplicitUsings>
+              </PropertyGroup>
+
+            </Project>
+
+            """);
+        foreach (var source in SecuritySources)
+        {
+            using var reader = new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream(source)!);
+            Write(project, folder + source, reader.ReadToEnd().Replace("MCPSoftMaker.Core.Secure", space));
+        }
+        AddToSolution(project, folder + file);
+        if (project.Type != ProjectType.Mobile) AddReference(Program(project), $"{project.Code}.Security");
+    }
+
     // ------------------------------------------------------------ Agents
 
     public static string AgentRoute(AiModel agent) => $"/api/agents/{agent.Name}/run";

@@ -1,6 +1,6 @@
 # MCPSoftMaker: user guide
 
-**English** | [Français](fr/UserGuide.md) | [Deutsch](de/UserGuide.md) | [Italiano](it/UserGuide.md) | [Español](es/UserGuide.md) | [Português](pt/UserGuide.md) | [中文](zh/UserGuide.md) | [日本語](ja/UserGuide.md) | [العربية](ar/UserGuide.md) | [Русский](ru/UserGuide.md)
+**English** | [Français](fr/UserGuide.md) | [Deutsch](de/UserGuide.md) | [Italiano](it/UserGuide.md) | [Español](es/UserGuide.md) | [Português](pt/UserGuide.md) | [中文](zh/UserGuide.md) | [日本語](ja/UserGuide.md) | [العربية](ar/UserGuide.md) | [Русский](ru/UserGuide.md) | [हिन्दी](hi/UserGuide.md)
 
 How to install MCPSoftMaker, then create, run, share and use your programs, step by step. For the description of every page, option and format, read the [reference guide](Guide.md).
 
@@ -85,7 +85,7 @@ To try it without installing: `dotnet run --project MCPSoftMaker/src/MCPSoftMake
 
 ### 2.4 Choose your language
 
-Open the list at the top right of the window: English, French, German, Italian, Spanish, Portuguese, Chinese, Japanese, Arabic or Russian. The whole interface changes at once, and your choice is kept for the next time.
+Open the list at the top right of the window: English, French, German, Italian, Spanish, Portuguese, Chinese, Japanese, Arabic, Russian or Hindi. The whole interface changes at once, and your choice is kept for the next time.
 
 What you write, the examples and the designs stay as they are. The documents give the words of the interface in English, as in their images; Appendix E of each translated [reference guide](Guide.md) gives them in its language.
 
@@ -125,7 +125,7 @@ Your projects are kept. The database of an earlier version is updated by itself 
 5. The first build takes a little longer. When the server is ready, **OPEN IN BROWSER** appears: click it.
 6. Click **STOP** when you have finished.
 
-There are 51 examples:
+There are 53 examples:
 
 - **WORKING PROGRAM** (18): the code and its tests are included. They need no Claude account.
 - **DESIGN** (33): the screens, links, functions and data are drawn, and the project starts with an empty first screen. Change the design as you like, then let Claude Code write the program (chapter 6).
@@ -188,6 +188,8 @@ The project is a small program that already starts. You can check it at once: cl
 | Financial functions and screens | You need prices, forecasts or financial news |
 | Ready-made screens | A field suits you: science, administration, finance, video and audio, games |
 | AI agents, Claude Code tools | You already know which ones you want. Both can be added later |
+| Security library | Your program must encrypt data, talk over TCP, or use post-quantum cryptography, with no outside package |
+| Obfuscate, Anti-tamper (C#) | The finished C# program should hide its strings and refuse to run under a debugger |
 
 ## 5. Draw the program
 
@@ -295,6 +297,8 @@ When the program is ready:
 1. Enter a **version**, such as `1.0`, and what is new in it.
 2. Click **FINALIZE**. The tests run first: if one fails, nothing is finalized.
 3. The program appears in **APPLICATIONS** (chapter 9).
+
+If you asked for obfuscation or anti-tamper, a C# program is hardened here: its strings are hidden on a copy, so your own source is never changed, and the finished program refuses to run under a debugger and is sealed with its own hash.
 
 A phone application cannot be finalized, because it runs on a phone. The PWA and the computer version of an Avalonia mobile application can.
 

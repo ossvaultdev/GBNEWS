@@ -80,9 +80,14 @@
             <ListBox x:Name="PaletteList" Grid.Row="2" ItemsSource="{Binding Palette}" Background="Transparent" AutomationProperties.Name="{l:Tr 'Palette'}">
               <ListBox.ItemTemplate>
                 <DataTemplate x:DataType="vm:PaletteItem">
-                  <StackPanel ToolTip.Tip="{Binding Subtitle}">
-                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" LineHeight="15" TextTrimming="CharacterEllipsis" />
-                    <TextBlock Text="{Binding Subtitle}" LineHeight="12" FontSize="10" Opacity="0.8" TextTrimming="CharacterEllipsis" />
+                  <StackPanel Orientation="Horizontal" ToolTip.Tip="{Binding Subtitle}">
+                    <Path Width="16" Height="16" Stretch="Uniform" Data="{Binding Icon}" Margin="0,0,7,0" VerticalAlignment="Center"
+                          Stroke="#3F4E49" StrokeThickness="1.5" StrokeLineCap="Round" StrokeJoin="Round"
+                          IsVisible="{Binding Icon, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <StackPanel VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" LineHeight="15" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="{Binding Subtitle}" LineHeight="12" FontSize="10" Opacity="0.8" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
                   </StackPanel>
                 </DataTemplate>
               </ListBox.ItemTemplate>

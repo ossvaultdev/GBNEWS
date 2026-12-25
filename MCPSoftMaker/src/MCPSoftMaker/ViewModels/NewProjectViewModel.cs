@@ -73,6 +73,9 @@ public sealed partial class NewProjectViewModel : ObservableObject, IPage
     [ObservableProperty] public partial bool Docker { get; set; }
     [ObservableProperty] public partial bool ApiServer { get; set; }
     [ObservableProperty] public partial bool Finance { get; set; }
+    [ObservableProperty] public partial bool SecurityLibrary { get; set; }
+    [ObservableProperty] public partial bool Obfuscate { get; set; }
+    [ObservableProperty] public partial bool AntiTamper { get; set; }
     [ObservableProperty] public partial bool InstallExtensions { get; set; } = true;
     [ObservableProperty] public partial bool FreeOnly { get; set; } = true;
     [ObservableProperty] public partial LanguageInfo? SelectedLanguage { get; set; }
@@ -88,6 +91,12 @@ public sealed partial class NewProjectViewModel : ObservableObject, IPage
     public partial bool IsBusy { get; set; }
 
     public bool IsServer => SelectedType is { } type && Catalog.IsServer(type.Value);
+    /// <summary>The security library and obfuscation are written for C# programs.</summary>
+    public bool IsCSharp => SelectedLanguage?.Id == "csharp";
+    private string SecurityValue => string.Join(',', new[]
+    {
+        SecurityLibrary || Obfuscate || AntiTamper ? "library" : "", Obfuscate ? "obfuscate" : "", AntiTamper ? "antitamper" : ""
+    }.Where(option => option.Length > 0));
     public string ExtensionList => SelectedEditor.CommandLine is null
         ? SelectedEditor.Id == "visualstudio"
             ? "Visual Studio proposes the missing components when it opens the project."
@@ -96,7 +105,11 @@ public sealed partial class NewProjectViewModel : ObservableObject, IPage
         : "Extensions: " + string.Join(", ", EditorService.ExtensionsFor(
             new SoftProject { Language = SelectedLanguage.Id, Framework = SelectedFramework.Id }, Docker && IsServer, [Storage]));
 
-    partial void OnSelectedLanguageChanged(LanguageInfo? value) => RefreshChoices();
+    partial void OnSelectedLanguageChanged(LanguageInfo? value)
+    {
+        OnPropertyChanged(nameof(IsCSharp));
+        RefreshChoices();
+    }
     partial void OnSelectedTypeChanged(Choice<ProjectType>? value)
     {
         OnPropertyChanged(nameof(IsServer));
@@ -151,6 +164,7 @@ public sealed partial class NewProjectViewModel : ObservableObject, IPage
                 Tools = Tools.Where(t => t.IsChosen).Select(t => $"{t.Tool.Name} ({t.Tool.License})").ToArray(),
                 Storage = Storage == "None" ? "" : Storage, License = License, Author = Author, Tests = Tests,
                 ContinuousIntegration = ContinuousIntegration, Docker = Docker && IsServer, ApiServer = ApiServer, Finance = Finance,
+                Security = IsCSharp ? SecurityValue : "",
                 Domains = Domains.Where(d => d.IsChosen).Select(d => d.Domain.Name).ToArray(),
                 ClaudeTools = ClaudeTools.Chosen, Agents = Agents.Items.ToArray(),
                 Editor = SelectedEditor == NoEditor ? null : SelectedEditor, InstallExtensions = InstallExtensions
