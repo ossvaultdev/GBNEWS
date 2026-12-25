@@ -140,6 +140,7 @@ it through the REST server.
 | `<Name>.Finance` | The functions of LM Market Pulse: prices, indicators, forecasts, news, economic series, dividends and splits |
 | `<Name>.Agents` | The AI agents, with their limits (turns, levels, agents, tokens, minutes) and approvals |
 | `<Name>.Api` | REST server for the models, the financial functions and the agents |
+| `<Name>.Security` | The homemade security library: ciphers, TCP, and the post-quantum ML-KEM, with no package |
 
 A Claude agent uses the Claude API, which is billed separately from Claude Code:
 
@@ -149,6 +150,36 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 Its default model, Claude Opus 5.6, needs 30-day data retention. If Claude declines a
 request, a fallback model may answer.
+
+### Security, encryption and communication
+
+A project can be given a homemade security library, with **no outside package**, written
+for C# and for Rust. It is copied into the project as `<Name>.Security` (a Rust module
+`security`), and the DESIGN and FUNCTIONS palettes gain security steps (encrypt, decrypt,
+hash, sign, check a signature, exchange a key, key from a password, and the TCP server,
+connect, send and receive).
+
+| Part | Content |
+| --- | --- |
+| Ciphers | AES-256-GCM and ChaCha20-Poly1305 (authenticated), PBKDF2 passwords, SHA-2, HMAC; in C# also RSA-OAEP, ECDH and ECDSA |
+| Post-quantum | ML-KEM-768 (FIPS 203), written from scratch on a homemade Keccak, with an envelope that joins it to a fast cipher. The C# and Rust builds agree byte for byte |
+| Communication | A TCP client and server over IPv4 and IPv6 at once, with an optional secure mode: TLS in C#, an ML-KEM-keyed channel in Rust |
+
+The common ciphers in C# use the cryptography built into the platform, which is vetted; the
+post-quantum ML-KEM and the hashes are homemade so a program depends on nothing outside. The
+homemade cryptography is provided for this product; audit it before a high-stakes use.
+
+A C# project can also be **obfuscated and protected** when it is finalized:
+
+- **Obfuscate** hides the plain text strings of the program. The work is done on a copy, so
+  your own source is never changed, and places where a string cannot become a call (constants,
+  attributes, `case` labels, interpolated, verbatim and raw strings) are left alone.
+- **Anti-tamper** builds a hardened Release (no symbols, no debugger support), makes the
+  finished program refuse to run under a debugger, and seals it with its own hash so a later
+  change to the file is noticed. A managed program cannot keep a true secret, so these stop
+  casual tampering and ordinary debugging, not a patient reverse-engineer.
+
+Choose the options when you create a project, or add them later with the `add_security` tool.
 
 ## Start
 
