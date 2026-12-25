@@ -17,6 +17,13 @@ public static partial class SecurityService
     public static void PrepareProject(SoftProject project)
     {
         if (!project.SecurityLibrary) return;
+        if (project.Language == "rust")
+        {
+            RustScaffolder.WriteSecurity(project);
+            return;
+        }
+        // The C# security library and obfuscation.
+        if (project.Language != "csharp") return;
         if (!ModelProject.HasSecurity(project)) ModelProject.WriteSecurity(project);
 
         if (project.AntiTamper || project.Obfuscate) WriteHardening(project);

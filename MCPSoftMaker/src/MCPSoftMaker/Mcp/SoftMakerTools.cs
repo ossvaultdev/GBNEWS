@@ -122,8 +122,10 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
         var chosen = security.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).Select(s => s.ToLowerInvariant()).ToArray();
         if (chosen.FirstOrDefault(s => !SecurityOptions.Contains(s)) is { } unknown)
             throw new InvalidOperationException($"Security options: {string.Join(", ", SecurityOptions)}. Unknown: {unknown}.");
-        if (chosen.Length > 0 && language != "csharp")
-            throw new InvalidOperationException("The security library and obfuscation are written for C# projects.");
+        if (chosen.Length > 0 && language != "csharp" && language != "rust")
+            throw new InvalidOperationException("The security library is written for C# and Rust projects.");
+        if (language == "rust" && chosen.Any(s => s != "library"))
+            throw new InvalidOperationException("For Rust, only the security library is available; obfuscate and antitamper are for C#.");
         return string.Join(',', chosen);
     }
 

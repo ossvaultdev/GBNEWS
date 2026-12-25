@@ -17,6 +17,8 @@
     <EmbeddedResource Include="Portable\*.cs" LogicalName="%(Filename)%(Extension)" />
     <!-- The homemade security library (TCP, ciphers, post-quantum ML-KEM), copied into the user's projects too. -->
     <EmbeddedResource Include="Secure\*.cs" LogicalName="%(Filename)%(Extension)" />
+    <!-- The same library for Rust projects: one module file. -->
+    <EmbeddedResource Include="Secure\rust\security.rs" LogicalName="security.rs" />
     <Compile Remove="Templates\**" />
     <EmbeddedResource Include="Templates\*.cs" LogicalName="%(Filename)%(Extension)" />
     <!-- LM Market Pulse, for the financial functions and the financial application. -->
