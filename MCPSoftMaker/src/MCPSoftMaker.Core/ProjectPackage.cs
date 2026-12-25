@@ -109,6 +109,8 @@ public sealed record PackageDocument
     public bool Docker { get; init; }
     public bool ApiServer { get; init; }
     public bool Finance { get; init; }
+    /// <summary>Empty, or the security options: "library" with, for C#, "obfuscate" and "antitamper", separated by commas.</summary>
+    public string Security { get; init; } = "";
     public IReadOnlyList<PackageScreen> Screens { get; init; } = [];
     public IReadOnlyList<PackageLink> Links { get; init; } = [];
     public IReadOnlyList<PackageFunction> Functions { get; init; } = [];
@@ -405,6 +407,7 @@ internal sealed class ProjectPackage : IDisposable
                 Tests = Directory.Exists(Path.Combine(project.Folder, "tests")) || Directory.Exists(Path.Combine(project.Folder, "src/test")),
                 ContinuousIntegration = File.Exists(Path.Combine(project.Folder, ".github/workflows/build.yml")),
                 Docker = File.Exists(Path.Combine(project.Folder, "Dockerfile")), ApiServer = ModelProject.HasServer(project), Finance = ModelProject.HasFinance(project),
+                Security = project.Security,
                 Screens = screens.Select(s => new PackageScreen
                 {
                     Name = s.Name, Kind = s.Kind, Notes = s.Notes, Width = s.Width, Height = s.Height, MapX = s.MapX, MapY = s.MapY,

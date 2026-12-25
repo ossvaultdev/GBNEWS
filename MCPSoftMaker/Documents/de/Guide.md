@@ -348,7 +348,7 @@ REMOVE löscht das Projekt aus der Datenbank, mit seinen Anfragen und seinem fin
 
 *EXAMPLES.*
 
-51 Beispiele decken jedes Framework und diese Gebiete ab: erste Schritte, künstliche Intelligenz, Unternehmen, Finanzen, Spiele, Medien, mobile Anwendungen, Wissenschaft und Bildung, Web-APIs und Websites. 18 sind vollständige Programme mit ihren Tests; 33 sind Entwürfe. Die vollständige Liste steht in `MCPSoftMaker/Examples/README.md`.
+53 Beispiele decken jedes Framework und diese Gebiete ab: erste Schritte, künstliche Intelligenz, Unternehmen, Finanzen, Spiele, Medien, mobile Anwendungen, Wissenschaft und Bildung, Sicherheit, Web-APIs und Websites. 18 sind vollständige Programme mit ihren Tests; 35 sind Entwürfe. Die vollständige Liste steht in `MCPSoftMaker/Examples/README.md`.
 
 Ein Beispiel ist ein Ordner mit demselben Inhalt wie ein exportiertes Projekt. So fügen Sie Ihres hinzu:
 
@@ -497,7 +497,7 @@ Nur für die schnellen Tests fügen Sie `--filter "FullyQualifiedName!~Generated
 - Die Plugs und die fertigen Bildschirme sind ein Entwurf: Claude Code schreibt ihren Code.
 - MCPSoftMaker wird unter Windows, Linux (Ubuntu) und macOS von GitHub Actions kompiliert, installiert und getestet. Unter macOS laufen alle Tests außer dem, der prüft, ob das Layout in allen Sprachen gleich ist, da dieser von der Textmessung des Systems abhängt. Unter Linux und macOS hat noch niemand sein Fenster von Hand benutzt. Ein anderes Unix-System wie FreeBSD braucht eine eigene Version von .NET 11 und wurde nicht ausprobiert.
 - Unter Linux und macOS beendet **STOP** ein finalisiertes Programm mit Fenster sofort, ohne nach dem Speichern zu fragen.
-- Die 18 vollständigen Beispiele wurden kompiliert, und ihre Tests bestehen. Die 33 Entwürfe wurden importiert; die Programme, die Claude Code daraus schreibt, wurden nicht getestet.
+- Die 18 vollständigen Beispiele wurden kompiliert, und ihre Tests bestehen. Die 35 Entwürfe wurden importiert; die Programme, die Claude Code daraus schreibt, wurden nicht getestet.
 - RUN und FINALIZE wurden mit C#-, Python- und Rust-Projekten getestet. Die Befehle für Node.js und Java sind die ihres README, wurden aber aus RUN nicht ausprobiert.
 - Das Kivy-Fenster und das Android-Java-Projekt wurden nicht ausgeführt. Auf einem Telefon wurde keine Anwendung installiert. .NET MAUI für Computer wurde unter Windows gestartet, nicht auf einem Mac.
 - Die Dockerfiles und die GitHub-Actions-Workflows wurden nicht ausgeführt.

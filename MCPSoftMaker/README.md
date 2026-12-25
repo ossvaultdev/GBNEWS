@@ -12,7 +12,7 @@ project on your disk. It works on Windows, Linux and macOS.
 | --- | --- |
 | [User guide](Documents/UserGuide.md) ([PDF](Documents/UserGuide.pdf)) | How to install and use the program, step by step |
 | [Reference guide](Documents/Guide.md) ([PDF](Documents/MCPSoftMaker_Guide_EN.pdf)) | Every page, option, format and limit |
-| [Examples](Examples/README.md) | 51 projects to import |
+| [Examples](Examples/README.md) | 53 projects to import |
 | [All the languages](Documents/README.md) | The documents in ten languages |
 
 ## A tour in images
@@ -77,7 +77,7 @@ are designs to change and to have written.
   and files ignored by Git stay out of it.
 - **Ten languages**: the interface starts in English. The list at the top right changes it to French, German,
   Italian, Spanish, Portuguese, Chinese, Japanese, Arabic or Russian, and every page keeps the same layout.
-- **EXAMPLES**: 51 projects for every framework, in the [Examples](Examples/README.md) folder.
+- **EXAMPLES**: 53 projects for every framework, in the [Examples](Examples/README.md) folder.
 
 ### Desktop applications
 

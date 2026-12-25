@@ -127,7 +127,7 @@ Sus proyectos se conservan. La base de datos de una versión anterior se actuali
 5. La primera compilación tarda un poco más. Cuando el servidor está listo, aparece **OPEN IN BROWSER**: haga clic en él.
 6. Haga clic en **STOP** cuando haya terminado.
 
-Hay 51 ejemplos:
+Hay 53 ejemplos:
 
 - **WORKING PROGRAM** (18): el código y sus pruebas están incluidos. No necesitan cuenta de Claude.
 - **DESIGN** (33): las pantallas, los enlaces, las funciones y los datos están dibujados, y el proyecto empieza con una primera pantalla vacía. Cambie el diseño como quiera y deje que Claude Code escriba el programa (capítulo 6).

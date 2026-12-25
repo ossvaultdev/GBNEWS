@@ -127,7 +127,7 @@ Ihre Projekte bleiben erhalten. Die Datenbank einer früheren Version wird beim 
 5. Das erste Kompilieren dauert etwas länger. Wenn der Server bereit ist, erscheint **OPEN IN BROWSER**: Klicken Sie darauf.
 6. Klicken Sie auf **STOP**, wenn Sie fertig sind.
 
-Es gibt 51 Beispiele:
+Es gibt 53 Beispiele:
 
 - **WORKING PROGRAM** (18): Der Code und seine Tests sind enthalten. Sie brauchen kein Claude-Konto.
 - **DESIGN** (33): Die Bildschirme, Verbindungen, Funktionen und Daten sind gezeichnet, und das Projekt beginnt mit einem leeren ersten Bildschirm. Ändern Sie den Entwurf nach Wunsch und lassen Sie dann Claude Code das Programm schreiben (Kapitel 6).

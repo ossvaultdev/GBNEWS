@@ -348,7 +348,7 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 
 *EXAMPLES.*
 
-51 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、Web API 和网站。18 个是带测试的完整程序；33 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
+53 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、安全、Web API 和网站。18 个是带测试的完整程序；35 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
 
 示例是一个文件夹，其内容与导出的项目相同。要添加您自己的示例：
 
@@ -497,7 +497,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - 插件和现成屏幕只是设计：其代码由 Claude Code 编写。
 - GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
-- 18 个完整示例已构建，测试通过。33 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
+- 18 个完整示例已构建，测试通过。35 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
 - RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令与其 README 中的相同，但尚未从 RUN 中试过。
 - Kivy 窗口和 Android Java 项目尚未运行过。尚未在手机上安装过任何应用。用于电脑的 .NET MAUI 已在 Windows 上启动，未在 Mac 上测试。
 - Dockerfile 和 GitHub Actions 工作流尚未运行过。

@@ -127,7 +127,7 @@ public sealed class PackageService(DesignService design, ProjectService projects
             Name = name, Description = d.Description, ParentFolder = parentFolder, AutoSync = false, Type = d.Type, Navigation = d.Navigation,
             Language = d.Language, Framework = d.Framework, Tools = d.Tools.Length > 0 ? [d.Tools] : [], License = d.License, Author = d.Author,
             Group = group.Trim().Length > 0 ? group : "GROUP 01", Tests = d.Tests, ContinuousIntegration = d.ContinuousIntegration, Docker = d.Docker,
-            ApiServer = d.ApiServer && !d.Complete, Finance = d.Finance && !d.Complete, InstallExtensions = false, Package = package
+            ApiServer = d.ApiServer && !d.Complete, Finance = d.Finance && !d.Complete, Security = d.Complete ? "" : d.Security, InstallExtensions = false, Package = package
         }, progress, token);
         if (!d.Complete || !File.Exists(Path.Combine(created.Project.Folder, ".claude/settings.json")) && !File.Exists(Path.Combine(created.Project.Folder, ".mcp.json")))
         {

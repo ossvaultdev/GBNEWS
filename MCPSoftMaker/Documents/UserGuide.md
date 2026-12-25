@@ -125,7 +125,7 @@ Your projects are kept. The database of an earlier version is updated by itself 
 5. The first build takes a little longer. When the server is ready, **OPEN IN BROWSER** appears: click it.
 6. Click **STOP** when you have finished.
 
-There are 51 examples:
+There are 53 examples:
 
 - **WORKING PROGRAM** (18): the code and its tests are included. They need no Claude account.
 - **DESIGN** (33): the screens, links, functions and data are drawn, and the project starts with an empty first screen. Change the design as you like, then let Claude Code write the program (chapter 6).

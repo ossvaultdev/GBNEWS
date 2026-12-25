@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "name": "SecureVault",
+  "category": "Security",
+  "description": "A vault that encrypts your notes with a password, and signs and checks a text, with the homemade security library.",
+  "guide": "The Security library is already turned on, with obfuscation and anti-tamper. The steps use AES-256-GCM, a key from the password with PBKDF2, a SHA-256 fingerprint, and a signature. No password is ever stored.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "avalonia",
+  "security": "library,obfuscate,antitamper",
+  "screens": [
+    {
+      "name": "Vault",
+      "kind": "Window",
+      "notes": "Encrypt and decrypt a note with a password, or take its fingerprint.",
+      "width": 960,
+      "height": 520,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "PasswordBox", "name": "PasswordBox", "text": "Password", "x": 24, "y": 24, "width": 300, "height": 32},
+        {"kind": "TextArea", "name": "NoteBox", "text": "Your secret note", "x": 24, "y": 72, "width": 912, "height": 160},
+        {"kind": "Button", "name": "EncryptButton", "text": "Encrypt", "x": 24, "y": 248, "width": 140, "height": 32},
+        {"kind": "Button", "name": "DecryptButton", "text": "Decrypt", "x": 180, "y": 248, "width": 140, "height": 32},
+        {"kind": "Button", "name": "HashButton", "text": "Fingerprint", "x": 336, "y": 248, "width": 140, "height": 32},
+        {"kind": "TextViewer", "name": "StatusViewer", "text": "Result", "x": 24, "y": 296, "width": 912, "height": 200}
+      ]
+    },
+    {
+      "name": "Signatures",
+      "kind": "Window",
+      "notes": "Sign a text with the private key, then check the signature with the public key.",
+      "width": 720,
+      "height": 360,
+      "mapX": 320,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextArea", "name": "DataBox", "text": "Text to sign", "x": 24, "y": 24, "width": 672, "height": 120},
+        {"kind": "Button", "name": "SignButton", "text": "Sign", "x": 24, "y": 160, "width": 140, "height": 32},
+        {"kind": "Button", "name": "VerifyButton", "text": "Check signature", "x": 180, "y": 160, "width": 180, "height": 32},
+        {"kind": "TextViewer", "name": "SignStatus", "text": "Signature and result", "x": 24, "y": 208, "width": 672, "height": 120}
+      ]
+    }
+  ],
+  "links": [
+    {"from": "Vault", "to": "Signatures", "label": "Signatures", "control": "HashButton"}
+  ],
+  "functions": [
+    {
+      "name": "Protect",
+      "notes": "Turn the password into a key, then encrypt the note.",
+      "steps": [
+        {"kind": "Event", "target": "control:Vault.EncryptButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:Vault.PasswordBox", "detail": "Password", "x": 240, "y": 40},
+        {"kind": "Key from password", "target": "", "detail": "PBKDF2 with a random salt", "x": 440, "y": 40},
+        {"kind": "Read value", "target": "control:Vault.NoteBox", "detail": "The note", "x": 640, "y": 40},
+        {"kind": "Encrypt data", "target": "", "detail": "AES-256-GCM, authenticated", "x": 840, "y": 40},
+        {"kind": "Set value", "target": "control:Vault.StatusViewer", "detail": "The encrypted note, in base64", "x": 1040, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}, {"from": 4, "to": 5}]
+    },
+    {
+      "name": "Reveal",
+      "notes": "Rebuild the key from the password, then decrypt the note.",
+      "steps": [
+        {"kind": "Event", "target": "control:Vault.DecryptButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:Vault.PasswordBox", "detail": "Password", "x": 240, "y": 40},
+        {"kind": "Key from password", "target": "", "detail": "PBKDF2 with the saved salt", "x": 440, "y": 40},
+        {"kind": "Read value", "target": "control:Vault.StatusViewer", "detail": "The encrypted note", "x": 640, "y": 40},
+        {"kind": "Decrypt data", "target": "", "detail": "Checks it was not changed", "x": 840, "y": 40},
+        {"kind": "Set value", "target": "control:Vault.NoteBox", "detail": "The note again", "x": 1040, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}, {"from": 4, "to": 5}]
+    },
+    {
+      "name": "Fingerprint",
+      "notes": "Take a SHA-256 fingerprint of the note.",
+      "steps": [
+        {"kind": "Event", "target": "control:Vault.HashButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:Vault.NoteBox", "detail": "The note", "x": 240, "y": 40},
+        {"kind": "Hash data", "target": "", "detail": "SHA-256", "x": 440, "y": 40},
+        {"kind": "Set value", "target": "control:Vault.StatusViewer", "detail": "The fingerprint, in hexadecimal", "x": 640, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    },
+    {
+      "name": "SignText",
+      "notes": "Sign the text with the private key.",
+      "steps": [
+        {"kind": "Event", "target": "control:Signatures.SignButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:Signatures.DataBox", "detail": "The text", "x": 240, "y": 40},
+        {"kind": "Sign data", "target": "", "detail": "With the private key", "x": 440, "y": 40},
+        {"kind": "Set value", "target": "control:Signatures.SignStatus", "detail": "The signature, in base64", "x": 640, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    },
+    {
+      "name": "VerifyText",
+      "notes": "Check the signature with the public key.",
+      "steps": [
+        {"kind": "Event", "target": "control:Signatures.VerifyButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Read value", "target": "control:Signatures.DataBox", "detail": "The text", "x": 240, "y": 40},
+        {"kind": "Check signature", "target": "", "detail": "Against the public key", "x": 440, "y": 40},
+        {"kind": "Set value", "target": "control:Signatures.SignStatus", "detail": "Valid or not", "x": 640, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ]
+}
