@@ -130,6 +130,8 @@ Un programa C# las usa directamente. Un programa Python, TypeScript, Java o Rust
 
 Un **plug** es un control de una pantalla, o una petición de una API web.
 
+En la paleta, cada plug, paso y tipo lleva un pequeño icono que recuerda lo que hace; el icono se omite donde apretaría la etiqueta.
+
 | Acción | Cómo |
 | --- | --- |
 | Añadir | Arrástrelo desde la paleta, haga doble clic en él o pulse Intro sobre él |

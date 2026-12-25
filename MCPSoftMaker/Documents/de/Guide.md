@@ -130,6 +130,8 @@ Ein C#-Programm nutzt sie direkt. Ein Python-, TypeScript-, Java- oder Rust-Prog
 
 Ein **Plug** ist ein Steuerelement eines Bildschirms oder eine Anfrage einer Web-API.
 
+In der Palette trägt jeder Plug, jeder Schritt und jede Art ein kleines Symbol, das an seine Aufgabe erinnert; das Symbol entfällt dort, wo es die Beschriftung verdrängen würde.
+
 | Aktion | Wie |
 | --- | --- |
 | Hinzufügen | Aus der Palette ziehen, doppelklicken oder die Eingabetaste darauf drücken |

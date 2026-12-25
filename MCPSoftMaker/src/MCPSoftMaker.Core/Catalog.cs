@@ -374,6 +374,14 @@ public static class Catalog
     /// <summary>The steps offered for a type of project: the ones of a phone only for a phone.</summary>
     public static IReadOnlyList<NodeInfo> NodesFor(ProjectType type) => Nodes.Where(n => n.Category != "Mobile" || type == ProjectType.Mobile).ToArray();
 
+    /// <summary>The group a control or a step belongs to, used to choose its icon; empty when the kind is unknown.</summary>
+    public static string CategoryOf(string kind)
+    {
+        foreach (var c in ScreenControls) if (c.Kind == kind) return c.Category;
+        foreach (var n in Nodes) if (n.Kind == kind) return n.Category;
+        return "";
+    }
+
     public static LanguageInfo Language(string id) => Languages.First(x => x.Id == id);
 
     public static FrameworkInfo Framework(string id) => Frameworks.First(x => x.Id == id);
