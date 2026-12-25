@@ -99,7 +99,7 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 
 | ファイル | 内容 |
 | --- | --- |
-| `src/<Name>` | ソースコード（Python では `app`、TypeScript と Java では `src`） |
+| `src/<Name>` | ソースコード（Python では `app`、TypeScript、Java、Rust では `src`） |
 | `tests` | 自動テスト（選択した場合） |
 | `README.md` | プログラムを起動、テストするコマンド |
 | `.gitignore`, `.gitattributes`, `.editorconfig` | Git とエディターの設定 |
@@ -118,7 +118,7 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | `<Name>.Agents`, `<Name>.AgentApp` | AI エージェントと、それをターミナルで実行するプログラム |
 | `<Name>.Api` | 他の 3 つのための REST サーバー |
 
-C# プログラムはこれらを直接使います。Python、TypeScript、Java のプログラムは REST サーバーを通じて使います。
+C# プログラムはこれらを直接使います。Python、TypeScript、Java、Rust のプログラムは REST サーバーを通じて使います。
 
 ## 4. DESIGN
 
@@ -267,6 +267,7 @@ Claude エージェントには `ANTHROPIC_API_KEY` が必要です。Claude Cod
 | Python | `python -m pytest`、`pip install`、`py_compile`。Django では `makemigrations`、`migrate`、`check` |
 | TypeScript, JavaScript | `npm install`, `npm run build`, `npm test` |
 | Java | `mvn test`, `compile`, `package` |
+| Rust | `cargo build`, `check`, `test`, `clippy`, `fmt`, `add` |
 
 MCPSoftMaker は、PATH、通常のフォルダー、または Visual Studio Code や Cursor の拡張機能から Claude Code を見つけます。別のものを使うには `MCPSOFTMAKER_CLAUDE` を設定します。
 
@@ -289,7 +290,7 @@ MCPSoftMaker は、PATH、通常のフォルダー、または Visual Studio Cod
 ### FINALIZE が行うこと
 
 1. テストを実行します。失敗するとすべて停止します。
-2. C# プログラムは、プロジェクトとは別の `%LOCALAPPDATA%\MCPSoftMaker\apps` に Release で発行されます。完成したバージョンを使いながら、コードの変更を続けられます。前のバージョンが自分のフォルダーに書いたファイルは、新しいフォルダーにコピーされます。
+2. C# または Rust のプログラムは、プロジェクトとは別の、データの `apps` フォルダー（19 章）に Release でビルドされます。完成したバージョンを使いながら、コードの変更を続けられます。前のバージョンが自分のフォルダーに書いたファイルは、新しいフォルダーにコピーされます。
 3. Python、Node.js、Java、.NET MAUI のプログラムはコマンドをそのまま使い、プロジェクトから起動します。
 4. バージョン、メモ、日付が記録されます。
 
@@ -345,7 +346,7 @@ REMOVE は、依頼とファイナライズしたプログラムとともに、�
 
 *EXAMPLES.*
 
-47 個のサンプルは、すべてのフレームワークと次の分野をカバーします：入門、人工知能、ビジネス、金融、ゲーム、メディア、モバイルアプリ、科学と教育、Web API、Web サイト。14 個はテスト付きの完成したプログラムで、33 個はデザインです。完全な一覧は `MCPSoftMaker/Examples/README.md` にあります。
+51 個のサンプルは、すべてのフレームワークと次の分野をカバーします：入門、人工知能、ビジネス、金融、ゲーム、メディア、モバイルアプリ、科学と教育、Web API、Web サイト。18 個はテスト付きの完成したプログラムで、33 個はデザインです。完全な一覧は `MCPSoftMaker/Examples/README.md` にあります。
 
 サンプルは、エクスポートしたプロジェクトと同じ内容のフォルダーです。自分のサンプルを追加するには：
 
@@ -386,8 +387,9 @@ C# Web プログラムは、通常のポートが使用中の場合、空いて�
 
 | インストール | コマンド |
 | --- | --- |
-| GBNEWS リポジトリ内 | `dotnet build MCPSoftMaker\src\MCPSoftMaker -c Release` を実行し、Claude Code を再起動して `softmaker` サーバーを承認します |
-| すべてのフォルダー | `install.ps1 -ClaudeCode` |
+| GBNEWS リポジトリ内 | `dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release` を実行し、Claude Code を再起動して `softmaker` サーバーを承認します |
+| すべてのフォルダー（Windows） | `install.ps1 -ClaudeCode` |
+| すべてのフォルダー（Linux と macOS） | `install.sh --claude-code` |
 
 | ツール | 動作 |
 | --- | --- |
@@ -430,10 +432,13 @@ SYNCHRONIZE は変更を記録し、GitHub の変更を取得してから、自�
 
 | 項目 | 場所 |
 | --- | --- |
-| データベース | `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db`、または `MCPSOFTMAKER_DB` で指定したファイル |
-| ファイナライズした C# プログラム | データベースの隣の `apps` |
+| Windows のデータフォルダー | `%LOCALAPPDATA%\MCPSoftMaker` |
+| Linux とその他の Unix のデータフォルダー | `~/.local/share/MCPSoftMaker` |
+| macOS のデータフォルダー | `~/Library/Application Support/MCPSoftMaker` |
+| データベース | データフォルダーの `softmaker.db`、または `MCPSOFTMAKER_DB` で指定したファイル |
+| ファイナライズした C# と Rust のプログラム | データベースの隣の `apps` |
 | インターフェースの言語 | `language.txt`（データベースと同じ場所） |
-| インストールされたプログラムとサンプル | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| インストールされたプログラムとサンプル | Windows では `%LOCALAPPDATA%\Programs\MCPSoftMaker`、Linux では `~/.local/opt/mcpsoftmaker`、macOS では `~/Applications/MCPSoftMaker.app` |
 | Claude Code が読むデザイン | 各プロジェクト内の `.softmaker/DESIGN.md` |
 | エージェントのパラメーター | プロジェクト内の `.softmaker/agents` |
 | Claude Code のツール | プロジェクト内の `.claude` と `.mcp.json` |
@@ -464,7 +469,7 @@ SYNCHRONIZE は変更を記録し、GitHub の変更を取得してから、自�
 | `Documents` | 10 言語のドキュメント、その画像、PDF ファイルを作成する `build.py` |
 
 ```
-dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
 短時間のテストだけを実行するには、`--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"` を追加します。
@@ -474,9 +479,10 @@ dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
 - デザインがコードから読み戻されることはありません。コードに手作業で加えた変更はインターフェースに表示されません。
 - GitHub リポジトリは、先に GitHub で作成する必要があります。
 - プラグと既製の画面はデザインであり、コードは Claude Code が書きます。
-- MCPSoftMaker は Windows でのみテストしています。
-- 完成済みの 14 個のサンプルは Windows でビルドし、テストに合格しています。33 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
-- RUN と FINALIZE は C# と Python のプロジェクトでテスト済みです。Node.js と Java のコマンドは各 README のものと同じですが、RUN からは試していません。
+- MCPSoftMaker は GitHub Actions により Windows、Linux（Ubuntu）、macOS でビルド、インストール、テストされています。Linux と macOS では、ウィンドウを実際に手で操作した人はまだいません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
+- Linux と macOS では、**STOP** はウィンドウを持つファイナライズ済みプログラムを、保存の確認なしにすぐ終了します。
+- 完成済みの 18 個のサンプルはビルドし、テストに合格しています。33 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
+- RUN と FINALIZE は C#、Python、Rust のプロジェクトでテスト済みです。Node.js と Java のコマンドは各 README のものと同じですが、RUN からは試していません。
 - Kivy のウィンドウと Android Java プロジェクトは実行していません。スマートフォンにインストールしたアプリはありません。コンピューター用の .NET MAUI は Windows で起動しましたが、Mac では試していません。
 - Dockerfile と GitHub Actions のワークフローは実行していません。
 - エージェントは模擬の Claude サーバーと Ollama サーバーでテストしました。
@@ -511,12 +517,16 @@ dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
 | `swing` | Swing | Java | GUI application | GPL-2.0 with Classpath Exception | `mvn compile exec:java` |
 | `spring-thymeleaf` | Spring Boot with Thymeleaf pages | Java | Web server | Apache-2.0 | `mvn spring-boot:run` |
 | `spring-api` | Spring Boot REST | Java | Web API | Apache-2.0 | `mvn spring-boot:run` |
+| `egui` | egui (eframe) | Rust | GUI application | MIT / Apache-2.0 | `cargo run` |
+| `axum-askama` | Axum と Askama のページ | Rust | Web server | MIT / Apache-2.0 | `cargo run` |
+| `axum` | Axum | Rust | Web API | MIT | `cargo run` |
 | `avalonia-mobile` | Avalonia: Android, iPhone and computer | C# | Mobile application | MIT | `dotnet run --project src/App.Desktop` |
 | `maui` | .NET MAUI: Android and iPhone | C# | Mobile application | MIT | `dotnet build src/App -t:Run -f net11.0-android` |
 | `pwa` | Blazor WebAssembly: web application that the phone installs | C# | Mobile application | MIT | `dotnet run --project src/App` |
 | `kivy` | Kivy: Android, iPhone and computer | Python | Mobile application | MIT | `python -m app.main` |
 | `expo` | React Native with Expo: Android and iPhone | TypeScript | Mobile application | MIT | `npm start` |
 | `android-java` | Android views | Java | Mobile application | Apache-2.0 | `gradle installDebug` |
+| `dioxus` | Dioxus：Android、iPhone、パソコン | Rust | Mobile application | MIT / Apache-2.0 | `cargo run` |
 
 `App` はプロジェクトの名前です。Python または Node.js のプロジェクトでは、先にパッケージをインストールします。RUN が自動的に行います。
 
@@ -671,6 +681,24 @@ dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
 | Java | libGDX | Apache-2.0 |
 | Java | FlatLaf | Apache-2.0 |
 | Java | Bootstrap | MIT |
+| Rust | Serde | MIT / Apache-2.0 |
+| Rust | Tokio | MIT |
+| Rust | SQLx | MIT / Apache-2.0 |
+| Rust | rusqlite | MIT |
+| Rust | reqwest | MIT / Apache-2.0 |
+| Rust | tracing | MIT |
+| Rust | Polars | MIT |
+| Rust | ndarray | MIT / Apache-2.0 |
+| Rust | nalgebra | Apache-2.0 |
+| Rust | Candle | MIT / Apache-2.0 |
+| Rust | Rayon | MIT / Apache-2.0 |
+| Rust | Plotters | MIT |
+| Rust | egui_plot | MIT / Apache-2.0 |
+| Rust | Bevy | MIT / Apache-2.0 |
+| Rust | rodio | MIT / Apache-2.0 |
+| Rust | rust_xlsxwriter (Excel files) | MIT / Apache-2.0 |
+| Rust | printpdf | MIT |
+| Rust | Bootstrap | MIT |
 
 ## 付録 E. インターフェースの用語
 
