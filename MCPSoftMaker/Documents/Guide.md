@@ -473,6 +473,10 @@ The common ciphers in C# use the cryptography built into the platform, which is 
 
 A C# project can also be **obfuscated and protected** when it is finalized. Obfuscate hides the plain text strings of the program, on a copy so your own source is never changed. Anti-tamper builds a hardened Release with no symbols, makes the program refuse to run under a debugger, and seals it with its own hash. A managed program cannot keep a true secret, so these stop casual tampering and ordinary debugging, not a patient reverse-engineer.
 
+### Email
+
+The FUNCTIONS palette has an **Email** group so a program can work with email as a client, as a server, or both. A client opens a mailbox and sends with SMTP, reads with IMAP or POP3, composes a message with its attachments, and delivers it. A server listens for messages over SMTP on IPv4 and IPv6 and takes them one by one. For the processing, a received message is parsed into its parts and incoming mail is filtered by rules on the sender, the subject or the content. Claude Code writes these with the mail library of the project, such as MailKit for C#; nothing is sent until the program is run, and the design only records the intent and the names, never an account or a password.
+
 ## 20. Structure of the source code
 
 | Folder | Content |
@@ -647,6 +651,14 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 | Security | Connect over TCP | Opens a connection to a server, with an optional secure mode |
 | Security | Send over TCP | Sends a message on a connection |
 | Security | Receive over TCP | Reads the next message from a connection |
+| Email | Open mailbox | Connects to a mailbox as a client with SMTP, IMAP or POP3 |
+| Email | Fetch email | Reads messages from the mailbox, with a filter |
+| Email | Compose email | Builds a message with its body and attachments |
+| Email | Deliver email | Sends a composed message through the connection |
+| Email | Parse email | Reads a received message into its parts |
+| Email | Filter email | Sorts incoming messages by rules |
+| Email | Start email server | Receives messages over SMTP on IPv4 and IPv6 |
+| Email | Receive email | Takes the next message the server has received |
 | General | Show message | Informs the user |
 | General | Instruction | Any other step, described in your own words |
 

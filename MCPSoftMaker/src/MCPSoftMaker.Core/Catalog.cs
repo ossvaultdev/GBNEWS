@@ -367,6 +367,14 @@ public static class Catalog
         new("Connect over TCP", "Opens a connection to a server, with an optional secure (TLS) mode", "Security"),
         new("Send over TCP", "Sends a whole message on an open connection", "Security"),
         new("Receive over TCP", "Waits for the next whole message on an open connection", "Security"),
+        new("Open mailbox", "Connects to a mailbox as a client: SMTP to send, IMAP or POP3 to read", "Email"),
+        new("Fetch email", "Reads messages from the mailbox, filtered by sender, subject or date", "Email"),
+        new("Compose email", "Builds a message: recipients, subject, a text or HTML body and attachments", "Email"),
+        new("Deliver email", "Sends a composed message through the connection", "Email"),
+        new("Parse email", "Reads a received message into its sender, subject, body and attachments", "Email"),
+        new("Filter email", "Sorts incoming messages by rules on the sender, the subject or the content", "Email"),
+        new("Start email server", "Runs a mail server that receives messages over SMTP on IPv4 and IPv6", "Email"),
+        new("Receive email", "Takes the next message the mail server has received", "Email"),
         new("Show message", "Informs the user"),
         new("Instruction", "Any other step, described in your own words")
     ];

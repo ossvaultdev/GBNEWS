@@ -27,6 +27,7 @@ public static class Iconography
         ["Games"] = "M7,9 H17 A4,4 0 0,1 17,17 L15,14 H9 L7,17 A4,4 0 0,1 7,9 Z M9,12 H12 M10.5,10.5 V13.5",
         ["Mobile"] = "M7,3 H17 V21 H7 Z M10,18 H14",
         ["Security"] = "M7,10 V8 A5,5 0 0,1 17,8 V10 M6,10 H18 V20 H6 Z M12,14 V16.5",
+        ["Email"] = "M4,6 H20 V18 H4 Z M4,7 L12,13 L20,7",
         ["General"] = "M12,4 A8,8 0 1,0 12,20 A8,8 0 1,0 12,4 M12,8 V12 H16",
         ["Endpoint"] = "M4,12 H9 M15,12 H20 M9,8 H15 V16 H9 Z",
     };
@@ -92,6 +93,15 @@ public static class Iconography
         ["Connect over TCP"] = "M3,12 H9 M9,9.5 V14.5 H12 V9.5 M12,12 H15 M15,8 H20 V16 H15 Z",
         ["Send over TCP"] = "M4,12 L20,4 L14,20 L11,13 Z",
         ["Receive over TCP"] = "M12,4 V15 M7,10 L12,15 L17,10 M5,20 H19",
+        // Email steps.
+        ["Open mailbox"] = "M4,9 L12,4 L20,9 M4,9 V19 H20 V9 M4,9 L12,14 L20,9",
+        ["Fetch email"] = "M4,6 H20 V15 H4 Z M4,6 L12,11 L20,6 M12,16 V21 M9,18 L12,21 L15,18",
+        ["Compose email"] = "M4,6 H20 V12 M4,6 L12,11 L20,6 M4,6 V17 H11 M14,20 L19,15 L21,17 L16,22 H14 Z",
+        ["Deliver email"] = "M3,7 H15 V15 H3 Z M3,7 L9,11 L15,7 M17,11 H22 M19,8 L22,11 L19,14",
+        ["Parse email"] = "M4,6 H20 V18 H4 Z M4,6 L12,13 L20,6 M8,16 H16",
+        ["Filter email"] = "M4,5 H20 L14,12 V19 L10,17 V12 Z",
+        ["Start email server"] = "M4,5 H20 V10 H4 Z M4,12 H20 V17 H4 Z M7,7.5 H7.5 M7,14.5 H7.5 M11,7.5 L14,9 L17,7.5",
+        ["Receive email"] = "M12,3 V13 M8,9 L12,13 L16,9 M4,15 H20 V20 H4 Z",
         // Screens.
         ["Window"] = "M4,5 H20 V19 H4 Z M4,9 H20 M6.5,7 H7",
         ["MDI container"] = "M4,5 H20 V19 H4 Z M4,9 H20 M9,12 H18 V17 H9 Z",

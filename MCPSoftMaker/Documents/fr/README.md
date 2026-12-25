@@ -102,7 +102,7 @@ Le README de chaque projet donne les commandes pour un téléphone. Android dema
 
 ### Plugs par domaine et écrans prêts à l'emploi
 
-Les palettes de DESIGN et FUNCTIONS ont des plugs et des étapes pour la science, l'administration, la finance, la vidéo et l'audio, les jeux et le mobile. **ADD READY-MADE SCREENS** dessine les écrans, liens et fonctions de tout un domaine. C'est un design : Claude Code écrit ensuite le code.
+Les palettes de DESIGN et FUNCTIONS ont des plugs et des étapes pour la science, l'administration, la finance, la vidéo et l'audio, les jeux, l'e-mail et le mobile. **ADD READY-MADE SCREENS** dessine les écrans, liens et fonctions de tout un domaine. C'est un design : Claude Code écrit ensuite le code.
 
 ### Code C# ajouté au projet
 
@@ -142,6 +142,10 @@ Un projet C# peut aussi être **obscurci et protégé** au moment de la finalisa
 - **Anti-altération** construit une version Release durcie (sans symboles, sans prise en charge du débogueur), fait que le programme fini refuse de s'exécuter sous un débogueur, et le scelle avec sa propre empreinte afin qu'une modification ultérieure du fichier soit remarquée. Un programme managé ne peut pas garder un vrai secret : cela arrête donc l'altération occasionnelle et le débogage ordinaire, pas un rétro-ingénieur patient.
 
 Choisissez les options à la création d'un projet, ou ajoutez-les plus tard avec l'outil `add_security`.
+
+### E-mail
+
+La palette FUNCTIONS possède un groupe **Email** pour qu'un programme traite le courrier électronique comme client, comme serveur, ou les deux : ouvrir une boîte aux lettres et envoyer en SMTP, récupérer et lire en IMAP ou POP3, composer un message avec ses pièces jointes, faire tourner un serveur qui reçoit en SMTP sur IPv4 et IPv6, et traiter le courrier entrant en l'analysant et en le filtrant par des règles. Claude Code les écrit avec la bibliothèque de courrier du projet, comme MailKit pour C# ; le design n'enregistre que l'intention et les noms, jamais un compte ni un mot de passe.
 
 ## Démarrer
 

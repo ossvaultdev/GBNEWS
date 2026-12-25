@@ -475,6 +475,10 @@ Los cifrados comunes en C# usan la criptografía integrada en la plataforma, que
 
 Un proyecto C# también puede ser **ofuscado y protegido** al finalizar. La ofuscación oculta las cadenas de texto en claro del programa, sobre una copia para que su propio código fuente nunca se modifique. La anti-manipulación construye una versión Release endurecida sin símbolos, hace que el programa se niegue a ejecutarse bajo un depurador, y lo sella con su propio hash. Un programa administrado no puede guardar un secreto verdadero: esto detiene por tanto la manipulación ocasional y la depuración ordinaria, no a un ingeniero inverso paciente.
 
+### Correo electrónico
+
+La paleta FUNCTIONS tiene un grupo **Email** para que un programa use el correo como cliente, como servidor o ambos. Un cliente abre un buzón y envía con SMTP, lee con IMAP o POP3, compone un mensaje con sus adjuntos y lo entrega. Un servidor escucha los mensajes por SMTP en IPv4 e IPv6 y los toma uno a uno. Para el procesamiento, un mensaje recibido se analiza en sus partes y el correo entrante se filtra por reglas sobre el remitente, el asunto o el contenido. Claude Code los escribe con la biblioteca de correo del proyecto, como MailKit para C#; no se envía nada hasta que el programa se ejecuta, y el diseño solo registra la intención y los nombres, nunca una cuenta ni una contraseña.
+
 ## 20. Estructura del código fuente
 
 | Carpeta | Contenido |
@@ -649,6 +653,14 @@ Para las pruebas rápidas solamente, añada `--filter "FullyQualifiedName!~Gener
 | Security | Connect over TCP | Abre una conexión a un servidor, con un modo seguro opcional |
 | Security | Send over TCP | Envía un mensaje por una conexión |
 | Security | Receive over TCP | Lee el siguiente mensaje de una conexión |
+| Email | Open mailbox | Se conecta a un buzón como cliente con SMTP, IMAP o POP3 |
+| Email | Fetch email | Lee los mensajes del buzón, con un filtro |
+| Email | Compose email | Crea un mensaje con su cuerpo y sus adjuntos |
+| Email | Deliver email | Envía un mensaje compuesto a través de la conexión |
+| Email | Parse email | Analiza un mensaje recibido en sus partes |
+| Email | Filter email | Ordena los mensajes entrantes por reglas |
+| Email | Start email server | Recibe mensajes por SMTP en IPv4 e IPv6 |
+| Email | Receive email | Toma el siguiente mensaje recibido por el servidor |
 | General | Show message | Informa al usuario |
 | General | Instruction | Cualquier otro paso, descrito con sus palabras |
 

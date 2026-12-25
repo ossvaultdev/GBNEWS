@@ -102,7 +102,7 @@ Il README di ogni progetto dà i comandi per un telefono. Android richiede l'And
 
 ### Plug per settore e schermate pronte
 
-Le tavolozze di DESIGN e FUNCTIONS hanno plug e passi per scienza, amministrazione, finanza, video e audio, giochi e mobile. **ADD READY-MADE SCREENS** disegna le schermate, i collegamenti e le funzioni di un intero settore. Sono un disegno: Claude Code scrive poi il loro codice.
+Le tavolozze di DESIGN e FUNCTIONS hanno plug e passi per scienza, amministrazione, finanza, video e audio, giochi, e-mail e mobile. **ADD READY-MADE SCREENS** disegna le schermate, i collegamenti e le funzioni di un intero settore. Sono un disegno: Claude Code scrive poi il loro codice.
 
 ### Codice C# aggiunto al progetto
 
@@ -142,6 +142,10 @@ Un progetto C# può anche essere **offuscato e protetto** alla finalizzazione:
 - **Anti-manomissione** costruisce una versione Release irrobustita (senza simboli, senza supporto al debugger), fa sì che il programma finito rifiuti di essere eseguito sotto un debugger, e lo sigilla con il proprio hash così che una modifica successiva del file venga notata. Un programma gestito non può conservare un vero segreto: questo ferma quindi la manomissione occasionale e il debug ordinario, non un reverse-engineer paziente.
 
 Scegliete le opzioni quando create un progetto, o aggiungetele più tardi con lo strumento `add_security`.
+
+### E-mail
+
+La tavolozza FUNCTIONS ha un gruppo **Email** perché un programma possa usare la posta come client, come server o entrambi: aprire una casella e inviare con SMTP, recuperare e leggere con IMAP o POP3, comporre un messaggio con i suoi allegati, eseguire un server che riceve con SMTP su IPv4 e IPv6, ed elaborare la posta in arrivo analizzandola e filtrandola con regole. Claude Code li scrive con la libreria di posta del progetto, come MailKit per C#; il design registra solo l'intento e i nomi, mai un account né una password.
 
 ## Avvio
 

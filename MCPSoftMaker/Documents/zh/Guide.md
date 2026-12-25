@@ -475,6 +475,10 @@ C# 中常见的密码使用平台内置的、经过验证的密码学；后量�
 
 C# 项目在最终化时还可以被**混淆和保护**。混淆会隐藏程序的明文字符串，在一份副本上进行，使你自己的源代码绝不会被改动。防篡改会构建一个无符号的加固 Release 版本，使程序拒绝在调试器下运行，并用它自己的哈希封印它。托管程序无法保守真正的秘密：因此这些只能阻止随意的篡改和普通的调试，而不能阻止有耐心的逆向工程师。
 
+### 电子邮件
+
+FUNCTIONS 工具板有一个 **Email** 组，让程序能够以客户端、服务器或两者的方式处理电子邮件。客户端打开邮箱并通过 SMTP 发送，通过 IMAP 或 POP3 读取，编写带附件的邮件并将其投递。服务器在 IPv4 和 IPv6 上通过 SMTP 侦听消息，并逐条接收。在处理方面，收到的消息会被解析为各个部分，收到的邮件会按发件人、主题或内容的规则进行过滤。Claude Code 会用项目的邮件库来编写它们，例如用于 C# 的 MailKit；在程序运行之前不会发送任何内容，设计只记录意图和名称，绝不记录账户或密码。
+
 ## 20. 源代码结构
 
 | 文件夹 | 内容 |
@@ -649,6 +653,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Security | Connect over TCP | 打开到服务器的连接，带可选的安全模式 |
 | Security | Send over TCP | 在连接上发送一条消息 |
 | Security | Receive over TCP | 从连接读取下一条消息 |
+| Email | Open mailbox | 作为客户端通过 SMTP、IMAP 或 POP3 连接到邮箱 |
+| Email | Fetch email | 带过滤条件地从邮箱读取消息 |
+| Email | Compose email | 构建带正文和附件的邮件 |
+| Email | Deliver email | 通过连接发送已编写的邮件 |
+| Email | Parse email | 将收到的邮件解析为各个部分 |
+| Email | Filter email | 按规则对收到的邮件进行分类 |
+| Email | Start email server | 在 IPv4 和 IPv6 上通过 SMTP 接收消息 |
+| Email | Receive email | 取服务器收到的下一条消息 |
 | General | Show message | 通知用户 |
 | General | Instruction | 任何其他步骤，用您自己的话描述 |
 
