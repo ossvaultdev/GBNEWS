@@ -172,3 +172,12 @@ dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
 - [Reference guide](./MCPSoftMaker/Documents/Guide.md): every page, option and format
   ([PDF](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_EN.pdf)). The
   [French guide](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_FR.pdf) describes the previous version.
+
+## License
+
+Copyright (c) 2026 Antonio Scrima (GB News). All rights reserved.
+
+The source code is available for viewing only. Using, copying, modifying or
+distributing it requires prior written permission: see [LICENSE](./LICENSE).
+Third-party components, such as Bootstrap and jQuery in DPRMS, remain under their
+own licenses.
