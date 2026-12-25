@@ -19,6 +19,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest, ubuntu-latest, macos-latest]
+        # The suite is split in two so each job stays well under the timeout:
+        # "interface" runs everything except the programs the tool writes and runs,
+        # and "programs" runs just those (ExampleRunTests and GeneratedCodeTests).
         part:
           - { name: interface, filter: "FullyQualifiedName!~ExampleRunTests&FullyQualifiedName!~GeneratedCodeTests" }
           - { name: programs, filter: "FullyQualifiedName~ExampleRunTests|FullyQualifiedName~GeneratedCodeTests" }
