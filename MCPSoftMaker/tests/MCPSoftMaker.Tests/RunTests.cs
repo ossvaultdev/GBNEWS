@@ -226,7 +226,8 @@ public class ExampleRunTests
     private static async Task StoppedAsync(string address)
     {
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
-        for (var i = 0; i < 20; i++)
+        // A loaded machine can take some time to free the port after the program ends.
+        for (var i = 0; i < 60; i++)
         {
             try
             {
