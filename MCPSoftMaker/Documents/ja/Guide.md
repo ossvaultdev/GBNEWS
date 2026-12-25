@@ -479,7 +479,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - デザインがコードから読み戻されることはありません。コードに手作業で加えた変更はインターフェースに表示されません。
 - GitHub リポジトリは、先に GitHub で作成する必要があります。
 - プラグと既製の画面はデザインであり、コードは Claude Code が書きます。
-- MCPSoftMaker は GitHub Actions により Windows、Linux（Ubuntu）、macOS でビルド、インストール、テストされています。macOS では、インターフェースのテストはまだ実行されていません。Linux と macOS では、ウィンドウを実際に手で操作した人はまだいません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
+- MCPSoftMaker は GitHub Actions により Windows、Linux（Ubuntu）、macOS でビルド、インストール、テストされています。macOS では、各言語でレイアウトが同じかを確認するテスト（システムの文字計測に依存します）以外は、すべてのテストが実行されます。Linux と macOS では、ウィンドウを実際に手で操作した人はまだいません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
 - Linux と macOS では、**STOP** はウィンドウを持つファイナライズ済みプログラムを、保存の確認なしにすぐ終了します。
 - 完成済みの 18 個のサンプルはビルドし、テストに合格しています。33 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
 - RUN と FINALIZE は C#、Python、Rust のプロジェクトでテスト済みです。Node.js と Java のコマンドは各 README のものと同じですが、RUN からは試していません。

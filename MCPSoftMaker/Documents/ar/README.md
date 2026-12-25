@@ -187,7 +187,7 @@ dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
 
 ## الحدود
 
-- تبني GitHub Actions برنامج MCPSoftMaker وتثبّته وتختبره على Windows وLinux ‏(Ubuntu) وmacOS. ولم تُشغَّل بعد اختبارات واجهته على macOS. ولم يستخدم أحد نافذته يدويًا بعد على Linux وmacOS. ويحتاج أي نظام Unix آخر، مثل FreeBSD، إلى إصدار ‎.NET 11 خاص به، ولم يُجرَّب.
+- تبني GitHub Actions برنامج MCPSoftMaker وتثبّته وتختبره على Windows وLinux ‏(Ubuntu) وmacOS. وعلى macOS تُشغَّل جميع الاختبارات ما عدا الاختبار الذي يتحقق من أن التخطيط نفسه في كل اللغات، لأنه يعتمد على قياس النص في النظام. ولم يستخدم أحد نافذته يدويًا بعد على Linux وmacOS. ويحتاج أي نظام Unix آخر، مثل FreeBSD، إلى إصدار ‎.NET 11 خاص به، ولم يُجرَّب.
 - على Linux وmacOS، يُنهي **STOP** البرنامج المعتمد ذا النافذة فورًا، دون السؤال عن الحفظ.
 - اختُبر RUN وFINALIZE مع مشاريع C#‎ وPython وRust. أما أوامر Node.js وJava فلم تُجرَّب من RUN. ولا يمكن اعتماد تطبيق مخصص للهاتف.
 - لم تُختبر البرامج التي يكتبها Claude Code انطلاقًا من التصاميم الـ33.
