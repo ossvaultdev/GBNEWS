@@ -18,7 +18,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        # macOS is pinned to the Intel image: the arm64 "macos-latest" runners
+        # are often out of capacity and cancel the job before it starts. The
+        # tests do not depend on the processor, so Intel gives the same coverage.
+        os: [windows-latest, ubuntu-latest, macos-13]
         # The suite is split in two so each job stays well under the timeout:
         # "interface" runs everything except the programs the tool writes and runs,
         # and "programs" runs just those (ExampleRunTests and GeneratedCodeTests).
@@ -54,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-13]
     name: install (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
