@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "name": "FocusTimer",
+  "category": "Getting started",
+  "description": "A timer that alternates work and breaks, with the time that is left and the periods done.",
+  "guide": "Run it, set the minutes and click Start. The clock is in src/lib.rs, apart from the window: ask Claude Code to add a sound at the end of a period.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "rust",
+  "framework": "egui",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "One window, readable from afar.",
+      "width": 380,
+      "height": 400,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Label", "name": "PhaseText", "text": "Work", "x": 24, "y": 16, "width": 332, "height": 24},
+        {"kind": "Label", "name": "TimeText", "text": "25:00", "notes": "Very large. Minutes and seconds that are left.", "x": 24, "y": 48, "width": 332, "height": 72},
+        {"kind": "ProgressBar", "name": "PeriodBar", "notes": "Red for work, green for a break.", "x": 24, "y": 128, "width": 332, "height": 16},
+        {"kind": "Button", "name": "StartButton", "text": "Start", "notes": "Becomes Pause while the timer runs.", "x": 120, "y": 160, "width": 140, "height": 36},
+        {"kind": "Button", "name": "ResetButton", "text": "Reset", "x": 24, "y": 208, "width": 160, "height": 32},
+        {"kind": "Button", "name": "NextButton", "text": "Next", "notes": "A work period that is left early does not count.", "x": 196, "y": 208, "width": 160, "height": 32},
+        {"kind": "Slider", "name": "WorkSlider", "text": "25 minutes of work", "x": 24, "y": 260, "width": 332, "height": 24},
+        {"kind": "Slider", "name": "BreakSlider", "text": "5 minutes of break", "x": 24, "y": 296, "width": 332, "height": 24},
+        {"kind": "Label", "name": "DoneText", "text": "Work periods done: 0", "x": 24, "y": 340, "width": 332, "height": 24}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "EndPeriod",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:MainWindow.StartButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Calculate", "detail": "Time that has passed", "x": 260, "y": 40},
+        {"kind": "Condition", "detail": "Is the period over?", "x": 480, "y": 40},
+        {"kind": "Calculate", "detail": "Next period, and one more work period done", "x": 700, "y": 40},
+        {"kind": "Set value", "target": "control:MainWindow.TimeText", "detail": "Time that is left", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3, "label": "yes"}, {"from": 2, "to": 4, "label": "no"}, {"from": 3, "to": 4}]
+    }
+  ]
+}

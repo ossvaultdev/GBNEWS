@@ -1,6 +1,6 @@
 # MCPSoftMaker examples
 
-47 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
+51 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
 **IMPORT THIS EXAMPLE**. From Claude Code, ask: "import the MCPSoftMaker example Calculator in C:\Projects".
 
 ## Working programs
@@ -12,16 +12,20 @@ Their source code and their tests are included: import one, open **RUN**, then c
 | [BooksApi](BooksApi) | Web APIs | C#, ASP.NET Core Controllers | The API of a library: books, search by page, loans and returns. |
 | [Calculator](Calculator) | Getting started | C#, Windows Forms | A calculator for the mouse and the keyboard, with exact decimal numbers. |
 | [ContactsApi](ContactsApi) | Web APIs | C#, ASP.NET Core Minimal API | A REST API that adds, finds, changes and deletes contacts, with checked values. |
+| [FocusTimer](FocusTimer) | Getting started | Rust, egui | A timer that alternates work and breaks, with the time that is left and the periods done. |
 | [Guestbook](Guestbook) | Web sites | Python, Flask with Jinja2 pages | A guest book whose messages are saved in SQLite. |
 | [InventoryAdmin](InventoryAdmin) | Business | Python, Django | The stock of a small company, with the administration site of Django. |
 | [NotesSite](NotesSite) | Web sites | C#, ASP.NET Core Razor Pages | A web site to write, search, change and delete notes. |
+| [ParkingApi](ParkingApi) | Web APIs | Rust, Axum | The API of a car park: entries, exits, free places and the price of each stay. |
 | [PollSite](PollSite) | Web sites | C#, Blazor Server | A poll whose results change live in the browser of every visitor. |
 | [QuizSite](QuizSite) | Science and education | Python, FastAPI with Jinja2 pages | A quiz with its score and an explanation for each answer. |
+| [RecipeBook](RecipeBook) | Web sites | Rust, Axum with Askama pages | A recipe book whose quantities follow the number of guests, with a search by ingredient. |
 | [SnakeGame](SnakeGame) | Games | Python, Tkinter | The classic snake: eat, grow and avoid the walls. |
 | [TaskList](TaskList) | Getting started | C#, Avalonia | A list of tasks saved on the computer, for Windows, Linux and macOS. |
 | [TextEditor](TextEditor) | Getting started | Python, Tkinter | A text editor with its menu, shortcuts, undo and a count of the words. |
 | [TipCalculator](TipCalculator) | Mobile applications | C#, Blazor WebAssembly | Shares a restaurant bill with its tip. A phone installs it from the browser. |
 | [UnitConverter](UnitConverter) | Science and education | C#, WPF | Converts lengths, masses, temperatures and speeds. |
+| [WaterTracker](WaterTracker) | Mobile applications | Rust, Dioxus | Counts the glasses of water of the day and shows what is left before the goal. |
 | [WeatherStationApi](WeatherStationApi) | Science and education | Python, FastAPI | Receives the measurements of weather stations and computes their statistics. |
 
 ## Designs

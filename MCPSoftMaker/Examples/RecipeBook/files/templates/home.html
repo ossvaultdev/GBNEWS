@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<form>
+  <label for="search">Title or ingredient</label>
+  <input id="search" name="search" value="{{ search }}">
+  <button>Search</button>
+</form>
+<ul>
+  {% for recipe in recipes %}
+  <li><a href="/recipes/{{ recipe.id }}">{{ recipe.title }}</a></li>
+  {% else %}
+  <li>No recipe was found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

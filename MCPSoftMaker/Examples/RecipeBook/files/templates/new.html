@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}New recipe{% endblock %}
+{% block content %}
+<h1>New recipe</h1>
+{% if !error.is_empty() %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="tall">
+  <label for="title">Title</label>
+  <input id="title" name="title" value="{{ title }}" maxlength="80" required>
+  <label for="servings">Servings</label>
+  <input id="servings" name="servings" type="number" min="1" max="50" value="{{ servings }}" required>
+  <label for="ingredients">Ingredients, one a line, such as: 250 g flour</label>
+  <textarea id="ingredients" name="ingredients" rows="6" required>{{ ingredients }}</textarea>
+  <label for="steps">Steps</label>
+  <textarea id="steps" name="steps" rows="6">{{ steps }}</textarea>
+  <button>Save</button>
+</form>
+{% endblock %}
