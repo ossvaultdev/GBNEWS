@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "name": "RecipeBook",
+  "category": "Web sites",
+  "description": "A recipe book whose quantities follow the number of guests, with a search by ingredient.",
+  "guide": "Run it, open the address and change the number of guests of a recipe. The recipes are in memory: ask Claude Code to keep them in SQLite.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "rust",
+  "framework": "axum-askama",
+  "screens": [
+    {
+      "name": "HomePage",
+      "kind": "Page",
+      "notes": "Address: /",
+      "width": 800,
+      "height": 400,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "TextBox", "name": "SearchBox", "text": "onion", "notes": "Title or ingredient.", "x": 24, "y": 24, "width": 400, "height": 32},
+        {"kind": "Button", "name": "SearchButton", "text": "Search", "x": 440, "y": 24, "width": 112, "height": 32},
+        {"kind": "Button", "name": "NewButton", "text": "New recipe", "x": 640, "y": 24, "width": 136, "height": 32},
+        {"kind": "ListBox", "name": "RecipeList", "text": "Pancakes | Tomato soup", "x": 24, "y": 80, "width": 752, "height": 280}
+      ]
+    },
+    {
+      "name": "RecipePage",
+      "kind": "Page",
+      "notes": "Address: /recipes/{id}",
+      "width": 800,
+      "height": 440,
+      "mapX": 340,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Label", "name": "TitleText", "text": "Pancakes", "x": 24, "y": 24, "width": 400, "height": 32},
+        {"kind": "TextBox", "name": "GuestsBox", "text": "4", "notes": "1 to 50.", "x": 24, "y": 72, "width": 96, "height": 32},
+        {"kind": "Button", "name": "ComputeButton", "text": "Compute", "x": 136, "y": 72, "width": 112, "height": 32},
+        {"kind": "ListBox", "name": "IngredientList", "text": "250 g flour | 4 pieces eggs", "x": 24, "y": 120, "width": 752, "height": 128},
+        {"kind": "TextViewer", "name": "StepsText", "text": "Mix the flour and the eggs.", "x": 24, "y": 264, "width": 752, "height": 144}
+      ]
+    },
+    {
+      "name": "NewPage",
+      "kind": "Page",
+      "notes": "Address: /recipes/new. A wrong value shows the form again, with what was typed.",
+      "width": 800,
+      "height": 480,
+      "mapX": 340,
+      "mapY": 200,
+      "controls": [
+        {"kind": "TextBox", "name": "NewTitleBox", "text": "Title", "x": 24, "y": 24, "width": 560, "height": 32},
+        {"kind": "TextBox", "name": "ServingsBox", "text": "4", "x": 600, "y": 24, "width": 176, "height": 32},
+        {"kind": "TextArea", "name": "IngredientsArea", "text": "250 g flour", "notes": "One ingredient a line: a quantity, a unit and a name.", "x": 24, "y": 72, "width": 752, "height": 144},
+        {"kind": "TextArea", "name": "StepsArea", "text": "Steps", "x": 24, "y": 232, "width": 752, "height": 144},
+        {"kind": "Button", "name": "SaveButton", "text": "Save", "x": 24, "y": 400, "width": 112, "height": 32}
+      ]
+    }
+  ],
+  "links": [
+    {"from": "HomePage", "to": "RecipePage", "control": "RecipeList", "label": "Read"},
+    {"from": "HomePage", "to": "NewPage", "control": "NewButton", "label": "Add"},
+    {"from": "NewPage", "to": "RecipePage", "control": "SaveButton", "label": "Saved"}
+  ],
+  "functions": [
+    {
+      "name": "SaveRecipe",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:NewPage.SaveButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Are the values right?", "x": 260, "y": 40},
+        {"kind": "Write data", "detail": "New recipe", "x": 480, "y": 40},
+        {"kind": "Set value", "detail": "The error above the form", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 3, "label": "no"}]
+    }
+  ]
+}

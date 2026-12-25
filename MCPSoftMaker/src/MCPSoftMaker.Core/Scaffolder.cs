@@ -41,6 +41,7 @@ public static class Scaffolder
         "csharp" => CSharp(p, tests),
         "python" => Python(p, tests),
         "typescript" => TypeScript(p, tests),
+        "rust" => RustScaffolder.Files(p, tests),
         _ => Java(p, tests)
     };
 
@@ -160,7 +161,7 @@ public static class Scaffolder
         return files;
     }
 
-    private static string Owner(SoftProject p) => p.Author.Length > 0 ? p.Author : $"The {p.Name} authors";
+    internal static string Owner(SoftProject p) => p.Author.Length > 0 ? p.Author : $"The {p.Name} authors";
 
     internal static (string Install, string Start, string Test) Commands(SoftProject p) => Multiplatform(p) ? MobileScaffolder.Commands(p) : p.Language switch
     {
@@ -170,6 +171,7 @@ public static class Scaffolder
             ? "python -m uvicorn app.main:app --reload"
             : "python -m app.main", "python -m pytest"),
         "typescript" => ("npm install", "npm start", "npm test"),
+        "rust" => ("", "cargo run", "cargo test"),
         _ => ("", p.Framework == "swing" ? "mvn compile exec:java" : "mvn spring-boot:run", "mvn test")
     };
 
@@ -188,8 +190,9 @@ public static class Scaffolder
                     <OutputType>WinExe</OutputType>
                     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
                 """,
-            "wpf" => "\n    <OutputType>WinExe</OutputType>\n    <UseWPF>true</UseWPF>",
-            "winforms" => "\n    <OutputType>WinExe</OutputType>\n    <UseWindowsForms>true</UseWindowsForms>",
+            // Another system can then build the program, although only Windows starts it.
+            "wpf" => "\n    <EnableWindowsTargeting>true</EnableWindowsTargeting>\n    <OutputType>WinExe</OutputType>\n    <UseWPF>true</UseWPF>",
+            "winforms" => "\n    <EnableWindowsTargeting>true</EnableWindowsTargeting>\n    <OutputType>WinExe</OutputType>\n    <UseWindowsForms>true</UseWindowsForms>",
             _ => ""
         };
         var packages = p.Framework == "avalonia"
@@ -576,7 +579,7 @@ public static class Scaffolder
 
         """;
 
-    private const string Css = "body {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n}\n\nmain {\n  max-width: 1100px;\n  margin: 0 auto;\n  padding: 24px;\n}\n";
+    internal const string Css = "body {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n}\n\nmain {\n  max-width: 1100px;\n  margin: 0 auto;\n  padding: 24px;\n}\n";
 
     // ------------------------------------------------------------ Python
 
@@ -1350,6 +1353,11 @@ public static class Scaffolder
                       - run: npm install
                       - run: npm run build{(tests ? "\n      - run: npm test" : "")}
                 """,
+            // Rust is already installed on the computers of GitHub.
+            "rust" => $"""
+                      - run: rustup update stable --no-self-update
+                {(RustScaffolder.LinuxPackages(p) is { Length: > 0 } packages ? $"      - run: sudo apt-get update && sudo apt-get install -y {packages}\n" : "")}      - run: cargo {(tests ? "test" : "build")}
+                """,
             _ => $"""
                       - uses: actions/setup-java@v5
                         with:
@@ -1424,6 +1432,20 @@ public static class Scaffolder
                 CMD {(p.Framework == "flask"
                     ? "[\"python\", \"-m\", \"flask\", \"--app\", \"app.main\", \"run\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]"
                     : "[\"python\", \"-m\", \"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]")}
+
+                """,
+            "rust" => $"""
+                FROM rust:1-slim AS build
+                WORKDIR /source
+                COPY . .
+                RUN cargo build --release
+
+                FROM debian:stable-slim
+                COPY --from=build /source/target/release/{RustScaffolder.Package(p)} /usr/local/bin/app
+                USER 1000
+                ENV {RustScaffolder.AddressVariable}=0.0.0.0:3000
+                EXPOSE 3000
+                ENTRYPOINT ["app"]
 
                 """,
             "typescript" when IsReact(p) => """

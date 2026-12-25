@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+  color: #1f2a24;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #206939;
+}
+
+header a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+form.tall {
+  display: grid;
+  gap: 8px;
+}
+
+input, textarea, button {
+  padding: 8px;
+  border: 1px solid #8a968f;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  background: #206939;
+  color: #fff;
+  cursor: pointer;
+}
+
+.steps {
+  white-space: pre-line;
+}
+
+.error {
+  color: #a4262c;
+}

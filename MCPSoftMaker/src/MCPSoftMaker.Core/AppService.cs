@@ -24,7 +24,7 @@ public sealed class RunningApp
     public bool IsWindow => _window is not null;
     /// <summary>Raised on any thread when the output or the address has changed.</summary>
     public event Action? Changed;
-    /// <summary>The port given to a C# site, which does not listen to it at once.</summary>
+    /// <summary>The port given to a site, which does not listen to it at once.</summary>
     internal int Port { get; set; }
 
     public string Output
@@ -102,9 +102,9 @@ public sealed class AppService(DesignService design)
     /// <summary>The program built for a project. It is outside its folder, so that a new build does not disturb it.</summary>
     public string Folder(SoftProject project) => Path.Combine(Path.GetDirectoryName(_store.DatabasePath)!, "apps", project.Id.ToString(System.Globalization.CultureInfo.InvariantCulture));
 
-    /// <summary>The C# programs become an executable. The others start with their own tools, from the folder of the project.</summary>
+    /// <summary>The C# and Rust programs become an executable. The others start with their own tools, from the folder of the project.</summary>
     private static bool IsPublished(SoftProject project) =>
-        project.Language == "csharp" && project.Type != ProjectType.Mobile && project.Framework != Catalog.MauiDesktop;
+        project.Language == "rust" || project.Language == "csharp" && project.Type != ProjectType.Mobile && project.Framework != Catalog.MauiDesktop;
 
     public RunningApp? Running(long projectId) => _running.TryGetValue(projectId, out var app) && !app.Completion.IsCompleted ? app : null;
 
@@ -143,8 +143,10 @@ public sealed class AppService(DesignService design)
         Folders.Delete(next);
         try
         {
-            await RunService.CheckedAsync(project, new RunCommand("dotnet", "publish", $"src/{project.Code}", "-c", "Release", "-o", next), output, token);
-            var program = project.Code + (OperatingSystem.IsWindows() ? ".exe" : "");
+            var rust = project.Language == "rust";
+            var program = (rust ? RustScaffolder.Package(project.ForCode()) : project.Code) + (OperatingSystem.IsWindows() ? ".exe" : "");
+            if (rust) await BuildRustAsync(project, program, next, output, token);
+            else await RunService.CheckedAsync(project, new RunCommand("dotnet", "publish", $"src/{project.Code}", "-c", "Release", "-o", next), output, token);
             if (!File.Exists(Path.Combine(next, program))) throw new InvalidOperationException($"The build did not write {program}.");
             var files = Files(next);
 
@@ -186,10 +188,27 @@ public sealed class AppService(DesignService design)
         static string[] Files(string root) => Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories).Select(f => Path.GetRelativePath(root, f)).ToArray();
     }
 
+    private static async Task BuildRustAsync(SoftProject project, string program, string folder, Action<string> output, CancellationToken token)
+    {
+        // Named, because the user can have chosen another folder for all the programs in Rust.
+        await RunService.CheckedAsync(project, new RunCommand("cargo", "build", "--release", "--target-dir", "target"), output, token);
+        var built = Path.Combine(project.Folder, "target", "release");
+        Directory.CreateDirectory(folder);
+        if (!File.Exists(Path.Combine(built, program))) return;
+        File.Copy(Path.Combine(built, program), Path.Combine(folder, program));
+        if (!OperatingSystem.IsWindows() || project.Framework != "dioxus") return;
+        // With the GNU tools of Rust, the program looks for this library beside it. With the ones of Microsoft, it already holds it.
+        var processor = System.Runtime.InteropServices.RuntimeInformation.OSArchitecture.ToString();
+        var library = new DirectoryInfo(Path.Combine(built, "build")).EnumerateFiles("WebView2Loader.dll", SearchOption.AllDirectories)
+            .Where(f => string.Equals(f.Directory!.Name, processor, StringComparison.OrdinalIgnoreCase)).MaxBy(f => f.LastWriteTimeUtc);
+        library?.CopyTo(Path.Combine(folder, library.Name));
+    }
+
     /// <summary>Starts an application. A second start of a running one gives the first.</summary>
     public RunningApp Launch(SoftProject project)
     {
         if (Running(project.Id) is { } already) return already;
+        Computer.Check(project);
         var app = _store.App(project.Id) ?? throw new InvalidOperationException($"{project.Name} is not in the list of the applications.");
         var plan = RunService.Plan(project);
         var home = Directory.Exists(project.Folder);
@@ -198,7 +217,7 @@ public sealed class AppService(DesignService design)
         if (program.Length == 0 && !home) throw new InvalidOperationException($"The folder {project.Folder} no longer exists.");
 
         var running = new RunningApp(project.Id);
-        if (project.Type == ProjectType.Gui || project.Framework is "avalonia-mobile" or "kivy")
+        if (project.Type == ProjectType.Gui || project.Framework is "avalonia-mobile" or "kivy" or "dioxus")
         {
             var command = program.Length > 0 ? new RunCommand(program) : plan.Start;
             // Like RUN: the files that the program names without a folder are in the project.
@@ -218,6 +237,7 @@ public sealed class AppService(DesignService design)
                 RunService.Prepare(variables);
                 variables["ASPNETCORE_CONTENTROOT"] = Folder(project);
                 variables["ASPNETCORE_URLS"] = $"{usual.Scheme}://{usual.Host}:{running.Port}";
+                variables[RustScaffolder.AddressVariable] = $"127.0.0.1:{running.Port}";
             }, showErrors: true, cancellationToken: token), plan.Address);
         }
         else
@@ -231,7 +251,7 @@ public sealed class AppService(DesignService design)
         return running;
     }
 
-    /// <summary>The C# sites all expect the same port: the second one that runs receives another.</summary>
+    /// <summary>The sites of a language all expect the same port: the second one that runs receives another.</summary>
     private int FreePort(int usual)
     {
         var used = IPGlobalProperties.GetIPGlobalProperties().GetActiveTcpListeners().Select(l => l.Port)

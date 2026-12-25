@@ -124,7 +124,7 @@ public sealed partial class ApplicationsViewModel : WorkPage
     [RelayCommand]
     private void OpenAddress()
     {
-        if (Address is { } address) Process.Start(new ProcessStartInfo(address) { UseShellExecute = true })?.Dispose();
+        if (Address is { } address) Computer.Open(address);
     }
 
     [RelayCommand]

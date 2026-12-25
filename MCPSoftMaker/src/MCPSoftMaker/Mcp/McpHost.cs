@@ -35,6 +35,10 @@ public static class McpHost
     {
         var program = Path.Combine(AppContext.BaseDirectory, OperatingSystem.IsWindows() ? "MCPSoftMaker.exe" : "MCPSoftMaker");
         // Through the shell, so that the window does not hold the standard output of the server.
-        Process.Start(new ProcessStartInfo(program) { UseShellExecute = true, WorkingDirectory = AppContext.BaseDirectory })?.Dispose();
+        var start = OperatingSystem.IsWindows()
+            ? new ProcessStartInfo(program) { UseShellExecute = true }
+            : new ProcessStartInfo("/bin/sh", ["-c", "\"$0\" </dev/null >/dev/null 2>&1 &", program]);
+        start.WorkingDirectory = AppContext.BaseDirectory;
+        Process.Start(start)?.Dispose();
     }
 }

@@ -35,7 +35,8 @@ public class RunPlanTests
 public class ExampleRunTests
 {
     private const string CSharpPrograms = "Calculator TaskList UnitConverter TipCalculator", CSharpServers = "NotesSite ContactsApi BooksApi PollSite",
-        PythonPrograms = "TextEditor SnakeGame Guestbook", PythonServers = "WeatherStationApi QuizSite InventoryAdmin";
+        PythonPrograms = "TextEditor SnakeGame Guestbook", PythonServers = "WeatherStationApi QuizSite InventoryAdmin",
+        RustPrograms = "FocusTimer WaterTracker", RustServers = "RecipeBook ParkingApi";
 
     [Theory]
     [InlineData(CSharpPrograms)]
@@ -44,11 +45,26 @@ public class ExampleRunTests
     [InlineData(PythonServers)]
     public async Task The_tests_of_the_working_examples_pass(string names)
     {
+        await TestAsync(names);
+    }
+
+    [RustTheory]
+    [InlineData(RustPrograms)]
+    [InlineData(RustServers)]
+    public Task The_tests_of_the_Rust_examples_pass(string names) => TestAsync(names);
+
+    private static async Task TestAsync(string names)
+    {
         using var workspace = new TemporaryWorkspace();
         foreach (var name in names.Split(' '))
         {
             // Another name than the example: the code must not depend on it.
             var project = await ImportAsync(workspace, name, "My-" + name);
+            if (Computer.Refusal(project.Framework, OperatingSystem.IsWindows(), OperatingSystem.IsMacOS()) is { Length: > 0 } reason)
+            {
+                Assert.Equal(reason, (await Assert.ThrowsAsync<InvalidOperationException>(() => RunService.TestAsync(project, _ => { }, Limit()))).Message);
+                continue;
+            }
             var output = new Lines();
             var result = await RunService.TestAsync(project, output.Add, Limit());
             Assert.True(result.Success, $"{name}:\n{output}");
@@ -59,7 +75,7 @@ public class ExampleRunTests
     [Fact]
     public void No_working_example_is_forgotten() => Assert.Equal(
         PackageService.Examples().Where(e => e.HasCode).Select(e => e.Name).Order(),
-        string.Join(' ', CSharpPrograms, CSharpServers, PythonPrograms, PythonServers).Split(' ').Order());
+        string.Join(' ', CSharpPrograms, CSharpServers, PythonPrograms, PythonServers, RustPrograms, RustServers).Split(' ').Order());
 
     [Theory]
     [InlineData("Guestbook")]
@@ -68,7 +84,39 @@ public class ExampleRunTests
     [InlineData("InventoryAdmin")]
     [InlineData("PollSite")]
     [InlineData("TipCalculator")]
-    public async Task A_server_runs_until_it_is_stopped(string name)
+    public Task A_server_runs_until_it_is_stopped(string name) => RunUntilStoppedAsync(name);
+
+    [RustTheory]
+    [InlineData("RecipeBook")]
+    [InlineData("ParkingApi")]
+    public Task A_Rust_server_runs_until_it_is_stopped(string name) => RunUntilStoppedAsync(name);
+
+    /// <summary>A Rust program becomes an executable, which does not need Rust any more.</summary>
+    [RustTheory]
+    [InlineData("ParkingApi")]
+    public async Task A_Rust_program_is_finalized_and_used(string name)
+    {
+        using var workspace = new TemporaryWorkspace();
+        var apps = new AppService(workspace.Design);
+        var project = await ImportAsync(workspace, name, "My-" + name);
+        var app = await apps.FinishAsync(project, "1.0", "", _ => { }, Limit());
+        Assert.Equal(name.ToLowerInvariant() + (OperatingSystem.IsWindows() ? ".exe" : ""), app.Program);
+        Directory.Delete(Path.Combine(project.Folder, "target"), true);
+        var running = apps.Launch(project);
+        try
+        {
+            await AnswersAsync(await AddressAsync(running));
+        }
+        finally
+        {
+            apps.StopServers();
+            await running.Completion;
+        }
+        apps.Remove(project);
+        Assert.False(Directory.Exists(apps.Folder(project)));
+    }
+
+    private static async Task RunUntilStoppedAsync(string name)
     {
         using var workspace = new TemporaryWorkspace();
         var project = await ImportAsync(workspace, name, name);
@@ -198,5 +246,14 @@ public class ExampleRunTests
         private readonly List<string> _lines = [];
         public void Add(string line) { lock (_lines) _lines.Add(line); }
         public override string ToString() { lock (_lines) return string.Join('\n', _lines.TakeLast(200)); }
+    }
+}
+
+/// <summary>Skipped, and shown as such, on a computer without Rust.</summary>
+public sealed class RustTheoryAttribute : TheoryAttribute
+{
+    public RustTheoryAttribute()
+    {
+        if (ProcessRunner.FindOnPath("cargo", "cargo.exe") is null) Skip = "Rust is not installed.";
     }
 }

@@ -47,6 +47,40 @@ public class CoreTests
         Assert.Contains("nginx", File.ReadAllText(Path.Combine(folder, "Dockerfile")));
     }
 
+    [Theory]
+    [InlineData("My-App", "my-app")]
+    [InlineData("Match", "match-app")]
+    [InlineData("Axum", "axum-app")]
+    public async Task Rust_projects_have_a_name_that_Cargo_accepts(string name, string package)
+    {
+        using var workspace = new TemporaryWorkspace();
+        var project = (await workspace.Projects.CreateAsync(workspace.Options(name, "axum", ProjectType.WebApi, "rust") with { Docker = true })).Project;
+        Assert.Contains($"name = \"{package}\"", File.ReadAllText(Path.Combine(project.Folder, "Cargo.toml")));
+        Assert.Contains($"/release/{package} ", File.ReadAllText(Path.Combine(project.Folder, "Dockerfile")));
+        Assert.Contains("cargo test", File.ReadAllText(Path.Combine(project.Folder, ".github/workflows/build.yml")));
+        Assert.Contains(ClaudeService.Arguments(project), a => a.Contains("cargo clippy"));
+        Assert.Equal("cargo test", RunService.Plan(project).Test!.ToString());
+    }
+
+    [Fact]
+    public void Each_system_starts_only_its_programs()
+    {
+        Assert.NotEqual("", Computer.Refusal("wpf", windows: false, mac: true));
+        Assert.NotEqual("", Computer.Refusal(Catalog.MauiDesktop, windows: false, mac: false));
+        Assert.Equal("", Computer.Refusal(Catalog.MauiDesktop, windows: false, mac: true));
+        Assert.All(Catalog.Frameworks, f => Assert.Equal("", Computer.Refusal(f.Id, windows: true, mac: false)));
+        Assert.Equal(["avalonia", FinanceService.Application, "tkinter", "pyside6", "electron", "swing", "egui"],
+            Catalog.Frameworks.Where(f => f.Type == ProjectType.Gui && Computer.Refusal(f.Id, false, false).Length == 0).Select(f => f.Id));
+    }
+
+    [Fact]
+    public void The_folders_added_to_the_path_come_last_and_once()
+    {
+        var separator = Path.PathSeparator;
+        Assert.Equal($"/a{separator}/b/{separator}/c", Computer.Extend($"/a{separator}/b/", ["/b", "/c", "/c"]));
+        Assert.Equal("/c", Computer.Extend("", ["/c"]));
+    }
+
     [Fact]
     public async Task Python_sites_use_the_right_templates_and_hold_no_secret()
     {

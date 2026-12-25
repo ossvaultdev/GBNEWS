@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ crate::APP_NAME }}{% endblock %}</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header><a href="/">{{ crate::APP_NAME }}</a> <a href="/recipes/new">New recipe</a></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

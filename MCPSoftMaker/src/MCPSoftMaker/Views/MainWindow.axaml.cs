@@ -67,12 +67,11 @@ public partial class MainWindow : Window
 
     private void WaitForReopening()
     {
-        if (Program.Reopened is not { } signal) return;
-        ThreadPool.RegisterWaitForSingleObject(signal, (_, _) => Dispatcher.UIThread.Post(() =>
+        _ = Program.Interface?.ListenAsync(() => Dispatcher.UIThread.Post(() =>
         {
             if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
             Activate();
-        }), null, Timeout.Infinite, executeOnlyOnce: false);
+        }));
     }
 
     private async Task<bool> AskAsync(string question) => await ShowAsync(question, null) is not null;

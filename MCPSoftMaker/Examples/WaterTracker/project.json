@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "name": "WaterTracker",
+  "category": "Mobile applications",
+  "description": "Counts the glasses of water of the day and shows what is left before the goal.",
+  "guide": "Run it to see it in a window with the size of a phone. The README of the project explains how to put it on a phone. The day is in memory: ask Claude Code to save it.",
+  "type": "Mobile",
+  "navigation": "Stack",
+  "language": "rust",
+  "framework": "dioxus",
+  "screens": [
+    {
+      "name": "HomeScreen",
+      "kind": "Screen",
+      "notes": "One screen, with large buttons.",
+      "width": 390,
+      "height": 780,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {"kind": "Label", "name": "TotalText", "text": "0.75 l", "x": 16, "y": 24, "width": 358, "height": 64},
+        {"kind": "ProgressBar", "name": "WaterBar", "notes": "Part of the goal.", "x": 16, "y": 104, "width": 358, "height": 20},
+        {"kind": "Label", "name": "AdviceText", "text": "1.25 l to go", "x": 16, "y": 140, "width": 358, "height": 24},
+        {"kind": "Button", "name": "SmallButton", "text": "+ 150 ml", "x": 16, "y": 184, "width": 114, "height": 48},
+        {"kind": "Button", "name": "MediumButton", "text": "+ 250 ml", "x": 138, "y": 184, "width": 114, "height": 48},
+        {"kind": "Button", "name": "LargeButton", "text": "+ 500 ml", "x": 260, "y": 184, "width": 114, "height": 48},
+        {"kind": "Button", "name": "UndoButton", "text": "Take the last glass back", "x": 16, "y": 248, "width": 358, "height": 48},
+        {"kind": "Slider", "name": "GoalSlider", "text": "2.00 l", "notes": "From 1 to 4 litres.", "x": 16, "y": 328, "width": 358, "height": 24}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddGlass",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:HomeScreen.MediumButton", "detail": "Click", "x": 40, "y": 40},
+        {"kind": "Calculate", "detail": "Total of the day", "x": 260, "y": 40},
+        {"kind": "Set value", "target": "control:HomeScreen.TotalText", "detail": "Total", "x": 480, "y": 40},
+        {"kind": "Set value", "target": "control:HomeScreen.WaterBar", "detail": "Part of the goal", "x": 700, "y": 40}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+    }
+  ]
+}
