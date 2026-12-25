@@ -30,7 +30,7 @@ MCPSoftMaker 无需您自己编写代码即可制作程序。您用可视化屏�
 
 | 工具 | 用途 | 在终端中检查 |
 | --- | --- | --- |
-| Windows 10 或 11 | 安装程序。本程序用 Avalonia 构建，但只在 Windows 上测试过 |  |
+| Windows 10 或 11、带图形桌面的 Linux，或 macOS | MCPSoftMaker |  |
 | .NET 11 SDK，https://dotnet.microsoft.com | MCPSoftMaker 和 C# 项目 | `dotnet --version` |
 | Git，https://git-scm.com | 每个项目的历史记录 | `git --version` |
 | 已登录的 Claude Code 或其 Visual Studio Code 扩展 | 编写程序。完整示例不需要它 | `claude --version` |
@@ -43,6 +43,7 @@ MCPSoftMaker 无需您自己编写代码即可制作程序。您用可视化屏�
 | Python | Python 3，来自 https://www.python.org |
 | TypeScript 或 JavaScript | Node.js，来自 https://nodejs.org |
 | Java | Java JDK 和 Maven，https://maven.apache.org |
+| Rust | 从 https://rustup.rs 安装 Rust。在 Windows 上，其安装程序还会提供 Visual Studio 的 C++ 工具：请接受 |
 | Android application | Android Studio，其中包含 Java 和 Android SDK |
 | Local language models | Ollama，https://ollama.com |
 
@@ -62,14 +63,27 @@ cd GBNEWS
 
 ### 2.3 安装并创建图标
 
+在 Windows 上：
+
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 ```
 
-1. 脚本会构建 MCPSoftMaker，并将其连同示例复制到 `%LOCALAPPDATA%\Programs\MCPSoftMaker`。不需要管理员权限。
-2. 桌面上会出现 **MCPSoftMaker** 图标。双击它。
+在 Linux、macOS 和其他 Unix 系统上：
 
-不安装直接试用：`dotnet run --project MCPSoftMaker\src\MCPSoftMaker`
+```
+./MCPSoftMaker/install.sh
+```
+
+脚本会构建 MCPSoftMaker，并将其连同示例一起复制。不需要管理员权限。然后通过图标启动它：
+
+| 系统 | 图标 | 程序文件夹 |
+| --- | --- | --- |
+| Windows | 在桌面上 | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Linux 和其他 Unix | 在应用程序菜单中。在终端中：`~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
+| macOS | 在个人文件夹的“应用程序”文件夹中 | `~/Applications/MCPSoftMaker.app` |
+
+不安装直接试用：`dotnet run --project MCPSoftMaker/src/MCPSoftMaker`
 
 ### 2.4 选择语言
 
@@ -82,27 +96,23 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 这是可选的：它让您能在对话中创建和修改设计（第 10 章）。
 
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1 -ClaudeCode
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   (Windows)
+./MCPSoftMaker/install.sh --claude-code                                         (Linux, macOS)
 ```
 
 重新启动 Claude Code，然后说：“打开 MCPSoftMaker”。
 
 ### 2.6 更新
 
-关闭 MCPSoftMaker 和使用它的 Claude Code 会话，然后：
-
-```
-git pull
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
-```
+关闭 MCPSoftMaker 和正在使用它的 Claude Code 会话，运行 `git pull`，然后按第 2.3 章重新安装。
 
 您的项目会保留。旧版本的数据库会在首次启动时自动更新。
 
 ### 2.7 卸载
 
 1. 如果您连接过 Claude Code，请运行 `claude mcp remove --scope user softmaker`。
-2. 删除桌面图标和文件夹 `%LOCALAPPDATA%\Programs\MCPSoftMaker`。
-3. 如果还要删除项目列表、项目的设计和已定稿的程序，请删除 `%LOCALAPPDATA%\MCPSoftMaker`。您的项目文件夹在别处，会保留。
+2. 删除图标和程序文件夹（第 2.3 章）。在 Linux 上，图标是文件 `~/.local/share/applications/mcpsoftmaker.desktop`。
+3. 如果还要删除项目列表、项目的设计和已定稿的程序，请删除数据文件夹：Windows 上为 `%LOCALAPPDATA%\MCPSoftMaker`，Linux 上为 `~/.local/share/MCPSoftMaker`，macOS 上为 `~/Library/Application Support/MCPSoftMaker`。您的项目文件夹在别处，会保留。
 
 ## 3. 第一步：五分钟内运行一个示例
 
@@ -117,9 +127,9 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 5. 第一次构建时间稍长。服务器就绪后会出现 **OPEN IN BROWSER**：单击它。
 6. 完成后单击 **STOP**。
 
-共有 47 个示例：
+共有 51 个示例：
 
-- **WORKING PROGRAM**（14 个）：包含代码及其测试。不需要 Claude 账户。
+- **WORKING PROGRAM**（18 个）：包含代码及其测试。不需要 Claude 账户。
 - **DESIGN**（33 个）：屏幕、链接、函数和数据都已绘制，项目从一个空白的首屏开始。按您的意愿修改设计，然后让 Claude Code 编写程序（第 6 章）。
 
 ![浏览器中的两个示例](../images/example-sites.png)
@@ -161,6 +171,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 | --- | --- |
 | 适用于 Windows、Linux 和 Mac 的程序 | GUI application, C#, Avalonia |
 | Windows 程序 | GUI application, C#, WPF or Windows Forms |
+| 只有一个小文件的快速程序 | 用 Rust 编写的图形应用、Web 服务器或 Web API |
 | 简单的 Python 程序 | GUI application, Python, Tkinter |
 | 很少使用 JavaScript 的网站 | Web server, C# Razor Pages, or Python Django |
 | 无需重新加载即可变化的页面 | Web server, Blazor or React |
@@ -323,7 +334,7 @@ Claude Code 可以修改项目文件，并运行其构建、测试和软件包�
 
 ### 进行备份
 
-在进行重大更改或移除项目之前，请使用 **EXPORT**。要保存全部内容，还请在 MCPSoftMaker 关闭时复制 `%LOCALAPPDATA%\MCPSoftMaker`。
+在进行重大更改或移除项目之前，请使用 **EXPORT**。要保存全部内容，还请在 MCPSoftMaker 关闭时复制数据文件夹（第 2.7 章）。
 
 ## 9. 使用您的应用
 
@@ -343,8 +354,8 @@ Claude Code 可以修改项目文件，并运行其构建、测试和软件包�
 | REMOVE | 将其从列表中移除。项目会保留 |
 
 - 关闭 MCPSoftMaker 时，网页程序会停止。
-- 两个 C# 网页程序可以同时运行：第二个会自动获得另一个端口。
-- 定稿新版本时，C# 程序写入自己文件夹的文件会保留。**REMOVE** 会删除它们。
+- 两个 C# 或 Rust 网页程序可以同时运行：第二个会自动获得另一个端口。
+- 定稿新版本时，C# 或 Rust 程序写入自己文件夹的文件会保留。**REMOVE** 会删除它们。
 - Python、Node.js 或 Java 程序从其项目文件夹启动：请勿移动该文件夹。
 
 ## 10. 在与 Claude 的对话中工作
@@ -376,7 +387,7 @@ MCPSoftMaker 连接到 Claude Code 后（第 2.5 章），用您自己的话提�
 | The program could not be built, during the installation<br>安装过程中无法构建程序 | 检查 `dotnet --version`：必须以 11 开头 |
 | Close MCPSoftMaker... before installing<br>安装前请关闭 MCPSoftMaker... | 关闭窗口和使用它的 Claude Code 会话 |
 | Claude Code was not found<br>找不到 Claude Code | 安装 Claude Code 或其 Visual Studio Code 扩展，然后登录 |
-| Python, npm or Maven was not found<br>找不到 Python、npm 或 Maven | 安装该语言的工具（第 2.1 章），然后重新启动 MCPSoftMaker |
+| Python, npm, Maven or Rust was not found<br>找不到 Python、npm、Maven 或 Rust | 安装该语言的工具（第 2.1 章），然后重新启动 MCPSoftMaker |
 | No example was found<br>找不到任何示例 | 重新安装：示例会复制到程序旁边 |
 | The project folder is not empty<br>项目文件夹不是空的 | 选择其他名称或其他文件夹 |
 | A project is already named...<br>已有同名项目... | 选择其他名称，或在 PROJECTS 中重命名第一个项目 |

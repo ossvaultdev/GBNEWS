@@ -65,7 +65,7 @@ public class AgentTests
         Assert.Contains("written", (await Run("write_file", new { path = "sub/a.txt", content = "x" }, true)).Answer);
         Assert.Equal("x", (await Run("read_file", new { path = "sub/a.txt" })).Answer);
         Assert.Contains("sub/a.txt (1)", (await Run("list_files", new { })).Answer);
-        foreach (var path in new[] { "../x.txt", "sub/../../x.txt", "C:/Windows/win.ini", "/x.txt", "../work2/x" })
+        foreach (var path in new[] { "../x.txt", "sub/../../x.txt", "C:/Windows/win.ini", "/x.txt", "../work2/x", "..\\x.txt", "D:x.txt" })
             Assert.Contains("outside", (await Run("write_file", new { path, content = "x" }, true)).Answer);
     }
 

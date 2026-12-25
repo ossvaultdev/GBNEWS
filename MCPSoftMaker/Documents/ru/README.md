@@ -4,7 +4,7 @@
 
 > Основными являются английский интерфейс и английские документы: переводы написаны Claude и не проверялись носителями языка.
 
-MCPSoftMaker — это графическая программа и сервер MCP для Claude Code. Вы рисуете программу с помощью визуального экрана, а Claude Code пишет её исходный код в настоящем проекте на вашем диске.
+MCPSoftMaker — это графическая программа и сервер MCP для Claude Code. Вы рисуете программу с помощью визуального экрана, а Claude Code пишет её исходный код в настоящем проекте на вашем диске. Она работает в Windows, Linux и macOS.
 
 ![Магазин, нарисованный в MCPSoftMaker: дизайн, палитра и свойства](design.png)
 
@@ -12,12 +12,12 @@ MCPSoftMaker — это графическая программа и серве�
 | --- | --- |
 | [Руководство пользователя](UserGuide.md) ([PDF](UserGuide.pdf)) | Как установить программу и пользоваться ею, шаг за шагом |
 | [Справочное руководство](Guide.md) ([PDF](Guide.pdf)) | Каждая страница, параметр, формат и ограничение |
-| [Примеры](../../Examples/README.md) | 47 проектов для импорта (на английском языке) |
+| [Примеры](../../Examples/README.md) | 51 проектов для импорта (на английском языке) |
 | [Все языки](../README.md) | Документы на десяти языках |
 
 ## Обзор в картинках
 
-**1. Начните с примера или с нового проекта.** 14 примеров — готовые программы с тестами, а 33 — дизайны, которые можно изменить и поручить написать.
+**1. Начните с примера или с нового проекта.** 18 примеров — готовые программы с тестами, а 33 — дизайны, которые можно изменить и поручить написать.
 
 ![Страница EXAMPLES](../images/examples.png)
 
@@ -43,7 +43,7 @@ MCPSoftMaker — это графическая программа и серве�
 
 ## Возможности
 
-- **Новый проект**: настольное приложение, веб-сервер, веб-API или мобильное приложение на C#, Python, TypeScript, JavaScript или Java. Для каждого фреймворка указана лицензия, платные компоненты отмечены. Тесты, GitHub Actions, Dockerfile, лицензия и README включены или добавляются по желанию.
+- **Новый проект**: настольное приложение, веб-сервер, веб-API или мобильное приложение на C#, Python, TypeScript, JavaScript, Java или Rust. Для каждого фреймворка указана лицензия, платные компоненты отмечены. Тесты, GitHub Actions, Dockerfile, лицензия и README включены или добавляются по желанию.
 - **Сначала локально**: проект находится в локальной папке с репозиторием Git. Можно подключить и синхронизировать существующий репозиторий GitHub.
 - **Редактор**: находит Visual Studio Code, Cursor, Visual Studio и Rider и устанавливает расширения языка в Visual Studio Code и Cursor.
 - **Рабочие пространства**: одно на проект, по группам. Дерево показывает весь проект. Рабочее пространство можно заблокировать.
@@ -59,7 +59,7 @@ MCPSoftMaker — это графическая программа и серве�
 - **APPLICATIONS**: финализированные программы с версией и заметками: их можно запустить, остановить, обновить или убрать.
 - **PROJECTS**: копирование, переименование, экспорт, импорт и удаление проектов из базы данных. Экспортированный проект — это один файл `.softmaker`, с исходным кодом или без него. Секреты и файлы, которые игнорирует Git, в него не попадают.
 - **Десять языков**: интерфейс запускается на английском. Список справа вверху переключает его на французский, немецкий, итальянский, испанский, португальский, китайский, японский, арабский или русский, и каждая страница сохраняет своё расположение.
-- **EXAMPLES**: 47 проектов для всех фреймворков, в папке [Examples](../../Examples/README.md).
+- **EXAMPLES**: 51 проектов для всех фреймворков, в папке [Examples](../../Examples/README.md).
 
 ### Настольные приложения
 
@@ -69,8 +69,9 @@ MCPSoftMaker — это графическая программа и серве�
 | Python | Tkinter, PySide6 |
 | TypeScript | Electron |
 | Java | Swing |
+| Rust | egui |
 
-Проекту .NET MAUI нужна ещё одна установка, для которой требуются права администратора: `dotnet workload install maui-windows`.
+Программы WPF и Windows Forms запускаются только в Windows. Linux и macOS всё же могут их собрать. Проекту .NET MAUI нужна ещё одна установка, для которой требуются права администратора: `dotnet workload install maui-windows`.
 
 ### Веб-сайты и веб-API
 
@@ -80,6 +81,7 @@ MCPSoftMaker — это графическая программа и серве�
 | Python | Django, Flask с Jinja2, FastAPI с Jinja2 | FastAPI |
 | TypeScript or JavaScript | React (TSX или JSX), Express с EJS | Express |
 | Java | Spring Boot с Thymeleaf | Spring Boot REST |
+| Rust | Axum с Askama | Axum |
 
 - **Django** поставляется с сайтом администрирования и SQLite. На настоящем сервере задайте `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` и, при работе через HTTPS, `DJANGO_TRUSTED_ORIGINS`.
 - **React** использует Vite. Страницы работают в браузере: их данные приходят из веб-API. Dockerfile отдаёт их через nginx.
@@ -94,6 +96,7 @@ MCPSoftMaker — это графическая программа и серве�
 | Kivy | Python | Android и iPhone |
 | Expo | TypeScript | Android и iPhone |
 | Android | Java | Android |
+| Dioxus | Rust | Android, iPhone и компьютер |
 
 README каждого проекта содержит команды для телефона. Для Android нужны Android SDK и Java; для iPhone нужен Mac с Xcode.
 
@@ -114,7 +117,7 @@ README каждого проекта содержит команды для те
 
 Агент Claude использует Claude API, который оплачивается отдельно от Claude Code:
 
-```powershell
+```
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 ```
 
@@ -124,25 +127,35 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 Вам нужны .NET 11 SDK, Git и Claude Code (или его расширение для Visual Studio Code) с выполненным входом в вашу учётную запись.
 
-```powershell
-dotnet run --project MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj
+Эти команды одинаковы в Windows, Linux и macOS:
+
+```
+git clone https://github.com/ossvaultdev/GBNEWS.git
+cd GBNEWS
+dotnet run --project MCPSoftMaker/src/MCPSoftMaker
 ```
 
-Чтобы установить программу со значком на рабочем столе:
+В Windows, чтобы установить программу со значком на рабочем столе:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
+```
+
+В Linux, macOS и других системах Unix, чтобы установить её со значком среди приложений:
+
+```
+./MCPSoftMaker/install.sh
 ```
 
 ## Использование из Claude Code
 
 В этом репозитории файл `.mcp.json` объявляет сервер `softmaker`. Соберите его один раз, перезапустите Claude Code, одобрите сервер и введите `/softmaker`:
 
-```powershell
-dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
+```
+dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
 ```
 
-Чтобы использовать его из любой папки, установите его командой `install.ps1 -ClaudeCode`.
+Чтобы использовать его из любой папки, установите его командой `install.ps1 -ClaudeCode` в Windows или `install.sh --claude-code` в Linux и macOS.
 
 Claude может открыть интерфейс, импортировать пример, создавать, копировать и экспортировать проекты, добавлять экраны, элементы управления, связи, источники данных, функции, готовые экраны, модели, агентов, сервер REST и инструменты Claude Code, читать дизайн и обрабатывать запросы, сохранённые кнопкой **LEAVE FOR CLAUDE CODE**. Открытый интерфейс показывает изменения в течение двух секунд.
 
@@ -152,13 +165,15 @@ Claude может открыть интерфейс, импортировать 
 
 ## Ограничения
 
-- RUN и FINALIZE проверены на проектах C# и Python. Команды для Node.js и Java из RUN не проверялись. Приложение для телефона финализировать нельзя.
+- GitHub Actions собирает, устанавливает и проверяет MCPSoftMaker в Windows, Linux (Ubuntu) и macOS. В Linux и macOS его окном ещё никто не пользовался вручную. Другой системе Unix, например FreeBSD, нужна своя версия .NET 11; такие системы не проверялись.
+- В Linux и macOS **STOP** сразу завершает финализированную программу с окном, не предлагая сохранить.
+- RUN и FINALIZE проверены на проектах C#, Python и Rust. Команды для Node.js и Java из RUN не проверялись. Приложение для телефона финализировать нельзя.
 - Программы, которые Claude Code пишет по 33 дизайнам, не проверялись.
 - Импортированный проект содержит код, который мог написать кто-то другой: запускайте его, только если доверяете автору.
 - Репозиторий GitHub должен уже существовать: MCPSoftMaker его не создаёт.
 - Конфликт синхронизации никогда не решается принудительно: обмен отменяется, и конфликт нужно устранить в редакторе.
 - Дизайн не считывается обратно из исходного кода. Изменения, сделанные в коде, не появляются в интерфейсе.
-- Проекты C#, Django, Flask, FastAPI, React, Express, Swing и Spring Boot, Tkinter, PySide6, Electron, настольная версия мобильного Avalonia, PWA и Expo были собраны или проверены. Окно Kivy и проект Android Java ещё не запускались.
+- Проекты C#, Django, Flask, FastAPI, React, Express, Swing и Spring Boot, Tkinter, PySide6, Electron, настольная версия мобильного Avalonia, PWA, Expo и проекты Rust были собраны или проверены. Окно Kivy и проект Android Java ещё не запускались.
 - Файлы Dockerfile и процессы GitHub Actions ещё не запускались.
 - Ни одно приложение ещё не устанавливалось на телефон. Код для Android, iPhone и мобильного MAUI компилируется, но установочные пакеты не собирались.
 - .NET MAUI для компьютеров был собран и запущен в Windows, но не на Mac.
@@ -170,7 +185,15 @@ Claude может открыть интерфейс, импортировать 
 
 ## Хранение и безопасность
 
-Рабочие пространства хранятся в `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db` (SQLite). Задайте `MCPSOFTMAKER_DB`, чтобы использовать другой файл. Финализированные программы C# находятся рядом, в папке `apps`. Никогда не пишите пароль в запросе или в источнике данных: они не шифруются. Дизайн также записывается в `.softmaker/DESIGN.md` внутри проекта, поэтому он отправляется в его репозиторий GitHub.
+Рабочие пространства хранятся в `softmaker.db` (SQLite), в папке данных:
+
+| Система | Папка данных |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\MCPSoftMaker` |
+| Linux и другие Unix | `~/.local/share/MCPSoftMaker` |
+| macOS | `~/Library/Application Support/MCPSoftMaker` |
+
+Задайте `MCPSOFTMAKER_DB`, чтобы использовать другой файл. Финализированные программы C# и Rust находятся рядом, в папке `apps`. Никогда не пишите пароль в запросе или в источнике данных: они не шифруются. Дизайн также записывается в `.softmaker/DESIGN.md` внутри проекта, поэтому он отправляется в его репозиторий GitHub.
 
 ## Структура
 
@@ -180,8 +203,8 @@ Claude может открыть интерфейс, импортировать 
 - `Documents`: документы на десяти языках, отдельная папка для каждого перевода. `python build.py` создаёт их файлы PDF.
 - `tests/MCPSoftMaker.Tests`: ядро, пакеты, интерфейс (имитация мыши), сервер MCP, созданный код и примеры. `Screenshots.cs` заново рисует изображения руководств.
 
-```powershell
-dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+```
+dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
-Тесты `GeneratedCodeTests` и `ExampleRunTests` собирают и запускают настоящие проекты и занимают несколько минут. Вторым нужен Python 3. Для запуска только быстрых тестов добавьте `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
+Тесты `GeneratedCodeTests` и `ExampleRunTests` собирают и запускают настоящие проекты и занимают несколько минут. Вторым нужен Python 3, а для примеров на Rust — ещё и Rust. GitHub Actions запускает все тесты в Windows, Linux и macOS. Для запуска только быстрых тестов добавьте `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.

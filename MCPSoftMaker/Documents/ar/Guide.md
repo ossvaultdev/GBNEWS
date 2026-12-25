@@ -101,7 +101,7 @@ MCPSoftMaker برنامجان في واحد:
 
 | الملف | المحتوى |
 | --- | --- |
-| `src/<Name>` | الشيفرة المصدرية (`app` في Python، و`src` في TypeScript وJava) |
+| `src/<Name>` | الشيفرة المصدرية (`app` في Python، و`src` في TypeScript وJava وRust) |
 | `tests` | الاختبارات الآلية، إذا اختيرت |
 | `README.md` | أوامر بدء البرنامج واختباره |
 | `.gitignore`, `.gitattributes`, `.editorconfig` | إعدادات Git والمحررات |
@@ -120,7 +120,7 @@ MCPSoftMaker برنامجان في واحد:
 | `<Name>.Agents`, `<Name>.AgentApp` | وكلاء الذكاء الاصطناعي، وبرنامج لتشغيلهم في طرفية |
 | `<Name>.Api` | خادم REST للثلاثة الأخرى |
 
-يستخدمها برنامج C#‎ مباشرة. ويستخدمها برنامج Python أو TypeScript أو Java عبر خادم REST.
+يستخدمها برنامج C#‎ مباشرة. ويستخدمها برنامج Python أو TypeScript أو Java أو Rust عبر خادم REST.
 
 ## 4. DESIGN
 
@@ -269,6 +269,7 @@ MCPSoftMaker برنامجان في واحد:
 | Python | `python -m pytest` و`pip install` و`py_compile`؛ ومع Django، ‏`makemigrations` و`migrate` و`check` |
 | TypeScript, JavaScript | `npm install`, `npm run build`, `npm test` |
 | Java | `mvn test`, `compile`, `package` |
+| Rust | `cargo build`, `check`, `test`, `clippy`, `fmt`, `add` |
 
 يعثر MCPSoftMaker على Claude Code في PATH أو في مجلده المعتاد أو في إضافة Visual Studio Code أو Cursor. عيّن `MCPSOFTMAKER_CLAUDE` لاستخدام نسخة أخرى.
 
@@ -291,7 +292,7 @@ MCPSoftMaker برنامجان في واحد:
 ### ما يفعله FINALIZE
 
 1. يشغّل الاختبارات. وأي فشل يوقف كل شيء.
-2. يُنشر برنامج C#‎ بوضع Release في `%LOCALAPPDATA%\MCPSoftMaker\apps`، منفصلًا عن المشروع: يمكنك مواصلة تغيير الشيفرة أثناء استخدام الإصدار الجاهز. وتُنسخ الملفات التي كتبها الإصدار السابق في مجلده إلى المجلد الجديد.
+2. يُبنى برنامج C#‎ أو Rust بوضع Release في مجلد `apps` ضمن البيانات (الفصل 19)، منفصلًا عن المشروع: يمكنك مواصلة تغيير الشيفرة أثناء استخدام الإصدار الجاهز. وتُنسخ الملفات التي كتبها الإصدار السابق في مجلده إلى المجلد الجديد.
 3. يحتفظ برنامج Python أو Node.js أو Java أو ‎.NET MAUI بأوامره ويبدأ من مشروعه.
 4. يُسجَّل الإصدار والملاحظات والتاريخ.
 
@@ -347,7 +348,7 @@ MCPSoftMaker برنامجان في واحد:
 
 *EXAMPLES.*
 
-يغطي 47 مثالًا كل أطر العمل وهذه المجالات: البداية والذكاء الاصطناعي والأعمال والمالية والألعاب والوسائط وتطبيقات الجوال والعلوم والتعليم وواجهات API للويب ومواقع الويب. 14 منها برامج كاملة مع اختباراتها، و33 تصاميم. القائمة الكاملة موجودة في `MCPSoftMaker/Examples/README.md`.
+يغطي 51 مثالًا كل أطر العمل وهذه المجالات: البداية والذكاء الاصطناعي والأعمال والمالية والألعاب والوسائط وتطبيقات الجوال والعلوم والتعليم وواجهات API للويب ومواقع الويب. 18 منها برامج كاملة مع اختباراتها، و33 تصاميم. القائمة الكاملة موجودة في `MCPSoftMaker/Examples/README.md`.
 
 المثال مجلد له محتوى المشروع المصدَّر نفسه. لإضافة مثالك:
 
@@ -388,8 +389,9 @@ MCPSoftMaker برنامجان في واحد:
 
 | التثبيت | الأمر |
 | --- | --- |
-| في مستودع GBNEWS | `dotnet build MCPSoftMaker\src\MCPSoftMaker -c Release`، ثم أعد تشغيل Claude Code ووافق على الخادم `softmaker` |
-| في كل المجلدات | `install.ps1 -ClaudeCode` |
+| في مستودع GBNEWS | `dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release`، ثم أعد تشغيل Claude Code ووافق على الخادم `softmaker` |
+| في كل المجلدات، على Windows | `install.ps1 -ClaudeCode` |
+| في كل المجلدات، على Linux وmacOS | `install.sh --claude-code` |
 
 | الأداة | ما يفعله |
 | --- | --- |
@@ -432,10 +434,13 @@ MCPSoftMaker برنامجان في واحد:
 
 | العنصر | المكان |
 | --- | --- |
-| قاعدة البيانات | `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db`، أو الملف المحدد في `MCPSOFTMAKER_DB` |
-| برامج C#‎ المعتمدة | `apps`، بجانب قاعدة البيانات |
+| مجلد البيانات على Windows | `%LOCALAPPDATA%\MCPSoftMaker` |
+| مجلد البيانات على Linux وأنظمة Unix الأخرى | `~/.local/share/MCPSoftMaker` |
+| مجلد البيانات على macOS | `~/Library/Application Support/MCPSoftMaker` |
+| قاعدة البيانات | `softmaker.db` في مجلد البيانات، أو الملف المحدد في `MCPSOFTMAKER_DB` |
+| برامج C#‎ وRust المعتمدة | `apps`، بجانب قاعدة البيانات |
 | لغة الواجهة | `language.txt`، بجانب قاعدة البيانات |
-| البرنامج المثبّت والأمثلة | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| البرنامج المثبّت والأمثلة | `%LOCALAPPDATA%\Programs\MCPSoftMaker` على Windows، و`~/.local/opt/mcpsoftmaker` على Linux، و`~/Applications/MCPSoftMaker.app` على macOS |
 | التصميم الذي يقرؤه Claude Code | `.softmaker/DESIGN.md`، في كل مشروع |
 | معاملات الوكلاء | `.softmaker/agents`، في المشروع |
 | أدوات Claude Code | `.claude` و`.mcp.json`، في المشروع |
@@ -468,7 +473,7 @@ MCPSoftMaker برنامجان في واحد:
 <div dir="ltr">
 
 ```
-dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
 </div>
@@ -480,9 +485,10 @@ dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
 - لا يُعاد قراءة التصميم من الشيفرة: التغيير الذي يُجرى يدويًا في الشيفرة لا يظهر في الواجهة.
 - يجب إنشاء مستودع GitHub على GitHub أولًا.
 - العناصر والشاشات الجاهزة تصميم فقط: يكتب Claude Code شيفرتها.
-- اختُبر MCPSoftMaker على Windows فقط.
-- بُنيت الأمثلة الكاملة الـ14 ونجحت اختباراتها على Windows. واستُوردت التصاميم الـ33، لكن البرامج التي يكتبها Claude Code منها لم تُختبر.
-- اختُبر RUN وFINALIZE مع مشاريع C#‎ وPython. أوامر Node.js وJava هي نفسها المذكورة في README، لكنها لم تُجرَّب من RUN.
+- تبني GitHub Actions برنامج MCPSoftMaker وتثبّته وتختبره على Windows وLinux ‏(Ubuntu) وmacOS. ولم يستخدم أحد نافذته يدويًا بعد على Linux وmacOS. ويحتاج أي نظام Unix آخر، مثل FreeBSD، إلى إصدار ‎.NET 11 خاص به، ولم يُجرَّب.
+- على Linux وmacOS، يُنهي **STOP** البرنامج المعتمد ذا النافذة فورًا، دون السؤال عن الحفظ.
+- بُنيت الأمثلة الكاملة الـ18 ونجحت اختباراتها. واستُوردت التصاميم الـ33، لكن البرامج التي يكتبها Claude Code منها لم تُختبر.
+- اختُبر RUN وFINALIZE مع مشاريع C#‎ وPython وRust. أوامر Node.js وJava هي نفسها المذكورة في README، لكنها لم تُجرَّب من RUN.
 - لم تُشغَّل نافذة Kivy ولا مشروع Android Java. ولم يُثبَّت أي تطبيق على هاتف. وشُغّل ‎.NET MAUI للحاسوب على Windows، وليس على Mac.
 - لم تُشغَّل ملفات Dockerfile ولا مسارات عمل GitHub Actions.
 - اختُبر الوكلاء مع خوادم Claude وOllama مُحاكاة.
@@ -517,12 +523,16 @@ dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
 | `swing` | Swing | Java | GUI application | GPL-2.0 with Classpath Exception | `mvn compile exec:java` |
 | `spring-thymeleaf` | Spring Boot with Thymeleaf pages | Java | Web server | Apache-2.0 | `mvn spring-boot:run` |
 | `spring-api` | Spring Boot REST | Java | واجهة API للويب | Apache-2.0 | `mvn spring-boot:run` |
+| `egui` | egui (eframe) | Rust | GUI application | MIT / Apache-2.0 | `cargo run` |
+| `axum-askama` | Axum مع صفحات Askama | Rust | Web server | MIT / Apache-2.0 | `cargo run` |
+| `axum` | Axum | Rust | واجهة API للويب | MIT | `cargo run` |
 | `avalonia-mobile` | Avalonia: Android, iPhone and computer | C#‎ | Mobile application | MIT | `dotnet run --project src/App.Desktop` |
 | `maui` | ‎.NET MAUI: Android and iPhone | C#‎ | Mobile application | MIT | `dotnet build src/App -t:Run -f net11.0-android` |
 | `pwa` | Blazor WebAssembly: web application that the phone installs | C#‎ | Mobile application | MIT | `dotnet run --project src/App` |
 | `kivy` | Kivy: Android, iPhone and computer | Python | Mobile application | MIT | `python -m app.main` |
 | `expo` | React Native with Expo: Android and iPhone | TypeScript | Mobile application | MIT | `npm start` |
 | `android-java` | Android views | Java | Mobile application | Apache-2.0 | `gradle installDebug` |
+| `dioxus` | Dioxus: Android وiPhone والحاسوب | Rust | Mobile application | MIT / Apache-2.0 | `cargo run` |
 
 `App` هو اسم المشروع. تُثبَّت حزم مشروع Python أو Node.js أولًا: يفعل RUN ذلك تلقائيًا.
 
@@ -677,6 +687,24 @@ dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
 | Java | libGDX | Apache-2.0 |
 | Java | FlatLaf | Apache-2.0 |
 | Java | Bootstrap | MIT |
+| Rust | Serde | MIT / Apache-2.0 |
+| Rust | Tokio | MIT |
+| Rust | SQLx | MIT / Apache-2.0 |
+| Rust | rusqlite | MIT |
+| Rust | reqwest | MIT / Apache-2.0 |
+| Rust | tracing | MIT |
+| Rust | Polars | MIT |
+| Rust | ndarray | MIT / Apache-2.0 |
+| Rust | nalgebra | Apache-2.0 |
+| Rust | Candle | MIT / Apache-2.0 |
+| Rust | Rayon | MIT / Apache-2.0 |
+| Rust | Plotters | MIT |
+| Rust | egui_plot | MIT / Apache-2.0 |
+| Rust | Bevy | MIT / Apache-2.0 |
+| Rust | rodio | MIT / Apache-2.0 |
+| Rust | rust_xlsxwriter (Excel files) | MIT / Apache-2.0 |
+| Rust | printpdf | MIT |
+| Rust | Bootstrap | MIT |
 
 ## الملحق E. كلمات الواجهة
 

@@ -4,7 +4,7 @@
 
 > 英語のインターフェースと英語のドキュメントが正式版です。翻訳は Claude が作成したもので、母語話者による確認は受けていません。
 
-MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code 用の MCP サーバーでもあります。ビジュアル画面でプログラムを描くと、Claude Code がディスク上の実際のプロジェクトにソースコードを書きます。
+MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code 用の MCP サーバーでもあります。ビジュアル画面でプログラムを描くと、Claude Code がディスク上の実際のプロジェクトにソースコードを書きます。Windows、Linux、macOS で動作します。
 
 ![MCPSoftMaker で描いたショップ：デザイン、パレット、プロパティ](design.png)
 
@@ -12,12 +12,12 @@ MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code �
 | --- | --- |
 | [ユーザーガイド](UserGuide.md) ([PDF](UserGuide.pdf)) | プログラムのインストール方法と使い方を順を追って説明 |
 | [リファレンスガイド](Guide.md) ([PDF](Guide.pdf)) | すべてのページ、オプション、形式、制限 |
-| [サンプル](../../Examples/README.md) | インポートできる 47 個のプロジェクト（英語） |
+| [サンプル](../../Examples/README.md) | インポートできる 51 個のプロジェクト（英語） |
 | [すべての言語](../README.md) | 10 言語のドキュメント |
 
 ## 画像で見る概要
 
-**1. サンプルまたは新しいプロジェクトから始めます。** 14 個のサンプルはテスト付きの完成したプログラムで、33 個は変更して Claude Code に書かせるためのデザインです。
+**1. サンプルまたは新しいプロジェクトから始めます。** 18 個のサンプルはテスト付きの完成したプログラムで、33 個は変更して Claude Code に書かせるためのデザインです。
 
 ![EXAMPLES ページ](../images/examples.png)
 
@@ -43,7 +43,7 @@ MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code �
 
 ## 機能
 
-- **新規プロジェクト**：C#、Python、TypeScript、JavaScript、Java によるデスクトップアプリ、Web サーバー、Web API、モバイルアプリ。各フレームワークにはライセンスが表示され、有料コンポーネントには印が付きます。テスト、GitHub Actions、Dockerfile、ライセンス、README は、任意で選ぶか、最初から含まれています。
+- **新規プロジェクト**：C#、Python、TypeScript、JavaScript、Java、Rust によるデスクトップアプリ、Web サーバー、Web API、モバイルアプリ。各フレームワークにはライセンスが表示され、有料コンポーネントには印が付きます。テスト、GitHub Actions、Dockerfile、ライセンス、README は、任意で選ぶか、最初から含まれています。
 - **ローカル優先**：プロジェクトは Git リポジトリのあるローカルフォルダーに置かれます。既存の GitHub リポジトリを接続して同期できます。
 - **エディター**：Visual Studio Code、Cursor、Visual Studio、Rider を検出し、Visual Studio Code と Cursor には言語の拡張機能をインストールします。
 - **ワークスペース**：プロジェクトごとに 1 つあり、グループに分けられます。ツリーにプロジェクト全体が表示されます。ワークスペースはロックできます。
@@ -59,7 +59,7 @@ MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code �
 - **APPLICATIONS**：ファイナライズしたプログラムとそのバージョンやメモ。起動、停止、更新、削除ができます。
 - **PROJECTS**：データベースのプロジェクトの複製、名前の変更、エクスポート、インポート、削除。エクスポートしたプロジェクトは 1 つの `.softmaker` ファイルで、ソースコードを含めるかどうかを選べます。機密情報と Git が無視するファイルは含まれません。
 - **10 言語**：インターフェースは最初は英語です。右上のリストで、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語、中国語、日本語、アラビア語、ロシア語に切り替えられ、どのページも同じレイアウトのままです。
-- **EXAMPLES**：すべてのフレームワークをカバーする 47 個のプロジェクト。[Examples](../../Examples/README.md) フォルダーにあります。
+- **EXAMPLES**：すべてのフレームワークをカバーする 51 個のプロジェクト。[Examples](../../Examples/README.md) フォルダーにあります。
 
 ### デスクトップアプリ
 
@@ -69,8 +69,9 @@ MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code �
 | Python | Tkinter, PySide6 |
 | TypeScript | Electron |
 | Java | Swing |
+| Rust | egui |
 
-.NET MAUI プロジェクトには追加のインストールが 1 つ必要で、管理者権限が求められます：`dotnet workload install maui-windows`。
+WPF と Windows Forms のプログラムは Windows でのみ起動します。Linux と macOS でもビルドはできます。.NET MAUI プロジェクトには追加のインストールが 1 つ必要で、管理者権限が求められます：`dotnet workload install maui-windows`。
 
 ### Web サイトと Web API
 
@@ -80,6 +81,7 @@ MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code �
 | Python | Django、Flask（Jinja2）、FastAPI（Jinja2） | FastAPI |
 | TypeScript or JavaScript | React（TSX または JSX）、Express（EJS） | Express |
 | Java | Spring Boot（Thymeleaf） | Spring Boot REST |
+| Rust | Axum と Askama | Axum |
 
 - **Django** には管理サイトと SQLite が付属します。実際のサーバーでは `DJANGO_SECRET_KEY`、`DJANGO_ALLOWED_HOSTS` を設定し、HTTPS を使う場合は `DJANGO_TRUSTED_ORIGINS` も設定してください。
 - **React** は Vite を使います。ページはブラウザーで動作し、データは Web API から取得します。Dockerfile は nginx でページを配信します。
@@ -94,6 +96,7 @@ MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code �
 | Kivy | Python | Android と iPhone |
 | Expo | TypeScript | Android と iPhone |
 | Android | Java | Android |
+| Dioxus | Rust | Android、iPhone、コンピューター |
 
 スマートフォン用のコマンドは各プロジェクトの README にあります。Android には Android SDK と Java が、iPhone には Xcode を入れた Mac が必要です。
 
@@ -114,7 +117,7 @@ DESIGN と FUNCTIONS のパレットには、科学、管理業務、金融、�
 
 Claude エージェントは Claude API を使い、料金は Claude Code とは別に請求されます：
 
-```powershell
+```
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 ```
 
@@ -124,25 +127,35 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 .NET 11 SDK、Git、そしてアカウントにサインイン済みの Claude Code（またはその Visual Studio Code 拡張機能）が必要です。
 
-```powershell
-dotnet run --project MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj
+これらのコマンドは Windows、Linux、macOS で共通です：
+
+```
+git clone https://github.com/ossvaultdev/GBNEWS.git
+cd GBNEWS
+dotnet run --project MCPSoftMaker/src/MCPSoftMaker
 ```
 
-デスクトップにアイコンを作成してプログラムをインストールするには：
+Windows で、デスクトップにアイコンを作成してプログラムをインストールするには：
 
-```powershell
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
+```
+
+Linux、macOS、その他の Unix システムで、アプリケーションの一覧にアイコンを作成してインストールするには：
+
+```
+./MCPSoftMaker/install.sh
 ```
 
 ## Claude Code からの使用
 
 このリポジトリでは、`.mcp.json` が `softmaker` サーバーを宣言しています。一度ビルドし、Claude Code を再起動してサーバーを承認してから、`/softmaker` と入力します：
 
-```powershell
-dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
+```
+dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
 ```
 
-どのフォルダーからでも使えるようにするには、`install.ps1 -ClaudeCode` でインストールします。
+どのフォルダーからでも使えるようにするには、Windows では `install.ps1 -ClaudeCode`、Linux と macOS では `install.sh --claude-code` でインストールします。
 
 Claude は、インターフェースを開く、サンプルをインポートする、プロジェクトを作成、複製、エクスポートする、画面、コントロール、リンク、データソース、関数、既製の画面、モデル、エージェント、REST サーバー、Claude Code ツールを追加する、デザインを読む、**LEAVE FOR CLAUDE CODE** で保存した依頼を処理する、といったことができます。開いているインターフェースには 2 秒以内に変更が表示されます。
 
@@ -152,13 +165,15 @@ Claude は、インターフェースを開く、サンプルをインポート�
 
 ## 制限
 
-- RUN と FINALIZE は C# と Python のプロジェクトでテスト済みです。Node.js と Java のコマンドは RUN からは試していません。スマートフォン用アプリはファイナライズできません。
+- MCPSoftMaker は GitHub Actions により Windows、Linux（Ubuntu）、macOS でビルド、インストール、テストされています。Linux と macOS では、ウィンドウを実際に手で操作した人はまだいません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
+- Linux と macOS では、**STOP** はウィンドウを持つファイナライズ済みプログラムを、保存の確認なしにすぐ終了します。
+- RUN と FINALIZE は C#、Python、Rust のプロジェクトでテスト済みです。Node.js と Java のコマンドは RUN からは試していません。スマートフォン用アプリはファイナライズできません。
 - 33 個のデザインサンプルから Claude Code が書くプログラムはテストしていません。
 - インポートしたプロジェクトには他の人が書いたコードが含まれている可能性があります。作成者を信頼できる場合にのみ実行してください。
 - GitHub リポジトリはあらかじめ存在している必要があります。MCPSoftMaker は作成しません。
 - 同期の競合が強制的に処理されることはありません。同期は取り消され、エディターで解決する必要があります。
 - デザインがソースコードから読み戻されることはありません。コードに加えた変更はインターフェースに表示されません。
-- C#、Django、Flask、FastAPI、React、Express、Swing、Spring Boot のプロジェクト、Tkinter、PySide6、Electron、Avalonia モバイルのデスクトップ版、PWA、Expo は、ビルドまたはテスト済みです。Kivy のウィンドウと Android Java プロジェクトはまだ実行していません。
+- C#、Django、Flask、FastAPI、React、Express、Swing、Spring Boot のプロジェクト、Tkinter、PySide6、Electron、Avalonia モバイルのデスクトップ版、PWA、Expo、Rust のプロジェクトは、ビルドまたはテスト済みです。Kivy のウィンドウと Android Java プロジェクトはまだ実行していません。
 - Dockerfile と GitHub Actions のワークフローはまだ実行していません。
 - スマートフォンにインストールしたアプリはまだありません。Android、iPhone、モバイル MAUI のコードはコンパイルできますが、インストール用パッケージは作成していません。
 - コンピューター用の .NET MAUI は Windows でビルドして起動しましたが、Mac では試していません。
@@ -170,7 +185,15 @@ Claude は、インターフェースを開く、サンプルをインポート�
 
 ## 保存とセキュリティ
 
-ワークスペースは `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db`（SQLite）に保存されます。別のファイルを使うには `MCPSOFTMAKER_DB` を設定します。ファイナライズした C# プログラムは、その隣の `apps` フォルダーにあります。依頼やデータソースにパスワードを書かないでください。どちらも暗号化されません。デザインはプロジェクト内の `.softmaker/DESIGN.md` にも書き出されるため、GitHub リポジトリに送信されます。
+ワークスペースは、データフォルダーの `softmaker.db`（SQLite）に保存されます：
+
+| システム | データフォルダー |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\MCPSoftMaker` |
+| Linux とその他の Unix | `~/.local/share/MCPSoftMaker` |
+| macOS | `~/Library/Application Support/MCPSoftMaker` |
+
+別のファイルを使うには `MCPSOFTMAKER_DB` を設定します。ファイナライズした C# と Rust のプログラムは、その隣の `apps` フォルダーにあります。依頼やデータソースにパスワードを書かないでください。どちらも暗号化されません。デザインはプロジェクト内の `.softmaker/DESIGN.md` にも書き出されるため、GitHub リポジトリに送信されます。
 
 ## 構成
 
@@ -180,8 +203,8 @@ Claude は、インターフェースを開く、サンプルをインポート�
 - `Documents`：10 言語のドキュメント。翻訳ごとに 1 つのフォルダーがあります。`python build.py` が PDF ファイルを作成します。
 - `tests/MCPSoftMaker.Tests`：コア、パッケージ、インターフェース（模擬マウス）、MCP サーバー、生成されたコード、サンプル。`Screenshots.cs` はガイドの画像を描き直します。
 
-```powershell
-dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+```
+dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
-`GeneratedCodeTests` と `ExampleRunTests` は実際のプロジェクトをビルドして実行するため、数分かかります。後者には Python 3 が必要です。短時間のテストだけを実行するには、`--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"` を追加します。
+`GeneratedCodeTests` と `ExampleRunTests` は実際のプロジェクトをビルドして実行するため、数分かかります。後者には Python 3 が、その Rust のサンプルには Rust が必要です。GitHub Actions はすべてのテストを Windows、Linux、macOS で実行します。短時間のテストだけを実行するには、`--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"` を追加します。
