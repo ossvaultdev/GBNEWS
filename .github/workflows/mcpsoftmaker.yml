@@ -42,7 +42,10 @@ jobs:
       - name: Name of the author of the commits
         run: git config --global user.name "Test" && git config --global user.email "test@example.com"
       - name: Test
-        run: dotnet test tests/MCPSoftMaker.Tests --filter "${{ matrix.part.filter }}" --logger "console;verbosity=normal"
+        run: dotnet test tests/MCPSoftMaker.Tests --filter "${{ matrix.part.filter }}" --logger "console;verbosity=normal" --logger trx --results-directory results
+      - name: Show the failures
+        if: failure()
+        run: python tests/show_failures.py "results/**/*.trx"
 
   install:
     strategy:
