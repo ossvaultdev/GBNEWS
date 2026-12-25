@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
+    <EmbeddedResource Include="Languages\*.json" LogicalName="Languages.%(Filename).json" />
     <!-- The examples are read as files: the EXAMPLES page and the MCP server find them beside the program.
          Not "None": Avalonia takes its XAML files out of that list. -->
     <Content Include="..\..\Examples\**" LinkBase="Examples" CopyToOutputDirectory="PreserveNewest" />

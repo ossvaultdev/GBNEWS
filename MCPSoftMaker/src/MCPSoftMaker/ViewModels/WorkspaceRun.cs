@@ -2,6 +2,7 @@ using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCPSoftMaker.Core;
+using MCPSoftMaker.Languages;
 
 namespace MCPSoftMaker.ViewModels;
 
@@ -115,7 +116,7 @@ public sealed partial class WorkspaceViewModel
     private void PromptFix()
     {
         var end = RunOutput.Length > 4000 ? RunOutput[^4000..] : RunOutput;
-        Prompt = $"The program or its tests fail. Find the cause, correct it, then build and test again. End of the output:{Environment.NewLine}{Environment.NewLine}{end.Trim()}";
+        Prompt = Translator.T("The program or its tests fail. Find the cause, correct it, then build and test again. End of the output:") + $"{Environment.NewLine}{Environment.NewLine}{end.Trim()}";
         Stage = Stage.Claude;
     }
 }

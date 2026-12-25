@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCPSoftMaker.Core;
+using MCPSoftMaker.Languages;
 using MCPSoftMaker.Core.Portable;
 
 namespace MCPSoftMaker.ViewModels;
@@ -173,7 +174,7 @@ public sealed partial class ModelsViewModel : ObservableObject
         var progress = new Progress<(double Done, string Text)>(p =>
         {
             Progress = p.Done * 100;
-            TrainingLog = $"{p.Text}{Environment.NewLine}{TrainingLog}";
+            TrainingLog = $"{Translator.T(p.Text)}{Environment.NewLine}{TrainingLog}";
         });
         var (path, size, minutes, sheet, text, label) = (SourcePath, Size, Minutes, _sheet, TextColumn ?? "", LabelColumn ?? "");
         var trained = await Task.Run(() => IsGeneration
