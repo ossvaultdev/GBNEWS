@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using MCPSoftMaker.Core;
 using MCPSoftMaker.Core.Secure;
 
 namespace MCPSoftMaker.Tests;
@@ -165,6 +166,62 @@ public sealed class SecureTests
         var (otherPublic, otherPrivate) = MlKem.GenerateKeyPair();
         _ = otherPublic;
         Assert.ThrowsAny<CryptographicException>(() => Crypto.OpenPostQuantum(sealed_, otherPrivate));
+    }
+
+    // ---------------------------------------------------------------- the obfuscator
+
+    private static readonly byte[] ObfuscatorKey = RandomNumberGenerator.GetBytes(32);
+
+    [Fact]
+    public void Obfuscator_hides_a_plain_string_so_it_decodes_back()
+    {
+        var (source, hidden) = Obfuscator.HideStrings("var message = \"Hello, world\";", "App.Security", ObfuscatorKey);
+        Assert.Equal(1, hidden);
+        Assert.Contains("global::App.Security.Protection.Hidden(\"", source);
+        Assert.DoesNotContain("\"Hello, world\"", source);
+        Assert.Equal("Hello, world", DecodeHidden(source));
+    }
+
+    [Fact]
+    public void Obfuscator_leaves_the_unsafe_places_alone()
+    {
+        const string code = """"
+            const string Keep1 = "keep1";
+            [Obsolete("keep2")]
+            void M(string s)
+            {
+                switch (s) { case "keep3": break; }
+                var hide = "hideme";
+                var interpolated = $"x{s}y";
+                var verbatim = @"keep4";
+                var raw = """keep5""";
+            }
+            """";
+        var (source, hidden) = Obfuscator.HideStrings(code, "App.Security", ObfuscatorKey);
+        Assert.Equal(1, hidden);
+        Assert.Equal("hideme", DecodeHidden(source));
+        foreach (var kept in new[] { "\"keep1\"", "\"keep2\"", "\"keep3\"", "@\"keep4\"", "\"\"\"keep5\"\"\"", "$\"x{s}y\"" })
+            Assert.Contains(kept, source);
+        Assert.DoesNotContain("\"hideme\"", source);
+    }
+
+    [Fact]
+    public void Obfuscator_keeps_a_string_inside_a_comment()
+    {
+        var (source, hidden) = Obfuscator.HideStrings("// the word \"secret\" stays\nvar x = 1;", "App.Security", ObfuscatorKey);
+        Assert.Equal(0, hidden);
+        Assert.Contains("\"secret\"", source);
+    }
+
+    private string DecodeHidden(string source)
+    {
+        var marker = "Protection.Hidden(\"";
+        var start = source.IndexOf(marker, StringComparison.Ordinal) + marker.Length;
+        var end = source.IndexOf('"', start);
+        var data = Convert.FromBase64String(source[start..end]);
+        var result = new byte[data.Length];
+        for (var i = 0; i < data.Length; i++) result[i] = (byte)(data[i] ^ ObfuscatorKey[i % ObfuscatorKey.Length]);
+        return Encoding.UTF8.GetString(result);
     }
 
     private static string Hex(byte[] bytes) => Convert.ToHexStringLower(bytes);
