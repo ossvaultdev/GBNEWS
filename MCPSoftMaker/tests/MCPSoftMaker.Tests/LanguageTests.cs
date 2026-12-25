@@ -43,7 +43,7 @@ public partial class InterfaceTests
         var box = window.GetVisualDescendants().OfType<ComboBox>().Single(b => b.Name == "LanguageBox");
         var place = box.TranslatePoint(default, window)!.Value;
         Assert.True(place.Y < 40 && place.X + box.Bounds.Width > window.Width - 40);
-        Assert.Equal(10, box.ItemCount);
+        Assert.Equal(11, box.ItemCount);
 
         box.SelectedItem = Translator.Languages.Single(l => l.Code == "fr");
         Settle();

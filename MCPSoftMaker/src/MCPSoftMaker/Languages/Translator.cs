@@ -31,7 +31,8 @@ public sealed partial class Translator : INotifyPropertyChanged
     [
         new("en", "English"), new("fr", "Français"), new("de", "Deutsch"), new("it", "Italiano"), new("es", "Español"), new("pt", "Português"),
         new("zh", "中文", "Microsoft YaHei UI, PingFang SC, Noto Sans CJK SC"), new("ja", "日本語", "Yu Gothic UI, Meiryo UI, Hiragino Sans, Noto Sans CJK JP"),
-        new("ar", "العربية", "Segoe UI, Geeza Pro, Noto Sans Arabic"), new("ru", "Русский")
+        new("ar", "العربية", "Segoe UI, Geeza Pro, Noto Sans Arabic"), new("ru", "Русский"),
+        new("hi", "हिन्दी", "Nirmala UI, Noto Sans Devanagari")
     ];
 
     private Translator() => Language = Languages[0];
