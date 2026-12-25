@@ -125,7 +125,7 @@ SDK and Java; an iPhone needs a Mac with Xcode.
 ### Plugs by field and ready-made screens
 
 The palettes of DESIGN and FUNCTIONS have plugs and steps for science,
-administration, finance, video and audio, games and mobile. **ADD READY-MADE
+administration, finance, video and audio, games, email and mobile. **ADD READY-MADE
 SCREENS** draws the screens, links and functions of a whole field. They are a design:
 Claude Code then writes their code.
 
@@ -180,6 +180,15 @@ A C# project can also be **obfuscated and protected** when it is finalized:
   casual tampering and ordinary debugging, not a patient reverse-engineer.
 
 Choose the options when you create a project, or add them later with the `add_security` tool.
+
+### Email
+
+The FUNCTIONS palette has an **Email** group so a program can work with email as a client,
+as a server, or both: open a mailbox and deliver with SMTP, fetch and read with IMAP or
+POP3, compose a message with its attachments, run a server that receives over SMTP on IPv4
+and IPv6, and process the incoming mail by parsing it and filtering it by rules. Claude Code
+writes these with the mail library of the project, such as MailKit for C#; the design only
+records the intent and the names, never an account or a password.
 
 ## Start
 

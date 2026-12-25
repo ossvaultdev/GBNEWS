@@ -475,6 +475,10 @@ Die gängigen Chiffren in C# nutzen die in die Plattform eingebaute Kryptografie
 
 Ein C#-Projekt kann beim Finalisieren auch **verschleiert und geschützt** werden. Die Verschleierung verbirgt die Klartext-Zeichenketten des Programms, auf einer Kopie, damit Ihre eigene Quelle nie verändert wird. Der Manipulationsschutz erstellt eine gehärtete Release-Fassung ohne Symbole, lässt das Programm die Ausführung unter einem Debugger verweigern und versiegelt es mit seinem eigenen Hash. Ein verwaltetes Programm kann kein echtes Geheimnis bewahren; das stoppt also gelegentliche Manipulation und gewöhnliches Debugging, nicht einen geduldigen Reverse-Engineer.
 
+### E-Mail
+
+Die FUNCTIONS-Palette hat eine Gruppe **Email**, damit ein Programm E-Mail als Client, als Server oder als beides nutzen kann. Ein Client öffnet ein Postfach und sendet mit SMTP, liest mit IMAP oder POP3, verfasst eine Nachricht mit ihren Anhängen und stellt sie zu. Ein Server lauscht auf Nachrichten über SMTP auf IPv4 und IPv6 und nimmt sie einzeln entgegen. Für die Verarbeitung wird eine empfangene Nachricht in ihre Teile zerlegt und die eingehende Post nach Regeln für Absender, Betreff oder Inhalt gefiltert. Claude Code schreibt dies mit der Mail-Bibliothek des Projekts, etwa MailKit für C#; es wird nichts gesendet, solange das Programm nicht läuft, und der Entwurf speichert nur die Absicht und die Namen, niemals ein Konto oder ein Passwort.
+
 ## 20. Aufbau des Quellcodes
 
 | Ordner | Inhalt |
@@ -649,6 +653,14 @@ Nur für die schnellen Tests fügen Sie `--filter "FullyQualifiedName!~Generated
 | Security | Connect over TCP | Öffnet eine Verbindung zu einem Server, mit einem optionalen sicheren Modus |
 | Security | Send over TCP | Sendet eine Nachricht über eine Verbindung |
 | Security | Receive over TCP | Liest die nächste Nachricht aus einer Verbindung |
+| Email | Open mailbox | Verbindet sich als Client mit einem Postfach über SMTP, IMAP oder POP3 |
+| Email | Fetch email | Liest Nachrichten aus dem Postfach, mit einem Filter |
+| Email | Compose email | Erstellt eine Nachricht mit ihrem Text und ihren Anhängen |
+| Email | Deliver email | Sendet eine verfasste Nachricht über die Verbindung |
+| Email | Parse email | Zerlegt eine empfangene Nachricht in ihre Teile |
+| Email | Filter email | Sortiert eingehende Nachrichten nach Regeln |
+| Email | Start email server | Empfängt Nachrichten über SMTP auf IPv4 und IPv6 |
+| Email | Receive email | Nimmt die nächste vom Server empfangene Nachricht |
 | General | Show message | Informiert den Benutzer |
 | General | Instruction | Jeder andere Schritt, in Ihren eigenen Worten beschrieben |
 

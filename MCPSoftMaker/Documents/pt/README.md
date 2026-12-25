@@ -102,7 +102,7 @@ O README de cada projeto dá os comandos para um telefone. O Android precisa do 
 
 ### Plugs por área e ecrãs já preparados
 
-As paletas de DESIGN e FUNCTIONS têm plugs e passos para ciência, administração, finanças, vídeo e áudio, jogos e telemóvel. **ADD READY-MADE SCREENS** desenha os ecrãs, as ligações e as funções de toda uma área. São um design: o Claude Code escreve depois o código.
+As paletas de DESIGN e FUNCTIONS têm plugs e passos para ciência, administração, finanças, vídeo e áudio, jogos, e-mail e telemóvel. **ADD READY-MADE SCREENS** desenha os ecrãs, as ligações e as funções de toda uma área. São um design: o Claude Code escreve depois o código.
 
 ### Código C# adicionado ao projeto
 
@@ -142,6 +142,10 @@ Um projeto C# também pode ser **ofuscado e protegido** na finalização:
 - **Anti-adulteração** constrói uma versão Release reforçada (sem símbolos, sem suporte a depurador), faz o programa acabado recusar ser executado sob um depurador, e sela-o com o seu próprio hash para que uma alteração posterior do ficheiro seja notada. Um programa gerido não pode guardar um verdadeiro segredo: isto trava portanto a adulteração ocasional e a depuração comum, não um engenheiro reverso paciente.
 
 Escolha as opções ao criar um projeto, ou acrescente-as mais tarde com a ferramenta `add_security`.
+
+### E-mail
+
+A paleta FUNCTIONS tem um grupo **Email** para que um programa use o correio como cliente, como servidor ou ambos: abrir uma caixa de correio e enviar com SMTP, obter e ler com IMAP ou POP3, compor uma mensagem com os seus anexos, executar um servidor que recebe por SMTP em IPv4 e IPv6, e tratar o correio recebido analisando-o e filtrando-o por regras. O Claude Code escreve-os com a biblioteca de correio do projeto, como o MailKit para C#; o design só regista a intenção e os nomes, nunca uma conta nem uma palavra-passe.
 
 ## Começar
 

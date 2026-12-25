@@ -475,6 +475,10 @@ As cifras comuns em C# usam a criptografia integrada na plataforma, que é testa
 
 Um projeto C# também pode ser **ofuscado e protegido** na finalização. A ofuscação esconde as cadeias de texto em claro do programa, numa cópia para que o seu próprio código-fonte nunca seja alterado. A anti-adulteração constrói uma versão Release reforçada sem símbolos, faz o programa recusar ser executado sob um depurador, e sela-o com o seu próprio hash. Um programa gerido não pode guardar um verdadeiro segredo: isto trava portanto a adulteração ocasional e a depuração comum, não um engenheiro reverso paciente.
 
+### E-mail
+
+A paleta FUNCTIONS tem um grupo **Email** para que um programa use o correio como cliente, como servidor ou ambos. Um cliente abre uma caixa de correio e envia com SMTP, lê com IMAP ou POP3, compõe uma mensagem com os seus anexos e entrega-a. Um servidor fica à escuta de mensagens por SMTP em IPv4 e IPv6 e recebe-as uma a uma. Para o tratamento, uma mensagem recebida é analisada nas suas partes e o correio recebido é filtrado por regras sobre o remetente, o assunto ou o conteúdo. O Claude Code escreve-os com a biblioteca de correio do projeto, como o MailKit para C#; nada é enviado enquanto o programa não for executado, e o design só regista a intenção e os nomes, nunca uma conta nem uma palavra-passe.
+
 ## 20. Estrutura do código-fonte
 
 | Pasta | Conteúdo |
@@ -649,6 +653,14 @@ Só para os testes rápidos, adicione `--filter "FullyQualifiedName!~GeneratedCo
 | Security | Connect over TCP | Abre uma ligação a um servidor, com um modo seguro opcional |
 | Security | Send over TCP | Envia uma mensagem numa ligação |
 | Security | Receive over TCP | Lê a mensagem seguinte de uma ligação |
+| Email | Open mailbox | Liga-se a uma caixa de correio como cliente com SMTP, IMAP ou POP3 |
+| Email | Fetch email | Lê as mensagens da caixa de correio, com um filtro |
+| Email | Compose email | Cria uma mensagem com o seu corpo e os seus anexos |
+| Email | Deliver email | Envia uma mensagem composta através da ligação |
+| Email | Parse email | Analisa uma mensagem recebida nas suas partes |
+| Email | Filter email | Ordena as mensagens recebidas por regras |
+| Email | Start email server | Recebe mensagens por SMTP em IPv4 e IPv6 |
+| Email | Receive email | Recebe a mensagem seguinte recebida pelo servidor |
 | General | Show message | Informa o utilizador |
 | General | Instruction | Qualquer outro passo, descrito por palavras suas |
 

@@ -102,7 +102,7 @@ Das README jedes Projekts nennt die Befehle für ein Telefon. Android braucht da
 
 ### Plugs nach Fachgebiet und fertige Bildschirme
 
-Die Paletten von DESIGN und FUNCTIONS enthalten Plugs und Schritte für Wissenschaft, Verwaltung, Finanzen, Video und Audio, Spiele und Mobilgeräte. **ADD READY-MADE SCREENS** zeichnet die Bildschirme, Verbindungen und Funktionen eines ganzen Fachgebiets. Das ist ein Entwurf: Claude Code schreibt danach den Code.
+Die Paletten von DESIGN und FUNCTIONS enthalten Plugs und Schritte für Wissenschaft, Verwaltung, Finanzen, Video und Audio, Spiele, E-Mail und Mobilgeräte. **ADD READY-MADE SCREENS** zeichnet die Bildschirme, Verbindungen und Funktionen eines ganzen Fachgebiets. Das ist ein Entwurf: Claude Code schreibt danach den Code.
 
 ### C#-Code, der dem Projekt hinzugefügt wird
 
@@ -142,6 +142,10 @@ Ein C#-Projekt kann beim Finalisieren auch **verschleiert und geschützt** werde
 - **Manipulationsschutz** erstellt eine gehärtete Release-Fassung (keine Symbole, keine Debugger-Unterstützung), lässt das fertige Programm die Ausführung unter einem Debugger verweigern und versiegelt es mit seinem eigenen Hash, sodass eine spätere Änderung der Datei bemerkt wird. Ein verwaltetes Programm kann kein echtes Geheimnis bewahren; das stoppt also gelegentliche Manipulation und gewöhnliches Debugging, nicht einen geduldigen Reverse-Engineer.
 
 Wählen Sie die Optionen beim Anlegen eines Projekts, oder fügen Sie sie später mit dem Werkzeug `add_security` hinzu.
+
+### E-Mail
+
+Die FUNCTIONS-Palette hat eine Gruppe **Email**, damit ein Programm E-Mail als Client, als Server oder als beides nutzen kann: ein Postfach öffnen und mit SMTP senden, mit IMAP oder POP3 abrufen und lesen, eine Nachricht mit ihren Anhängen verfassen, einen Server betreiben, der über SMTP auf IPv4 und IPv6 empfängt, und die eingehende Post durch Auswerten und Filtern nach Regeln verarbeiten. Claude Code schreibt dies mit der Mail-Bibliothek des Projekts, etwa MailKit für C#; der Entwurf speichert nur die Absicht und die Namen, niemals ein Konto oder ein Passwort.
 
 ## Start
 
