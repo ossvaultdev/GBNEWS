@@ -1,6 +1,6 @@
 # MCPSoftMaker: guia do utilizador
 
-[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | **Português** | [中文](../zh/UserGuide.md) | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md)
+[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | [Italiano](../it/UserGuide.md) | [Español](../es/UserGuide.md) | **Português** | [中文](../zh/UserGuide.md) | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md) | [हिन्दी](../hi/UserGuide.md)
 
 > A interface e os documentos em inglês são a referência: as traduções foram escritas pelo Claude e não foram verificadas por falantes nativos.
 
@@ -87,7 +87,7 @@ Para o experimentar sem instalar: `dotnet run --project MCPSoftMaker/src/MCPSoft
 
 ### 2.4 Escolher a sua língua
 
-Abra a lista em cima à direita da janela: inglês, francês, alemão, italiano, espanhol, português, chinês, japonês, árabe ou russo. Toda a interface muda de imediato, e a sua escolha é guardada para a próxima vez.
+Abra a lista em cima à direita da janela: inglês, francês, alemão, italiano, espanhol, português, chinês, japonês, árabe, russo ou hindi. Toda a interface muda de imediato, e a sua escolha é guardada para a próxima vez.
 
 O que escreve, os exemplos e os desenhos ficam como estão. Os documentos dão as palavras da interface em inglês, como nas suas imagens; o anexo E de cada [guia de referência](Guide.md) traduzido dá-as na sua língua.
 

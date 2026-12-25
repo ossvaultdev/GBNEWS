@@ -1,6 +1,6 @@
 # MCPSoftMaker: Referenzhandbuch
 
-[English](../Guide.md) | [Français](../fr/Guide.md) | **Deutsch** | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+[English](../Guide.md) | [Français](../fr/Guide.md) | **Deutsch** | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md) | [हिन्दी](../hi/Guide.md)
 
 > Maßgeblich sind die englische Oberfläche und die englischen Dokumente: Die Übersetzungen wurden von Claude geschrieben und nicht von Muttersprachlern geprüft.
 
@@ -70,7 +70,7 @@ Wählen Sie den Namen des Projekts oben im Baum, um Gruppe und Beschreibung zu �
 
 ### Die Sprache der Oberfläche
 
-Die Oberfläche startet auf Englisch. Die Liste oben rechts stellt sie sofort auf Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch, Chinesisch, Japanisch, Arabisch oder Russisch um. Die Wahl bleibt für das nächste Mal erhalten.
+Die Oberfläche startet auf Englisch. Die Liste oben rechts stellt sie sofort auf Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch, Chinesisch, Japanisch, Arabisch, Russisch oder Hindi um. Die Wahl bleibt für das nächste Mal erhalten.
 
 Eine Übersetzung nimmt den Platz ihres englischen Textes ein und wird etwas kleiner geschrieben, wenn sie länger ist: Jede Seite behält in allen Sprachen denselben Aufbau.
 
@@ -484,7 +484,7 @@ Ein C#-Projekt kann beim Finalisieren auch **verschleiert und geschützt** werde
 | `src/MCPSoftMaker/Languages` | Die Übersetzungen der Oberfläche: eine Datei je Sprache, in der der englische Text der Schlüssel ist |
 | `Examples` | Die Beispiele |
 | `tests/MCPSoftMaker.Tests` | Die Tests |
-| `Documents` | Die Dokumente in zehn Sprachen, ihre Bilder und `build.py`, das die PDF-Dateien schreibt |
+| `Documents` | Die Dokumente in elf Sprachen, ihre Bilder und `build.py`, das die PDF-Dateien schreibt |
 
 ```
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests

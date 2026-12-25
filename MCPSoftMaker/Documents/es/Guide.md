@@ -1,6 +1,6 @@
 # MCPSoftMaker: guía de referencia
 
-[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | **Español** | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | **Español** | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md) | [हिन्दी](../hi/Guide.md)
 
 > La interfaz y los documentos en inglés son la referencia: las traducciones las escribió Claude y no las han revisado hablantes nativos.
 
@@ -70,7 +70,7 @@ Elija el nombre del proyecto, en lo alto del árbol, para cambiar su grupo y su 
 
 ### El idioma de la interfaz
 
-La interfaz empieza en inglés. La lista de arriba a la derecha la cambia al instante a francés, alemán, italiano, español, portugués, chino, japonés, árabe o ruso. La elección se conserva para la próxima vez.
+La interfaz empieza en inglés. La lista de arriba a la derecha la cambia al instante a francés, alemán, italiano, español, portugués, chino, japonés, árabe, ruso o hindi. La elección se conserva para la próxima vez.
 
 Una traducción ocupa el lugar de su texto en inglés, y se escribe un poco más pequeña cuando es más larga: cada página conserva la misma disposición en todos los idiomas.
 
@@ -484,7 +484,7 @@ Un proyecto C# también puede ser **ofuscado y protegido** al finalizar. La ofus
 | `src/MCPSoftMaker/Languages` | Las traducciones de la interfaz: un archivo por idioma, donde el texto en inglés es la clave |
 | `Examples` | Los ejemplos |
 | `tests/MCPSoftMaker.Tests` | Las pruebas |
-| `Documents` | Los documentos en diez idiomas, sus imágenes y `build.py`, que escribe los archivos PDF |
+| `Documents` | Los documentos en once idiomas, sus imágenes y `build.py`, que escribe los archivos PDF |
 
 ```
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests

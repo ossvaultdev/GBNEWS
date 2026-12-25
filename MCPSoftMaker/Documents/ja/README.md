@@ -1,6 +1,6 @@
 # MCPSoftMaker
 
-[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | [Italiano](../it/README.md) | [Español](../es/README.md) | [Português](../pt/README.md) | [中文](../zh/README.md) | **日本語** | [العربية](../ar/README.md) | [Русский](../ru/README.md)
+[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | [Italiano](../it/README.md) | [Español](../es/README.md) | [Português](../pt/README.md) | [中文](../zh/README.md) | **日本語** | [العربية](../ar/README.md) | [Русский](../ru/README.md) | [हिन्दी](../hi/README.md)
 
 > 英語のインターフェースと英語のドキュメントが正式版です。翻訳は Claude が作成したもので、母語話者による確認は受けていません。
 
@@ -13,7 +13,7 @@ MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code �
 | [ユーザーガイド](UserGuide.md) ([PDF](UserGuide.pdf)) | プログラムのインストール方法と使い方を順を追って説明 |
 | [リファレンスガイド](Guide.md) ([PDF](Guide.pdf)) | すべてのページ、オプション、形式、制限 |
 | [サンプル](../../Examples/README.md) | インポートできる 53 個のプロジェクト（英語） |
-| [すべての言語](../README.md) | 10 言語のドキュメント |
+| [すべての言語](../README.md) | 11 言語のドキュメント |
 
 ## 画像で見る概要
 
@@ -58,7 +58,7 @@ MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code �
 - **RUN**：いつでもプログラムを起動してテストし、Python と Node.js のプロジェクトのパッケージをインストールし、Web プログラムをブラウザーで開きます。失敗した場合は、クリック 1 回で Claude Code への修正依頼を準備します。
 - **APPLICATIONS**：ファイナライズしたプログラムとそのバージョンやメモ。起動、停止、更新、削除ができます。
 - **PROJECTS**：データベースのプロジェクトの複製、名前の変更、エクスポート、インポート、削除。エクスポートしたプロジェクトは 1 つの `.softmaker` ファイルで、ソースコードを含めるかどうかを選べます。機密情報と Git が無視するファイルは含まれません。
-- **10 言語**：インターフェースは最初は英語です。右上のリストで、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語、中国語、日本語、アラビア語、ロシア語に切り替えられ、どのページも同じレイアウトのままです。
+- **11 言語**：インターフェースは最初は英語です。右上のリストで、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語、中国語、日本語、アラビア語、ロシア語、ヒンディー語に切り替えられ、どのページも同じレイアウトのままです。
 - **EXAMPLES**：すべてのフレームワークをカバーする 53 個のプロジェクト。[Examples](../../Examples/README.md) フォルダーにあります。
 
 ### デスクトップアプリ
@@ -220,7 +220,7 @@ Claude は、インターフェースを開く、サンプルをインポート�
 - `src/MCPSoftMaker.Core`：メタデータ、プロジェクトファイル、パッケージ、実行、アプリ、モデル、エージェント、金融、Git、エディター、Claude Code。`Portable` と `Templates` には、プロジェクトにコピーするコードがあります。
 - `src/MCPSoftMaker`：Avalonia のインターフェースと、`--mcp` で起動する MCP サーバー。
 - `Examples`：サンプルごとに 1 つのフォルダー。プログラムの隣にコピーされます。
-- `Documents`：10 言語のドキュメント。翻訳ごとに 1 つのフォルダーがあります。`python build.py` が PDF ファイルを作成します。
+- `Documents`：11 言語のドキュメント。翻訳ごとに 1 つのフォルダーがあります。`python build.py` が PDF ファイルを作成します。
 - `tests/MCPSoftMaker.Tests`：コア、パッケージ、インターフェース（模擬マウス）、MCP サーバー、生成されたコード、サンプル。`Screenshots.cs` はガイドの画像を描き直します。
 
 ```

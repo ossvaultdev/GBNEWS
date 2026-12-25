@@ -1,6 +1,6 @@
 # MCPSoftMaker : guide de référence
 
-[English](../Guide.md) | **Français** | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+[English](../Guide.md) | **Français** | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md) | [हिन्दी](../hi/Guide.md)
 
 > L'interface et les documents anglais font référence : les traductions ont été écrites par Claude et n'ont pas été vérifiées par des personnes de langue maternelle.
 
@@ -70,7 +70,7 @@ Choisissez le nom du projet, en haut de l'arbre, pour changer son groupe et sa d
 
 ### La langue de l'interface
 
-L'interface démarre en anglais. La liste en haut à droite la change aussitôt en français, allemand, italien, espagnol, portugais, chinois, japonais, arabe ou russe. Le choix est gardé pour la prochaine fois.
+L'interface démarre en anglais. La liste en haut à droite la change aussitôt en français, allemand, italien, espagnol, portugais, chinois, japonais, arabe, russe ou hindi. Le choix est gardé pour la prochaine fois.
 
 Une traduction prend la place de son texte anglais, et s'écrit un peu plus petit quand elle est plus longue : chaque page garde la même disposition dans toutes les langues.
 
@@ -484,7 +484,7 @@ Un projet C# peut aussi être **obscurci et protégé** au moment de la finalisa
 | `src/MCPSoftMaker/Languages` | Les traductions de l'interface : un fichier par langue, où le texte anglais est la clé |
 | `Examples` | Les exemples |
 | `tests/MCPSoftMaker.Tests` | Les tests |
-| `Documents` | Les documents en dix langues, leurs images et `build.py`, qui écrit les fichiers PDF |
+| `Documents` | Les documents en onze langues, leurs images et `build.py`, qui écrit les fichiers PDF |
 
 ```
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests

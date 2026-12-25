@@ -1,6 +1,6 @@
 # MCPSoftMaker: guida di riferimento
 
-[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | **Italiano** | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | **Italiano** | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md) | [हिन्दी](../hi/Guide.md)
 
 > L'interfaccia e i documenti inglesi sono il riferimento: le traduzioni sono state scritte da Claude e non sono state verificate da persone madrelingua.
 
@@ -70,7 +70,7 @@ Scegli il nome del progetto, in cima all'albero, per cambiare il gruppo e la des
 
 ### La lingua dell'interfaccia
 
-L'interfaccia si avvia in inglese. L'elenco in alto a destra la cambia subito in francese, tedesco, italiano, spagnolo, portoghese, cinese, giapponese, arabo o russo. La scelta è conservata per la prossima volta.
+L'interfaccia si avvia in inglese. L'elenco in alto a destra la cambia subito in francese, tedesco, italiano, spagnolo, portoghese, cinese, giapponese, arabo, russo o hindi. La scelta è conservata per la prossima volta.
 
 Una traduzione prende il posto del suo testo inglese, ed è scritta un po' più piccola quando è più lunga: ogni pagina conserva la stessa disposizione in tutte le lingue.
 
@@ -484,7 +484,7 @@ Un progetto C# può anche essere **offuscato e protetto** alla finalizzazione. L
 | `src/MCPSoftMaker/Languages` | Le traduzioni dell'interfaccia: un file per ogni lingua, in cui il testo inglese è la chiave |
 | `Examples` | Gli esempi |
 | `tests/MCPSoftMaker.Tests` | I test |
-| `Documents` | I documenti in dieci lingue, le loro immagini e `build.py`, che scrive i file PDF |
+| `Documents` | I documenti in undici lingue, le loro immagini e `build.py`, che scrive i file PDF |
 
 ```
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
