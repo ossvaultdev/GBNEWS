@@ -114,6 +114,7 @@ Questo codice non ha bisogno né di MCPSoftMaker né di Windows. Un programma in
 | `<Name>.Finance` | Le funzioni di LM Market Pulse: prezzi, indicatori, previsioni, notizie, serie economiche, dividendi e frazionamenti |
 | `<Name>.Agents` | Gli agenti IA, con i loro limiti (turni, livelli, agenti, token, minuti) e le approvazioni |
 | `<Name>.Api` | Server REST per i modelli, le funzioni finanziarie e gli agenti |
+| `<Name>.Security` | La libreria di sicurezza fatta in casa: cifrari, TCP e l'ML-KEM post-quantistico, senza alcun pacchetto |
 
 Un agente Claude usa l'API di Claude, che è fatturata separatamente da Claude Code:
 
@@ -122,6 +123,25 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 ```
 
 Il suo modello predefinito, Claude Opus 5.6, richiede una conservazione dei dati di 30 giorni. Se Claude rifiuta una richiesta, può rispondere un modello di riserva.
+
+### Sicurezza, cifratura e comunicazione
+
+A un progetto si può dare una libreria di sicurezza fatta in casa, **senza pacchetto esterno**, scritta per C# e per Rust. Viene copiata nel progetto come `<Name>.Security` (un modulo Rust `security`), e le tavolozze DESIGN e FUNCTIONS ottengono passi di sicurezza (cifrare, decifrare, calcolare un'impronta, firmare, verificare una firma, scambiare una chiave, derivare una chiave da una password, oltre al server TCP, connettere, inviare e ricevere).
+
+| Parte | Contenuto |
+| --- | --- |
+| Cifrari | AES-256-GCM e ChaCha20-Poly1305 (autenticati), password PBKDF2, SHA-2, HMAC; in C# anche RSA-OAEP, ECDH ed ECDSA |
+| Post-quantistico | ML-KEM-768 (FIPS 203), scritto da zero su un Keccak fatto in casa, con un involucro che lo unisce a un cifrario veloce. Le versioni C# e Rust coincidono byte per byte |
+| Comunicazione | Un client e un server TCP su IPv4 e IPv6 insieme, con una modalità sicura opzionale: TLS in C#, un canale cifrato con ML-KEM in Rust |
+
+I cifrari comuni in C# usano la crittografia integrata nella piattaforma, che è collaudata; l'ML-KEM post-quantistico e gli hash sono fatti in casa, così un programma non dipende da nulla di esterno. La crittografia fatta in casa è fornita per questo prodotto; verificatela prima di un uso ad alto rischio.
+
+Un progetto C# può anche essere **offuscato e protetto** alla finalizzazione:
+
+- **Offusca** nasconde le stringhe di testo in chiaro del programma. Il lavoro è fatto su una copia, così il vostro sorgente non è mai modificato, e i punti in cui una stringa non può diventare una chiamata (costanti, attributi, etichette `case`, stringhe interpolate, letterali e grezze) sono lasciati intatti.
+- **Anti-manomissione** costruisce una versione Release irrobustita (senza simboli, senza supporto al debugger), fa sì che il programma finito rifiuti di essere eseguito sotto un debugger, e lo sigilla con il proprio hash così che una modifica successiva del file venga notata. Un programma gestito non può conservare un vero segreto: questo ferma quindi la manomissione occasionale e il debug ordinario, non un reverse-engineer paziente.
+
+Scegliete le opzioni quando create un progetto, o aggiungetele più tardi con lo strumento `add_security`.
 
 ## Avvio
 

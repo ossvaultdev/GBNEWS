@@ -93,6 +93,7 @@ MCPSoftMaker 是二合一的程序：
 | Screen system<br>屏幕系统 | 桌面应用可用独立窗口、MDI 或工作区；手机可用层叠屏幕或底部选项卡 |
 | Main data storage<br>主要数据存储 | SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV 或 XML |
 | Optional components<br>可选组件 | Claude Code 编写程序时添加的库。“Free only”会隐藏付费组件 |
+| Security<br>安全 | 自制的安全库，对 C# 还包括字符串的混淆和防篡改保护 |
 | Editor<br>编辑器 | 在电脑上找到的 Visual Studio Code、Cursor、Visual Studio 或 Rider。前两者会安装该语言的扩展 |
 
 ### 会写出什么
@@ -117,8 +118,9 @@ MCPSoftMaker 是二合一的程序：
 | `<Name>.Finance` | 价格、指标、预测、新闻、经济数据序列、股息和拆股 |
 | `<Name>.Agents`, `<Name>.AgentApp` | AI 代理，以及在终端中运行它们的程序 |
 | `<Name>.Api` | 供其他三者使用的 REST 服务器 |
+| `<Name>.Security` | 自制的安全库：各种密码、TCP 以及后量子 ML-KEM，不依赖任何包 |
 
-C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 REST 服务器使用它们。
+C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 REST 服务器使用它们。安全库也为 Rust 编写，作为项目中的 `security` 模块。
 
 ## 4. DESIGN
 
@@ -452,10 +454,24 @@ SYNCHRONIZE 会记录更改，获取 GitHub 上的更改，然后发送您的更
 | DataSource, AiModel | 数据、模型和代理 |
 | ClaudeRequest | 请求及其结果 |
 
-- 数据库中的任何内容都未加密：切勿在设计或请求中写入密码。
+- 数据库中没有任何内容被加密：绝不要在设计或请求中写入口令。要保护完成的程序的数据，请为项目加入安全库并自行加密数据。
 - 程序启动时不使用 shell，因此名称绝不会被当作命令读取。
 - 旧版本的数据库会在首次启动时更新。
 - MCPSoftMaker 不会自行发送任何内容。只有在您要求时，Claude Code、GitHub、软件包管理器和金融服务才会使用互联网。
+
+### 安全、加密与通信
+
+可以为项目加入一个自制的安全库，**不依赖外部包**，为 C# 和 Rust 编写。它会以 `<Name>.Security` 复制到项目中（Rust 中为 `security` 模块），并且 DESIGN 和 FUNCTIONS 调色板会获得安全步骤（加密、解密、哈希、签名、验证签名、交换密钥、由密码派生密钥，以及 TCP 服务器、连接、发送和接收）。
+
+| 部分 | 内容 |
+| --- | --- |
+| 密码 | AES-256-GCM 和 ChaCha20-Poly1305（带认证）、PBKDF2 口令、SHA-2、HMAC；在 C# 中还有 RSA-OAEP、ECDH 和 ECDSA |
+| 后量子 | ML-KEM-768（FIPS 203），在自制的 Keccak 上从零编写，并用一个信封将它与快速密码结合。C# 和 Rust 的构建逐字节一致 |
+| 通信 | 同时在 IPv4 和 IPv6 上的 TCP 客户端与服务器，带可选的安全模式：C# 中用 TLS，Rust 中用以 ML-KEM 为密钥的通道 |
+
+C# 中常见的密码使用平台内置的、经过验证的密码学；后量子 ML-KEM 和哈希是自制的，使程序不依赖任何外部之物。自制的密码学是为本产品提供的；在高风险使用之前请先审计它。
+
+C# 项目在最终化时还可以被**混淆和保护**。混淆会隐藏程序的明文字符串，在一份副本上进行，使你自己的源代码绝不会被改动。防篡改会构建一个无符号的加固 Release 版本，使程序拒绝在调试器下运行，并用它自己的哈希封印它。托管程序无法保守真正的秘密：因此这些只能阻止随意的篡改和普通的调试，而不能阻止有耐心的逆向工程师。
 
 ## 20. 源代码结构
 
@@ -620,6 +636,17 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Mobile | Send notification | 手机上的消息，立即或稍后 |
 | Mobile | Vibrate | 手中的短促信号 |
 | Mobile | Share | 把文本或文件交给其他应用 |
+| Security | Encrypt data | 用经典或后量子密码加密文本或字节 |
+| Security | Decrypt data | 读回已加密的数据 |
+| Security | Hash data | 用 SHA-2 计算数据的指纹 |
+| Security | Sign data | 用私钥签名数据 |
+| Security | Check signature | 用公钥验证签名 |
+| Security | Exchange key | 与对方协商一个共享密钥 |
+| Security | Key from password | 用 PBKDF2 由口令派生密钥 |
+| Security | Start TCP server | 在 IPv4 和 IPv6 上监听连接，带可选的安全模式 |
+| Security | Connect over TCP | 打开到服务器的连接，带可选的安全模式 |
+| Security | Send over TCP | 在连接上发送一条消息 |
+| Security | Receive over TCP | 从连接读取下一条消息 |
 | General | Show message | 通知用户 |
 | General | Instruction | 任何其他步骤，用您自己的话描述 |
 

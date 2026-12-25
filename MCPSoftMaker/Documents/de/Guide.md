@@ -93,6 +93,7 @@ Was Sie schreiben, der Inhalt der Beispiele, die Entwürfe in der Datenbank, die
 | Screen system<br>Bildschirmsystem | Unabhängige Fenster, MDI oder Arbeitsbereiche für eine Desktop-Anwendung; übereinanderliegende Bildschirme oder Reiter unten für ein Telefon |
 | Main data storage<br>Hauptdatenspeicher | SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV oder XML |
 | Optional components<br>Optionale Komponenten | Bibliotheken, die Claude Code beim Schreiben des Programms hinzufügt. „Free only“ blendet die kostenpflichtigen aus |
+| Security<br>Sicherheit | Die hauseigene Sicherheitsbibliothek, und für C# die Verschleierung der Zeichenketten und der Manipulationsschutz |
 | Editor | Visual Studio Code, Cursor, Visual Studio oder Rider, auf dem Computer gefunden. In den ersten beiden werden die Erweiterungen der Sprache installiert |
 
 ### Was geschrieben wird
@@ -117,8 +118,9 @@ Die erste Version wird sofort in Git festgehalten.
 | `<Name>.Finance` | Kurse, Indikatoren, Prognosen, Nachrichten, Wirtschaftsreihen, Dividenden und Aktiensplits |
 | `<Name>.Agents`, `<Name>.AgentApp` | Die KI-Agenten und ein Programm, um sie in einem Terminal auszuführen |
 | `<Name>.Api` | Der REST-Server für die drei anderen |
+| `<Name>.Security` | Die hauseigene Sicherheitsbibliothek: Chiffren, TCP und das postquantensichere ML-KEM, ohne Paket |
 
-Ein C#-Programm verwendet sie direkt. Ein Python-, TypeScript-, Java- oder Rust-Programm verwendet sie über den REST-Server.
+Ein C#-Programm nutzt sie direkt. Ein Python-, TypeScript-, Java- oder Rust-Programm nutzt sie über den REST-Server. Die Sicherheitsbibliothek ist auch für Rust geschrieben, als Modul `security` im Projekt.
 
 ## 4. DESIGN
 
@@ -452,10 +454,24 @@ SYNCHRONIZE hält die Änderungen fest, holt die von GitHub und sendet dann Ihre
 | DataSource, AiModel | Die Daten, die Modelle und die Agenten |
 | ClaudeRequest | Die Anfragen und ihre Ergebnisse |
 
-- Nichts in der Datenbank ist verschlüsselt: Schreiben Sie nie ein Passwort in einen Entwurf oder eine Anfrage.
+- In der Datenbank ist nichts verschlüsselt: Schreiben Sie nie ein Passwort in einen Entwurf oder eine Anfrage. Um die Daten eines fertigen Programms zu schützen, geben Sie dem Projekt die Sicherheitsbibliothek und verschlüsseln Sie die Daten selbst.
 - Programme werden ohne Shell gestartet, daher wird ein Name nie als Befehl gelesen.
 - Die Datenbank einer früheren Version wird beim ersten Start aktualisiert.
 - MCPSoftMaker sendet nichts von selbst. Claude Code, GitHub, die Paketverwaltungen und die Finanzdienste nutzen das Internet, wenn Sie sie anfordern.
+
+### Sicherheit, Verschlüsselung und Kommunikation
+
+Ein Projekt kann eine hauseigene Sicherheitsbibliothek erhalten, **ohne externes Paket**, geschrieben für C# und für Rust. Sie wird als `<Name>.Security` in das Projekt kopiert (ein Rust-Modul `security`), und die Paletten DESIGN und FUNCTIONS erhalten Sicherheitsschritte (verschlüsseln, entschlüsseln, hashen, signieren, eine Signatur prüfen, einen Schlüssel austauschen, einen Schlüssel aus einem Passwort ableiten sowie der TCP-Server, verbinden, senden und empfangen).
+
+| Teil | Inhalt |
+| --- | --- |
+| Chiffren | AES-256-GCM und ChaCha20-Poly1305 (authentifiziert), PBKDF2-Passwörter, SHA-2, HMAC; in C# außerdem RSA-OAEP, ECDH und ECDSA |
+| Post-Quanten | ML-KEM-768 (FIPS 203), von Grund auf auf einem hauseigenen Keccak geschrieben, mit einer Hülle, die es mit einer schnellen Chiffre verbindet. Die C#- und die Rust-Fassung stimmen Byte für Byte überein |
+| Kommunikation | Ein TCP-Client und -Server über IPv4 und IPv6 zugleich, mit einem optionalen sicheren Modus: TLS in C#, ein mit ML-KEM verschlüsselter Kanal in Rust |
+
+Die gängigen Chiffren in C# nutzen die in die Plattform eingebaute Kryptografie, die geprüft ist; das postquantensichere ML-KEM und die Hashes sind hauseigen, damit ein Programm von nichts Äußerem abhängt. Die hauseigene Kryptografie wird für dieses Produkt bereitgestellt; prüfen Sie sie vor einem sicherheitskritischen Einsatz.
+
+Ein C#-Projekt kann beim Finalisieren auch **verschleiert und geschützt** werden. Die Verschleierung verbirgt die Klartext-Zeichenketten des Programms, auf einer Kopie, damit Ihre eigene Quelle nie verändert wird. Der Manipulationsschutz erstellt eine gehärtete Release-Fassung ohne Symbole, lässt das Programm die Ausführung unter einem Debugger verweigern und versiegelt es mit seinem eigenen Hash. Ein verwaltetes Programm kann kein echtes Geheimnis bewahren; das stoppt also gelegentliche Manipulation und gewöhnliches Debugging, nicht einen geduldigen Reverse-Engineer.
 
 ## 20. Aufbau des Quellcodes
 
@@ -620,6 +636,17 @@ Nur für die schnellen Tests fügen Sie `--filter "FullyQualifiedName!~Generated
 | Mobile | Send notification | Nachricht auf dem Telefon, jetzt oder später |
 | Mobile | Vibrate | Kurzes Signal in der Hand |
 | Mobile | Share | Gibt einen Text oder eine Datei an eine andere Anwendung |
+| Security | Encrypt data | Verschlüsselt einen Text oder Bytes, mit einer klassischen oder einer postquantensicheren Chiffre |
+| Security | Decrypt data | Liest Daten zurück, die verschlüsselt wurden |
+| Security | Hash data | Berechnet einen Fingerabdruck der Daten mit SHA-2 |
+| Security | Sign data | Signiert die Daten mit einem privaten Schlüssel |
+| Security | Check signature | Prüft eine Signatur gegen einen öffentlichen Schlüssel |
+| Security | Exchange key | Einigt sich mit der Gegenseite auf einen gemeinsamen Schlüssel |
+| Security | Key from password | Leitet einen Schlüssel aus einem Passwort mit PBKDF2 ab |
+| Security | Start TCP server | Lauscht auf Verbindungen über IPv4 und IPv6, mit einem optionalen sicheren Modus |
+| Security | Connect over TCP | Öffnet eine Verbindung zu einem Server, mit einem optionalen sicheren Modus |
+| Security | Send over TCP | Sendet eine Nachricht über eine Verbindung |
+| Security | Receive over TCP | Liest die nächste Nachricht aus einer Verbindung |
 | General | Show message | Informiert den Benutzer |
 | General | Instruction | Jeder andere Schritt, in Ihren eigenen Worten beschrieben |
 

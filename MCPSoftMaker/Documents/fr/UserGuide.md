@@ -190,6 +190,8 @@ Le projet est un petit programme qui démarre déjà. Vous pouvez le vérifier t
 | Financial functions and screens<br>Fonctions et écrans financiers | Vous avez besoin de prix, de prévisions ou d'actualités financières |
 | Ready-made screens<br>Écrans prêts à l'emploi | Un domaine vous convient : science, administration, finance, vidéo et audio, jeux |
 | AI agents, Claude Code tools<br>Agents IA, outils Claude Code | Vous savez déjà lesquels vous voulez. Les deux peuvent être ajoutés plus tard |
+| Security library<br>Bibliothèque de sécurité | Votre programme doit chiffrer des données, communiquer en TCP, ou utiliser la cryptographie post-quantique, sans paquet externe |
+| Obfuscate, Anti-tamper (C#)<br>Obscurcir, Anti-altération (C#) | Le programme C# fini doit masquer ses chaînes et refuser de s'exécuter sous un débogueur |
 
 ## 5. Dessiner le programme
 
@@ -297,6 +299,8 @@ Quand le programme est prêt :
 1. Entrez une **version**, comme `1.0`, et ce qu'elle apporte de nouveau.
 2. Cliquez sur **FINALIZE**. Les tests passent d'abord : si l'un échoue, rien n'est finalisé.
 3. Le programme apparaît dans **APPLICATIONS** (chapitre 9).
+
+Si vous avez demandé l'obscurcissement ou l'anti-altération, un programme C# est durci ici : ses chaînes sont masquées sur une copie, donc votre propre source n'est jamais modifiée, et le programme fini refuse de s'exécuter sous un débogueur et est scellé avec sa propre empreinte.
 
 Une application pour téléphone ne peut pas être finalisée, car elle fonctionne sur un téléphone. La PWA et la version ordinateur d'une application mobile Avalonia peuvent l'être.
 

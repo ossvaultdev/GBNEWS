@@ -93,6 +93,7 @@ Lo que usted escribe, el contenido de los ejemplos, los diseños de la base de d
 | Screen system<br>Sistema de pantallas | Ventanas independientes, MDI o espacios de trabajo para una aplicación de escritorio; pantallas una sobre otra, o pestañas abajo, para un teléfono |
 | Main data storage<br>Almacenamiento principal de datos | SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV o XML |
 | Optional components<br>Componentes opcionales | Bibliotecas que Claude Code añade cuando escribe el programa. «Free only» oculta las de pago |
+| Security<br>Seguridad | La biblioteca de seguridad propia, y para C# la ofuscación de las cadenas y la protección anti-manipulación |
 | Editor | Visual Studio Code, Cursor, Visual Studio o Rider, encontrado en el ordenador. Las extensiones del lenguaje se instalan en los dos primeros |
 
 ### Qué se escribe
@@ -117,8 +118,9 @@ La primera versión se registra en Git enseguida.
 | `<Name>.Finance` | Precios, indicadores, previsiones, noticias, series económicas, dividendos y divisiones de acciones |
 | `<Name>.Agents`, `<Name>.AgentApp` | Los agentes de IA, y un programa para ejecutarlos en un terminal |
 | `<Name>.Api` | El servidor REST para los otros tres |
+| `<Name>.Security` | La biblioteca de seguridad propia: cifrados, TCP y el ML-KEM poscuántico, sin ningún paquete |
 
-Un programa C# los usa directamente. Un programa Python, TypeScript, Java o Rust los usa a través del servidor REST.
+Un programa C# las usa directamente. Un programa Python, TypeScript, Java o Rust las usa a través del servidor REST. La biblioteca de seguridad también está escrita para Rust, como un módulo `security` en el proyecto.
 
 ## 4. DESIGN
 
@@ -452,10 +454,24 @@ SYNCHRONIZE registra los cambios, recibe los de GitHub y luego envía los suyos.
 | DataSource, AiModel | Los datos, los modelos y los agentes |
 | ClaudeRequest | Las peticiones y sus resultados |
 
-- Nada en la base de datos está cifrado: no escriba nunca una contraseña en un diseño o una petición.
+- Nada en la base de datos está cifrado: nunca escriba una contraseña en un diseño o una petición. Para proteger los datos de un programa terminado, dé al proyecto la biblioteca de seguridad y cifre los datos usted mismo.
 - Los programas se inician sin shell, así que un nombre nunca se lee como un comando.
 - La base de datos de una versión anterior se actualiza en el primer inicio.
 - MCPSoftMaker no envía nada por sí mismo. Claude Code, GitHub, los gestores de paquetes y los servicios financieros usan Internet cuando usted los pide.
+
+### Seguridad, cifrado y comunicación
+
+A un proyecto se le puede dar una biblioteca de seguridad propia, **sin paquete externo**, escrita para C# y para Rust. Se copia en el proyecto como `<Name>.Security` (un módulo Rust `security`), y las paletas DESIGN y FUNCTIONS obtienen pasos de seguridad (cifrar, descifrar, calcular una huella, firmar, verificar una firma, intercambiar una clave, derivar una clave de una contraseña, además del servidor TCP, conectar, enviar y recibir).
+
+| Parte | Contenido |
+| --- | --- |
+| Cifrados | AES-256-GCM y ChaCha20-Poly1305 (autenticados), contraseñas PBKDF2, SHA-2, HMAC; en C# también RSA-OAEP, ECDH y ECDSA |
+| Poscuántico | ML-KEM-768 (FIPS 203), escrito desde cero sobre un Keccak propio, con un sobre que lo une a un cifrado rápido. Las versiones C# y Rust coinciden byte a byte |
+| Comunicación | Un cliente y un servidor TCP sobre IPv4 e IPv6 a la vez, con un modo seguro opcional: TLS en C#, un canal cifrado con ML-KEM en Rust |
+
+Los cifrados comunes en C# usan la criptografía integrada en la plataforma, que está contrastada; el ML-KEM poscuántico y los hashes son propios, para que un programa no dependa de nada externo. La criptografía propia se ofrece para este producto; audítela antes de un uso de alto riesgo.
+
+Un proyecto C# también puede ser **ofuscado y protegido** al finalizar. La ofuscación oculta las cadenas de texto en claro del programa, sobre una copia para que su propio código fuente nunca se modifique. La anti-manipulación construye una versión Release endurecida sin símbolos, hace que el programa se niegue a ejecutarse bajo un depurador, y lo sella con su propio hash. Un programa administrado no puede guardar un secreto verdadero: esto detiene por tanto la manipulación ocasional y la depuración ordinaria, no a un ingeniero inverso paciente.
 
 ## 20. Estructura del código fuente
 
@@ -620,6 +636,17 @@ Para las pruebas rápidas solamente, añada `--filter "FullyQualifiedName!~Gener
 | Mobile | Send notification | Mensaje en el teléfono, ahora o más tarde |
 | Mobile | Vibrate | Señal corta en la mano |
 | Mobile | Share | Da un texto o un archivo a otra aplicación |
+| Security | Encrypt data | Cifra un texto o bytes, con un cifrado clásico o poscuántico |
+| Security | Decrypt data | Vuelve a leer datos que fueron cifrados |
+| Security | Hash data | Calcula una huella de los datos con SHA-2 |
+| Security | Sign data | Firma los datos con una clave privada |
+| Security | Check signature | Verifica una firma frente a una clave pública |
+| Security | Exchange key | Acuerda una clave compartida con la otra parte |
+| Security | Key from password | Deriva una clave de una contraseña con PBKDF2 |
+| Security | Start TCP server | Escucha conexiones sobre IPv4 e IPv6, con un modo seguro opcional |
+| Security | Connect over TCP | Abre una conexión a un servidor, con un modo seguro opcional |
+| Security | Send over TCP | Envía un mensaje por una conexión |
+| Security | Receive over TCP | Lee el siguiente mensaje de una conexión |
 | General | Show message | Informa al usuario |
 | General | Instruction | Cualquier otro paso, descrito con sus palabras |
 

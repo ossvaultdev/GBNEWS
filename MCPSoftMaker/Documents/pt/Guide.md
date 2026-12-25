@@ -93,6 +93,7 @@ O que escreve, o conteúdo dos exemplos, os desenhos da base de dados, as respos
 | Screen system<br>Sistema de ecrãs | Janelas independentes, MDI ou espaços de trabalho para uma aplicação de secretária; ecrãs uns sobre os outros, ou separadores em baixo, para um telefone |
 | Main data storage<br>Armazenamento principal de dados | SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV ou XML |
 | Optional components<br>Componentes opcionais | Bibliotecas que o Claude Code adiciona quando escreve o programa. «Free only» esconde as pagas |
+| Security<br>Segurança | A biblioteca de segurança própria, e para C# a ofuscação das cadeias e a proteção anti-adulteração |
 | Editor | Visual Studio Code, Cursor, Visual Studio ou Rider, encontrado no computador. As extensões da linguagem são instaladas nos dois primeiros |
 
 ### O que é escrito
@@ -117,8 +118,9 @@ A primeira versão é logo registada no Git.
 | `<Name>.Finance` | Preços, indicadores, previsões, notícias, séries económicas, dividendos e desdobramentos de ações |
 | `<Name>.Agents`, `<Name>.AgentApp` | Os agentes de IA, e um programa para os executar num terminal |
 | `<Name>.Api` | O servidor REST para os outros três |
+| `<Name>.Security` | A biblioteca de segurança própria: cifras, TCP e o ML-KEM pós-quântico, sem nenhum pacote |
 
-Um programa C# usa-os diretamente. Um programa Python, TypeScript, Java ou Rust usa-os através do servidor REST.
+Um programa C# usa-as diretamente. Um programa Python, TypeScript, Java ou Rust usa-as através do servidor REST. A biblioteca de segurança também está escrita para Rust, como um módulo `security` no projeto.
 
 ## 4. DESIGN
 
@@ -452,10 +454,24 @@ SYNCHRONIZE regista as alterações, recebe as do GitHub e depois envia as suas.
 | DataSource, AiModel | Os dados, os modelos e os agentes |
 | ClaudeRequest | Os pedidos e os seus resultados |
 
-- Nada na base de dados é cifrado: nunca escreva uma palavra-passe num design ou num pedido.
+- Nada na base de dados está cifrado: nunca escreva uma senha num design ou num pedido. Para proteger os dados de um programa acabado, dê ao projeto a biblioteca de segurança e cifre os dados você mesmo.
 - Os programas são iniciados sem shell, por isso um nome nunca é lido como um comando.
 - A base de dados de uma versão anterior é atualizada no primeiro arranque.
 - O MCPSoftMaker não envia nada sozinho. O Claude Code, o GitHub, os gestores de pacotes e os serviços financeiros usam a Internet quando os pede.
+
+### Segurança, cifragem e comunicação
+
+A um projeto pode ser dada uma biblioteca de segurança própria, **sem pacote externo**, escrita para C# e para Rust. É copiada para o projeto como `<Name>.Security` (um módulo Rust `security`), e as paletas DESIGN e FUNCTIONS ganham passos de segurança (cifrar, decifrar, calcular uma impressão, assinar, verificar uma assinatura, trocar uma chave, derivar uma chave de uma senha, além do servidor TCP, conectar, enviar e receber).
+
+| Parte | Conteúdo |
+| --- | --- |
+| Cifras | AES-256-GCM e ChaCha20-Poly1305 (autenticados), senhas PBKDF2, SHA-2, HMAC; em C# também RSA-OAEP, ECDH e ECDSA |
+| Pós-quântico | ML-KEM-768 (FIPS 203), escrito do zero sobre um Keccak próprio, com um envelope que o une a uma cifra rápida. As versões C# e Rust concordam byte a byte |
+| Comunicação | Um cliente e um servidor TCP sobre IPv4 e IPv6 ao mesmo tempo, com um modo seguro opcional: TLS em C#, um canal cifrado com ML-KEM em Rust |
+
+As cifras comuns em C# usam a criptografia integrada na plataforma, que é testada; o ML-KEM pós-quântico e os hashes são próprios, para que um programa não dependa de nada externo. A criptografia própria é fornecida para este produto; audite-a antes de um uso de alto risco.
+
+Um projeto C# também pode ser **ofuscado e protegido** na finalização. A ofuscação esconde as cadeias de texto em claro do programa, numa cópia para que o seu próprio código-fonte nunca seja alterado. A anti-adulteração constrói uma versão Release reforçada sem símbolos, faz o programa recusar ser executado sob um depurador, e sela-o com o seu próprio hash. Um programa gerido não pode guardar um verdadeiro segredo: isto trava portanto a adulteração ocasional e a depuração comum, não um engenheiro reverso paciente.
 
 ## 20. Estrutura do código-fonte
 
@@ -620,6 +636,17 @@ Só para os testes rápidos, adicione `--filter "FullyQualifiedName!~GeneratedCo
 | Mobile | Send notification | Mensagem no telefone, agora ou mais tarde |
 | Mobile | Vibrate | Sinal curto na mão |
 | Mobile | Share | Dá um texto ou um ficheiro a outra aplicação |
+| Security | Encrypt data | Cifra um texto ou bytes, com uma cifra clássica ou pós-quântica |
+| Security | Decrypt data | Relê dados que foram cifrados |
+| Security | Hash data | Calcula uma impressão dos dados com SHA-2 |
+| Security | Sign data | Assina os dados com uma chave privada |
+| Security | Check signature | Verifica uma assinatura contra uma chave pública |
+| Security | Exchange key | Acorda uma chave partilhada com o outro lado |
+| Security | Key from password | Deriva uma chave de uma senha com PBKDF2 |
+| Security | Start TCP server | Escuta ligações sobre IPv4 e IPv6, com um modo seguro opcional |
+| Security | Connect over TCP | Abre uma ligação a um servidor, com um modo seguro opcional |
+| Security | Send over TCP | Envia uma mensagem numa ligação |
+| Security | Receive over TCP | Lê a mensagem seguinte de uma ligação |
 | General | Show message | Informa o utilizador |
 | General | Instruction | Qualquer outro passo, descrito por palavras suas |
 

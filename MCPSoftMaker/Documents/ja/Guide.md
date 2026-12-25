@@ -93,6 +93,7 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | Screen system<br>画面の方式 | デスクトップアプリでは独立したウィンドウ、MDI、ワークスペース。スマートフォンでは重なる画面、または下部のタブ |
 | Main data storage<br>主なデータ保存先 | SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV、XML |
 | Optional components<br>オプションのコンポーネント | Claude Code がプログラムを書くときに追加するライブラリ。「Free only」は有料のものを隠します |
+| Security<br>セキュリティ | 自前のセキュリティライブラリ。C# では文字列の難読化と改ざん防止も |
 | Editor<br>エディター | コンピューターで見つかった Visual Studio Code、Cursor、Visual Studio、Rider。最初の 2 つには言語の拡張機能がインストールされます |
 
 ### 書き出されるもの
@@ -117,8 +118,9 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | `<Name>.Finance` | 価格、指標、予測、ニュース、経済データ系列、配当、株式分割 |
 | `<Name>.Agents`, `<Name>.AgentApp` | AI エージェントと、それをターミナルで実行するプログラム |
 | `<Name>.Api` | 他の 3 つのための REST サーバー |
+| `<Name>.Security` | 自前のセキュリティライブラリ：各種暗号、TCP、そして後量子の ML-KEM を、パッケージなしで |
 
-C# プログラムはこれらを直接使います。Python、TypeScript、Java、Rust のプログラムは REST サーバーを通じて使います。
+C# プログラムはそれらを直接使います。Python、TypeScript、Java、Rust のプログラムは REST サーバー経由で使います。セキュリティライブラリは Rust 用にも、プロジェクト内の `security` モジュールとして書かれています。
 
 ## 4. DESIGN
 
@@ -452,10 +454,24 @@ SYNCHRONIZE は変更を記録し、GitHub の変更を取得してから、自�
 | DataSource, AiModel | データ、モデル、エージェント |
 | ClaudeRequest | 依頼とその結果 |
 
-- データベースの内容は一切暗号化されません。デザインや依頼にパスワードを書かないでください。
+- データベースの中は何も暗号化されません。設計や依頼にパスワードを決して書かないでください。完成したプログラムのデータを守るには、プロジェクトにセキュリティライブラリを付け、データは自分で暗号化してください。
 - プログラムはシェルを使わずに起動されるため、名前がコマンドとして読まれることはありません。
 - 以前のバージョンのデータベースは、最初の起動時に更新されます。
 - MCPSoftMaker が自動的に何かを送信することはありません。Claude Code、GitHub、パッケージマネージャー、金融サービスは、依頼したときにインターネットを使います。
+
+### セキュリティ、暗号化、通信
+
+プロジェクトには自前のセキュリティライブラリを付けられます。**外部パッケージなし**で、C# 用と Rust 用に書かれています。これは `<Name>.Security` としてプロジェクトにコピーされ（Rust では `security` モジュール）、DESIGN と FUNCTIONS のパレットにセキュリティの手順（暗号化、復号、ハッシュ、署名、署名の検証、鍵の交換、パスワードからの鍵の導出、さらに TCP サーバー、接続、送信、受信）が加わります。
+
+| 部分 | 内容 |
+| --- | --- |
+| 暗号 | AES-256-GCM と ChaCha20-Poly1305（認証付き）、PBKDF2 パスワード、SHA-2、HMAC。C# ではさらに RSA-OAEP、ECDH、ECDSA |
+| 後量子 | ML-KEM-768（FIPS 203）。自前の Keccak の上にゼロから書かれ、速い暗号と結ぶ封筒を備えます。C# と Rust のビルドはバイト単位で一致します |
+| 通信 | IPv4 と IPv6 を同時に扱う TCP クライアントとサーバー。任意の安全モード付きで、C# では TLS、Rust では ML-KEM を鍵とするチャネルです |
+
+C# の一般的な暗号は、プラットフォームに組み込まれた、検証済みの暗号技術を使います。後量子の ML-KEM とハッシュは自前なので、プログラムは外部の何にも依存しません。自前の暗号技術はこの製品のために提供されます。重要度の高い用途の前には監査してください。
+
+C# プロジェクトは、最終化の際に**難読化して保護**することもできます。難読化はプログラムの平文の文字列を、コピー上で隠すので、あなた自身のソースは決して変更されません。改ざん防止は、シンボルなしの堅牢化した Release 版をビルドし、プログラムがデバッガーの下での実行を拒むようにし、自身のハッシュで封印します。マネージドプログラムは本当の秘密を守れないので、これらは気軽な改ざんや通常のデバッグを止めますが、根気強いリバースエンジニアは止められません。
 
 ## 20. ソースコードの構成
 
@@ -620,6 +636,17 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Mobile | Send notification | スマートフォンへのメッセージ。今すぐ、または後で |
 | Mobile | Vibrate | 手に伝わる短い合図 |
 | Mobile | Share | テキストまたはファイルを別のアプリに渡します |
+| Security | Encrypt data | 古典暗号または後量子暗号で、テキストやバイト列を暗号化する |
+| Security | Decrypt data | 暗号化されたデータを読み戻す |
+| Security | Hash data | SHA-2 でデータのフィンガープリントを計算する |
+| Security | Sign data | 秘密鍵でデータに署名する |
+| Security | Check signature | 公開鍵に対して署名を検証する |
+| Security | Exchange key | 相手と共有鍵を取り決める |
+| Security | Key from password | PBKDF2 でパスワードから鍵を導出する |
+| Security | Start TCP server | 任意の安全モード付きで、IPv4 と IPv6 で接続を待ち受ける |
+| Security | Connect over TCP | 任意の安全モード付きで、サーバーへの接続を開く |
+| Security | Send over TCP | 接続上でメッセージを送る |
+| Security | Receive over TCP | 接続から次のメッセージを読む |
 | General | Show message | ユーザーに知らせます |
 | General | Instruction | その他のステップ。自分の言葉で記述します |
 

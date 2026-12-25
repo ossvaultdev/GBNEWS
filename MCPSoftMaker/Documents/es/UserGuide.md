@@ -190,6 +190,8 @@ El proyecto es un pequeño programa que ya arranca. Puede comprobarlo enseguida:
 | Financial functions and screens<br>Funciones y pantallas financieras | Necesita precios, previsiones o noticias financieras |
 | Ready-made screens<br>Pantallas ya preparadas | Un campo le conviene: ciencia, administración, finanzas, vídeo y audio, juegos |
 | AI agents, Claude Code tools<br>Agentes de IA, herramientas de Claude Code | Ya sabe cuáles quiere. Ambos se pueden añadir más tarde |
+| Security library<br>Biblioteca de seguridad | Su programa debe cifrar datos, comunicarse por TCP, o usar criptografía poscuántica, sin paquete externo |
+| Obfuscate, Anti-tamper (C#)<br>Ofuscar, Anti-manipulación (C#) | El programa C# terminado debe ocultar sus cadenas y negarse a ejecutarse bajo un depurador |
 
 ## 5. Dibujar el programa
 
@@ -297,6 +299,8 @@ Cuando el programa está listo:
 1. Escriba una versión (**version**), como `1.0`, y qué hay de nuevo en ella.
 2. Haga clic en **FINALIZE**. Primero se ejecutan las pruebas: si una falla, no se finaliza nada.
 3. El programa aparece en **APPLICATIONS** (capítulo 9).
+
+Si pidió la ofuscación o la anti-manipulación, un programa C# se endurece aquí: sus cadenas se ocultan sobre una copia, así su propio código fuente nunca se modifica, y el programa terminado se niega a ejecutarse bajo un depurador y se sella con su propio hash.
 
 Una aplicación para teléfono no se puede finalizar, porque funciona en un teléfono. La PWA y la versión de ordenador de una aplicación móvil Avalonia sí.
 
