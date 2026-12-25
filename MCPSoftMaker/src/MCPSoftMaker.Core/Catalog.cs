@@ -356,6 +356,17 @@ public static class Catalog
         new("Send notification", "Message on the phone, now or later", "Mobile"),
         new("Vibrate", "Short signal in the hand", "Mobile"),
         new("Share", "Gives a text or a file to another application", "Mobile"),
+        new("Encrypt data", "Hides data with AES-GCM or ChaCha20-Poly1305, or seals it for an ML-KEM public key (post-quantum)", "Security"),
+        new("Decrypt data", "Reveals data that was encrypted, and checks it was not changed", "Security"),
+        new("Hash data", "Computes a SHA-256 or SHA-512 fingerprint of data", "Security"),
+        new("Sign data", "Signs data with a private key so a change is caught and the author is proven", "Security"),
+        new("Check signature", "Verifies a signature against a public key", "Security"),
+        new("Exchange key", "Agrees on a shared secret with ML-KEM (post-quantum) or ECDH", "Security"),
+        new("Key from password", "Turns a password into a key with PBKDF2, with a salt", "Security"),
+        new("Start TCP server", "Listens for connections over IPv4 and IPv6, with an optional secure (TLS) mode", "Security"),
+        new("Connect over TCP", "Opens a connection to a server, with an optional secure (TLS) mode", "Security"),
+        new("Send over TCP", "Sends a whole message on an open connection", "Security"),
+        new("Receive over TCP", "Waits for the next whole message on an open connection", "Security"),
         new("Show message", "Informs the user"),
         new("Instruction", "Any other step, described in your own words")
     ];

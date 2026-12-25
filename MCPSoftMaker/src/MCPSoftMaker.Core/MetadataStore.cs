@@ -30,7 +30,8 @@ public sealed class MetadataStore : IDisposable
         // With a write-ahead log, NORMAL keeps the database consistent without waiting for the disk at every change.
         Execute("PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;");
         Execute(Schema);
-        AddCodeName();
+        AddColumn("CodeName", "TEXT NOT NULL DEFAULT ''");
+        AddColumn("Security", "TEXT NOT NULL DEFAULT ''");
     }
 
     public static string DefaultPath =>
@@ -93,13 +94,13 @@ public sealed class MetadataStore : IDisposable
         }
     }
 
-    /// <summary>A database made by an earlier version has no code names.</summary>
-    private void AddCodeName()
+    /// <summary>Adds a column that a database made by an earlier version is missing.</summary>
+    private void AddColumn(string name, string definition)
     {
         if (Exists()) return;
         try
         {
-            Execute("ALTER TABLE SoftProject ADD COLUMN CodeName TEXT NOT NULL DEFAULT '';");
+            Execute($"ALTER TABLE SoftProject ADD COLUMN {name} {definition};");
         }
         catch (SqliteException) when (Exists())
         {
@@ -108,7 +109,7 @@ public sealed class MetadataStore : IDisposable
 
         bool Exists()
         {
-            using var command = CreateCommand("SELECT COUNT(*) FROM pragma_table_info('SoftProject') WHERE name = 'CodeName';");
+            using var command = CreateCommand($"SELECT COUNT(*) FROM pragma_table_info('SoftProject') WHERE name = '{name}';");
             return (long)command.ExecuteScalar()! > 0;
         }
     }
@@ -282,7 +283,7 @@ public sealed class MetadataStore : IDisposable
             Folder TEXT NOT NULL UNIQUE COLLATE NOCASE, RemoteUrl TEXT NOT NULL, AutoSync INTEGER NOT NULL,
             Editor TEXT NOT NULL, License TEXT NOT NULL, Author TEXT NOT NULL, ClaudeSession TEXT NOT NULL,
             GroupName TEXT NOT NULL, Locked INTEGER NOT NULL, ShowGrid INTEGER NOT NULL, ConfirmDelete INTEGER NOT NULL,
-            CreatedAt TEXT NOT NULL, CodeName TEXT NOT NULL DEFAULT '');
+            CreatedAt TEXT NOT NULL, CodeName TEXT NOT NULL DEFAULT '', Security TEXT NOT NULL DEFAULT '');
         CREATE TABLE IF NOT EXISTS SoftApp (
             Id INTEGER PRIMARY KEY, ProjectId INTEGER NOT NULL UNIQUE REFERENCES SoftProject(Id) ON DELETE CASCADE,
             Version TEXT NOT NULL, Notes TEXT NOT NULL, Program TEXT NOT NULL, FinishedAt TEXT NOT NULL,
