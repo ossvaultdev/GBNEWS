@@ -1,0 +1,869 @@
+# MCPSoftMaker：リファレンスガイド
+
+[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | [中文](../zh/Guide.md) | **日本語** | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+
+> 英語のインターフェースと英語のドキュメントが正式版です。翻訳は Claude が作成したもので、母語話者による確認は受けていません。
+
+MCPSoftMaker の説明：すべてのページとオプション、内部の仕組み、ファイル、形式、制限。インストールして使い方を順を追って学ぶには、[ユーザーガイド](UserGuide.md)をお読みください。
+
+![ワークスペース](design.png)
+
+*ワークスペース：左側にプロジェクトとページ、続いてツリー、パレット、描画領域、プロパティ。*
+
+## 1. 概要
+
+MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
+
+- ビジュアル画面でプログラムを描く**デスクトップアプリ**；
+- `--mcp` で起動する Claude Code 用の **MCP サーバー**。Claude はこれを使って同じデザインを読み取り、変更します。
+
+どちらも同じ SQLite データベースを使います。ウィンドウは変更を監視し、Claude が行ったことを 2 秒以内に表示します。
+
+### 描画からプログラムまで
+
+1. **作成**または**インポート**：MCPSoftMaker が、起動できる小さなプログラムと Git リポジトリを備えた実際のプロジェクトをディスクに書きます。
+2. **描画**：画面、リンク、関数、データがデータベースに保存されます。
+3. **記述**：デザインは、プロジェクト内の `.softmaker/DESIGN.md` にもテキストとして書き出されます。
+4. **生成**：Claude Code がこのファイルを読み、ソースコードを書きます。
+5. **実行とテスト**：プログラムは RUN ページからいつでも起動できます。
+6. **ファイナライズ**：プログラムがテスト、ビルドされ、APPLICATIONS に追加されます。
+7. **エクスポート**：プロジェクトが 1 つのファイルになり、保存や共有ができます。
+
+プロジェクトが MCPSoftMaker に依存することはありません。独自の README とコマンドを持つ普通のプロジェクトです。
+
+### ページ
+
+| 場所 | ページ | 用途 |
+| --- | --- | --- |
+| 左側 | NEW PROJECT | プロジェクトを作成します |
+| 左側 | PROJECTS | プロジェクトを開く、複製、名前の変更、エクスポート、インポート、削除を行います |
+| 左側 | EXAMPLES | 既製のプロジェクトをインポートします |
+| 左側 | APPLICATIONS | ファイナライズしたプログラムを起動、管理します |
+| ワークスペース | DESIGN | 画面にプラグを配置します |
+| ワークスペース | LINKS | 画面、ページ、リソースをリンクします |
+| ワークスペース | FUNCTIONS | 何が起こるかをステップごとに記述します |
+| ワークスペース | DATA | データベースとファイルを記述します |
+| ワークスペース | MODELS | 小さな言語モデルを作成するか、大きなモデルを使います |
+| ワークスペース | AGENTS | プログラムに AI エージェントを追加します |
+| ワークスペース | CLAUDE TOOLS | このプロジェクト用のツールを Claude Code に与えます |
+| ワークスペース | CLAUDE CODE | プログラムを書かせます |
+| ワークスペース | RUN | プログラムを起動、テスト、ファイナライズします |
+
+作業中のページはそのまま保持されます。別のページを開く前に、MCPSoftMaker は作業を停止するか待つよう求めます。
+
+## 2. ワークスペース
+
+| 領域 | 用途 |
+| --- | --- |
+| 左側のリスト | グループで絞り込んだプロジェクト |
+| 黒いバー | タブ、続いて OPEN EDITOR、FOLDER、SYNCHRONIZE |
+| ヘッダー | 番号、グループ、名前、フレームワーク、フォルダー、PLUG LIST（画面のプラグ）、LOCK |
+| 言語リスト | インターフェースの言語（右上） |
+| PROJECT | プロジェクト全体のツリー。クリックすると、該当するタブでオブジェクトが開きます |
+| PALETTE | 描画領域にドラッグできるもの。上部のリストで分野を選びます |
+| PROPERTIES | 選択したオブジェクトの設定。フィールドを離れるか Enter キーを押すと値が保存されます |
+| 下部のバー | 最後の操作の結果、または拒否された理由 |
+
+ツリーの一番上にあるプロジェクト名を選ぶと、グループと説明の変更、グリッドの表示、削除前の確認、生成後の同期を設定できます。
+
+**LOCK** は、Claude によるものも含め、デザインの変更をすべて拒否します。
+
+### インターフェースの言語
+
+インターフェースは最初は英語です。右上のリストで、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語、中国語、日本語、アラビア語、ロシア語にすぐ切り替えられます。選択は次回も保持されます。
+
+翻訳は英語の文字と同じ場所に表示され、長い場合は少し小さくなります。どの言語でも各ページのレイアウトは同じです。
+
+あなたが書いた内容、サンプルの内容、データベース内の設計、MCP サーバーの応答、プログラムの出力は翻訳されません。
+
+## 3. NEW PROJECT
+
+![NEW PROJECT](../images/new-project.png)
+
+*NEW PROJECT.*
+
+| フィールド | 規則 |
+| --- | --- |
+| Name<br>名前 | 2 ～ 50 文字の英字、数字、"-" または "_" で、英字から始めます。System など、一部の名前は予約されています。フォルダーとコードの名前になります |
+| Description<br>説明 | Claude Code が読む自由なテキスト |
+| Workspace group<br>ワークスペースグループ | 左側のリストを整理します |
+| Author, Project license<br>作成者、プロジェクトのライセンス | MIT、Proprietary（独自）、None（なし）。最初の 2 つは LICENSE ファイルを作成します |
+| Local folder<br>ローカルフォルダー | その中にプロジェクト専用のフォルダーが作られます。何か入っているフォルダーは拒否されます |
+| GitHub repository<br>GitHub リポジトリ | 任意。存在している必要があります。すでにプログラムがある場合、そのファイルは残ります |
+| Screen system<br>画面の方式 | デスクトップアプリでは独立したウィンドウ、MDI、ワークスペース。スマートフォンでは重なる画面、または下部のタブ |
+| Main data storage<br>主なデータ保存先 | SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV、XML |
+| Optional components<br>オプションのコンポーネント | Claude Code がプログラムを書くときに追加するライブラリ。「Free only」は有料のものを隠します |
+| Editor<br>エディター | コンピューターで見つかった Visual Studio Code、Cursor、Visual Studio、Rider。最初の 2 つには言語の拡張機能がインストールされます |
+
+### 書き出されるもの
+
+| ファイル | 内容 |
+| --- | --- |
+| `src/<Name>` | ソースコード（Python では `app`、TypeScript と Java では `src`） |
+| `tests` | 自動テスト（選択した場合） |
+| `README.md` | プログラムを起動、テストするコマンド |
+| `.gitignore`, `.gitattributes`, `.editorconfig` | Git とエディターの設定 |
+| `.github/workflows` | GitHub でのビルド（選択した場合） |
+| `Dockerfile` | サーバー用（選択した場合） |
+| `.softmaker/DESIGN.md` | テキスト形式のデザイン |
+
+最初のバージョンはすぐに Git に記録されます。
+
+### プロジェクトに追加される C# の部分
+
+| プロジェクト | 内容 |
+| --- | --- |
+| `<Name>.Models` | 訓練済みモデルと Ollama クライアント。パッケージは不要 |
+| `<Name>.Finance` | 価格、指標、予測、ニュース、経済データ系列、配当、株式分割 |
+| `<Name>.Agents`, `<Name>.AgentApp` | AI エージェントと、それをターミナルで実行するプログラム |
+| `<Name>.Api` | 他の 3 つのための REST サーバー |
+
+C# プログラムはこれらを直接使います。Python、TypeScript、Java のプログラムは REST サーバーを通じて使います。
+
+## 4. DESIGN
+
+![モバイル画面](../images/mobile.png)
+
+*DESIGN：スマートフォン用プラグを使ったモバイルアプリ。*
+
+**プラグ**は、画面のコントロール、または Web API のリクエストです。
+
+| 操作 | 方法 |
+| --- | --- |
+| 追加 | パレットからドラッグするか、ダブルクリックするか、選択して Enter キーを押します |
+| 移動 | マウスまたは矢印キー。位置はグリッドに沿います |
+| サイズの変更 | 右下の四角をドラッグします |
+| 削除 | Delete キー、または DELETE |
+| 2 つのプラグのリンク | 最初のプラグのオレンジ色の点を 2 つ目までドラッグします。両方を含む関数が作成されます |
+| 分野全体の追加 | ADD READY-MADE SCREENS：画面とそのリンク、関数 |
+
+| プロジェクトの種類 | 画面の種類 |
+| --- | --- |
+| GUI application | Window, MDI container, MDI child, Workspace, Dialog |
+| Web server | Page, Layout, Partial |
+| Web API | Resource |
+| Mobile application | Screen, Tab, Modal |
+
+プラグの名前（**name**）はコード内の名前になります：英字、数字、"_" を使い、英字から始め、各画面で一度だけ使えます。**Text** はユーザーに見えるものです。表では "|" で区切った列、リクエストではそのルートです。**What it does** は Claude Code への指示です。
+
+各分野のプラグの名前は付録 B にあります。
+
+## 5. LINKS
+
+![LINKS](../images/links.png)
+
+*LINKS：画面のマップ。*
+
+各ボックスは画面で、プラグの数が表示されます。リンクは「開く」を意味します。リンクにはラベルがあり、**Opened by** にはそれを行うプラグが入ります。クリック数ごとに列を分けたマップは読みやすくなります。
+
+## 6. FUNCTIONS
+
+![FUNCTIONS](../images/functions.png)
+
+*FUNCTIONS：Checkout のステップ。*
+
+関数は **Event** から始まり、リンクに沿って進みます。各ステップには、種類（**kind**）、プロジェクトのオブジェクト（**object**）、詳細（**detail**）があります。パレットの **Objects of the project** には、画面、プラグ、データ、モデル、エージェントが入っています。
+
+**Condition** には「yes」と「no」という名前の 2 つのリンクがあります。ループ（**Loop**）は後続のステップを繰り返します。**Instruction** にはどんな文でも書けます。**WRITE WITH CLAUDE** は、表示中の関数の依頼を準備します。すべてのステップは付録 C にあります。
+
+## 7. DATA
+
+![DATA](../images/data.png)
+
+*DATA.*
+
+| 種類 | 場所 | CREATE THE FILE |
+| --- | --- | --- |
+| SQLite | プロジェクトのファイル | データベースとテーブルを作成します |
+| JSON, CSV, XML | プロジェクトのファイル | フィールドを持つ空のファイルを作成します |
+| PostgreSQL, SQL Server, MySQL | サーバー | なし：接続は Claude Code が書きます |
+
+テーブルは 1 行で書きます：`Name: Field type, Field type`。型は integer、real、text、boolean、date です。
+
+## 8. MODELS
+
+![MODELS](../images/models.png)
+
+*MODELS：ウィザードの 5 つのステップ。*
+
+| シナリオ | 結果 | 必要なもの |
+| --- | --- | --- |
+| Text generation<br>テキスト生成 | 自分の文章の文体で書く小さなモデル | テキストファイル |
+| Text classification<br>テキスト分類 | テキストをカテゴリーに分けるモデル | テキストとラベルを含む CSV ファイル |
+| Ollama model<br>Ollama モデル | 画像も読み取れる大きなモデルのクライアント | プログラムが動作する場所にある Ollama |
+
+| 生成モデルのサイズ | 値の数 | 時間 |
+| --- | --- | --- |
+| Small（小） | 約 100,000 | すぐに試せます |
+| Medium（中） | 約 360,000 | 10 分以上 |
+| Large（大） | 約 1.3 百万 | 1 時間以上 |
+
+訓練はお使いのコンピューターで行われます。取り分けたテキストに対する誤差が表示され、STOP を押すと最良の結果が残ります。モデルは、パッケージ不要の C# クラスになります。
+
+小さなモデルはまねるだけで、事実を知らず、質問にも答えません。MCPSoftMaker はマルチモーダルモデルを作成せず、Ollama のものを使います。
+
+## 9. AGENTS
+
+![AGENTS](../images/agents.png)
+
+*AGENTS：再帰的なエージェントとその制限。*
+
+エージェントはタスクを受け取り、ツールを選び、何回かのターンにわたって作業します。**再帰的な**エージェントは、作業の一部を他のエージェントにも任せます。MCPSoftMaker は、その C# コードと、必要であればその画面を書きます。
+
+| パラメーター | 用途 | 値の数 |
+| --- | --- | --- |
+| Model runs with, Model, Effort<br>モデルのサービス、モデル、思考の深さ | 使用ごとに課金される Claude、またはお使いのコンピューターの Ollama |  |
+| Instructions<br>指示 | 何を、どのように行うか | テキスト |
+| Read, Write files<br>ファイルの読み取り、書き込み | 1 つの作業フォルダーへのアクセス。書き込むファイルは毎回、人が承認します |  |
+| Its own tools<br>独自のツール | 1 行に 1 つ：`name(parameter:type): description`。コロンの前の "!" は承認を求めます。コードは Claude Code が書きます | string, int, number, bool |
+| Levels<br>階層 | 再帰の深さ | 1 ～ 5 |
+| Agents in all<br>エージェントの総数 | 再帰的なエージェント用 | 2 ～ 100 |
+| Turns<br>ターン | エージェントごと | 1 ～ 200 |
+| Tokens for the whole task<br>タスク全体のトークン数 | 費用を制限します | 1,000 ～ 100,000,000 |
+| Tokens for one answer<br>1 回の回答のトークン数 |  | 256 ～ 32,000 |
+| Minutes<br>分 |  | 1 ～ 240 |
+| Questions at the same time<br>同時に行う質問の数 |  | 1 ～ 16 |
+
+エージェントは、最初に達した制限で停止します。ターミナル、C#、または REST サーバーを通じて動作します。REST サーバーでは誰も答えられないため、承認が必要なツールは拒否されます。
+
+Claude エージェントには `ANTHROPIC_API_KEY` が必要です。Claude Code のサブスクリプションは使われません。
+
+## 10. CLAUDE TOOLS
+
+![CLAUDE TOOLS](../images/claude-tools.png)
+
+*CLAUDE TOOLS.*
+
+これらのツールは、Claude Code がプログラムを書く間に役立ちます。前の章のエージェントは、プログラムの中で動作します。
+
+| ツール | 用途 | ファイル |
+| --- | --- | --- |
+| スキル（Skill） | 役に立つとき、または /name で呼び出したときに Claude が従う手順 | `.claude/skills` |
+| サブエージェント（Sub-agent） | 独自の指示とツールを持つ別のアシスタント | `.claude/agents` |
+| フック（Hook） | 選んだタイミングで自動的に実行されるコマンド | `.claude/settings.json` |
+| MCP サーバー | Claude 用の新しいツール：C# の新しいサーバー、プログラム、またはリモートサーバー | `.mcp.json` |
+
+フックは確認なしで実行されます。理解できるコマンドだけを追加してください。機密情報は `${NAME}` と書くと、環境変数から読み取られます。
+
+## 11. CLAUDE CODE
+
+![CLAUDE CODE](../images/claude-code.png)
+
+*CLAUDE CODE.*
+
+| ボタン | 動作 |
+| --- | --- |
+| GENERATE | デザインと依頼を渡して、プロジェクトのフォルダーで Claude Code を実行します |
+| STOP | 終了します。すでに書かれたファイルは残ります |
+| WHOLE DESIGN | プログラム全体の依頼を準備します |
+| LEAVE FOR CLAUDE CODE | 依頼をセッション用に残します。セッションは `/softmaker work` で受け取ります |
+| 以前の依頼 | それぞれの結果を含む履歴 |
+
+会話は依頼から次の依頼へと続きます。Claude Code はファイルを編集でき、実行できるのは次のコマンドだけです：
+
+| 言語 | コマンド |
+| --- | --- |
+| C# | `dotnet build`, `test`, `restore`, `add` |
+| Python | `python -m pytest`、`pip install`、`py_compile`。Django では `makemigrations`、`migrate`、`check` |
+| TypeScript, JavaScript | `npm install`, `npm run build`, `npm test` |
+| Java | `mvn test`, `compile`, `package` |
+
+MCPSoftMaker は、PATH、通常のフォルダー、または Visual Studio Code や Cursor の拡張機能から Claude Code を見つけます。別のものを使うには `MCPSOFTMAKER_CLAUDE` を設定します。
+
+## 12. RUN
+
+![RUN](../images/run.png)
+
+*RUN：テストの出力と FINALIZE。*
+
+### RUN をクリックすると起こること
+
+1. Python：プロジェクトに環境 `.venv` が作成され、`requirements.txt` がインストールされます。Node.js：`npm install` が実行されます。どちらも、パッケージの一覧が変わったときだけ再実行されます。
+2. Django：`migrate` が適用されます。
+3. README のコマンドが起動します。出力は 1 行ずつ表示され、最後の 200,000 文字が保持されます。
+4. Web プログラムがアドレスを出力すると、**OPEN IN BROWSER** が表示されます。このコンピューターのアドレスだけが受け付けられます。
+5. **STOP** は、プログラムと、それが起動したすべてのものを終了します。
+
+コマンドは付録 A にあります。プロジェクトに REST サーバーがある場合は、`<Name>.Api` も同じように起動できます。
+
+### FINALIZE が行うこと
+
+1. テストを実行します。失敗するとすべて停止します。
+2. C# プログラムは、プロジェクトとは別の `%LOCALAPPDATA%\MCPSoftMaker\apps` に Release で発行されます。完成したバージョンを使いながら、コードの変更を続けられます。前のバージョンが自分のフォルダーに書いたファイルは、新しいフォルダーにコピーされます。
+3. Python、Node.js、Java、.NET MAUI のプログラムはコマンドをそのまま使い、プロジェクトから起動します。
+4. バージョン、メモ、日付が記録されます。
+
+ビルドが失敗した場合、前のバージョンはそのまま残ります。スマートフォン用の .NET MAUI、Expo、Android views はファイナライズできません。
+
+## 13. PROJECTS
+
+![PROJECTS](../images/projects.png)
+
+*PROJECTS.*
+
+### 複製と名前の変更
+
+コピーは独自のフォルダーと Git 履歴を持ち、GitHub のアドレスはありません。ソースコード内の名前は変わりません。MCPSoftMaker が名前を記憶し、コマンドは引き続きそれを使います。名前の変更も同じ仕組みで、フォルダーは移動しません。
+
+### エクスポート
+
+`.softmaker` ファイルは ZIP アーカイブです：
+
+| 内容 | 用途 |
+| --- | --- |
+| `project.json` | デザイン：画面、プラグ、リンク、関数、データ、モデル、エージェント。オブジェクトは名前で互いを参照します |
+| `files/` | ソースファイル（デザインだけをエクスポートした場合を除く） |
+
+次のファイルは含まれません：
+
+- Git が無視するもの：ビルド結果、パッケージ、ローカルデータベース；
+- `.env` ファイル（`.env.example` を除く）、`secrets.json`、キーと証明書（`.pfx`、`.p12`、`.key`、`.pem`、`.jks`、`.keystore`）。MCPSoftMaker が一覧を表示します；
+- 別の場所のファイルを持ち込む可能性のあるシンボリックリンク。
+
+ソースファイル内に書かれた機密情報は認識できません。共有する前にコードを確認してください。
+
+### インポート
+
+パッケージは誰から来るかわからないため、何かを書き込む前にすべてを確認します：
+
+- 形式、フレームワーク、画面、プラグ、ステップ、データの各種類；
+- オブジェクト間のリンク；
+- 各ファイルのパス。プロジェクト内にあり、`.git` の外でなければなりません；
+- ファイル数（50,000）と合計サイズ（2 GB）。読み取りながら測定します。
+
+フォルダーは新しいか空である必要があります。インポートに失敗しても、データベースにもディスクにも何も残りません。デザインだけをエクスポートしたものには、新しい開始コードが付きます。訓練済みモデルはデザインだけのエクスポートには含まれないため、もう一度作成してください。
+
+MCPSoftMaker は、インポートしたプログラムを自動的に実行しません。Claude Code が起動する可能性のあるフックや MCP サーバーがプロジェクトに含まれている場合は警告します。
+
+### 削除
+
+REMOVE は、依頼とファイナライズしたプログラムとともに、プロジェクトをデータベースから削除します。プロジェクトのフォルダーと GitHub には影響しません。
+
+## 14. EXAMPLES
+
+![EXAMPLES](../images/examples.png)
+
+*EXAMPLES.*
+
+47 個のサンプルは、すべてのフレームワークと次の分野をカバーします：入門、人工知能、ビジネス、金融、ゲーム、メディア、モバイルアプリ、科学と教育、Web API、Web サイト。14 個はテスト付きの完成したプログラムで、33 個はデザインです。完全な一覧は `MCPSoftMaker/Examples/README.md` にあります。
+
+サンプルは、エクスポートしたプロジェクトと同じ内容のフォルダーです。自分のサンプルを追加するには：
+
+1. **EXPORT DESIGN ONLY** を使うか、コードを含める場合は **EXPORT** を使います。
+2. アーカイブを `MCPSoftMaker/Examples` の新しいフォルダーに展開します。
+3. `project.json` に `category`、`description`、`guide` を追加します。
+4. MCPSoftMaker をもう一度インストールします。
+
+## 15. APPLICATIONS
+
+![APPLICATIONS](../images/applications.png)
+
+*APPLICATIONS.*
+
+| プログラムの種類 | 動作のしかた |
+| --- | --- |
+| ウィンドウあり | 独自のウィンドウで動作します。MCPSoftMaker を閉じても開いたままです |
+| Web サイトまたは Web API | MCPSoftMaker の中で動作します。出力が表示され、MCPSoftMaker を閉じると停止します |
+
+C# Web プログラムは、通常のポートが使用中の場合、空いているポートを受け取ります。起動回数が記録されます。**NEW VERSION** は RUN を開き、そこで FINALIZE がバージョンを置き換えます。**REMOVE** は、ビルドされたプログラムと、それが自分のフォルダーに書いたデータを削除します。プロジェクトは残ります。
+
+## 16. REST API サーバー
+
+自分のプログラムと並べて使う小さな C# プログラム。どの言語からでも、スマートフォンからでも使えます。
+
+| リクエスト | 応答 |
+| --- | --- |
+| `GET /api/status` | サーバーが動作していること |
+| `GET /api/models` | モデルの一覧 |
+| `POST /api/models/{name}/classify`、`/generate`、`/chat` | モデルの回答 |
+| `POST /api/agents/{name}/run` | エージェントの結果 |
+| `GET /api/market/{symbol}/history`, `/forecast`, `/news`, `/actions` | 価格、予測、ニュース、配当、株式分割 |
+| `GET /api/macro/{code}` | 経済データ系列 |
+
+`http://127.0.0.1:5080` で待ち受け、このコンピューターからのみ使えます。変数 `API_KEY` を設定すると、各リクエストはヘッダー `X-Api-Key` でそれを送る必要があります。公開する前に、本格的なサインインと HTTPS を追加してください。
+
+## 17. MCP サーバー
+
+| インストール | コマンド |
+| --- | --- |
+| GBNEWS リポジトリ内 | `dotnet build MCPSoftMaker\src\MCPSoftMaker -c Release` を実行し、Claude Code を再起動して `softmaker` サーバーを承認します |
+| すべてのフォルダー | `install.ps1 -ClaudeCode` |
+
+| ツール | 動作 |
+| --- | --- |
+| `open_interface` | ユーザーのコンピューターで MCPSoftMaker のグラフィカルインターフェースを開きます。 |
+| `list_projects` | プロジェクトを、フォルダー、種類、待機中の依頼の数とともに一覧表示します。 |
+| `list_applications` | ユーザーが APPLICATIONS ページから起動する、ファイナライズ済みのプログラムを一覧表示します。 |
+| `list_examples` | import_project で取り込めるサンプルを、フレームワークと内容とともに一覧表示します。 |
+| `import_project` | list_examples のサンプル、または MCPSoftMaker がエクスポートした .softmaker ファイルからプロジェクトを作成します。既存のフォルダーを上書きすることはありません。ファイルのコードは誰が書いたかわからないため、実行する前に読んでください。 |
+| `export_project` | 保存したり他の人に渡したりするために、プロジェクトを 1 つの .softmaker ファイルに書き出します。Git が無視するファイルと、機密情報を含むファイルは除外されます。 |
+| `duplicate_project` | デザインとソースコードを含めて、プロジェクトを元のプロジェクトの隣の新しいフォルダーにコピーします。 |
+| `list_options` | 言語、フレームワークとそのライセンス、保存先の種類、コントロール、関数のステップを一覧表示します。 |
+| `get_design` | プロジェクトの完全なデザインを返します：画面、コントロール、リンク、データ、関数。 |
+| `create_project` | 最初のファイルと Git リポジトリを備えたプロジェクトをローカルディスクに作成します。既存のフォルダーを上書きすることはありません。 |
+| `add_screen` | ウィンドウ、Web ページ、API リソースをデザインに追加します。 |
+| `add_control` | 画面にコントロールを、または API リソースにエンドポイントを配置します（kind は HTTP メソッド、text はルート）。位置は左上隅からのピクセル数です。 |
+| `link_screens` | 2 つの画面をリンクします。2 つ目を開くコントロールを指定することもできます。 |
+| `add_data_source` | データベースまたはファイルをデザインに追加します。ファイル自体は作成しません。 |
+| `add_function` | 順番に実行されるステップからなる関数を追加します。 |
+| `create_text_generator` | このコンピューターでユーザー自身の文章を使って小さな言語モデルを訓練し、移植可能な C# コードとしてプロジェクトに追加します。指定した分数がかかります。文体をまねるもので、事実を知らず、質問にも答えません。 |
+| `create_text_classifier` | CSV ファイルからテキストをカテゴリーに分けるモデルを訓練し、移植可能な C# コードとしてプロジェクトに追加します。 |
+| `add_ollama_model` | Ollama で動作する既存の大きなモデル（LLM またはマルチモーダル）の C# クライアントを追加します。モデルはダウンロードしません。 |
+| `create_api_server` | AI モデルごとに 1 つのルートを持つ C# の REST API サーバーをプロジェクトに追加するか、これらのルートを更新します。 |
+| `add_financial_frame` | LM Market Pulse の金融機能を C# ライブラリとして追加し（価格、12 種類の予測モデル、テクニカル指標、ニュースのセンチメント、経済データ系列、配当）、それらを使う画面も追加します。完成した既製プログラムが必要な場合は、代わりにフレームワーク marketpulse を指定して create_project を使ってください。 |
+| `add_ready_screens` | 関数付きの既製の画面を描きます。後から変更できます：科学、管理業務、金融、動画と音声の編集、ビデオゲーム。 |
+| `create_agent` | ユーザーのプログラムに AI エージェントを C# コードとして追加します。単純なもの、または他のエージェントに作業を任せる再帰的なものです。同じ名前を指定すると、そのパラメーターを変更します。 |
+| `add_skill` | プロジェクトの .claude/skills に Claude Code のスキルを追加します。既存のものを置き換えることはありません。 |
+| `add_subagent` | プロジェクトの .claude/agents に Claude Code のサブエージェントを追加します。既存のものを置き換えることはありません。 |
+| `add_hook` | .claude/settings.json にフックを追加します。フックは、イベント時に Claude Code が自動的に実行する動作です。ユーザーが求めた場合にのみ使ってください。 |
+| `add_mcp_server` | .mcp.json に MCP サーバーを宣言します：プロジェクト用に書かれた新しい C# サーバー（serverTools を指定）、既存のプログラム（command を指定）、またはリモートサーバー（url を指定）。 |
+| `get_next_request` | ユーザーがインターフェースで Claude Code に残した最も古い依頼を受け取ります。プロジェクトフォルダーで作業を行い、その後 complete_request を呼び出してください。 |
+| `complete_request` | get_next_request で受け取った依頼の結果を記録します。 |
+
+GBNEWS リポジトリでは、`/softmaker` がウィンドウを開き、`/softmaker work` が待機中の依頼を処理します。
+
+## 18. Git と GitHub
+
+SYNCHRONIZE は変更を記録し、GitHub の変更を取得してから、自分の変更を送信します。競合が強制的に処理されることはありません。同期は取り消され、エディターで解決する必要があります。MCPSoftMaker はコンピューターの Git サインインを使い、パスワードを見ることはありません。
+
+## 19. データとセキュリティ
+
+| 項目 | 場所 |
+| --- | --- |
+| データベース | `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db`、または `MCPSOFTMAKER_DB` で指定したファイル |
+| ファイナライズした C# プログラム | データベースの隣の `apps` |
+| インターフェースの言語 | `language.txt`（データベースと同じ場所） |
+| インストールされたプログラムとサンプル | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Claude Code が読むデザイン | 各プロジェクト内の `.softmaker/DESIGN.md` |
+| エージェントのパラメーター | プロジェクト内の `.softmaker/agents` |
+| Claude Code のツール | プロジェクト内の `.claude` と `.mcp.json` |
+
+| テーブル | 内容 |
+| --- | --- |
+| SoftProject | プロジェクトとそのフォルダー、フレームワーク、オプション |
+| SoftApp | ファイナライズしたバージョン、そのメモと起動の記録 |
+| Screen, ScreenControl, ScreenLink | 画面、そのプラグとリンク |
+| SoftFunction, FunctionNode, NodeLink | 関数、そのステップとリンク |
+| DataSource, AiModel | データ、モデル、エージェント |
+| ClaudeRequest | 依頼とその結果 |
+
+- データベースの内容は一切暗号化されません。デザインや依頼にパスワードを書かないでください。
+- プログラムはシェルを使わずに起動されるため、名前がコマンドとして読まれることはありません。
+- 以前のバージョンのデータベースは、最初の起動時に更新されます。
+- MCPSoftMaker が自動的に何かを送信することはありません。Claude Code、GitHub、パッケージマネージャー、金融サービスは、依頼したときにインターネットを使います。
+
+## 20. ソースコードの構成
+
+| フォルダー | 内容 |
+| --- | --- |
+| `src/MCPSoftMaker.Core` | データベース、デザイン、プロジェクトの書き出し、パッケージ、RUN、アプリ、モデル、エージェント、Git、Claude Code |
+| `src/MCPSoftMaker` | ウィンドウ（Avalonia）と MCP サーバー |
+| `src/MCPSoftMaker/Languages` | インターフェースの翻訳：言語ごとに 1 ファイルで、英語の文字がキーです |
+| `Examples` | サンプル |
+| `tests/MCPSoftMaker.Tests` | テスト |
+| `Documents` | 10 言語のドキュメント、その画像、PDF ファイルを作成する `build.py` |
+
+```
+dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+```
+
+短時間のテストだけを実行するには、`--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"` を追加します。
+
+## 21. 制限
+
+- デザインがコードから読み戻されることはありません。コードに手作業で加えた変更はインターフェースに表示されません。
+- GitHub リポジトリは、先に GitHub で作成する必要があります。
+- プラグと既製の画面はデザインであり、コードは Claude Code が書きます。
+- MCPSoftMaker は Windows でのみテストしています。
+- 完成済みの 14 個のサンプルは Windows でビルドし、テストに合格しています。33 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
+- RUN と FINALIZE は C# と Python のプロジェクトでテスト済みです。Node.js と Java のコマンドは各 README のものと同じですが、RUN からは試していません。
+- Kivy のウィンドウと Android Java プロジェクトは実行していません。スマートフォンにインストールしたアプリはありません。コンピューター用の .NET MAUI は Windows で起動しましたが、Mac では試していません。
+- Dockerfile と GitHub Actions のワークフローは実行していません。
+- エージェントは模擬の Claude サーバーと Ollama サーバーでテストしました。
+- 英語のインターフェースと英語のドキュメントが正式版です。翻訳は Claude が作成したもので、母語話者による確認は受けていません。
+- 予測は金融上の助言ではありません。公開する前に、生成されたコードを必ず確認してテストしてください。
+
+## 付録 A. フレームワークとそのコマンド
+
+| Id | フレームワーク | 言語 | 種類 | ライセンス | コマンド |
+| --- | --- | --- | --- | --- | --- |
+| `avalonia` | Avalonia | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `marketpulse` | Financial application: prices, forecasts, news (Avalonia) | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `wpf` | WPF (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `winforms` | Windows Forms (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `maui-desktop` | .NET MAUI: Windows and Mac | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `razor` | ASP.NET Core Razor Pages | C# | Web server | MIT | `dotnet run --project src/App` |
+| `mvc` | ASP.NET Core MVC | C# | Web server | MIT | `dotnet run --project src/App` |
+| `blazor` | Blazor Server | C# | Web server | MIT | `dotnet run --project src/App` |
+| `minimalapi` | ASP.NET Core Minimal API | C# | Web API | MIT | `dotnet run --project src/App` |
+| `controllers` | ASP.NET Core Controllers | C# | Web API | MIT | `dotnet run --project src/App` |
+| `tkinter` | Tkinter | Python | GUI application | PSF | `python -m app.main` |
+| `pyside6` | PySide6 (Qt) | Python | GUI application | LGPL-3.0 | `python -m app.main` |
+| `flask` | Flask with Jinja2 pages | Python | Web server | BSD-3-Clause | `python -m app.main` |
+| `django` | Django | Python | Web server | BSD-3-Clause | `python manage.py runserver` |
+| `fastapi-jinja2` | FastAPI with Jinja2 pages | Python | Web server | MIT / BSD-3-Clause | `python -m uvicorn app.main:app --reload` |
+| `fastapi` | FastAPI | Python | Web API | MIT | `python -m uvicorn app.main:app --reload` |
+| `electron` | Electron | TypeScript | GUI application | MIT | `npm start` |
+| `express-ejs` | Express with EJS pages | TypeScript | Web server | MIT / Apache-2.0 | `npm start` |
+| `react` | React (TSX, TypeScript) | TypeScript | Web server | MIT | `npm start` |
+| `react-jsx` | React (JSX, JavaScript) | TypeScript | Web server | MIT | `npm start` |
+| `express` | Express | TypeScript | Web API | MIT | `npm start` |
+| `swing` | Swing | Java | GUI application | GPL-2.0 with Classpath Exception | `mvn compile exec:java` |
+| `spring-thymeleaf` | Spring Boot with Thymeleaf pages | Java | Web server | Apache-2.0 | `mvn spring-boot:run` |
+| `spring-api` | Spring Boot REST | Java | Web API | Apache-2.0 | `mvn spring-boot:run` |
+| `avalonia-mobile` | Avalonia: Android, iPhone and computer | C# | Mobile application | MIT | `dotnet run --project src/App.Desktop` |
+| `maui` | .NET MAUI: Android and iPhone | C# | Mobile application | MIT | `dotnet build src/App -t:Run -f net11.0-android` |
+| `pwa` | Blazor WebAssembly: web application that the phone installs | C# | Mobile application | MIT | `dotnet run --project src/App` |
+| `kivy` | Kivy: Android, iPhone and computer | Python | Mobile application | MIT | `python -m app.main` |
+| `expo` | React Native with Expo: Android and iPhone | TypeScript | Mobile application | MIT | `npm start` |
+| `android-java` | Android views | Java | Mobile application | Apache-2.0 | `gradle installDebug` |
+
+`App` はプロジェクトの名前です。Python または Node.js のプロジェクトでは、先にパッケージをインストールします。RUN が自動的に行います。
+
+## 付録 B. プラグ
+
+### 画面またはページのプラグ
+
+| フィールド | プラグ |
+| --- | --- |
+| Display | **Label**, **ProgressBar**, **Image**, **TextViewer** |
+| Action | **Button**, **FileDialog** |
+| Input | **TextBox**, **PasswordBox**, **TextArea**, **CheckBox**, **RadioButton**, **ComboBox**, **DatePicker**, **Slider** |
+| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer** |
+| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
+| Service | **Scheduler**, **WebRequest** |
+| AI | **AiModel**, **AiChat** |
+| Finance | **InstrumentPicker**, **MarketChart**, **VolumeChart**, **IndicatorChart**, **ForecastPanel**, **NewsTable**, **MacroTable**, **CorporateActions**, **PortfolioTable** (保有銘柄とその取得額、評価額、損益), **BudgetTable** (月ごとの予算と差額), **LedgerTable** (会計仕訳：借方は常に貸方と等しい), **LoanCalculator** (ローンの返済額と返済計画), **CurrencyConverter** (指定した日付のレートで換算した金額) |
+| Science | **FunctionPlot** (1 つ以上の関数の曲線。拡大縮小と、ポインター位置の値の表示), **ScatterPlot** (誤差範囲と近似曲線を伴う測定点), **Histogram** (データ系列の分布。階級数を指定), **Heatmap** (色で表した値の表。目盛り付き), **SurfacePlot** (ポインターで回転する 3 次元の曲面), **SpectrumPlot** (信号の各周波数の振幅), **FormulaEditor** (ユーザーが書き、入力中に確認される数式。解析されるだけで、コードとして実行されることはありません), **MatrixGrid** (ユーザーが入力する行列), **UnitConverter** (単位付きの値を正確に換算), **StatisticsPanel** (データ系列の要約：個数、平均、中央値、偏差、四分位数), **SimulationView** (時間とともに変化するモデルの描画：開始、一時停止、ステップ、速度), **SensorInput** (機器から読み取った測定値。時刻と単位付き), **MoleculeViewer** (MOL または PDB ファイルから読み取った 3 次元の分子) |
+| Administration | **LoginForm** (名前とパスワード。エラーとサインインの進行状況を表示), **UserTable** (プログラムのユーザー：検索、追加、無効化), **RoleMatrix** (役割ごとの権限), **AuditLog** (誰が、何を、いつ行ったか。読み取り専用で、変更はできません), **CalendarView** (予定の入ったカレンダー：日、週、月), **ApprovalList** (承認または却下する申請。コメント付き), **DocumentList** (ドキュメントとそのバージョン、検索), **InvoiceEditor** (請求書または見積書：明細、税、合計), **EmployeeTable** (従業員とその記録), **StockTable** (在庫。最小値を下回ると警告), **SignatureBox** (ポインターまたは指で描く署名), **KpiTile** (重要な数値 1 つとその変化), **PrintPreview** (印刷または PDF 保存時のページ表示), **SettingsForm** (プログラムの設定。保存前に確認) |
+| Video and audio | **VideoPlayer** (再生、一時停止、コマ送り、時間表示のある動画), **Timeline** (動画と音声のトラック：クリップの移動、カット、トリミング。再生ヘッド付き), **MediaBin** (サムネイルと長さが表示される、タイムラインにドラッグできるインポート済みファイル), **WaveformView** (音の波形。一部を選択するためのもの), **AudioMixer** (トラックごとの音量、バランス、ミュート、ソロ), **Equalizer** (各周波数帯のレベル), **LevelMeter** (音のレベル。大きすぎるときは表示で知らせます), **EffectsPanel** (選択したクリップのエフェクトとその設定), **TransitionsPanel** (2 つのクリップ間のトランジション), **ColorPanel** (画像の色。変更前と変更後の表示付き), **SubtitleEditor** (SRT または VTT で読み込み、保存する字幕), **RecorderPanel** (ユーザーが選び、見えている音源や映像を録画、録音します), **ExportPanel** (結果を書き出します。進行状況を表示し、停止できます) |
+| Games | **GameCanvas** (ゲームを描画する領域。固定の時間間隔), **SpriteView** (アニメーションと移動範囲を持つ、動く画像), **TileMap** (タイルで作られたマップ。プレイヤーを止めるタイルを含みます), **Hud** (ゲームの上に描かれる情報), **HealthBar** (キャラクターの体力またはエネルギー), **Inventory** (プレイヤーの持ち物：使う、移動する、捨てる), **Minimap** (プレイヤーの位置を示す小さなマップ), **DialogueBox** (キャラクターのせりふとプレイヤーの返答), **VirtualJoystick** (タッチスクリーン上のジョイスティック), **GameMenu** (最初のメニューと一時停止メニュー), **LevelSelector** (レベル。まだロックされているものを含みます), **ScoreBoard** (ハイスコア) |
+
+### モバイルアプリの追加プラグ
+
+| フィールド | プラグ |
+| --- | --- |
+| Mobile | **AppBar** (上部のバー：戻る、タイトル、操作), **BottomTabs** (下部に並ぶ主な画面), **Drawer** (横からスライドするメニュー), **FloatingButton** (画面の主な操作), **SwipeList** (下に引くと更新され、項目をスライドすると操作が表示されるリスト), **CameraView** (カメラ。初めて使うときに許可を求めます), **BarcodeScanner** (QR コードまたはバーコードを読み取ります), **MapView** (スマートフォンの位置を示すマップ（ユーザーが許可した場合）), **MotionSensor** (スマートフォンの動きと方向), **Notification** (通知。アプリが閉じているときも届きます), **BiometricLogin** (システムを通じた指紋または顔によるサインイン), **ShareButton** (テキストまたはファイルを別のアプリに送ります) |
+
+### Web API のプラグ
+
+| フィールド | プラグ |
+| --- | --- |
+| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE** |
+
+## 付録 C. 関数のステップ
+
+| フィールド | ステップ | 動作 |
+| --- | --- | --- |
+| General | Event | 関数を開始します：コントロールのイベント、リクエスト、プログラムの起動 |
+| General | Read value | コントロールまたはリクエストのパラメーターを読み取ります |
+| General | Set value | コントロールまたは応答を変更します |
+| General | Open screen | 画面またはページを表示します |
+| General | Close screen | 画面を閉じます |
+| General | Read data | データベースまたはファイルを読み取ります |
+| General | Write data | データを追加または変更します |
+| General | Delete data | データを削除します |
+| General | Condition | 経路を選びます：リンクに yes と no という名前を付けます |
+| General | Loop | 次のステップを繰り返します |
+| General | Calculate | 結果を計算します |
+| General | Call API | Web サービスを呼び出します |
+| General | Ask model | プロジェクトの AI モデルにテキストを送ります |
+| General | Run agent | プロジェクトの AI エージェントにタスクを与えます |
+| Finance | Market data | 価格、経済データ系列、配当、株式分割を読み取ります |
+| Finance | Forecast | 次の価格を推定します |
+| Finance | News sentiment | 金融ニュースとそのセンチメントを読み取ります |
+| Science | Statistics | 平均、偏差、相関、検定 |
+| Science | Solve equation | 方程式または連立方程式を解く値を求めます |
+| Science | Fit curve | 測定点に最も近い曲線を求めます |
+| Science | Transform signal | フィルター、スペクトル、平滑化 |
+| Science | Simulate | モデルの次の状態を計算します |
+| Science | Convert units | 値の単位を変更します |
+| Science | Read measurements | 機器または測定ファイルを読み取ります |
+| Administration | Check permission | ユーザーに権限がない場合に停止します |
+| Administration | Approve or refuse | 決定と、それを行った人を記録します |
+| Administration | Write audit log | 誰が、何を、いつ行ったかを記録します |
+| Administration | Create PDF | 印刷または送付する文書を作成します |
+| Administration | Send email | ユーザーが確認した後にメッセージを送ります |
+| Administration | Schedule task | 次のステップを後で、または定期的に実行します |
+| Administration | Back up data | データをコピーし、コピーを確認します |
+| Finance | Calculate loan | ローンの返済額と返済計画 |
+| Finance | Convert currency | 指定した日付のレートを使います |
+| Finance | Value portfolio | 保有銘柄の評価額、損益、リスク |
+| Finance | Post entry | 会計仕訳を記録します：借方と貸方は等しい |
+| Video and audio | Import media | 動画、音声、画像とそのプロパティを読み取ります |
+| Video and audio | Cut clip | 元のファイルを変更せずに、クリップの一部を残します |
+| Video and audio | Join clips | トランジションを付けてクリップを順番に並べます |
+| Video and audio | Apply effect | クリップの画像または音を変更します |
+| Video and audio | Mix audio | それぞれのレベルで音を合成します |
+| Video and audio | Add subtitles | 時間を指定してテキストを追加します |
+| Video and audio | Export media | 進行状況を表示しながら最終ファイルを書き出します |
+| Games | Game loop | 時間間隔ごとに次のステップを繰り返します |
+| Games | Read player input | キーボード、マウス、ゲームパッド、タッチ |
+| Games | Move object | 速度に基づいて位置を変更します |
+| Games | Detect collision | どのオブジェクトが互いに接触しているかを知らせます |
+| Games | Create object | 敵、弾、アイテムを追加します |
+| Games | Change score | 得点、ライフ、レベル |
+| Games | Play sound | 音楽または効果音 |
+| Games | Save game | プレイヤーの進行状況を保存します |
+| Mobile | Take picture | スマートフォンのカメラまたはギャラリー |
+| Mobile | Read position | スマートフォンの位置（ユーザーが許可した場合） |
+| Mobile | Send notification | スマートフォンへのメッセージ。今すぐ、または後で |
+| Mobile | Vibrate | 手に伝わる短い合図 |
+| Mobile | Share | テキストまたはファイルを別のアプリに渡します |
+| General | Show message | ユーザーに知らせます |
+| General | Instruction | その他のステップ。自分の言葉で記述します |
+
+## 付録 D. オプションのコンポーネント
+
+| 言語 | コンポーネント | ライセンス |
+| --- | --- | --- |
+| C# | CommunityToolkit.Mvvm | MIT |
+| C# | LiveCharts2 | MIT |
+| C# | ML.NET | MIT |
+| C# | ONNX Runtime | MIT |
+| C# | LLamaSharp | MIT |
+| C# | Entity Framework Core | MIT |
+| C# | Serilog | Apache-2.0 |
+| C# | Bootstrap | MIT |
+| C# | MudBlazor | MIT |
+| C# | Math.NET Numerics | MIT |
+| C# | ScottPlot | MIT |
+| C# | ClosedXML (Excel files) | MIT |
+| C# | MailKit | MIT |
+| C# | Quartz.NET | Apache-2.0 |
+| C# | NAudio | MIT |
+| C# | FFMpegCore (needs FFmpeg) | MIT, FFmpeg: LGPL or GPL |
+| C# | LibVLCSharp | LGPL-2.1 |
+| C# | MonoGame | MS-PL |
+| C# | Raylib-cs | Zlib |
+| C# | SkiaSharp | MIT |
+| C# | ZXing.Net (bar codes) | Apache-2.0 |
+| C# | QuestPDF | **有料**：商用。条件付きで無料のコミュニティ版あり |
+| C# | Telerik UI | **有料**：商用 |
+| C# | DevExpress | **有料**：商用 |
+| C# | Syncfusion | **有料**：商用。条件付きで無料のコミュニティ版あり |
+| Python | SQLAlchemy | MIT |
+| Python | Hugging Face Transformers | Apache-2.0 |
+| Python | Matplotlib | PSF-based |
+| Python | NumPy | BSD-3-Clause |
+| Python | SciPy | BSD-3-Clause |
+| Python | pandas | BSD-3-Clause |
+| Python | SymPy | BSD-3-Clause |
+| Python | openpyxl (Excel files) | MIT |
+| Python | ReportLab (PDF) | BSD-3-Clause |
+| Python | MoviePy (needs FFmpeg) | MIT, FFmpeg: LGPL or GPL |
+| Python | pygame | LGPL-2.1 |
+| Python | Arcade | MIT |
+| Python | Bootstrap | MIT |
+| TypeScript | Prisma ORM | Apache-2.0 |
+| TypeScript | Bootstrap | MIT |
+| TypeScript | Plotly.js | MIT |
+| TypeScript | Three.js | MIT |
+| TypeScript | Phaser | MIT |
+| TypeScript | PDFKit | MIT |
+| TypeScript | AG Grid Enterprise | **有料**：商用 |
+| Java | Hibernate ORM | Apache-2.0 |
+| Java | LangChain4j | Apache-2.0 |
+| Java | Apache Commons Math | Apache-2.0 |
+| Java | Apache POI (Excel files) | Apache-2.0 |
+| Java | Apache PDFBox | Apache-2.0 |
+| Java | JFreeChart | LGPL-2.1 |
+| Java | libGDX | Apache-2.0 |
+| Java | FlatLaf | Apache-2.0 |
+| Java | Bootstrap | MIT |
+
+## 付録 E. インターフェースの用語
+
+インターフェースの用語の英語（画像と同じ）と、右上で日本語を選んだときの表示です。
+
+| English | 日本語 |
+| --- | --- |
+| ADD OR CHANGE | 追加・変更 |
+| ADD READY-MADE SCREENS | 既製の画面を追加 |
+| ADD TO PROJECT | プロジェクトに追加 |
+| ADD TO THE NEW PROJECT | 新しいプロジェクトに追加 |
+| ADD TO THE PROJECT | プロジェクトに追加 |
+| AGENTS | エージェント |
+| AI | AI |
+| ALL GROUPS | すべてのグループ |
+| APPLICATIONS | アプリケーション |
+| ASK CLAUDE TO FIX | CLAUDE に修正を依頼 |
+| BACK | 戻る |
+| BROWSE | 参照 |
+| CANCEL | キャンセル |
+| CHECK | 確認 |
+| CLAUDE CODE | CLAUDE CODE |
+| CLAUDE TOOLS | CLAUDE ツール |
+| CREATE PROJECT | プロジェクトを作成 |
+| CREATE REST API SERVER | REST API サーバーを作成 |
+| CREATE THE FILE | ファイルを作成 |
+| DATA | データ |
+| DELETE | 削除 |
+| DESIGN | 設計 |
+| DUPLICATE | 複製 |
+| EXAMPLES | 例 |
+| EXPORT | 書き出し |
+| EXPORT DESIGN ONLY | 設計のみ書き出し |
+| FILE | ファイル |
+| FINALIZE | 仕上げ |
+| FOLDER | フォルダー |
+| FOLDER MISSING | フォルダーなし |
+| FUNCTIONS | 関数 |
+| GENERATE | 生成 |
+| IMPORT A PROJECT | プロジェクトを取り込む |
+| IMPORT THIS EXAMPLE | この例を取り込む |
+| IN PROGRESS | 作業中 |
+| INSTALL | インストール |
+| LAUNCH | 起動 |
+| LEAVE FOR CLAUDE CODE | CLAUDE CODE に残す |
+| LINKS | リンク |
+| LIST INSTALLED | 一覧を表示 |
+| LOCK | ロック |
+| LOCKED | ロック中 |
+| MODELS | モデル |
+| NEW FUNCTION | 新しい関数 |
+| NEW PROJECT | 新しいプロジェクト |
+| NEW VERSION | 新しい版 |
+| NEXT | 次へ |
+| NO | いいえ |
+| OPEN | 開く |
+| OPEN EDITOR | エディターを開く |
+| OPEN IN BROWSER | ブラウザーで開く |
+| OPEN WORKSPACE | ワークスペースを開く |
+| PALETTE | パレット |
+| PLUG LIST | プラグ一覧 |
+| PROJECT | プロジェクト |
+| PROJECTS | プロジェクト |
+| PROPERTIES | プロパティ |
+| REMOVE | 取り除く |
+| RENAME | 名前の変更 |
+| RUN | 実行 |
+| RUNNING | 実行中 |
+| SAVE | 保存 |
+| START TRAINING | 学習を開始 |
+| STOP | 停止 |
+| SYNCHRONIZE | 同期 |
+| TEST | テスト |
+| TRY | 試す |
+| UNLOCK | 解除 |
+| WHOLE DESIGN | 設計全体 |
+| WORKING PROGRAM | 動作するプログラム |
+| WRITE WITH CLAUDE | CLAUDE で書く |
+| YES | はい |
+| AiChat | AI チャット |
+| AiModel | AI モデル |
+| AppBar | アプリバー |
+| ApprovalList | 承認リスト |
+| AudioMixer | 音声ミキサー |
+| AuditLog | 監査ログ |
+| BarcodeScanner | バーコード読取 |
+| BiometricLogin | 生体認証 |
+| BottomTabs | 下部タブ |
+| BudgetTable | 予算表 |
+| Button | ボタン |
+| CalendarView | カレンダー |
+| CameraView | カメラ |
+| Chart | グラフ |
+| CheckBox | チェックボックス |
+| ColorPanel | カラーパネル |
+| ComboBox | ドロップダウン |
+| Condition | 条件 |
+| CorporateActions | 配当と分割 |
+| CurrencyConverter | 通貨換算 |
+| DataGrid | 表 |
+| DatePicker | 日付選択 |
+| DialogueBox | 会話ボックス |
+| DocumentList | 文書リスト |
+| Drawer | 引き出しメニュー |
+| EffectsPanel | エフェクト |
+| EmployeeTable | 従業員表 |
+| Equalizer | イコライザー |
+| Event | イベント |
+| ExportPanel | 書き出しパネル |
+| FileDialog | ファイル選択 |
+| FileViewer | ファイル表示 |
+| Finalize | 仕上げ |
+| FloatingButton | フローティングボタン |
+| ForecastPanel | 予測パネル |
+| FormulaEditor | 数式エディター |
+| FunctionPlot | 関数グラフ |
+| GameCanvas | ゲーム画面 |
+| GameMenu | ゲームメニュー |
+| GitHub repository | GitHub リポジトリ |
+| HealthBar | 体力バー |
+| Heatmap | ヒートマップ |
+| Histogram | ヒストグラム |
+| Hud | ゲーム情報 |
+| Image | 画像 |
+| IndicatorChart | 指標チャート |
+| Instruction | 命令 |
+| InstrumentPicker | 銘柄選択 |
+| Inventory | 持ち物 |
+| InvoiceEditor | 請求書エディター |
+| KpiTile | 指標タイル |
+| Label | ラベル |
+| LedgerTable | 仕訳帳 |
+| LevelMeter | 音量メーター |
+| LevelSelector | レベル選択 |
+| ListBox | リスト |
+| LoanCalculator | ローン計算 |
+| LoginForm | サインインフォーム |
+| Loop | 繰り返し |
+| MCP server | MCP サーバー |
+| MacroTable | 経済指標表 |
+| MapView | 地図 |
+| MarketChart | 価格チャート |
+| MatrixGrid | 行列 |
+| MediaBin | 取り込んだ素材 |
+| Menu | メニュー |
+| Minimap | ミニマップ |
+| MoleculeViewer | 分子表示 |
+| MotionSensor | モーションセンサー |
+| NewsTable | ニュース表 |
+| Notification | 通知 |
+| Objects of the project | プロジェクトのオブジェクト |
+| Opened by | 開く操作 |
+| Panel | パネル |
+| PasswordBox | パスワード入力 |
+| PortfolioTable | ポートフォリオ表 |
+| PrintPreview | 印刷プレビュー |
+| ProgressBar | 進行状況バー |
+| RadioButton | ラジオボタン |
+| RecorderPanel | 録画パネル |
+| RoleMatrix | 役割の表 |
+| ScatterPlot | 散布図 |
+| Scheduler | スケジューラー |
+| ScoreBoard | スコア表 |
+| SensorInput | センサー入力 |
+| SettingsForm | 設定フォーム |
+| ShareButton | 共有ボタン |
+| SignatureBox | 署名欄 |
+| SimulationView | シミュレーション表示 |
+| Slider | スライダー |
+| SpectrumPlot | スペクトル |
+| SpriteView | スプライト |
+| Start from | 開始点 |
+| StatisticsPanel | 統計パネル |
+| StatusBar | ステータスバー |
+| StockTable | 在庫表 |
+| SubtitleEditor | 字幕エディター |
+| SurfacePlot | 3D 曲面 |
+| SwipeList | スワイプリスト |
+| Tabs | タブ |
+| Text | テキスト |
+| TextArea | 複数行テキスト |
+| TextBox | テキスト入力 |
+| TextViewer | テキスト表示 |
+| TileMap | タイルマップ |
+| Timeline | タイムライン |
+| TransitionsPanel | トランジション |
+| TreeView | ツリー |
+| UnitConverter | 単位換算 |
+| UserTable | ユーザー表 |
+| VideoPlayer | 動画プレーヤー |
+| VirtualJoystick | 仮想スティック |
+| VolumeChart | 出来高チャート |
+| WaveformView | 波形 |
+| WebRequest | Web リクエスト |
+| What it does | 動作の説明 |
+| Working programs | 動作するプログラム |

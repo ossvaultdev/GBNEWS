@@ -1,0 +1,187 @@
+# MCPSoftMaker
+
+[English](../../README.md) | [Français](../fr/README.md) | [Deutsch](../de/README.md) | [Italiano](../it/README.md) | [Español](../es/README.md) | **Português** | [中文](../zh/README.md) | [日本語](../ja/README.md) | [العربية](../ar/README.md) | [Русский](../ru/README.md)
+
+> A interface e os documentos em inglês são a referência: as traduções foram escritas pelo Claude e não foram verificadas por falantes nativos.
+
+O MCPSoftMaker é um programa gráfico e um servidor MCP para o Claude Code. Desenha um programa com um ecrã visual, e o Claude Code escreve o seu código-fonte num projeto real no seu disco.
+
+![Uma loja desenhada no MCPSoftMaker: o design, a paleta e as propriedades](design.png)
+
+| Documento | Conteúdo |
+| --- | --- |
+| [Guia do utilizador](UserGuide.md) ([PDF](UserGuide.pdf)) | Como instalar e usar o programa, passo a passo |
+| [Guia de referência](Guide.md) ([PDF](Guide.pdf)) | Cada página, opção, formato e limite |
+| [Exemplos](../../Examples/README.md) | 47 projetos para importar (em inglês) |
+| [Todas as línguas](../README.md) | Os documentos em dez línguas |
+
+## Uma visita em imagens
+
+**1. Comece com um exemplo ou com um projeto novo.** 14 exemplos são programas completos com os seus testes, e 33 são designs para alterar e mandar escrever.
+
+![A página EXAMPLES](../images/examples.png)
+
+**2. Desenhe os ecrãs e diga o que acontece.** Uma função é uma cadeia de passos; uma condição tem dois caminhos.
+
+![A página FUNCTIONS](../images/functions.png)
+
+**3. Peça ao Claude Code que escreva o programa.** Ele lê o design, escreve o código, compila-o e testa-o.
+
+![A página CLAUDE CODE](../images/claude-code.png)
+
+**4. Execute-o, teste-o e finalize-o.** Em qualquer momento, desde o primeiro minuto do projeto.
+
+![A página RUN](../images/run.png)
+
+**5. Use os programas terminados.** Um clique inicia-os, e os programas web mostram a sua saída.
+
+![A página APPLICATIONS](../images/applications.png)
+
+**6. Faça a gestão de todos os projetos.** Duplique, mude o nome, exporte para um só ficheiro, importe e retire.
+
+![A página PROJECTS](../images/projects.png)
+
+## Funcionalidades
+
+- **Projeto novo**: aplicação de secretária, servidor web, API web ou aplicação móvel em C#, Python, TypeScript, JavaScript ou Java. Cada framework mostra a sua licença, e os componentes pagos estão assinalados. Testes, GitHub Actions, Dockerfile, licença e README são opcionais ou estão incluídos.
+- **Primeiro local**: o projeto fica numa pasta local com um repositório Git. Um repositório GitHub existente pode ser ligado e sincronizado.
+- **Editor**: encontra o Visual Studio Code, o Cursor, o Visual Studio e o Rider, e instala as extensões da linguagem no Visual Studio Code e no Cursor.
+- **Espaços de trabalho**: um por projeto, em grupos. Uma árvore mostra todo o projeto. Um espaço de trabalho pode ser bloqueado.
+- **DESIGN**: arraste plugs (controlos ou pontos de acesso) para um ecrã, mova-os e mude o seu tamanho, e depois arraste de um ponto laranja até outro plug para os ligar.
+- **LINKS**: mapa das janelas, janelas filhas MDI, espaços de trabalho, diálogos, páginas ou recursos, e das ligações entre eles.
+- **FUNCTIONS**: passos ligados entre si e aos objetos do projeto.
+- **DATA**: SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV ou XML, com tabelas. O SQLite e o armazenamento em ficheiros podem ser criados na pasta do projeto.
+- **MODELS**: um assistente (Scenario, Data, Train, Evaluate, Use) que treina um pequeno gerador ou classificador de texto no seu computador, ou adiciona um modelo Ollama existente (LLM ou multimodal).
+- **AGENTS**: agentes de IA simples ou recursivos para o seu programa, com Claude ou Ollama.
+- **CLAUDE TOOLS**: skills, subagentes, hooks e servidores MCP para o Claude Code.
+- **CLAUDE CODE**: um pedido que envia o design e o seu texto ao Claude Code.
+- **RUN**: inicia e testa o programa em qualquer momento, instala os pacotes dos projetos Python e Node.js, e abre um programa web no navegador. Depois de uma falha, um clique prepara o pedido para o Claude Code a corrigir.
+- **APPLICATIONS**: os programas finalizados, com a sua versão e as suas notas, para iniciar, parar, atualizar ou retirar.
+- **PROJECTS**: duplique, mude o nome, exporte, importe ou retire os projetos da base de dados. Um projeto exportado é um só ficheiro `.softmaker`, com ou sem o seu código-fonte. Os segredos e os ficheiros ignorados pelo Git ficam de fora.
+- **Dez línguas**: a interface começa em inglês. A lista em cima à direita muda-a para francês, alemão, italiano, espanhol, português, chinês, japonês, árabe ou russo, e cada página mantém a mesma disposição.
+- **EXAMPLES**: 47 projetos para todos os frameworks, na pasta [Examples](../../Examples/README.md).
+
+### Aplicações de secretária
+
+| Linguagem | Frameworks |
+| --- | --- |
+| C# | Avalonia, .NET MAUI (Windows and Mac), WPF, Windows Forms |
+| Python | Tkinter, PySide6 |
+| TypeScript | Electron |
+| Java | Swing |
+
+Um projeto .NET MAUI precisa de mais uma instalação, que pede direitos de administrador: `dotnet workload install maui-windows`.
+
+### Sites web e API web
+
+| Linguagem | Site web | API web |
+| --- | --- | --- |
+| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers |
+| Python | Django, Flask com Jinja2, FastAPI com Jinja2 | FastAPI |
+| TypeScript or JavaScript | React (TSX ou JSX), Express com EJS | Express |
+| Java | Spring Boot com Thymeleaf | Spring Boot REST |
+
+- O **Django** traz o seu site de administração e o SQLite. Num servidor real, defina `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` e, atrás de HTTPS, `DJANGO_TRUSTED_ORIGINS`.
+- O **React** usa o Vite. As páginas são executadas no navegador: os seus dados vêm de uma API web. O Dockerfile serve-as com o nginx.
+
+### Aplicações móveis
+
+| Framework | Linguagem | Funciona em |
+| --- | --- | --- |
+| Avalonia | C# | Android, iPhone e computador |
+| .NET MAUI | C# | Android e iPhone |
+| Blazor PWA | C# | O navegador de qualquer telefone, sem loja de aplicações |
+| Kivy | Python | Android e iPhone |
+| Expo | TypeScript | Android e iPhone |
+| Android | Java | Android |
+
+O README de cada projeto dá os comandos para um telefone. O Android precisa do SDK Android e de Java; um iPhone precisa de um Mac com Xcode.
+
+### Plugs por área e ecrãs já preparados
+
+As paletas de DESIGN e FUNCTIONS têm plugs e passos para ciência, administração, finanças, vídeo e áudio, jogos e telemóvel. **ADD READY-MADE SCREENS** desenha os ecrãs, as ligações e as funções de toda uma área. São um design: o Claude Code escreve depois o código.
+
+### Código C# adicionado ao projeto
+
+Este código não precisa nem do MCPSoftMaker nem do Windows. Um programa noutra linguagem chama-o através do servidor REST.
+
+| Projeto | Conteúdo |
+| --- | --- |
+| `<Name>.Models` | Os modelos treinados e os clientes Ollama, sem qualquer pacote |
+| `<Name>.Finance` | As funções do LM Market Pulse: preços, indicadores, previsões, notícias, séries económicas, dividendos e desdobramentos de ações |
+| `<Name>.Agents` | Os agentes de IA, com os seus limites (turnos, níveis, agentes, tokens, minutos) e aprovações |
+| `<Name>.Api` | Servidor REST para os modelos, as funções financeiras e os agentes |
+
+Um agente Claude usa a API Claude, que é faturada separadamente do Claude Code:
+
+```powershell
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+
+O seu modelo predefinido, Claude Opus 5.6, precisa de uma retenção de dados de 30 dias. Se o Claude recusar um pedido, um modelo de reserva pode responder.
+
+## Começar
+
+Precisa do SDK .NET 11, do Git e do Claude Code (ou da sua extensão para Visual Studio Code) com a sessão iniciada na sua conta.
+
+```powershell
+dotnet run --project MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj
+```
+
+Para instalar o programa com um ícone no ambiente de trabalho:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+
+## Usar a partir do Claude Code
+
+Neste repositório, `.mcp.json` declara o servidor `softmaker`. Compile-o uma vez, reinicie o Claude Code, aprove o servidor e escreva `/softmaker`:
+
+```powershell
+dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
+```
+
+Para o usar a partir de qualquer pasta, instale-o com `install.ps1 -ClaudeCode`.
+
+O Claude pode abrir a interface, importar um exemplo, criar, duplicar e exportar projetos, adicionar ecrãs, controlos, ligações, fontes de dados, funções, ecrãs já preparados, modelos, agentes, um servidor REST e ferramentas do Claude Code, ler um design e tratar os pedidos guardados com **LEAVE FOR CLAUDE CODE**. A interface aberta mostra as alterações em menos de dois segundos.
+
+## O que o Claude Code pode fazer
+
+**GENERATE** executa o Claude Code na pasta do projeto, com a sua conta e os seus limites de utilização. Pode alterar ficheiros e executar os comandos de compilação, de teste e de pacotes da linguagem. Os outros comandos são recusados. Reveja o código antes de o publicar.
+
+## Limites
+
+- RUN e FINALIZE foram testados com projetos C# e Python. Os comandos para Node.js e Java não foram experimentados a partir de RUN. Uma aplicação para telefone não pode ser finalizada.
+- Os programas que o Claude Code escreve a partir dos 33 designs não foram testados.
+- Um projeto importado contém código que outra pessoa pode ter escrito: execute-o só se confiar no seu autor.
+- O repositório GitHub já tem de existir: o MCPSoftMaker não o cria.
+- Um conflito de sincronização nunca é forçado: a troca é cancelada e o conflito tem de ser resolvido num editor.
+- O design não é lido de novo a partir do código-fonte. As alterações feitas no código não aparecem na interface.
+- Os projetos C#, Django, Flask, FastAPI, React, Express, Swing e Spring Boot, Tkinter, PySide6, Electron, a versão de secretária do Avalonia móvel, a PWA e o Expo foram compilados ou testados. A janela Kivy e o projeto Android Java ainda não foram executados.
+- Os Dockerfiles e os fluxos do GitHub Actions ainda não foram executados.
+- Ainda não foi instalada nenhuma aplicação num telefone. O código Android, iPhone e MAUI móvel compila, mas os pacotes a instalar não foram criados.
+- O .NET MAUI para computador foi compilado e iniciado no Windows, não num Mac.
+- Os agentes foram testados com servidores Claude e Ollama simulados, não com os serviços reais.
+- Um pequeno modelo treinado imita o estilo dos seus textos: não conhece factos. Os modelos multimodais são usados através do Ollama, não são criados.
+- Uma previsão não é um conselho financeiro.
+- O servidor REST só responde ao computador local e não tem início de sessão. Adicione um, com HTTPS, antes de o publicar.
+- As bases de dados em servidor são descritas no design; o Claude Code escreve a ligação.
+
+## Armazenamento e segurança
+
+Os espaços de trabalho são guardados em `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db` (SQLite). Defina `MCPSOFTMAKER_DB` para usar outro ficheiro. Os programas C# finalizados estão ao lado, na pasta `apps`. Nunca escreva uma palavra-passe num pedido ou numa fonte de dados: nenhum dos dois é cifrado. O design também é escrito em `.softmaker/DESIGN.md`, no projeto, por isso é enviado para o seu repositório GitHub.
+
+## Estrutura
+
+- `src/MCPSoftMaker.Core`: metadados, ficheiros de projeto, pacotes, execução, aplicações, modelos, agentes, finanças, Git, editores e Claude Code. `Portable` e `Templates` contêm o código copiado para os projetos.
+- `src/MCPSoftMaker`: interface Avalonia, e servidor MCP com `--mcp`.
+- `Examples`: uma pasta para cada exemplo, copiada para junto do programa.
+- `Documents`: os documentos em dez línguas, uma pasta para cada tradução. `python build.py` escreve os seus ficheiros PDF.
+- `tests/MCPSoftMaker.Tests`: núcleo, pacotes, interface (rato simulado), servidor MCP, código gerado e exemplos. `Screenshots.cs` volta a desenhar as imagens dos guias.
+
+```powershell
+dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+```
+
+Os `GeneratedCodeTests` e os `ExampleRunTests` compilam e executam projetos reais, e demoram vários minutos. Os segundos precisam do Python 3. Só para os testes rápidos, adicione `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.

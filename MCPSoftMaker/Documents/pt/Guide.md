@@ -1,0 +1,869 @@
+# MCPSoftMaker: guia de referência
+
+[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | **Português** | [中文](../zh/Guide.md) | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+
+> A interface e os documentos em inglês são a referência: as traduções foram escritas pelo Claude e não foram verificadas por falantes nativos.
+
+A descrição do MCPSoftMaker: cada página e opção, como funciona por dentro, os seus ficheiros, os seus formatos e os seus limites. Para o instalar e aprender a usá-lo passo a passo, leia o [guia do utilizador](UserGuide.md).
+
+![Um espaço de trabalho](design.png)
+
+*Um espaço de trabalho: os projetos e as páginas à esquerda, depois a árvore, a paleta, a zona de desenho e as propriedades.*
+
+## 1. Visão geral
+
+O MCPSoftMaker é dois programas num só:
+
+- uma **aplicação de secretária**, onde desenha um programa com um ecrã visual;
+- um **servidor MCP** para o Claude Code, iniciado com `--mcp`, com o qual o Claude lê e altera os mesmos designs.
+
+Ambos trabalham com a mesma base de dados SQLite. A janela procura as alterações e mostra o que o Claude fez em menos de dois segundos.
+
+### Do desenho ao programa
+
+1. **Criar** ou **importar**: o MCPSoftMaker escreve um projeto real no disco, com um pequeno programa que arranca e um repositório Git.
+2. **Desenhar**: os ecrãs, as ligações, as funções e os dados são guardados na base de dados.
+3. **Descrever**: o design também é escrito como texto em `.softmaker/DESIGN.md`, dentro do projeto.
+4. **Gerar**: o Claude Code lê este ficheiro e escreve o código-fonte.
+5. **Executar e testar**: o programa é iniciado a partir da página RUN, em qualquer momento.
+6. **Finalizar**: o programa é testado, compilado e adicionado a APPLICATIONS.
+7. **Exportar**: o projeto passa a ser um só ficheiro, para guardar ou partilhar.
+
+O projeto nunca depende do MCPSoftMaker: é um projeto normal, com o seu próprio README e os seus comandos.
+
+### As páginas
+
+| Lugar | Página | Função |
+| --- | --- | --- |
+| Esquerda | NEW PROJECT | Cria um projeto |
+| Esquerda | PROJECTS | Abre, duplica, muda o nome, exporta, importa e retira os projetos |
+| Esquerda | EXAMPLES | Importa um projeto já preparado |
+| Esquerda | APPLICATIONS | Inicia e gere os programas finalizados |
+| Espaço de trabalho | DESIGN | Coloca os plugs num ecrã |
+| Espaço de trabalho | LINKS | Liga os ecrãs, páginas ou recursos |
+| Espaço de trabalho | FUNCTIONS | Descreve o que acontece, passo a passo |
+| Espaço de trabalho | DATA | Descreve bases de dados e ficheiros |
+| Espaço de trabalho | MODELS | Cria um pequeno modelo de linguagem ou usa um grande |
+| Espaço de trabalho | AGENTS | Adiciona agentes de IA ao programa |
+| Espaço de trabalho | CLAUDE TOOLS | Dá ferramentas ao Claude Code para este projeto |
+| Espaço de trabalho | CLAUDE CODE | Manda escrever o programa |
+| Espaço de trabalho | RUN | Inicia, testa e finaliza o programa |
+
+Uma página que está a trabalhar mantém o seu lugar: o MCPSoftMaker pede-lhe que pare o trabalho, ou que espere, antes de abrir outra página.
+
+## 2. O espaço de trabalho
+
+| Zona | Função |
+| --- | --- |
+| Lista à esquerda | Os projetos, filtrados por grupo |
+| Barra preta | Os separadores, e depois OPEN EDITOR, FOLDER e SYNCHRONIZE |
+| Cabeçalho | Número, grupo, nome, framework e pasta, PLUG LIST (os plugs do ecrã) e LOCK |
+| Lista de línguas | A língua da interface, em cima à direita |
+| PROJECT | A árvore de todo o projeto. Um clique abre o objeto no separador certo |
+| PALETTE | O que pode arrastar para a zona de desenho. A lista em cima escolhe uma área |
+| PROPERTIES | As definições do objeto escolhido. Um valor é guardado quando sai do campo ou prime Enter |
+| Barra inferior | O resultado da última ação, ou o motivo de uma recusa |
+
+Escolha o nome do projeto, no topo da árvore, para mudar o seu grupo e a sua descrição, mostrar a grelha, pedir confirmação antes de cada eliminação ou sincronizar depois de cada geração.
+
+**LOCK** recusa qualquer alteração do design, também do Claude.
+
+### A língua da interface
+
+A interface começa em inglês. A lista em cima à direita muda-a de imediato para francês, alemão, italiano, espanhol, português, chinês, japonês, árabe ou russo. A escolha é guardada para a próxima vez.
+
+Uma tradução ocupa o lugar do seu texto em inglês, e é escrita um pouco mais pequena quando é mais longa: cada página mantém a mesma disposição em todas as línguas.
+
+O que escreve, o conteúdo dos exemplos, os desenhos da base de dados, as respostas do servidor MCP e a saída dos programas não são traduzidos.
+
+## 3. NEW PROJECT
+
+![NEW PROJECT](../images/new-project.png)
+
+*NEW PROJECT.*
+
+| Campo | Regra |
+| --- | --- |
+| Name<br>Nome | 2 a 50 letras, algarismos, "-" ou "_", a começar por uma letra. Alguns nomes, como System, estão reservados. Passa a ser o nome da pasta e do código |
+| Description<br>Descrição | Texto livre, lido pelo Claude Code |
+| Workspace group<br>Grupo de espaços de trabalho | Ordena a lista à esquerda |
+| Author, Project license<br>Autor, licença do projeto | MIT, Proprietary (proprietária) ou None (nenhuma). As duas primeiras escrevem um ficheiro LICENSE |
+| Local folder<br>Pasta local | O projeto recebe a sua própria pasta lá dentro. Uma pasta que contém alguma coisa é recusada |
+| GitHub repository<br>Repositório GitHub | Opcional. Tem de existir. Se já contém um programa, os seus ficheiros são conservados |
+| Screen system<br>Sistema de ecrãs | Janelas independentes, MDI ou espaços de trabalho para uma aplicação de secretária; ecrãs uns sobre os outros, ou separadores em baixo, para um telefone |
+| Main data storage<br>Armazenamento principal de dados | SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV ou XML |
+| Optional components<br>Componentes opcionais | Bibliotecas que o Claude Code adiciona quando escreve o programa. «Free only» esconde as pagas |
+| Editor | Visual Studio Code, Cursor, Visual Studio ou Rider, encontrado no computador. As extensões da linguagem são instaladas nos dois primeiros |
+
+### O que é escrito
+
+| Ficheiro | Conteúdo |
+| --- | --- |
+| `src/<Name>` | O código-fonte (`app` em Python, `src` em TypeScript e Java) |
+| `tests` | Os testes automáticos, se escolhidos |
+| `README.md` | Os comandos para iniciar e testar o programa |
+| `.gitignore`, `.gitattributes`, `.editorconfig` | As definições do Git e dos editores |
+| `.github/workflows` | A compilação no GitHub, se escolhida |
+| `Dockerfile` | Para um servidor, se escolhido |
+| `.softmaker/DESIGN.md` | O design como texto |
+
+A primeira versão é logo registada no Git.
+
+### Partes em C# adicionadas a um projeto
+
+| Projeto | Conteúdo |
+| --- | --- |
+| `<Name>.Models` | Os modelos treinados e os clientes Ollama, sem qualquer pacote |
+| `<Name>.Finance` | Preços, indicadores, previsões, notícias, séries económicas, dividendos e desdobramentos de ações |
+| `<Name>.Agents`, `<Name>.AgentApp` | Os agentes de IA, e um programa para os executar num terminal |
+| `<Name>.Api` | O servidor REST para os outros três |
+
+Um programa C# usa-os diretamente. Um programa Python, TypeScript ou Java usa-os através do servidor REST.
+
+## 4. DESIGN
+
+![Um ecrã móvel](../images/mobile.png)
+
+*DESIGN: uma aplicação móvel, com os plugs de um telefone.*
+
+Um **plug** é um controlo de um ecrã, ou um pedido de uma API web.
+
+| Ação | Como |
+| --- | --- |
+| Adicionar | Arraste-o da paleta, faça duplo clique nele ou prima Enter sobre ele |
+| Mover | Rato ou setas. As posições seguem uma grelha |
+| Mudar o seu tamanho | Puxe o quadrado em baixo à direita |
+| Apagar | Tecla Delete, ou DELETE |
+| Ligar dois plugs | Puxe o ponto laranja do primeiro até ao segundo. É criada uma função com ambos |
+| Adicionar toda uma área | ADD READY-MADE SCREENS: os ecrãs, as suas ligações e as suas funções |
+
+| Tipo de projeto | Tipos de ecrãs |
+| --- | --- |
+| GUI application | Window, MDI container, MDI child, Workspace, Dialog |
+| Web server | Page, Layout, Partial |
+| API web | Resource |
+| Mobile application | Screen, Tab, Modal |
+
+O nome (**name**) de um plug passa a ser um nome no código: letras, algarismos e "_", a começar por uma letra, uma só vez em cada ecrã. **Text** é o que o utilizador vê: para uma tabela, as colunas separadas por "|"; para um pedido, a sua rota. **What it does** é a instrução para o Claude Code.
+
+Os nomes dos plugs de cada área estão no apêndice B.
+
+## 5. LINKS
+
+![LINKS](../images/links.png)
+
+*LINKS: o mapa dos ecrãs.*
+
+Cada caixa é um ecrã, com o seu número de plugs. Uma ligação significa «abre». Tem uma etiqueta e, em **Opened by**, o plug que o faz. Um mapa com uma coluna para cada número de cliques é fácil de ler.
+
+## 6. FUNCTIONS
+
+![FUNCTIONS](../images/functions.png)
+
+*FUNCTIONS: os passos de Checkout.*
+
+Uma função começa com um **Event** e continua ao longo das suas ligações. Cada passo tem um tipo (**kind**), um objeto (**object**) do projeto e um detalhe (**detail**). A área **Objects of the project** da paleta contém os seus ecrãs, plugs, dados, modelos e agentes.
+
+Uma **Condition** tem duas ligações, chamadas «yes» e «no». Um ciclo (**Loop**) repete os passos que se seguem. **Instruction** aceita qualquer frase. **WRITE WITH CLAUDE** prepara o pedido para a função que está no ecrã. Todos os passos estão no apêndice C.
+
+## 7. DATA
+
+![DATA](../images/data.png)
+
+*DATA.*
+
+| Tipo | Onde | CREATE THE FILE |
+| --- | --- | --- |
+| SQLite | Ficheiro do projeto | Cria a base de dados e as suas tabelas |
+| JSON, CSV, XML | Ficheiro do projeto | Cria um ficheiro vazio com os campos |
+| PostgreSQL, SQL Server, MySQL | Servidor | Não: o Claude Code escreve a ligação |
+
+Uma tabela é uma linha: `Name: Field type, Field type`. Os tipos são integer, real, text, boolean e date.
+
+## 8. MODELS
+
+![MODELS](../images/models.png)
+
+*MODELS: os cinco passos do assistente.*
+
+| Cenário | Resultado | Precisa de |
+| --- | --- | --- |
+| Text generation<br>Geração de texto | Um pequeno modelo que escreve no estilo dos seus textos | Ficheiros de texto |
+| Text classification<br>Classificação de texto | Um modelo que arruma textos em categorias | Um ficheiro CSV com um texto e uma etiqueta |
+| Ollama model<br>Modelo Ollama | O cliente de um modelo grande, que também pode ler imagens | Ollama, onde o programa funciona |
+
+| Tamanho de um gerador | Valores | Tempo |
+| --- | --- | --- |
+| Small (pequeno) | Cerca de 100 000 | Rápido de experimentar |
+| Medium (médio) | Cerca de 360 000 | 10 minutos ou mais |
+| Large (grande) | Cerca de 1,3 milhões | Uma hora ou mais |
+
+O treino é feito no seu computador. Mostra o erro em textos postos de lado, e STOP guarda o melhor resultado. O modelo passa a ser uma classe C# sem qualquer pacote.
+
+Um modelo pequeno imita: não conhece factos nem responde a perguntas. O MCPSoftMaker não cria modelos multimodais: usa os do Ollama.
+
+## 9. AGENTS
+
+![AGENTS](../images/agents.png)
+
+*AGENTS: um agente recursivo e os seus limites.*
+
+Um agente recebe uma tarefa, escolhe as suas ferramentas e trabalha durante vários turnos. Um agente **recursivo** também dá partes do seu trabalho a outros agentes. O MCPSoftMaker escreve o seu código C# e, se quiser, o seu ecrã.
+
+| Parâmetro | Função | Valores |
+| --- | --- | --- |
+| Model runs with, Model, Effort<br>Serviço do modelo, modelo, esforço | Claude, faturado por cada utilização, ou Ollama, no seu computador |  |
+| Instructions<br>Instruções | O que faz, e como | Texto |
+| Read, Write files<br>Ler, escrever ficheiros | Acesso a uma só pasta de trabalho. Uma pessoa aprova cada ficheiro escrito |  |
+| Its own tools<br>As suas próprias ferramentas | Uma em cada linha: `name(parameter:type): description`. "!" antes dos dois pontos pede uma aprovação. O Claude Code escreve o seu código | string, int, number, bool |
+| Levels<br>Níveis | Profundidade da recursão | 1 a 5 |
+| Agents in all<br>Agentes no total | Para um agente recursivo | 2 a 100 |
+| Turns<br>Turnos | Para cada agente | 1 a 200 |
+| Tokens for the whole task<br>Tokens para toda a tarefa | Limita o custo | 1 000 a 100 000 000 |
+| Tokens for one answer<br>Tokens para uma resposta |  | 256 a 32 000 |
+| Minutes<br>Minutos |  | 1 a 240 |
+| Questions at the same time<br>Perguntas ao mesmo tempo |  | 1 a 16 |
+
+O agente para no primeiro limite que atinge. Funciona num terminal, a partir de C# ou através do servidor REST, onde as ferramentas que precisam de aprovação são recusadas porque ninguém pode responder.
+
+Um agente Claude precisa de `ANTHROPIC_API_KEY`. A assinatura do Claude Code não é usada.
+
+## 10. CLAUDE TOOLS
+
+![CLAUDE TOOLS](../images/claude-tools.png)
+
+*CLAUDE TOOLS.*
+
+Estas ferramentas ajudam o Claude Code enquanto escreve o programa. Os agentes do capítulo anterior trabalham dentro do programa.
+
+| Ferramenta | Função | Ficheiro |
+| --- | --- | --- |
+| Skill | Um método que o Claude segue quando é útil, ou com /name | `.claude/skills` |
+| Subagente | Um assistente separado, com as suas próprias instruções e ferramentas | `.claude/agents` |
+| Hook | Um comando que é executado sozinho num momento escolhido | `.claude/settings.json` |
+| Servidor MCP | Novas ferramentas para o Claude: um servidor novo em C#, um programa ou um servidor remoto | `.mcp.json` |
+
+Um hook é executado sem perguntar: adicione só comandos que compreende. Escreva um segredo como `${NAME}`, para que seja lido de uma variável de ambiente.
+
+## 11. CLAUDE CODE
+
+![CLAUDE CODE](../images/claude-code.png)
+
+*CLAUDE CODE.*
+
+| Botão | O que faz |
+| --- | --- |
+| GENERATE | Executa o Claude Code na pasta do projeto, com o design e o seu pedido |
+| STOP | Termina-o. Os ficheiros já escritos são conservados |
+| WHOLE DESIGN | Prepara um pedido para todo o programa |
+| LEAVE FOR CLAUDE CODE | Guarda o pedido para uma sessão, que o recebe com `/softmaker work` |
+| Pedidos anteriores | O histórico, com cada resultado |
+
+A conversa continua de um pedido para o seguinte. O Claude Code pode alterar os ficheiros e executar só estes comandos:
+
+| Linguagem | Comandos |
+| --- | --- |
+| C# | `dotnet build`, `test`, `restore`, `add` |
+| Python | `python -m pytest`, `pip install`, `py_compile`; para Django, `makemigrations`, `migrate` e `check` |
+| TypeScript, JavaScript | `npm install`, `npm run build`, `npm test` |
+| Java | `mvn test`, `compile`, `package` |
+
+O MCPSoftMaker encontra o Claude Code no PATH, na sua pasta habitual, ou na extensão do Visual Studio Code ou do Cursor. Defina `MCPSOFTMAKER_CLAUDE` para usar outro.
+
+## 12. RUN
+
+![RUN](../images/run.png)
+
+*RUN: a saída dos testes, e FINALIZE.*
+
+### O que acontece quando clica em RUN
+
+1. Python: o ambiente `.venv` é criado no projeto e `requirements.txt` é instalado. Node.js: `npm install` é executado. Ambos só são repetidos quando a lista de pacotes muda.
+2. Django: `migrate` é aplicado.
+3. O comando do README é iniciado. A sua saída aparece linha a linha; são conservados os últimos 200 000 caracteres.
+4. Quando um programa web escreve o seu endereço, aparece **OPEN IN BROWSER**. Só é aceite um endereço deste computador.
+5. **STOP** termina o programa e tudo o que ele iniciou.
+
+Os comandos estão no apêndice A. `<Name>.Api` pode ser iniciado da mesma forma quando o projeto tem um servidor REST.
+
+### O que faz FINALIZE
+
+1. Executa os testes. Uma falha para tudo.
+2. Um programa C# é publicado em Release em `%LOCALAPPDATA%\MCPSoftMaker\apps`, separado do projeto: pode continuar a alterar o código enquanto usa a versão terminada. Os ficheiros que a versão anterior escreveu na sua pasta são copiados para a nova.
+3. Um programa Python, Node.js, Java ou .NET MAUI mantém os seus comandos e é iniciado a partir do seu projeto.
+4. A versão, as notas e a data são registadas.
+
+Se a compilação falhar, a versão anterior fica como estava. .NET MAUI para telefones, Expo e Android views não podem ser finalizados.
+
+## 13. PROJECTS
+
+![PROJECTS](../images/projects.png)
+
+*PROJECTS.*
+
+### Duplicar e mudar o nome
+
+Uma cópia tem a sua própria pasta, o seu próprio histórico Git e nenhum endereço GitHub. Os nomes no seu código-fonte não mudam: o MCPSoftMaker lembra-se deles, e os seus comandos continuam a usá-los. Mudar o nome funciona da mesma forma, e não move a pasta.
+
+### Exportar
+
+Um ficheiro `.softmaker` é um arquivo ZIP:
+
+| Conteúdo | Função |
+| --- | --- |
+| `project.json` | O design: ecrãs, plugs, ligações, funções, dados, modelos e agentes. Os objetos referem-se uns aos outros pelo nome |
+| `files/` | Os ficheiros-fonte, a não ser que tenha exportado só o design |
+
+Estes ficheiros ficam de fora:
+
+- os que o Git ignora: compilações, pacotes, bases de dados locais;
+- os ficheiros `.env`, exceto `.env.example`; `secrets.json`; chaves e certificados (`.pfx`, `.p12`, `.key`, `.pem`, `.jks`, `.keystore`). O MCPSoftMaker indica-os;
+- as ligações simbólicas, que poderiam trazer um ficheiro de outro lugar.
+
+Um segredo escrito dentro de um ficheiro-fonte não pode ser reconhecido: verifique o seu código antes de o partilhar.
+
+### Importar
+
+Um pacote pode vir de qualquer pessoa, por isso tudo é verificado antes de se escrever alguma coisa:
+
+- o formato, o framework e cada tipo de ecrã, plug, passo e dados;
+- as ligações entre os objetos;
+- o caminho de cada ficheiro, que tem de ficar dentro do projeto e fora de `.git`;
+- o número de ficheiros (50 000) e o tamanho total (2 GB), medidos durante a leitura.
+
+A pasta tem de ser nova ou estar vazia. Uma importação falhada não deixa nada, nem na base de dados nem no disco. Um design exportado sozinho recebe código inicial novo. Um modelo treinado não faz parte de um design exportado sozinho: crie-o de novo.
+
+O MCPSoftMaker não executa sozinho um programa importado. Avisa-o quando o projeto contém hooks ou servidores MCP, que o Claude Code iniciaria.
+
+### Retirar
+
+REMOVE apaga o projeto da base de dados, com os seus pedidos e o seu programa finalizado. A pasta do projeto e o GitHub não são tocados.
+
+## 14. EXAMPLES
+
+![EXAMPLES](../images/examples.png)
+
+*EXAMPLES.*
+
+47 exemplos cobrem todos os frameworks e estas áreas: primeiros passos, inteligência artificial, empresa, finanças, jogos, multimédia, aplicações móveis, ciência e educação, API web e sites web. 14 são programas completos com os seus testes; 33 são designs. A lista completa está em `MCPSoftMaker/Examples/README.md`.
+
+Um exemplo é uma pasta com o mesmo conteúdo que um projeto exportado. Para adicionar o seu:
+
+1. Use **EXPORT DESIGN ONLY**, ou **EXPORT** para incluir o código.
+2. Extraia o arquivo para uma pasta nova de `MCPSoftMaker/Examples`.
+3. Adicione `category`, `description` e `guide` em `project.json`.
+4. Instale o MCPSoftMaker de novo.
+
+## 15. APPLICATIONS
+
+![APPLICATIONS](../images/applications.png)
+
+*APPLICATIONS.*
+
+| Tipo de programa | Como funciona |
+| --- | --- |
+| Com uma janela | Na sua própria janela. Fica aberto quando o MCPSoftMaker se fecha |
+| Site web ou API web | Dentro do MCPSoftMaker, que mostra a sua saída e o para quando se fecha |
+
+Um programa web C# recebe uma porta livre quando a habitual está ocupada. Cada arranque é contado. **NEW VERSION** abre RUN, onde FINALIZE substitui a versão. **REMOVE** apaga o programa compilado e os dados que ele escreveu na sua própria pasta; o projeto fica.
+
+## 16. O servidor de API REST
+
+Um pequeno programa C# ao lado do seu, para qualquer linguagem e para telefones.
+
+| Pedido | Resposta |
+| --- | --- |
+| `GET /api/status` | O servidor funciona |
+| `GET /api/models` | A lista dos modelos |
+| `POST /api/models/{name}/classify`, `/generate` ou `/chat` | A resposta de um modelo |
+| `POST /api/agents/{name}/run` | O resultado de um agente |
+| `GET /api/market/{symbol}/history`, `/forecast`, `/news`, `/actions` | Preços, previsão, notícias, dividendos e desdobramentos de ações |
+| `GET /api/macro/{code}` | Uma série económica |
+
+Escuta em `http://127.0.0.1:5080`, só para este computador. Com a variável `API_KEY`, cada pedido tem de a enviar no cabeçalho `X-Api-Key`. Adicione um verdadeiro início de sessão e HTTPS antes de o publicar.
+
+## 17. O servidor MCP
+
+| Instalação | Comando |
+| --- | --- |
+| No repositório GBNEWS | `dotnet build MCPSoftMaker\src\MCPSoftMaker -c Release`, depois reinicie o Claude Code e aprove o servidor `softmaker` |
+| Em qualquer pasta | `install.ps1 -ClaudeCode` |
+
+| Ferramenta | O que faz |
+| --- | --- |
+| `open_interface` | Abre a interface gráfica do MCPSoftMaker no computador do utilizador. |
+| `list_projects` | Indica os projetos com a sua pasta, o seu tipo e o número de pedidos em espera. |
+| `list_applications` | Indica os programas finalizados que o utilizador inicia a partir da página APPLICATIONS. |
+| `list_examples` | Indica os exemplos que import_project pode trazer, com o seu framework e o seu conteúdo. |
+| `import_project` | Cria um projeto a partir de um exemplo de list_examples, ou de um ficheiro .softmaker exportado pelo MCPSoftMaker. Nunca substitui uma pasta existente. O código de um ficheiro pode vir de qualquer pessoa: leia-o antes de o executar. |
+| `export_project` | Escreve um projeto num só ficheiro .softmaker, para o guardar ou dar a alguém. Os ficheiros ignorados pelo Git e os que contêm segredos ficam de fora. |
+| `duplicate_project` | Copia um projeto, com o seu design e o seu código-fonte, para uma pasta nova ao lado do original. |
+| `list_options` | Indica as linguagens, os frameworks com as suas licenças, os tipos de armazenamento, os controlos e os passos de função. |
+| `get_design` | Devolve o design completo de um projeto: ecrãs, controlos, ligações, dados e funções. |
+| `create_project` | Cria um projeto no disco local, com os seus primeiros ficheiros e um repositório Git. Nunca substitui uma pasta existente. |
+| `add_screen` | Adiciona uma janela, uma página web ou um recurso de API a um design. |
+| `add_control` | Coloca um controlo num ecrã, ou um ponto de acesso num recurso de API (kind é o método HTTP e text a rota). As posições são em píxeis a partir do canto superior esquerdo. |
+| `link_screens` | Liga dois ecrãs, opcionalmente através do controlo que abre o segundo. |
+| `add_data_source` | Adiciona uma base de dados ou um ficheiro a um design. Não cria o ficheiro. |
+| `add_function` | Adiciona uma função feita de passos que são executados um após o outro. |
+| `create_text_generator` | Treina um pequeno modelo de linguagem com os textos do utilizador, neste computador, e adiciona-o ao projeto como código C# portátil. Demora o número de minutos indicado. Imita um estilo: não conhece factos nem responde a perguntas. |
+| `create_text_classifier` | Treina um modelo que arruma textos em categorias, a partir de um ficheiro CSV, e adiciona-o ao projeto como código C# portátil. |
+| `add_ollama_model` | Adiciona o cliente C# de um modelo grande existente (LLM ou multimodal) executado pelo Ollama. Não descarrega o modelo. |
+| `create_api_server` | Adiciona ao projeto um servidor de API REST em C#, com uma rota para cada um dos seus modelos de IA, ou atualiza essas rotas. |
+| `add_financial_frame` | Adiciona as funções financeiras do LM Market Pulse como biblioteca C# (preços, 12 modelos de previsão, indicadores técnicos, sentimento das notícias, séries económicas, dividendos) e os ecrãs que as usam. Para um programa completo já preparado, use antes create_project com o framework marketpulse. |
+| `add_ready_screens` | Desenha ecrãs já preparados com as suas funções, para alterar depois: ciência, administração, finanças, edição de vídeo e áudio, videojogo. |
+| `create_agent` | Adiciona um agente de IA ao programa do utilizador, como código C#: um simples, ou um recursivo que dá trabalho a outros agentes. O mesmo nome altera os seus parâmetros. |
+| `add_skill` | Adiciona um skill do Claude Code a um projeto, em .claude/skills. Nunca substitui um existente. |
+| `add_subagent` | Adiciona um subagente do Claude Code a um projeto, em .claude/agents. Nunca substitui um existente. |
+| `add_hook` | Adiciona um hook a .claude/settings.json: uma ação que o Claude Code executa sozinho num evento. Use-o só quando o utilizador o pediu. |
+| `add_mcp_server` | Declara um servidor MCP em .mcp.json: um servidor C# novo escrito para o projeto (indique serverTools), um programa existente (indique command) ou um servidor remoto (indique url). |
+| `get_next_request` | Recebe o pedido mais antigo que o utilizador deixou para o Claude Code na interface. Faça o trabalho na pasta do projeto e depois chame complete_request. |
+| `complete_request` | Regista o resultado de um pedido recebido com get_next_request. |
+
+No repositório GBNEWS, `/softmaker` abre a janela e `/softmaker work` trata os pedidos em espera.
+
+## 18. Git e GitHub
+
+SYNCHRONIZE regista as alterações, recebe as do GitHub e depois envia as suas. Um conflito nunca é forçado: a troca é cancelada e o conflito tem de ser resolvido num editor. O MCPSoftMaker usa o início de sessão Git do seu computador e nunca vê a sua palavra-passe.
+
+## 19. Dados e segurança
+
+| Elemento | Lugar |
+| --- | --- |
+| Base de dados | `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db`, ou o ficheiro indicado por `MCPSOFTMAKER_DB` |
+| Programas C# finalizados | `apps`, ao lado da base de dados |
+| Língua da interface | `language.txt`, ao lado da base de dados |
+| Programa instalado e exemplos | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Design lido pelo Claude Code | `.softmaker/DESIGN.md`, em cada projeto |
+| Parâmetros dos agentes | `.softmaker/agents`, no projeto |
+| Ferramentas do Claude Code | `.claude` e `.mcp.json`, no projeto |
+
+| Tabela | Conteúdo |
+| --- | --- |
+| SoftProject | Os projetos, com a sua pasta, o seu framework e as suas opções |
+| SoftApp | As versões finalizadas, as suas notas e os seus arranques |
+| Screen, ScreenControl, ScreenLink | Os ecrãs, os seus plugs e as ligações |
+| SoftFunction, FunctionNode, NodeLink | As funções, os seus passos e as ligações |
+| DataSource, AiModel | Os dados, os modelos e os agentes |
+| ClaudeRequest | Os pedidos e os seus resultados |
+
+- Nada na base de dados é cifrado: nunca escreva uma palavra-passe num design ou num pedido.
+- Os programas são iniciados sem shell, por isso um nome nunca é lido como um comando.
+- A base de dados de uma versão anterior é atualizada no primeiro arranque.
+- O MCPSoftMaker não envia nada sozinho. O Claude Code, o GitHub, os gestores de pacotes e os serviços financeiros usam a Internet quando os pede.
+
+## 20. Estrutura do código-fonte
+
+| Pasta | Conteúdo |
+| --- | --- |
+| `src/MCPSoftMaker.Core` | A base de dados, o design, a escrita dos projetos, os pacotes, RUN, as aplicações, os modelos, os agentes, o Git e o Claude Code |
+| `src/MCPSoftMaker` | A janela (Avalonia) e o servidor MCP |
+| `src/MCPSoftMaker/Languages` | As traduções da interface: um ficheiro por língua, em que o texto em inglês é a chave |
+| `Examples` | Os exemplos |
+| `tests/MCPSoftMaker.Tests` | Os testes |
+| `Documents` | Os documentos em dez línguas, as suas imagens e `build.py`, que escreve os ficheiros PDF |
+
+```
+dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+```
+
+Só para os testes rápidos, adicione `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
+
+## 21. Limites
+
+- O design não é lido de novo a partir do código: uma alteração feita à mão no código não aparece na interface.
+- Um repositório GitHub tem de ser criado primeiro no GitHub.
+- Os plugs e os ecrãs já preparados são um design: o Claude Code escreve o seu código.
+- O MCPSoftMaker só foi testado no Windows.
+- Os 14 exemplos completos foram compilados, e os seus testes passam, no Windows. Os 33 designs foram importados; os programas que o Claude Code escreve a partir deles não foram testados.
+- RUN e FINALIZE foram testados com projetos C# e Python. Os comandos para Node.js e Java são os do seu README, mas não foram experimentados a partir de RUN.
+- A janela Kivy e o projeto Android Java não foram executados. Não foi instalada nenhuma aplicação num telefone. O .NET MAUI para computador foi iniciado no Windows, não num Mac.
+- Os Dockerfiles e os fluxos do GitHub Actions não foram executados.
+- Os agentes foram testados com servidores Claude e Ollama simulados.
+- A interface e os documentos em inglês são a referência: as traduções foram escritas pelo Claude e não foram verificadas por falantes nativos.
+- Uma previsão não é um conselho financeiro. Reveja e teste sempre o código gerado antes de o publicar.
+
+## Apêndice A. Os frameworks e os seus comandos
+
+| Id | Framework | Linguagem | Tipo | Licença | Comando |
+| --- | --- | --- | --- | --- | --- |
+| `avalonia` | Avalonia | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `marketpulse` | Financial application: prices, forecasts, news (Avalonia) | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `wpf` | WPF (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `winforms` | Windows Forms (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `maui-desktop` | .NET MAUI: Windows and Mac | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `razor` | ASP.NET Core Razor Pages | C# | Web server | MIT | `dotnet run --project src/App` |
+| `mvc` | ASP.NET Core MVC | C# | Web server | MIT | `dotnet run --project src/App` |
+| `blazor` | Blazor Server | C# | Web server | MIT | `dotnet run --project src/App` |
+| `minimalapi` | ASP.NET Core Minimal API | C# | API web | MIT | `dotnet run --project src/App` |
+| `controllers` | ASP.NET Core Controllers | C# | API web | MIT | `dotnet run --project src/App` |
+| `tkinter` | Tkinter | Python | GUI application | PSF | `python -m app.main` |
+| `pyside6` | PySide6 (Qt) | Python | GUI application | LGPL-3.0 | `python -m app.main` |
+| `flask` | Flask with Jinja2 pages | Python | Web server | BSD-3-Clause | `python -m app.main` |
+| `django` | Django | Python | Web server | BSD-3-Clause | `python manage.py runserver` |
+| `fastapi-jinja2` | FastAPI with Jinja2 pages | Python | Web server | MIT / BSD-3-Clause | `python -m uvicorn app.main:app --reload` |
+| `fastapi` | FastAPI | Python | API web | MIT | `python -m uvicorn app.main:app --reload` |
+| `electron` | Electron | TypeScript | GUI application | MIT | `npm start` |
+| `express-ejs` | Express with EJS pages | TypeScript | Web server | MIT / Apache-2.0 | `npm start` |
+| `react` | React (TSX, TypeScript) | TypeScript | Web server | MIT | `npm start` |
+| `react-jsx` | React (JSX, JavaScript) | TypeScript | Web server | MIT | `npm start` |
+| `express` | Express | TypeScript | API web | MIT | `npm start` |
+| `swing` | Swing | Java | GUI application | GPL-2.0 with Classpath Exception | `mvn compile exec:java` |
+| `spring-thymeleaf` | Spring Boot with Thymeleaf pages | Java | Web server | Apache-2.0 | `mvn spring-boot:run` |
+| `spring-api` | Spring Boot REST | Java | API web | Apache-2.0 | `mvn spring-boot:run` |
+| `avalonia-mobile` | Avalonia: Android, iPhone and computer | C# | Mobile application | MIT | `dotnet run --project src/App.Desktop` |
+| `maui` | .NET MAUI: Android and iPhone | C# | Mobile application | MIT | `dotnet build src/App -t:Run -f net11.0-android` |
+| `pwa` | Blazor WebAssembly: web application that the phone installs | C# | Mobile application | MIT | `dotnet run --project src/App` |
+| `kivy` | Kivy: Android, iPhone and computer | Python | Mobile application | MIT | `python -m app.main` |
+| `expo` | React Native with Expo: Android and iPhone | TypeScript | Mobile application | MIT | `npm start` |
+| `android-java` | Android views | Java | Mobile application | Apache-2.0 | `gradle installDebug` |
+
+`App` é o nome do projeto. Os pacotes de um projeto Python ou Node.js são instalados primeiro: RUN fá-lo sozinho.
+
+## Apêndice B. Plugs
+
+### De um ecrã ou de uma página
+
+| Campo | Plugs |
+| --- | --- |
+| Display | **Label**, **ProgressBar**, **Image**, **TextViewer** |
+| Action | **Button**, **FileDialog** |
+| Input | **TextBox**, **PasswordBox**, **TextArea**, **CheckBox**, **RadioButton**, **ComboBox**, **DatePicker**, **Slider** |
+| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer** |
+| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
+| Service | **Scheduler**, **WebRequest** |
+| AI | **AiModel**, **AiChat** |
+| Finance | **InstrumentPicker**, **MarketChart**, **VolumeChart**, **IndicatorChart**, **ForecastPanel**, **NewsTable**, **MacroTable**, **CorporateActions**, **PortfolioTable** (Posições com o seu custo, valor e ganho), **BudgetTable** (Orçamento de cada mês, com a diferença), **LedgerTable** (Lançamentos contabilísticos: os débitos são sempre iguais aos créditos), **LoanCalculator** (Prestações de um empréstimo e o seu calendário), **CurrencyConverter** (Montante convertido à taxa de uma data indicada) |
+| Science | **FunctionPlot** (Curvas de uma ou mais funções, com zoom e o valor sob o ponteiro), **ScatterPlot** (Pontos medidos, com barras de erro e uma curva ajustada), **Histogram** (Distribuição de uma série, com o número de classes), **Heatmap** (Tabela de valores mostrados como cores, com uma escala), **SurfacePlot** (Superfície em três dimensões que roda com o ponteiro), **SpectrumPlot** (Amplitude para cada frequência de um sinal), **FormulaEditor** (Fórmula escrita pelo utilizador, verificada enquanto escreve. É analisada, nunca executada como código), **MatrixGrid** (Matriz que o utilizador preenche), **UnitConverter** (Valor com a sua unidade, convertido com exatidão), **StatisticsPanel** (Resumo de uma série: contagem, média, mediana, desvio, quartis), **SimulationView** (Desenho de um modelo que muda com o tempo: iniciar, pausa, passo e velocidade), **SensorInput** (Medições lidas de um instrumento, com a sua hora e unidade), **MoleculeViewer** (Molécula em três dimensões, lida de um ficheiro MOL ou PDB) |
+| Administration | **LoginForm** (Nome e palavra-passe, com os erros e o início de sessão em curso), **UserTable** (Utilizadores do programa: procurar, adicionar, desativar), **RoleMatrix** (Permissões de cada função), **AuditLog** (Quem fez o quê e quando. Só é lido, nunca alterado), **CalendarView** (Calendário com eventos: dia, semana ou mês), **ApprovalList** (Pedidos para aprovar ou recusar, com um comentário), **DocumentList** (Documentos com as suas versões e pesquisa), **InvoiceEditor** (Fatura ou orçamento: linhas, impostos e total), **EmployeeTable** (Empregados e as suas fichas), **StockTable** (Stock com um alerta abaixo do mínimo), **SignatureBox** (Assinatura desenhada com o ponteiro ou o dedo), **KpiTile** (Um número importante com a sua variação), **PrintPreview** (Páginas tal como serão impressas ou guardadas em PDF), **SettingsForm** (Definições do programa, verificadas antes de serem guardadas) |
+| Video and audio | **VideoPlayer** (Vídeo com reprodução, pausa, fotograma a fotograma e tempo), **Timeline** (Pistas de vídeo e áudio: mover, cortar e aparar os clipes, com a cabeça de leitura), **MediaBin** (Ficheiros importados com uma miniatura e uma duração, para arrastar para a linha de tempo), **WaveformView** (Forma de um som, para escolher uma parte), **AudioMixer** (Nível, balanço, silêncio e solo para cada pista), **Equalizer** (Nível de cada banda de frequências), **LevelMeter** (Nível do som, com um sinal quando está demasiado alto), **EffectsPanel** (Efeitos para o clipe escolhido e as suas definições), **TransitionsPanel** (Transições entre dois clipes), **ColorPanel** (Cores da imagem, com uma vista de antes e depois), **SubtitleEditor** (Legendas, lidas e guardadas em SRT ou VTT), **RecorderPanel** (Grava uma fonte que o utilizador escolheu e vê), **ExportPanel** (Escreve o resultado, com o seu progresso e uma forma de o parar) |
+| Games | **GameCanvas** (Zona onde o jogo é desenhado, com um passo de tempo fixo), **SpriteView** (Imagem que se move, com as suas animações e os seus limites), **TileMap** (Mapa feito de mosaicos, com os que param o jogador), **Hud** (Informações desenhadas sobre o jogo), **HealthBar** (Saúde ou energia de uma personagem), **Inventory** (Objetos do jogador: usar, mover, largar), **Minimap** (Mapa pequeno com o lugar do jogador), **DialogueBox** (Falas de uma personagem e respostas do jogador), **VirtualJoystick** (Joystick num ecrã tátil), **GameMenu** (Primeiro menu e menu de pausa), **LevelSelector** (Níveis, com os que ainda estão bloqueados), **ScoreBoard** (Melhores pontuações) |
+
+### De uma aplicação móvel, além disso
+
+| Campo | Plugs |
+| --- | --- |
+| Mobile | **AppBar** (Barra no topo: voltar, título e ações), **BottomTabs** (Ecrãs principais, em baixo), **Drawer** (Menu que desliza do lado), **FloatingButton** (Ação principal do ecrã), **SwipeList** (Lista que se puxa para baixo para atualizar, com ações quando um elemento desliza), **CameraView** (Câmara. A autorização é pedida na primeira utilização), **BarcodeScanner** (Lê um código QR ou um código de barras), **MapView** (Mapa com o lugar do telefone, se o utilizador permitir), **MotionSensor** (Movimento e direção do telefone), **Notification** (Notificação, também com a aplicação fechada), **BiometricLogin** (Início de sessão com o dedo ou o rosto, através do sistema), **ShareButton** (Envia um texto ou um ficheiro para outra aplicação) |
+
+### De uma API web
+
+| Campo | Plugs |
+| --- | --- |
+| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE** |
+
+## Apêndice C. Passos de uma função
+
+| Campo | Passo | O que faz |
+| --- | --- | --- |
+| General | Event | Inicia a função: um evento de um controlo, um pedido, o arranque do programa |
+| General | Read value | Lê um controlo ou um parâmetro do pedido |
+| General | Set value | Altera um controlo ou a resposta |
+| General | Open screen | Mostra um ecrã ou uma página |
+| General | Close screen | Fecha um ecrã |
+| General | Read data | Lê uma base de dados ou um ficheiro |
+| General | Write data | Adiciona ou altera dados |
+| General | Delete data | Retira dados |
+| General | Condition | Escolhe um caminho: chame às ligações yes e no |
+| General | Loop | Repete os passos seguintes |
+| General | Calculate | Calcula um resultado |
+| General | Call API | Chama um serviço web |
+| General | Ask model | Envia um texto a um modelo de IA do projeto |
+| General | Run agent | Dá uma tarefa a um agente de IA do projeto |
+| Finance | Market data | Lê preços, uma série económica, dividendos ou desdobramentos de ações |
+| Finance | Forecast | Estima os próximos preços |
+| Finance | News sentiment | Lê notícias financeiras e o seu sentimento |
+| Science | Statistics | Média, desvio, correlação, teste |
+| Science | Solve equation | Encontra os valores que resolvem uma equação ou um sistema |
+| Science | Fit curve | Encontra a curva mais próxima dos pontos medidos |
+| Science | Transform signal | Filtro, espetro, suavização |
+| Science | Simulate | Calcula o estado seguinte de um modelo |
+| Science | Convert units | Muda a unidade de um valor |
+| Science | Read measurements | Lê um instrumento ou um ficheiro de medições |
+| Administration | Check permission | Para quando o utilizador não tem o direito |
+| Administration | Approve or refuse | Regista a decisão e quem a tomou |
+| Administration | Write audit log | Regista quem fez o quê e quando |
+| Administration | Create PDF | Escreve um documento para imprimir ou enviar |
+| Administration | Send email | Envia uma mensagem depois de o utilizador a confirmar |
+| Administration | Schedule task | Executa os passos seguintes mais tarde ou com regularidade |
+| Administration | Back up data | Copia os dados e verifica a cópia |
+| Finance | Calculate loan | Prestações e calendário de um empréstimo |
+| Finance | Convert currency | Usa a taxa de uma data indicada |
+| Finance | Value portfolio | Valor, ganho e risco das posições |
+| Finance | Post entry | Regista um lançamento contabilístico: débitos iguais a créditos |
+| Video and audio | Import media | Lê um vídeo, um som ou uma imagem, e as suas propriedades |
+| Video and audio | Cut clip | Guarda uma parte de um clipe, sem alterar o ficheiro original |
+| Video and audio | Join clips | Põe clipes uns a seguir aos outros, com uma transição |
+| Video and audio | Apply effect | Altera a imagem ou o som de um clipe |
+| Video and audio | Mix audio | Combina sons com os seus níveis |
+| Video and audio | Add subtitles | Adiciona textos com os seus tempos |
+| Video and audio | Export media | Escreve o ficheiro final, com o seu progresso |
+| Games | Game loop | Repete os passos seguintes em cada passo de tempo |
+| Games | Read player input | Teclado, rato, comando ou toque |
+| Games | Move object | Muda um lugar a partir de uma velocidade |
+| Games | Detect collision | Diz que objetos se tocam |
+| Games | Create object | Adiciona um inimigo, um tiro ou um objeto |
+| Games | Change score | Pontos, vidas, nível |
+| Games | Play sound | Música ou efeito |
+| Games | Save game | Guarda o progresso do jogador |
+| Mobile | Take picture | Câmara ou galeria do telefone |
+| Mobile | Read position | Lugar do telefone, se o utilizador permitir |
+| Mobile | Send notification | Mensagem no telefone, agora ou mais tarde |
+| Mobile | Vibrate | Sinal curto na mão |
+| Mobile | Share | Dá um texto ou um ficheiro a outra aplicação |
+| General | Show message | Informa o utilizador |
+| General | Instruction | Qualquer outro passo, descrito por palavras suas |
+
+## Apêndice D. Componentes opcionais
+
+| Linguagem | Componente | Licença |
+| --- | --- | --- |
+| C# | CommunityToolkit.Mvvm | MIT |
+| C# | LiveCharts2 | MIT |
+| C# | ML.NET | MIT |
+| C# | ONNX Runtime | MIT |
+| C# | LLamaSharp | MIT |
+| C# | Entity Framework Core | MIT |
+| C# | Serilog | Apache-2.0 |
+| C# | Bootstrap | MIT |
+| C# | MudBlazor | MIT |
+| C# | Math.NET Numerics | MIT |
+| C# | ScottPlot | MIT |
+| C# | ClosedXML (Excel files) | MIT |
+| C# | MailKit | MIT |
+| C# | Quartz.NET | Apache-2.0 |
+| C# | NAudio | MIT |
+| C# | FFMpegCore (needs FFmpeg) | MIT, FFmpeg: LGPL or GPL |
+| C# | LibVLCSharp | LGPL-2.1 |
+| C# | MonoGame | MS-PL |
+| C# | Raylib-cs | Zlib |
+| C# | SkiaSharp | MIT |
+| C# | ZXing.Net (bar codes) | Apache-2.0 |
+| C# | QuestPDF | **Pago**: comercial, edição comunitária gratuita sob condições |
+| C# | Telerik UI | **Pago**: comercial |
+| C# | DevExpress | **Pago**: comercial |
+| C# | Syncfusion | **Pago**: comercial, edição comunitária gratuita sob condições |
+| Python | SQLAlchemy | MIT |
+| Python | Hugging Face Transformers | Apache-2.0 |
+| Python | Matplotlib | PSF-based |
+| Python | NumPy | BSD-3-Clause |
+| Python | SciPy | BSD-3-Clause |
+| Python | pandas | BSD-3-Clause |
+| Python | SymPy | BSD-3-Clause |
+| Python | openpyxl (Excel files) | MIT |
+| Python | ReportLab (PDF) | BSD-3-Clause |
+| Python | MoviePy (needs FFmpeg) | MIT, FFmpeg: LGPL or GPL |
+| Python | pygame | LGPL-2.1 |
+| Python | Arcade | MIT |
+| Python | Bootstrap | MIT |
+| TypeScript | Prisma ORM | Apache-2.0 |
+| TypeScript | Bootstrap | MIT |
+| TypeScript | Plotly.js | MIT |
+| TypeScript | Three.js | MIT |
+| TypeScript | Phaser | MIT |
+| TypeScript | PDFKit | MIT |
+| TypeScript | AG Grid Enterprise | **Pago**: comercial |
+| Java | Hibernate ORM | Apache-2.0 |
+| Java | LangChain4j | Apache-2.0 |
+| Java | Apache Commons Math | Apache-2.0 |
+| Java | Apache POI (Excel files) | Apache-2.0 |
+| Java | Apache PDFBox | Apache-2.0 |
+| Java | JFreeChart | LGPL-2.1 |
+| Java | libGDX | Apache-2.0 |
+| Java | FlatLaf | Apache-2.0 |
+| Java | Bootstrap | MIT |
+
+## Anexo E. As palavras da interface
+
+As palavras da interface em inglês, como nas imagens, e em português, quando esta língua é escolhida em cima à direita.
+
+| English | Português |
+| --- | --- |
+| ADD OR CHANGE | ADICIONAR / MUDAR |
+| ADD READY-MADE SCREENS | ADICIONAR ECRÃS PRONTOS |
+| ADD TO PROJECT | ADICIONAR |
+| ADD TO THE NEW PROJECT | ADICIONAR AO NOVO PROJETO |
+| ADD TO THE PROJECT | ADICIONAR AO PROJETO |
+| AGENTS | AGENTES |
+| AI | IA |
+| ALL GROUPS | TODOS OS GRUPOS |
+| APPLICATIONS | APLICAÇÕES |
+| ASK CLAUDE TO FIX | PEDIR CORREÇÃO |
+| BACK | VOLTAR |
+| BROWSE | PROCURAR |
+| CANCEL | CANCELAR |
+| CHECK | VERIFICAR |
+| CLAUDE CODE | CLAUDE CODE |
+| CLAUDE TOOLS | TOOLS CLAUDE |
+| CREATE PROJECT | CRIAR PROJETO |
+| CREATE REST API SERVER | CRIAR SERVIDOR REST |
+| CREATE THE FILE | CRIAR O FICHEIRO |
+| DATA | DADOS |
+| DELETE | ELIMINAR |
+| DESIGN | DESENHO |
+| DUPLICATE | DUPLICAR |
+| EXAMPLES | EXEMPLOS |
+| EXPORT | EXPORTAR |
+| EXPORT DESIGN ONLY | SÓ O DESENHO |
+| FILE | FICHEIRO |
+| FINALIZE | FINALIZAR |
+| FOLDER | PASTA |
+| FOLDER MISSING | FALTA A PASTA |
+| FUNCTIONS | FUNÇÕES |
+| GENERATE | GERAR |
+| IMPORT A PROJECT | IMPORTAR UM PROJETO |
+| IMPORT THIS EXAMPLE | IMPORTAR ESTE EXEMPLO |
+| IN PROGRESS | EM CURSO |
+| INSTALL | INSTALAR |
+| LAUNCH | INICIAR |
+| LEAVE FOR CLAUDE CODE | DEIXAR AO CLAUDE CODE |
+| LINKS | LIGAÇÕES |
+| LIST INSTALLED | VER INSTALADOS |
+| LOCK | BLOQUEAR |
+| LOCKED | BLOQUEADO |
+| MODELS | MODELOS |
+| NEW FUNCTION | NOVA FUNÇÃO |
+| NEW PROJECT | NOVO PROJETO |
+| NEW VERSION | NOVA VERSÃO |
+| NEXT | SEGUINTE |
+| NO | NÃO |
+| OPEN | ABRIR |
+| OPEN EDITOR | ABRIR EDITOR |
+| OPEN IN BROWSER | ABRIR NAVEGADOR |
+| OPEN WORKSPACE | ABRIR PROJETO |
+| PALETTE | PALETA |
+| PLUG LIST | PLUGS |
+| PROJECT | PROJETO |
+| PROJECTS | PROJETOS |
+| PROPERTIES | PROPRIEDADES |
+| REMOVE | REMOVER |
+| RENAME | RENOMEAR |
+| RUN | EXECUTAR |
+| RUNNING | ATIVA |
+| SAVE | GUARDAR |
+| START TRAINING | INICIAR TREINO |
+| STOP | PARAR |
+| SYNCHRONIZE | SINCRONIZAR |
+| TEST | TESTAR |
+| TRY | TESTAR |
+| UNLOCK | LIBERTAR |
+| WHOLE DESIGN | DESENHO TODO |
+| WORKING PROGRAM | PROGRAMA PRONTO |
+| WRITE WITH CLAUDE | ESCREVER COM CLAUDE |
+| YES | SIM |
+| AiChat | Chat de IA |
+| AiModel | Modelo de IA |
+| AppBar | Barra da aplicação |
+| ApprovalList | Aprovações |
+| AudioMixer | Misturador de áudio |
+| AuditLog | Registo de auditoria |
+| BarcodeScanner | Leitor de códigos |
+| BiometricLogin | Acesso biométrico |
+| BottomTabs | Separadores em baixo |
+| BudgetTable | Tabela do orçamento |
+| Button | Botão |
+| CalendarView | Calendário |
+| CameraView | Câmara |
+| Chart | Gráfico |
+| CheckBox | Caixa de verificação |
+| ColorPanel | Cores |
+| ComboBox | Lista pendente |
+| Condition | Condição |
+| CorporateActions | Dividendos e splits |
+| CurrencyConverter | Conversor de moedas |
+| DataGrid | Tabela |
+| DatePicker | Seletor de data |
+| DialogueBox | Caixa de diálogo |
+| DocumentList | Lista de documentos |
+| Drawer | Menu lateral |
+| EffectsPanel | Efeitos |
+| EmployeeTable | Tabela de empregados |
+| Equalizer | Equalizador |
+| Event | Evento |
+| ExportPanel | Painel de exportação |
+| FileDialog | Diálogo de ficheiro |
+| FileViewer | Visor de ficheiros |
+| Finalize | Finalizar |
+| FloatingButton | Botão flutuante |
+| ForecastPanel | Painel de previsão |
+| FormulaEditor | Editor de fórmulas |
+| FunctionPlot | Gráfico de função |
+| GameCanvas | Área de jogo |
+| GameMenu | Menu do jogo |
+| GitHub repository | Repositório GitHub |
+| HealthBar | Barra de vida |
+| Heatmap | Mapa de calor |
+| Histogram | Histograma |
+| Hud | Informação de jogo |
+| Image | Imagem |
+| IndicatorChart | Gráfico de indicador |
+| Instruction | Instrução |
+| InstrumentPicker | Seletor de instrumento |
+| Inventory | Inventário |
+| InvoiceEditor | Editor de faturas |
+| KpiTile | Indicador-chave |
+| Label | Etiqueta |
+| LedgerTable | Livro contabilístico |
+| LevelMeter | Nível de som |
+| LevelSelector | Seletor de nível |
+| ListBox | Lista |
+| LoanCalculator | Cálculo de empréstimo |
+| LoginForm | Início de sessão |
+| Loop | Ciclo |
+| MCP server | Servidor MCP |
+| MacroTable | Tabela económica |
+| MapView | Mapa |
+| MarketChart | Gráfico de preços |
+| MatrixGrid | Matriz |
+| MediaBin | Ficheiros importados |
+| Menu | Menu |
+| Minimap | Minimapa |
+| MoleculeViewer | Visor de moléculas |
+| MotionSensor | Sensor de movimento |
+| NewsTable | Tabela de notícias |
+| Notification | Notificação |
+| Objects of the project | Objetos do projeto |
+| Opened by | Aberto por |
+| Panel | Painel |
+| PasswordBox | Palavra-passe |
+| PortfolioTable | Tabela da carteira |
+| PrintPreview | Pré-visualização |
+| ProgressBar | Barra de progresso |
+| RadioButton | Botão de opção |
+| RecorderPanel | Gravador |
+| RoleMatrix | Matriz de funções |
+| ScatterPlot | Gráfico de dispersão |
+| Scheduler | Agendador |
+| ScoreBoard | Pontuações |
+| SensorInput | Sensor |
+| SettingsForm | Definições |
+| ShareButton | Botão partilhar |
+| SignatureBox | Assinatura |
+| SimulationView | Vista de simulação |
+| Slider | Cursor |
+| SpectrumPlot | Espectro |
+| SpriteView | Sprite |
+| Start from | Partir de |
+| StatisticsPanel | Estatísticas |
+| StatusBar | Barra de estado |
+| StockTable | Tabela de stock |
+| SubtitleEditor | Editor de legendas |
+| SurfacePlot | Superfície 3D |
+| SwipeList | Lista deslizante |
+| Tabs | Separadores |
+| Text | Texto |
+| TextArea | Texto longo |
+| TextBox | Caixa de texto |
+| TextViewer | Visor de texto |
+| TileMap | Mapa de mosaicos |
+| Timeline | Linha de tempo |
+| TransitionsPanel | Transições |
+| TreeView | Vista em árvore |
+| UnitConverter | Conversor de unidades |
+| UserTable | Tabela de utilizadores |
+| VideoPlayer | Leitor de vídeo |
+| VirtualJoystick | Joystick virtual |
+| VolumeChart | Gráfico de volume |
+| WaveformView | Forma de onda |
+| WebRequest | Pedido web |
+| What it does | O que faz |
+| Working programs | Programas prontos |

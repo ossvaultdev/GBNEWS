@@ -1,0 +1,401 @@
+# MCPSoftMaker: guida per l'utente
+
+[English](../UserGuide.md) | [Français](../fr/UserGuide.md) | [Deutsch](../de/UserGuide.md) | **Italiano** | [Español](../es/UserGuide.md) | [Português](../pt/UserGuide.md) | [中文](../zh/UserGuide.md) | [日本語](../ja/UserGuide.md) | [العربية](../ar/UserGuide.md) | [Русский](../ru/UserGuide.md)
+
+> L'interfaccia e i documenti inglesi sono il riferimento: le traduzioni sono state scritte da Claude e non sono state verificate da persone madrelingua.
+
+Come installare MCPSoftMaker, poi creare, avviare, condividere e usare i tuoi programmi, passo per passo. Per la descrizione di ogni pagina, opzione e formato, leggi la [guida di riferimento](Guide.md).
+
+![La pagina DESIGN di un progetto](design.png)
+
+*Uno spazio di lavoro: i progetti, l'albero del disegno, la tavolozza, la schermata disegnata e le proprietà.*
+
+## 1. Che cosa puoi fare
+
+MCPSoftMaker crea programmi senza che tu ne scriva il codice. Disegni le schermate, i collegamenti e le funzioni con uno schermo visivo. Claude Code scrive poi il codice sorgente in un vero progetto sul tuo disco, che puoi avviare, provare, modificare e pubblicare.
+
+| Vuoi | Leggi |
+| --- | --- |
+| Installare il programma | Capitolo 2 |
+| Vedere un programma funzionare in cinque minuti | Capitolo 3 |
+| Creare il tuo programma | Capitoli da 4 a 7 |
+| Conservare, copiare o condividere un progetto | Capitolo 8 |
+| Usare ogni giorno i tuoi programmi finiti | Capitolo 9 |
+| Lavorare da una conversazione con Claude | Capitolo 10 |
+| Risolvere un problema | Capitolo 12 |
+
+## 2. Installare
+
+### 2.1 Che cosa serve
+
+| Strumento | Serve per | Verifica in un terminale |
+| --- | --- | --- |
+| Windows 10 o 11 | Il programma di installazione. MCPSoftMaker è costruito con Avalonia, ma è stato provato solo su Windows |  |
+| .NET 11 SDK, https://dotnet.microsoft.com | MCPSoftMaker e i progetti C# | `dotnet --version` |
+| Git, https://git-scm.com | La cronologia di ogni progetto | `git --version` |
+| Claude Code, o la sua estensione per Visual Studio Code, con l'accesso effettuato | Scrivere i programmi. Gli esempi funzionanti non ne hanno bisogno | `claude --version` |
+
+Ogni linguaggio ha bisogno dei propri strumenti. Installa solo quelli che usi:
+
+| Linguaggio | Installa |
+| --- | --- |
+| C# | Nient'altro. Per .NET MAUI su un computer, esegui una volta come amministratore: `dotnet workload install maui-windows` |
+| Python | Python 3 da https://www.python.org |
+| TypeScript o JavaScript | Node.js da https://nodejs.org |
+| Java | Un JDK Java e Maven, https://maven.apache.org |
+| Android application | Android Studio, che porta Java e l'Android SDK |
+| Local language models | Ollama, https://ollama.com |
+
+Di' a Git chi sei, una volta per ogni computer:
+
+```
+git config --global user.name "Your name"
+git config --global user.email "you@example.com"
+```
+
+### 2.2 Scaricare il programma
+
+```
+git clone https://github.com/ossvaultdev/GBNEWS.git
+cd GBNEWS
+```
+
+### 2.3 Installarlo con un'icona
+
+```
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+
+1. Lo script compila MCPSoftMaker e lo copia in `%LOCALAPPDATA%\Programs\MCPSoftMaker`, con i suoi esempi. Non servono diritti di amministratore.
+2. L'icona **MCPSoftMaker** appare sul desktop. Fai doppio clic su di essa.
+
+Per provarlo senza installarlo: `dotnet run --project MCPSoftMaker\src\MCPSoftMaker`
+
+### 2.4 Scegliere la tua lingua
+
+Apri l'elenco in alto a destra della finestra: inglese, francese, tedesco, italiano, spagnolo, portoghese, cinese, giapponese, arabo o russo. Tutta l'interfaccia cambia subito, e la tua scelta è conservata per la prossima volta.
+
+Ciò che scrivi, gli esempi e i disegni restano come sono. I documenti danno le parole dell'interfaccia in inglese, come nelle loro immagini; l'appendice E di ogni [guida di riferimento](Guide.md) tradotta le dà nella sua lingua.
+
+### 2.5 Collegarlo a Claude Code
+
+È facoltativo: permette di creare e modificare disegni da una conversazione (capitolo 10).
+
+```
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1 -ClaudeCode
+```
+
+Riavvia Claude Code, poi chiedi: "open MCPSoftMaker".
+
+### 2.6 Aggiornare
+
+Chiudi MCPSoftMaker e le sessioni di Claude Code che lo usano, poi:
+
+```
+git pull
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+
+I tuoi progetti sono conservati. Il database di una versione precedente si aggiorna da solo al primo avvio.
+
+### 2.7 Rimuovere
+
+1. Se avevi collegato Claude Code, esegui `claude mcp remove --scope user softmaker`.
+2. Elimina l'icona del desktop e la cartella `%LOCALAPPDATA%\Programs\MCPSoftMaker`.
+3. Per eliminare anche l'elenco dei tuoi progetti, i loro disegni e i programmi finalizzati, elimina `%LOCALAPPDATA%\MCPSoftMaker`. Le cartelle dei tuoi progetti sono altrove e restano.
+
+## 3. Primi passi: avviare un esempio in cinque minuti
+
+![La pagina EXAMPLES](../images/examples.png)
+
+*Gli esempi, con che cosa fare di ognuno e che cosa contiene.*
+
+1. Fai clic su **EXAMPLES** a sinistra.
+2. Scegli **Working programs** nel primo elenco, poi **ContactsApi**. La parte destra spiega l'esempio.
+3. Conserva il nome o inserisci il tuo, scegli la **cartella locale** e fai clic su **IMPORT THIS EXAMPLE**. Il progetto riceve la propria cartella al suo interno.
+4. Si apre lo spazio di lavoro del progetto. Fai clic su **RUN** nella barra nera, poi sul pulsante **RUN**.
+5. La prima compilazione richiede un po' più di tempo. Quando il server è pronto, appare **OPEN IN BROWSER**: fai clic.
+6. Fai clic su **STOP** quando hai finito.
+
+Ci sono 47 esempi:
+
+- **WORKING PROGRAM** (14): il codice e i suoi test sono inclusi. Non serve un account Claude.
+- **DESIGN** (33): le schermate, i collegamenti, le funzioni e i dati sono disegnati, e il progetto si avvia con una prima schermata vuota. Modifica il disegno come vuoi, poi fai scrivere il programma a Claude Code (capitolo 6).
+
+![Due esempi nel browser](../images/example-sites.png)
+
+*Due esempi funzionanti: PollSite (C#, Blazor) e QuizSite (Python, FastAPI).*
+
+Buoni esempi per cominciare:
+
+| Esempio | Impari |
+| --- | --- |
+| Calculator, TaskList, TextEditor | Come è organizzato un piccolo programma desktop |
+| NotesSite, Guestbook | Un sito web che conserva dati |
+| ContactsApi, WeatherStationApi | Un'API web e i suoi test |
+| InventoryAdmin | Un sito con una pagina di amministrazione. Crea prima il tuo account: vedi la sua guida |
+| PointOfSale | Un disegno completo, con una condizione che ha due percorsi |
+| DocumentAssistant, ResearchTeam | Un agente IA in un programma |
+
+L'[elenco degli esempi](../../Examples/README.md) li descrive tutti (in inglese).
+
+## 4. Creare il tuo progetto
+
+![La pagina NEW PROJECT](../images/new-project.png)
+
+*NEW PROJECT: il nome, il luogo, la tecnologia e le opzioni.*
+
+1. Fai clic su **NEW PROJECT**.
+2. Inserisci un **nome**: da 2 a 50 lettere, cifre, "-" o "_", che comincia con una lettera.
+3. Scrivi una **descrizione** in una o due frasi. Claude Code la legge: di' chi usa il programma e per che cosa.
+4. Scegli la **cartella locale**. MCPSoftMaker rifiuta una cartella di progetto che contiene già qualcosa, quindi nulla di tuo è sovrascritto.
+5. Un **repository GitHub** è facoltativo. Deve già esistere, preferibilmente vuoto.
+6. Scegli il **linguaggio**, il **tipo di progetto** e il **framework**.
+7. Seleziona le opzioni che ti servono e fai clic su **CREATE PROJECT**.
+
+Il progetto è un piccolo programma che si avvia già. Puoi verificarlo subito: fai clic su **RUN**.
+
+### Quale tipo e quale framework?
+
+| Vuoi | Scegli |
+| --- | --- |
+| Un programma per Windows, Linux e Mac | GUI application, C#, Avalonia |
+| Un programma Windows | GUI application, C#, WPF or Windows Forms |
+| Un programma semplice in Python | GUI application, Python, Tkinter |
+| Un sito web con poco JavaScript | Web server, C# Razor Pages, or Python Django |
+| Pagine che cambiano senza essere ricaricate | Web server, Blazor or React |
+| Un servizio per altri programmi | Web API, ASP.NET Core Minimal API or FastAPI |
+| Un'applicazione per qualsiasi telefono, senza store | Mobile application, C#, Blazor WebAssembly |
+| Un'applicazione per Android e iPhone | Mobile application, Avalonia, .NET MAUI or Expo |
+
+### Opzioni
+
+| Opzione | Selezionala quando |
+| --- | --- |
+| Automated tests<br>Test automatici | Sempre, se puoi: RUN e FINALIZE li usano per controllare il programma |
+| Build on GitHub at each push<br>Compilazione su GitHub a ogni invio | Il progetto è su GitHub |
+| Dockerfile | Pubblicherai un server web in un container |
+| REST API server in C#<br>Server API REST in C# | Un altro programma o un telefono deve usare i tuoi modelli, agenti o funzioni finanziarie |
+| Financial functions and screens<br>Funzioni e schermate finanziarie | Ti servono prezzi, previsioni o notizie finanziarie |
+| Ready-made screens<br>Schermate pronte | Un settore ti conviene: scienza, amministrazione, finanza, video e audio, giochi |
+| AI agents, Claude Code tools<br>Agenti IA, strumenti di Claude Code | Sai già quali vuoi. Entrambi possono essere aggiunti dopo |
+
+## 5. Disegnare il programma
+
+Tutto è salvato mentre lavori: non c'è un pulsante per salvare.
+
+### 5.1 Schermate e plug: DESIGN
+
+1. Scegli una schermata nell'albero **PROJECT**.
+2. Trascina un plug, come un pulsante o una tabella, dalla **PALETTE** alla schermata. Anche un doppio clic lo aggiunge. L'elenco sopra la tavolozza sceglie un settore.
+3. Spostalo con il mouse o con i tasti freccia. Tira il quadrato nell'angolo in basso a destra per cambiarne le dimensioni. **Delete** (Canc) lo rimuove.
+4. A destra, dagli un **nome** chiaro (`SaveButton`, non `Button7`) e scrivi **che cosa fa** in una frase. È questa frase che Claude Code segue.
+5. **ADD READY-MADE SCREENS** disegna le schermate di un intero settore, che poi modifichi.
+
+### 5.2 Da una schermata a un'altra: LINKS
+
+![La pagina LINKS](../images/links.png)
+
+*LINKS: la prima schermata ne apre altre tre.*
+
+1. Trascina un tipo di schermata dalla tavolozza per aggiungere una schermata.
+2. Tira il punto arancione di una schermata su un'altra: si crea un collegamento.
+3. Fai clic sul collegamento per dargli un nome e per scegliere il pulsante che lo apre.
+
+### 5.3 Che cosa succede: FUNCTIONS
+
+![La pagina FUNCTIONS](../images/functions.png)
+
+*FUNCTIONS: un evento, poi i passi. La condizione ha due percorsi, "yes" e "no".*
+
+1. Fai clic su **NEW FUNCTION** e dalle un nome, per esempio `SaveCustomer`.
+2. Trascina i passi dalla tavolozza e collegali, dal punto arancione al passo successivo.
+3. Per ogni passo, scegli a destra l'oggetto che usa e scrivi il dettaglio.
+4. Dopo una **Condition**, chiama i collegamenti `yes` e `no`.
+5. Quando nessun passo è adatto, usa **Instruction** e descrivilo con parole tue.
+
+### 5.4 I dati: DATA
+
+![La pagina DATA](../images/data.png)
+
+*DATA: un database SQLite e le sue tabelle.*
+
+Trascina un tipo di archiviazione nell'area, poi descrivi una tabella su ogni riga:
+
+```
+Customers: Id integer, Name text, Email text, Active boolean
+Orders: Id integer, CustomerId integer, Total real, Day date
+```
+
+I tipi sono integer (intero), real (decimale), text (testo), boolean (sì o no) e date (data). **CREATE THE FILE** scrive il database SQLite, o il file JSON, CSV o XML. Non sostituisce mai un file esistente.
+
+Non scrivere mai una password qui, né in una richiesta: questi testi non sono cifrati, e il disegno va su GitHub con il progetto.
+
+### 5.5 Un modello o un agente
+
+- **MODELS** ti guida in cinque passi: addestra un piccolo modello sui tuoi testi, o usa un modello Ollama.
+- **AGENTS** aggiunge un agente IA. Scegli **Assistant** o **Researcher** in **Start from**, cambia le sue istruzioni e i suoi limiti, poi aggiungilo.
+
+Un agente Claude è fatturato a ogni uso, con una chiave nella variabile `ANTHROPIC_API_KEY`. Un agente Ollama funziona sul tuo computer senza alcun costo.
+
+## 6. Far scrivere il programma a Claude Code
+
+![La pagina CLAUDE CODE](../images/claude-code.png)
+
+*CLAUDE CODE: la tua richiesta, poi la risposta.*
+
+1. Apri **CLAUDE CODE**.
+2. Fai clic su **WHOLE DESIGN** per chiedere tutto il programma, o scrivi una richiesta più piccola, come: "Write the function Checkout and its tests".
+3. Fai clic su **GENERATE**. Claude Code legge il disegno, scrive i file, compila e prova.
+4. Leggi la sua risposta: dice che cosa funziona e che cosa resta da fare.
+5. Apri **RUN** e prova il programma (capitolo 7).
+
+Consigli:
+
+- Chiedi una funzione alla volta. Il risultato è più facile da controllare, e costa meno.
+- Di' che cosa ti aspetti: "Un nome vuoto deve essere rifiutato con un messaggio".
+- **STOP** termina il lavoro. I file già scritti sono conservati.
+- Leggi il codice prima di pubblicarlo.
+
+Claude Code può modificare i file del progetto ed eseguire i suoi comandi di compilazione, di test e di pacchetti. Ogni altro comando è rifiutato. Usa il tuo account Claude e i suoi limiti.
+
+## 7. Avviare, provare e finalizzare
+
+![La pagina RUN](../images/run.png)
+
+*RUN: i test di un'API web sono riusciti.*
+
+Puoi aprire **RUN** in qualsiasi momento, dal primo minuto del progetto.
+
+| Pulsante | Che cosa fa |
+| --- | --- |
+| RUN | Compila e avvia il programma. La prima volta installa anche i pacchetti di un progetto Python o Node.js, dentro la sua cartella |
+| TEST | Esegue i test automatici |
+| STOP | Termina il programma. Chiudere la sua finestra fa lo stesso |
+| OPEN IN BROWSER | Appare quando un programma web è pronto |
+| ASK CLAUDE TO FIX | Appare dopo un errore. Prepara una richiesta con la fine dell'output: leggila, poi fai clic su GENERATE |
+
+Se il progetto ha un server API REST, l'elenco a sinistra di **RUN** sceglie che cosa avviare.
+
+Mentre un programma è in esecuzione, il suo spazio di lavoro resta aperto: fermalo prima di aprire un'altra pagina.
+
+### Finalizza
+
+Quando il programma è pronto:
+
+1. Inserisci una **versione**, come `1.0`, e le sue novità.
+2. Fai clic su **FINALIZE**. Prima si eseguono i test: se uno fallisce, nulla è finalizzato.
+3. Il programma appare in **APPLICATIONS** (capitolo 9).
+
+Un'applicazione per telefono non può essere finalizzata, perché funziona su un telefono. La PWA e la versione per computer di un'applicazione mobile Avalonia possono esserlo.
+
+## 8. Gestire i tuoi progetti
+
+![La pagina PROJECTS](../images/projects.png)
+
+*PROJECTS: ogni progetto del database, con il suo stato.*
+
+Fai clic su **PROJECTS**, poi scegli un progetto. La casella di ricerca trova un nome, un gruppo, un framework o uno stato.
+
+| Pulsante | Che cosa fa | Che cosa non fa |
+| --- | --- | --- |
+| OPEN | Apre lo spazio di lavoro. Anche un doppio clic lo fa |  |
+| DUPLICATE | Copia il disegno e i file in una nuova cartella, accanto all'originale | La copia non ha un repository GitHub |
+| RENAME | Cambia il nome in MCPSoftMaker | La cartella e i nomi nel codice restano gli stessi |
+| EXPORT | Scrive un solo file `.softmaker` con il disegno e il codice sorgente | I segreti e i file che Git ignora sono esclusi |
+| EXPORT DESIGN ONLY | Scrive un piccolo file senza il codice sorgente |  |
+| REMOVE | Elimina il progetto dal database, con il suo programma finalizzato | I file del progetto e GitHub non sono toccati |
+
+| Stato | Significato |
+| --- | --- |
+| IN PROGRESS | Ci stai lavorando |
+| LOCKED | Il suo disegno non può essere cambiato. UNLOCK è nel suo spazio di lavoro |
+| FINALIZED 1.0 | Questa versione è in APPLICATIONS |
+| FOLDER MISSING | La sua cartella è stata spostata o eliminata. Puoi ancora esportarne il disegno, o rimuoverlo |
+
+### Dare un progetto a qualcuno
+
+1. Scegli il progetto e fai clic su **EXPORT**. La barra in basso elenca i file esclusi perché possono contenere segreti.
+2. Invia il file `.softmaker`.
+3. L'altra persona fa clic su **PROJECTS**, **IMPORT A PROJECT**, sceglie il file, poi un nome.
+
+Un progetto contiene codice che funziona sul tuo computer. Importa ed esegui solo i progetti di persone di cui ti fidi, e leggi **CLAUDE TOOLS** quando la barra in basso ti dice che il progetto contiene hook o server MCP.
+
+### Fare un backup
+
+Usa **EXPORT** su un progetto prima di una grande modifica o prima di rimuoverlo. Per salvare tutto, copia anche `%LOCALAPPDATA%\MCPSoftMaker` mentre MCPSoftMaker è chiuso.
+
+## 9. Usare le tue applicazioni
+
+![La pagina APPLICATIONS](../images/applications.png)
+
+*APPLICATIONS: un'API web è in esecuzione.*
+
+Fai clic su **APPLICATIONS**. L'elenco mostra ogni programma finalizzato, la sua versione, le sue note e l'ultimo avvio.
+
+| Pulsante | Che cosa fa |
+| --- | --- |
+| LAUNCH | Avvia il programma. Un programma con una finestra si apre da solo e resta aperto quando MCPSoftMaker si chiude |
+| STOP | Lo chiude |
+| OPEN IN BROWSER | Apre la pagina di un programma web |
+| OPEN WORKSPACE | Va al suo disegno |
+| NEW VERSION | Apre RUN, dove FINALIZE sostituisce questa versione |
+| REMOVE | Lo toglie dall'elenco. Il progetto è conservato |
+
+- Un programma web si ferma quando chiudi MCPSoftMaker.
+- Due programmi web C# possono funzionare insieme: il secondo riceve da solo un'altra porta.
+- I file che un programma C# ha scritto nella propria cartella sono conservati quando finalizzi una nuova versione. **REMOVE** li elimina.
+- Un programma Python, Node.js o Java si avvia dalla cartella del suo progetto: non spostare questa cartella.
+
+## 10. Lavorare da una conversazione con Claude
+
+Quando MCPSoftMaker è collegato a Claude Code (capitolo 2.5), chiedi con parole tue. La finestra aperta mostra ogni modifica entro due secondi.
+
+| Tu dici | Che cosa succede |
+| --- | --- |
+| "Apri MCPSoftMaker" | La finestra si apre |
+| "Quali esempi di MCPSoftMaker riguardano la finanza?" | Claude legge l'elenco |
+| "Importa l'esempio BankApi in C:\Projects come MyBank" | Il progetto è creato |
+| "Crea un progetto WPF chiamato Shop con uno spazio di lavoro per le vendite" | Il progetto e le sue schermate sono creati |
+| "Aggiungi un database SQLite con clienti e ordini" | I dati appaiono in DATA |
+| "Duplica Shop come ShopTest", "Esporta Shop in D:\Backup\shop.softmaker" | Il progetto è copiato o esportato |
+| "/softmaker work", nel repository GBNEWS | Claude esegue le richieste che hai lasciato con LEAVE FOR CLAUDE CODE |
+
+## 11. Inviare il tuo progetto a GitHub
+
+1. Crea un repository vuoto su GitHub.
+2. Inserisci il suo indirizzo in **NEW PROJECT**.
+3. Fai clic su **SYNCHRONIZE**: le tue modifiche sono registrate, quelle di GitHub sono ricevute, poi le tue sono inviate. Senza repository, si registra solo una versione locale.
+
+Se le stesse righe sono cambiate da entrambe le parti, lo scambio è annullato e nulla va perso. Risolvi il conflitto nel tuo editor, poi sincronizza di nuovo.
+
+## 12. Risolvere un problema
+
+| Messaggio o situazione | Soluzione |
+| --- | --- |
+| The program could not be built, during the installation<br>Il programma non ha potuto essere compilato, durante l'installazione | Verifica `dotnet --version`: deve cominciare con 11 |
+| Close MCPSoftMaker... before installing<br>Chiudi MCPSoftMaker... prima di installare | Chiudi la finestra e le sessioni di Claude Code che lo usano |
+| Claude Code was not found<br>Claude Code non è stato trovato | Installa Claude Code o la sua estensione per Visual Studio Code, poi effettua l'accesso |
+| Python, npm or Maven was not found<br>Python, npm o Maven non è stato trovato | Installa lo strumento del linguaggio (capitolo 2.1), poi riavvia MCPSoftMaker |
+| No example was found<br>Nessun esempio è stato trovato | Installa di nuovo: gli esempi sono copiati accanto al programma |
+| The project folder is not empty<br>La cartella del progetto non è vuota | Scegli un altro nome o un'altra cartella |
+| A project is already named...<br>Un progetto si chiama già... | Scegli un altro nome, o rinomina il primo in PROJECTS |
+| The workspace is locked<br>Lo spazio di lavoro è bloccato | Fai clic su UNLOCK nella sua intestazione |
+| RUN: a port or an address is already in use<br>RUN: una porta o un indirizzo è già in uso | Un altro programma lo usa. Fermalo, in APPLICATIONS o nella sua finestra |
+| RUN: the build fails<br>RUN: la compilazione fallisce | Fai clic su ASK CLAUDE TO FIX, o apri l'editor |
+| A test fails, the application was not finalized<br>Un test fallisce, l'applicazione non è stata finalizzata | Correggi il programma, poi finalizza di nuovo |
+| The previous version is still running<br>La versione precedente è ancora in esecuzione | Chiudi il programma, poi finalizza di nuovo |
+| The package is damaged, or was not exported by MCPSoftMaker<br>Il pacchetto è danneggiato, o non è stato esportato da MCPSoftMaker | Esporta di nuovo il progetto: il file può essere stato troncato durante il trasferimento |
+| This package was made by a newer version<br>Questo pacchetto è stato creato da una versione più recente | Aggiorna MCPSoftMaker (capitolo 2.6) |
+| Git asks for a name and an e-mail<br>Git chiede un nome e un'e-mail | Vedi il capitolo 2.1 |
+| An Ollama model does not answer<br>Un modello Ollama non risponde | Avvia Ollama e scarica il modello, per esempio `ollama pull llama3.2` |
+| A Claude agent does not start<br>Un agente Claude non si avvia | Imposta `ANTHROPIC_API_KEY`, poi avvia di nuovo il programma |
+| The build runs out of memory<br>La compilazione esaurisce la memoria | Chiudi altri programmi |
+
+## 13. Buone abitudini
+
+- Prova il programma in **RUN** dopo ogni richiesta a Claude Code.
+- Usa **DUPLICATE** su un progetto prima di tentare una grande modifica.
+- Tieni i segreti in variabili d'ambiente, mai in un disegno, in una richiesta o nel codice.
+- Aggiungi un accesso con password e HTTPS prima di pubblicare un programma web per altre persone.
+- Una previsione non è un consiglio finanziario, e un'IA può sbagliare: controlla i risultati che contano.

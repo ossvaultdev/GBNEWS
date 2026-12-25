@@ -1,0 +1,869 @@
+# MCPSoftMaker：参考指南
+
+[English](../Guide.md) | [Français](../fr/Guide.md) | [Deutsch](../de/Guide.md) | [Italiano](../it/Guide.md) | [Español](../es/Guide.md) | [Português](../pt/Guide.md) | **中文** | [日本語](../ja/Guide.md) | [العربية](../ar/Guide.md) | [Русский](../ru/Guide.md)
+
+> 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
+
+对 MCPSoftMaker 的说明：每个页面和选项、内部工作方式、文件、格式和限制。如需安装并逐步学习使用，请阅读[用户指南](UserGuide.md)。
+
+![工作区](design.png)
+
+*工作区：左侧是项目和页面，然后是树形图、工具板、绘图区和属性。*
+
+## 1. 概述
+
+MCPSoftMaker 是二合一的程序：
+
+- 一个**桌面应用**，您在其中用可视化屏幕绘制程序；
+- 一个供 Claude Code 使用的 **MCP 服务器**，用 `--mcp` 启动，Claude 通过它读取和修改相同的设计。
+
+两者使用同一个 SQLite 数据库。窗口会检查更改，并在两秒内显示 Claude 所做的工作。
+
+### 从绘图到程序
+
+1. **创建**或**导入**：MCPSoftMaker 在磁盘上写出真实的项目，包含一个可以启动的小程序和一个 Git 仓库。
+2. **绘制**：屏幕、链接、函数和数据保存在数据库中。
+3. **描述**：设计还会以文本形式写入项目内的 `.softmaker/DESIGN.md`。
+4. **生成**：Claude Code 读取该文件并编写源代码。
+5. **运行和测试**：随时可以从 RUN 页面启动程序。
+6. **定稿**：程序经过测试和构建，并添加到 APPLICATIONS。
+7. **导出**：项目变成一个文件，可以保存或分享。
+
+项目绝不依赖 MCPSoftMaker：它是一个普通项目，有自己的 README 和命令。
+
+### 页面
+
+| 位置 | 页面 | 用途 |
+| --- | --- | --- |
+| 左侧 | NEW PROJECT | 创建项目 |
+| 左侧 | PROJECTS | 打开、复制、重命名、导出、导入和移除项目 |
+| 左侧 | EXAMPLES | 导入现成的项目 |
+| 左侧 | APPLICATIONS | 启动和管理已定稿的程序 |
+| 工作区 | DESIGN | 在屏幕上放置插件 |
+| 工作区 | LINKS | 链接屏幕、页面或资源 |
+| 工作区 | FUNCTIONS | 逐步描述会发生什么 |
+| 工作区 | DATA | 描述数据库和文件 |
+| 工作区 | MODELS | 创建小型语言模型或使用大型模型 |
+| 工作区 | AGENTS | 向程序添加 AI 代理 |
+| 工作区 | CLAUDE TOOLS | 为此项目向 Claude Code 提供工具 |
+| 工作区 | CLAUDE CODE | 让 Claude Code 编写程序 |
+| 工作区 | RUN | 启动、测试和定稿程序 |
+
+正在工作的页面会保持原位：MCPSoftMaker 会要求您停止工作或等待，然后才打开其他页面。
+
+## 2. 工作区
+
+| 区域 | 用途 |
+| --- | --- |
+| 左侧列表 | 按组筛选的项目 |
+| 黑色栏 | 选项卡，然后是 OPEN EDITOR、FOLDER 和 SYNCHRONIZE |
+| 标题栏 | 编号、组、名称、框架和文件夹、PLUG LIST（屏幕的插件）和 LOCK |
+| 语言列表 | 界面语言，位于右上角 |
+| PROJECT | 整个项目的树形图。单击会在相应的选项卡中打开对象 |
+| PALETTE | 可以拖到绘图区的内容。顶部的列表用于选择领域 |
+| PROPERTIES | 所选对象的设置。离开字段或按 Enter 键时会保存值 |
+| 底部栏 | 上次操作的结果，或被拒绝的原因 |
+
+选择树顶部的项目名称，可以更改其组和说明、显示网格、在每次删除前要求确认，或在每次生成后同步。
+
+**LOCK** 拒绝对设计的任何更改，包括来自 Claude 的更改。
+
+### 界面语言
+
+界面默认为英文。右上角的列表可立即将其切换为法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语或俄语。选择会保留到下次使用。
+
+译文占用其英文文本的位置，较长时字号略小：每个页面在所有语言中布局相同。
+
+您编写的内容、示例的内容、数据库中的设计、MCP 服务器的回答以及程序的输出不会被翻译。
+
+## 3. NEW PROJECT
+
+![NEW PROJECT](../images/new-project.png)
+
+*NEW PROJECT.*
+
+| 字段 | 规则 |
+| --- | --- |
+| Name<br>名称 | 2 至 50 个字母、数字、"-" 或 "_"，以字母开头。某些名称（如 System）是保留的。它将成为文件夹和代码的名称 |
+| Description<br>说明 | 自由文本，由 Claude Code 读取 |
+| Workspace group<br>工作区组 | 对左侧列表进行排序 |
+| Author, Project license<br>作者、项目许可证 | MIT、Proprietary（专有）或 None（无）。前两种会生成 LICENSE 文件 |
+| Local folder<br>本地文件夹 | 项目会在其中获得自己的文件夹。已有内容的文件夹会被拒绝 |
+| GitHub repository<br>GitHub 仓库 | 可选。它必须存在。如果其中已有程序，其文件会保留 |
+| Screen system<br>屏幕系统 | 桌面应用可用独立窗口、MDI 或工作区；手机可用层叠屏幕或底部选项卡 |
+| Main data storage<br>主要数据存储 | SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV 或 XML |
+| Optional components<br>可选组件 | Claude Code 编写程序时添加的库。“Free only”会隐藏付费组件 |
+| Editor<br>编辑器 | 在电脑上找到的 Visual Studio Code、Cursor、Visual Studio 或 Rider。前两者会安装该语言的扩展 |
+
+### 会写出什么
+
+| 文件 | 内容 |
+| --- | --- |
+| `src/<Name>` | 源代码（Python 中为 `app`，TypeScript 和 Java 中为 `src`） |
+| `tests` | 自动化测试（如已选择） |
+| `README.md` | 启动和测试程序的命令 |
+| `.gitignore`, `.gitattributes`, `.editorconfig` | Git 和编辑器的设置 |
+| `.github/workflows` | 在 GitHub 上的构建（如已选择） |
+| `Dockerfile` | 用于服务器（如已选择） |
+| `.softmaker/DESIGN.md` | 文本形式的设计 |
+
+第一个版本会立即记录到 Git 中。
+
+### 添加到项目中的 C# 部分
+
+| 项目 | 内容 |
+| --- | --- |
+| `<Name>.Models` | 训练好的模型和 Ollama 客户端，不需要任何软件包 |
+| `<Name>.Finance` | 价格、指标、预测、新闻、经济数据序列、股息和拆股 |
+| `<Name>.Agents`, `<Name>.AgentApp` | AI 代理，以及在终端中运行它们的程序 |
+| `<Name>.Api` | 供其他三者使用的 REST 服务器 |
+
+C# 程序直接使用它们。Python、TypeScript 或 Java 程序通过 REST 服务器使用它们。
+
+## 4. DESIGN
+
+![移动屏幕](../images/mobile.png)
+
+*DESIGN：移动应用，带有手机插件。*
+
+**插件**是屏幕的控件，或 Web API 的请求。
+
+| 操作 | 方法 |
+| --- | --- |
+| 添加 | 从工具板拖出、双击，或在其上按 Enter 键 |
+| 移动 | 鼠标或方向键。位置会对齐网格 |
+| 调整大小 | 拖动右下角的方块 |
+| 删除 | Delete 键，或 DELETE |
+| 链接两个插件 | 把第一个插件的橙色圆点拖到第二个上。会创建包含两者的函数 |
+| 添加整个领域 | ADD READY-MADE SCREENS：屏幕及其链接和函数 |
+
+| 项目类型 | 屏幕种类 |
+| --- | --- |
+| GUI application | Window, MDI container, MDI child, Workspace, Dialog |
+| Web server | Page, Layout, Partial |
+| Web API | Resource |
+| Mobile application | Screen, Tab, Modal |
+
+插件的名称（**name**）会成为代码中的名称：字母、数字和 "_"，以字母开头，在每个屏幕上只能出现一次。**Text** 是用户看到的内容：对于表格，是用 "|" 分隔的列；对于请求，是其路由。**What it does** 是给 Claude Code 的指令。
+
+各领域的插件名称见附录 B。
+
+## 5. LINKS
+
+![LINKS](../images/links.png)
+
+*LINKS：屏幕地图。*
+
+每个方框是一个屏幕，带有其插件数量。链接表示“打开”。它有一个标签，并在 **Opened by** 中列出执行此操作的插件。按单击次数分列的地图易于阅读。
+
+## 6. FUNCTIONS
+
+![FUNCTIONS](../images/functions.png)
+
+*FUNCTIONS：Checkout 的步骤。*
+
+函数从 **Event** 开始，沿着链接继续。每个步骤都有种类（**kind**）、项目中的对象（**object**）和详细内容（**detail**）。工具板的 **Objects of the project** 领域包含您的屏幕、插件、数据、模型和代理。
+
+**Condition** 有两个链接，名为“yes”和“no”。循环（**Loop**）会重复后面的步骤。**Instruction** 接受任何句子。**WRITE WITH CLAUDE** 为当前显示的函数准备请求。所有步骤见附录 C。
+
+## 7. DATA
+
+![DATA](../images/data.png)
+
+*DATA.*
+
+| 种类 | 位置 | CREATE THE FILE |
+| --- | --- | --- |
+| SQLite | 项目文件 | 创建数据库及其表 |
+| JSON, CSV, XML | 项目文件 | 创建带有字段的空文件 |
+| PostgreSQL, SQL Server, MySQL | 服务器 | 否：连接由 Claude Code 编写 |
+
+一个表占一行：`Name: Field type, Field type`。类型有 integer、real、text、boolean 和 date。
+
+## 8. MODELS
+
+![MODELS](../images/models.png)
+
+*MODELS：向导的五个步骤。*
+
+| 场景 | 结果 | 需要 |
+| --- | --- | --- |
+| Text generation<br>文本生成 | 按您文本的风格写作的小模型 | 文本文件 |
+| Text classification<br>文本分类 | 把文本分到各类别的模型 | 包含文本和标签的 CSV 文件 |
+| Ollama model<br>Ollama 模型 | 大型模型的客户端，该模型还可以读取图片 | Ollama，位于程序运行的地方 |
+
+| 生成器的大小 | 参数数量 | 时间 |
+| --- | --- | --- |
+| Small（小） | 约 100,000 | 可快速试用 |
+| Medium（中） | 约 360,000 | 10 分钟或更长 |
+| Large（大） | 约 1.3 百万 | 一小时或更长 |
+
+训练在您的电脑上进行。它会显示在预留文本上的误差，STOP 会保留最佳结果。模型会成为一个不需要任何软件包的 C# 类。
+
+小模型只会模仿：它不了解事实，也不回答问题。MCPSoftMaker 不创建多模态模型：它使用 Ollama 的模型。
+
+## 9. AGENTS
+
+![AGENTS](../images/agents.png)
+
+*AGENTS：递归代理及其限制。*
+
+代理接收任务、选择工具，并在多个轮次中工作。**递归**代理还会把部分工作交给其他代理。MCPSoftMaker 会编写其 C# 代码，如果您需要，还会编写其屏幕。
+
+| 参数 | 用途 | 参数数量 |
+| --- | --- | --- |
+| Model runs with, Model, Effort<br>模型服务、模型、投入程度 | Claude（按每次使用计费），或您电脑上的 Ollama |  |
+| Instructions<br>指令 | 做什么，以及怎么做 | 文本 |
+| Read, Write files<br>读取、写入文件 | 访问一个工作文件夹。写入的每个文件都由人批准 |  |
+| Its own tools<br>自己的工具 | 每行一个：`name(parameter:type): description`。冒号前的 "!" 表示需要批准。其代码由 Claude Code 编写 | string, int, number, bool |
+| Levels<br>层级 | 递归深度 | 1 至 5 |
+| Agents in all<br>代理总数 | 用于递归代理 | 2 至 100 |
+| Turns<br>轮次 | 针对每个代理 | 1 至 200 |
+| Tokens for the whole task<br>整个任务的令牌数 | 限制费用 | 1,000 至 100,000,000 |
+| Tokens for one answer<br>一次回答的令牌数 |  | 256 至 32,000 |
+| Minutes<br>分钟 |  | 1 至 240 |
+| Questions at the same time<br>同时提出的问题数 |  | 1 至 16 |
+
+代理在达到第一个限制时停止。它可以在终端中、从 C# 中或通过 REST 服务器运行；在 REST 服务器中，需要批准的工具会被拒绝，因为没有人可以回答。
+
+Claude 代理需要 `ANTHROPIC_API_KEY`。不使用 Claude Code 订阅。
+
+## 10. CLAUDE TOOLS
+
+![CLAUDE TOOLS](../images/claude-tools.png)
+
+*CLAUDE TOOLS.*
+
+这些工具在 Claude Code 编写程序时提供帮助。上一章的代理则在程序内部工作。
+
+| 工具 | 用途 | 文件 |
+| --- | --- | --- |
+| 技能（Skill） | Claude 在有用时或用 /name 调用时遵循的方法 | `.claude/skills` |
+| 子代理（Sub-agent） | 独立的助手，有自己的指令和工具 | `.claude/agents` |
+| 钩子（Hook） | 在选定时刻自动运行的命令 | `.claude/settings.json` |
+| MCP 服务器 | 供 Claude 使用的新工具：新的 C# 服务器、一个程序或远程服务器 | `.mcp.json` |
+
+钩子运行时不会询问：只添加您理解的命令。把机密信息写成 `${NAME}`，以便从环境变量中读取。
+
+## 11. CLAUDE CODE
+
+![CLAUDE CODE](../images/claude-code.png)
+
+*CLAUDE CODE.*
+
+| 按钮 | 作用 |
+| --- | --- |
+| GENERATE | 在项目文件夹中运行 Claude Code，附带设计和您的请求 |
+| STOP | 结束它。已写好的文件会保留 |
+| WHOLE DESIGN | 为整个程序准备请求 |
+| LEAVE FOR CLAUDE CODE | 为会话保留请求，会话用 `/softmaker work` 领取 |
+| 以前的请求 | 历史记录，附每次结果 |
+
+对话会从一个请求延续到下一个。Claude Code 可以编辑文件，并且只能运行以下命令：
+
+| 语言 | 命令 |
+| --- | --- |
+| C# | `dotnet build`, `test`, `restore`, `add` |
+| Python | `python -m pytest`、`pip install`、`py_compile`；对于 Django，还有 `makemigrations`、`migrate` 和 `check` |
+| TypeScript, JavaScript | `npm install`, `npm run build`, `npm test` |
+| Java | `mvn test`, `compile`, `package` |
+
+MCPSoftMaker 会在 PATH、其常用文件夹，或 Visual Studio Code 或 Cursor 的扩展中查找 Claude Code。设置 `MCPSOFTMAKER_CLAUDE` 可使用其他版本。
+
+## 12. RUN
+
+![RUN](../images/run.png)
+
+*RUN：测试的输出和 FINALIZE。*
+
+### 单击 RUN 时会发生什么
+
+1. Python：在项目中创建环境 `.venv` 并安装 `requirements.txt`。Node.js：运行 `npm install`。只有软件包列表更改时才会重新执行这两项。
+2. Django：执行 `migrate`。
+3. 启动 README 中的命令。其输出逐行显示；保留最后 200,000 个字符。
+4. 网页程序写出其地址时，会出现 **OPEN IN BROWSER**。只接受本机的地址。
+5. **STOP** 结束程序及其启动的一切。
+
+命令见附录 A。项目有 REST 服务器时，可以用同样的方式启动 `<Name>.Api`。
+
+### FINALIZE 的作用
+
+1. 运行测试。一旦失败，全部停止。
+2. C# 程序以 Release 方式发布到 `%LOCALAPPDATA%\MCPSoftMaker\apps`，与项目分开：您可以在使用完成版本的同时继续修改代码。上一个版本写入其文件夹的文件会复制到新文件夹中。
+3. Python、Node.js、Java 或 .NET MAUI 程序保留其命令，并从其项目启动。
+4. 记录版本、说明和日期。
+
+如果构建失败，上一个版本保持原样。用于手机的 .NET MAUI、Expo 和 Android views 无法定稿。
+
+## 13. PROJECTS
+
+![PROJECTS](../images/projects.png)
+
+*PROJECTS.*
+
+### 复制和重命名
+
+副本有自己的文件夹、自己的 Git 历史记录，没有 GitHub 地址。其源代码中的名称不会改变：MCPSoftMaker 会记住它们，其命令仍然使用它们。重命名的方式相同，并且不会移动文件夹。
+
+### 导出
+
+`.softmaker` 文件是一个 ZIP 压缩包：
+
+| 内容 | 用途 |
+| --- | --- |
+| `project.json` | 设计：屏幕、插件、链接、函数、数据、模型和代理。对象通过名称相互引用 |
+| `files/` | 源文件，除非您只导出了设计 |
+
+以下文件不会包含在内：
+
+- Git 忽略的文件：构建结果、软件包、本地数据库；
+- `.env` 文件（`.env.example` 除外）；`secrets.json`；密钥和证书（`.pfx`、`.p12`、`.key`、`.pem`、`.jks`、`.keystore`）。MCPSoftMaker 会列出它们；
+- 符号链接，因为它们可能带入来自别处的文件。
+
+写在源文件中的机密信息无法识别：分享代码前请先检查。
+
+### 导入
+
+软件包可能来自任何人，因此在写入任何内容之前都会检查所有内容：
+
+- 格式、框架，以及每种屏幕、插件、步骤和数据；
+- 对象之间的链接；
+- 每个文件的路径，必须位于项目内且在 `.git` 之外；
+- 文件数量（50,000）和总大小（2 GB），在读取时测量。
+
+文件夹必须是新的或空的。导入失败不会在数据库或磁盘上留下任何内容。单独导出的设计会获得新的起始代码。训练好的模型不属于单独导出的设计：请重新创建。
+
+MCPSoftMaker 不会自动运行导入的程序。当项目包含 Claude Code 会启动的钩子或 MCP 服务器时，它会提醒您。
+
+### 移除
+
+REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触及项目文件夹和 GitHub。
+
+## 14. EXAMPLES
+
+![EXAMPLES](../images/examples.png)
+
+*EXAMPLES.*
+
+47 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、Web API 和网站。14 个是带测试的完整程序；33 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
+
+示例是一个文件夹，其内容与导出的项目相同。要添加您自己的示例：
+
+1. 使用 **EXPORT DESIGN ONLY**，或使用 **EXPORT** 以包含代码。
+2. 把压缩包解压到 `MCPSoftMaker/Examples` 的新文件夹中。
+3. 在 `project.json` 中添加 `category`、`description` 和 `guide`。
+4. 重新安装 MCPSoftMaker。
+
+## 15. APPLICATIONS
+
+![APPLICATIONS](../images/applications.png)
+
+*APPLICATIONS.*
+
+| 程序种类 | 运行方式 |
+| --- | --- |
+| 带窗口 | 在自己的窗口中。MCPSoftMaker 关闭后仍保持打开 |
+| 网站或 Web API | 在 MCPSoftMaker 内运行，由它显示输出，并在关闭时停止程序 |
+
+当常用端口被占用时，C# 网页程序会获得一个空闲端口。每次启动都会计数。**NEW VERSION** 打开 RUN，在那里用 FINALIZE 替换版本。**REMOVE** 删除已构建的程序及其写入自己文件夹的数据；项目会保留。
+
+## 16. REST API 服务器
+
+与您的程序并存的小型 C# 程序，适用于任何语言和手机。
+
+| 请求 | 回答 |
+| --- | --- |
+| `GET /api/status` | 服务器正常工作 |
+| `GET /api/models` | 模型列表 |
+| `POST /api/models/{name}/classify`、`/generate` 或 `/chat` | 模型的回答 |
+| `POST /api/agents/{name}/run` | 代理的结果 |
+| `GET /api/market/{symbol}/history`, `/forecast`, `/news`, `/actions` | 价格、预测、新闻、股息和拆股 |
+| `GET /api/macro/{code}` | 经济数据序列 |
+
+它监听 `http://127.0.0.1:5080`，仅供本机使用。设置变量 `API_KEY` 后，每个请求都必须在标头 `X-Api-Key` 中发送它。发布之前，请添加真正的登录功能和 HTTPS。
+
+## 17. MCP 服务器
+
+| 安装 | 命令 |
+| --- | --- |
+| 在 GBNEWS 仓库中 | `dotnet build MCPSoftMaker\src\MCPSoftMaker -c Release`，然后重新启动 Claude Code 并批准 `softmaker` 服务器 |
+| 在任何文件夹中 | `install.ps1 -ClaudeCode` |
+
+| 工具 | 作用 |
+| --- | --- |
+| `open_interface` | 在用户的电脑上打开 MCPSoftMaker 图形界面。 |
+| `list_projects` | 列出项目及其文件夹、类型和等待中的请求数量。 |
+| `list_applications` | 列出用户从 APPLICATIONS 页面启动的已定稿程序。 |
+| `list_examples` | 列出 import_project 可以导入的现成示例及其框架和内容。 |
+| `import_project` | 从 list_examples 的示例或由 MCPSoftMaker 导出的 .softmaker 文件创建项目。绝不会覆盖已有文件夹。文件中的代码可能来自任何人：运行前请先阅读。 |
+| `export_project` | 把项目写入一个 .softmaker 文件，以便保存或交给他人。不包含 Git 忽略的文件和含有机密信息的文件。 |
+| `duplicate_project` | 把项目连同其设计和源代码复制到原项目旁边的新文件夹中。 |
+| `list_options` | 列出语言、框架及其许可证、存储种类、控件和函数步骤。 |
+| `get_design` | 返回项目的完整设计：屏幕、控件、链接、数据和函数。 |
+| `create_project` | 在本地磁盘上创建项目，包含初始文件和 Git 仓库。绝不会覆盖已有文件夹。 |
+| `add_screen` | 向设计中添加窗口、网页或 API 资源。 |
+| `add_control` | 在屏幕上放置控件，或在 API 资源中放置端点（kind 是 HTTP 方法，text 是路由）。位置以左上角为起点，单位为像素。 |
+| `link_screens` | 链接两个屏幕，可选择通过打开第二个屏幕的控件来链接。 |
+| `add_data_source` | 向设计中添加数据库或文件。不会创建该文件。 |
+| `add_function` | 添加由依次运行的步骤组成的函数。 |
+| `create_text_generator` | 在本机上用用户自己的文本训练小型语言模型，并以可移植的 C# 代码添加到项目中。所需时间为给定的分钟数。它模仿风格：不了解事实，也不回答问题。 |
+| `create_text_classifier` | 根据 CSV 文件训练把文本分到各类别的模型，并以可移植的 C# 代码添加到项目中。 |
+| `add_ollama_model` | 添加由 Ollama 运行的已有大型模型（LLM 或多模态）的 C# 客户端。不会下载模型。 |
+| `create_api_server` | 向项目添加 C# REST API 服务器，每个 AI 模型一个路由，或更新这些路由。 |
+| `add_financial_frame` | 以 C# 库的形式添加 LM Market Pulse 的金融功能（价格、12 种预测模型、技术指标、新闻情绪、经济数据序列、股息）以及使用它们的屏幕。如需完整的现成程序，请改用 create_project 和框架 marketpulse。 |
+| `add_ready_screens` | 绘制带有函数的现成屏幕，之后可以修改：科学、行政、金融、视频和音频编辑、电子游戏。 |
+| `create_agent` | 以 C# 代码向用户的程序添加 AI 代理：简单代理，或把工作交给其他代理的递归代理。使用相同名称会更改其参数。 |
+| `add_skill` | 向项目的 .claude/skills 添加 Claude Code 技能。绝不会替换已有技能。 |
+| `add_subagent` | 向项目的 .claude/agents 添加 Claude Code 子代理。绝不会替换已有子代理。 |
+| `add_hook` | 向 .claude/settings.json 添加钩子：Claude Code 在某个事件发生时自动执行的操作。仅在用户要求时使用。 |
+| `add_mcp_server` | 在 .mcp.json 中声明 MCP 服务器：为项目编写的新 C# 服务器（提供 serverTools）、已有程序（提供 command）或远程服务器（提供 url）。 |
+| `get_next_request` | 领取用户在界面中留给 Claude Code 的最早的请求。在项目文件夹中完成工作，然后调用 complete_request。 |
+| `complete_request` | 记录用 get_next_request 领取的请求的结果。 |
+
+在 GBNEWS 仓库中，`/softmaker` 打开窗口，`/softmaker work` 处理等待中的请求。
+
+## 18. Git 和 GitHub
+
+SYNCHRONIZE 会记录更改，获取 GitHub 上的更改，然后发送您的更改。绝不会强制处理冲突：同步会被取消，必须在编辑器中解决冲突。MCPSoftMaker 使用您电脑的 Git 登录信息，绝不会看到您的密码。
+
+## 19. 数据和安全
+
+| 项目 | 位置 |
+| --- | --- |
+| 数据库 | `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db`，或 `MCPSOFTMAKER_DB` 指定的文件 |
+| 已定稿的 C# 程序 | `apps`，位于数据库旁边 |
+| 界面语言 | `language.txt`，位于数据库旁边 |
+| 已安装的程序和示例 | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Claude Code 读取的设计 | `.softmaker/DESIGN.md`，位于每个项目中 |
+| 代理的参数 | `.softmaker/agents`，位于项目中 |
+| Claude Code 的工具 | `.claude` 和 `.mcp.json`，位于项目中 |
+
+| 表 | 内容 |
+| --- | --- |
+| SoftProject | 项目及其文件夹、框架和选项 |
+| SoftApp | 已定稿的版本、其说明和启动记录 |
+| Screen, ScreenControl, ScreenLink | 屏幕、其插件和链接 |
+| SoftFunction, FunctionNode, NodeLink | 函数、其步骤和链接 |
+| DataSource, AiModel | 数据、模型和代理 |
+| ClaudeRequest | 请求及其结果 |
+
+- 数据库中的任何内容都未加密：切勿在设计或请求中写入密码。
+- 程序启动时不使用 shell，因此名称绝不会被当作命令读取。
+- 旧版本的数据库会在首次启动时更新。
+- MCPSoftMaker 不会自行发送任何内容。只有在您要求时，Claude Code、GitHub、软件包管理器和金融服务才会使用互联网。
+
+## 20. 源代码结构
+
+| 文件夹 | 内容 |
+| --- | --- |
+| `src/MCPSoftMaker.Core` | 数据库、设计、项目的写出、软件包、RUN、应用、模型、代理、Git 和 Claude Code |
+| `src/MCPSoftMaker` | 窗口（Avalonia）和 MCP 服务器 |
+| `src/MCPSoftMaker/Languages` | 界面的译文：每种语言一个文件，以英文文本为键 |
+| `Examples` | 示例 |
+| `tests/MCPSoftMaker.Tests` | 测试 |
+| `Documents` | 十种语言的文档、其图片，以及生成 PDF 文件的 `build.py` |
+
+```
+dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+```
+
+如只运行快速测试，请添加 `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`。
+
+## 21. 限制
+
+- 不会从代码反向读取设计：在代码中手动所做的更改不会出现在界面中。
+- 必须先在 GitHub 上创建 GitHub 仓库。
+- 插件和现成屏幕只是设计：其代码由 Claude Code 编写。
+- MCPSoftMaker 只在 Windows 上测试过。
+- 14 个完整示例已在 Windows 上构建，测试通过。33 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
+- RUN 和 FINALIZE 已用 C# 和 Python 项目测试。Node.js 和 Java 的命令与其 README 中的相同，但尚未从 RUN 中试过。
+- Kivy 窗口和 Android Java 项目尚未运行过。尚未在手机上安装过任何应用。用于电脑的 .NET MAUI 已在 Windows 上启动，未在 Mac 上测试。
+- Dockerfile 和 GitHub Actions 工作流尚未运行过。
+- 代理是用模拟的 Claude 和 Ollama 服务器测试的。
+- 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
+- 预测不构成财务建议。发布之前，请务必检查和测试生成的代码。
+
+## 附录 A. 框架及其命令
+
+| Id | 框架 | 语言 | 类型 | 许可证 | 命令 |
+| --- | --- | --- | --- | --- | --- |
+| `avalonia` | Avalonia | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `marketpulse` | Financial application: prices, forecasts, news (Avalonia) | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `wpf` | WPF (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `winforms` | Windows Forms (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `maui-desktop` | .NET MAUI: Windows and Mac | C# | GUI application | MIT | `dotnet run --project src/App` |
+| `razor` | ASP.NET Core Razor Pages | C# | Web server | MIT | `dotnet run --project src/App` |
+| `mvc` | ASP.NET Core MVC | C# | Web server | MIT | `dotnet run --project src/App` |
+| `blazor` | Blazor Server | C# | Web server | MIT | `dotnet run --project src/App` |
+| `minimalapi` | ASP.NET Core Minimal API | C# | Web API | MIT | `dotnet run --project src/App` |
+| `controllers` | ASP.NET Core Controllers | C# | Web API | MIT | `dotnet run --project src/App` |
+| `tkinter` | Tkinter | Python | GUI application | PSF | `python -m app.main` |
+| `pyside6` | PySide6 (Qt) | Python | GUI application | LGPL-3.0 | `python -m app.main` |
+| `flask` | Flask with Jinja2 pages | Python | Web server | BSD-3-Clause | `python -m app.main` |
+| `django` | Django | Python | Web server | BSD-3-Clause | `python manage.py runserver` |
+| `fastapi-jinja2` | FastAPI with Jinja2 pages | Python | Web server | MIT / BSD-3-Clause | `python -m uvicorn app.main:app --reload` |
+| `fastapi` | FastAPI | Python | Web API | MIT | `python -m uvicorn app.main:app --reload` |
+| `electron` | Electron | TypeScript | GUI application | MIT | `npm start` |
+| `express-ejs` | Express with EJS pages | TypeScript | Web server | MIT / Apache-2.0 | `npm start` |
+| `react` | React (TSX, TypeScript) | TypeScript | Web server | MIT | `npm start` |
+| `react-jsx` | React (JSX, JavaScript) | TypeScript | Web server | MIT | `npm start` |
+| `express` | Express | TypeScript | Web API | MIT | `npm start` |
+| `swing` | Swing | Java | GUI application | GPL-2.0 with Classpath Exception | `mvn compile exec:java` |
+| `spring-thymeleaf` | Spring Boot with Thymeleaf pages | Java | Web server | Apache-2.0 | `mvn spring-boot:run` |
+| `spring-api` | Spring Boot REST | Java | Web API | Apache-2.0 | `mvn spring-boot:run` |
+| `avalonia-mobile` | Avalonia: Android, iPhone and computer | C# | Mobile application | MIT | `dotnet run --project src/App.Desktop` |
+| `maui` | .NET MAUI: Android and iPhone | C# | Mobile application | MIT | `dotnet build src/App -t:Run -f net11.0-android` |
+| `pwa` | Blazor WebAssembly: web application that the phone installs | C# | Mobile application | MIT | `dotnet run --project src/App` |
+| `kivy` | Kivy: Android, iPhone and computer | Python | Mobile application | MIT | `python -m app.main` |
+| `expo` | React Native with Expo: Android and iPhone | TypeScript | Mobile application | MIT | `npm start` |
+| `android-java` | Android views | Java | Mobile application | Apache-2.0 | `gradle installDebug` |
+
+`App` 是项目的名称。Python 或 Node.js 项目的软件包会先安装：RUN 会自动完成。
+
+## 附录 B. 插件
+
+### 屏幕或页面的插件
+
+| 字段 | 插件 |
+| --- | --- |
+| Display | **Label**, **ProgressBar**, **Image**, **TextViewer** |
+| Action | **Button**, **FileDialog** |
+| Input | **TextBox**, **PasswordBox**, **TextArea**, **CheckBox**, **RadioButton**, **ComboBox**, **DatePicker**, **Slider** |
+| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer** |
+| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
+| Service | **Scheduler**, **WebRequest** |
+| AI | **AiModel**, **AiChat** |
+| Finance | **InstrumentPicker**, **MarketChart**, **VolumeChart**, **IndicatorChart**, **ForecastPanel**, **NewsTable**, **MacroTable**, **CorporateActions**, **PortfolioTable** (持仓及其成本、价值和收益), **BudgetTable** (每月预算及差额), **LedgerTable** (会计分录：借方始终等于贷方), **LoanCalculator** (贷款的还款额及其还款计划), **CurrencyConverter** (按指定日期的汇率换算的金额) |
+| Science | **FunctionPlot** (一个或多个函数的曲线，可缩放并显示指针处的值), **ScatterPlot** (测量点，带误差线和拟合曲线), **Histogram** (数据序列的分布，可设定组数), **Heatmap** (以颜色显示的数值表，带刻度), **SurfacePlot** (随指针旋转的三维曲面), **SpectrumPlot** (信号中各频率的振幅), **FormulaEditor** (由用户编写并在输入时检查的公式。只解析，绝不作为代码运行), **MatrixGrid** (由用户填写的矩阵), **UnitConverter** (带单位的数值，精确换算), **StatisticsPanel** (数据序列摘要：数量、平均值、中位数、偏差、四分位数), **SimulationView** (随时间变化的模型图：开始、暂停、单步和速度), **SensorInput** (从仪器读取的测量值，带时间和单位), **MoleculeViewer** (从 MOL 或 PDB 文件读取的三维分子) |
+| Administration | **LoginForm** (姓名和密码，显示错误和登录进度), **UserTable** (程序的用户：搜索、添加、停用), **RoleMatrix** (每个角色的权限), **AuditLog** (谁在何时做了什么。只读，绝不更改), **CalendarView** (带事件的日历：日、周或月), **ApprovalList** (待批准或拒绝的请求，可附评论), **DocumentList** (文档及其版本和搜索), **InvoiceEditor** (发票或报价单：明细、税费和总计), **EmployeeTable** (员工及其档案), **StockTable** (库存，低于最小值时提醒), **SignatureBox** (用指针或手指绘制的签名), **KpiTile** (一个重要数字及其变化), **PrintPreview** (打印或保存为 PDF 时的页面效果), **SettingsForm** (程序设置，保存前会检查) |
+| Video and audio | **VideoPlayer** (视频，带播放、暂停、逐帧和时间), **Timeline** (视频和音频轨道：移动、剪切和修剪片段，带播放头), **MediaBin** (导入的文件，带缩略图和时长，可拖到时间线上), **WaveformView** (声音的波形，用于选择其中一部分), **AudioMixer** (每条轨道的音量、平衡、静音和独奏), **Equalizer** (每个频段的电平), **LevelMeter** (声音的电平，过大时有提示), **EffectsPanel** (所选片段的效果及其设置), **TransitionsPanel** (两个片段之间的过渡), **ColorPanel** (图像的颜色，带前后对比视图), **SubtitleEditor** (字幕，以 SRT 或 VTT 格式读取和保存), **RecorderPanel** (录制用户已选择并能看到的来源), **ExportPanel** (写出结果，显示进度并可停止) |
+| Games | **GameCanvas** (绘制游戏的区域，使用固定时间步长), **SpriteView** (会移动的图像，带动画和边界), **TileMap** (由图块组成的地图，其中一些会阻挡玩家), **Hud** (绘制在游戏上方的信息), **HealthBar** (角色的生命值或能量), **Inventory** (玩家的物品：使用、移动、丢弃), **Minimap** (显示玩家位置的小地图), **DialogueBox** (角色的话语和玩家的回答), **VirtualJoystick** (触摸屏上的摇杆), **GameMenu** (开始菜单和暂停菜单), **LevelSelector** (关卡，包括仍被锁定的关卡), **ScoreBoard** (最高得分) |
+
+### 移动应用另有的插件
+
+| 字段 | 插件 |
+| --- | --- |
+| Mobile | **AppBar** (顶部栏：返回、标题和操作), **BottomTabs** (主要屏幕，位于底部), **Drawer** (从侧面滑出的菜单), **FloatingButton** (屏幕的主要操作), **SwipeList** (下拉可刷新的列表，滑动条目时显示操作), **CameraView** (相机。首次使用时请求权限), **BarcodeScanner** (读取二维码或条形码), **MapView** (显示手机位置的地图（需用户允许）), **MotionSensor** (手机的运动和方向), **Notification** (通知，应用关闭时也可收到), **BiometricLogin** (通过系统用指纹或面容登录), **ShareButton** (把文本或文件发送到其他应用) |
+
+### Web API 的插件
+
+| 字段 | 插件 |
+| --- | --- |
+| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE** |
+
+## 附录 C. 函数的步骤
+
+| 字段 | 步骤 | 作用 |
+| --- | --- | --- |
+| General | Event | 启动函数：控件事件、请求或程序启动 |
+| General | Read value | 读取控件或请求参数 |
+| General | Set value | 更改控件或响应 |
+| General | Open screen | 显示屏幕或页面 |
+| General | Close screen | 关闭屏幕 |
+| General | Read data | 读取数据库或文件 |
+| General | Write data | 添加或更改数据 |
+| General | Delete data | 移除数据 |
+| General | Condition | 选择路径：把链接命名为 yes 和 no |
+| General | Loop | 重复后面的步骤 |
+| General | Calculate | 计算结果 |
+| General | Call API | 调用 Web 服务 |
+| General | Ask model | 把文本发送给项目的 AI 模型 |
+| General | Run agent | 把任务交给项目的 AI 代理 |
+| Finance | Market data | 读取价格、经济数据序列、股息或拆股 |
+| Finance | Forecast | 估计接下来的价格 |
+| Finance | News sentiment | 读取金融新闻及其情绪 |
+| Science | Statistics | 平均值、偏差、相关性、检验 |
+| Science | Solve equation | 求解方程或方程组的值 |
+| Science | Fit curve | 找出最接近测量点的曲线 |
+| Science | Transform signal | 滤波、频谱、平滑 |
+| Science | Simulate | 计算模型的下一个状态 |
+| Science | Convert units | 更改数值的单位 |
+| Science | Read measurements | 读取仪器或测量文件 |
+| Administration | Check permission | 用户没有权限时停止 |
+| Administration | Approve or refuse | 记录决定及做出决定的人 |
+| Administration | Write audit log | 记录谁在何时做了什么 |
+| Administration | Create PDF | 写出用于打印或发送的文档 |
+| Administration | Send email | 在用户确认后发送消息 |
+| Administration | Schedule task | 稍后或定期运行后面的步骤 |
+| Administration | Back up data | 复制数据并检查副本 |
+| Finance | Calculate loan | 贷款的还款额和还款计划 |
+| Finance | Convert currency | 使用指定日期的汇率 |
+| Finance | Value portfolio | 持仓的价值、收益和风险 |
+| Finance | Post entry | 记录会计分录：借方等于贷方 |
+| Video and audio | Import media | 读取视频、声音或图像及其属性 |
+| Video and audio | Cut clip | 保留片段的一部分，不更改原始文件 |
+| Video and audio | Join clips | 把片段依次排列，并加入过渡 |
+| Video and audio | Apply effect | 更改片段的图像或声音 |
+| Video and audio | Mix audio | 按电平合并声音 |
+| Video and audio | Add subtitles | 添加带时间的文本 |
+| Video and audio | Export media | 写出最终文件，并显示进度 |
+| Games | Game loop | 在每个时间步重复后面的步骤 |
+| Games | Read player input | 键盘、鼠标、手柄或触摸 |
+| Games | Move object | 根据速度改变位置 |
+| Games | Detect collision | 指出哪些对象相互接触 |
+| Games | Create object | 添加敌人、子弹或物品 |
+| Games | Change score | 得分、生命、关卡 |
+| Games | Play sound | 音乐或音效 |
+| Games | Save game | 保存玩家的进度 |
+| Mobile | Take picture | 手机的相机或相册 |
+| Mobile | Read position | 手机的位置（需用户允许） |
+| Mobile | Send notification | 手机上的消息，立即或稍后 |
+| Mobile | Vibrate | 手中的短促信号 |
+| Mobile | Share | 把文本或文件交给其他应用 |
+| General | Show message | 通知用户 |
+| General | Instruction | 任何其他步骤，用您自己的话描述 |
+
+## 附录 D. 可选组件
+
+| 语言 | 组件 | 许可证 |
+| --- | --- | --- |
+| C# | CommunityToolkit.Mvvm | MIT |
+| C# | LiveCharts2 | MIT |
+| C# | ML.NET | MIT |
+| C# | ONNX Runtime | MIT |
+| C# | LLamaSharp | MIT |
+| C# | Entity Framework Core | MIT |
+| C# | Serilog | Apache-2.0 |
+| C# | Bootstrap | MIT |
+| C# | MudBlazor | MIT |
+| C# | Math.NET Numerics | MIT |
+| C# | ScottPlot | MIT |
+| C# | ClosedXML (Excel files) | MIT |
+| C# | MailKit | MIT |
+| C# | Quartz.NET | Apache-2.0 |
+| C# | NAudio | MIT |
+| C# | FFMpegCore (needs FFmpeg) | MIT, FFmpeg: LGPL or GPL |
+| C# | LibVLCSharp | LGPL-2.1 |
+| C# | MonoGame | MS-PL |
+| C# | Raylib-cs | Zlib |
+| C# | SkiaSharp | MIT |
+| C# | ZXing.Net (bar codes) | Apache-2.0 |
+| C# | QuestPDF | **付费**：商业许可，符合条件时可使用免费社区版 |
+| C# | Telerik UI | **付费**：商业许可 |
+| C# | DevExpress | **付费**：商业许可 |
+| C# | Syncfusion | **付费**：商业许可，符合条件时可使用免费社区版 |
+| Python | SQLAlchemy | MIT |
+| Python | Hugging Face Transformers | Apache-2.0 |
+| Python | Matplotlib | PSF-based |
+| Python | NumPy | BSD-3-Clause |
+| Python | SciPy | BSD-3-Clause |
+| Python | pandas | BSD-3-Clause |
+| Python | SymPy | BSD-3-Clause |
+| Python | openpyxl (Excel files) | MIT |
+| Python | ReportLab (PDF) | BSD-3-Clause |
+| Python | MoviePy (needs FFmpeg) | MIT, FFmpeg: LGPL or GPL |
+| Python | pygame | LGPL-2.1 |
+| Python | Arcade | MIT |
+| Python | Bootstrap | MIT |
+| TypeScript | Prisma ORM | Apache-2.0 |
+| TypeScript | Bootstrap | MIT |
+| TypeScript | Plotly.js | MIT |
+| TypeScript | Three.js | MIT |
+| TypeScript | Phaser | MIT |
+| TypeScript | PDFKit | MIT |
+| TypeScript | AG Grid Enterprise | **付费**：商业许可 |
+| Java | Hibernate ORM | Apache-2.0 |
+| Java | LangChain4j | Apache-2.0 |
+| Java | Apache Commons Math | Apache-2.0 |
+| Java | Apache POI (Excel files) | Apache-2.0 |
+| Java | Apache PDFBox | Apache-2.0 |
+| Java | JFreeChart | LGPL-2.1 |
+| Java | libGDX | Apache-2.0 |
+| Java | FlatLaf | Apache-2.0 |
+| Java | Bootstrap | MIT |
+
+## 附录 E. 界面词语
+
+界面词语的英文（与图片一致）及中文（在右上角选择中文时显示）。
+
+| English | 中文 |
+| --- | --- |
+| ADD OR CHANGE | 添加或更改 |
+| ADD READY-MADE SCREENS | 添加现成屏幕 |
+| ADD TO PROJECT | 添加到项目 |
+| ADD TO THE NEW PROJECT | 添加到新项目 |
+| ADD TO THE PROJECT | 添加到项目 |
+| AGENTS | 智能体 |
+| AI | AI |
+| ALL GROUPS | 所有组 |
+| APPLICATIONS | 应用程序 |
+| ASK CLAUDE TO FIX | 让 CLAUDE 修复 |
+| BACK | 上一步 |
+| BROWSE | 浏览 |
+| CANCEL | 取消 |
+| CHECK | 检查 |
+| CLAUDE CODE | CLAUDE CODE |
+| CLAUDE TOOLS | CLAUDE 工具 |
+| CREATE PROJECT | 创建项目 |
+| CREATE REST API SERVER | 创建 REST API 服务器 |
+| CREATE THE FILE | 创建文件 |
+| DATA | 数据 |
+| DELETE | 删除 |
+| DESIGN | 设计 |
+| DUPLICATE | 复制 |
+| EXAMPLES | 示例 |
+| EXPORT | 导出 |
+| EXPORT DESIGN ONLY | 仅导出设计 |
+| FILE | 文件 |
+| FINALIZE | 定稿 |
+| FOLDER | 文件夹 |
+| FOLDER MISSING | 缺少文件夹 |
+| FUNCTIONS | 函数 |
+| GENERATE | 生成 |
+| IMPORT A PROJECT | 导入项目 |
+| IMPORT THIS EXAMPLE | 导入此示例 |
+| IN PROGRESS | 进行中 |
+| INSTALL | 安装 |
+| LAUNCH | 启动 |
+| LEAVE FOR CLAUDE CODE | 留给 CLAUDE CODE |
+| LINKS | 链接 |
+| LIST INSTALLED | 列出已安装 |
+| LOCK | 锁定 |
+| LOCKED | 已锁定 |
+| MODELS | 模型 |
+| NEW FUNCTION | 新建函数 |
+| NEW PROJECT | 新建项目 |
+| NEW VERSION | 新版本 |
+| NEXT | 下一步 |
+| NO | 否 |
+| OPEN | 打开 |
+| OPEN EDITOR | 打开编辑器 |
+| OPEN IN BROWSER | 在浏览器中打开 |
+| OPEN WORKSPACE | 打开工作区 |
+| PALETTE | 工具板 |
+| PLUG LIST | 插件列表 |
+| PROJECT | 项目 |
+| PROJECTS | 项目 |
+| PROPERTIES | 属性 |
+| REMOVE | 移除 |
+| RENAME | 重命名 |
+| RUN | 运行 |
+| RUNNING | 运行中 |
+| SAVE | 保存 |
+| START TRAINING | 开始训练 |
+| STOP | 停止 |
+| SYNCHRONIZE | 同步 |
+| TEST | 测试 |
+| TRY | 试用 |
+| UNLOCK | 解锁 |
+| WHOLE DESIGN | 整个设计 |
+| WORKING PROGRAM | 可运行程序 |
+| WRITE WITH CLAUDE | 用 CLAUDE 编写 |
+| YES | 是 |
+| AiChat | AI 聊天 |
+| AiModel | AI 模型 |
+| AppBar | 应用栏 |
+| ApprovalList | 审批列表 |
+| AudioMixer | 混音器 |
+| AuditLog | 审计日志 |
+| BarcodeScanner | 扫码器 |
+| BiometricLogin | 生物识别登录 |
+| BottomTabs | 底部标签 |
+| BudgetTable | 预算表 |
+| Button | 按钮 |
+| CalendarView | 日历 |
+| CameraView | 相机 |
+| Chart | 图表 |
+| CheckBox | 复选框 |
+| ColorPanel | 颜色面板 |
+| ComboBox | 下拉列表 |
+| Condition | 条件 |
+| CorporateActions | 公司行动 |
+| CurrencyConverter | 货币换算 |
+| DataGrid | 表格 |
+| DatePicker | 日期选择 |
+| DialogueBox | 对话框 |
+| DocumentList | 文档列表 |
+| Drawer | 侧滑菜单 |
+| EffectsPanel | 效果面板 |
+| EmployeeTable | 员工表 |
+| Equalizer | 均衡器 |
+| Event | 事件 |
+| ExportPanel | 导出面板 |
+| FileDialog | 文件对话框 |
+| FileViewer | 文件查看 |
+| Finalize | 定稿 |
+| FloatingButton | 悬浮按钮 |
+| ForecastPanel | 预测面板 |
+| FormulaEditor | 公式编辑器 |
+| FunctionPlot | 函数图 |
+| GameCanvas | 游戏画布 |
+| GameMenu | 游戏菜单 |
+| GitHub repository | GitHub 仓库 |
+| HealthBar | 生命条 |
+| Heatmap | 热图 |
+| Histogram | 直方图 |
+| Hud | 游戏信息 |
+| Image | 图像 |
+| IndicatorChart | 指标图 |
+| Instruction | 指令 |
+| InstrumentPicker | 品种选择 |
+| Inventory | 物品栏 |
+| InvoiceEditor | 发票编辑器 |
+| KpiTile | 指标卡 |
+| Label | 标签 |
+| LedgerTable | 账目表 |
+| LevelMeter | 电平表 |
+| LevelSelector | 关卡选择 |
+| ListBox | 列表 |
+| LoanCalculator | 贷款计算 |
+| LoginForm | 登录表单 |
+| Loop | 循环 |
+| MCP server | MCP 服务器 |
+| MacroTable | 宏观数据表 |
+| MapView | 地图 |
+| MarketChart | 行情图 |
+| MatrixGrid | 矩阵 |
+| MediaBin | 素材库 |
+| Menu | 菜单 |
+| Minimap | 小地图 |
+| MoleculeViewer | 分子查看器 |
+| MotionSensor | 运动传感器 |
+| NewsTable | 新闻表 |
+| Notification | 通知 |
+| Objects of the project | 项目的对象 |
+| Opened by | 打开方式 |
+| Panel | 面板 |
+| PasswordBox | 密码框 |
+| PortfolioTable | 投资组合表 |
+| PrintPreview | 打印预览 |
+| ProgressBar | 进度条 |
+| RadioButton | 单选按钮 |
+| RecorderPanel | 录制面板 |
+| RoleMatrix | 角色矩阵 |
+| ScatterPlot | 散点图 |
+| Scheduler | 定时器 |
+| ScoreBoard | 排行榜 |
+| SensorInput | 传感器输入 |
+| SettingsForm | 设置表单 |
+| ShareButton | 分享按钮 |
+| SignatureBox | 签名框 |
+| SimulationView | 仿真视图 |
+| Slider | 滑块 |
+| SpectrumPlot | 频谱图 |
+| SpriteView | 精灵 |
+| Start from | 起始于 |
+| StatisticsPanel | 统计面板 |
+| StatusBar | 状态栏 |
+| StockTable | 库存表 |
+| SubtitleEditor | 字幕编辑器 |
+| SurfacePlot | 三维曲面 |
+| SwipeList | 滑动列表 |
+| Tabs | 选项卡 |
+| Text | 文本 |
+| TextArea | 多行文本 |
+| TextBox | 文本框 |
+| TextViewer | 文本查看 |
+| TileMap | 图块地图 |
+| Timeline | 时间线 |
+| TransitionsPanel | 转场面板 |
+| TreeView | 树形视图 |
+| UnitConverter | 单位换算 |
+| UserTable | 用户表 |
+| VideoPlayer | 视频播放器 |
+| VirtualJoystick | 虚拟摇杆 |
+| VolumeChart | 成交量图 |
+| WaveformView | 波形 |
+| WebRequest | Web 请求 |
+| What it does | 作用 |
+| Working programs | 可运行程序 |

@@ -1,0 +1,187 @@
+# MCPSoftMaker
+
+[English](../../README.md) | [Français](../fr/README.md) | **Deutsch** | [Italiano](../it/README.md) | [Español](../es/README.md) | [Português](../pt/README.md) | [中文](../zh/README.md) | [日本語](../ja/README.md) | [العربية](../ar/README.md) | [Русский](../ru/README.md)
+
+> Maßgeblich sind die englische Oberfläche und die englischen Dokumente: Die Übersetzungen wurden von Claude geschrieben und nicht von Muttersprachlern geprüft.
+
+MCPSoftMaker ist ein grafisches Programm und ein MCP-Server für Claude Code. Sie zeichnen ein Programm mit einem visuellen Bildschirm, und Claude Code schreibt seinen Quellcode in ein echtes Projekt auf Ihrer Festplatte.
+
+![Ein Shop, gezeichnet in MCPSoftMaker: der Entwurf, die Palette und die Eigenschaften](design.png)
+
+| Dokument | Inhalt |
+| --- | --- |
+| [Benutzerhandbuch](UserGuide.md) ([PDF](UserGuide.pdf)) | Das Programm installieren und benutzen, Schritt für Schritt |
+| [Referenzhandbuch](Guide.md) ([PDF](Guide.pdf)) | Jede Seite, jede Option, jedes Format und jede Grenze |
+| [Beispiele](../../Examples/README.md) | 47 Projekte zum Importieren (auf Englisch) |
+| [Alle Sprachen](../README.md) | Die Dokumente in zehn Sprachen |
+
+## Ein Rundgang in Bildern
+
+**1. Beginnen Sie mit einem Beispiel oder einem neuen Projekt.** 14 Beispiele sind vollständige Programme mit ihren Tests, und 33 sind Entwürfe, die Sie ändern und schreiben lassen.
+
+![Die Seite EXAMPLES](../images/examples.png)
+
+**2. Zeichnen Sie die Bildschirme und sagen Sie, was geschieht.** Eine Funktion ist eine Kette von Schritten; eine Bedingung hat zwei Wege.
+
+![Die Seite FUNCTIONS](../images/functions.png)
+
+**3. Lassen Sie Claude Code das Programm schreiben.** Es liest den Entwurf, schreibt den Code, kompiliert und testet ihn.
+
+![Die Seite CLAUDE CODE](../images/claude-code.png)
+
+**4. Starten, testen und finalisieren Sie es.** Jederzeit, ab der ersten Minute des Projekts.
+
+![Die Seite RUN](../images/run.png)
+
+**5. Benutzen Sie die fertigen Programme.** Ein Klick startet sie, und Webprogramme zeigen ihre Ausgabe.
+
+![Die Seite APPLICATIONS](../images/applications.png)
+
+**6. Verwalten Sie alle Projekte.** Duplizieren, umbenennen, in eine Datei exportieren, importieren und entfernen.
+
+![Die Seite PROJECTS](../images/projects.png)
+
+## Funktionen
+
+- **Neues Projekt**: Desktop-Anwendung, Webserver, Web-API oder mobile Anwendung in C#, Python, TypeScript, JavaScript oder Java. Jedes Framework zeigt seine Lizenz, und kostenpflichtige Komponenten sind gekennzeichnet. Tests, GitHub Actions, Dockerfile, Lizenz und README sind optional oder enthalten.
+- **Zuerst lokal**: Das Projekt liegt in einem lokalen Ordner mit einem Git-Repository. Ein vorhandenes GitHub-Repository kann verbunden und synchronisiert werden.
+- **Editor**: findet Visual Studio Code, Cursor, Visual Studio und Rider und installiert die Erweiterungen der Sprache in Visual Studio Code und Cursor.
+- **Arbeitsbereiche**: ein Arbeitsbereich pro Projekt, in Gruppen. Ein Baum zeigt das ganze Projekt. Ein Arbeitsbereich kann gesperrt werden.
+- **DESIGN**: Ziehen Sie Plugs (Steuerelemente oder Endpunkte) auf einen Bildschirm, verschieben Sie sie und ändern Sie ihre Größe, und ziehen Sie dann von einem orangefarbenen Punkt zu einem anderen Plug, um sie zu verbinden.
+- **LINKS**: Karte der Fenster, MDI-Unterfenster, Arbeitsbereiche, Dialoge, Seiten oder Ressourcen und der Verbindungen zwischen ihnen.
+- **FUNCTIONS**: Schritte, die miteinander und mit den Objekten des Projekts verbunden sind.
+- **DATA**: SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV oder XML, mit Tabellen. SQLite und Dateispeicher können im Projektordner angelegt werden.
+- **MODELS**: ein Assistent (Scenario, Data, Train, Evaluate, Use), der einen kleinen Textgenerator oder Textklassifikator auf Ihrem Computer trainiert oder ein vorhandenes Ollama-Modell hinzufügt (LLM oder multimodal).
+- **AGENTS**: einfache oder rekursive KI-Agenten für Ihr Programm, mit Claude oder Ollama.
+- **CLAUDE TOOLS**: Skills, Sub-Agenten, Hooks und MCP-Server für Claude Code.
+- **CLAUDE CODE**: eine Eingabe, die den Entwurf und Ihre Anfrage an Claude Code sendet.
+- **RUN**: startet und testet das Programm jederzeit, installiert die Pakete von Python- und Node.js-Projekten und öffnet ein Webprogramm im Browser. Nach einem Fehler bereitet ein Klick die Anfrage vor, mit der Claude Code ihn beheben soll.
+- **APPLICATIONS**: die finalisierten Programme mit Version und Notizen, zum Starten, Beenden, Aktualisieren oder Entfernen.
+- **PROJECTS**: die Projekte der Datenbank duplizieren, umbenennen, exportieren, importieren oder entfernen. Ein exportiertes Projekt ist eine einzige `.softmaker`-Datei, mit oder ohne Quellcode. Geheimnisse und von Git ignorierte Dateien bleiben draußen.
+- **Zehn Sprachen**: Die Oberfläche startet auf Englisch. Die Liste oben rechts stellt sie auf Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch, Chinesisch, Japanisch, Arabisch oder Russisch um, und jede Seite behält ihren Aufbau.
+- **EXAMPLES**: 47 Projekte für jedes Framework, im Ordner [Examples](../../Examples/README.md).
+
+### Desktop-Anwendungen
+
+| Sprache | Frameworks |
+| --- | --- |
+| C# | Avalonia, .NET MAUI (Windows and Mac), WPF, Windows Forms |
+| Python | Tkinter, PySide6 |
+| TypeScript | Electron |
+| Java | Swing |
+
+Ein .NET-MAUI-Projekt braucht eine weitere Installation, die Administratorrechte verlangt: `dotnet workload install maui-windows`.
+
+### Websites und Web-APIs
+
+| Sprache | Website | Web-API |
+| --- | --- | --- |
+| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers |
+| Python | Django, Flask mit Jinja2, FastAPI mit Jinja2 | FastAPI |
+| TypeScript or JavaScript | React (TSX oder JSX), Express mit EJS | Express |
+| Java | Spring Boot mit Thymeleaf | Spring Boot REST |
+
+- **Django** bringt seine Verwaltungsseite und SQLite mit. Setzen Sie auf einem echten Server `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` und, hinter HTTPS, `DJANGO_TRUSTED_ORIGINS`.
+- **React** verwendet Vite. Die Seiten laufen im Browser: Ihre Daten kommen von einer Web-API. Das Dockerfile liefert sie mit nginx aus.
+
+### Mobile Anwendungen
+
+| Framework | Sprache | Läuft auf |
+| --- | --- | --- |
+| Avalonia | C# | Android, iPhone und Computer |
+| .NET MAUI | C# | Android und iPhone |
+| Blazor PWA | C# | Dem Browser jedes Telefons, ohne App-Store |
+| Kivy | Python | Android und iPhone |
+| Expo | TypeScript | Android und iPhone |
+| Android | Java | Android |
+
+Das README jedes Projekts nennt die Befehle für ein Telefon. Android braucht das Android SDK und Java; ein iPhone braucht einen Mac mit Xcode.
+
+### Plugs nach Fachgebiet und fertige Bildschirme
+
+Die Paletten von DESIGN und FUNCTIONS enthalten Plugs und Schritte für Wissenschaft, Verwaltung, Finanzen, Video und Audio, Spiele und Mobilgeräte. **ADD READY-MADE SCREENS** zeichnet die Bildschirme, Verbindungen und Funktionen eines ganzen Fachgebiets. Das ist ein Entwurf: Claude Code schreibt danach den Code.
+
+### C#-Code, der dem Projekt hinzugefügt wird
+
+Dieser Code braucht weder MCPSoftMaker noch Windows. Ein Programm in einer anderen Sprache ruft ihn über den REST-Server auf.
+
+| Projekt | Inhalt |
+| --- | --- |
+| `<Name>.Models` | Die trainierten Modelle und die Ollama-Clients, ohne jedes Paket |
+| `<Name>.Finance` | Die Funktionen von LM Market Pulse: Kurse, Indikatoren, Prognosen, Nachrichten, Wirtschaftsreihen, Dividenden und Aktiensplits |
+| `<Name>.Agents` | Die KI-Agenten mit ihren Grenzen (Runden, Ebenen, Agenten, Tokens, Minuten) und Freigaben |
+| `<Name>.Api` | REST-Server für die Modelle, die Finanzfunktionen und die Agenten |
+
+Ein Claude-Agent verwendet die Claude-API, die getrennt von Claude Code abgerechnet wird:
+
+```powershell
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+
+Sein Standardmodell, Claude Opus 5.6, verlangt eine Datenaufbewahrung von 30 Tagen. Wenn Claude eine Anfrage ablehnt, kann ein Ersatzmodell antworten.
+
+## Start
+
+Sie brauchen das .NET 11 SDK, Git und Claude Code (oder seine Visual-Studio-Code-Erweiterung), angemeldet mit Ihrem Konto.
+
+```powershell
+dotnet run --project MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj
+```
+
+So installieren Sie das Programm mit einem Symbol auf dem Desktop:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+
+## Verwendung aus Claude Code
+
+In diesem Repository deklariert `.mcp.json` den Server `softmaker`. Kompilieren Sie ihn einmal, starten Sie Claude Code neu, genehmigen Sie den Server und tippen Sie dann `/softmaker`:
+
+```powershell
+dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
+```
+
+Um ihn aus jedem Ordner zu verwenden, installieren Sie ihn mit `install.ps1 -ClaudeCode`.
+
+Claude kann die Oberfläche öffnen, ein Beispiel importieren, Projekte anlegen, duplizieren und exportieren, Bildschirme, Steuerelemente, Verbindungen, Datenquellen, Funktionen, fertige Bildschirme, Modelle, Agenten, einen REST-Server und Claude-Code-Werkzeuge hinzufügen, einen Entwurf lesen und die mit **LEAVE FOR CLAUDE CODE** gespeicherten Anfragen bearbeiten. Die geöffnete Oberfläche zeigt die Änderungen innerhalb von zwei Sekunden.
+
+## Was Claude Code tun darf
+
+**GENERATE** führt Claude Code im Projektordner aus, mit Ihrem Konto und dessen Nutzungsgrenzen. Es darf Dateien bearbeiten und die Kompilier-, Test- und Paketbefehle der Sprache ausführen. Andere Befehle werden abgelehnt. Prüfen Sie den Code, bevor Sie ihn veröffentlichen.
+
+## Grenzen
+
+- RUN und FINALIZE wurden mit C#- und Python-Projekten getestet. Die Befehle für Node.js und Java wurden aus RUN noch nicht ausprobiert. Eine Anwendung für ein Telefon kann nicht finalisiert werden.
+- Die Programme, die Claude Code aus den 33 Entwürfen schreibt, wurden nicht getestet.
+- Ein importiertes Projekt enthält Code, den jemand anderes geschrieben haben kann: Führen Sie ihn nur aus, wenn Sie dem Autor vertrauen.
+- Das GitHub-Repository muss bereits existieren: MCPSoftMaker legt es nicht an.
+- Ein Synchronisierungskonflikt wird nie erzwungen: Der Abgleich wird abgebrochen, und der Konflikt muss in einem Editor gelöst werden.
+- Der Entwurf wird nicht aus dem Quellcode zurückgelesen. Änderungen im Code erscheinen nicht in der Oberfläche.
+- Die Projekte mit C#, Django, Flask, FastAPI, React, Express, Swing und Spring Boot, Tkinter, PySide6, Electron, die Desktop-Version von Avalonia mobil, die PWA und Expo wurden kompiliert oder getestet. Das Kivy-Fenster und das Android-Java-Projekt wurden noch nicht ausgeführt.
+- Die Dockerfiles und die GitHub-Actions-Workflows wurden noch nicht ausgeführt.
+- Auf einem Telefon wurde noch keine Anwendung installiert. Der Code für Android, iPhone und MAUI mobil lässt sich kompilieren, aber die Installationspakete wurden nicht erstellt.
+- .NET MAUI für Computer wurde unter Windows kompiliert und gestartet, nicht auf einem Mac.
+- Die Agenten wurden mit simulierten Claude- und Ollama-Servern getestet, nicht mit den echten Diensten.
+- Ein kleines trainiertes Modell ahmt den Stil Ihrer Texte nach: Es kennt keine Fakten. Multimodale Modelle werden über Ollama verwendet, nicht erstellt.
+- Eine Prognose ist keine Finanzberatung.
+- Der REST-Server antwortet nur dem lokalen Computer und hat keine Anmeldung. Fügen Sie eine hinzu, mit HTTPS, bevor Sie ihn veröffentlichen.
+- Serverdatenbanken werden im Entwurf beschrieben; Claude Code schreibt die Verbindung.
+
+## Speicherung und Sicherheit
+
+Arbeitsbereiche werden in `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db` (SQLite) gespeichert. Setzen Sie `MCPSOFTMAKER_DB`, um eine andere Datei zu verwenden. Die finalisierten C#-Programme liegen daneben im Ordner `apps`. Schreiben Sie nie ein Passwort in eine Anfrage oder eine Datenquelle: Beide sind nicht verschlüsselt. Der Entwurf wird auch in `.softmaker/DESIGN.md` im Projekt geschrieben und damit an sein GitHub-Repository gesendet.
+
+## Aufbau
+
+- `src/MCPSoftMaker.Core`: Metadaten, Projektdateien, Pakete, Ausführung, Anwendungen, Modelle, Agenten, Finanzen, Git, Editoren und Claude Code. `Portable` und `Templates` enthalten den Code, der in Projekte kopiert wird.
+- `src/MCPSoftMaker`: Avalonia-Oberfläche und MCP-Server mit `--mcp`.
+- `Examples`: ein Ordner für jedes Beispiel, neben das Programm kopiert.
+- `Documents`: die Dokumente in zehn Sprachen, ein Ordner für jede Übersetzung. `python build.py` schreibt ihre PDF-Dateien.
+- `tests/MCPSoftMaker.Tests`: Kern, Pakete, Oberfläche (simulierte Maus), MCP-Server, erzeugter Code und Beispiele. `Screenshots.cs` zeichnet die Bilder der Handbücher neu.
+
+```powershell
+dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+```
+
+Die `GeneratedCodeTests` und die `ExampleRunTests` kompilieren und starten echte Projekte und dauern mehrere Minuten. Die zweiten brauchen Python 3. Nur für die schnellen Tests fügen Sie `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"` hinzu.

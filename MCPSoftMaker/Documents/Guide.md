@@ -1,5 +1,7 @@
 # MCPSoftMaker: reference guide
 
+**English** | [Français](fr/Guide.md) | [Deutsch](de/Guide.md) | [Italiano](it/Guide.md) | [Español](es/Guide.md) | [Português](pt/Guide.md) | [中文](zh/Guide.md) | [日本語](ja/Guide.md) | [العربية](ar/Guide.md) | [Русский](ru/Guide.md)
+
 The description of MCPSoftMaker: every page and option, how it works inside, its files, its formats and its limits. To install it and learn to use it step by step, read the [user guide](UserGuide.md).
 
 ![A workspace](images/design.png)
@@ -54,6 +56,7 @@ A page that is working keeps its place: MCPSoftMaker asks you to stop the work, 
 | List on the left | The projects, filtered by group |
 | Black bar | The tabs, then OPEN EDITOR, FOLDER and SYNCHRONIZE |
 | Header | Number, group, name, framework and folder, PLUG LIST (the plugs of the screen) and LOCK |
+| Language list | The language of the interface, at the top right |
 | PROJECT | The tree of the whole project. A click opens the object in the right tab |
 | PALETTE | What you can drag onto the drawing area. The list at the top chooses a field |
 | PROPERTIES | The settings of the chosen object. A value is saved when you leave the field or press Enter |
@@ -62,6 +65,14 @@ A page that is working keeps its place: MCPSoftMaker asks you to stop the work, 
 Choose the name of the project, at the top of the tree, to change its group and description, show the grid, ask for confirmation before each deletion, or synchronize after each generation.
 
 **LOCK** refuses every change of the design, also from Claude.
+
+### The language of the interface
+
+The interface starts in English. The list at the top right changes it at once to French, German, Italian, Spanish, Portuguese, Chinese, Japanese, Arabic or Russian. The choice is kept for the next time.
+
+A translation takes the place of its English text, and is written a little smaller when it is longer: every page keeps the same layout in every language.
+
+What you write, the content of the examples, the designs in the database, the answers of the MCP server and the output of the programs are not translated.
 
 ## 3. NEW PROJECT
 
@@ -419,6 +430,7 @@ SYNCHRONIZE records the changes, gets those of GitHub, then sends yours. A confl
 | --- | --- |
 | Database | `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db`, or the file named by `MCPSOFTMAKER_DB` |
 | Finalized C# programs | `apps`, beside the database |
+| Language of the interface | `language.txt`, beside the database |
 | Installed program and examples | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
 | Design read by Claude Code | `.softmaker/DESIGN.md`, in each project |
 | Parameters of the agents | `.softmaker/agents`, in the project |
@@ -444,9 +456,10 @@ SYNCHRONIZE records the changes, gets those of GitHub, then sends yours. A confl
 | --- | --- |
 | `src/MCPSoftMaker.Core` | The database, the design, the writing of the projects, the packages, RUN, the applications, models, agents, Git and Claude Code |
 | `src/MCPSoftMaker` | The window (Avalonia) and the MCP server |
+| `src/MCPSoftMaker/Languages` | The translations of the interface: one file for each language, where the English text is the key |
 | `Examples` | The examples |
 | `tests/MCPSoftMaker.Tests` | The tests |
-| `Documents` | The guides, their images and `build.py`, which writes the PDF files |
+| `Documents` | The documents in ten languages, their images and `build.py`, which writes the PDF files |
 
 ```
 dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
@@ -465,7 +478,7 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 - The Kivy window and the Android Java project have not been run. No application has been installed on a phone. .NET MAUI for computers has been started on Windows, not on a Mac.
 - The Dockerfiles and the GitHub Actions workflows have not been run.
 - The agents have been tested with simulated Claude and Ollama servers.
-- The French PDF guide describes the previous version, without PROJECTS, EXAMPLES, APPLICATIONS and RUN.
+- The English interface and the English documents are the reference: the translations were written by Claude and have not been checked by native speakers.
 - A forecast is not financial advice. Always review and test the generated code before you publish it.
 
 ## Appendix A. Frameworks and their commands
