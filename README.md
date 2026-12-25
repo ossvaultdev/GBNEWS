@@ -9,9 +9,7 @@ This repository contains four independent .NET 11 applications:
 | **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects and use local models | [OmniAIStudio/README.md](./OmniAIStudio/README.md) |
 | **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with the mouse and have Claude Code write them | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
 
-This repository is developed within the framework of a four-month internship
-at [GB News](https://www.gbnews.ch/) toward becoming a software engineer
-specializing in AI.
+This repository is developed by Antonio Scrima ([GB News](https://www.gbnews.ch/)).
 
 ## Getting started
 
