@@ -99,7 +99,7 @@ public class GeneratedCodeTests
         await BuildAsync(project);
         var log = new System.Text.StringBuilder();
         void Collect(object? _, DataReceivedEventArgs line) { if (line.Data is { } text) lock (log) log.AppendLine(text); }
-        using var server = Process.Start(new ProcessStartInfo("dotnet", ["run", "--no-build", "--project", "src/My-Site", "--urls", "http://127.0.0.1:5986"])
+        using var server = Process.Start(new ProcessStartInfo("dotnet", ["run", "--no-build", "--project", "src/My-Site", "--urls", "http://127.0.0.1:5400"])
         {
             // The output is read and kept: Blazor logs a lot, and a full output pipe would stop the server from answering.
             WorkingDirectory = project.Folder, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true
@@ -110,7 +110,7 @@ public class GeneratedCodeTests
         server.BeginErrorReadLine();
         try
         {
-            using var http = new HttpClient { BaseAddress = new Uri("http://127.0.0.1:5986") };
+            using var http = new HttpClient { BaseAddress = new Uri("http://127.0.0.1:5400") };
             await WaitAsync(http);
             Assert.Contains("<h1>My-Site</h1>", await http.GetStringAsync("/"));
             Assert.Equal(HttpStatusCode.OK, (await http.GetAsync("/_framework/blazor.web.js")).StatusCode);

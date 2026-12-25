@@ -94,10 +94,13 @@ public static class ProcessRunner
         }
         catch (OperationCanceledException)
         {
+            // The kill was asked for; wait for the program to really end, so its port is free once this returns.
+            Kill();
+            try { await process.WaitForExitAsync(new CancellationTokenSource(TimeSpan.FromSeconds(10)).Token); }
+            catch (Exception exception) when (exception is OperationCanceledException or InvalidOperationException) { }
             cancellationToken.ThrowIfCancellationRequested();
             if (!limit.IsCancellationRequested)
             {
-                Kill();
                 return new ProcessResult(-1, output.ToString(), $"The output of {Path.GetFileName(program)} was interrupted.") { Interrupted = true };
             }
             return new ProcessResult(-1, output.ToString(), $"{Path.GetFileName(program)} did not answer in time.");
