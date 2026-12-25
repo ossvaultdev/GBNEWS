@@ -16,6 +16,7 @@ internal static class MobileScaffolder
         "pwa" => PwaFiles(p, tests),
         "kivy" => KivyFiles(p, tests),
         "expo" => ExpoFiles(p, tests),
+        "dioxus" => RustScaffolder.Files(p, tests),
         _ => AndroidFiles(p, tests)
     };
 
@@ -27,6 +28,7 @@ internal static class MobileScaffolder
         "pwa" => ("", $"dotnet run --project src/{p.Name}", "dotnet test"),
         "kivy" => ("python -m pip install -r requirements.txt", "python -m app.main", "python -m pytest"),
         "expo" => ("npm install", "npm start", "npm test"),
+        "dioxus" => ("", "cargo run", "cargo test"),
         _ => ("", "gradle installDebug", "gradle test")
     };
 
@@ -59,6 +61,16 @@ internal static class MobileScaffolder
             """,
         "expo" => """
             `npm start` shows a code. Read it with the application Expo Go on the phone. `npm run android` and `npm run ios` use an emulator.
+            """,
+        "dioxus" => $"""
+            The command above shows the application in a window of the computer. On Linux, first install the packages
+            `{RustScaffolder.LinuxPackages(p)}`.
+
+            For a phone, `cargo install dioxus-cli`, then:
+
+            - Android: `rustup target add aarch64-linux-android`, install the Android SDK and NDK with Android Studio, connect a phone
+              or start an emulator, then `dx serve --platform android`.
+            - iPhone and iPad: on a Mac with Xcode, `rustup target add aarch64-apple-ios aarch64-apple-ios-sim`, then `dx serve --platform ios`.
             """,
         _ => """
             Open the folder in Android Studio, which brings Java, Gradle and the Android SDK. For the commands above, set `ANDROID_HOME`

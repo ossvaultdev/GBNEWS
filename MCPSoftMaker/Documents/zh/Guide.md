@@ -99,7 +99,7 @@ MCPSoftMaker 是二合一的程序：
 
 | 文件 | 内容 |
 | --- | --- |
-| `src/<Name>` | 源代码（Python 中为 `app`，TypeScript 和 Java 中为 `src`） |
+| `src/<Name>` | 源代码（Python 中为 `app`，TypeScript、Java 和 Rust 中为 `src`） |
 | `tests` | 自动化测试（如已选择） |
 | `README.md` | 启动和测试程序的命令 |
 | `.gitignore`, `.gitattributes`, `.editorconfig` | Git 和编辑器的设置 |
@@ -118,7 +118,7 @@ MCPSoftMaker 是二合一的程序：
 | `<Name>.Agents`, `<Name>.AgentApp` | AI 代理，以及在终端中运行它们的程序 |
 | `<Name>.Api` | 供其他三者使用的 REST 服务器 |
 
-C# 程序直接使用它们。Python、TypeScript 或 Java 程序通过 REST 服务器使用它们。
+C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 REST 服务器使用它们。
 
 ## 4. DESIGN
 
@@ -267,6 +267,7 @@ Claude 代理需要 `ANTHROPIC_API_KEY`。不使用 Claude Code 订阅。
 | Python | `python -m pytest`、`pip install`、`py_compile`；对于 Django，还有 `makemigrations`、`migrate` 和 `check` |
 | TypeScript, JavaScript | `npm install`, `npm run build`, `npm test` |
 | Java | `mvn test`, `compile`, `package` |
+| Rust | `cargo build`, `check`, `test`, `clippy`, `fmt`, `add` |
 
 MCPSoftMaker 会在 PATH、其常用文件夹，或 Visual Studio Code 或 Cursor 的扩展中查找 Claude Code。设置 `MCPSOFTMAKER_CLAUDE` 可使用其他版本。
 
@@ -289,7 +290,7 @@ MCPSoftMaker 会在 PATH、其常用文件夹，或 Visual Studio Code 或 Curso
 ### FINALIZE 的作用
 
 1. 运行测试。一旦失败，全部停止。
-2. C# 程序以 Release 方式发布到 `%LOCALAPPDATA%\MCPSoftMaker\apps`，与项目分开：您可以在使用完成版本的同时继续修改代码。上一个版本写入其文件夹的文件会复制到新文件夹中。
+2. C# 或 Rust 程序以 Release 方式构建到数据的 `apps` 文件夹（第 19 章），与项目分开：您可以在使用完成版本的同时继续修改代码。上一个版本写入其文件夹的文件会复制到新文件夹中。
 3. Python、Node.js、Java 或 .NET MAUI 程序保留其命令，并从其项目启动。
 4. 记录版本、说明和日期。
 
@@ -345,7 +346,7 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 
 *EXAMPLES.*
 
-47 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、Web API 和网站。14 个是带测试的完整程序；33 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
+51 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、Web API 和网站。18 个是带测试的完整程序；33 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
 
 示例是一个文件夹，其内容与导出的项目相同。要添加您自己的示例：
 
@@ -386,8 +387,9 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 
 | 安装 | 命令 |
 | --- | --- |
-| 在 GBNEWS 仓库中 | `dotnet build MCPSoftMaker\src\MCPSoftMaker -c Release`，然后重新启动 Claude Code 并批准 `softmaker` 服务器 |
-| 在任何文件夹中 | `install.ps1 -ClaudeCode` |
+| 在 GBNEWS 仓库中 | `dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release`，然后重新启动 Claude Code 并批准 `softmaker` 服务器 |
+| 在任何文件夹中，Windows | `install.ps1 -ClaudeCode` |
+| 在任何文件夹中，Linux 和 macOS | `install.sh --claude-code` |
 
 | 工具 | 作用 |
 | --- | --- |
@@ -430,10 +432,13 @@ SYNCHRONIZE 会记录更改，获取 GitHub 上的更改，然后发送您的更
 
 | 项目 | 位置 |
 | --- | --- |
-| 数据库 | `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db`，或 `MCPSOFTMAKER_DB` 指定的文件 |
-| 已定稿的 C# 程序 | `apps`，位于数据库旁边 |
+| Windows 上的数据文件夹 | `%LOCALAPPDATA%\MCPSoftMaker` |
+| Linux 和其他 Unix 上的数据文件夹 | `~/.local/share/MCPSoftMaker` |
+| macOS 上的数据文件夹 | `~/Library/Application Support/MCPSoftMaker` |
+| 数据库 | 数据文件夹中的 `softmaker.db`，或 `MCPSOFTMAKER_DB` 指定的文件 |
+| 已定稿的 C# 和 Rust 程序 | `apps`，位于数据库旁边 |
 | 界面语言 | `language.txt`，位于数据库旁边 |
-| 已安装的程序和示例 | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| 已安装的程序和示例 | Windows 上为 `%LOCALAPPDATA%\Programs\MCPSoftMaker`，Linux 上为 `~/.local/opt/mcpsoftmaker`，macOS 上为 `~/Applications/MCPSoftMaker.app` |
 | Claude Code 读取的设计 | `.softmaker/DESIGN.md`，位于每个项目中 |
 | 代理的参数 | `.softmaker/agents`，位于项目中 |
 | Claude Code 的工具 | `.claude` 和 `.mcp.json`，位于项目中 |
@@ -464,7 +469,7 @@ SYNCHRONIZE 会记录更改，获取 GitHub 上的更改，然后发送您的更
 | `Documents` | 十种语言的文档、其图片，以及生成 PDF 文件的 `build.py` |
 
 ```
-dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
 如只运行快速测试，请添加 `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`。
@@ -474,9 +479,10 @@ dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
 - 不会从代码反向读取设计：在代码中手动所做的更改不会出现在界面中。
 - 必须先在 GitHub 上创建 GitHub 仓库。
 - 插件和现成屏幕只是设计：其代码由 Claude Code 编写。
-- MCPSoftMaker 只在 Windows 上测试过。
-- 14 个完整示例已在 Windows 上构建，测试通过。33 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
-- RUN 和 FINALIZE 已用 C# 和 Python 项目测试。Node.js 和 Java 的命令与其 README 中的相同，但尚未从 RUN 中试过。
+- GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
+- 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
+- 18 个完整示例已构建，测试通过。33 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
+- RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令与其 README 中的相同，但尚未从 RUN 中试过。
 - Kivy 窗口和 Android Java 项目尚未运行过。尚未在手机上安装过任何应用。用于电脑的 .NET MAUI 已在 Windows 上启动，未在 Mac 上测试。
 - Dockerfile 和 GitHub Actions 工作流尚未运行过。
 - 代理是用模拟的 Claude 和 Ollama 服务器测试的。
@@ -511,12 +517,16 @@ dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
 | `swing` | Swing | Java | GUI application | GPL-2.0 with Classpath Exception | `mvn compile exec:java` |
 | `spring-thymeleaf` | Spring Boot with Thymeleaf pages | Java | Web server | Apache-2.0 | `mvn spring-boot:run` |
 | `spring-api` | Spring Boot REST | Java | Web API | Apache-2.0 | `mvn spring-boot:run` |
+| `egui` | egui (eframe) | Rust | GUI application | MIT / Apache-2.0 | `cargo run` |
+| `axum-askama` | Axum 与 Askama 页面 | Rust | Web server | MIT / Apache-2.0 | `cargo run` |
+| `axum` | Axum | Rust | Web API | MIT | `cargo run` |
 | `avalonia-mobile` | Avalonia: Android, iPhone and computer | C# | Mobile application | MIT | `dotnet run --project src/App.Desktop` |
 | `maui` | .NET MAUI: Android and iPhone | C# | Mobile application | MIT | `dotnet build src/App -t:Run -f net11.0-android` |
 | `pwa` | Blazor WebAssembly: web application that the phone installs | C# | Mobile application | MIT | `dotnet run --project src/App` |
 | `kivy` | Kivy: Android, iPhone and computer | Python | Mobile application | MIT | `python -m app.main` |
 | `expo` | React Native with Expo: Android and iPhone | TypeScript | Mobile application | MIT | `npm start` |
 | `android-java` | Android views | Java | Mobile application | Apache-2.0 | `gradle installDebug` |
+| `dioxus` | Dioxus：Android、iPhone 和电脑 | Rust | Mobile application | MIT / Apache-2.0 | `cargo run` |
 
 `App` 是项目的名称。Python 或 Node.js 项目的软件包会先安装：RUN 会自动完成。
 
@@ -671,6 +681,24 @@ dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
 | Java | libGDX | Apache-2.0 |
 | Java | FlatLaf | Apache-2.0 |
 | Java | Bootstrap | MIT |
+| Rust | Serde | MIT / Apache-2.0 |
+| Rust | Tokio | MIT |
+| Rust | SQLx | MIT / Apache-2.0 |
+| Rust | rusqlite | MIT |
+| Rust | reqwest | MIT / Apache-2.0 |
+| Rust | tracing | MIT |
+| Rust | Polars | MIT |
+| Rust | ndarray | MIT / Apache-2.0 |
+| Rust | nalgebra | Apache-2.0 |
+| Rust | Candle | MIT / Apache-2.0 |
+| Rust | Rayon | MIT / Apache-2.0 |
+| Rust | Plotters | MIT |
+| Rust | egui_plot | MIT / Apache-2.0 |
+| Rust | Bevy | MIT / Apache-2.0 |
+| Rust | rodio | MIT / Apache-2.0 |
+| Rust | rust_xlsxwriter (Excel files) | MIT / Apache-2.0 |
+| Rust | printpdf | MIT |
+| Rust | Bootstrap | MIT |
 
 ## 附录 E. 界面词语
 

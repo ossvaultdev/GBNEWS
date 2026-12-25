@@ -303,9 +303,11 @@ public static class AgentTools
     /// <summary>Refuses a path that leaves the folder, directly or through a link.</summary>
     private static string Inside(string root, string path)
     {
+        // A model can write a path of Windows on any system, where it would become a strange name.
+        path = path.Replace('\\', '/');
         var full = Path.GetFullPath(Path.Combine(root, path));
         var relative = Path.GetRelativePath(root, full);
-        if (Path.IsPathRooted(relative) || relative == ".." || relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+        if (path is [_, ':', ..] || Path.IsPathRooted(relative) || relative == ".." || relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal))
             throw new InvalidOperationException("This path is outside the work folder.");
         for (var current = full; current.Length > root.Length; current = Path.GetDirectoryName(current)!)
         {

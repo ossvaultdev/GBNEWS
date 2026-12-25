@@ -37,7 +37,8 @@ public static class Catalog
         new("csharp", "C#", ["ms-dotnettools.csharp", "ms-dotnettools.csdevkit"], "dotnet build"),
         new("python", "Python", ["ms-python.python", "ms-python.vscode-pylance"], "python -m pytest"),
         new("typescript", "TypeScript", ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"], "npm run build"),
-        new("java", "Java", ["vscjava.vscode-java-pack"], "mvn test")
+        new("java", "Java", ["vscjava.vscode-java-pack"], "mvn test"),
+        new("rust", "Rust", ["rust-lang.rust-analyzer", "tamasfe.even-better-toml"], "cargo build")
     ];
 
     public static IReadOnlyList<FrameworkInfo> Frameworks { get; } =
@@ -66,12 +67,16 @@ public static class Catalog
         new("swing", "Swing", "java", ProjectType.Gui, "GPL-2.0 with Classpath Exception"),
         new("spring-thymeleaf", "Spring Boot with Thymeleaf pages", "java", ProjectType.WebServer, "Apache-2.0"),
         new("spring-api", "Spring Boot REST", "java", ProjectType.WebApi, "Apache-2.0"),
+        new("egui", "egui (eframe)", "rust", ProjectType.Gui, "MIT / Apache-2.0"),
+        new("axum-askama", "Axum with Askama pages", "rust", ProjectType.WebServer, "MIT / Apache-2.0"),
+        new("axum", "Axum", "rust", ProjectType.WebApi, "MIT"),
         new("avalonia-mobile", "Avalonia: Android, iPhone and computer", "csharp", ProjectType.Mobile, "MIT", Extensions: ["avaloniateam.vscode-avalonia"]),
         new("maui", ".NET MAUI: Android and iPhone", "csharp", ProjectType.Mobile, "MIT", Extensions: ["ms-dotnettools.dotnet-maui"]),
         new("pwa", "Blazor WebAssembly: web application that the phone installs", "csharp", ProjectType.Mobile, "MIT"),
         new("kivy", "Kivy: Android, iPhone and computer", "python", ProjectType.Mobile, "MIT"),
         new("expo", "React Native with Expo: Android and iPhone", "typescript", ProjectType.Mobile, "MIT", Extensions: ["expo.vscode-expo-tools"]),
-        new("android-java", "Android views", "java", ProjectType.Mobile, "Apache-2.0", Extensions: ["vscjava.vscode-gradle"])
+        new("android-java", "Android views", "java", ProjectType.Mobile, "Apache-2.0", Extensions: ["vscjava.vscode-gradle"]),
+        new("dioxus", "Dioxus: Android, iPhone and computer", "rust", ProjectType.Mobile, "MIT / Apache-2.0", Extensions: ["dioxuslabs.dioxus"])
     ];
 
     public static bool IsServer(ProjectType type) => type is ProjectType.WebServer or ProjectType.WebApi;
@@ -134,7 +139,25 @@ public static class Catalog
         new("JFreeChart", "java", Gui, "LGPL-2.1", false),
         new("libGDX", "java", GuiMobile, "Apache-2.0", false),
         new("FlatLaf", "java", Gui, "Apache-2.0", false),
-        new("Bootstrap", "java", Web, "MIT", false)
+        new("Bootstrap", "java", Web, "MIT", false),
+        new("Serde", "rust", All, "MIT / Apache-2.0", false),
+        new("Tokio", "rust", All, "MIT", false),
+        new("SQLx", "rust", NotMobile, "MIT / Apache-2.0", false),
+        new("rusqlite", "rust", All, "MIT", false),
+        new("reqwest", "rust", All, "MIT / Apache-2.0", false),
+        new("tracing", "rust", All, "MIT", false),
+        new("Polars", "rust", NotMobile, "MIT", false),
+        new("ndarray", "rust", All, "MIT / Apache-2.0", false),
+        new("nalgebra", "rust", All, "Apache-2.0", false),
+        new("Candle", "rust", NotMobile, "MIT / Apache-2.0", false),
+        new("Rayon", "rust", All, "MIT / Apache-2.0", false),
+        new("Plotters", "rust", NotMobile, "MIT", false),
+        new("egui_plot", "rust", Gui, "MIT / Apache-2.0", false),
+        new("Bevy", "rust", Gui, "MIT / Apache-2.0", false),
+        new("rodio", "rust", Gui, "MIT / Apache-2.0", false),
+        new("rust_xlsxwriter (Excel files)", "rust", NotMobile, "MIT / Apache-2.0", false),
+        new("printpdf", "rust", NotMobile, "MIT", false),
+        new("Bootstrap", "rust", Web, "MIT", false)
     ];
 
     public static IReadOnlyList<string> StorageKinds { get; } =

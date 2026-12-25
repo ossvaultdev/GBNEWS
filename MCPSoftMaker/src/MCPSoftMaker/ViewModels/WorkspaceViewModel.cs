@@ -834,7 +834,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
             Status = $"The folder {Project.Folder} no longer exists.";
             return;
         }
-        Process.Start(new ProcessStartInfo(Project.Folder) { UseShellExecute = true })?.Dispose();
+        if (Computer.Open(Project.Folder) is { Length: > 0 } error) Status = $"Unable to open {Project.Folder}: {error}";
     }
 
     [RelayCommand(CanExecute = nameof(IsIdle))]

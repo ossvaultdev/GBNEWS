@@ -30,7 +30,7 @@ O MCPSoftMaker cria programas sem que escreva o código. Desenha os ecrãs, as l
 
 | Ferramenta | Necessária para | Verificar num terminal |
 | --- | --- | --- |
-| Windows 10 ou 11 | O instalador. O programa é feito com Avalonia, mas só foi testado no Windows |  |
+| Windows 10 ou 11, Linux com um ambiente gráfico, ou macOS | MCPSoftMaker |  |
 | SDK .NET 11, https://dotnet.microsoft.com | O MCPSoftMaker e os projetos C# | `dotnet --version` |
 | Git, https://git-scm.com | O histórico de cada projeto | `git --version` |
 | Claude Code, ou a sua extensão para Visual Studio Code, com a sessão iniciada | Escrever os programas. Os exemplos completos não precisam dele | `claude --version` |
@@ -43,6 +43,7 @@ Cada linguagem precisa das suas próprias ferramentas. Instale só as que usa:
 | Python | Python 3 de https://www.python.org |
 | TypeScript ou JavaScript | Node.js de https://nodejs.org |
 | Java | Um JDK Java e o Maven, https://maven.apache.org |
+| Rust | Rust a partir de https://rustup.rs. No Windows, o seu instalador propõe também as ferramentas C++ do Visual Studio: aceite-as |
 | Android application | Android Studio, que traz o Java e o SDK Android |
 | Local language models | Ollama, https://ollama.com |
 
@@ -62,14 +63,27 @@ cd GBNEWS
 
 ### 2.3 Instalá-lo com um ícone
 
+No Windows:
+
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 ```
 
-1. O script compila o MCPSoftMaker e copia-o para `%LOCALAPPDATA%\Programs\MCPSoftMaker`, com os seus exemplos. Não são precisos direitos de administrador.
-2. O ícone **MCPSoftMaker** aparece no ambiente de trabalho. Faça duplo clique nele.
+No Linux, no macOS e noutros sistemas Unix:
 
-Para o experimentar sem instalar: `dotnet run --project MCPSoftMaker\src\MCPSoftMaker`
+```
+./MCPSoftMaker/install.sh
+```
+
+O script compila o MCPSoftMaker e copia-o com os seus exemplos. Não são precisos direitos de administrador. Depois, inicie-o pelo seu ícone:
+
+| Sistema | Ícone | Pasta do programa |
+| --- | --- | --- |
+| Windows | No ambiente de trabalho | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Linux e outros Unix | No menu das aplicações. Num terminal: `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
+| macOS | Na pasta Aplicações da sua pasta pessoal | `~/Applications/MCPSoftMaker.app` |
+
+Para o experimentar sem instalar: `dotnet run --project MCPSoftMaker/src/MCPSoftMaker`
 
 ### 2.4 Escolher a sua língua
 
@@ -82,27 +96,23 @@ O que escreve, os exemplos e os desenhos ficam como estão. Os documentos dão a
 É opcional: permite criar e alterar designs a partir de uma conversa (capítulo 10).
 
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1 -ClaudeCode
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   (Windows)
+./MCPSoftMaker/install.sh --claude-code                                         (Linux, macOS)
 ```
 
 Reinicie o Claude Code e peça: «abre o MCPSoftMaker».
 
 ### 2.6 Atualizar
 
-Feche o MCPSoftMaker e as sessões do Claude Code que o usam, e depois:
-
-```
-git pull
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
-```
+Feche o MCPSoftMaker e as sessões do Claude Code que o usam, execute `git pull` e instale-o de novo como no capítulo 2.3.
 
 Os seus projetos são conservados. A base de dados de uma versão anterior é atualizada sozinha no primeiro arranque.
 
 ### 2.7 Desinstalar
 
 1. Se o ligou ao Claude Code, execute `claude mcp remove --scope user softmaker`.
-2. Apague o ícone do ambiente de trabalho e a pasta `%LOCALAPPDATA%\Programs\MCPSoftMaker`.
-3. Para apagar também a lista dos seus projetos, os seus designs e os programas finalizados, apague `%LOCALAPPDATA%\MCPSoftMaker`. As pastas dos seus projetos estão noutro lugar e ficam.
+2. Apague o ícone e a pasta do programa (capítulo 2.3). No Linux, o ícone é o ficheiro `~/.local/share/applications/mcpsoftmaker.desktop`.
+3. Para apagar também a lista dos seus projetos, os seus designs e os programas finalizados, apague a pasta de dados: `%LOCALAPPDATA%\MCPSoftMaker` no Windows, `~/.local/share/MCPSoftMaker` no Linux, `~/Library/Application Support/MCPSoftMaker` no macOS. As pastas dos seus projetos estão noutro lugar e ficam.
 
 ## 3. Primeiros passos: executar um exemplo em cinco minutos
 
@@ -117,9 +127,9 @@ Os seus projetos são conservados. A base de dados de uma versão anterior é at
 5. A primeira compilação demora um pouco mais. Quando o servidor está pronto, aparece **OPEN IN BROWSER**: clique nele.
 6. Clique em **STOP** quando terminar.
 
-Há 47 exemplos:
+Há 51 exemplos:
 
-- **WORKING PROGRAM** (14): o código e os seus testes estão incluídos. Não precisam de conta Claude.
+- **WORKING PROGRAM** (18): o código e os seus testes estão incluídos. Não precisam de conta Claude.
 - **DESIGN** (33): os ecrãs, as ligações, as funções e os dados estão desenhados, e o projeto começa com um primeiro ecrã vazio. Altere o design como quiser e deixe o Claude Code escrever o programa (capítulo 6).
 
 ![Dois exemplos no navegador](../images/example-sites.png)
@@ -161,6 +171,7 @@ O projeto é um pequeno programa que já arranca. Pode verificá-lo logo: clique
 | --- | --- |
 | Um programa para Windows, Linux e Mac | GUI application, C#, Avalonia |
 | Um programa Windows | GUI application, C#, WPF or Windows Forms |
+| Um programa rápido num só ficheiro pequeno | Aplicação gráfica, servidor web ou API web, em Rust |
 | Um programa simples em Python | GUI application, Python, Tkinter |
 | Um site web com pouco JavaScript | Web server, C# Razor Pages, or Python Django |
 | Páginas que mudam sem recarregar | Web server, Blazor or React |
@@ -323,7 +334,7 @@ Um projeto contém código que é executado no seu computador. Importe e execute
 
 ### Fazer uma cópia de segurança
 
-Use **EXPORT** antes de uma grande alteração ou antes de retirar um projeto. Para guardar tudo, copie também `%LOCALAPPDATA%\MCPSoftMaker` com o MCPSoftMaker fechado.
+Use **EXPORT** antes de uma grande alteração ou antes de retirar um projeto. Para guardar tudo, copie também a pasta de dados (capítulo 2.7) com o MCPSoftMaker fechado.
 
 ## 9. Usar as suas aplicações
 
@@ -343,8 +354,8 @@ Clique em **APPLICATIONS**. A lista mostra cada programa finalizado, a sua vers�
 | REMOVE | Retira-o da lista. O projeto é conservado |
 
 - Um programa web para quando fecha o MCPSoftMaker.
-- Dois programas web C# podem funcionar juntos: o segundo recebe outra porta sozinho.
-- Os ficheiros que um programa C# escreveu na sua própria pasta são conservados quando finaliza uma versão nova. **REMOVE** apaga-os.
+- Dois programas web C# ou Rust podem funcionar juntos: o segundo recebe outra porta sozinho.
+- Os ficheiros que um programa C# ou Rust escreveu na sua própria pasta são conservados quando finaliza uma versão nova. **REMOVE** apaga-os.
 - Um programa Python, Node.js ou Java é iniciado a partir da pasta do seu projeto: não mova essa pasta.
 
 ## 10. Trabalhar a partir de uma conversa com o Claude
@@ -376,7 +387,7 @@ Se as mesmas linhas mudaram dos dois lados, a troca é cancelada e nada se perde
 | The program could not be built, during the installation<br>O programa não pôde ser compilado, durante a instalação | Verifique `dotnet --version`: tem de começar por 11 |
 | Close MCPSoftMaker... before installing<br>Feche o MCPSoftMaker... antes de instalar | Feche a janela e as sessões do Claude Code que o usam |
 | Claude Code was not found<br>O Claude Code não foi encontrado | Instale o Claude Code ou a sua extensão para Visual Studio Code e inicie sessão |
-| Python, npm or Maven was not found<br>O Python, o npm ou o Maven não foi encontrado | Instale a ferramenta da linguagem (capítulo 2.1) e reinicie o MCPSoftMaker |
+| Python, npm, Maven or Rust was not found<br>O Python, o npm, o Maven ou o Rust não foi encontrado | Instale a ferramenta da linguagem (capítulo 2.1) e reinicie o MCPSoftMaker |
 | No example was found<br>Não foi encontrado nenhum exemplo | Instale de novo: os exemplos são copiados para junto do programa |
 | The project folder is not empty<br>A pasta do projeto não está vazia | Escolha outro nome ou outra pasta |
 | A project is already named...<br>Já há um projeto chamado... | Escolha outro nome, ou mude o do primeiro em PROJECTS |

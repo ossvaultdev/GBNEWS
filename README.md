@@ -89,14 +89,14 @@ dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
 
 MCPSoftMaker is a desktop application (Avalonia) and an MCP server for Claude Code. You
 draw a program with a visual screen, and Claude Code writes its source code in a real
-project on your disk.
+project on your disk. It works on Windows, Linux and macOS.
 
 ![A shop drawn in MCPSoftMaker](./MCPSoftMaker/Documents/images/design.png)
 
 ### How it works
 
 1. **Create** a project: choose the language, the type of program and the framework, or import
-   one of the 47 [examples](./MCPSoftMaker/Examples/README.md).
+   one of the 51 [examples](./MCPSoftMaker/Examples/README.md).
    MCPSoftMaker writes a small program that already starts, with a Git repository.
 2. **Draw** the screens, the links between them, the functions and the data.
 3. **Ask** Claude Code to write the program, from the interface or from a Claude Code
@@ -108,12 +108,12 @@ project on your disk.
 
 ### Languages and frameworks
 
-| | C# | Python | TypeScript / JavaScript | Java |
-| --- | --- | --- | --- | --- |
-| **Desktop** | Avalonia, .NET MAUI, WPF, Windows Forms | Tkinter, PySide6 | Electron | Swing |
-| **Web site** | Blazor, Razor Pages, MVC | Django, Flask with Jinja2, FastAPI with Jinja2 | React (TSX or JSX), Express with EJS | Spring Boot with Thymeleaf |
-| **Web API** | Minimal API, Controllers | FastAPI | Express | Spring Boot REST |
-| **Mobile** | Avalonia, .NET MAUI, Blazor PWA | Kivy | Expo (React Native) | Android views |
+| | C# | Python | TypeScript / JavaScript | Java | Rust |
+| --- | --- | --- | --- | --- | --- |
+| **Desktop** | Avalonia, .NET MAUI, WPF, Windows Forms | Tkinter, PySide6 | Electron | Swing | egui |
+| **Web site** | Blazor, Razor Pages, MVC | Django, Flask with Jinja2, FastAPI with Jinja2 | React (TSX or JSX), Express with EJS | Spring Boot with Thymeleaf | Axum with Askama |
+| **Web API** | Minimal API, Controllers | FastAPI | Express | Spring Boot REST | Axum |
+| **Mobile** | Avalonia, .NET MAUI, Blazor PWA | Kivy | Expo (React Native) | Android views | Dioxus |
 
 Each framework and component shows its license, and paid components are marked. Tests,
 GitHub Actions and a Dockerfile (for web projects) can be added at creation.
@@ -142,23 +142,29 @@ can be added to a project as C# code.
 ### Start
 
 You need the .NET 11 SDK, Git, and Claude Code signed in to your account. Each framework
-also needs its own tools, such as Python, Node.js or Java.
+also needs its own tools, such as Python, Node.js, Java or Rust.
 
-```powershell
-dotnet run --project MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj
+```
+dotnet run --project MCPSoftMaker/src/MCPSoftMaker
 ```
 
-To install it with an icon on the desktop:
+On Windows, to install the program with an icon on the desktop:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
+```
+
+On Linux, macOS and other Unix systems, to install it with an icon among the applications:
+
+```
+./MCPSoftMaker/install.sh
 ```
 
 To use it from Claude Code in this repository, build the server once, restart Claude Code,
 approve the `softmaker` server, then type `/softmaker`:
 
-```powershell
-dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
+```
+dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
 ```
 
 ### Documentation

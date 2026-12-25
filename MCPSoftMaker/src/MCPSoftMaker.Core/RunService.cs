@@ -26,6 +26,8 @@ public static partial class RunService
         var (install, start, test) = Scaffolder.Commands(project.ForCode());
         var hasTests = new[] { "tests", "src/test", "app/src/test" }.Any(f => Directory.Exists(Path.Combine(project.Folder, f)));
         var testing = hasTests ? Command(project, test) : null;
+        // On a Mac, "dotnet run" does not start such a program.
+        if (project.Framework == Catalog.MauiDesktop && OperatingSystem.IsMacOS()) start = $"dotnet build src/{project.Code} -t:Run";
         if (target == Server)
         {
             return new RunPlan([], new RunCommand("dotnet", "run", "--project", $"src/{project.Code}.Api"), testing, "http://127.0.0.1:5080/api/status", "");
@@ -36,7 +38,8 @@ public static partial class RunService
         {
             "maui" or "android-java" => "Connect an Android phone or start an emulator first.",
             "expo" => "Read the code shown below with the application Expo Go on the phone.",
-            Catalog.MauiDesktop => "The first time, run this command as an administrator: dotnet workload install maui-windows",
+            "dioxus" when OperatingSystem.IsLinux() => "The first time, install the packages listed in the README of the project.",
+            Catalog.MauiDesktop when OperatingSystem.IsWindows() => "The first time, run this command as an administrator: dotnet workload install maui-windows",
             _ => ""
         });
     }
@@ -49,8 +52,8 @@ public static partial class RunService
         "django" or "fastapi-jinja2" => "http://127.0.0.1:8000",
         "fastapi" => "http://127.0.0.1:8000/docs",
         "react" or "react-jsx" => "http://localhost:5173",
-        "express-ejs" => "http://localhost:3000",
-        "express" => "http://localhost:3000/api/status",
+        "express-ejs" or "axum-askama" => "http://localhost:3000",
+        "express" or "axum" => "http://localhost:3000/api/status",
         "spring-thymeleaf" => "http://localhost:8080",
         "spring-api" => "http://localhost:8080/api/status",
         "pwa" => "http://localhost:5000",
@@ -76,6 +79,7 @@ public static partial class RunService
     public static async Task PrepareAsync(SoftProject project, Action<string> output, CancellationToken token)
     {
         if (!Directory.Exists(project.Folder)) throw new InvalidOperationException($"The folder {project.Folder} no longer exists.");
+        Computer.Check(project);
         var (list, folder) = project.Language switch
         {
             "python" => ("requirements.txt", ".venv"),
@@ -145,6 +149,7 @@ public static partial class RunService
         variables["PYTHONUNBUFFERED"] = "1";
         variables["PYTHONIOENCODING"] = "utf-8";
         variables["NO_COLOR"] = "1";
+        variables["CARGO_TERM_COLOR"] = "never";
         // The build servers of .NET would keep the output open after the end of the command.
         variables["MSBUILDDISABLENODEREUSE"] = "1";
         variables["UseSharedCompilation"] = "false";
@@ -159,6 +164,7 @@ public static partial class RunService
         "python" or "python3" => "Python was not found. Install it from https://www.python.org, then restart MCPSoftMaker.",
         "mvn" => "Maven was not found. Install Java and Maven (https://maven.apache.org), then restart MCPSoftMaker.",
         "gradle" => "Gradle was not found. Open the project in Android Studio, which brings Java, Gradle and the Android SDK.",
+        "cargo" => "Rust was not found. Install it from https://rustup.rs, then restart MCPSoftMaker.",
         "dotnet" => "The .NET SDK was not found. Install it from https://dotnet.microsoft.com, then restart MCPSoftMaker.",
         var other => $"{other} was not found."
     };

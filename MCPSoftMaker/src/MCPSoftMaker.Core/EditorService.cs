@@ -23,7 +23,7 @@ public static class EditorService
         {
             editors.Add(new EditorInfo("visualstudio", "Visual Studio", visualStudio, null));
         }
-        if (ProcessRunner.FindOnPath("rider64.exe", "rider") is { } rider)
+        if (FindRider() is { } rider)
         {
             editors.Add(new EditorInfo("rider", "JetBrains Rider", rider, null));
         }
@@ -43,7 +43,10 @@ public static class EditorService
                     return;
                 }
             }
-            if (!OperatingSystem.IsWindows() && ProcessRunner.FindOnPath(command) is { } found)
+            if (OperatingSystem.IsWindows()) return;
+            // On a Mac, the command is inside the application until the user adds it to the terminal.
+            var bundle = Path.Combine($"{name}.app", "Contents", "Resources", "app", "bin", command);
+            if ((ProcessRunner.FindOnPath(command) ?? Applications().Select(a => Path.Combine(a, bundle)).FirstOrDefault(File.Exists)) is { } found)
             {
                 editors.Add(new EditorInfo(id, name, found, found));
             }
@@ -110,6 +113,15 @@ public static class EditorService
         }
         Process.Start(start)?.Dispose();
     }
+
+    private static string[] Applications() => OperatingSystem.IsMacOS()
+        ? ["/Applications", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Applications")] : [];
+
+    private static string? FindRider() => ProcessRunner.FindOnPath("rider64.exe", "rider", "rider.sh")
+        ?? Applications().Select(a => Path.Combine(a, "Rider.app", "Contents", "MacOS", "rider")).FirstOrDefault(File.Exists)
+        // The folder where JetBrains Toolbox writes its commands on Linux.
+        ?? new[] { Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "JetBrains", "Toolbox", "scripts", "rider") }
+            .FirstOrDefault(f => !OperatingSystem.IsWindows() && File.Exists(f));
 
     private static string? FindVisualStudio()
     {

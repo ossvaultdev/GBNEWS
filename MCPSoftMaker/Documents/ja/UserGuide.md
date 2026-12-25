@@ -30,7 +30,7 @@ MCPSoftMaker は、自分でコードを書かずにプログラムを作るた�
 
 | ツール | 用途 | ターミナルでの確認 |
 | --- | --- | --- |
-| Windows 10 または 11 | インストーラー。プログラム自体は Avalonia で作られていますが、Windows でのみテストしています |  |
+| Windows 10 または 11、グラフィカルデスクトップのある Linux、または macOS | MCPSoftMaker |  |
 | .NET 11 SDK、https://dotnet.microsoft.com | MCPSoftMaker と C# プロジェクト | `dotnet --version` |
 | Git、https://git-scm.com | 各プロジェクトの履歴 | `git --version` |
 | Claude Code またはその Visual Studio Code 拡張機能（サインイン済み） | プログラムの作成。完成済みのサンプルには不要です | `claude --version` |
@@ -43,6 +43,7 @@ MCPSoftMaker は、自分でコードを書かずにプログラムを作るた�
 | Python | Python 3（https://www.python.org ） |
 | TypeScript または JavaScript | Node.js（https://nodejs.org ） |
 | Java | Java JDK と Maven、https://maven.apache.org |
+| Rust | https://rustup.rs から Rust。Windows では、インストーラーが Visual Studio の C++ ツールも提案するので、同意してください |
 | Android application | Android Studio（Java と Android SDK が含まれます） |
 | Local language models | Ollama、https://ollama.com |
 
@@ -62,14 +63,27 @@ cd GBNEWS
 
 ### 2.3 アイコン付きでインストールする
 
+Windows の場合：
+
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 ```
 
-1. スクリプトが MCPSoftMaker をビルドし、サンプルとともに `%LOCALAPPDATA%\Programs\MCPSoftMaker` にコピーします。管理者権限は不要です。
-2. デスクトップに **MCPSoftMaker** アイコンが表示されます。ダブルクリックしてください。
+Linux、macOS、その他の Unix システムの場合：
 
-インストールせずに試すには：`dotnet run --project MCPSoftMaker\src\MCPSoftMaker`
+```
+./MCPSoftMaker/install.sh
+```
+
+スクリプトが MCPSoftMaker をビルドし、サンプルとともにコピーします。管理者権限は不要です。その後、アイコンから起動します：
+
+| システム | アイコン | プログラムのフォルダー |
+| --- | --- | --- |
+| Windows | デスクトップ | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Linux とその他の Unix | アプリケーションのメニュー。ターミナルでは `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
+| macOS | ホームフォルダーの「アプリケーション」フォルダー | `~/Applications/MCPSoftMaker.app` |
+
+インストールせずに試すには：`dotnet run --project MCPSoftMaker/src/MCPSoftMaker`
 
 ### 2.4 言語を選ぶ
 
@@ -82,27 +96,23 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 これは任意です。接続すると、会話からデザインを作成、変更できます（第 10 章）。
 
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1 -ClaudeCode
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   (Windows)
+./MCPSoftMaker/install.sh --claude-code                                         (Linux, macOS)
 ```
 
 Claude Code を再起動し、「MCPSoftMaker を開いて」と頼みます。
 
 ### 2.6 更新
 
-MCPSoftMaker と、それを使っている Claude Code のセッションを閉じてから：
-
-```
-git pull
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
-```
+MCPSoftMaker と、それを使用中の Claude Code セッションを閉じ、`git pull` を実行してから、2.3 章のとおりに再度インストールします。
 
 プロジェクトはそのまま残ります。以前のバージョンのデータベースは、最初の起動時に自動的に更新されます。
 
 ### 2.7 アンインストール
 
 1. Claude Code に接続していた場合は、`claude mcp remove --scope user softmaker` を実行します。
-2. デスクトップのアイコンと `%LOCALAPPDATA%\Programs\MCPSoftMaker` フォルダーを削除します。
-3. プロジェクトの一覧、デザイン、ファイナライズしたプログラムも削除するには、`%LOCALAPPDATA%\MCPSoftMaker` を削除します。プロジェクトのフォルダーは別の場所にあり、残ります。
+2. アイコンとプログラムのフォルダーを削除します（2.3 章）。Linux では、アイコンはファイル `~/.local/share/applications/mcpsoftmaker.desktop` です。
+3. プロジェクトの一覧、デザイン、ファイナライズしたプログラムも削除するには、データフォルダー（Windows では `%LOCALAPPDATA%\MCPSoftMaker`、Linux では `~/.local/share/MCPSoftMaker`、macOS では `~/Library/Application Support/MCPSoftMaker`）を削除します。プロジェクトのフォルダーは別の場所にあり、残ります。
 
 ## 3. 最初のステップ：5 分でサンプルを実行する
 
@@ -117,9 +127,9 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 5. 最初のビルドは少し時間がかかります。サーバーの準備ができると **OPEN IN BROWSER** が表示されるので、クリックします。
 6. 終わったら **STOP** をクリックします。
 
-サンプルは 47 個あります：
+サンプルは 51 個あります：
 
-- **WORKING PROGRAM**（14 個）：コードとテストが含まれています。Claude アカウントは不要です。
+- **WORKING PROGRAM**（18 個）：コードとテストが含まれています。Claude アカウントは不要です。
 - **DESIGN**（33 個）：画面、リンク、関数、データが描かれており、プロジェクトは空の最初の画面から始まります。デザインを自由に変更し、Claude Code にプログラムを書かせてください（第 6 章）。
 
 ![ブラウザーで開いた 2 つのサンプル](../images/example-sites.png)
@@ -161,6 +171,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 | --- | --- |
 | Windows、Linux、Mac 用のプログラム | GUI application, C#, Avalonia |
 | Windows 用のプログラム | GUI application, C#, WPF or Windows Forms |
+| 1 つの小さなファイルで動く高速なプログラム | Rust のグラフィカルアプリ、Web サーバー、Web API |
 | Python の簡単なプログラム | GUI application, Python, Tkinter |
 | JavaScript をほとんど使わない Web サイト | Web server, C# Razor Pages, or Python Django |
 | 再読み込みせずに変化するページ | Web server, Blazor or React |
@@ -323,7 +334,7 @@ Claude Code はプロジェクトのファイルを変更し、ビルド、テ�
 
 ### バックアップを作成する
 
-大きな変更やプロジェクトの削除の前に **EXPORT** を使ってください。すべてを保存するには、MCPSoftMaker を閉じた状態で `%LOCALAPPDATA%\MCPSoftMaker` もコピーします。
+大きな変更やプロジェクトの削除の前に **EXPORT** を使ってください。すべてを保存するには、MCPSoftMaker を閉じた状態でデータフォルダー（2.7 章）もコピーします。
 
 ## 9. アプリを使う
 
@@ -343,8 +354,8 @@ Claude Code はプロジェクトのファイルを変更し、ビルド、テ�
 | REMOVE | 一覧から外します。プロジェクトは残ります |
 
 - Web プログラムは、MCPSoftMaker を閉じると停止します。
-- 2 つの C# Web プログラムを同時に動かせます。2 つ目には自動的に別のポートが割り当てられます。
-- C# プログラムが自分のフォルダーに書いたファイルは、新しいバージョンをファイナライズしても残ります。**REMOVE** を使うと削除されます。
+- 2 つの C# または Rust の Web プログラムを同時に動かせます。2 つ目には自動的に別のポートが割り当てられます。
+- C# または Rust のプログラムが自分のフォルダーに書いたファイルは、新しいバージョンをファイナライズしても残ります。**REMOVE** を使うと削除されます。
 - Python、Node.js、Java のプログラムはプロジェクトのフォルダーから起動します。このフォルダーは移動しないでください。
 
 ## 10. Claude との会話から作業する
@@ -376,7 +387,7 @@ MCPSoftMaker を Claude Code に接続すると（第 2.5 章）、自分の言�
 | The program could not be built, during the installation<br>インストール中にプログラムをビルドできなかった | `dotnet --version` を確認します。11 で始まる必要があります |
 | Close MCPSoftMaker... before installing<br>インストール前に MCPSoftMaker を閉じてください... | ウィンドウと、それを使っている Claude Code のセッションを閉じます |
 | Claude Code was not found<br>Claude Code が見つからない | Claude Code またはその Visual Studio Code 拡張機能をインストールし、サインインします |
-| Python, npm or Maven was not found<br>Python、npm、Maven が見つからない | その言語のツールをインストールし（第 2.1 章）、MCPSoftMaker を再起動します |
+| Python, npm, Maven or Rust was not found<br>Python、npm、Maven、Rust が見つからない | その言語のツールをインストールし（第 2.1 章）、MCPSoftMaker を再起動します |
 | No example was found<br>サンプルが見つからない | もう一度インストールします。サンプルはプログラムの隣にコピーされます |
 | The project folder is not empty<br>プロジェクトフォルダーが空ではない | 別の名前または別のフォルダーを選びます |
 | A project is already named...<br>同じ名前のプロジェクトがすでにある... | 別の名前を選ぶか、PROJECTS で最初のプロジェクトの名前を変更します |

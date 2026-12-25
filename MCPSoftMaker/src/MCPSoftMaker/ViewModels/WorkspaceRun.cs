@@ -108,7 +108,7 @@ public sealed partial class WorkspaceViewModel
     [RelayCommand]
     private void OpenAddress()
     {
-        if (Address is { } address) Process.Start(new ProcessStartInfo(address) { UseShellExecute = true })?.Dispose();
+        if (Address is { } address) Computer.Open(address);
     }
 
     /// <summary>Prepares a request for Claude Code with the end of the output, where the error is.</summary>

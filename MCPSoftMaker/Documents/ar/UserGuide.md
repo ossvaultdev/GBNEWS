@@ -32,7 +32,7 @@
 
 | الأداة | لازمة من أجل | التحقق في الطرفية |
 | --- | --- | --- |
-| Windows 10 أو 11 | برنامج التثبيت. البرنامج نفسه مبني بـ Avalonia، لكنه اختُبر على Windows فقط |  |
+| Windows 10 أو 11، أو Linux مع سطح مكتب رسومي، أو macOS | MCPSoftMaker |  |
 | ‎.NET 11 SDK، ‏https://dotnet.microsoft.com | MCPSoftMaker ومشاريع C#‎ | `dotnet --version` |
 | Git، ‏https://git-scm.com | سجل كل مشروع | `git --version` |
 | Claude Code أو إضافته في Visual Studio Code، مع تسجيل الدخول | كتابة البرامج. لا تحتاج إليه الأمثلة الكاملة | `claude --version` |
@@ -45,6 +45,7 @@
 | Python | Python 3 من https://www.python.org |
 | TypeScript أو JavaScript | Node.js من https://nodejs.org |
 | Java | Java JDK وMaven، ‏https://maven.apache.org |
+| Rust | Rust من https://rustup.rs. على Windows، يعرض برنامج تثبيته أيضًا أدوات C++ الخاصة بـ Visual Studio: وافق عليها |
 | Android application | Android Studio الذي يتضمن Java وAndroid SDK |
 | Local language models | Ollama، ‏https://ollama.com |
 
@@ -72,18 +73,35 @@ cd GBNEWS
 
 ### 2.3 تثبيته مع أيقونة
 
+على Windows:
+
 <div dir="ltr">
 
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 ```
 
 </div>
 
-1. يبني البرنامج النصي MCPSoftMaker وينسخه إلى `%LOCALAPPDATA%\Programs\MCPSoftMaker` مع أمثلته. لا حاجة إلى صلاحيات المسؤول.
-2. تظهر أيقونة **MCPSoftMaker** على سطح المكتب. انقر عليها نقرًا مزدوجًا.
+على Linux وmacOS وأنظمة Unix الأخرى:
 
-لتجربته دون تثبيت: `dotnet run --project MCPSoftMaker\src\MCPSoftMaker`
+<div dir="ltr">
+
+```
+./MCPSoftMaker/install.sh
+```
+
+</div>
+
+يبني البرنامج النصي MCPSoftMaker وينسخه مع أمثلته. لا حاجة إلى صلاحيات المسؤول. ثم شغّله من أيقونته:
+
+| النظام | الأيقونة | مجلد البرنامج |
+| --- | --- | --- |
+| Windows | على سطح المكتب | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Linux وأنظمة Unix الأخرى | في قائمة التطبيقات. وفي الطرفية: `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
+| macOS | في مجلد التطبيقات داخل مجلدك الشخصي | `~/Applications/MCPSoftMaker.app` |
+
+لتجربته دون تثبيت: `dotnet run --project MCPSoftMaker/src/MCPSoftMaker`
 
 ### 2.4 اختيار لغتك
 
@@ -98,7 +116,8 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 <div dir="ltr">
 
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1 -ClaudeCode
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   (Windows)
+./MCPSoftMaker/install.sh --claude-code                                         (Linux, macOS)
 ```
 
 </div>
@@ -107,24 +126,15 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1 -ClaudeCode
 
 ### 2.6 التحديث
 
-أغلق MCPSoftMaker وجلسات Claude Code التي تستخدمه، ثم:
-
-<div dir="ltr">
-
-```
-git pull
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
-```
-
-</div>
+أغلق MCPSoftMaker وجلسات Claude Code التي تستخدمه، ونفّذ `git pull`، ثم ثبّته من جديد كما في الفصل 2.3.
 
 تبقى مشاريعك محفوظة. وتُحدَّث قاعدة بيانات الإصدار السابق تلقائيًا عند أول تشغيل.
 
 ### 2.7 إلغاء التثبيت
 
 1. إذا ربطت Claude Code، فشغّل `claude mcp remove --scope user softmaker`.
-2. احذف أيقونة سطح المكتب والمجلد `%LOCALAPPDATA%\Programs\MCPSoftMaker`.
-3. لحذف قائمة مشاريعك وتصاميمها والبرامج المعتمدة أيضًا، احذف `%LOCALAPPDATA%\MCPSoftMaker`. مجلدات مشاريعك موجودة في مكان آخر وتبقى.
+2. احذف الأيقونة ومجلد البرنامج (الفصل 2.3). وعلى Linux، الأيقونة هي الملف `~/.local/share/applications/mcpsoftmaker.desktop`.
+3. لحذف قائمة مشاريعك وتصاميمها والبرامج المعتمدة أيضًا، احذف مجلد البيانات: `%LOCALAPPDATA%\MCPSoftMaker` على Windows، و`~/.local/share/MCPSoftMaker` على Linux، و`~/Library/Application Support/MCPSoftMaker` على macOS. مجلدات مشاريعك موجودة في مكان آخر وتبقى.
 
 ## 3. الخطوات الأولى: تشغيل مثال خلال خمس دقائق
 
@@ -139,9 +149,9 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 5. يستغرق البناء الأول وقتًا أطول قليلًا. عندما يصبح الخادم جاهزًا، يظهر **OPEN IN BROWSER**: انقر عليه.
 6. انقر على **STOP** عند الانتهاء.
 
-يوجد 47 مثالًا:
+يوجد 51 مثالًا:
 
-- **WORKING PROGRAM** ‏(14): الشيفرة واختباراتها مضمّنة. لا حاجة إلى حساب Claude.
+- **WORKING PROGRAM** ‏(18): الشيفرة واختباراتها مضمّنة. لا حاجة إلى حساب Claude.
 - **DESIGN** ‏(33): الشاشات والروابط والدوال والبيانات مرسومة، ويبدأ المشروع بشاشة أولى فارغة. غيّر التصميم كما تشاء، ثم دع Claude Code يكتب البرنامج (الفصل 6).
 
 ![مثالان في المتصفح](../images/example-sites.png)
@@ -183,6 +193,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 | --- | --- |
 | برنامجًا لأنظمة Windows وLinux وMac | GUI application, C#‎, Avalonia |
 | برنامجًا لنظام Windows | GUI application, C#‎, WPF or Windows Forms |
+| برنامج سريع في ملف واحد صغير | تطبيق رسومي أو خادم ويب أو واجهة API للويب، بلغة Rust |
 | برنامجًا بسيطًا بلغة Python | GUI application, Python, Tkinter |
 | موقع ويب بقليل من JavaScript | Web server, C#‎ Razor Pages, or Python Django |
 | صفحات تتغير دون إعادة تحميل | Web server, Blazor or React |
@@ -349,7 +360,7 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 
 ### إنشاء نسخة احتياطية
 
-استخدم **EXPORT** قبل أي تغيير كبير أو قبل إزالة مشروع. لحفظ كل شيء، انسخ أيضًا `%LOCALAPPDATA%\MCPSoftMaker` أثناء إغلاق MCPSoftMaker.
+استخدم **EXPORT** قبل أي تغيير كبير أو قبل إزالة مشروع. لحفظ كل شيء، انسخ أيضًا مجلد البيانات (الفصل 2.7) أثناء إغلاق MCPSoftMaker.
 
 ## 9. استخدام تطبيقاتك
 
@@ -369,8 +380,8 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 | REMOVE | يزيله من القائمة. ويبقى المشروع محفوظًا |
 
 - يتوقف برنامج الويب عند إغلاق MCPSoftMaker.
-- يمكن لبرنامجي ويب بلغة C#‎ أن يعملا معًا: يحصل الثاني تلقائيًا على منفذ آخر.
-- تبقى الملفات التي كتبها برنامج C#‎ في مجلده الخاص عند اعتماد إصدار جديد. ويحذفها **REMOVE**.
+- يمكن لبرنامجي ويب بلغة C#‎ أو Rust أن يعملا معًا: يحصل الثاني تلقائيًا على منفذ آخر.
+- تبقى الملفات التي كتبها برنامج C#‎ أو Rust في مجلده الخاص عند اعتماد إصدار جديد. ويحذفها **REMOVE**.
 - يبدأ برنامج Python أو Node.js أو Java من مجلد مشروعه: لا تنقل هذا المجلد.
 
 ## 10. العمل من محادثة مع Claude
@@ -402,7 +413,7 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 | The program could not be built, during the installation<br>تعذّر بناء البرنامج أثناء التثبيت | تحقق من `dotnet --version`: يجب أن يبدأ بالرقم 11 |
 | Close MCPSoftMaker... before installing<br>أغلق MCPSoftMaker... قبل التثبيت | أغلق النافذة وجلسات Claude Code التي تستخدمه |
 | Claude Code was not found<br>لم يُعثر على Claude Code | ثبّت Claude Code أو إضافته في Visual Studio Code، ثم سجّل الدخول |
-| Python, npm or Maven was not found<br>لم يُعثر على Python أو npm أو Maven | ثبّت أداة اللغة (الفصل 2.1)، ثم أعد تشغيل MCPSoftMaker |
+| Python, npm, Maven or Rust was not found<br>لم يُعثر على Python أو npm أو Maven أو Rust | ثبّت أداة اللغة (الفصل 2.1)، ثم أعد تشغيل MCPSoftMaker |
 | No example was found<br>لم يُعثر على أي مثال | أعد التثبيت: تُنسخ الأمثلة بجانب البرنامج |
 | The project folder is not empty<br>مجلد المشروع ليس فارغًا | اختر اسمًا آخر أو مجلدًا آخر |
 | A project is already named...<br>يوجد مشروع بالاسم نفسه بالفعل... | اختر اسمًا آخر، أو أعد تسمية المشروع الأول في PROJECTS |

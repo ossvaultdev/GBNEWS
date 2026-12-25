@@ -1,0 +1,61 @@
+body {
+  margin: 0;
+  color: #12303f;
+  background: #f3f9fc;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  gap: 16px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+h1, p {
+  margin: 0;
+}
+
+.total {
+  font-size: 56px;
+  font-weight: 600;
+}
+
+.bar {
+  height: 20px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #cfe4ee;
+}
+
+.water {
+  height: 100%;
+  background: #0b6e99;
+  transition: width 0.3s;
+}
+
+.glasses {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: #0b6e99;
+  color: #fff;
+  font: inherit;
+}
+
+button.quiet {
+  background: #cfe4ee;
+  color: #12303f;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
