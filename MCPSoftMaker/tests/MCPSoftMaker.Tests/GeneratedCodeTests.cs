@@ -10,6 +10,9 @@ using ModelContextProtocol.Protocol;
 namespace MCPSoftMaker.Tests;
 
 /// <summary>Builds and runs the code written for the user. These tests are slow and download the packages the first time.</summary>
+// In one collection with ExampleRunTests, so that the two classes do not start their servers and builds at the same time:
+// on a small machine, the load resets the first connections to a server that has just started.
+[Collection("Servers")]
 public class GeneratedCodeTests
 {
     [Fact]
