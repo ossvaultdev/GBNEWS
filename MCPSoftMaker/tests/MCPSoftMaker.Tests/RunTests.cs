@@ -32,7 +32,6 @@ public class RunPlanTests
 }
 
 /// <summary>Tests, finalizes and starts the working examples. Slow: they are built, and their packages are downloaded the first time.</summary>
-[Collection("Servers")]
 public class ExampleRunTests
 {
     private const string CSharpPrograms = "Calculator TaskList UnitConverter TipCalculator", CSharpServers = "NotesSite ContactsApi BooksApi PollSite",

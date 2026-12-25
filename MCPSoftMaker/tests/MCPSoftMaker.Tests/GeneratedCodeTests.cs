@@ -10,9 +10,6 @@ using ModelContextProtocol.Protocol;
 namespace MCPSoftMaker.Tests;
 
 /// <summary>Builds and runs the code written for the user. These tests are slow and download the packages the first time.</summary>
-// In one collection with ExampleRunTests, so that the two classes do not start their servers and builds at the same time:
-// on a small machine, the load resets the first connections to a server that has just started.
-[Collection("Servers")]
 public class GeneratedCodeTests
 {
     [Fact]
@@ -102,8 +99,13 @@ public class GeneratedCodeTests
         await BuildAsync(project);
         using var server = Process.Start(new ProcessStartInfo("dotnet", ["run", "--no-build", "--project", "src/My-Site", "--urls", "http://127.0.0.1:5986"])
         {
-            WorkingDirectory = project.Folder, UseShellExecute = false
+            // The output is read and dropped: Blazor logs a lot, and a full output pipe would stop the server from answering.
+            WorkingDirectory = project.Folder, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true
         })!;
+        server.OutputDataReceived += (_, _) => { };
+        server.ErrorDataReceived += (_, _) => { };
+        server.BeginOutputReadLine();
+        server.BeginErrorReadLine();
         try
         {
             using var http = new HttpClient { BaseAddress = new Uri("http://127.0.0.1:5986") };
