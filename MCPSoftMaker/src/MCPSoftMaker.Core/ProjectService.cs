@@ -23,6 +23,8 @@ public sealed record NewProjectOptions
     public bool ApiServer { get; init; }
     /// <summary>Adds the financial functions of LM Market Pulse, with their screens.</summary>
     public bool Finance { get; init; }
+    /// <summary>The security options, comma-separated: "library", "obfuscate", "antitamper".</summary>
+    public string Security { get; init; } = "";
     /// <summary>Ready-made screens to draw: names from <see cref="DomainService.Domains"/>.</summary>
     public IReadOnlyList<string> Domains { get; init; } = [];
     /// <summary>The skills, sub-agents, hooks and MCP servers that Claude Code will find in the project.</summary>
@@ -84,7 +86,8 @@ public sealed class ProjectService(DesignService design)
             Language = options.Language, Framework = options.Framework, Tools = string.Join(", ", options.Tools),
             Folder = folder, RemoteUrl = remote, AutoSync = options.AutoSync && remote.Length > 0,
             Editor = options.Editor?.Id ?? "", License = options.License, Author = options.Author.Trim(),
-            GroupName = options.Group.Trim().Length > 0 ? options.Group.Trim() : "GROUP 01"
+            GroupName = options.Group.Trim().Length > 0 ? options.Group.Trim() : "GROUP 01",
+            Security = string.Join(',', options.Security.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
         };
         if (options.Package is { } package)
         {
@@ -154,6 +157,7 @@ public sealed class ProjectService(DesignService design)
                 return Task.CompletedTask;
             });
         }
+        if (project.SecurityLibrary) await Try("Security", () => { SecurityService.PrepareProject(project); return Task.CompletedTask; });
         DesignDocument.Write(design, project);
 
         await Try("Synchronization", async () =>
