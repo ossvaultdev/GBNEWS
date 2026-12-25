@@ -6,7 +6,7 @@
 
 > الواجهة الإنجليزية والمستندات الإنجليزية هي المرجع: كتب Claude الترجمات ولم يراجعها متحدثون أصليون.
 
-‏MCPSoftMaker برنامج رسومي وخادم MCP لأداة Claude Code. ترسم البرنامج بشاشة مرئية، ويكتب Claude Code شيفرته المصدرية في مشروع حقيقي على قرصك.
+‏MCPSoftMaker برنامج رسومي وخادم MCP لأداة Claude Code. ترسم البرنامج بشاشة مرئية، ويكتب Claude Code شيفرته المصدرية في مشروع حقيقي على قرصك. ويعمل على Windows وLinux وmacOS.
 
 ![متجر مرسوم في MCPSoftMaker: التصميم ولوحة العناصر والخصائص](design.png)
 
@@ -14,12 +14,12 @@
 | --- | --- |
 | [دليل المستخدم](UserGuide.md) ([PDF](UserGuide.pdf)) | كيفية تثبيت البرنامج واستخدامه، خطوة بخطوة |
 | [الدليل المرجعي](Guide.md) ([PDF](Guide.pdf)) | كل صفحة وخيار وتنسيق وحدّ |
-| [الأمثلة](../../Examples/README.md) | 47 مشروعًا للاستيراد (بالإنجليزية) |
+| [الأمثلة](../../Examples/README.md) | 51 مشروعًا للاستيراد (بالإنجليزية) |
 | [كل اللغات](../README.md) | المستندات بعشر لغات |
 
 ## جولة بالصور
 
-**1. ابدأ من مثال أو من مشروع جديد.** 14 مثالًا هي برامج كاملة مع اختباراتها، و33 هي تصاميم يمكن تعديلها وطلب كتابتها.
+**1. ابدأ من مثال أو من مشروع جديد.** 18 مثالًا هي برامج كاملة مع اختباراتها، و33 هي تصاميم يمكن تعديلها وطلب كتابتها.
 
 ![صفحة EXAMPLES](../images/examples.png)
 
@@ -45,7 +45,7 @@
 
 ## الميزات
 
-- **مشروع جديد**: تطبيق سطح مكتب أو خادم ويب أو واجهة API للويب أو تطبيق جوال بلغة C#‎ أو Python أو TypeScript أو JavaScript أو Java. يعرض كل إطار عمل ترخيصه، والمكوّنات المدفوعة مميّزة بعلامة. الاختبارات وGitHub Actions وDockerfile والترخيص وREADME اختيارية أو مضمّنة.
+- **مشروع جديد**: تطبيق سطح مكتب أو خادم ويب أو واجهة API للويب أو تطبيق جوال بلغة C#‎ أو Python أو TypeScript أو JavaScript أو Java أو Rust. يعرض كل إطار عمل ترخيصه، والمكوّنات المدفوعة مميّزة بعلامة. الاختبارات وGitHub Actions وDockerfile والترخيص وREADME اختيارية أو مضمّنة.
 - **محلي أولًا**: يوجد المشروع في مجلد محلي مع مستودع Git. ويمكن ربط مستودع GitHub موجود ومزامنته.
 - **المحرر**: يعثر على Visual Studio Code وCursor وVisual Studio وRider، ويثبّت إضافات اللغة في Visual Studio Code وCursor.
 - **مساحات العمل**: مساحة لكل مشروع، ضمن مجموعات. تعرض شجرة المشروع كله. ويمكن قفل مساحة العمل.
@@ -61,7 +61,7 @@
 - **APPLICATIONS**: البرامج المعتمدة نهائيًا مع إصدارها وملاحظاتها، لتشغيلها أو إيقافها أو تحديثها أو إزالتها.
 - **PROJECTS**: انسخ مشاريع قاعدة البيانات أو أعد تسميتها أو صدّرها أو استوردها أو أزلها. المشروع المصدَّر ملف `.softmaker` واحد، مع شيفرته المصدرية أو بدونها. ولا تدخل فيه الأسرار ولا الملفات التي يتجاهلها Git.
 - **عشر لغات**: تبدأ الواجهة بالإنجليزية. تغيّرها القائمة في أعلى اليمين إلى الفرنسية أو الألمانية أو الإيطالية أو الإسبانية أو البرتغالية أو الصينية أو اليابانية أو العربية أو الروسية، وتحتفظ كل صفحة بالتخطيط نفسه.
-- **EXAMPLES**: ‏47 مشروعًا لكل أطر العمل، في مجلد [Examples](../../Examples/README.md).
+- **EXAMPLES**: ‏51 مشروعًا لكل أطر العمل، في مجلد [Examples](../../Examples/README.md).
 
 ### تطبيقات سطح المكتب
 
@@ -71,8 +71,9 @@
 | Python | Tkinter, PySide6 |
 | TypeScript | Electron |
 | Java | Swing |
+| Rust | egui |
 
-يحتاج مشروع ‎.NET MAUI إلى تثبيت إضافي يتطلب صلاحيات المسؤول: `dotnet workload install maui-windows`.
+برامج WPF وWindows Forms لا تعمل إلا على Windows، لكن يمكن بناؤها على Linux وmacOS. يحتاج مشروع ‎.NET MAUI إلى تثبيت إضافي يتطلب صلاحيات المسؤول: `dotnet workload install maui-windows`.
 
 ### مواقع الويب وواجهات API للويب
 
@@ -82,6 +83,7 @@
 | Python | Django، ‏Flask مع Jinja2، ‏FastAPI مع Jinja2 | FastAPI |
 | TypeScript or JavaScript | React ‏(TSX أو JSX)، ‏Express مع EJS | Express |
 | Java | Spring Boot مع Thymeleaf | Spring Boot REST |
+| Rust | Axum مع Askama | Axum |
 
 - يأتي **Django** مع موقع الإدارة الخاص به وSQLite. على خادم حقيقي، عيّن `DJANGO_SECRET_KEY` و`DJANGO_ALLOWED_HOSTS`، وخلف HTTPS عيّن أيضًا `DJANGO_TRUSTED_ORIGINS`.
 - يستخدم **React** أداة Vite. تعمل الصفحات في المتصفح، وتأتي بياناتها من واجهة API للويب. ويقدّمها Dockerfile بواسطة nginx.
@@ -96,6 +98,7 @@
 | Kivy | Python | Android وiPhone |
 | Expo | TypeScript | Android وiPhone |
 | Android | Java | Android |
+| Dioxus | Rust | Android وiPhone والحاسوب |
 
 يعطي ملف README في كل مشروع الأوامر الخاصة بالهاتف. يحتاج Android إلى Android SDK وJava، ويحتاج iPhone إلى جهاز Mac مع Xcode.
 
@@ -118,7 +121,7 @@
 
 <div dir="ltr">
 
-```powershell
+```
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 ```
 
@@ -130,20 +133,34 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 تحتاج إلى ‎.NET 11 SDK وGit وClaude Code (أو إضافته في Visual Studio Code) مع تسجيل الدخول إلى حسابك.
 
+هذه الأوامر هي نفسها على Windows وLinux وmacOS:
+
 <div dir="ltr">
 
-```powershell
-dotnet run --project MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj
+```
+git clone https://github.com/ossvaultdev/GBNEWS.git
+cd GBNEWS
+dotnet run --project MCPSoftMaker/src/MCPSoftMaker
 ```
 
 </div>
 
-لتثبيت البرنامج مع أيقونة على سطح المكتب:
+على Windows، لتثبيت البرنامج مع أيقونة على سطح المكتب:
 
 <div dir="ltr">
 
-```powershell
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
+```
+
+</div>
+
+على Linux وmacOS وأنظمة Unix الأخرى، لتثبيته مع أيقونة بين التطبيقات:
+
+<div dir="ltr">
+
+```
+./MCPSoftMaker/install.sh
 ```
 
 </div>
@@ -154,13 +171,13 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 
 <div dir="ltr">
 
-```powershell
-dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
+```
+dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
 ```
 
 </div>
 
-لاستخدامه من أي مجلد، ثبّته بالأمر `install.ps1 -ClaudeCode`.
+لاستخدامه من أي مجلد، ثبّته بالأمر `install.ps1 -ClaudeCode` على Windows، أو `install.sh --claude-code` على Linux وmacOS.
 
 يستطيع Claude فتح الواجهة واستيراد مثال وإنشاء المشاريع ونسخها وتصديرها، وإضافة شاشات وعناصر تحكم وروابط ومصادر بيانات ودوال وشاشات جاهزة ونماذج ووكلاء وخادم REST وأدوات Claude Code، وقراءة تصميم، ومعالجة الطلبات المحفوظة بواسطة **LEAVE FOR CLAUDE CODE**. وتعرض الواجهة المفتوحة تغييراته خلال ثانيتين.
 
@@ -170,13 +187,15 @@ dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
 
 ## الحدود
 
-- اختُبر RUN وFINALIZE مع مشاريع C#‎ وPython. أما أوامر Node.js وJava فلم تُجرَّب من RUN. ولا يمكن اعتماد تطبيق مخصص للهاتف.
+- تبني GitHub Actions برنامج MCPSoftMaker وتثبّته وتختبره على Windows وLinux ‏(Ubuntu) وmacOS. وعلى macOS تُشغَّل جميع الاختبارات ما عدا الاختبار الذي يتحقق من أن التخطيط نفسه في كل اللغات، لأنه يعتمد على قياس النص في النظام. ولم يستخدم أحد نافذته يدويًا بعد على Linux وmacOS. ويحتاج أي نظام Unix آخر، مثل FreeBSD، إلى إصدار ‎.NET 11 خاص به، ولم يُجرَّب.
+- على Linux وmacOS، يُنهي **STOP** البرنامج المعتمد ذا النافذة فورًا، دون السؤال عن الحفظ.
+- اختُبر RUN وFINALIZE مع مشاريع C#‎ وPython وRust. أما أوامر Node.js وJava فلم تُجرَّب من RUN. ولا يمكن اعتماد تطبيق مخصص للهاتف.
 - لم تُختبر البرامج التي يكتبها Claude Code انطلاقًا من التصاميم الـ33.
 - يحتوي المشروع المستورد على شيفرة ربما كتبها شخص آخر: لا تشغّله إلا إذا كنت تثق بمؤلفه.
 - يجب أن يكون مستودع GitHub موجودًا مسبقًا: لا ينشئه MCPSoftMaker.
 - لا يُفرض حل تعارض المزامنة أبدًا: تُلغى المزامنة ويجب حل التعارض في محرر.
 - لا يُعاد قراءة التصميم من الشيفرة المصدرية. والتغييرات التي تُجرى في الشيفرة لا تظهر في الواجهة.
-- بُنيت أو اختُبرت مشاريع C#‎ وDjango وFlask وFastAPI وReact وExpress وSwing وSpring Boot، وكذلك Tkinter وPySide6 وElectron ونسخة سطح المكتب من Avalonia للجوال وPWA وExpo. ولم تُشغَّل بعد نافذة Kivy ومشروع Android Java.
+- بُنيت أو اختُبرت مشاريع C#‎ وDjango وFlask وFastAPI وReact وExpress وSwing وSpring Boot، وكذلك Tkinter وPySide6 وElectron ونسخة سطح المكتب من Avalonia للجوال وPWA وExpo ومشاريع Rust. ولم تُشغَّل بعد نافذة Kivy ومشروع Android Java.
 - لم تُشغَّل بعد ملفات Dockerfile ولا مسارات عمل GitHub Actions.
 - لم يُثبَّت أي تطبيق على هاتف بعد. تُترجم شيفرة Android وiPhone وMAUI للجوال بنجاح، لكن حزم التثبيت لم تُنشأ.
 - بُني ‎.NET MAUI للحاسوب وشُغّل على Windows، وليس على Mac.
@@ -188,7 +207,15 @@ dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
 
 ## التخزين والأمان
 
-تُحفظ مساحات العمل في `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db` ‏(SQLite). عيّن `MCPSOFTMAKER_DB` لاستخدام ملف آخر. وتوجد برامج C#‎ المعتمدة في مجلد `apps` بجانبه. لا تكتب أبدًا كلمة مرور في طلب أو في مصدر بيانات: كلاهما غير مشفّر. ويُكتب التصميم أيضًا في `.softmaker/DESIGN.md` داخل المشروع، لذلك يُرسل إلى مستودع GitHub الخاص به.
+تُحفظ مساحات العمل في `softmaker.db` ‏(SQLite) داخل مجلد البيانات:
+
+| النظام | مجلد البيانات |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\MCPSoftMaker` |
+| Linux وأنظمة Unix الأخرى | `~/.local/share/MCPSoftMaker` |
+| macOS | `~/Library/Application Support/MCPSoftMaker` |
+
+عيّن `MCPSOFTMAKER_DB` لاستخدام ملف آخر. وتوجد برامج C#‎ وRust المعتمدة في مجلد `apps` بجانبه. لا تكتب أبدًا كلمة مرور في طلب أو في مصدر بيانات: كلاهما غير مشفّر. ويُكتب التصميم أيضًا في `.softmaker/DESIGN.md` داخل المشروع، لذلك يُرسل إلى مستودع GitHub الخاص به.
 
 ## البنية
 
@@ -200,12 +227,12 @@ dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
 
 <div dir="ltr">
 
-```powershell
-dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+```
+dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
 </div>
 
-تبني `GeneratedCodeTests` و`ExampleRunTests` مشاريع حقيقية وتشغّلها، وتستغرق عدة دقائق. وتحتاج الثانية إلى Python 3. للاختبارات السريعة فقط، أضف `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
+تبني `GeneratedCodeTests` و`ExampleRunTests` مشاريع حقيقية وتشغّلها، وتستغرق عدة دقائق. وتحتاج الثانية إلى Python 3، وإلى Rust لأمثلته. وتشغّل GitHub Actions كل الاختبارات على Windows وLinux وmacOS. للاختبارات السريعة فقط، أضف `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
 
 </div>

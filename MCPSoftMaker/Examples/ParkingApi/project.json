@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "name": "ParkingApi",
+  "category": "Web APIs",
+  "description": "The API of a car park: entries, exits, free places and the price of each stay.",
+  "guide": "Run it, then open requests.http in Visual Studio Code with its REST Client extension. The prices are in src/parking.rs. The cars are in memory: ask Claude Code to keep them in SQLite.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "rust",
+  "framework": "axum",
+  "screens": [
+    {
+      "name": "Status",
+      "kind": "Resource",
+      "notes": "Tells that the server works, with the free places.",
+      "width": 800,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [{"kind": "GET", "name": "GetStatus", "text": "/api/status", "x": 24, "y": 24, "width": 520, "height": 40}]
+    },
+    {
+      "name": "Cars",
+      "kind": "Resource",
+      "notes": "The cars that are inside.",
+      "width": 800,
+      "height": 320,
+      "mapX": 40,
+      "mapY": 150,
+      "controls": [
+        {"kind": "GET", "name": "ListCars", "text": "/api/cars", "x": 24, "y": 24, "width": 520, "height": 40},
+        {"kind": "POST", "name": "EnterCar", "text": "/api/cars", "notes": "Answers 409 when the car is already inside or when no place is free.", "x": 24, "y": 80, "width": 520, "height": 40},
+        {"kind": "POST", "name": "LeaveCar", "text": "/api/cars/{plate}/exit", "notes": "Answers the minutes and the price in cents. The first 15 minutes are free.", "x": 24, "y": 136, "width": 520, "height": 40}
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "PayStay",
+      "notes": "",
+      "steps": [
+        {"kind": "Event", "target": "control:Cars.LeaveCar", "detail": "Request", "x": 40, "y": 40},
+        {"kind": "Condition", "detail": "Is the car inside?", "x": 260, "y": 40},
+        {"kind": "Calculate", "detail": "Minutes, then price", "x": 480, "y": 40},
+        {"kind": "Set value", "detail": "200 and the ticket", "x": 700, "y": 40},
+        {"kind": "Set value", "detail": "404 and the error", "x": 480, "y": 160}
+      ],
+      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2, "label": "yes"}, {"from": 1, "to": 4, "label": "no"}, {"from": 2, "to": 3}]
+    }
+  ]
+}

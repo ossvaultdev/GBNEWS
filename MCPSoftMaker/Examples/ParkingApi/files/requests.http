@@ -1,0 +1,15 @@
+@server = http://127.0.0.1:3000
+
+GET {{server}}/api/status
+
+###
+POST {{server}}/api/cars
+Content-Type: application/json
+
+{ "plate": "AB-123-CD" }
+
+###
+GET {{server}}/api/cars
+
+###
+POST {{server}}/api/cars/AB123CD/exit

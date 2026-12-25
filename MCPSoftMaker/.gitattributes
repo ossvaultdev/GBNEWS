@@ -1,3 +1,5 @@
 # Never convert line endings in a PDF: it would damage the file.
 *.pdf binary
 *.png binary
+# A script for Linux and macOS cannot start with the line ends of Windows.
+*.sh text eol=lf

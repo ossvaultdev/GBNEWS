@@ -4,7 +4,7 @@
 
 > La interfaz y los documentos en inglés son la referencia: las traducciones las escribió Claude y no las han revisado hablantes nativos.
 
-MCPSoftMaker es un programa gráfico y un servidor MCP para Claude Code. Usted dibuja un programa con una pantalla visual, y Claude Code escribe su código fuente en un proyecto real en su disco.
+MCPSoftMaker es un programa gráfico y un servidor MCP para Claude Code. Usted dibuja un programa con una pantalla visual, y Claude Code escribe su código fuente en un proyecto real en su disco. Funciona en Windows, Linux y macOS.
 
 ![Una tienda dibujada en MCPSoftMaker: el diseño, la paleta y las propiedades](design.png)
 
@@ -12,12 +12,12 @@ MCPSoftMaker es un programa gráfico y un servidor MCP para Claude Code. Usted d
 | --- | --- |
 | [Guía de usuario](UserGuide.md) ([PDF](UserGuide.pdf)) | Cómo instalar y usar el programa, paso a paso |
 | [Guía de referencia](Guide.md) ([PDF](Guide.pdf)) | Cada página, opción, formato y límite |
-| [Ejemplos](../../Examples/README.md) | 47 proyectos para importar (en inglés) |
+| [Ejemplos](../../Examples/README.md) | 51 proyectos para importar (en inglés) |
 | [Todos los idiomas](../README.md) | Los documentos en diez idiomas |
 
 ## Un recorrido en imágenes
 
-**1. Empiece con un ejemplo o con un proyecto nuevo.** 14 ejemplos son programas completos con sus pruebas, y 33 son diseños para modificar y hacer escribir.
+**1. Empiece con un ejemplo o con un proyecto nuevo.** 18 ejemplos son programas completos con sus pruebas, y 33 son diseños para modificar y hacer escribir.
 
 ![La página EXAMPLES](../images/examples.png)
 
@@ -43,7 +43,7 @@ MCPSoftMaker es un programa gráfico y un servidor MCP para Claude Code. Usted d
 
 ## Funcionalidades
 
-- **Proyecto nuevo**: aplicación de escritorio, servidor web, API web o aplicación móvil en C#, Python, TypeScript, JavaScript o Java. Cada framework muestra su licencia, y los componentes de pago están señalados. Pruebas, GitHub Actions, Dockerfile, licencia y README son opcionales o están incluidos.
+- **Proyecto nuevo**: aplicación de escritorio, servidor web, API web o aplicación móvil en C#, Python, TypeScript, JavaScript, Java o Rust. Cada framework muestra su licencia, y los componentes de pago están señalados. Pruebas, GitHub Actions, Dockerfile, licencia y README son opcionales o están incluidos.
 - **Primero en local**: el proyecto está en una carpeta local con un repositorio Git. Se puede conectar y sincronizar un repositorio de GitHub existente.
 - **Editor**: encuentra Visual Studio Code, Cursor, Visual Studio y Rider, e instala las extensiones del lenguaje en Visual Studio Code y Cursor.
 - **Espacios de trabajo**: uno por proyecto, en grupos. Un árbol muestra todo el proyecto. Un espacio de trabajo se puede bloquear.
@@ -59,7 +59,7 @@ MCPSoftMaker es un programa gráfico y un servidor MCP para Claude Code. Usted d
 - **APPLICATIONS**: los programas finalizados, con su versión y sus notas, para iniciar, detener, actualizar o quitar.
 - **PROJECTS**: duplique, cambie el nombre, exporte, importe o quite los proyectos de la base de datos. Un proyecto exportado es un solo archivo `.softmaker`, con o sin su código fuente. Los secretos y los archivos ignorados por Git quedan fuera.
 - **Diez idiomas**: la interfaz empieza en inglés. La lista de arriba a la derecha la cambia a francés, alemán, italiano, español, portugués, chino, japonés, árabe o ruso, y cada página conserva la misma disposición.
-- **EXAMPLES**: 47 proyectos para todos los frameworks, en la carpeta [Examples](../../Examples/README.md).
+- **EXAMPLES**: 51 proyectos para todos los frameworks, en la carpeta [Examples](../../Examples/README.md).
 
 ### Aplicaciones de escritorio
 
@@ -69,8 +69,9 @@ MCPSoftMaker es un programa gráfico y un servidor MCP para Claude Code. Usted d
 | Python | Tkinter, PySide6 |
 | TypeScript | Electron |
 | Java | Swing |
+| Rust | egui |
 
-Un proyecto .NET MAUI necesita una instalación más, que pide derechos de administrador: `dotnet workload install maui-windows`.
+Los programas WPF y Windows Forms solo se inician en Windows. Linux y macOS pueden compilarlos de todos modos. Un proyecto .NET MAUI necesita una instalación más, que pide derechos de administrador: `dotnet workload install maui-windows`.
 
 ### Sitios web y API web
 
@@ -80,6 +81,7 @@ Un proyecto .NET MAUI necesita una instalación más, que pide derechos de admin
 | Python | Django, Flask con Jinja2, FastAPI con Jinja2 | FastAPI |
 | TypeScript or JavaScript | React (TSX o JSX), Express con EJS | Express |
 | Java | Spring Boot con Thymeleaf | Spring Boot REST |
+| Rust | Axum con Askama | Axum |
 
 - **Django** incluye su sitio de administración y SQLite. En un servidor real, defina `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` y, detrás de HTTPS, `DJANGO_TRUSTED_ORIGINS`.
 - **React** usa Vite. Las páginas se ejecutan en el navegador: sus datos vienen de una API web. El Dockerfile las sirve con nginx.
@@ -94,6 +96,7 @@ Un proyecto .NET MAUI necesita una instalación más, que pide derechos de admin
 | Kivy | Python | Android y iPhone |
 | Expo | TypeScript | Android y iPhone |
 | Android | Java | Android |
+| Dioxus | Rust | Android, iPhone y ordenador |
 
 El README de cada proyecto da los comandos para un teléfono. Android necesita el SDK de Android y Java; un iPhone necesita un Mac con Xcode.
 
@@ -114,7 +117,7 @@ Este código no necesita ni MCPSoftMaker ni Windows. Un programa en otro lenguaj
 
 Un agente Claude usa la API de Claude, que se factura aparte de Claude Code:
 
-```powershell
+```
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
 ```
 
@@ -124,25 +127,35 @@ Su modelo predeterminado, Claude Opus 5.6, necesita una conservación de datos d
 
 Necesita el SDK de .NET 11, Git y Claude Code (o su extensión de Visual Studio Code) con la sesión iniciada en su cuenta.
 
-```powershell
-dotnet run --project MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj
+Estos comandos son los mismos en Windows, Linux y macOS:
+
+```
+git clone https://github.com/ossvaultdev/GBNEWS.git
+cd GBNEWS
+dotnet run --project MCPSoftMaker/src/MCPSoftMaker
 ```
 
-Para instalar el programa con un icono en el escritorio:
+En Windows, para instalar el programa con un icono en el escritorio:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+```
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
+```
+
+En Linux, macOS y otros sistemas Unix, para instalarlo con un icono entre las aplicaciones:
+
+```
+./MCPSoftMaker/install.sh
 ```
 
 ## Uso desde Claude Code
 
 En este repositorio, `.mcp.json` declara el servidor `softmaker`. Compílelo una vez, reinicie Claude Code, apruebe el servidor y escriba `/softmaker`:
 
-```powershell
-dotnet build MCPSoftMaker\src\MCPSoftMaker\MCPSoftMaker.csproj -c Release
+```
+dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
 ```
 
-Para usarlo desde cualquier carpeta, instálelo con `install.ps1 -ClaudeCode`.
+Para usarlo desde cualquier carpeta, instálelo con `install.ps1 -ClaudeCode` en Windows, o con `install.sh --claude-code` en Linux y macOS.
 
 Claude puede abrir la interfaz, importar un ejemplo, crear, duplicar y exportar proyectos, añadir pantallas, controles, enlaces, fuentes de datos, funciones, pantallas ya preparadas, modelos, agentes, un servidor REST y herramientas de Claude Code, leer un diseño y procesar las peticiones guardadas con **LEAVE FOR CLAUDE CODE**. La interfaz abierta muestra los cambios en menos de dos segundos.
 
@@ -152,13 +165,15 @@ Claude puede abrir la interfaz, importar un ejemplo, crear, duplicar y exportar 
 
 ## Límites
 
-- RUN y FINALIZE se han probado con proyectos C# y Python. Los comandos para Node.js y Java no se han probado desde RUN. Una aplicación para teléfono no se puede finalizar.
+- GitHub Actions compila, instala y prueba MCPSoftMaker en Windows, Linux (Ubuntu) y macOS. En macOS se ejecutan todas las pruebas salvo la que comprueba que la disposición es la misma en todos los idiomas, que depende de la medición del texto del sistema. En Linux y macOS, nadie ha usado todavía su ventana a mano. Otro sistema Unix, como FreeBSD, necesita una versión de .NET 11 para él, y no se ha probado.
+- En Linux y macOS, **STOP** cierra enseguida un programa finalizado que tiene una ventana, sin preguntar si se guarda.
+- RUN y FINALIZE se han probado con proyectos C#, Python y Rust. Los comandos para Node.js y Java no se han probado desde RUN. Una aplicación para teléfono no se puede finalizar.
 - Los programas que Claude Code escribe a partir de los 33 diseños no se han probado.
 - Un proyecto importado contiene código que puede haber escrito otra persona: ejecútelo solo si confía en su autor.
 - El repositorio de GitHub debe existir ya: MCPSoftMaker no lo crea.
 - Un conflicto de sincronización nunca se fuerza: el intercambio se cancela y el conflicto debe resolverse en un editor.
 - El diseño no se vuelve a leer desde el código fuente. Los cambios hechos en el código no aparecen en la interfaz.
-- Los proyectos C#, Django, Flask, FastAPI, React, Express, Swing y Spring Boot, Tkinter, PySide6, Electron, la versión de escritorio de Avalonia móvil, la PWA y Expo se han compilado o probado. La ventana de Kivy y el proyecto Android Java todavía no se han ejecutado.
+- Los proyectos C#, Django, Flask, FastAPI, React, Express, Swing y Spring Boot, Tkinter, PySide6, Electron, la versión de escritorio de Avalonia móvil, la PWA, Expo y los proyectos Rust se han compilado o probado. La ventana de Kivy y el proyecto Android Java todavía no se han ejecutado.
 - Los Dockerfiles y los flujos de GitHub Actions todavía no se han ejecutado.
 - Todavía no se ha instalado ninguna aplicación en un teléfono. El código para Android, iPhone y MAUI móvil compila, pero no se han creado los paquetes para instalar.
 - .NET MAUI para ordenador se ha compilado e iniciado en Windows, no en un Mac.
@@ -170,7 +185,15 @@ Claude puede abrir la interfaz, importar un ejemplo, crear, duplicar y exportar 
 
 ## Almacenamiento y seguridad
 
-Los espacios de trabajo se guardan en `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db` (SQLite). Defina `MCPSOFTMAKER_DB` para usar otro archivo. Los programas C# finalizados están al lado, en la carpeta `apps`. No escriba nunca una contraseña en una petición o en una fuente de datos: ninguna de las dos está cifrada. El diseño también se escribe en `.softmaker/DESIGN.md`, en el proyecto, así que se envía a su repositorio de GitHub.
+Los espacios de trabajo se guardan en `softmaker.db` (SQLite), en la carpeta de datos:
+
+| Sistema | Carpeta de datos |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\MCPSoftMaker` |
+| Linux y otros Unix | `~/.local/share/MCPSoftMaker` |
+| macOS | `~/Library/Application Support/MCPSoftMaker` |
+
+Defina `MCPSOFTMAKER_DB` para usar otro archivo. Los programas C# y Rust finalizados están al lado, en la carpeta `apps`. No escriba nunca una contraseña en una petición o en una fuente de datos: ninguna de las dos está cifrada. El diseño también se escribe en `.softmaker/DESIGN.md`, en el proyecto, así que se envía a su repositorio de GitHub.
 
 ## Estructura
 
@@ -180,8 +203,8 @@ Los espacios de trabajo se guardan en `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db`
 - `Documents`: los documentos en diez idiomas, una carpeta para cada traducción. `python build.py` escribe sus archivos PDF.
 - `tests/MCPSoftMaker.Tests`: núcleo, paquetes, interfaz (ratón simulado), servidor MCP, código generado y ejemplos. `Screenshots.cs` vuelve a dibujar las imágenes de las guías.
 
-```powershell
-dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+```
+dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
-Los `GeneratedCodeTests` y los `ExampleRunTests` compilan y ejecutan proyectos reales, y tardan varios minutos. Los segundos necesitan Python 3. Para las pruebas rápidas solamente, añada `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
+Los `GeneratedCodeTests` y los `ExampleRunTests` compilan y ejecutan proyectos reales, y tardan varios minutos. Los segundos necesitan Python 3, y Rust para sus ejemplos. GitHub Actions ejecuta todas las pruebas en Windows, Linux y macOS. Para las pruebas rápidas solamente, añada `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.

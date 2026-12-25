@@ -30,7 +30,7 @@ MCPSoftMaker создаёт программы без того, чтобы вы 
 
 | Инструмент | Для чего нужен | Проверка в терминале |
 | --- | --- | --- |
-| Windows 10 или 11 | Установщик. Сама программа создана на Avalonia, но проверена только в Windows |  |
+| Windows 10 или 11, Linux с графическим рабочим столом или macOS | MCPSoftMaker |  |
 | .NET 11 SDK, https://dotnet.microsoft.com | MCPSoftMaker и проекты C# | `dotnet --version` |
 | Git, https://git-scm.com | История каждого проекта | `git --version` |
 | Claude Code или его расширение для Visual Studio Code, с выполненным входом | Написание программ. Готовым примерам он не нужен | `claude --version` |
@@ -43,6 +43,7 @@ MCPSoftMaker создаёт программы без того, чтобы вы 
 | Python | Python 3 с сайта https://www.python.org |
 | TypeScript или JavaScript | Node.js с сайта https://nodejs.org |
 | Java | Java JDK и Maven, https://maven.apache.org |
+| Rust | Rust с https://rustup.rs. В Windows его установщик предлагает также инструменты C++ из Visual Studio: согласитесь |
 | Android application | Android Studio, в состав которой входят Java и Android SDK |
 | Local language models | Ollama, https://ollama.com |
 
@@ -62,14 +63,27 @@ cd GBNEWS
 
 ### 2.3 Установка со значком
 
+В Windows:
+
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 ```
 
-1. Сценарий собирает MCPSoftMaker и копирует его вместе с примерами в `%LOCALAPPDATA%\Programs\MCPSoftMaker`. Права администратора не нужны.
-2. На рабочем столе появляется значок **MCPSoftMaker**. Дважды щёлкните по нему.
+В Linux, macOS и других системах Unix:
 
-Чтобы попробовать без установки: `dotnet run --project MCPSoftMaker\src\MCPSoftMaker`
+```
+./MCPSoftMaker/install.sh
+```
+
+Сценарий собирает MCPSoftMaker и копирует его вместе с примерами. Права администратора не нужны. Затем запустите его значком:
+
+| Система | Значок | Папка программы |
+| --- | --- | --- |
+| Windows | На рабочем столе | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Linux и другие Unix | В меню приложений. В терминале: `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
+| macOS | В папке «Программы» вашей домашней папки | `~/Applications/MCPSoftMaker.app` |
+
+Чтобы попробовать без установки: `dotnet run --project MCPSoftMaker/src/MCPSoftMaker`
 
 ### 2.4 Выбор языка
 
@@ -82,27 +96,23 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 Это необязательно: так вы сможете создавать и изменять дизайны из беседы (глава 10).
 
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1 -ClaudeCode
+powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   (Windows)
+./MCPSoftMaker/install.sh --claude-code                                         (Linux, macOS)
 ```
 
 Перезапустите Claude Code и попросите: «открой MCPSoftMaker».
 
 ### 2.6 Обновление
 
-Закройте MCPSoftMaker и использующие его сеансы Claude Code, затем:
-
-```
-git pull
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
-```
+Закройте MCPSoftMaker и сеансы Claude Code, которые его используют, выполните `git pull` и установите его снова, как в главе 2.3.
 
 Ваши проекты сохраняются. База данных предыдущей версии обновляется сама при первом запуске.
 
 ### 2.7 Удаление
 
 1. Если вы подключали Claude Code, выполните `claude mcp remove --scope user softmaker`.
-2. Удалите значок с рабочего стола и папку `%LOCALAPPDATA%\Programs\MCPSoftMaker`.
-3. Чтобы удалить также список проектов, их дизайны и финализированные программы, удалите `%LOCALAPPDATA%\MCPSoftMaker`. Папки ваших проектов находятся в другом месте и остаются.
+2. Удалите значок и папку программы (глава 2.3). В Linux значок — это файл `~/.local/share/applications/mcpsoftmaker.desktop`.
+3. Чтобы удалить также список проектов, их дизайны и финализированные программы, удалите папку данных: `%LOCALAPPDATA%\MCPSoftMaker` в Windows, `~/.local/share/MCPSoftMaker` в Linux, `~/Library/Application Support/MCPSoftMaker` в macOS. Папки ваших проектов находятся в другом месте и остаются.
 
 ## 3. Первые шаги: запуск примера за пять минут
 
@@ -117,9 +127,9 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 5. Первая сборка занимает немного больше времени. Когда сервер готов, появляется **OPEN IN BROWSER**: нажмите её.
 6. Нажмите **STOP**, когда закончите.
 
-Всего есть 47 примеров:
+Всего есть 51 примеров:
 
-- **WORKING PROGRAM** (14): код и тесты включены. Учётная запись Claude не нужна.
+- **WORKING PROGRAM** (18): код и тесты включены. Учётная запись Claude не нужна.
 - **DESIGN** (33): экраны, связи, функции и данные нарисованы, а проект начинается с пустого первого экрана. Измените дизайн по своему желанию, затем поручите Claude Code написать программу (глава 6).
 
 ![Два примера в браузере](../images/example-sites.png)
@@ -161,6 +171,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker\install.ps1
 | --- | --- |
 | Программу для Windows, Linux и Mac | GUI application, C#, Avalonia |
 | Программу для Windows | GUI application, C#, WPF or Windows Forms |
+| Быстрая программа в одном небольшом файле | Графическое приложение, веб-сервер или веб-API на Rust |
 | Простую программу на Python | GUI application, Python, Tkinter |
 | Веб-сайт почти без JavaScript | Web server, C# Razor Pages, or Python Django |
 | Страницы, которые меняются без перезагрузки | Web server, Blazor or React |
@@ -323,7 +334,7 @@ Claude Code может изменять файлы проекта и выпол�
 
 ### Резервная копия
 
-Используйте **EXPORT** перед большим изменением или перед удалением проекта. Чтобы сохранить всё, скопируйте также `%LOCALAPPDATA%\MCPSoftMaker`, когда MCPSoftMaker закрыт.
+Используйте **EXPORT** перед большим изменением или перед удалением проекта. Чтобы сохранить всё, скопируйте также папку данных (глава 2.7), когда MCPSoftMaker закрыт.
 
 ## 9. Использование ваших приложений
 
@@ -343,8 +354,8 @@ Claude Code может изменять файлы проекта и выпол�
 | REMOVE | Убирает её из списка. Проект сохраняется |
 
 - Веб-программа останавливается, когда вы закрываете MCPSoftMaker.
-- Две веб-программы C# могут работать вместе: вторая сама получает другой порт.
-- Файлы, которые программа C# записала в свою папку, сохраняются при финализации новой версии. **REMOVE** удаляет их.
+- Две веб-программы на C# или Rust могут работать вместе: вторая сама получает другой порт.
+- Файлы, которые программа на C# или Rust записала в свою папку, сохраняются при финализации новой версии. **REMOVE** удаляет их.
 - Программа на Python, Node.js или Java запускается из папки своего проекта: не перемещайте эту папку.
 
 ## 10. Работа из беседы с Claude
@@ -376,7 +387,7 @@ Claude Code может изменять файлы проекта и выпол�
 | The program could not be built, during the installation<br>Не удалось собрать программу во время установки | Проверьте `dotnet --version`: номер должен начинаться с 11 |
 | Close MCPSoftMaker... before installing<br>Закройте MCPSoftMaker... перед установкой | Закройте окно и использующие его сеансы Claude Code |
 | Claude Code was not found<br>Claude Code не найден | Установите Claude Code или его расширение для Visual Studio Code и войдите в учётную запись |
-| Python, npm or Maven was not found<br>Python, npm или Maven не найден | Установите инструмент языка (глава 2.1) и перезапустите MCPSoftMaker |
+| Python, npm, Maven or Rust was not found<br>Python, npm, Maven или Rust не найден | Установите инструмент языка (глава 2.1) и перезапустите MCPSoftMaker |
 | No example was found<br>Не найдено ни одного примера | Установите снова: примеры копируются рядом с программой |
 | The project folder is not empty<br>Папка проекта не пуста | Выберите другое имя или другую папку |
 | A project is already named...<br>Уже есть проект с именем... | Выберите другое имя или переименуйте первый проект в PROJECTS |

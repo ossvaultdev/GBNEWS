@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.title }}{% endblock %}
+{% block content %}
+<h1>{{ recipe.title }}</h1>
+<form>
+  <label for="guests">Guests</label>
+  <input id="guests" name="guests" type="number" min="1" max="50" value="{{ guests }}">
+  <button>Compute</button>
+</form>
+<ul>
+  {% for ingredient in ingredients %}
+  <li>{{ ingredient.amount() }} {{ ingredient.unit }} {{ ingredient.name }}</li>
+  {% endfor %}
+</ul>
+<p class="steps">{{ recipe.steps }}</p>
+{% endblock %}

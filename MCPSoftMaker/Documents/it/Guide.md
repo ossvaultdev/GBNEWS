@@ -99,7 +99,7 @@ Ciò che scrivi, il contenuto degli esempi, i disegni nel database, le risposte 
 
 | File | Contenuto |
 | --- | --- |
-| `src/<Name>` | Il codice sorgente (`app` in Python, `src` in TypeScript e Java) |
+| `src/<Name>` | Il codice sorgente (`app` in Python, `src` in TypeScript, Java e Rust) |
 | `tests` | I test automatici, se scelti |
 | `README.md` | I comandi per avviare e provare il programma |
 | `.gitignore`, `.gitattributes`, `.editorconfig` | Le impostazioni di Git e degli editor |
@@ -118,7 +118,7 @@ La prima versione è registrata subito in Git.
 | `<Name>.Agents`, `<Name>.AgentApp` | Gli agenti IA, e un programma per avviarli in un terminale |
 | `<Name>.Api` | Il server REST per le altre tre |
 
-Un programma C# le usa direttamente. Un programma Python, TypeScript o Java le usa attraverso il server REST.
+Un programma C# le usa direttamente. Un programma Python, TypeScript, Java o Rust le usa attraverso il server REST.
 
 ## 4. DESIGN
 
@@ -267,6 +267,7 @@ La conversazione continua da una richiesta alla successiva. Claude Code può mod
 | Python | `python -m pytest`, `pip install`, `py_compile`; per Django, `makemigrations`, `migrate` e `check` |
 | TypeScript, JavaScript | `npm install`, `npm run build`, `npm test` |
 | Java | `mvn test`, `compile`, `package` |
+| Rust | `cargo build`, `check`, `test`, `clippy`, `fmt`, `add` |
 
 MCPSoftMaker trova Claude Code nel PATH, nella sua cartella abituale, o nell'estensione di Visual Studio Code o Cursor. Imposta `MCPSOFTMAKER_CLAUDE` per usarne un altro.
 
@@ -289,7 +290,7 @@ I comandi sono nell'appendice A. `<Name>.Api` può essere avviato allo stesso mo
 ### Che cosa fa FINALIZE
 
 1. Esegue i test. Un errore ferma tutto.
-2. Un programma C# è pubblicato in Release in `%LOCALAPPDATA%\MCPSoftMaker\apps`, separato dal progetto: puoi continuare a cambiare il codice mentre usi la versione finita. I file che la versione precedente ha scritto nella sua cartella sono copiati nella nuova.
+2. Un programma C# o Rust è compilato in Release nella cartella `apps` dei dati (capitolo 19), separato dal progetto: puoi continuare a cambiare il codice mentre usi la versione finita. I file che la versione precedente ha scritto nella sua cartella sono copiati nella nuova.
 3. Un programma Python, Node.js, Java o .NET MAUI conserva i suoi comandi e si avvia dal suo progetto.
 4. La versione, le note e la data sono registrate.
 
@@ -345,7 +346,7 @@ REMOVE elimina il progetto dal database, con le sue richieste e il suo programma
 
 *EXAMPLES.*
 
-47 esempi coprono ogni framework e questi settori: primi passi, intelligenza artificiale, aziende, finanza, giochi, media, applicazioni mobili, scienza e istruzione, API web e siti web. 14 sono programmi funzionanti con i loro test; 33 sono disegni. L'elenco completo è in `MCPSoftMaker/Examples/README.md`.
+51 esempi coprono ogni framework e questi settori: primi passi, intelligenza artificiale, aziende, finanza, giochi, media, applicazioni mobili, scienza e istruzione, API web e siti web. 18 sono programmi funzionanti con i loro test; 33 sono disegni. L'elenco completo è in `MCPSoftMaker/Examples/README.md`.
 
 Un esempio è una cartella con lo stesso contenuto di un progetto esportato. Per aggiungere il tuo:
 
@@ -386,8 +387,9 @@ Ascolta su `http://127.0.0.1:5080`, solo per questo computer. Con la variabile `
 
 | Installazione | Comando |
 | --- | --- |
-| Nel repository GBNEWS | `dotnet build MCPSoftMaker\src\MCPSoftMaker -c Release`, poi riavvia Claude Code e approva il server `softmaker` |
-| In ogni cartella | `install.ps1 -ClaudeCode` |
+| Nel repository GBNEWS | `dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release`, poi riavvia Claude Code e approva il server `softmaker` |
+| In ogni cartella, su Windows | `install.ps1 -ClaudeCode` |
+| In ogni cartella, su Linux e macOS | `install.sh --claude-code` |
 
 | Strumento | Che cosa fa |
 | --- | --- |
@@ -430,10 +432,13 @@ SYNCHRONIZE registra le modifiche, riceve quelle di GitHub, poi invia le tue. Un
 
 | Elemento | Luogo |
 | --- | --- |
-| Database | `%LOCALAPPDATA%\MCPSoftMaker\softmaker.db`, o il file indicato da `MCPSOFTMAKER_DB` |
-| Programmi C# finalizzati | `apps`, accanto al database |
+| Cartella dei dati su Windows | `%LOCALAPPDATA%\MCPSoftMaker` |
+| Cartella dei dati su Linux e altri Unix | `~/.local/share/MCPSoftMaker` |
+| Cartella dei dati su macOS | `~/Library/Application Support/MCPSoftMaker` |
+| Database | `softmaker.db`, nella cartella dei dati, o il file indicato da `MCPSOFTMAKER_DB` |
+| Programmi C# e Rust finalizzati | `apps`, accanto al database |
 | Lingua dell'interfaccia | `language.txt`, accanto al database |
-| Programma installato ed esempi | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Programma installato ed esempi | `%LOCALAPPDATA%\Programs\MCPSoftMaker` su Windows, `~/.local/opt/mcpsoftmaker` su Linux, `~/Applications/MCPSoftMaker.app` su macOS |
 | Disegno letto da Claude Code | `.softmaker/DESIGN.md`, in ogni progetto |
 | Parametri degli agenti | `.softmaker/agents`, nel progetto |
 | Strumenti di Claude Code | `.claude` e `.mcp.json`, nel progetto |
@@ -464,7 +469,7 @@ SYNCHRONIZE registra le modifiche, riceve quelle di GitHub, poi invia le tue. Un
 | `Documents` | I documenti in dieci lingue, le loro immagini e `build.py`, che scrive i file PDF |
 
 ```
-dotnet test MCPSoftMaker\tests\MCPSoftMaker.Tests
+dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
 Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
@@ -474,9 +479,10 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 - Il disegno non è riletto dal codice: una modifica fatta a mano nel codice non appare nell'interfaccia.
 - Un repository GitHub deve prima essere creato su GitHub.
 - I plug e le schermate pronte sono un disegno: Claude Code scrive il loro codice.
-- MCPSoftMaker è stato provato solo su Windows.
-- I 14 esempi funzionanti sono stati compilati, e i loro test riescono, su Windows. I 33 disegni sono stati importati; i programmi che Claude Code scrive a partire da essi non sono stati provati.
-- RUN e FINALIZE sono stati provati con progetti C# e Python. I comandi per Node.js e Java sono quelli del loro README, ma non sono stati provati da RUN.
+- MCPSoftMaker è compilato, installato e provato su Windows, Linux (Ubuntu) e macOS da GitHub Actions. Su macOS vengono eseguiti tutti i test tranne quello che verifica che la disposizione sia la stessa in tutte le lingue, che dipende dalla misura del testo del sistema. Su Linux e macOS nessuno ha ancora usato la sua finestra a mano. Un altro sistema Unix, come FreeBSD, richiede una versione di .NET 11 apposita, e non è stato provato.
+- Su Linux e macOS, **STOP** chiude subito un programma finalizzato con una finestra, senza chiedere di salvare.
+- I 18 esempi funzionanti sono stati compilati, e i loro test riescono. I 33 disegni sono stati importati; i programmi che Claude Code scrive a partire da essi non sono stati provati.
+- RUN e FINALIZE sono stati provati con progetti C#, Python e Rust. I comandi per Node.js e Java sono quelli del loro README, ma non sono stati provati da RUN.
 - La finestra Kivy e il progetto Java per Android non sono stati eseguiti. Nessuna applicazione è stata installata su un telefono. .NET MAUI per computer è stato avviato su Windows, non su un Mac.
 - I Dockerfile e i workflow GitHub Actions non sono stati eseguiti.
 - Gli agenti sono stati provati con server Claude e Ollama simulati.
@@ -511,12 +517,16 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | `swing` | Swing | Java | GUI application | GPL-2.0 with Classpath Exception | `mvn compile exec:java` |
 | `spring-thymeleaf` | Spring Boot with Thymeleaf pages | Java | Web server | Apache-2.0 | `mvn spring-boot:run` |
 | `spring-api` | Spring Boot REST | Java | API web | Apache-2.0 | `mvn spring-boot:run` |
+| `egui` | egui (eframe) | Rust | GUI application | MIT / Apache-2.0 | `cargo run` |
+| `axum-askama` | Axum con pagine Askama | Rust | Web server | MIT / Apache-2.0 | `cargo run` |
+| `axum` | Axum | Rust | API web | MIT | `cargo run` |
 | `avalonia-mobile` | Avalonia: Android, iPhone and computer | C# | Mobile application | MIT | `dotnet run --project src/App.Desktop` |
 | `maui` | .NET MAUI: Android and iPhone | C# | Mobile application | MIT | `dotnet build src/App -t:Run -f net11.0-android` |
 | `pwa` | Blazor WebAssembly: web application that the phone installs | C# | Mobile application | MIT | `dotnet run --project src/App` |
 | `kivy` | Kivy: Android, iPhone and computer | Python | Mobile application | MIT | `python -m app.main` |
 | `expo` | React Native with Expo: Android and iPhone | TypeScript | Mobile application | MIT | `npm start` |
 | `android-java` | Android views | Java | Mobile application | Apache-2.0 | `gradle installDebug` |
+| `dioxus` | Dioxus: Android, iPhone e computer | Rust | Mobile application | MIT / Apache-2.0 | `cargo run` |
 
 `App` è il nome del progetto. I pacchetti di un progetto Python o Node.js sono installati per primi: RUN lo fa da solo.
 
@@ -671,6 +681,24 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Java | libGDX | Apache-2.0 |
 | Java | FlatLaf | Apache-2.0 |
 | Java | Bootstrap | MIT |
+| Rust | Serde | MIT / Apache-2.0 |
+| Rust | Tokio | MIT |
+| Rust | SQLx | MIT / Apache-2.0 |
+| Rust | rusqlite | MIT |
+| Rust | reqwest | MIT / Apache-2.0 |
+| Rust | tracing | MIT |
+| Rust | Polars | MIT |
+| Rust | ndarray | MIT / Apache-2.0 |
+| Rust | nalgebra | Apache-2.0 |
+| Rust | Candle | MIT / Apache-2.0 |
+| Rust | Rayon | MIT / Apache-2.0 |
+| Rust | Plotters | MIT |
+| Rust | egui_plot | MIT / Apache-2.0 |
+| Rust | Bevy | MIT / Apache-2.0 |
+| Rust | rodio | MIT / Apache-2.0 |
+| Rust | rust_xlsxwriter (Excel files) | MIT / Apache-2.0 |
+| Rust | printpdf | MIT |
+| Rust | Bootstrap | MIT |
 
 ## Appendice E. Le parole dell'interfaccia
 
