@@ -116,10 +116,10 @@ MCPSoftMaker と、それを使用中の Claude Code セッションを閉じて
 5. 最初のビルドは少し時間がかかります。サーバーの準備ができると **OPEN IN BROWSER** が表示されるので、クリックします。
 6. 終わったら **STOP** をクリックします。
 
-サンプルは 53 個あります：
+サンプルは 65 個あります：
 
 - **WORKING PROGRAM**（18 個）：コードとテストが含まれています。Claude アカウントは不要です。
-- **DESIGN**（33 個）：画面、リンク、関数、データが描かれており、プロジェクトは空の最初の画面から始まります。デザインを自由に変更し、Claude Code にプログラムを書かせてください（第 6 章）。
+- **DESIGN**（47 個）：画面、リンク、関数、データが描かれており、プロジェクトは空の最初の画面から始まります。デザインを自由に変更し、Claude Code にプログラムを書かせてください（第 6 章）。
 
 ![ブラウザーで開いた 2 つのサンプル](../images/example-sites.png)
 
@@ -154,6 +154,19 @@ MCPSoftMaker と、それを使用中の Claude Code セッションを閉じて
 
 プロジェクトは、すでに起動できる小さなプログラムです。すぐに確認できます：**RUN** をクリックしてください。
 
+### SIMPLY または EXPERT
+
+![SIMPLY 表示](../images/new-project-simply.png)
+
+*SIMPLY 表示の NEW PROJECT。*
+
+ウィンドウ右上の 2 つのボタンで表示を選びます：
+
+- **SIMPLY**：最初の表示。名前、説明、フォルダー、言語、種類、保存先だけを尋ね、DESIGN、LINKS、DATA、CLAUDE CODE、RUN の 5 ページがあります。残りは MCPSoftMaker が選びます。
+- **EXPERT**：すべての選択肢とすべてのページ。このガイドはこの表示を説明します。
+
+いつでも切り替えられます。何も失われず、選択は次回も保持されます。フレームワークやコンポーネントの上にポインターを 2 秒置くと、その用途が読めます。GitHub の選択肢は最初はオフです。プロジェクトが GitHub にあるときにオンにしてください。
+
 ### どの種類とフレームワークを選ぶか
 
 | 作りたいもの | 選ぶもの |
@@ -175,8 +188,7 @@ MCPSoftMaker と、それを使用中の Claude Code セッションを閉じて
 | Automated tests<br>自動テスト | できれば常に。RUN と FINALIZE がプログラムの確認に使います |
 | Build on GitHub at each push<br>プッシュのたびに GitHub でビルド | プロジェクトが GitHub にある |
 | Dockerfile | Web サーバーをコンテナーで公開する |
-| REST API server in C#<br>C# の REST API サーバー | 他のプログラムやスマートフォンからモデル、エージェント、金融機能を使う必要がある |
-| Financial functions and screens<br>金融機能と画面 | 価格、予測、金融ニュースが必要 |
+| REST API server in C#<br>C# の REST API サーバー | 他のプログラムやスマートフォンからモデルやエージェントを使う必要がある |
 | Ready-made screens<br>既製の画面 | 科学、管理業務、金融、動画と音声、ゲームのいずれかの分野が合っている |
 | AI agents, Claude Code tools<br>AI エージェント、Claude Code ツール | 必要なものがすでに決まっている。どちらも後から追加できます |
 | Security library<br>セキュリティライブラリ | プログラムが、データの暗号化、TCP での通信、または後量子暗号を、外部パッケージなしで必要とするとき |
@@ -231,6 +243,27 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 
 型は integer（整数）、real（小数）、text（テキスト）、boolean（真偽値）、date（日付）です。**CREATE THE FILE** は、SQLite データベース、または JSON、CSV、XML ファイルを作成します。既存のファイルを置き換えることはありません。
 
+テーブルのエディターはページの中央にあります：
+
+| ボタン | 動作 |
+| --- | --- |
+| STRUCTURE | テーブルとそのフィールド。 |
+| CONTENT | ファイルの行：読む、追加、変更、削除。 |
+| SQL | テーブルを作るコマンドと、自分のコマンド。 |
+| READ THE FILE | ファイルのテーブルを設計に取り込みます。 |
+| UPDATE THE FILE | データベースを設計に合わせます。行は残り、先にコピーが作られます。 |
+| WIDE VIEW | エディターの横のパネルを隠す、または表示します。 |
+
+![行のエディター](../images/data-content.png)
+
+*CONTENT：テーブルの行をその場で変更します。*
+
+テーブルのテキストでは、フィールドの型の後に次の語を書けます：`key`（キー）、`required`（必須）、`unique`（一意）、値を付けた `default`、別のテーブルとそのフィールドを付けた `references`：
+
+```
+Orders: Id integer, CustomerId integer required references Customers.Id, State text default 'new'
+```
+
 ここにも依頼にもパスワードを書かないでください。これらのテキストは暗号化されず、デザインはプロジェクトとともに GitHub に送られます。
 
 ### 5.5 モデルまたはエージェント
@@ -239,6 +272,18 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 - **AGENTS** は AI エージェントを追加します。**Start from** で **Assistant** または **Researcher** を選び、指示と制限を変更してから追加します。
 
 Claude エージェントは使用するたびに課金され、キーは変数 `ANTHROPIC_API_KEY` に設定します。Ollama エージェントはお使いのコンピューターで無料で動作します。
+
+### 5.6 プロパティと操作
+
+プロパティは Claude Code がコードを書く前の準備で、Claude Code はそれを守ります。プロパティの上の **ACTIONS** ボタンは、よくある作業を Claude Code なしですぐに行います。例：
+
+| オブジェクト | PROPERTIES | ACTIONS |
+| --- | --- | --- |
+| 画面 | **Title** (タイトル), **Color theme** (配色テーマ), **First screen** (最初の画面), **Sign-in required** (サインインが必要) | **DUPLICATE** (複製), **ADD A SCREEN OPENED BY THIS ONE** (この画面が開く画面を追加), **WRITE THIS SCREEN WITH CLAUDE** (この画面を CLAUDE に書かせる) |
+| プラグ | **Data shown** (表示するデータ), **Required** (必須), **Format to check** (確認する形式), **Text color** (文字の色), **Keyboard shortcut** (ショートカットキー) | **DUPLICATE** (複製), **CENTER** (中央に置く), **FULL WIDTH** (幅いっぱい), **ADD ITS FUNCTION** (関数を追加) |
+| リンク | **How it opens** (開き方), **Transition** (切り替え効果), **Only when** (次の場合のみ) | **REVERSE** (逆にする), **ADD THE LINK BACK** (戻りのリンクを追加), **ADD THE BUTTON THAT OPENS IT** (これを開くボタンを追加) |
+| 関数とステップ | **When it runs** (実行のタイミング), **Keep the result as** (結果の保存名), **If it fails** (失敗した場合), **Number of tries** (試行回数) | **DUPLICATE** (複製), **ADD THE NEXT STEP** (次のステップを追加), **INSERT A STEP** (ステップを挿入), **ARRANGE THE STEPS** (ステップを整理) |
+| データ | **First rows to add** (最初に追加する行), **Back up** (バックアップ), **Encrypted connection** (暗号化接続) | **DUPLICATE** (複製) |
 
 ## 6. Claude Code にプログラムを書かせる
 
@@ -401,4 +446,4 @@ MCPSoftMaker を Claude Code に接続すると（第 2.5 章）、自分の言�
 - 大きな変更を試す前に、プロジェクトに **DUPLICATE** を使ってください。
 - 機密情報は環境変数に保存し、デザイン、依頼、コードには決して書かないでください。
 - 他の人のために Web プログラムを公開する前に、サインインと HTTPS を追加してください。
-- 予測は金融上の助言ではなく、AI は間違えることがあります。重要な結果は確認してください。
+- AI は間違えることがあります。重要な結果は確認してください。

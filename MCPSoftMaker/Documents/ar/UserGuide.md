@@ -126,10 +126,10 @@ claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Content
 5. يستغرق البناء الأول وقتًا أطول قليلًا. عندما يصبح الخادم جاهزًا، يظهر **OPEN IN BROWSER**: انقر عليه.
 6. انقر على **STOP** عند الانتهاء.
 
-يوجد 53 مثالًا:
+يوجد 65 مثالًا:
 
 - **WORKING PROGRAM** ‏(18): الشيفرة واختباراتها مضمّنة. لا حاجة إلى حساب Claude.
-- **DESIGN** ‏(33): الشاشات والروابط والدوال والبيانات مرسومة، ويبدأ المشروع بشاشة أولى فارغة. غيّر التصميم كما تشاء، ثم دع Claude Code يكتب البرنامج (الفصل 6).
+- **DESIGN** ‏(47): الشاشات والروابط والدوال والبيانات مرسومة، ويبدأ المشروع بشاشة أولى فارغة. غيّر التصميم كما تشاء، ثم دع Claude Code يكتب البرنامج (الفصل 6).
 
 ![مثالان في المتصفح](../images/example-sites.png)
 
@@ -164,6 +164,19 @@ claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Content
 
 المشروع برنامج صغير يعمل بالفعل. يمكنك التحقق من ذلك فورًا: انقر على **RUN**.
 
+### SIMPLY أو EXPERT
+
+![عرض SIMPLY](../images/new-project-simply.png)
+
+*NEW PROJECT في عرض SIMPLY.*
+
+زران في أعلى يمين النافذة يحددان العرض:
+
+- **SIMPLY**: العرض الأول. يطلب الاسم والوصف والمجلد واللغة والنوع والتخزين فقط، وله خمس صفحات: DESIGN وLINKS وDATA وCLAUDE CODE وRUN. ويختار MCPSoftMaker الباقي.
+- **EXPERT**: كل الخيارات وكل الصفحات. يصف هذا الدليل هذا العرض.
+
+يمكنك التغيير في أي وقت: لا يضيع شيء، ويُحفظ اختيارك للمرة التالية. أبق المؤشر ثانيتين على إطار عمل أو مكوّن لتقرأ فائدته. خيارات GitHub غير محددة في البداية: حددها عندما يكون المشروع على GitHub.
+
 ### أي نوع وأي إطار عمل؟
 
 | تريد | اختر |
@@ -185,8 +198,7 @@ claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Content
 | Automated tests<br>اختبارات آلية | دائمًا إن أمكن: يستخدمها RUN وFINALIZE للتحقق من البرنامج |
 | Build on GitHub at each push<br>البناء على GitHub عند كل push | يكون المشروع على GitHub |
 | Dockerfile | ستنشر خادم ويب في حاوية |
-| REST API server in C#‎<br>خادم REST API بلغة C#‎ | يجب أن يستخدم برنامج آخر أو هاتف نماذجك أو وكلاءك أو دوالك المالية |
-| Financial functions and screens<br>دوال وشاشات مالية | تحتاج إلى أسعار أو توقعات أو أخبار مالية |
+| REST API server in C#‎<br>خادم REST API بلغة C#‎ | يجب أن يستخدم برنامج آخر أو هاتف نماذجك أو وكلاءك |
 | Ready-made screens<br>شاشات جاهزة | يناسبك أحد المجالات: العلوم أو الإدارة أو المالية أو الفيديو والصوت أو الألعاب |
 | AI agents, Claude Code tools<br>وكلاء ذكاء اصطناعي وأدوات Claude Code | تعرف مسبقًا ما تريده منها. ويمكن إضافة الاثنين لاحقًا |
 | Security library<br>مكتبة الأمان | عندما يحتاج برنامجك إلى تشفير البيانات أو التواصل عبر TCP أو استخدام تعمية ما بعد الكمّ، دون حزمة خارجية |
@@ -243,6 +255,27 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 
 </div>
 
+يوجد محرر الجداول في وسط الصفحة:
+
+| الزر | ما يفعله |
+| --- | --- |
+| STRUCTURE | الجداول وحقولها. |
+| CONTENT | صفوف الملف: قراءة وإضافة وتعديل وحذف. |
+| SQL | الأوامر التي تنشئ الجداول، وأوامرك الخاصة. |
+| READ THE FILE | يجلب جداول الملف إلى التصميم. |
+| UPDATE THE FILE | يجعل قاعدة البيانات تتبع التصميم. تبقى صفوفها، وتؤخذ نسخة قبل ذلك. |
+| WIDE VIEW | يخفي اللوحات المجاورة للمحرر أو يظهرها. |
+
+![محرر الصفوف](../images/data-content.png)
+
+*CONTENT: صفوف جدول تُعدل في مكانها.*
+
+في نص الجدول، يمكن أن تتبع هذه الكلمات نوع الحقل: `key` (مفتاح) و`required` (إلزامي) و`unique` (فريد) و`default` مع قيمة و`references` مع جدول آخر وحقله:
+
+```
+Orders: Id integer, CustomerId integer required references Customers.Id, State text default 'new'
+```
+
 الأنواع هي integer (عدد صحيح) وreal (عدد عشري) وtext (نص) وboolean (صح أو خطأ) وdate (تاريخ). يكتب **CREATE THE FILE** قاعدة بيانات SQLite أو ملف JSON أو CSV أو XML. ولا يستبدل أبدًا ملفًا موجودًا.
 
 لا تكتب أبدًا كلمة مرور هنا ولا في طلب: هذه النصوص غير مشفّرة، والتصميم يُرسل إلى GitHub مع المشروع.
@@ -253,6 +286,18 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 - يضيف **AGENTS** وكيل ذكاء اصطناعي. اختر **Assistant** أو **Researcher** في **Start from**، وغيّر تعليماته وحدوده، ثم أضفه.
 
 تُحتسب تكلفة وكيل Claude عن كل استخدام، بمفتاح في المتغير `ANTHROPIC_API_KEY`. أما وكيل Ollama فيعمل على حاسوبك دون أي تكلفة.
+
+### 5.6 الخصائص والإجراءات
+
+تهيئ الخصائص العمل قبل أن يكتب Claude Code الشيفرة، وهو يلتزم بها. وينجز زر **ACTIONS**، فوق الخصائص، الأعمال الشائعة فورًا دون Claude Code. بعض الأمثلة:
+
+| الكائن | PROPERTIES | ACTIONS |
+| --- | --- | --- |
+| الشاشة | **Title** (العنوان), **Color theme** (سمة الألوان), **First screen** (الشاشة الأولى), **Sign-in required** (تسجيل الدخول إلزامي) | **DUPLICATE** (تكرار), **ADD A SCREEN OPENED BY THIS ONE** (إضافة شاشة تفتحها هذه), **WRITE THIS SCREEN WITH CLAUDE** (كتابة هذه الشاشة مع CLAUDE) |
+| العنصر | **Data shown** (البيانات المعروضة), **Required** (إلزامي), **Format to check** (الصيغة المطلوب فحصها), **Text color** (لون النص), **Keyboard shortcut** (اختصار لوحة المفاتيح) | **DUPLICATE** (تكرار), **CENTER** (توسيط), **FULL WIDTH** (العرض الكامل), **ADD ITS FUNCTION** (إضافة دالته) |
+| الرابط | **How it opens** (طريقة الفتح), **Transition** (الانتقال), **Only when** (فقط عندما) | **REVERSE** (عكس), **ADD THE LINK BACK** (إضافة رابط العودة), **ADD THE BUTTON THAT OPENS IT** (إضافة الزر الذي يفتحها) |
+| الدالة والخطوة | **When it runs** (وقت التنفيذ), **Keep the result as** (حفظ النتيجة باسم), **If it fails** (عند الفشل), **Number of tries** (عدد المحاولات) | **DUPLICATE** (تكرار), **ADD THE NEXT STEP** (إضافة الخطوة التالية), **INSERT A STEP** (إدراج خطوة), **ARRANGE THE STEPS** (ترتيب الخطوات) |
+| البيانات | **First rows to add** (أول الصفوف المضافة), **Back up** (النسخ الاحتياطي), **Encrypted connection** (اتصال مشفّر) | **DUPLICATE** (تكرار) |
 
 ## 6. جعل Claude Code يكتب البرنامج
 
@@ -415,6 +460,6 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 - استخدم **DUPLICATE** لنسخ المشروع قبل تجربة تغيير كبير.
 - احفظ الأسرار في متغيرات البيئة، وليس أبدًا في تصميم أو طلب أو في الشيفرة.
 - أضف تسجيل دخول وHTTPS قبل نشر برنامج ويب لأشخاص آخرين.
-- التوقع ليس نصيحة مالية، وقد يخطئ الذكاء الاصطناعي: تحقق من النتائج المهمة.
+- قد يخطئ الذكاء الاصطناعي: تحقق من النتائج المهمة.
 
 </div>

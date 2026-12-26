@@ -114,10 +114,10 @@ Your projects are kept. The database of an earlier version is updated by itself 
 5. The first build takes a little longer. When the server is ready, **OPEN IN BROWSER** appears: click it.
 6. Click **STOP** when you have finished.
 
-There are 53 examples:
+There are 65 examples:
 
 - **WORKING PROGRAM** (18): the code and its tests are included. They need no Claude account.
-- **DESIGN** (33): the screens, links, functions and data are drawn, and the project starts with an empty first screen. Change the design as you like, then let Claude Code write the program (chapter 6).
+- **DESIGN** (47): the screens, links, functions and data are drawn, and the project starts with an empty first screen. Change the design as you like, then let Claude Code write the program (chapter 6).
 
 ![Two examples in the browser](images/example-sites.png)
 
@@ -152,6 +152,19 @@ The [list of the examples](../Examples/README.md) describes them all.
 
 The project is a small program that already starts. You can check it at once: click **RUN**.
 
+### SIMPLY or EXPERT
+
+![The SIMPLY view](images/new-project-simply.png)
+
+*NEW PROJECT in the SIMPLY view.*
+
+Two buttons at the top right of the window choose the view:
+
+- **SIMPLY**: The first view. It asks only for the name, the description, the folder, the language, the type and the storage, and has five pages: DESIGN, LINKS, DATA, CLAUDE CODE and RUN. MCPSoftMaker chooses the rest.
+- **EXPERT**: Every option and every page. This guide describes this view.
+
+You can change at any moment: nothing is lost, and the choice is kept for the next time. Leave the pointer for two seconds on a framework or on a component to read what it is for. The options for GitHub are not ticked at first: tick them when the project is on GitHub.
+
 ### Which type and framework?
 
 | You want | Choose |
@@ -173,8 +186,7 @@ The project is a small program that already starts. You can check it at once: cl
 | Automated tests | Always, if you can: RUN and FINALIZE use them to check the program |
 | Build on GitHub at each push | The project is on GitHub |
 | Dockerfile | You will publish a web server in a container |
-| REST API server in C# | Another program or a phone must use your models, agents or financial functions |
-| Financial functions and screens | You need prices, forecasts or financial news |
+| REST API server in C# | Another program or a phone must use your models or agents |
 | Ready-made screens | A field suits you: science, administration, finance, video and audio, games |
 | AI agents, Claude Code tools | You already know which ones you want. Both can be added later |
 | Security library | Your program must encrypt data, talk over TCP, or use post-quantum cryptography, with no outside package |
@@ -229,6 +241,27 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 
 The types are integer, real, text, boolean and date. **CREATE THE FILE** writes the SQLite database, or the JSON, CSV or XML file. It never replaces an existing file.
 
+The editor of the tables is in the middle of the page:
+
+| Button | What it does |
+| --- | --- |
+| STRUCTURE | The tables and their fields. |
+| CONTENT | The rows of the file: read, add, change, delete. |
+| SQL | The commands that create the tables, and your own commands. |
+| READ THE FILE | Brings the tables of the file into the design. |
+| UPDATE THE FILE | Makes the database follow the design. Its rows are kept, and a copy is made before. |
+| WIDE VIEW | Hides or shows the panels beside the editor. |
+
+![The editor of the rows](images/data-content.png)
+
+*CONTENT: the rows of a table, changed in place.*
+
+In the text of a table, these words can follow the type of a field: `key`, `required`, `unique`, `default` with a value, and `references` with another table and its field:
+
+```
+Orders: Id integer, CustomerId integer required references Customers.Id, State text default 'new'
+```
+
 Never write a password here, nor in a request: these texts are not encrypted, and the design goes to GitHub with the project.
 
 ### 5.5 A model or an agent
@@ -237,6 +270,18 @@ Never write a password here, nor in a request: these texts are not encrypted, an
 - **AGENTS** adds an AI agent. Choose **Assistant** or **Researcher** in **Start from**, change its instructions and its limits, then add it.
 
 A Claude agent is billed for each use, with a key in the variable `ANTHROPIC_API_KEY`. An Ollama agent runs on your computer without any cost.
+
+### 5.6 Properties and actions
+
+The properties prepare the work before Claude Code writes the code, which respects them. The **ACTIONS** button, above the properties, does the common work at once, without Claude Code. Some examples:
+
+| Object | PROPERTIES | ACTIONS |
+| --- | --- | --- |
+| Screen | **Title**, **Color theme**, **First screen**, **Sign-in required** | **DUPLICATE**, **ADD A SCREEN OPENED BY THIS ONE**, **WRITE THIS SCREEN WITH CLAUDE** |
+| Plug | **Data shown**, **Required**, **Format to check**, **Text color**, **Keyboard shortcut** | **DUPLICATE**, **CENTER**, **FULL WIDTH**, **ADD ITS FUNCTION** |
+| Link | **How it opens**, **Transition**, **Only when** | **REVERSE**, **ADD THE LINK BACK**, **ADD THE BUTTON THAT OPENS IT** |
+| Function and step | **When it runs**, **Keep the result as**, **If it fails**, **Number of tries** | **DUPLICATE**, **ADD THE NEXT STEP**, **INSERT A STEP**, **ARRANGE THE STEPS** |
+| Data | **First rows to add**, **Back up**, **Encrypted connection** | **DUPLICATE** |
 
 ## 6. Have Claude Code write the program
 
@@ -399,4 +444,4 @@ If the same lines changed on both sides, the exchange is cancelled and nothing i
 - **DUPLICATE** a project before you try a large change.
 - Keep secrets in environment variables, never in a design, a request or the code.
 - Add a sign-in and HTTPS before you publish a web program for other people.
-- A forecast is not financial advice, and an AI can be wrong: check the results that matter.
+- An AI can be wrong: check the results that matter.

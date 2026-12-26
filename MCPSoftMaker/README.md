@@ -15,12 +15,12 @@ project on your disk. It works on Windows, Linux and macOS.
 | [Installation guide](Documents/Installation.md) ([PDF](Documents/Installation.pdf)) | How to download and install the program, and connect it to Claude |
 | [User guide](Documents/UserGuide.md) ([PDF](Documents/UserGuide.pdf)) | How to install and use the program, step by step |
 | [Reference guide](Documents/Guide.md) ([PDF](Documents/MCPSoftMaker_Guide_EN.pdf)) | Every page, option, format and limit |
-| [Examples](Examples/README.md) | 53 projects to import |
+| [Examples](Examples/README.md) | 65 projects to import |
 | [All the languages](Documents/README.md) | The documents in eleven languages |
 
 ## A tour in images
 
-**1. Start from an example, or from a new project.** 18 examples are complete programs with their tests, and 35
+**1. Start from an example, or from a new project.** 18 examples are complete programs with their tests, and 47
 are designs to change and to have written.
 
 ![The EXAMPLES page](Documents/images/examples.png)
@@ -64,13 +64,19 @@ are designs to change and to have written.
   installs the extensions of the language in Visual Studio Code and Cursor.
 - **Workspaces**: one workspace per project, in groups. A tree shows the whole
   project. A workspace can be locked.
+- **SIMPLY and EXPERT**: two buttons at the top right choose the view. SIMPLY, the first one, shows only what
+  a small program needs. EXPERT shows every page and option.
 - **DESIGN**: drag plugs (controls or endpoints) onto a screen, move and resize
   them, then drag from an orange point to another plug to link them.
 - **LINKS**: map of the windows, MDI children, workspaces, dialogs, pages or
   resources, and of the links between them.
 - **FUNCTIONS**: steps linked to each other and to the objects of the project.
+- **Properties and actions**: screens, plugs, links, functions, steps and data have their own properties, set
+  before Claude Code writes the code. The ACTIONS menu does the common work at once: duplicate, align, reverse
+  a link, insert a step, arrange.
 - **DATA**: SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV or XML, with tables.
   SQLite and file storage can be created in the project folder.
+  An editor builds the tables, shows and changes the rows of the file, and runs SQL commands.
 - **MODELS**: a wizard (Scenario, Data, Train, Evaluate, Use) that trains a small
   text generator or a text classifier on your computer, or adds an existing Ollama
   model (LLM or multimodal).
@@ -87,7 +93,7 @@ are designs to change and to have written.
   and files ignored by Git stay out of it.
 - **Eleven languages**: the interface starts in English. The list at the top right changes it to French, German,
   Italian, Spanish, Portuguese, Chinese, Japanese, Arabic, Russian or Hindi, and every page keeps the same layout.
-- **EXAMPLES**: 53 projects for every framework, in the [Examples](Examples/README.md) folder.
+- **EXAMPLES**: 65 projects for every framework, in the [Examples](Examples/README.md) folder.
 
 ### Desktop applications
 
@@ -149,9 +155,8 @@ it through the REST server.
 | Project | Content |
 | --- | --- |
 | `<Name>.Models` | The trained models and the Ollama clients, without any package |
-| `<Name>.Finance` | The functions of LM Market Pulse: prices, indicators, forecasts, news, economic series, dividends and splits |
 | `<Name>.Agents` | The AI agents, with their limits (turns, levels, agents, tokens, minutes) and approvals |
-| `<Name>.Api` | REST server for the models, the financial functions and the agents |
+| `<Name>.Api` | REST server for the models and the agents |
 | `<Name>.Security` | The homemade security library: ciphers, TCP, and the post-quantum ML-KEM, with no package |
 
 A Claude agent uses the Claude API, which is billed separately from Claude Code:
@@ -225,7 +230,7 @@ language. Other commands are refused. Review the code before you publish it.
 - On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
 - RUN and FINALIZE have been tested with C#, Python and Rust projects. The commands for Node.js and
   Java have not been tried from RUN. An application for a phone cannot be finalized.
-- The programs that Claude Code writes from the 35 design examples have not been tested.
+- The programs that Claude Code writes from the 47 design examples have not been tested.
 - An imported project holds code that somebody else may have written: run it only if you trust
   its author.
 - The GitHub repository must already exist: MCPSoftMaker does not create it.
@@ -244,7 +249,6 @@ language. Other commands are refused. Review the code before you publish it.
   real services.
 - A small trained model imitates the style of your texts: it knows no facts. Multimodal
   models are used through Ollama, not created.
-- A forecast is not financial advice.
 - The REST server answers only the local computer and has no sign-in. Add one, with
   HTTPS, before you publish it.
 - Server databases are described in the design; Claude Code writes the connection.
@@ -265,7 +269,7 @@ data source: neither is encrypted. The design is also written to
 
 ## Structure
 
-- `src/MCPSoftMaker.Core`: metadata, project files, packages, run, applications, models, agents, finance, Git,
+- `src/MCPSoftMaker.Core`: metadata, project files, packages, run, applications, models, agents, Git,
   editors and Claude Code. `Portable` and `Templates` hold the code copied into projects.
 - `src/MCPSoftMaker`: Avalonia interface, and MCP server with `--mcp`.
 - `Examples`: one folder for each example, copied beside the program.

@@ -54,12 +54,13 @@ A page that is working keeps its place: MCPSoftMaker asks you to stop the work, 
 | Area | Purpose |
 | --- | --- |
 | List on the left | The projects, filtered by group |
-| Black bar | The tabs, then OPEN EDITOR, FOLDER and SYNCHRONIZE |
-| Header | Number, group, name, framework and folder, PLUG LIST (the plugs of the screen) and LOCK |
+| Black bar | The tabs |
+| Header | Number, group, name, framework and folder, then OPEN EDITOR, FOLDER, SYNCHRONIZE and LOCK |
+| SIMPLY, EXPERT | The view: only what a small program needs, or everything. At the top right |
 | Language list | The language of the interface, at the top right |
 | PROJECT | The tree of the whole project. A click opens the object in the right tab |
 | PALETTE | What you can drag onto the drawing area. The list at the top chooses a field |
-| PROPERTIES | The settings of the chosen object. A value is saved when you leave the field or press Enter |
+| PROPERTIES | The settings of the chosen object. A value is saved when you leave the field or press Enter. The list above them chooses a plug of the screen, and ACTIONS does the common work |
 | Bottom bar | The result of the last action, or the reason for a refusal |
 
 Choose the name of the project, at the top of the tree, to change its group and description, show the grid, ask for confirmation before each deletion, or synchronize after each generation.
@@ -90,7 +91,7 @@ What you write, the content of the examples, the designs in the database, the an
 | GitHub repository | Optional. It must exist. If it already holds a program, its files are kept |
 | Screen system | Independent windows, MDI or workspaces for a desktop application; screens one on top of another, or tabs at the bottom, for a phone |
 | Main data storage | SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV or XML |
-| Optional components | Libraries that Claude Code adds when it writes the program. "Free only" hides the paid ones |
+| Optional components | Libraries that Claude Code adds when it writes the program. "Free only" hides the paid ones. Keep the pointer on a component to read what it is for |
 | Security | The homemade security library, and for C# the obfuscation of the strings and the anti-tamper protection |
 | Editor | Visual Studio Code, Cursor, Visual Studio or Rider, found on the computer. The extensions of the language are installed in the first two |
 
@@ -113,9 +114,8 @@ The first version is recorded in Git at once.
 | Project | Content |
 | --- | --- |
 | `<Name>.Models` | The trained models and the Ollama clients, without any package |
-| `<Name>.Finance` | Prices, indicators, forecasts, news, economic series, dividends and splits |
 | `<Name>.Agents`, `<Name>.AgentApp` | The AI agents, and a program to run them in a terminal |
-| `<Name>.Api` | The REST server for the three others |
+| `<Name>.Api` | The REST server for the two others |
 | `<Name>.Security` | The homemade security library: ciphers, TCP, and the post-quantum ML-KEM, with no package |
 
 A C# program uses them directly. A Python, TypeScript, Java or Rust program uses them through the REST server. The security library is also written for Rust, as a `security` module inside the project.
@@ -150,6 +150,18 @@ The **name** of a plug becomes a name in the code: letters, digits and "_", begi
 
 The names of the plugs of each field are in appendix B.
 
+### Properties and actions
+
+The properties prepare the work before Claude Code writes the code, which respects them. The **ACTIONS** button, above the properties, does the common work at once, without Claude Code. Some examples:
+
+| Object | PROPERTIES | ACTIONS |
+| --- | --- | --- |
+| Screen | **Title**, **Color theme**, **First screen**, **Sign-in required** | **DUPLICATE**, **ADD A SCREEN OPENED BY THIS ONE**, **WRITE THIS SCREEN WITH CLAUDE** |
+| Plug | **Data shown**, **Required**, **Format to check**, **Text color**, **Keyboard shortcut** | **DUPLICATE**, **CENTER**, **FULL WIDTH**, **ADD ITS FUNCTION** |
+| Link | **How it opens**, **Transition**, **Only when** | **REVERSE**, **ADD THE LINK BACK**, **ADD THE BUTTON THAT OPENS IT** |
+| Function and step | **When it runs**, **Keep the result as**, **If it fails**, **Number of tries** | **DUPLICATE**, **ADD THE NEXT STEP**, **INSERT A STEP**, **ARRANGE THE STEPS** |
+| Data | **First rows to add**, **Back up**, **Encrypted connection** | **DUPLICATE** |
+
 ## 5. LINKS
 
 ![LINKS](images/links.png)
@@ -181,6 +193,23 @@ A **Condition** has two links, named "yes" and "no". A **Loop** repeats the step
 | PostgreSQL, SQL Server, MySQL | Server | No: Claude Code writes the connection |
 
 A table is one line: `Name: Field type, Field type`. The types are integer, real, text, boolean and date.
+
+In the text of a table, these words can follow the type of a field: `key`, `required`, `unique`, `default` with a value, and `references` with another table and its field:
+
+```
+Orders: Id integer, CustomerId integer required references Customers.Id, State text default 'new'
+```
+
+The editor of the tables is in the middle of the page:
+
+| Button | What it does |
+| --- | --- |
+| STRUCTURE | The tables and their fields. |
+| CONTENT | The rows of the file: read, add, change, delete. |
+| SQL | The commands that create the tables, and your own commands. |
+| READ THE FILE | Brings the tables of the file into the design. |
+| UPDATE THE FILE | Makes the database follow the design. Its rows are kept, and a copy is made before. |
+| WIDE VIEW | Hides or shows the panels beside the editor. |
 
 ## 8. MODELS
 
@@ -348,7 +377,7 @@ REMOVE deletes the project from the database, with its requests and its finalize
 
 *EXAMPLES.*
 
-53 examples cover every framework and these fields: getting started, artificial intelligence, business, finance, games, media, mobile applications, science and education, security, web APIs and web sites. 18 are working programs with their tests; 35 are designs. The complete list is in `MCPSoftMaker/Examples/README.md`.
+65 examples cover every framework and these fields: getting started, artificial intelligence, business, finance, games, media, mobile applications, science and education, security, web APIs and web sites. 18 are working programs with their tests; 47 are designs. The complete list is in `MCPSoftMaker/Examples/README.md`.
 
 An example is a folder with the same content as an exported project. To add yours:
 
@@ -380,8 +409,6 @@ A small C# program beside yours, for any language and for phones.
 | `GET /api/models` | The list of the models |
 | `POST /api/models/{name}/classify`, `/generate` or `/chat` | The answer of a model |
 | `POST /api/agents/{name}/run` | The result of an agent |
-| `GET /api/market/{symbol}/history`, `/forecast`, `/news`, `/actions` | Prices, forecast, news, dividends and splits |
-| `GET /api/macro/{code}` | An economic series |
 
 It listens to `http://127.0.0.1:5080`, for this computer only. With the variable `API_KEY`, each request must send it in the header `X-Api-Key`. Add a real sign-in and HTTPS before you publish it.
 
@@ -410,11 +437,11 @@ It listens to `http://127.0.0.1:5080`, for this computer only. With the variable
 | `link_screens` | Links two screens, optionally through the control that opens the second one. |
 | `add_data_source` | Adds a database or a file to a design. It does not create the file. |
 | `add_function` | Adds a function made of steps that run one after the other. |
+| `set_properties` | Sets the properties of a screen, a plug, a link, a function, a step or a data source. Without values, it lists the ones that this object can have. |
 | `create_text_generator` | Trains a small language model on the user's own texts, on this computer, and adds it to the project as portable C# code. Takes the given number of minutes. It imitates a style: it does not know facts or answer questions. |
 | `create_text_classifier` | Trains a model that sorts texts into categories, from a CSV file, and adds it to the project as portable C# code. |
 | `add_ollama_model` | Adds the C# client of an existing large model (LLM, or multimodal) run by Ollama. It does not download the model. |
 | `create_api_server` | Adds a C# REST API server to the project, with one route for each of its AI models, or updates these routes. |
-| `add_financial_frame` | Adds the financial functions of LM Market Pulse as a C# library (prices, 12 forecast models, technical indicators, news sentiment, economic series, dividends) and the screens that use them. For a complete ready-made program, use create_project with the framework marketpulse instead. |
 | `add_ready_screens` | Draws ready-made screens with their functions, to change afterwards: Science, Administration, Finance, Video and audio editing, Video game. |
 | `create_agent` | Adds an AI agent to the user's program, as C# code: a simple one, or a recursive one that gives work to other agents. The same name changes its parameters. |
 | `add_skill` | Adds a Claude Code skill to a project, in .claude/skills. Never replaces an existing one. |
@@ -440,6 +467,7 @@ SYNCHRONIZE records the changes, gets those of GitHub, then sends yours. A confl
 | Database | `softmaker.db`, in the folder of the data, or the file named by `MCPSOFTMAKER_DB` |
 | Finalized C# and Rust programs | `apps`, beside the database |
 | Language of the interface | `language.txt`, beside the database |
+| View of the interface | `view.txt`, beside the database |
 | Installed program and examples | `%LOCALAPPDATA%\Programs\MCPSoftMaker` on Windows, `~/.local/opt/mcpsoftmaker` on Linux, `~/Applications/MCPSoftMaker.app` on macOS |
 | Design read by Claude Code | `.softmaker/DESIGN.md`, in each project |
 | Parameters of the agents | `.softmaker/agents`, in the project |
@@ -457,7 +485,7 @@ SYNCHRONIZE records the changes, gets those of GitHub, then sends yours. A confl
 - Nothing in the database is encrypted: never write a password in a design or a request. To protect the data of a finished program, give the project the security library and encrypt the data yourself.
 - Programs are started without a shell, so a name is never read as a command.
 - A database of an earlier version is updated at the first start.
-- MCPSoftMaker sends nothing by itself. Claude Code, GitHub, the package managers and the financial services use the Internet when you ask for them.
+- MCPSoftMaker sends nothing by itself. Claude Code, GitHub and the package managers use the Internet when you ask for them.
 
 ### Security, encryption and communication
 
@@ -501,20 +529,19 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 - The plugs and the ready-made screens are a design: Claude Code writes their code.
 - MCPSoftMaker is built, installed and tested on Windows, Linux (Ubuntu) and macOS by GitHub Actions. On macOS, every test runs except the one that checks the layout is the same in every language, which depends on the text measurement of the system. On Linux and macOS, nobody has used its window by hand yet. Another Unix system, such as FreeBSD, needs a version of .NET 11 for it, and has not been tried.
 - On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
-- The 18 working examples have been built, and their tests pass. The 35 designs have been imported; the programs that Claude Code writes from them have not been tested.
+- The 18 working examples have been built, and their tests pass. The 47 designs have been imported; the programs that Claude Code writes from them have not been tested.
 - RUN and FINALIZE have been tested with C#, Python and Rust projects. The commands for Node.js and Java are the ones of their README, but have not been tried from RUN.
 - The Kivy window and the Android Java project have not been run. No application has been installed on a phone. .NET MAUI for computers has been started on Windows, not on a Mac.
 - The Dockerfiles and the GitHub Actions workflows have not been run.
 - The agents have been tested with simulated Claude and Ollama servers.
 - The English interface and the English documents are the reference: the translations were written by Claude and have not been checked by native speakers.
-- A forecast is not financial advice. Always review and test the generated code before you publish it.
+- Always review and test the generated code before you publish it.
 
 ## Appendix A. Frameworks and their commands
 
 | Id | Framework | Language | Type | License | Command |
 | --- | --- | --- | --- | --- | --- |
 | `avalonia` | Avalonia | C# | GUI application | MIT | `dotnet run --project src/App` |
-| `marketpulse` | Financial application: prices, forecasts, news (Avalonia) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `wpf` | WPF (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `winforms` | Windows Forms (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `maui-desktop` | .NET MAUI: Windows and Mac | C# | GUI application | MIT | `dotnet run --project src/App` |
@@ -563,7 +590,7 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 | Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
 | Service | **Scheduler**, **WebRequest** |
 | AI | **AiModel**, **AiChat** |
-| Finance | **InstrumentPicker**, **MarketChart**, **VolumeChart**, **IndicatorChart**, **ForecastPanel**, **NewsTable**, **MacroTable**, **CorporateActions**, **PortfolioTable** (Positions with their cost, value and gain), **BudgetTable** (Budget for each month, with the difference), **LedgerTable** (Accounting entries: the debits always equal the credits), **LoanCalculator** (Payments of a loan and its schedule), **CurrencyConverter** (Amount converted at the rate of a given date) |
+| Finance | **PortfolioTable** (Positions with their cost, value and gain), **BudgetTable** (Budget for each month, with the difference), **LedgerTable** (Accounting entries: the debits always equal the credits), **LoanCalculator** (Payments of a loan and its schedule), **CurrencyConverter** (Amount converted at the rate of a given date) |
 | Science | **FunctionPlot** (Curves of one or more functions, with zoom and the value under the pointer), **ScatterPlot** (Measured points, with error bars and a fitted curve), **Histogram** (Distribution of a series, with the number of classes), **Heatmap** (Table of values shown as colors, with a scale), **SurfacePlot** (Surface in three dimensions that turns with the pointer), **SpectrumPlot** (Amplitude for each frequency of a signal), **FormulaEditor** (Formula written by the user, checked while typing. It is parsed, never run as code), **MatrixGrid** (Matrix that the user fills in), **UnitConverter** (Value with its unit, converted exactly), **StatisticsPanel** (Summary of a series: count, mean, median, deviation, quartiles), **SimulationView** (Drawing of a model that changes with time: start, pause, step and speed), **SensorInput** (Measurements read from an instrument, with their time and unit), **MoleculeViewer** (Molecule in three dimensions, read from a MOL or PDB file) |
 | Administration | **LoginForm** (Name and password, with the errors and the sign-in in progress), **UserTable** (Users of the program: search, add, disable), **RoleMatrix** (Permissions of each role), **AuditLog** (Who did what and when. It is only read, never changed), **CalendarView** (Calendar with events: day, week or month), **ApprovalList** (Requests to approve or refuse, with a comment), **DocumentList** (Documents with their versions and search), **InvoiceEditor** (Invoice or quote: lines, taxes and total), **EmployeeTable** (Employees and their records), **StockTable** (Stock with an alert under the minimum), **SignatureBox** (Signature drawn with the pointer or the finger), **KpiTile** (One important figure with its change), **PrintPreview** (Pages as they will be printed or saved as PDF), **SettingsForm** (Settings of the program, checked before they are saved) |
 | Video and audio | **VideoPlayer** (Video with play, pause, frame by frame and time), **Timeline** (Video and audio tracks: move, cut and trim the clips, with the play head), **MediaBin** (Imported files with a thumbnail and a duration, to drag onto the timeline), **WaveformView** (Shape of a sound, to choose a part of it), **AudioMixer** (Level, balance, mute and solo for each track), **Equalizer** (Level of each band of frequencies), **LevelMeter** (Level of the sound, with a sign when it is too loud), **EffectsPanel** (Effects for the chosen clip and their settings), **TransitionsPanel** (Transitions between two clips), **ColorPanel** (Colors of the image, with a before and after view), **SubtitleEditor** (Subtitles, read and saved as SRT or VTT), **RecorderPanel** (Records a source that the user has chosen and sees), **ExportPanel** (Writes the result, with its progress and a way to stop) |
@@ -599,9 +626,6 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 | General | Call API | Calls a web service |
 | General | Ask model | Sends a text to an AI model of the project |
 | General | Run agent | Gives a task to an AI agent of the project |
-| Finance | Market data | Reads prices, an economic series, dividends or splits |
-| Finance | Forecast | Estimates the next prices |
-| Finance | News sentiment | Reads financial news and their sentiment |
 | Science | Statistics | Mean, deviation, correlation, test |
 | Science | Solve equation | Finds the values that solve an equation or a system |
 | Science | Fit curve | Finds the curve nearest to the measured points |
@@ -738,3 +762,71 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 | Rust | rust_xlsxwriter (Excel files) | MIT / Apache-2.0 |
 | Rust | printpdf | MIT |
 | Rust | Bootstrap | MIT |
+
+## Appendix E. The properties
+
+The properties of each object, besides its name, its text and its size. An empty one leaves the choice to Claude Code.
+
+| Object | PROPERTIES |
+| --- | --- |
+| Screen of a desktop application | **Title**, **Background color**, **Color theme**, **First screen**, **Sign-in required**, **Role allowed**, **When it opens**, **The user can resize it**, **Place at the opening**, **Maximized at the opening**, **Close button** |
+| Link between screens | **How it opens**, **Close the first screen**, **The user can go back**, **Transition**, **Values to pass, one per line**, **Only when**, **Question before the action**, **Keyboard shortcut**, **Role allowed** |
+| Every plug | **Font size**, **Bold**, **Alignment**, **Text color**, **Background color**, **When the window grows**, **Visible**, **Enabled**, **Tooltip**, **Tab order** |
+| Label | **Data shown**, **On several lines** |
+| Button | **Question before the action**, **Keyboard shortcut**, **Started by Enter**, **Role allowed** |
+| TextBox | **Data shown**, **Hint in the empty field**, **Required**, **Read only**, **Maximum length**, **Format to check** |
+| PasswordBox | **Hint in the empty field**, **Required**, **Minimum length** |
+| TextArea | **Data shown**, **Hint in the empty field**, **Required**, **Read only**, **Maximum length** |
+| CheckBox | **Data shown**, **Checked at the start** |
+| RadioButton | **Data shown**, **Checked at the start**, **Group** |
+| ComboBox | **Data shown**, **Table**, **Items, one per line**, **Required**, **Other values allowed** |
+| ListBox | **Table**, **Items, one per line**, **Several choices** |
+| DataGrid | **Table**, **Columns, one per line**, **Sort by column**, **Filter**, **Read only**, **Several choices**, **Rows per page** |
+| TreeView | **Table**, **Items, one per line**, **Several choices** |
+| DatePicker | **Data shown**, **Required**, **First date**, **Last date** |
+| Slider | **Data shown**, **Minimum**, **Maximum**, **Value at the start**, **Step size** |
+| ProgressBar | **Data shown**, **Minimum**, **Maximum**, **Value at the start** |
+| Image | **File**, **Size of the image**, **Description for screen readers** |
+| Chart | **Table**, **Kind of chart**, **Horizontal axis**, **Vertical axis**, **Legend**, **Refresh every, in seconds** |
+| TextViewer | **Data shown**, **Copy button** |
+| Tabs | **Items, one per line** |
+| FileViewer | **File extensions allowed** |
+| Scheduler | **Repeat every, in seconds**, **Start with the program** |
+| WebRequest | **Method**, **Address**, **Headers, one per line**, **Time limit in seconds** |
+| AiModel | **Model**, **Instructions**, **Time limit in seconds** |
+| AiChat | **Model**, **Instructions**, **Keep the conversation** |
+| Finance | **Table**, **Read only**, **Currency**, **Decimals** |
+| Science | **Table**, **Unit**, **Decimals**, **Horizontal axis**, **Vertical axis**, **Refresh every, in seconds** |
+| Administration | **Table**, **Read only**, **Role allowed**, **Refresh every, in seconds** |
+| Video and audio | **File**, **Start with the program**, **Repeat**, **Volume in percent** |
+| Games | **File**, **Frames per second** |
+| Menu | **Items, one per line** |
+| FileDialog | **File extensions allowed**, **Several files** |
+| Link | **Address**, **Open in a new tab** |
+| NavBar | **Items, one per line** |
+| Form | **Table**, **Question before the action** |
+| FileUpload | **File extensions allowed**, **Several files**, **Maximum size in MB**, **Required** |
+| Mobile | **Message when the permission is asked** |
+| Request of a web API | **Sign-in required**, **Role allowed**, **Request body**, **Response**, **Success code**, **Requests per minute**, **Keep the answer, in seconds**, **Time limit in seconds** |
+| Function | **When it runs**, **Repeat every, in seconds**, **In the background**, **Parameters, one per line**, **Result**, **Message when it fails**, **Time limit in seconds**, **Role allowed** |
+| Every step | **Keep the result as**, **If it fails**, **Number of tries**, **Active** |
+| Read value | **Required** |
+| Set value | **Value** |
+| Open screen | **Values to pass, one per line** |
+| Read data | **Table**, **Condition**, **Sort by**, **Maximum number of rows** |
+| Write data | **Table**, **What to write**, **Values to pass, one per line** |
+| Delete data | **Table**, **Condition**, **Question before the action** |
+| Condition | **Condition** |
+| Loop | **For each**, **Number of times**, **Stop when** |
+| Calculate | **Formula**, **Decimals** |
+| Call API | **Method**, **Address**, **Headers, one per line**, **Request body**, **Time limit in seconds** |
+| Ask model | **Question**, **Time limit in seconds** |
+| Run agent | **Question**, **Time limit in seconds** |
+| Check permission | **Role allowed** |
+| Send email | **To**, **Subject**, **Question before the action** |
+| Schedule task | **Repeat every, in seconds** |
+| Compose email | **To**, **Subject** |
+| Show message | **Message**, **Kind of message** |
+| Link between steps | **Followed when**, **Condition**, **Priority**, **Wait in milliseconds**, **Values to pass, one per line**, **Active** |
+| File | **Back up**, **Copies to keep**, **Separator**, **Read only**, **Create the tables**, **First rows to add** |
+| Database server | **Port**, **Schema**, **User name**, **Environment variable of the password**, **Encrypted connection**, **Maximum number of connections**, **Time limit in seconds**, **Read only**, **Create the tables**, **First rows to add** |

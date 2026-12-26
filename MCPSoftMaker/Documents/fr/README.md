@@ -13,12 +13,12 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 | [Guide d'installation](Installation.md) ([PDF](Installation.pdf)) | Comment télécharger et installer le programme, et le relier à Claude |
 | [Guide d'utilisation](UserGuide.md) ([PDF](UserGuide.pdf)) | Comment installer et utiliser le programme, pas à pas |
 | [Guide de référence](Guide.md) ([PDF](Guide.pdf)) | Chaque page, option, format et limite |
-| [Exemples](../../Examples/README.md) | 53 projets à importer (en anglais) |
+| [Exemples](../../Examples/README.md) | 65 projets à importer (en anglais) |
 | [Toutes les langues](../README.md) | Les documents en onze langues |
 
 ## Visite en images
 
-**1. Partez d'un exemple ou d'un nouveau projet.** 18 exemples sont des programmes complets avec leurs tests, et 35 sont des maquettes à modifier et à faire écrire.
+**1. Partez d'un exemple ou d'un nouveau projet.** 18 exemples sont des programmes complets avec leurs tests, et 47 sont des maquettes à modifier et à faire écrire.
 
 ![La page EXAMPLES](../images/examples.png)
 
@@ -50,10 +50,12 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 - **Local d'abord** : le projet se trouve dans un dossier local avec un dépôt Git. Un dépôt GitHub existant peut être relié et synchronisé.
 - **Éditeur** : trouve Visual Studio Code, Cursor, Visual Studio et Rider, et installe les extensions du langage dans Visual Studio Code et Cursor.
 - **Espaces de travail** : un par projet, rangés par groupes. Un arbre montre tout le projet. Un espace de travail peut être verrouillé.
+- **SIMPLY et EXPERT** : deux boutons en haut à droite choisissent la vue. SIMPLY, la première, ne montre que ce qu'il faut à un petit programme. EXPERT montre toutes les pages et toutes les options.
 - **DESIGN** : faites glisser des plugs (contrôles ou points d'accès) sur un écran, déplacez-les et changez leur taille, puis tirez d'un point orange vers un autre plug pour les relier.
 - **LINKS** : carte des fenêtres, enfants MDI, espaces de travail, dialogues, pages ou ressources, et des liens entre eux.
 - **FUNCTIONS** : des étapes reliées entre elles et aux objets du projet.
-- **DATA** : SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV ou XML, avec des tables. SQLite et le stockage en fichiers peuvent être créés dans le dossier du projet.
+- **Propriétés et actions** : écrans, plugs, liens, fonctions, étapes et données ont leurs propres propriétés, réglées avant que Claude Code écrive le code. Le menu ACTIONS fait tout de suite les travaux courants : dupliquer, aligner, inverser un lien, insérer une étape, ranger.
+- **DATA** : SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV ou XML, avec des tables. SQLite et le stockage en fichiers peuvent être créés dans le dossier du projet. Un éditeur construit les tables, montre et modifie les lignes du fichier, et exécute des commandes SQL.
 - **MODELS** : un assistant (Scenario, Data, Train, Evaluate, Use) qui entraîne un petit générateur ou classificateur de texte sur votre ordinateur, ou ajoute un modèle Ollama existant (LLM ou multimodal).
 - **AGENTS** : des agents IA simples ou récursifs pour votre programme, avec Claude ou Ollama.
 - **CLAUDE TOOLS** : skills, sous-agents, hooks et serveurs MCP pour Claude Code.
@@ -62,7 +64,7 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 - **APPLICATIONS** : les programmes finalisés, avec leur version et leurs notes, à lancer, arrêter, mettre à jour ou retirer.
 - **PROJECTS** : dupliquez, renommez, exportez, importez ou retirez les projets de la base de données. Un projet exporté est un seul fichier `.softmaker`, avec ou sans son code source. Les secrets et les fichiers ignorés par Git n'y sont pas.
 - **Onze langues** : l'interface démarre en anglais. La liste en haut à droite la change en français, allemand, italien, espagnol, portugais, chinois, japonais, arabe, russe ou hindi, et chaque page garde la même disposition.
-- **EXAMPLES** : 53 projets pour tous les frameworks, dans le dossier [Examples](../../Examples/README.md).
+- **EXAMPLES** : 65 projets pour tous les frameworks, dans le dossier [Examples](../../Examples/README.md).
 
 ### Applications de bureau
 
@@ -116,9 +118,8 @@ Ce code n'a besoin ni de MCPSoftMaker ni de Windows. Un programme dans un autre 
 | Projet | Contenu |
 | --- | --- |
 | `<Name>.Models` | Les modèles entraînés et les clients Ollama, sans aucun paquet |
-| `<Name>.Finance` | Les fonctions de LM Market Pulse : prix, indicateurs, prévisions, actualités, séries économiques, dividendes et fractionnements d'actions |
 | `<Name>.Agents` | Les agents IA, avec leurs limites (tours, niveaux, agents, tokens, minutes) et leurs approbations |
-| `<Name>.Api` | Serveur REST pour les modèles, les fonctions financières et les agents |
+| `<Name>.Api` | Serveur REST pour les modèles et les agents |
 | `<Name>.Security` | La bibliothèque de sécurité maison : chiffrements, TCP et le ML-KEM post-quantique, sans aucun paquet |
 
 Un agent Claude utilise l'API Claude, facturée séparément de Claude Code :
@@ -169,7 +170,7 @@ Claude peut ouvrir l'interface, importer un exemple, créer, dupliquer et export
 - MCPSoftMaker est compilé, installé et testé sous Windows, Linux (Ubuntu) et macOS par GitHub Actions. Sous macOS, tous les tests tournent sauf celui qui vérifie que la disposition est la même dans toutes les langues, qui dépend de la mesure du texte du système. Sous Linux et macOS, personne n'a encore utilisé sa fenêtre à la main. Un autre système Unix, comme FreeBSD, demande une version de .NET 11 pour lui, et n'a pas été essayé.
 - Sous Linux et macOS, **STOP** arrête aussitôt un programme finalisé qui a une fenêtre, sans proposer d'enregistrer.
 - RUN et FINALIZE ont été testés avec des projets C#, Python et Rust. Les commandes pour Node.js et Java n'ont pas été essayées depuis RUN. Une application pour téléphone ne peut pas être finalisée.
-- Les programmes que Claude Code écrit à partir des 35 exemples de maquette n'ont pas été testés.
+- Les programmes que Claude Code écrit à partir des 47 exemples de maquette n'ont pas été testés.
 - Un projet importé contient du code que quelqu'un d'autre a pu écrire : ne le lancez que si vous faites confiance à son auteur.
 - Le dépôt GitHub doit déjà exister : MCPSoftMaker ne le crée pas.
 - Un conflit de synchronisation n'est jamais forcé : l'échange est annulé et le conflit doit être résolu dans un éditeur.
@@ -180,7 +181,6 @@ Claude peut ouvrir l'interface, importer un exemple, créer, dupliquer et export
 - .NET MAUI pour ordinateur a été compilé et démarré sous Windows, pas sur un Mac.
 - Les agents ont été testés avec des serveurs Claude et Ollama simulés, pas avec les vrais services.
 - Un petit modèle entraîné imite le style de vos textes : il ne connaît aucun fait. Les modèles multimodaux sont utilisés par Ollama, pas créés.
-- Une prévision n'est pas un conseil financier.
 - Le serveur REST ne répond qu'à l'ordinateur local et n'a pas de connexion par compte. Ajoutez-en une, avec HTTPS, avant de le publier.
 - Les bases de données sur serveur sont décrites dans le design ; Claude Code écrit la connexion.
 
@@ -198,7 +198,7 @@ Définissez `MCPSOFTMAKER_DB` pour utiliser un autre fichier. Les programmes C# 
 
 ## Structure
 
-- `src/MCPSoftMaker.Core` : métadonnées, fichiers des projets, paquets, exécution, applications, modèles, agents, finance, Git, éditeurs et Claude Code. `Portable` et `Templates` contiennent le code copié dans les projets.
+- `src/MCPSoftMaker.Core` : métadonnées, fichiers des projets, paquets, exécution, applications, modèles, agents, Git, éditeurs et Claude Code. `Portable` et `Templates` contiennent le code copié dans les projets.
 - `src/MCPSoftMaker` : interface Avalonia, et serveur MCP avec `--mcp`.
 - `Examples` : un dossier par exemple, copié à côté du programme.
 - `Install` : l'installateur graphique de type assistant pour Windows, Linux et macOS.

@@ -56,12 +56,13 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 | क्षेत्र | उद्देश्य |
 | --- | --- |
 | बाईं ओर की सूची | प्रोजेक्ट, समूह के अनुसार फ़िल्टर किए गए |
-| काली पट्टी | टैब, फिर OPEN EDITOR, FOLDER और SYNCHRONIZE |
-| हेडर | संख्या, समूह, नाम, फ़्रेमवर्क और फ़ोल्डर, PLUG LIST (स्क्रीन के प्लग) और LOCK |
+| काली पट्टी | टैब |
+| हेडर | संख्या, समूह, नाम, फ़्रेमवर्क और फ़ोल्डर, फिर OPEN EDITOR, FOLDER, SYNCHRONIZE और LOCK |
+| SIMPLY, EXPERT | दृश्य: केवल वही जो छोटे प्रोग्राम को चाहिए, या सब कुछ. ऊपर दाईं ओर |
 | भाषा सूची | इंटरफ़ेस की भाषा, ऊपर दाईं ओर |
 | PROJECT | पूरे प्रोजेक्ट का ट्री. एक क्लिक वस्तु को दाएँ टैब में खोलता है |
 | PALETTE | आप आरेखण क्षेत्र पर क्या खींच सकते हैं. ऊपर की सूची एक क्षेत्र चुनती है |
-| PROPERTIES | चुनी गई वस्तु की सेटिंग्स. जब आप फ़ील्ड छोड़ते हैं या Enter दबाते हैं तो एक मान सहेजा जाता है |
+| PROPERTIES | चुनी गई वस्तु की सेटिंग्स. जब आप फ़ील्ड छोड़ते हैं या Enter दबाते हैं तो एक मान सहेजा जाता है. ऊपर की सूची स्क्रीन का प्लग चुनती है, और ACTIONS आम काम करता है |
 | नीचे की पट्टी | आख़िरी क्रिया का परिणाम, या किसी अस्वीकृति का कारण |
 
 प्रोजेक्ट का नाम चुनें, ट्री के शीर्ष पर, इसका समूह और विवरण बदलने, ग्रिड दिखाने, हर विलोपन से पहले पुष्टि माँगने, या हर जेनरेशन के बाद सिंक्रनाइज़ करने के लिए.
@@ -92,7 +93,7 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 | GitHub repository<br>GitHub रिपॉज़िटरी | वैकल्पिक. यह मौजूद होनी चाहिए. यदि इसमें पहले से एक प्रोग्राम है, तो इसकी फ़ाइलें रखी जाती हैं |
 | Screen system<br>स्क्रीन सिस्टम | किसी डेस्कटॉप एप्लिकेशन के लिए स्वतंत्र विंडो, MDI या वर्कस्पेस; किसी फ़ोन के लिए एक दूसरे के ऊपर स्क्रीन, या नीचे टैब |
 | Main data storage<br>मुख्य डेटा भंडारण | SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV or XML |
-| Optional components<br>वैकल्पिक घटक | वे लाइब्रेरी जो Claude Code प्रोग्राम लिखते समय जोड़ता है. "Free only" सशुल्क वाली छिपाता है |
+| Optional components<br>वैकल्पिक घटक | वे लाइब्रेरी जो Claude Code प्रोग्राम लिखते समय जोड़ता है. "Free only" सशुल्क वाली छिपाता है. किसी घटक का उपयोग पढ़ने के लिए पॉइंटर उस पर रोकें |
 | Security<br>सुरक्षा | घरेलू सुरक्षा लाइब्रेरी, और C# के लिए स्ट्रिंग्स का ऑब्फ़स्केशन और एंटी-टैम्पर सुरक्षा |
 | Editor<br>संपादक | Visual Studio Code, Cursor, Visual Studio या Rider, कंप्यूटर पर पाया गया. भाषा के एक्सटेंशन पहले दो में इंस्टॉल किए जाते हैं |
 
@@ -115,9 +116,8 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 | प्रोजेक्ट | सामग्री |
 | --- | --- |
 | `<Name>.Models` | प्रशिक्षित मॉडल और Ollama क्लाइंट, बिना किसी पैकेज के |
-| `<Name>.Finance` | कीमतें, संकेतक, पूर्वानुमान, समाचार, आर्थिक शृंखलाएँ, लाभांश और स्प्लिट |
 | `<Name>.Agents`, `<Name>.AgentApp` | AI एजेंट, और उन्हें किसी टर्मिनल में चलाने के लिए एक प्रोग्राम |
-| `<Name>.Api` | अन्य तीन के लिए REST सर्वर |
+| `<Name>.Api` | अन्य दो के लिए REST सर्वर |
 | `<Name>.Security` | घरेलू सुरक्षा लाइब्रेरी: सिफर, TCP, और पोस्ट-क्वांटम ML-KEM, बिना किसी पैकेज के |
 
 एक C# प्रोग्राम उन्हें सीधे उपयोग करता है. एक Python, TypeScript, Java या Rust प्रोग्राम उन्हें REST सर्वर के माध्यम से उपयोग करता है. सुरक्षा लाइब्रेरी Rust के लिए भी, प्रोजेक्ट के अंदर एक `security` मॉड्यूल के रूप में लिखी जाती है.
@@ -152,6 +152,18 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 
 हर क्षेत्र के प्लग के नाम परिशिष्ट B में हैं.
 
+### गुण और क्रियाएँ
+
+गुण Claude Code के कोड लिखने से पहले काम तैयार करते हैं, और वह उनका पालन करता है. गुणों के ऊपर का बटन **ACTIONS** आम काम Claude Code के बिना तुरंत करता है. कुछ उदाहरण:
+
+| वस्तु | PROPERTIES | ACTIONS |
+| --- | --- | --- |
+| स्क्रीन | **Title** (शीर्षक), **Color theme** (रंग थीम), **First screen** (पहली स्क्रीन), **Sign-in required** (साइन-इन आवश्यक) | **DUPLICATE** (डुप्लिकेट करें), **ADD A SCREEN OPENED BY THIS ONE** (इससे खुलने वाली स्क्रीन जोड़ें), **WRITE THIS SCREEN WITH CLAUDE** (CLAUDE से यह स्क्रीन लिखवाएँ) |
+| प्लग | **Data shown** (दिखाया गया डेटा), **Required** (अनिवार्य), **Format to check** (जाँचने का प्रारूप), **Text color** (पाठ का रंग), **Keyboard shortcut** (कीबोर्ड शॉर्टकट) | **DUPLICATE** (डुप्लिकेट करें), **CENTER** (बीच में रखें), **FULL WIDTH** (पूरी चौड़ाई), **ADD ITS FUNCTION** (इसका फ़ंक्शन जोड़ें) |
+| लिंक | **How it opens** (कैसे खुलती है), **Transition** (बदलाव प्रभाव), **Only when** (केवल जब) | **REVERSE** (उलटें), **ADD THE LINK BACK** (वापसी का लिंक जोड़ें), **ADD THE BUTTON THAT OPENS IT** (इसे खोलने वाला बटन जोड़ें) |
+| फ़ंक्शन और चरण | **When it runs** (कब चलता है), **Keep the result as** (परिणाम इस नाम से रखें), **If it fails** (विफल होने पर), **Number of tries** (प्रयासों की संख्या) | **DUPLICATE** (डुप्लिकेट करें), **ADD THE NEXT STEP** (अगला चरण जोड़ें), **INSERT A STEP** (चरण डालें), **ARRANGE THE STEPS** (चरण व्यवस्थित करें) |
+| डेटा | **First rows to add** (जोड़ने की पहली पंक्तियाँ), **Back up** (बैकअप), **Encrypted connection** (एन्क्रिप्टेड कनेक्शन) | **DUPLICATE** (डुप्लिकेट करें) |
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -183,6 +195,23 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 | PostgreSQL, SQL Server, MySQL | सर्वर | नहीं: Claude Code कनेक्शन लिखता है |
 
 एक तालिका एक पंक्ति है: `Name: Field type, Field type`. प्रकार integer, real, text, boolean और date हैं.
+
+तालिका के पाठ में फ़ील्ड के प्रकार के बाद ये शब्द आ सकते हैं: `key` (कुंजी), `required` (अनिवार्य), `unique` (अद्वितीय), मान के साथ `default`, और दूसरी तालिका व उसके फ़ील्ड के साथ `references`:
+
+```
+Orders: Id integer, CustomerId integer required references Customers.Id, State text default 'new'
+```
+
+तालिकाओं का संपादक पृष्ठ के बीच में है:
+
+| बटन | यह क्या करता है |
+| --- | --- |
+| STRUCTURE | तालिकाएँ और उनके फ़ील्ड. |
+| CONTENT | फ़ाइल की पंक्तियाँ: पढ़ना, जोड़ना, बदलना, हटाना. |
+| SQL | तालिकाएँ बनाने वाले कमांड, और आपके अपने कमांड. |
+| READ THE FILE | फ़ाइल की तालिकाएँ डिज़ाइन में लाता है. |
+| UPDATE THE FILE | डेटाबेस को डिज़ाइन के अनुसार बनाता है. पंक्तियाँ बनी रहती हैं, और पहले एक प्रति बनती है. |
+| WIDE VIEW | संपादक के पास के पैनल छिपाता या दिखाता है. |
 
 ## 8. MODELS
 
@@ -350,7 +379,7 @@ REMOVE प्रोजेक्ट को डेटाबेस से हटा
 
 *EXAMPLES.*
 
-53 उदाहरण हर फ़्रेमवर्क और इन क्षेत्रों को कवर करते हैं: शुरुआत करना, कृत्रिम बुद्धिमत्ता, व्यवसाय, वित्त, गेम, मीडिया, मोबाइल एप्लिकेशन, विज्ञान और शिक्षा, सुरक्षा, वेब API और वेब साइट. 18 अपने परीक्षणों के साथ कार्यशील प्रोग्राम हैं; 35 डिज़ाइन हैं. पूरी सूची `MCPSoftMaker/Examples/README.md` में है.
+65 उदाहरण हर फ़्रेमवर्क और इन क्षेत्रों को कवर करते हैं: शुरुआत करना, कृत्रिम बुद्धिमत्ता, व्यवसाय, वित्त, गेम, मीडिया, मोबाइल एप्लिकेशन, विज्ञान और शिक्षा, सुरक्षा, वेब API और वेब साइट. 18 अपने परीक्षणों के साथ कार्यशील प्रोग्राम हैं; 47 डिज़ाइन हैं. पूरी सूची `MCPSoftMaker/Examples/README.md` में है.
 
 एक उदाहरण एक फ़ोल्डर है जिसकी सामग्री एक निर्यातित प्रोजेक्ट जैसी होती है. अपना जोड़ने के लिए:
 
@@ -382,8 +411,6 @@ REMOVE प्रोजेक्ट को डेटाबेस से हटा
 | `GET /api/models` | मॉडल की सूची |
 | `POST /api/models/{name}/classify`, `/generate` या `/chat` | किसी मॉडल का उत्तर |
 | `POST /api/agents/{name}/run` | किसी एजेंट का परिणाम |
-| `GET /api/market/{symbol}/history`, `/forecast`, `/news`, `/actions` | कीमतें, पूर्वानुमान, समाचार, लाभांश और स्प्लिट |
-| `GET /api/macro/{code}` | एक आर्थिक शृंखला |
 
 यह `http://127.0.0.1:5080` पर सुनता है, केवल इस कंप्यूटर के लिए. `API_KEY` वेरिएबल के साथ, हर अनुरोध को इसे `X-Api-Key` हेडर में भेजना चाहिए. इसे प्रकाशित करने से पहले एक वास्तविक साइन-इन और HTTPS जोड़ें.
 
@@ -412,11 +439,11 @@ REMOVE प्रोजेक्ट को डेटाबेस से हटा
 | `link_screens` | दो स्क्रीन जोड़ता है, वैकल्पिक रूप से उस कंट्रोल के माध्यम से जो दूसरी को खोलता है. |
 | `add_data_source` | किसी डिज़ाइन में एक डेटाबेस या एक फ़ाइल जोड़ता है. यह फ़ाइल नहीं बनाता. |
 | `add_function` | एक-दूसरे के बाद चलने वाले चरणों से बना एक फ़ंक्शन जोड़ता है. |
+| `set_properties` | किसी स्क्रीन, प्लग, लिंक, फ़ंक्शन, चरण या डेटा स्रोत के गुण सेट करता है. मान न देने पर वे गुण बताता है जो इस वस्तु के हो सकते हैं. |
 | `create_text_generator` | उपयोगकर्ता के अपने पाठों पर, इस कंप्यूटर पर एक छोटा भाषा मॉडल प्रशिक्षित करता है, और इसे पोर्टेबल C# कोड के रूप में प्रोजेक्ट में जोड़ता है. दी गई मिनटों की संख्या लेता है. यह एक शैली की नकल करता है: यह तथ्य नहीं जानता या प्रश्नों का उत्तर नहीं देता. |
 | `create_text_classifier` | एक CSV फ़ाइल से, पाठों को श्रेणियों में छाँटने वाला एक मॉडल प्रशिक्षित करता है, और इसे पोर्टेबल C# कोड के रूप में प्रोजेक्ट में जोड़ता है. |
 | `add_ollama_model` | Ollama द्वारा चलाए गए किसी मौजूदा बड़े मॉडल (LLM, या मल्टीमॉडल) का C# क्लाइंट जोड़ता है. यह मॉडल डाउनलोड नहीं करता. |
 | `create_api_server` | प्रोजेक्ट में एक C# REST API सर्वर जोड़ता है, इसके हर AI मॉडल के लिए एक रूट के साथ, या इन रूट को अपडेट करता है. |
-| `add_financial_frame` | LM Market Pulse के वित्तीय फ़ंक्शन एक C# लाइब्रेरी के रूप में जोड़ता है (कीमतें, 12 पूर्वानुमान मॉडल, तकनीकी संकेतक, समाचार भावना, आर्थिक शृंखलाएँ, लाभांश) और वे स्क्रीन जो उनका उपयोग करती हैं. एक पूर्ण तैयार प्रोग्राम के लिए, इसके बजाय फ़्रेमवर्क marketpulse के साथ create_project का उपयोग करें. |
 | `add_ready_screens` | तैयार स्क्रीन उनके फ़ंक्शन के साथ बनाता है, बाद में बदलने के लिए: विज्ञान, प्रशासन, वित्त, वीडियो और ऑडियो संपादन, वीडियो गेम. |
 | `create_agent` | उपयोगकर्ता के प्रोग्राम में एक AI एजेंट, C# कोड के रूप में जोड़ता है: एक सरल, या एक पुनरावर्ती जो अन्य एजेंट को काम देता है. वही नाम इसके पैरामीटर बदलता है. |
 | `add_skill` | किसी प्रोजेक्ट में एक Claude Code स्किल जोड़ता है, .claude/skills में. किसी मौजूदा को कभी नहीं बदलता. |
@@ -442,6 +469,7 @@ SYNCHRONIZE परिवर्तन रिकॉर्ड करता है, 
 | डेटाबेस | `softmaker.db`, डेटा के फ़ोल्डर में, या `MCPSOFTMAKER_DB` द्वारा नामित फ़ाइल |
 | अंतिम रूप दिए गए C# और Rust प्रोग्राम | `apps`, डेटाबेस के बगल में |
 | इंटरफ़ेस की भाषा | `language.txt`, डेटाबेस के बगल में |
+| इंटरफ़ेस का दृश्य | `view.txt`, डेटाबेस के बगल में |
 | इंस्टॉल किया गया प्रोग्राम और उदाहरण | Windows पर `%LOCALAPPDATA%\Programs\MCPSoftMaker`, Linux पर `~/.local/opt/mcpsoftmaker`, macOS पर `~/Applications/MCPSoftMaker.app` |
 | Claude Code द्वारा पढ़ा गया डिज़ाइन | `.softmaker/DESIGN.md`, हर प्रोजेक्ट में |
 | एजेंट के पैरामीटर | `.softmaker/agents`, प्रोजेक्ट में |
@@ -459,7 +487,7 @@ SYNCHRONIZE परिवर्तन रिकॉर्ड करता है, 
 - डेटाबेस में कुछ भी एन्क्रिप्टेड नहीं है: किसी डिज़ाइन या अनुरोध में कभी पासवर्ड न लिखें. किसी तैयार प्रोग्राम के डेटा की सुरक्षा के लिए, प्रोजेक्ट को सुरक्षा लाइब्रेरी दें और डेटा को स्वयं एन्क्रिप्ट करें.
 - प्रोग्राम बिना किसी शेल के शुरू किए जाते हैं, इसलिए किसी नाम को कभी कमांड के रूप में नहीं पढ़ा जाता.
 - किसी पुराने संस्करण का डेटाबेस पहली शुरुआत पर अपडेट किया जाता है.
-- MCPSoftMaker स्वयं कुछ नहीं भेजता. Claude Code, GitHub, पैकेज मैनेजर और वित्तीय सेवाएँ तब इंटरनेट का उपयोग करते हैं जब आप उनके लिए कहते हैं.
+- MCPSoftMaker स्वयं कुछ नहीं भेजता. Claude Code, GitHub और पैकेज मैनेजर तब इंटरनेट का उपयोग करते हैं जब आप उनके लिए कहते हैं.
 
 ### सुरक्षा, एन्क्रिप्शन और संचार
 
@@ -503,20 +531,19 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - प्लग और तैयार स्क्रीन एक डिज़ाइन हैं: Claude Code उनका कोड लिखता है.
 - MCPSoftMaker को GitHub Actions द्वारा Windows, Linux (Ubuntu) और macOS पर बिल्ड, इंस्टॉल और परीक्षण किया जाता है. macOS पर, हर परीक्षण चलता है सिवाय उसके जो जाँचता है कि लेआउट हर भाषा में एक समान है, जो सिस्टम के पाठ-मापन पर निर्भर करता है. Linux और macOS पर, अभी तक किसी ने इसकी विंडो को हाथ से उपयोग नहीं किया है. कोई अन्य Unix सिस्टम, जैसे FreeBSD, को इसके लिए .NET 11 के एक संस्करण की आवश्यकता है, और इसे आज़माया नहीं गया है.
 - Linux और macOS पर, **STOP** एक विंडो वाले अंतिम रूप दिए गए प्रोग्राम को तुरंत समाप्त करता है, सहेजने के लिए पूछे बिना.
-- 18 कार्यशील उदाहरण बिल्ड किए गए हैं, और उनके परीक्षण पास होते हैं. 35 डिज़ाइन आयात किए गए हैं; Claude Code जो प्रोग्राम उनसे लिखता है उनका परीक्षण नहीं किया गया है.
+- 18 कार्यशील उदाहरण बिल्ड किए गए हैं, और उनके परीक्षण पास होते हैं. 47 डिज़ाइन आयात किए गए हैं; Claude Code जो प्रोग्राम उनसे लिखता है उनका परीक्षण नहीं किया गया है.
 - RUN और FINALIZE को C#, Python और Rust प्रोजेक्ट के साथ परीक्षण किया गया है. Node.js और Java के कमांड उनके README के हैं, लेकिन RUN से आज़माए नहीं गए हैं.
 - Kivy विंडो और Android Java प्रोजेक्ट नहीं चलाए गए हैं. किसी फ़ोन पर कोई एप्लिकेशन इंस्टॉल नहीं किया गया है. कंप्यूटर के लिए .NET MAUI को Windows पर शुरू किया गया है, Mac पर नहीं.
 - Dockerfile और GitHub Actions वर्कफ़्लो नहीं चलाए गए हैं.
 - एजेंट को नकली Claude और Ollama सर्वर के साथ परीक्षण किया गया है.
 - अंग्रेज़ी इंटरफ़ेस और अंग्रेज़ी दस्तावेज़ संदर्भ हैं: अनुवाद Claude द्वारा लिखे गए थे और मूल-भाषियों द्वारा जाँचे नहीं गए हैं.
-- एक पूर्वानुमान वित्तीय सलाह नहीं है. इसे प्रकाशित करने से पहले हमेशा जेनरेट किए गए कोड की समीक्षा और परीक्षण करें.
+- इसे प्रकाशित करने से पहले हमेशा जेनरेट किए गए कोड की समीक्षा और परीक्षण करें.
 
 ## परिशिष्ट A. फ़्रेमवर्क और उनके कमांड
 
 | Id | फ़्रेमवर्क | भाषा | प्रकार | लाइसेंस | कमांड |
 | --- | --- | --- | --- | --- | --- |
 | `avalonia` | Avalonia | C# | GUI application | MIT | `dotnet run --project src/App` |
-| `marketpulse` | Financial application: prices, forecasts, news (Avalonia) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `wpf` | WPF (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `winforms` | Windows Forms (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `maui-desktop` | .NET MAUI: Windows and Mac | C# | GUI application | MIT | `dotnet run --project src/App` |
@@ -565,7 +592,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
 | Service | **Scheduler**, **WebRequest** |
 | AI | **AiModel**, **AiChat** |
-| Finance | **InstrumentPicker**, **MarketChart**, **VolumeChart**, **IndicatorChart**, **ForecastPanel**, **NewsTable**, **MacroTable**, **CorporateActions**, **PortfolioTable** (स्थितियाँ, उनकी लागत, मूल्य और लाभ के साथ), **BudgetTable** (हर महीने का बजट, अंतर के साथ), **LedgerTable** (लेखांकन प्रविष्टियाँ: डेबिट हमेशा क्रेडिट के बराबर होते हैं), **LoanCalculator** (किसी ऋण के भुगतान और उसकी अनुसूची), **CurrencyConverter** (किसी दी गई तिथि की दर पर परिवर्तित राशि) |
+| Finance | **PortfolioTable** (स्थितियाँ, उनकी लागत, मूल्य और लाभ के साथ), **BudgetTable** (हर महीने का बजट, अंतर के साथ), **LedgerTable** (लेखांकन प्रविष्टियाँ: डेबिट हमेशा क्रेडिट के बराबर होते हैं), **LoanCalculator** (किसी ऋण के भुगतान और उसकी अनुसूची), **CurrencyConverter** (किसी दी गई तिथि की दर पर परिवर्तित राशि) |
 | Science | **FunctionPlot** (एक या अधिक फ़ंक्शन के वक्र, ज़ूम और पॉइंटर के नीचे के मान के साथ), **ScatterPlot** (मापे गए बिंदु, त्रुटि पट्टियों और एक फ़िट किए गए वक्र के साथ), **Histogram** (किसी शृंखला का वितरण, वर्गों की संख्या के साथ), **Heatmap** (रंगों के रूप में दिखाए गए मानों की तालिका, एक मापनी के साथ), **SurfacePlot** (तीन आयामों में सतह जो पॉइंटर के साथ घूमती है), **SpectrumPlot** (किसी सिग्नल की हर आवृत्ति के लिए आयाम), **FormulaEditor** (उपयोगकर्ता द्वारा लिखा गया सूत्र, टाइप करते समय जाँचा गया. इसे पार्स किया जाता है, कभी कोड के रूप में नहीं चलाया जाता), **MatrixGrid** (मैट्रिक्स जिसे उपयोगकर्ता भरता है), **UnitConverter** (मान अपनी इकाई के साथ, बिल्कुल सही परिवर्तित), **StatisticsPanel** (किसी शृंखला का सारांश: गणना, माध्य, माध्यिका, विचलन, चतुर्थक), **SimulationView** (समय के साथ बदलते किसी मॉडल का चित्रण: शुरू, विराम, चरण और गति), **SensorInput** (किसी उपकरण से पढ़े गए माप, उनके समय और इकाई के साथ), **MoleculeViewer** (तीन आयामों में अणु, किसी MOL या PDB फ़ाइल से पढ़ा गया) |
 | Administration | **LoginForm** (नाम और पासवर्ड, त्रुटियों और प्रगति में साइन-इन के साथ), **UserTable** (प्रोग्राम के उपयोगकर्ता: खोजें, जोड़ें, अक्षम करें), **RoleMatrix** (हर भूमिका की अनुमतियाँ), **AuditLog** (किसने क्या और कब किया. इसे केवल पढ़ा जाता है, कभी बदला नहीं जाता), **CalendarView** (इवेंट वाला कैलेंडर: दिन, सप्ताह या महीना), **ApprovalList** (स्वीकृत या अस्वीकार करने के अनुरोध, एक टिप्पणी के साथ), **DocumentList** (दस्तावेज़, उनके संस्करणों और खोज के साथ), **InvoiceEditor** (चालान या कोटेशन: पंक्तियाँ, कर और कुल), **EmployeeTable** (कर्मचारी और उनके रिकॉर्ड), **StockTable** (न्यूनतम से कम पर एक चेतावनी के साथ स्टॉक), **SignatureBox** (पॉइंटर या उंगली से बनाया गया हस्ताक्षर), **KpiTile** (एक महत्वपूर्ण आँकड़ा अपने परिवर्तन के साथ), **PrintPreview** (पेज जैसे वे प्रिंट होंगे या PDF के रूप में सहेजे जाएँगे), **SettingsForm** (प्रोग्राम की सेटिंग्स, सहेजे जाने से पहले जाँची गईं) |
 | Video and audio | **VideoPlayer** (वीडियो, चलाने, विराम, फ़्रेम-दर-फ़्रेम और समय के साथ), **Timeline** (वीडियो और ऑडियो ट्रैक: क्लिप को हिलाएँ, काटें और छाँटें, प्ले हेड के साथ), **MediaBin** (थंबनेल और अवधि वाली आयातित फ़ाइलें, टाइमलाइन पर खींचने के लिए), **WaveformView** (किसी ध्वनि का आकार, इसका कोई भाग चुनने के लिए), **AudioMixer** (हर ट्रैक के लिए स्तर, संतुलन, म्यूट और सोलो), **Equalizer** (आवृत्तियों के हर बैंड का स्तर), **LevelMeter** (ध्वनि का स्तर, बहुत तेज़ होने पर एक संकेत के साथ), **EffectsPanel** (चुनी गई क्लिप के लिए इफ़ेक्ट और उनकी सेटिंग्स), **TransitionsPanel** (दो क्लिप के बीच ट्रांज़िशन), **ColorPanel** (छवि के रंग, पहले और बाद के दृश्य के साथ), **SubtitleEditor** (उपशीर्षक, SRT या VTT के रूप में पढ़े और सहेजे गए), **RecorderPanel** (उपयोगकर्ता द्वारा चुने और देखे गए किसी स्रोत को रिकॉर्ड करता है), **ExportPanel** (परिणाम लिखता है, इसकी प्रगति और रोकने के एक तरीके के साथ) |
@@ -601,9 +628,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | General | Call API | किसी वेब सेवा को कॉल करता है |
 | General | Ask model | प्रोजेक्ट के किसी AI मॉडल को कोई पाठ भेजता है |
 | General | Run agent | प्रोजेक्ट के किसी AI एजेंट को कोई कार्य देता है |
-| Finance | Market data | कीमतें, एक आर्थिक शृंखला, लाभांश या स्प्लिट पढ़ता है |
-| Finance | Forecast | अगली कीमतों का अनुमान लगाता है |
-| Finance | News sentiment | वित्तीय समाचार और उनकी भावना पढ़ता है |
 | Science | Statistics | माध्य, विचलन, सहसंबंध, परीक्षण |
 | Science | Solve equation | वे मान खोजता है जो किसी समीकरण या किसी तंत्र को हल करते हैं |
 | Science | Fit curve | मापे गए बिंदुओं के सबसे निकट वक्र खोजता है |
@@ -747,6 +771,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | हिन्दी |
 | --- | --- |
+| ACTIONS | क्रियाएँ |
 | ADD OR CHANGE | जोड़ें या बदलें |
 | ADD READY-MADE SCREENS | तैयार स्क्रीन जोड़ें |
 | ADD TO PROJECT | प्रोजेक्ट में जोड़ें |
@@ -763,28 +788,32 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CHECK | जाँचें |
 | CLAUDE CODE | CLAUDE CODE |
 | CLAUDE TOOLS | CLAUDE उपकरण |
+| CONTENT | सामग्री |
 | CREATE PROJECT | प्रोजेक्ट बनाएँ |
 | CREATE REST API SERVER | REST API सर्वर बनाएँ |
 | CREATE THE FILE | फ़ाइल बनाएँ |
 | DATA | डेटा |
 | DECLINE AND QUIT | अस्वीकार करें और बाहर निकलें |
+| DELETE THE TABLE | तालिका हटाएँ |
 | DELETE | हटाएँ |
 | DESIGN | डिज़ाइन |
 | DUPLICATE | डुप्लिकेट करें |
 | EXAMPLES | उदाहरण |
-| EXPORT | निर्यात करें |
+| EXECUTE | चलाएँ |
+| EXPERT | विशेषज्ञ |
 | EXPORT DESIGN ONLY | केवल डिज़ाइन निर्यात करें |
+| EXPORT | निर्यात करें |
 | FILE | फ़ाइल |
 | FINALIZE | अंतिम रूप दें |
-| FOLDER | फ़ोल्डर |
 | FOLDER MISSING | फ़ोल्डर गायब |
+| FOLDER | फ़ोल्डर |
 | FUNCTIONS | फ़ंक्शन |
 | GENERATE | जेनरेट करें |
 | I ACCEPT | मैं स्वीकार करता हूँ |
-| IMPORT | आयात करें |
 | IMPORT A PROGRAM | एक प्रोग्राम आयात करें |
 | IMPORT A PROJECT | एक प्रोजेक्ट आयात करें |
 | IMPORT THIS EXAMPLE | यह उदाहरण आयात करें |
+| IMPORT | आयात करें |
 | IN PROGRESS | प्रगति में |
 | INSTALL | इंस्टॉल करें |
 | LAUNCH | लॉन्च करें |
@@ -794,32 +823,41 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LOCK | लॉक करें |
 | LOCKED | लॉक किया गया |
 | MODELS | मॉडल |
+| NEW FIELD | नया फ़ील्ड |
 | NEW FUNCTION | नया फ़ंक्शन |
 | NEW PROJECT | नया प्रोजेक्ट |
+| NEW TABLE | नई तालिका |
 | NEW VERSION | नया संस्करण |
 | NEXT | अगला |
 | NO | नहीं |
-| OPEN | खोलें |
 | OPEN EDITOR | संपादक खोलें |
 | OPEN IN BROWSER | ब्राउज़र में खोलें |
 | OPEN WORKSPACE | वर्कस्पेस खोलें |
+| OPEN | खोलें |
 | PALETTE | पैलेट |
-| PLUG LIST | प्लग सूची |
 | PROJECT | प्रोजेक्ट |
 | PROJECTS | प्रोजेक्ट |
 | PROPERTIES | गुण |
+| READ THE FILE | फ़ाइल पढ़ें |
+| REFRESH | ताज़ा करें |
 | REMOVE | निकालें |
 | RENAME | नाम बदलें |
 | RUN | चलाएँ |
 | RUNNING | चल रहा है |
 | SAVE | सहेजें |
+| SIMPLY | सरल |
+| SQL OF THE DESIGN | डिज़ाइन का SQL |
+| SQL | SQL |
 | START TRAINING | प्रशिक्षण शुरू करें |
 | STOP | रोकें |
+| STRUCTURE | संरचना |
 | SYNCHRONIZE | सिंक्रनाइज़ करें |
 | TEST | परीक्षण |
 | TRY | आज़माएँ |
 | UNLOCK | अनलॉक करें |
+| UPDATE THE FILE | फ़ाइल अपडेट करें |
 | WHOLE DESIGN | संपूर्ण डिज़ाइन |
+| WIDE VIEW | चौड़ा दृश्य |
 | WORKING PROGRAM | कार्यशील प्रोग्राम |
 | WRITE WITH CLAUDE | Claude के साथ लिखें |
 | YES | हाँ |
@@ -841,7 +879,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | ColorPanel | रंग पैनल |
 | ComboBox | कॉम्बो बॉक्स |
 | Condition | शर्त |
-| CorporateActions | कॉर्पोरेट क्रियाएँ |
 | CurrencyConverter | मुद्रा परिवर्तक |
 | DataGrid | डेटा ग्रिड |
 | DatePicker | तिथि चयनकर्ता |
@@ -857,7 +894,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FileViewer | फ़ाइल व्यूअर |
 | Finalize | अंतिम रूप दें |
 | FloatingButton | फ़्लोटिंग बटन |
-| ForecastPanel | पूर्वानुमान पैनल |
 | FormulaEditor | सूत्र संपादक |
 | FunctionPlot | फ़ंक्शन प्लॉट |
 | GameCanvas | गेम कैनवास |
@@ -868,9 +904,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Histogram | हिस्टोग्राम |
 | Hud | HUD |
 | Image | छवि |
-| IndicatorChart | इंडिकेटर चार्ट |
 | Instruction | निर्देश |
-| InstrumentPicker | इंस्ट्रूमेंट चयनकर्ता |
 | Inventory | इन्वेंटरी |
 | InvoiceEditor | चालान संपादक |
 | KpiTile | KPI टाइल |
@@ -883,16 +917,13 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LoginForm | लॉगिन फ़ॉर्म |
 | Loop | लूप |
 | MCP server | MCP सर्वर |
-| MacroTable | मैक्रो तालिका |
 | MapView | मानचित्र व्यू |
-| MarketChart | मार्केट चार्ट |
 | MatrixGrid | मैट्रिक्स ग्रिड |
 | MediaBin | मीडिया बिन |
 | Menu | मेनू |
 | Minimap | मिनीमैप |
 | MoleculeViewer | अणु व्यूअर |
 | MotionSensor | मोशन सेंसर |
-| NewsTable | समाचार तालिका |
 | Notification | सूचना |
 | Objects of the project | प्रोजेक्ट की वस्तुएँ |
 | Opened by | किसके द्वारा खोला गया |
@@ -935,8 +966,75 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | UserTable | उपयोगकर्ता तालिका |
 | VideoPlayer | वीडियो प्लेयर |
 | VirtualJoystick | वर्चुअल जॉयस्टिक |
-| VolumeChart | वॉल्यूम चार्ट |
 | WaveformView | वेवफ़ॉर्म व्यू |
 | WebRequest | वेब अनुरोध |
 | What it does | यह क्या करता है |
 | Working programs | कार्यशील प्रोग्राम |
+
+## परिशिष्ट F. गुण
+
+नाम, पाठ और आकार के अलावा हर वस्तु के गुण. खाली गुण का चुनाव Claude Code पर छोड़ा जाता है.
+
+| वस्तु | PROPERTIES |
+| --- | --- |
+| डेस्कटॉप एप्लिकेशन की स्क्रीन | **Title** (शीर्षक), **Background color** (पृष्ठभूमि का रंग), **Color theme** (रंग थीम), **First screen** (पहली स्क्रीन), **Sign-in required** (साइन-इन आवश्यक), **Role allowed** (अनुमत भूमिका), **When it opens** (खुलने पर), **The user can resize it** (उपयोगकर्ता आकार बदल सकता है), **Place at the opening** (खुलने पर स्थान), **Maximized at the opening** (खुलने पर बड़ी), **Close button** (बंद करने का बटन) |
+| स्क्रीन के बीच लिंक | **How it opens** (कैसे खुलती है), **Close the first screen** (पहली स्क्रीन बंद करें), **The user can go back** (उपयोगकर्ता वापस जा सकता है), **Transition** (बदलाव प्रभाव), **Values to pass, one per line** (भेजे जाने वाले मान, हर पंक्ति में एक), **Only when** (केवल जब), **Question before the action** (क्रिया से पहले प्रश्न), **Keyboard shortcut** (कीबोर्ड शॉर्टकट), **Role allowed** (अनुमत भूमिका) |
+| हर प्लग | **Font size** (अक्षरों का आकार), **Bold** (मोटा), **Alignment** (संरेखण), **Text color** (पाठ का रंग), **Background color** (पृष्ठभूमि का रंग), **When the window grows** (जब विंडो बड़ी हो), **Visible** (दृश्यमान), **Enabled** (सक्षम), **Tooltip** (संकेत), **Tab order** (टैब क्रम) |
+| Label<br>लेबल | **Data shown** (दिखाया गया डेटा), **On several lines** (कई पंक्तियों में) |
+| Button<br>बटन | **Question before the action** (क्रिया से पहले प्रश्न), **Keyboard shortcut** (कीबोर्ड शॉर्टकट), **Started by Enter** (Enter से शुरू), **Role allowed** (अनुमत भूमिका) |
+| TextBox<br>टेक्स्ट बॉक्स | **Data shown** (दिखाया गया डेटा), **Hint in the empty field** (खाली फ़ील्ड में संकेत), **Required** (अनिवार्य), **Read only** (केवल पढ़ने योग्य), **Maximum length** (अधिकतम लंबाई), **Format to check** (जाँचने का प्रारूप) |
+| PasswordBox<br>पासवर्ड बॉक्स | **Hint in the empty field** (खाली फ़ील्ड में संकेत), **Required** (अनिवार्य), **Minimum length** (न्यूनतम लंबाई) |
+| TextArea<br>टेक्स्ट क्षेत्र | **Data shown** (दिखाया गया डेटा), **Hint in the empty field** (खाली फ़ील्ड में संकेत), **Required** (अनिवार्य), **Read only** (केवल पढ़ने योग्य), **Maximum length** (अधिकतम लंबाई) |
+| CheckBox<br>चेक बॉक्स | **Data shown** (दिखाया गया डेटा), **Checked at the start** (आरंभ में चयनित) |
+| RadioButton<br>रेडियो बटन | **Data shown** (दिखाया गया डेटा), **Checked at the start** (आरंभ में चयनित), **Group** (समूह) |
+| ComboBox<br>कॉम्बो बॉक्स | **Data shown** (दिखाया गया डेटा), **Table** (तालिका), **Items, one per line** (आइटम, हर पंक्ति में एक), **Required** (अनिवार्य), **Other values allowed** (अन्य मान स्वीकार्य) |
+| ListBox<br>सूची बॉक्स | **Table** (तालिका), **Items, one per line** (आइटम, हर पंक्ति में एक), **Several choices** (कई चयन) |
+| DataGrid<br>डेटा ग्रिड | **Table** (तालिका), **Columns, one per line** (कॉलम, हर पंक्ति में एक), **Sort by column** (कॉलम से क्रमबद्ध करें), **Filter** (फ़िल्टर), **Read only** (केवल पढ़ने योग्य), **Several choices** (कई चयन), **Rows per page** (प्रति पृष्ठ पंक्तियाँ) |
+| TreeView<br>ट्री व्यू | **Table** (तालिका), **Items, one per line** (आइटम, हर पंक्ति में एक), **Several choices** (कई चयन) |
+| DatePicker<br>तिथि चयनकर्ता | **Data shown** (दिखाया गया डेटा), **Required** (अनिवार्य), **First date** (पहली तारीख), **Last date** (अंतिम तारीख) |
+| Slider<br>स्लाइडर | **Data shown** (दिखाया गया डेटा), **Minimum** (न्यूनतम), **Maximum** (अधिकतम), **Value at the start** (आरंभ का मान), **Step size** (चरण का आकार) |
+| ProgressBar<br>प्रगति पट्टी | **Data shown** (दिखाया गया डेटा), **Minimum** (न्यूनतम), **Maximum** (अधिकतम), **Value at the start** (आरंभ का मान) |
+| Image<br>छवि | **File** (फ़ाइल), **Size of the image** (चित्र का आकार), **Description for screen readers** (स्क्रीन रीडर के लिए विवरण) |
+| Chart<br>चार्ट | **Table** (तालिका), **Kind of chart** (चार्ट का प्रकार), **Horizontal axis** (क्षैतिज अक्ष), **Vertical axis** (लंबवत अक्ष), **Legend** (लेजेंड), **Refresh every, in seconds** (ताज़ा करने का अंतराल, सेकंड में) |
+| TextViewer<br>टेक्स्ट व्यूअर | **Data shown** (दिखाया गया डेटा), **Copy button** (कॉपी बटन) |
+| Tabs<br>टैब | **Items, one per line** (आइटम, हर पंक्ति में एक) |
+| FileViewer<br>फ़ाइल व्यूअर | **File extensions allowed** (अनुमत फ़ाइल एक्सटेंशन) |
+| Scheduler<br>शेड्यूलर | **Repeat every, in seconds** (दोहराने का अंतराल, सेकंड में), **Start with the program** (प्रोग्राम के साथ शुरू) |
+| WebRequest<br>वेब अनुरोध | **Method** (विधि), **Address** (पता), **Headers, one per line** (हेडर, हर पंक्ति में एक), **Time limit in seconds** (समय सीमा सेकंड में) |
+| AiModel<br>AI मॉडल | **Model** (मॉडल), **Instructions** (निर्देश), **Time limit in seconds** (समय सीमा सेकंड में) |
+| AiChat<br>AI चैट | **Model** (मॉडल), **Instructions** (निर्देश), **Keep the conversation** (बातचीत रखें) |
+| Finance<br>वित्त | **Table** (तालिका), **Read only** (केवल पढ़ने योग्य), **Currency** (मुद्रा), **Decimals** (दशमलव) |
+| Science<br>विज्ञान | **Table** (तालिका), **Unit** (इकाई), **Decimals** (दशमलव), **Horizontal axis** (क्षैतिज अक्ष), **Vertical axis** (लंबवत अक्ष), **Refresh every, in seconds** (ताज़ा करने का अंतराल, सेकंड में) |
+| Administration<br>प्रशासन | **Table** (तालिका), **Read only** (केवल पढ़ने योग्य), **Role allowed** (अनुमत भूमिका), **Refresh every, in seconds** (ताज़ा करने का अंतराल, सेकंड में) |
+| Video and audio<br>वीडियो और ऑडियो | **File** (फ़ाइल), **Start with the program** (प्रोग्राम के साथ शुरू), **Repeat** (दोहराएँ), **Volume in percent** (आवाज़ प्रतिशत में) |
+| Games<br>गेम | **File** (फ़ाइल), **Frames per second** (प्रति सेकंड फ़्रेम) |
+| Menu<br>मेनू | **Items, one per line** (आइटम, हर पंक्ति में एक) |
+| FileDialog<br>फ़ाइल संवाद | **File extensions allowed** (अनुमत फ़ाइल एक्सटेंशन), **Several files** (कई फ़ाइलें) |
+| Link<br>लिंक | **Address** (पता), **Open in a new tab** (नए टैब में खोलें) |
+| NavBar<br>नेव बार | **Items, one per line** (आइटम, हर पंक्ति में एक) |
+| Form<br>फ़ॉर्म | **Table** (तालिका), **Question before the action** (क्रिया से पहले प्रश्न) |
+| FileUpload<br>फ़ाइल अपलोड | **File extensions allowed** (अनुमत फ़ाइल एक्सटेंशन), **Several files** (कई फ़ाइलें), **Maximum size in MB** (अधिकतम आकार MB में), **Required** (अनिवार्य) |
+| Mobile<br>मोबाइल | **Message when the permission is asked** (अनुमति माँगते समय संदेश) |
+| वेब API का अनुरोध | **Sign-in required** (साइन-इन आवश्यक), **Role allowed** (अनुमत भूमिका), **Request body** (अनुरोध का मुख्य भाग), **Response** (उत्तर), **Success code** (सफलता कोड), **Requests per minute** (प्रति मिनट अनुरोध), **Keep the answer, in seconds** (उत्तर रखें, सेकंड में), **Time limit in seconds** (समय सीमा सेकंड में) |
+| फ़ंक्शन | **When it runs** (कब चलता है), **Repeat every, in seconds** (दोहराने का अंतराल, सेकंड में), **In the background** (पृष्ठभूमि में), **Parameters, one per line** (पैरामीटर, हर पंक्ति में एक), **Result** (परिणाम), **Message when it fails** (विफल होने पर संदेश), **Time limit in seconds** (समय सीमा सेकंड में), **Role allowed** (अनुमत भूमिका) |
+| हर चरण | **Keep the result as** (परिणाम इस नाम से रखें), **If it fails** (विफल होने पर), **Number of tries** (प्रयासों की संख्या), **Active** (सक्रिय) |
+| Read value<br>मान पढ़ें | **Required** (अनिवार्य) |
+| Set value<br>मान सेट करें | **Value** (मान) |
+| Open screen<br>स्क्रीन खोलें | **Values to pass, one per line** (भेजे जाने वाले मान, हर पंक्ति में एक) |
+| Read data<br>डेटा पढ़ें | **Table** (तालिका), **Condition** (शर्त), **Sort by** (क्रम का आधार), **Maximum number of rows** (पंक्तियों की अधिकतम संख्या) |
+| Write data<br>डेटा लिखें | **Table** (तालिका), **What to write** (क्या लिखना है), **Values to pass, one per line** (भेजे जाने वाले मान, हर पंक्ति में एक) |
+| Delete data<br>डेटा हटाएँ | **Table** (तालिका), **Condition** (शर्त), **Question before the action** (क्रिया से पहले प्रश्न) |
+| Condition<br>शर्त | **Condition** (शर्त) |
+| Loop<br>लूप | **For each** (हर एक के लिए), **Number of times** (कितनी बार), **Stop when** (रुकें जब) |
+| Calculate<br>गणना करें | **Formula** (सूत्र), **Decimals** (दशमलव) |
+| Call API<br>API कॉल करें | **Method** (विधि), **Address** (पता), **Headers, one per line** (हेडर, हर पंक्ति में एक), **Request body** (अनुरोध का मुख्य भाग), **Time limit in seconds** (समय सीमा सेकंड में) |
+| Ask model<br>मॉडल से पूछें | **Question** (प्रश्न), **Time limit in seconds** (समय सीमा सेकंड में) |
+| Run agent<br>एजेंट चलाएँ | **Question** (प्रश्न), **Time limit in seconds** (समय सीमा सेकंड में) |
+| Check permission<br>अनुमति जाँचें | **Role allowed** (अनुमत भूमिका) |
+| Send email<br>ईमेल भेजें | **To** (प्रति), **Subject** (विषय), **Question before the action** (क्रिया से पहले प्रश्न) |
+| Schedule task<br>कार्य शेड्यूल करें | **Repeat every, in seconds** (दोहराने का अंतराल, सेकंड में) |
+| Compose email | **To** (प्रति), **Subject** (विषय) |
+| Show message<br>संदेश दिखाएँ | **Message** (संदेश), **Kind of message** (संदेश का प्रकार) |
+| चरणों के बीच लिंक | **Followed when** (कब अनुसरण हो), **Condition** (शर्त), **Priority** (प्राथमिकता), **Wait in milliseconds** (प्रतीक्षा मिलीसेकंड में), **Values to pass, one per line** (भेजे जाने वाले मान, हर पंक्ति में एक), **Active** (सक्रिय) |
+| फ़ाइल | **Back up** (बैकअप), **Copies to keep** (रखने की प्रतियाँ), **Separator** (विभाजक), **Read only** (केवल पढ़ने योग्य), **Create the tables** (तालिकाएँ बनाएँ), **First rows to add** (जोड़ने की पहली पंक्तियाँ) |
+| डेटाबेस सर्वर | **Port** (पोर्ट), **Schema** (स्कीमा), **User name** (उपयोगकर्ता नाम), **Environment variable of the password** (पासवर्ड का एनवायरनमेंट वेरिएबल), **Encrypted connection** (एन्क्रिप्टेड कनेक्शन), **Maximum number of connections** (कनेक्शनों की अधिकतम संख्या), **Time limit in seconds** (समय सीमा सेकंड में), **Read only** (केवल पढ़ने योग्य), **Create the tables** (तालिकाएँ बनाएँ), **First rows to add** (जोड़ने की पहली पंक्तियाँ) |
