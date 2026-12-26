@@ -21,6 +21,8 @@ jobs:
         # macOS is pinned to the Intel image: the arm64 "macos-latest" runners
         # are often out of capacity and cancel the job before it starts. The
         # tests do not depend on the processor, so Intel gives the same coverage.
+        # The hosted macOS runners can still sit queued for hours when capacity
+        # is tight; the job runs the same suite as Linux, so that is only a wait.
         os: [windows-latest, ubuntu-latest, macos-13]
         # The suite is split in two so each job stays well under the timeout:
         # "interface" runs everything except the programs the tool writes and runs,
