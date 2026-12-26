@@ -1,0 +1,118 @@
+{
+  "format": 1,
+  "name": "WxColorMixer",
+  "category": "Getting started",
+  "description": "Mix a colour from red, green and blue and see the result at once.",
+  "guide": "Run it on a computer with wxWidgets and CMake. Color.cpp turns three numbers into a colour; keep it apart from the window so the tests can check it. Ask Claude Code for hexadecimal input.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "cpp",
+  "framework": "wxwidgets",
+  "screens": [
+    {
+      "name": "Mixer",
+      "kind": "Window",
+      "notes": "Three numbers and a preview.",
+      "width": 500,
+      "height": 300,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "Red",
+          "text": "0",
+          "x": 24,
+          "y": 24,
+          "width": 120,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "Green",
+          "text": "0",
+          "x": 160,
+          "y": 24,
+          "width": 120,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "Blue",
+          "text": "0",
+          "x": 296,
+          "y": 24,
+          "width": 120,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "Preview",
+          "text": "The mixed colour",
+          "x": 24,
+          "y": 80,
+          "width": 452,
+          "height": 160
+        },
+        {
+          "kind": "Button",
+          "name": "Apply",
+          "text": "Apply",
+          "x": 24,
+          "y": 248,
+          "width": 120,
+          "height": 32
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "ShowColor",
+      "notes": "Reads the three numbers and paints the preview.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Mixer.Apply",
+          "detail": "Click"
+        },
+        {
+          "kind": "Read value",
+          "x": 260,
+          "y": 40,
+          "target": "control:Mixer.Red",
+          "detail": "Red from 0 to 255"
+        },
+        {
+          "kind": "Calculate",
+          "x": 480,
+          "y": 40,
+          "detail": "Color.From(red, green, blue)"
+        },
+        {
+          "kind": "Set value",
+          "x": 700,
+          "y": 40,
+          "target": "control:Mixer.Preview",
+          "detail": "The colour"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ]
+    }
+  ]
+}
