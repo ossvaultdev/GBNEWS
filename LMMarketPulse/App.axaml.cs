@@ -22,6 +22,18 @@ public partial class App : Application
 
             desktop.MainWindow = mainWindow;
             mainWindow.Show();
+
+            // On the first use (or after the notice changes), the legal notice must be
+            // accepted before anything else. Declining closes the program.
+            if (!LegalGate.Accepted)
+            {
+                mainWindow.Opened += async (_, _) =>
+                {
+                    var accepted = await new LegalWindow().ShowDialog<bool>(mainWindow);
+                    if (accepted) LegalGate.Accept();
+                    else mainWindow.Close();
+                };
+            }
         }
 
         base.OnFrameworkInitializationCompleted();

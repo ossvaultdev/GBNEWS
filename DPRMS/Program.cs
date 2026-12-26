@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Hosting.StaticWebAssets;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using GBNews_PRJ1;
 using GBNews_PRJ1.Data;
 using GBNews_PRJ1.Pages.Workspace;
 
@@ -79,6 +80,32 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseRouting();
+
+// Legal notice gate: until the current notice is accepted (a cookie), every page is
+// redirected to /Legal. Only the first use shows it; the cookie then lasts a year.
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path.Value ?? "/";
+    static bool IsExempt(string p) =>
+        p.StartsWith("/Legal", StringComparison.OrdinalIgnoreCase) ||
+        p.StartsWith("/Error", StringComparison.OrdinalIgnoreCase) ||
+        p.StartsWith("/css", StringComparison.OrdinalIgnoreCase) ||
+        p.StartsWith("/js", StringComparison.OrdinalIgnoreCase) ||
+        p.StartsWith("/lib", StringComparison.OrdinalIgnoreCase) ||
+        p.StartsWith("/_framework", StringComparison.OrdinalIgnoreCase) ||
+        p.StartsWith("/favicon", StringComparison.OrdinalIgnoreCase) ||
+        p.EndsWith(".css", StringComparison.OrdinalIgnoreCase) ||
+        p.EndsWith(".js", StringComparison.OrdinalIgnoreCase);
+
+    if (!IsExempt(path) && context.Request.Cookies[LegalNotice.CookieName] != LegalNotice.Version)
+    {
+        var returnUrl = context.Request.Path + context.Request.QueryString;
+        context.Response.Redirect($"/Legal?returnUrl={Uri.EscapeDataString(returnUrl)}");
+        return;
+    }
+
+    await next();
+});
 
 app.UseAuthentication();
 app.UseAuthorization();
