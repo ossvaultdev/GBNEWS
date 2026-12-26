@@ -1131,5 +1131,21 @@
   "Counts the glasses of water of the day and shows what is left before the goal.": "その日の水の杯数を数え、目標まであとどれだけかを表示します。",
   "Run it to see it in a window with the size of a phone. The README of the project explains how to put it on a phone. The day is in memory: ask Claude Code to save it.": "実行するとスマホサイズのウィンドウで表示されます。スマホへの入れ方はプロジェクトの README に説明があります。当日の記録はメモリ上にあります。Claude Code に保存を頼みましょう。",
   "Receives the measurements of weather stations and computes their statistics.": "気象観測所の測定値を受け取り、その統計を計算します。",
-  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "実行して OPEN IN BROWSER を押します。FastAPI が各リクエストを試せるページを表示します。測定値をいくつか送ってから統計を読みましょう。"
+  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "実行して OPEN IN BROWSER を押します。FastAPI が各リクエストを試せるページを表示します。測定値をいくつか送ってから統計を読みましょう。",
+  "IMPORT A PROGRAM": "プログラムを取り込む",
+  "Brings in a program written outside MCPSoftMaker, after checking that it is compatible.": "MCPSoftMaker の外で書かれたプログラムを、互換性を確認したうえで取り込みます。",
+  "Brings in a project exported from MCPSoftMaker, with its design.": "MCPSoftMaker から書き出したプロジェクトを、その設計ごと取り込みます。",
+  "This program is compatible with MCPSoftMaker.": "このプログラムは MCPSoftMaker と互換性があります。",
+  "This program can be imported: please check its framework.": "このプログラムは取り込めます。フレームワークを確認してください。",
+  "This program cannot be imported.": "このプログラムは取り込めません。",
+  "Language detected": "検出された言語",
+  "Project type": "プロジェクトの種類",
+  "Source files": "ソースファイル",
+  "Name of the imported project": "取り込むプロジェクトの名前",
+  "GitHub repository to save to (optional)": "保存先の GitHub リポジトリ（任意）",
+  "Browse...": "参照...",
+  "Synchronize with GitHub after importing": "取り込み後に GitHub と同期する",
+  "IMPORT": "取り込む",
+  "Import a program": "プログラムを取り込む",
+  "Choose a program folder written outside MCPSoftMaker": "MCPSoftMaker の外で書かれたプログラムのフォルダーを選ぶ"
 }

@@ -1131,5 +1131,21 @@
   "Counts the glasses of water of the day and shows what is left before the goal.": "يعدّ أكواب الماء في اليوم ويُظهر ما تبقّى قبل بلوغ الهدف.",
   "Run it to see it in a window with the size of a phone. The README of the project explains how to put it on a phone. The day is in memory: ask Claude Code to save it.": "شغّله لتراه في نافذة بحجم هاتف. يشرح ملف README الخاص بالمشروع كيفية وضعه على هاتف. يوم اليوم في الذاكرة: اطلب من Claude Code حفظه.",
   "Receives the measurements of weather stations and computes their statistics.": "يستقبل قياسات محطّات الطقس ويحسب إحصاءاتها.",
-  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "شغّله وانقر OPEN IN BROWSER: يعرض FastAPI صفحة تجرّب فيها كلّ طلب. أرسل بعض القياسات ثم اقرأ الإحصاءات."
+  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "شغّله وانقر OPEN IN BROWSER: يعرض FastAPI صفحة تجرّب فيها كلّ طلب. أرسل بعض القياسات ثم اقرأ الإحصاءات.",
+  "IMPORT A PROGRAM": "استيراد برنامج",
+  "Brings in a program written outside MCPSoftMaker, after checking that it is compatible.": "يستورد برنامجاً مكتوباً خارج MCPSoftMaker بعد التحقق من توافقه.",
+  "Brings in a project exported from MCPSoftMaker, with its design.": "يستورد مشروعاً مُصدَّراً من MCPSoftMaker مع تصميمه.",
+  "This program is compatible with MCPSoftMaker.": "هذا البرنامج متوافق مع MCPSoftMaker.",
+  "This program can be imported: please check its framework.": "يمكن استيراد هذا البرنامج: تحقّق من إطار عمله.",
+  "This program cannot be imported.": "لا يمكن استيراد هذا البرنامج.",
+  "Language detected": "اللغة المكتشفة",
+  "Project type": "نوع المشروع",
+  "Source files": "ملفات المصدر",
+  "Name of the imported project": "اسم المشروع المستورد",
+  "GitHub repository to save to (optional)": "مستودع GitHub للحفظ فيه (اختياري)",
+  "Browse...": "استعراض...",
+  "Synchronize with GitHub after importing": "المزامنة مع GitHub بعد الاستيراد",
+  "IMPORT": "استيراد",
+  "Import a program": "استيراد برنامج",
+  "Choose a program folder written outside MCPSoftMaker": "اختر مجلد برنامج مكتوب خارج MCPSoftMaker"
 }

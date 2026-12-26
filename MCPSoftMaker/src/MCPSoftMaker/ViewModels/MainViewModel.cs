@@ -33,6 +33,10 @@ public sealed class Dialogs
     public Func<string, Task<string?>> ChooseExport { get; set; } = _ => Task.FromResult<string?>(null);
     public Func<Task<string?>> ChooseImport { get; set; } = () => Task.FromResult<string?>(null);
     public Func<Task<string?>> ChooseFolder { get; set; } = () => Task.FromResult<string?>(null);
+    /// <summary>Picks a folder of code written outside MCPSoftMaker, to import it.</summary>
+    public Func<Task<string?>> ChooseImportFolder { get; set; } = () => Task.FromResult<string?>(null);
+    /// <summary>Shows the compatibility report of an external project and asks how to import it.</summary>
+    public Func<ImportInspection, string, Task<ImportOptions?>> ConfirmImport { get; set; } = (_, _) => Task.FromResult<ImportOptions?>(null);
 }
 
 public sealed partial class MainViewModel : ObservableObject
@@ -42,6 +46,7 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly DesignService _design;
     private readonly ProjectService _projects;
     private readonly PackageService _packages;
+    private readonly ImportService _imports;
     private readonly AppService _apps;
     private readonly IReadOnlyList<EditorInfo> _editors;
     private long _version;
@@ -53,6 +58,7 @@ public sealed partial class MainViewModel : ObservableObject
         _design = new DesignService(store);
         _projects = new ProjectService(_design);
         _packages = new PackageService(_design, _projects);
+        _imports = new ImportService(_projects);
         _apps = new AppService(_design);
         _editors = editors ?? EditorService.Detect();
         _version = store.ExternalVersion;
@@ -128,7 +134,7 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void ShowProjects() => Show(() => new ProjectsViewModel(_design, _packages, _apps, Dialogs, ParentFolder, id => Refresh(id), p => Open(p)));
+    private void ShowProjects() => Show(() => new ProjectsViewModel(_design, _packages, _imports, _apps, Dialogs, ParentFolder, id => Refresh(id), p => Open(p)));
 
     [RelayCommand]
     private void ShowExamples() => Show(() => new ExamplesViewModel(_packages, ParentFolder(), Dialogs, (project, status) => Open(project, status)));

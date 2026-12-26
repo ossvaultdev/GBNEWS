@@ -1131,5 +1131,21 @@
   "Counts the glasses of water of the day and shows what is left before the goal.": "Conta i bicchieri d'acqua della giornata e mostra quanto manca all'obiettivo.",
   "Run it to see it in a window with the size of a phone. The README of the project explains how to put it on a phone. The day is in memory: ask Claude Code to save it.": "Avvialo per vederlo in una finestra delle dimensioni di un telefono. Il README del progetto spiega come metterlo su un telefono. La giornata è in memoria: chiedi a Claude Code di salvarla.",
   "Receives the measurements of weather stations and computes their statistics.": "Riceve le misure di stazioni meteo e calcola le loro statistiche.",
-  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "Avvialo e clicca su OPEN IN BROWSER: FastAPI mostra una pagina dove provi ogni richiesta. Invia qualche misura, poi leggi le statistiche."
+  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "Avvialo e clicca su OPEN IN BROWSER: FastAPI mostra una pagina dove provi ogni richiesta. Invia qualche misura, poi leggi le statistiche.",
+  "IMPORT A PROGRAM": "IMPORTA UN PROGRAMMA",
+  "Brings in a program written outside MCPSoftMaker, after checking that it is compatible.": "Importa un programma scritto fuori da MCPSoftMaker, dopo aver verificato che sia compatibile.",
+  "Brings in a project exported from MCPSoftMaker, with its design.": "Importa un progetto esportato da MCPSoftMaker, con la sua progettazione.",
+  "This program is compatible with MCPSoftMaker.": "Questo programma è compatibile con MCPSoftMaker.",
+  "This program can be imported: please check its framework.": "Questo programma può essere importato: controlla il suo framework.",
+  "This program cannot be imported.": "Questo programma non può essere importato.",
+  "Language detected": "Linguaggio rilevato",
+  "Project type": "Tipo di progetto",
+  "Source files": "File sorgente",
+  "Name of the imported project": "Nome del progetto importato",
+  "GitHub repository to save to (optional)": "Repository GitHub dove salvarlo (facoltativo)",
+  "Browse...": "Sfoglia...",
+  "Synchronize with GitHub after importing": "Sincronizza con GitHub dopo l'importazione",
+  "IMPORT": "IMPORTA",
+  "Import a program": "Importa un programma",
+  "Choose a program folder written outside MCPSoftMaker": "Scegli la cartella di un programma scritto fuori da MCPSoftMaker"
 }

@@ -50,6 +50,38 @@ public sealed class SoftMakerTools(MetadataStore store, DesignService design, Pr
             return Created(await packages.ImportAsync(example?.Folder ?? source, parentFolder, name, token: cancellationToken));
         });
 
+    [McpServerTool(Name = "inspect_external_project", ReadOnly = true), Description("Looks at a folder of code written outside MCPSoftMaker and reports whether MCPSoftMaker can import it, with the language, framework and type it recognized. Reads files to recognize them; never runs them.")]
+    public static string InspectExternalProject([Description("Full path of the folder of existing code")] string sourceFolder) =>
+        Run(() =>
+        {
+            var found = ImportService.Inspect(sourceFolder);
+            return $"{found.Headline}\nLanguage: {found.LanguageName}\nFramework: {(found.FrameworkName.Length > 0 ? found.FrameworkName : "not recognized")} ({found.Framework})\n" +
+                   $"Type: {found.TypeName}\nSource files: {found.Files}\n" + string.Join('\n', found.Reasons.Select(r => "- " + r));
+        });
+
+    [McpServerTool(Name = "import_external_project"), Description("Imports a program written outside MCPSoftMaker: it copies the folder into a new project, starts a Git repository and, with a remote address, pushes to GitHub. Call inspect_external_project first. Build output, caches and files that can hold secrets are left out. Read the code before running it.")]
+    public Task<string> ImportExternalProject(
+        [Description("Full path of the folder of existing code")] string sourceFolder,
+        [Description("Full path of the folder that will contain the new project folder")] string parentFolder,
+        [Description("Name of the new project; empty keeps the folder name")] string name = "",
+        [Description("Framework id from list_options; empty uses the recognized one")] string framework = "",
+        [Description("Optional address of an empty GitHub repository to save to")] string remoteUrl = "",
+        CancellationToken cancellationToken = default) =>
+        RunAsync(async () =>
+        {
+            var found = ImportService.Inspect(sourceFolder);
+            var chosen = framework.Length > 0
+                ? Catalog.Frameworks.FirstOrDefault(f => f.Id == framework) ?? throw new InvalidOperationException("Unknown framework: use an id from list_options.")
+                : found.Framework.Length > 0 ? Catalog.Framework(found.Framework) : throw new InvalidOperationException($"{found.Headline} Give a framework id with 'framework' to import it anyway.");
+            var created = await new ImportService(projects).ImportAsync(new ImportOptions
+            {
+                SourceFolder = sourceFolder, Name = name.Trim().Length > 0 ? name : Path.GetFileName(sourceFolder.TrimEnd('\\', '/')),
+                ParentFolder = parentFolder, Language = chosen.Language, Framework = chosen.Id, Type = chosen.Type,
+                License = chosen.License, RemoteUrl = remoteUrl, AutoSync = remoteUrl.Length > 0
+            }, token: cancellationToken);
+            return Created(created);
+        });
+
     [McpServerTool(Name = "export_project"), Description("Writes a project to one .softmaker file, to keep it or to give it to somebody. Files ignored by Git and files that hold secrets are left out.")]
     public Task<string> ExportProject(
         string project, [Description("Full path of the .softmaker file to write. An existing file is refused")] string path,

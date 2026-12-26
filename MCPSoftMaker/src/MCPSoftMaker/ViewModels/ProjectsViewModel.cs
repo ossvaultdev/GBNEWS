@@ -17,7 +17,7 @@ public sealed record ProjectRow(SoftProject Project, int Screens, int Functions,
 
 /// <summary>The PROJECTS page: every project of the database, to open, copy, rename, export, import or remove.</summary>
 public sealed partial class ProjectsViewModel(
-    DesignService design, PackageService packages, AppService apps, Dialogs dialogs, Func<string> parentFolder,
+    DesignService design, PackageService packages, ImportService imports, AppService apps, Dialogs dialogs, Func<string> parentFolder,
     Action<long?> changed, Action<SoftProject> open) : WorkPage
 {
     private readonly MetadataStore _store = design.Store;
@@ -121,6 +121,22 @@ public sealed partial class ProjectsViewModel(
         Try(() => package = PackageService.Inspect(path));
         if (package is null || await dialogs.AskText($"Name of the imported project. It will be written in {parentFolder()}.", package.Name) is not { } name) return;
         await WorkAsync((progress, token) => packages.ImportAsync(path, parentFolder(), name, "", progress, token), created =>
+        {
+            Refresh();
+            Selected = Rows.FirstOrDefault(r => r.Project.Id == created.Project.Id);
+            Status = Told($"{created.Project.Name} was imported in {created.Project.Folder}. Run it only if you trust its author.", created.Warnings);
+        });
+    }
+
+    [RelayCommand]
+    private async Task ImportExternalAsync()
+    {
+        if (IsBusy || await dialogs.ChooseImportFolder() is not { } folder) return;
+        ImportInspection? inspection = null;
+        Try(() => inspection = ImportService.Inspect(folder));
+        if (inspection is null) return;
+        if (await dialogs.ConfirmImport(inspection, parentFolder()) is not { } options) return;
+        await WorkAsync((progress, token) => imports.ImportAsync(options, progress, token), created =>
         {
             Refresh();
             Selected = Rows.FirstOrDefault(r => r.Project.Id == created.Project.Id);

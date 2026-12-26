@@ -1131,5 +1131,21 @@
   "Counts the glasses of water of the day and shows what is left before the goal.": "दिन के पानी के गिलास गिनता है और लक्ष्य तक कितना शेष है, दिखाता है.",
   "Run it to see it in a window with the size of a phone. The README of the project explains how to put it on a phone. The day is in memory: ask Claude Code to save it.": "इसे फ़ोन के आकार की विंडो में देखने के लिए चलाएँ. परियोजना का README बताता है कि इसे फ़ोन पर कैसे डालें. दिन मेमोरी में है: Claude Code से इसे सहेजने को कहें.",
   "Receives the measurements of weather stations and computes their statistics.": "मौसम स्टेशनों के माप प्राप्त करता है और उनके आँकड़े गणना करता है.",
-  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "इसे चलाएँ और OPEN IN BROWSER पर क्लिक करें: FastAPI एक पृष्ठ दिखाता है जहाँ आप हर अनुरोध आज़माते हैं. कुछ माप भेजें, फिर आँकड़े पढ़ें."
+  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "इसे चलाएँ और OPEN IN BROWSER पर क्लिक करें: FastAPI एक पृष्ठ दिखाता है जहाँ आप हर अनुरोध आज़माते हैं. कुछ माप भेजें, फिर आँकड़े पढ़ें.",
+  "IMPORT A PROGRAM": "एक प्रोग्राम आयात करें",
+  "Brings in a program written outside MCPSoftMaker, after checking that it is compatible.": "MCPSoftMaker के बाहर लिखे गए प्रोग्राम को, उसकी संगतता जाँचने के बाद, आयात करता है.",
+  "Brings in a project exported from MCPSoftMaker, with its design.": "MCPSoftMaker से निर्यात की गई परियोजना को, उसके डिज़ाइन सहित, आयात करता है.",
+  "This program is compatible with MCPSoftMaker.": "यह प्रोग्राम MCPSoftMaker के साथ संगत है.",
+  "This program can be imported: please check its framework.": "यह प्रोग्राम आयात किया जा सकता है: इसका फ़्रेमवर्क जाँचें.",
+  "This program cannot be imported.": "यह प्रोग्राम आयात नहीं किया जा सकता.",
+  "Language detected": "पहचानी गई भाषा",
+  "Project type": "परियोजना का प्रकार",
+  "Source files": "स्रोत फ़ाइलें",
+  "Name of the imported project": "आयातित परियोजना का नाम",
+  "GitHub repository to save to (optional)": "सहेजने के लिए GitHub रिपॉज़िटरी (वैकल्पिक)",
+  "Browse...": "ब्राउज़ करें...",
+  "Synchronize with GitHub after importing": "आयात के बाद GitHub के साथ समन्वयित करें",
+  "IMPORT": "आयात करें",
+  "Import a program": "एक प्रोग्राम आयात करें",
+  "Choose a program folder written outside MCPSoftMaker": "MCPSoftMaker के बाहर लिखे गए प्रोग्राम का फ़ोल्डर चुनें"
 }

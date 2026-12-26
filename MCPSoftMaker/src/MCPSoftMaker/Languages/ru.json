@@ -1131,5 +1131,21 @@
   "Counts the glasses of water of the day and shows what is left before the goal.": "Считает стаканы воды за день и показывает, сколько осталось до цели.",
   "Run it to see it in a window with the size of a phone. The README of the project explains how to put it on a phone. The day is in memory: ask Claude Code to save it.": "Запустите, чтобы увидеть его в окне размером с телефон. README проекта объясняет, как перенести его на телефон. День хранится в памяти: попросите Claude Code сохранить его.",
   "Receives the measurements of weather stations and computes their statistics.": "Принимает измерения метеостанций и вычисляет их статистику.",
-  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "Запустите и нажмите OPEN IN BROWSER: FastAPI покажет страницу, где можно опробовать каждый запрос. Отправьте несколько измерений, затем прочитайте статистику."
+  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "Запустите и нажмите OPEN IN BROWSER: FastAPI покажет страницу, где можно опробовать каждый запрос. Отправьте несколько измерений, затем прочитайте статистику.",
+  "IMPORT A PROGRAM": "ИМПОРТИРОВАТЬ ПРОГРАММУ",
+  "Brings in a program written outside MCPSoftMaker, after checking that it is compatible.": "Импортирует программу, написанную вне MCPSoftMaker, после проверки её совместимости.",
+  "Brings in a project exported from MCPSoftMaker, with its design.": "Импортирует проект, экспортированный из MCPSoftMaker, вместе с его дизайном.",
+  "This program is compatible with MCPSoftMaker.": "Эта программа совместима с MCPSoftMaker.",
+  "This program can be imported: please check its framework.": "Эту программу можно импортировать: проверьте её фреймворк.",
+  "This program cannot be imported.": "Эту программу нельзя импортировать.",
+  "Language detected": "Обнаруженный язык",
+  "Project type": "Тип проекта",
+  "Source files": "Исходные файлы",
+  "Name of the imported project": "Имя импортированного проекта",
+  "GitHub repository to save to (optional)": "Репозиторий GitHub для сохранения (необязательно)",
+  "Browse...": "Обзор...",
+  "Synchronize with GitHub after importing": "Синхронизировать с GitHub после импорта",
+  "IMPORT": "ИМПОРТ",
+  "Import a program": "Импорт программы",
+  "Choose a program folder written outside MCPSoftMaker": "Выберите папку программы, написанной вне MCPSoftMaker"
 }

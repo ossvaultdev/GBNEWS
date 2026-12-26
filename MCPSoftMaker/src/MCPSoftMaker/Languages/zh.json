@@ -1131,5 +1131,21 @@
   "Counts the glasses of water of the day and shows what is left before the goal.": "统计当天喝的水杯数，并显示距离目标还差多少。",
   "Run it to see it in a window with the size of a phone. The README of the project explains how to put it on a phone. The day is in memory: ask Claude Code to save it.": "运行它即可在手机大小的窗口中查看。项目的 README 说明了如何把它放到手机上。当天数据在内存中：让 Claude Code 保存它。",
   "Receives the measurements of weather stations and computes their statistics.": "接收气象站的测量数据并计算其统计信息。",
-  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "运行它并点击 OPEN IN BROWSER：FastAPI 会显示一个可试用每个请求的页面。发送几条测量数据，然后查看统计信息。"
+  "Run it and click OPEN IN BROWSER: FastAPI shows a page where you try each request. Send a few measurements, then read the statistics.": "运行它并点击 OPEN IN BROWSER：FastAPI 会显示一个可试用每个请求的页面。发送几条测量数据，然后查看统计信息。",
+  "IMPORT A PROGRAM": "导入程序",
+  "Brings in a program written outside MCPSoftMaker, after checking that it is compatible.": "在确认兼容后，导入一个在 MCPSoftMaker 之外编写的程序。",
+  "Brings in a project exported from MCPSoftMaker, with its design.": "导入从 MCPSoftMaker 导出的项目，连同其设计。",
+  "This program is compatible with MCPSoftMaker.": "此程序与 MCPSoftMaker 兼容。",
+  "This program can be imported: please check its framework.": "此程序可以导入：请检查其框架。",
+  "This program cannot be imported.": "此程序无法导入。",
+  "Language detected": "检测到的语言",
+  "Project type": "项目类型",
+  "Source files": "源文件",
+  "Name of the imported project": "导入项目的名称",
+  "GitHub repository to save to (optional)": "用于保存的 GitHub 仓库（可选）",
+  "Browse...": "浏览...",
+  "Synchronize with GitHub after importing": "导入后与 GitHub 同步",
+  "IMPORT": "导入",
+  "Import a program": "导入程序",
+  "Choose a program folder written outside MCPSoftMaker": "选择一个在 MCPSoftMaker 之外编写的程序文件夹"
 }

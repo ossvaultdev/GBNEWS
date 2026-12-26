@@ -34,6 +34,8 @@ public sealed record NewProjectOptions
     public bool InstallExtensions { get; init; } = true;
     /// <summary>The exported project or the example to bring in, instead of the first screens.</summary>
     internal ProjectPackage? Package { get; init; }
+    /// <summary>A folder of code written outside MCPSoftMaker, copied into the project instead of scaffolding.</summary>
+    internal string? ImportFolder { get; init; }
 }
 
 /// <param name="Warnings">Steps that failed without preventing the creation of the project.</param>
@@ -111,8 +113,9 @@ public sealed class ProjectService(DesignService design)
     {
         var (name, folder, remote) = (project.Name, project.Folder, project.RemoteUrl);
         var warnings = new List<string>();
+        var importing = options.ImportFolder is { Length: > 0 };
         Directory.CreateDirectory(options.ParentFolder);
-        if (remote.Length > 0)
+        if (remote.Length > 0 && !importing)
         {
             progress?.Report("Cloning the repository...");
             await GitService.CloneAsync(remote, folder, token);
@@ -120,11 +123,24 @@ public sealed class ProjectService(DesignService design)
         else
         {
             Directory.CreateDirectory(folder);
-            await Try("Git", () => GitService.InitializeAsync(folder, token));
+            await Try("Git", async () =>
+            {
+                await GitService.InitializeAsync(folder, token);
+                // An import keeps its own remote: the folder is new, so the remote is added here, not cloned from.
+                if (remote.Length > 0) await GitService.AddRemoteAsync(folder, remote, token);
+            });
+        }
+
+        if (importing)
+        {
+            progress?.Report("Copying the program...");
+            var copied = ImportService.CopyInto(options.ImportFolder!, folder, token);
+            warnings.Add($"{copied} file{(copied == 1 ? "" : "s")} were imported into {folder}.");
         }
 
         progress?.Report("Writing the project files...");
-        var written = options.Package is { Document.Complete: true }
+        var written = importing
+            || options.Package is { Document.Complete: true }
             || Scaffolder.Write(project.ForCode(), options.Tests, options.ContinuousIntegration, options.Docker, options.Storage);
         options.Package?.CopyFiles(folder, token);
         if (!written)
