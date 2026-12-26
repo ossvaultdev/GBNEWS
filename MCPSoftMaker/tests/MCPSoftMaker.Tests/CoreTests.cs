@@ -69,7 +69,7 @@ public class CoreTests
         Assert.NotEqual("", Computer.Refusal(Catalog.MauiDesktop, windows: false, mac: false));
         Assert.Equal("", Computer.Refusal(Catalog.MauiDesktop, windows: false, mac: true));
         Assert.All(Catalog.Frameworks, f => Assert.Equal("", Computer.Refusal(f.Id, windows: true, mac: false)));
-        Assert.Equal(["avalonia", FinanceService.Application, "tkinter", "pyside6", "electron", "swing", "egui", "qt", "wxwidgets"],
+        Assert.Equal(["avalonia", FinanceService.Application, "tkinter", "pyside6", "electron", "swing", "egui", "qt", "wxwidgets", "wxpython", "javafx", "iced"],
             Catalog.Frameworks.Where(f => f.Type == ProjectType.Gui && Computer.Refusal(f.Id, false, false).Length == 0).Select(f => f.Id));
     }
 

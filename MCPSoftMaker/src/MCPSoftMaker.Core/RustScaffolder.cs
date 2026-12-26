@@ -28,7 +28,7 @@ internal static class RustScaffolder
         "gen", "if", "impl", "in", "let", "loop", "macro", "match", "mod", "move", "mut", "override", "priv", "pub", "ref", "return", "self", "static", "struct", "super",
         "trait", "true", "try", "type", "typeof", "unsafe", "unsized", "use", "virtual", "where", "while", "yield",
         "alloc", "app", "core", "proc-macro", "std", "build", "deps", "examples", "incremental",
-        "askama", "askama_web", "axum", "dioxus", "eframe", "egui", "http-body-util", "serde", "serde_json", "tokio", "tower"
+        "askama", "askama_web", "axum", "dioxus", "eframe", "egui", "http-body-util", "iced", "serde", "serde_json", "tokio", "tower"
     ];
 
     /// <summary>The name of the package, which is also the one of its program.</summary>
@@ -43,6 +43,7 @@ internal static class RustScaffolder
         var (dependencies, development) = p.Framework switch
         {
             "egui" => ("eframe = \"0.38\"\n", ""),
+            "iced" => ("iced = \"0.13\"\n", ""),
             "axum-askama" => ("askama = \"0.16\"\naskama_web = { version = \"0.16\", features = [\"axum-0.8\"] }\naxum = \"0.8\"\n" + Tokio, Requests),
             "axum" => ("axum = \"0.8\"\nserde = { version = \"1\", features = [\"derive\"] }\n" + Tokio, Requests + "serde_json = \"1\"\n"),
             _ => ("dioxus = \"0.7\"\n", "")
@@ -111,6 +112,38 @@ internal static class RustScaffolder
                             ..Default::default()
                         };
                         eframe::run_native(APP_NAME, options, Box::new(|_| Ok(Box::new(MainWindow))))
+                    }
+
+                    """;
+                break;
+            case "iced":
+                files["src/main.rs"] = """
+                    // The finished program opens no console on Windows.
+                    #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+                    use app::APP_NAME;
+                    use iced::widget::{center, text};
+                    use iced::{Element, Size, Theme};
+
+                    #[derive(Default)]
+                    struct MainWindow;
+
+                    #[derive(Debug, Clone)]
+                    enum Message {}
+
+                    impl MainWindow {
+                        fn update(&mut self, _message: Message) {}
+
+                        fn view(&self) -> Element<'_, Message> {
+                            center(text(APP_NAME).size(32)).into()
+                        }
+                    }
+
+                    fn main() -> iced::Result {
+                        iced::application(APP_NAME, MainWindow::update, MainWindow::view)
+                            .theme(|_| Theme::Light)
+                            .window_size(Size::new(800.0, 500.0))
+                            .run()
                     }
 
                     """;

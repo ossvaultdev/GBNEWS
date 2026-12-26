@@ -81,7 +81,17 @@ public static class Catalog
         new("qt", "Qt Widgets (CMake)", "cpp", ProjectType.Gui, "LGPL-3.0 / commercial"),
         new("wxwidgets", "wxWidgets (CMake)", "cpp", ProjectType.Gui, "wxWindows Licence"),
         new("drogon", "Drogon with CSP pages (CMake)", "cpp", ProjectType.WebServer, "MIT"),
-        new("crow", "Crow (CMake)", "cpp", ProjectType.WebApi, "BSD-3-Clause")
+        new("crow", "Crow (CMake)", "cpp", ProjectType.WebApi, "BSD-3-Clause"),
+        // More frameworks, one more choice per language and type.
+        new("bottle", "Bottle", "python", ProjectType.WebServer, "MIT"),
+        new("litestar", "Litestar", "python", ProjectType.WebApi, "MIT"),
+        new("wxpython", "wxPython", "python", ProjectType.Gui, "wxWindows Licence"),
+        new("fastify", "Fastify", "typescript", ProjectType.WebApi, "MIT"),
+        new("vue", "Vue (Vite)", "typescript", ProjectType.WebServer, "MIT"),
+        new("javalin", "Javalin", "java", ProjectType.WebApi, "Apache-2.0"),
+        new("javafx", "JavaFX", "java", ProjectType.Gui, "GPL-2.0 with Classpath Exception"),
+        new("iced", "Iced", "rust", ProjectType.Gui, "MIT"),
+        new("fastendpoints", "ASP.NET Core with FastEndpoints", "csharp", ProjectType.WebApi, "MIT / Apache-2.0")
     ];
 
     public static bool IsServer(ProjectType type) => type is ProjectType.WebServer or ProjectType.WebApi;
