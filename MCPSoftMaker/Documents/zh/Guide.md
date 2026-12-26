@@ -747,6 +747,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | 中文 |
 | --- | --- |
+| ACTIVATE | 激活 |
 | ADD OR CHANGE | 添加或更改 |
 | ADD READY-MADE SCREENS | 添加现成屏幕 |
 | ADD TO PROJECT | 添加到项目 |
@@ -767,7 +768,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CREATE REST API SERVER | 创建 REST API 服务器 |
 | CREATE THE FILE | 创建文件 |
 | DATA | 数据 |
+| DECLINE AND QUIT | 拒绝并退出 |
 | DELETE | 删除 |
+| DEMO | 演示版 |
 | DESIGN | 设计 |
 | DUPLICATE | 复制 |
 | EXAMPLES | 示例 |
@@ -779,6 +782,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FOLDER MISSING | 缺少文件夹 |
 | FUNCTIONS | 函数 |
 | GENERATE | 生成 |
+| I ACCEPT | 我接受 |
+| IMPORT | 导入 |
+| IMPORT A PROGRAM | 导入程序 |
 | IMPORT A PROJECT | 导入项目 |
 | IMPORT THIS EXAMPLE | 导入此示例 |
 | IN PROGRESS | 进行中 |

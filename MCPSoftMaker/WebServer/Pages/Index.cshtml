@@ -1,0 +1,50 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = L["hero_title"];
+}
+
+<section class="hero">
+    <div class="wrap">
+        <p class="badge">@L["hero_badge"]</p>
+        <h1>@L["hero_title"]</h1>
+        <p class="lead">@L["hero_sub"]</p>
+        <div class="cta-row">
+            <a class="btn btn-big" asp-page="/Buy">@(L["hero_buy"].Replace("$1", Model.Price))</a>
+            <a class="btn btn-ghost btn-big" asp-page="/Index" asp-fragment="features">@L["hero_learn"]</a>
+        </div>
+        <p class="trust">@(L["trust_line"].Replace("$1", Model.Price))</p>
+    </div>
+</section>
+
+<section id="features" class="features">
+    <div class="wrap">
+        <h2>@L["features_title"]</h2>
+        <div class="grid">
+            @foreach (var n in new[] { 1, 2, 3, 4, 5, 6 })
+            {
+                <article class="card">
+                    <h3>@(L[$"f{n}_t"])</h3>
+                    <p>@(L[$"f{n}_d"])</p>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section id="pricing" class="pricing">
+    <div class="wrap">
+        <h2>@L["pricing_title"]</h2>
+        <div class="price-card">
+            <p class="price"><span class="amount">@Model.Price</span> <span class="period">@L["pricing_period"]</span></p>
+            <p class="price-tag">@L["pricing_tagline"]</p>
+            <ul class="includes">
+                <li>@L["inc_1"]</li>
+                <li>@L["inc_2"]</li>
+                <li>@L["inc_3"]</li>
+                <li>@L["inc_4"]</li>
+            </ul>
+            <a class="btn btn-big" asp-page="/Buy">@(L["pricing_cta"].Replace("$1", Model.Price))</a>
+        </div>
+    </div>
+</section>

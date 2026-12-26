@@ -42,6 +42,7 @@ public static class Scaffolder
         "python" => Python(p, tests),
         "typescript" => TypeScript(p, tests),
         "rust" => RustScaffolder.Files(p, tests),
+        "cpp" => Cpp(p, tests),
         _ => Java(p, tests)
     };
 
@@ -167,12 +168,18 @@ public static class Scaffolder
     {
         "csharp" => ("", $"dotnet run --project src/{p.Name}", "dotnet test"),
         "python" when p.Framework == "django" => ("python -m pip install -r requirements.txt\npython manage.py migrate", "python manage.py runserver", "python -m pytest"),
-        "python" => ("python -m pip install -r requirements.txt", p.Framework is "fastapi" or "fastapi-jinja2"
+        "python" => ("python -m pip install -r requirements.txt", p.Framework is "fastapi" or "fastapi-jinja2" or "litestar"
             ? "python -m uvicorn app.main:app --reload"
             : "python -m app.main", "python -m pytest"),
         "typescript" => ("npm install", "npm start", "npm test"),
         "rust" => ("", "cargo run", "cargo test"),
-        _ => ("", p.Framework == "swing" ? "mvn compile exec:java" : "mvn spring-boot:run", "mvn test")
+        "cpp" => ("cmake -S . -B build", "cmake --build build --target run", "ctest --test-dir build --output-on-failure"),
+        _ => ("", p.Framework switch
+        {
+            "spring-thymeleaf" or "spring-api" => "mvn spring-boot:run",
+            "javafx" => "mvn javafx:run",
+            _ => "mvn compile exec:java"
+        }, "mvn test")
     };
 
     // ---------------------------------------------------------------- C#
@@ -195,8 +202,9 @@ public static class Scaffolder
             "winforms" => "\n    <EnableWindowsTargeting>true</EnableWindowsTargeting>\n    <OutputType>WinExe</OutputType>\n    <UseWindowsForms>true</UseWindowsForms>",
             _ => ""
         };
-        var packages = p.Framework == "avalonia"
-            ? $"""
+        var packages = p.Framework switch
+        {
+            "avalonia" => $"""
 
                  <ItemGroup>
                    <PackageReference Include="Avalonia" Version="{Avalonia}" />
@@ -205,8 +213,16 @@ public static class Scaffolder
                    <PackageReference Include="Avalonia.Fonts.Inter" Version="{Avalonia}" />
                  </ItemGroup>
 
-               """
-            : "";
+               """,
+            "fastendpoints" => """
+
+                 <ItemGroup>
+                   <PackageReference Include="FastEndpoints" Version="5.33.0" />
+                 </ItemGroup>
+
+               """,
+            _ => ""
+        };
         var files = new Dictionary<string, string>
         {
             [$"{p.Name}.slnx"] = "<Solution>\n" +
@@ -556,6 +572,37 @@ public static class Scaffolder
 
                     """;
                 break;
+            case "fastendpoints":
+                files[root + "Program.cs"] = """
+                    using FastEndpoints;
+
+                    var builder = WebApplication.CreateBuilder(args);
+                    builder.Services.AddFastEndpoints();
+
+                    var app = builder.Build();
+                    app.UseFastEndpoints();
+                    app.Run();
+
+                    """;
+                files[root + "Endpoints/StatusEndpoint.cs"] = $$"""
+                    using FastEndpoints;
+
+                    namespace {{ns}}.Endpoints;
+
+                    public sealed class StatusEndpoint : EndpointWithoutRequest<object>
+                    {
+                        public override void Configure()
+                        {
+                            Get("/api/status");
+                            AllowAnonymous();
+                        }
+
+                        public override Task HandleAsync(CancellationToken ct) =>
+                            SendAsync(new { AppInfo.Name, State = "ok" });
+                    }
+
+                    """;
+                break;
         }
         return files;
     }
@@ -589,12 +636,15 @@ public static class Scaffolder
         var requirements = p.Framework switch
         {
             "pyside6" => "PySide6>=6.10\n",
+            "wxpython" => "wxPython>=4.2\n",
             "flask" => "Flask>=3.1\n",
+            "bottle" => "bottle>=0.13\n",
+            "litestar" => "litestar>=2.12\nuvicorn>=0.38\n",
             "fastapi" => "fastapi>=0.168\nuvicorn>=0.38\n",
             "fastapi-jinja2" => "fastapi>=0.168\nuvicorn>=0.38\nJinja2>=3.1\n",
             _ => ""
         };
-        if (tests) requirements += "pytest>=9\n" + (p.Framework is "fastapi" or "fastapi-jinja2" ? "httpx2>=2.18\n" : "");
+        if (tests) requirements += "pytest>=9\n" + (p.Framework is "fastapi" or "fastapi-jinja2" ? "httpx2>=2.18\n" : p.Framework == "litestar" ? "httpx>=0.28\n" : "");
         var files = new Dictionary<string, string>
         {
             ["requirements.txt"] = requirements,
@@ -643,6 +693,61 @@ public static class Scaffolder
 
                     if __name__ == "__main__":
                         sys.exit(main())
+
+                    """,
+                "wxpython" => """
+                    import wx
+
+                    from app import APP_NAME
+
+
+                    def main() -> None:
+                        application = wx.App()
+                        frame = wx.Frame(None, title=APP_NAME, size=(800, 500))
+                        wx.StaticText(frame, label=APP_NAME, pos=(20, 20))
+                        frame.Centre()
+                        frame.Show()
+                        application.MainLoop()
+
+
+                    if __name__ == "__main__":
+                        main()
+
+                    """,
+                "bottle" => """
+                    import os
+
+                    from bottle import Bottle
+
+                    from app import APP_NAME
+
+                    app = Bottle()
+
+
+                    @app.get("/")
+                    def home() -> str:
+                        return (
+                            '<!DOCTYPE html>\\n<html lang="en"><head><meta charset="utf-8">'
+                            f"<title>{APP_NAME}</title></head><body><main><h1>{APP_NAME}</h1></main></body></html>"
+                        )
+
+
+                    if __name__ == "__main__":
+                        app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "8080")))
+
+                    """,
+                "litestar" => """
+                    from litestar import Litestar, get
+
+                    from app import APP_NAME
+
+
+                    @get("/api/status")
+                    async def status() -> dict[str, str]:
+                        return {"name": APP_NAME, "state": "ok"}
+
+
+                    app = Litestar([status])
 
                     """,
                 "flask" => """
@@ -722,6 +827,8 @@ public static class Scaffolder
         {
             files["tests/test_app.py"] = p.Framework switch
             {
+                "bottle" => "from app import APP_NAME\nfrom app.main import home\n\n\ndef test_home() -> None:\n    assert APP_NAME in home()\n",
+                "litestar" => "from litestar.testing import TestClient\n\nfrom app.main import app\n\n\ndef test_status() -> None:\n    with TestClient(app=app) as client:\n        assert client.get(\"/api/status\").json()[\"state\"] == \"ok\"\n",
                 "flask" => "from app.main import app\n\n\ndef test_home() -> None:\n    assert app.test_client().get(\"/\").status_code == 200\n",
                 "fastapi-jinja2" => "from fastapi.testclient import TestClient\n\nfrom app import APP_NAME\nfrom app.main import app\n\n\ndef test_home() -> None:\n    client = TestClient(app)\n    assert APP_NAME in client.get(\"/\").text\n    assert client.get(\"/static/site.css\").status_code == 200\n",
                 "fastapi" => "from fastapi.testclient import TestClient\n\nfrom app.main import app\n\n\ndef test_status() -> None:\n    assert TestClient(app).get(\"/api/status\").json()[\"state\"] == \"ok\"\n",
@@ -1015,20 +1122,129 @@ public static class Scaffolder
         return files;
     }
 
+    // -------------------------------------------------------------- Vue
+
+    /// <summary>A Vue single-page application served by Vite, like the React one.</summary>
+    private static Dictionary<string, string> Vue(SoftProject p, bool tests)
+    {
+        var files = new Dictionary<string, string>
+        {
+            ["package.json"] = $$"""
+                {
+                  "name": "{{p.Name.ToLowerInvariant()}}",
+                  "version": "0.1.0",
+                  "private": true,
+                  "type": "module",
+                  "scripts": {
+                    "start": "vite",
+                    "build": "vue-tsc -b && vite build",
+                    "preview": "vite preview"{{(tests ? ",\n    \"test\": \"vitest run\"" : "")}}
+                  },
+                  "dependencies": {
+                    "vue": "^3.5.13"
+                  },
+                  "devDependencies": {
+                    "@vitejs/plugin-vue": "^6.0.0",
+                    "typescript": "^7.1.2",
+                    "vue-tsc": "^2.2.0",
+                    "vite": "^8.4.6"{{(tests ? ",\n    \"vitest\": \"^5.1.2\"" : "")}}
+                  }
+                }
+
+                """,
+            ["vite.config.ts"] = """
+                import vue from "@vitejs/plugin-vue";
+                import { defineConfig } from "vite";
+
+                export default defineConfig({ plugins: [vue()] });
+
+                """,
+            ["index.html"] = $"""
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                  <meta charset="utf-8">
+                  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                  <link rel="icon" href="data:,">
+                  <title>{p.Name}</title>
+                </head>
+                <body>
+                  <div id="app"></div>
+                  <script type="module" src="/src/main.ts"></script>
+                </body>
+                </html>
+
+                """,
+            ["tsconfig.json"] = """
+                {
+                  "compilerOptions": {
+                    "target": "ES2023",
+                    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+                    "module": "esnext",
+                    "moduleResolution": "bundler",
+                    "types": ["vite/client"],
+                    "strict": true,
+                    "noEmit": true,
+                    "skipLibCheck": true
+                  },
+                  "include": ["src", "tests"]
+                }
+
+                """,
+            ["src/shims-vue.d.ts"] = """
+                declare module "*.vue" {
+                  import type { DefineComponent } from "vue";
+                  const component: DefineComponent<Record<string, never>, Record<string, never>, unknown>;
+                  export default component;
+                }
+
+                """,
+            ["src/info.ts"] = $"export const appName = \"{p.Name}\";\n",
+            ["src/main.ts"] = """
+                import { createApp } from "vue";
+                import App from "./App.vue";
+                import "./site.css";
+
+                createApp(App).mount("#app");
+
+                """,
+            ["src/App.vue"] = """
+                <script setup lang="ts">
+                import { appName } from "./info";
+                </script>
+
+                <template>
+                  <main>
+                    <h1>{{ appName }}</h1>
+                  </main>
+                </template>
+
+                """,
+            ["src/site.css"] = Css
+        };
+        if (tests)
+        {
+            files["tests/info.test.ts"] = $"import {{ expect, test }} from \"vitest\";\nimport {{ appName }} from \"../src/info\";\n\ntest(\"the name is set\", () => expect(appName).toBe(\"{p.Name}\"));\n";
+        }
+        return files;
+    }
+
     // -------------------------------------------------------- TypeScript
 
     private static Dictionary<string, string> TypeScript(SoftProject p, bool tests)
     {
         if (IsReact(p)) return React(p, tests);
+        if (p.Framework == "vue") return Vue(p, tests);
         var electron = p.Framework == "electron";
         var dependencies = p.Framework switch
         {
             "electron" => "",
+            "fastify" => "\"fastify\": \"^5.1.0\"",
             "express" => "\"express\": \"^5.3.0\"",
             _ => "\"ejs\": \"^7.0.2\", \"express\": \"^5.3.0\""
         };
         var development = "\"@types/node\": \"^26.6.12\", \"tsx\": \"^4.23.16\", \"typescript\": \"^7.1.2\"" +
-                          (electron ? ", \"electron\": \"^45.8.2\"" : ", \"@types/express\": \"^5.0.6\"");
+                          (electron ? ", \"electron\": \"^45.8.2\"" : p.Framework is "express" or "express-ejs" ? ", \"@types/express\": \"^5.0.6\"" : "");
         var files = new Dictionary<string, string>
         {
             ["package.json"] = $$"""
@@ -1094,6 +1310,20 @@ public static class Scaffolder
                     app.listen(port, () => console.log(`${appName}: http://localhost:${port}`));
 
                     """,
+                "fastify" => """
+                    import Fastify from "fastify";
+                    import { appName } from "./info";
+
+                    const app = Fastify({ logger: true });
+                    app.get("/api/status", async () => ({ name: appName, state: "ok" }));
+
+                    const port = Number(process.env.PORT ?? 3000);
+                    app.listen({ host: "0.0.0.0", port }).catch((error) => {
+                      app.log.error(error);
+                      process.exit(1);
+                    });
+
+                    """,
                 _ => """
                     import express from "express";
                     import path from "node:path";
@@ -1150,8 +1380,21 @@ public static class Scaffolder
         var package = JavaPackage(p);
         var folder = "src/main/java/" + package.Replace('.', '/') + "/";
         var artifact = p.Name.ToLowerInvariant();
-        var spring = p.Framework != "swing";
+        var spring = p.Framework is "spring-thymeleaf" or "spring-api";
         var starters = p.Framework == "spring-thymeleaf" ? new[] { "webmvc", "thymeleaf" } : ["webmvc"];
+        // Dependencies and build plugins for the frameworks that do not use the Spring parent.
+        var javaDeps = p.Framework switch
+        {
+            "javalin" => "    <dependency>\n      <groupId>io.javalin</groupId>\n      <artifactId>javalin</artifactId>\n      <version>6.3.0</version>\n    </dependency>\n    <dependency>\n      <groupId>org.slf4j</groupId>\n      <artifactId>slf4j-simple</artifactId>\n      <version>2.0.16</version>\n    </dependency>\n",
+            "javafx" => "    <dependency>\n      <groupId>org.openjfx</groupId>\n      <artifactId>javafx-controls</artifactId>\n      <version>23.0.1</version>\n    </dependency>\n",
+            _ => ""
+        };
+        var javaPlugins = p.Framework switch
+        {
+            "javafx" => $"      <plugin>\n        <groupId>org.openjfx</groupId>\n        <artifactId>javafx-maven-plugin</artifactId>\n        <version>0.0.8</version>\n        <configuration>\n          <mainClass>{package}.Main</mainClass>\n        </configuration>\n      </plugin>\n",
+            "javalin" => $"      <plugin>\n        <groupId>org.codehaus.mojo</groupId>\n        <artifactId>exec-maven-plugin</artifactId>\n        <version>3.6.1</version>\n      </plugin>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-shade-plugin</artifactId>\n        <version>3.6.0</version>\n        <executions>\n          <execution>\n            <phase>package</phase>\n            <goals>\n              <goal>shade</goal>\n            </goals>\n            <configuration>\n              <transformers>\n                <transformer implementation=\"org.apache.maven.plugins.shade.resource.ManifestResourceTransformer\">\n                  <mainClass>{package}.Main</mainClass>\n                </transformer>\n              </transformers>\n            </configuration>\n          </execution>\n        </executions>\n      </plugin>\n",
+            _ => "      <plugin>\n        <groupId>org.codehaus.mojo</groupId>\n        <artifactId>exec-maven-plugin</artifactId>\n        <version>3.6.1</version>\n      </plugin>\n"
+        };
         var pom = spring
             ? $"""
                 <?xml version="1.0" encoding="UTF-8"?>
@@ -1199,7 +1442,7 @@ public static class Scaffolder
                     <exec.mainClass>{package}.Main</exec.mainClass>
                   </properties>
                   <dependencies>
-                    <dependency>
+                {javaDeps}    <dependency>
                       <groupId>org.junit.jupiter</groupId>
                       <artifactId>junit-jupiter</artifactId>
                       <version>5.13.4</version>
@@ -1212,12 +1455,7 @@ public static class Scaffolder
                         <artifactId>maven-surefire-plugin</artifactId>
                         <version>3.5.4</version>
                       </plugin>
-                      <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>exec-maven-plugin</artifactId>
-                        <version>3.6.1</version>
-                      </plugin>
-                    </plugins>
+                {javaPlugins}    </plugins>
                   </build>
                 </project>
 
@@ -1226,8 +1464,9 @@ public static class Scaffolder
         {
             ["pom.xml"] = pom,
             [folder + "AppInfo.java"] = $"package {package};\n\npublic final class AppInfo {{\n    public static final String NAME = \"{p.Name}\";\n\n    private AppInfo() {{\n    }}\n}}\n",
-            [folder + "Main.java"] = spring
-                ? $$"""
+            [folder + "Main.java"] = p.Framework switch
+            {
+                "spring-thymeleaf" or "spring-api" => $$"""
                     package {{package}};
 
                     import org.springframework.boot.SpringApplication;
@@ -1240,8 +1479,47 @@ public static class Scaffolder
                         }
                     }
 
-                    """
-                : $$"""
+                    """,
+                "javalin" => $$"""
+                    package {{package}};
+
+                    import java.util.Map;
+
+                    import io.javalin.Javalin;
+
+                    public final class Main {
+                        public static void main(String[] args) {
+                            Javalin app = Javalin.create();
+                            app.get("/api/status", ctx -> ctx.json(Map.of("name", AppInfo.NAME, "state", "ok")));
+                            app.start(8080);
+                        }
+                    }
+
+                    """,
+                "javafx" => $$"""
+                    package {{package}};
+
+                    import javafx.application.Application;
+                    import javafx.scene.Scene;
+                    import javafx.scene.control.Label;
+                    import javafx.scene.layout.StackPane;
+                    import javafx.stage.Stage;
+
+                    public final class Main extends Application {
+                        @Override
+                        public void start(Stage stage) {
+                            stage.setTitle(AppInfo.NAME);
+                            stage.setScene(new Scene(new StackPane(new Label(AppInfo.NAME)), 800, 500));
+                            stage.show();
+                        }
+
+                        public static void main(String[] args) {
+                            launch(args);
+                        }
+                    }
+
+                    """,
+                _ => $$"""
                     package {{package}};
 
                     import javax.swing.JFrame;
@@ -1263,6 +1541,7 @@ public static class Scaffolder
                     }
 
                     """
+            }
         };
         if (p.Framework == "spring-thymeleaf")
         {
@@ -1326,6 +1605,172 @@ public static class Scaffolder
         return files;
     }
 
+    // --------------------------------------------------------------- C++
+
+    /// <summary>The Ubuntu packages a C++ framework needs, for the workflow and the Dockerfile.</summary>
+    internal static string CppLinuxPackages(SoftProject p) => p.Framework switch
+    {
+        "qt" => "qt6-base-dev",
+        "wxwidgets" => "libwxgtk3.2-dev",
+        "drogon" => "libjsoncpp-dev uuid-dev zlib1g-dev libssl-dev",
+        _ => ""
+    };
+
+    private static Dictionary<string, string> Cpp(SoftProject p, bool tests)
+    {
+        var exe = Names.Identifier(p.Name);
+        var server = Catalog.IsServer(p.Type);
+        // Each framework: how CMake finds it, and what the executable links against.
+        var (find, link) = p.Framework switch
+        {
+            "qt" => ("""
+                find_package(Qt6 REQUIRED COMPONENTS Widgets)
+                set(CMAKE_AUTOMOC ON)
+                """, "Qt6::Widgets"),
+            "wxwidgets" => ("""
+                find_package(wxWidgets REQUIRED COMPONENTS core base)
+                include(${wxWidgets_USE_FILE})
+                """, "${wxWidgets_LIBRARIES}"),
+            "drogon" => ("""
+                include(FetchContent)
+                FetchContent_Declare(Drogon GIT_REPOSITORY https://github.com/drogonframework/drogon.git GIT_TAG v1.9.8 GIT_SHALLOW TRUE)
+                FetchContent_MakeAvailable(Drogon)
+                """, "Drogon::Drogon"),
+            _ => ("""
+                include(FetchContent)
+                FetchContent_Declare(Crow GIT_REPOSITORY https://github.com/CrowCpp/Crow.git GIT_TAG v1.2.1.2 GIT_SHALLOW TRUE)
+                FetchContent_MakeAvailable(Crow)
+                """, "Crow::Crow")
+        };
+        var files = new Dictionary<string, string>
+        {
+            ["CMakeLists.txt"] = $"""
+                cmake_minimum_required(VERSION 3.21)
+                project({exe} CXX)
+
+                set(CMAKE_CXX_STANDARD 20)
+                set(CMAKE_CXX_STANDARD_REQUIRED ON)
+                if(NOT CMAKE_BUILD_TYPE)
+                  set(CMAKE_BUILD_TYPE Release)
+                endif()
+
+                {find.Trim()}
+
+                add_executable({exe} src/main.cpp)
+                target_include_directories({exe} PRIVATE src)
+                target_link_libraries({exe} PRIVATE {link})
+
+                # "cmake --build build --target run" starts the program.
+                add_custom_target(run COMMAND $<TARGET_FILE:{exe}> DEPENDS {exe} USES_TERMINAL)
+                {(tests ? $"""
+
+                    enable_testing()
+                    add_executable({exe}_tests tests/test_app.cpp)
+                    target_include_directories({exe}_tests PRIVATE src)
+                    add_test(NAME {exe}_tests COMMAND {exe}_tests)
+                    """ : "")}
+                """,
+            ["src/app_info.hpp"] = $"""
+                #pragma once
+
+                inline constexpr const char *kAppName = "{p.Name}";
+                """,
+            ["src/main.cpp"] = p.Framework switch
+            {
+                "qt" => """
+                    #include <QApplication>
+                    #include <QLabel>
+                    #include <Qt>
+
+                    #include "app_info.hpp"
+
+                    int main(int argc, char *argv[]) {
+                        QApplication app(argc, argv);
+                        QLabel label(QString::fromUtf8(kAppName));
+                        label.setAlignment(Qt::AlignCenter);
+                        label.setWindowTitle(QString::fromUtf8(kAppName));
+                        label.resize(800, 500);
+                        label.show();
+                        return app.exec();
+                    }
+                    """,
+                "wxwidgets" => """
+                    #include <wx/wx.h>
+
+                    #include "app_info.hpp"
+
+                    class App : public wxApp {
+                    public:
+                        bool OnInit() override {
+                            auto *frame = new wxFrame(nullptr, wxID_ANY, kAppName, wxDefaultPosition, wxSize(800, 500));
+                            new wxStaticText(frame, wxID_ANY, kAppName, wxPoint(20, 20));
+                            frame->Centre();
+                            frame->Show(true);
+                            return true;
+                        }
+                    };
+
+                    wxIMPLEMENT_APP(App);
+                    """,
+                "drogon" => """
+                    #include <drogon/drogon.h>
+
+                    #include <functional>
+                    #include <string>
+
+                    #include "app_info.hpp"
+
+                    int main() {
+                        drogon::app().registerHandler(
+                            "/",
+                            [](const drogon::HttpRequestPtr &,
+                               std::function<void(const drogon::HttpResponsePtr &)> &&callback) {
+                                auto response = drogon::HttpResponse::newHttpResponse();
+                                response->setContentTypeCode(drogon::CT_TEXT_HTML);
+                                response->setBody(std::string("<!DOCTYPE html>\n<html lang=\"en\"><head>"
+                                                              "<meta charset=\"utf-8\"><title>") +
+                                                  kAppName + "</title></head><body><main><h1>" + kAppName +
+                                                  "</h1></main></body></html>");
+                                callback(response);
+                            });
+                        drogon::app().addListener("0.0.0.0", 8080).run();
+                        return 0;
+                    }
+                    """,
+                _ => """
+                    #include <crow.h>
+
+                    #include "app_info.hpp"
+
+                    int main() {
+                        crow::SimpleApp app;
+                        CROW_ROUTE(app, "/api/status")([] {
+                            crow::json::wvalue data;
+                            data["name"] = kAppName;
+                            data["state"] = "ok";
+                            return data;
+                        });
+                        app.port(8080).multithreaded().run();
+                    }
+                    """
+            }
+        };
+        if (tests)
+        {
+            files["tests/test_app.cpp"] = $$"""
+                #include <cstring>
+
+                #include "app_info.hpp"
+
+                // A tiny test without a framework: it returns 0 when it passes.
+                int main() {
+                    return std::strcmp(kAppName, "{{p.Name}}") == 0 ? 0 : 1;
+                }
+                """;
+        }
+        return files;
+    }
+
     // ------------------------------------------------------ Shared files
 
     private static string Workflow(SoftProject p, bool tests)
@@ -1357,6 +1802,11 @@ public static class Scaffolder
             "rust" => $"""
                       - run: rustup update stable --no-self-update
                 {(RustScaffolder.LinuxPackages(p) is { Length: > 0 } packages ? $"      - run: sudo apt-get update && sudo apt-get install -y {packages}\n" : "")}      - run: cargo {(tests ? "test" : "build")}
+                """,
+            // CMake and a C++ compiler are already installed on the computers of GitHub.
+            "cpp" => $"""
+                      - run: sudo apt-get update && sudo apt-get install -y cmake g++{(CppLinuxPackages(p) is { Length: > 0 } packages ? " " + packages : "")}
+                      - run: cmake -S . -B build && cmake --build build{(tests ? "\n      - run: ctest --test-dir build --output-on-failure" : "")}
                 """,
             _ => $"""
                       - uses: actions/setup-java@v5
@@ -1429,8 +1879,10 @@ public static class Scaffolder
                 RUN useradd --create-home app
                 USER app
                 EXPOSE 8000
-                CMD {(p.Framework == "flask"
+                {(p.Framework == "bottle" ? "ENV HOST=0.0.0.0 PORT=8000\n" : "")}CMD {(p.Framework == "flask"
                     ? "[\"python\", \"-m\", \"flask\", \"--app\", \"app.main\", \"run\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]"
+                    : p.Framework == "bottle"
+                    ? "[\"python\", \"-m\", \"app.main\"]"
                     : "[\"python\", \"-m\", \"uvicorn\", \"app.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]")}
 
                 """,
@@ -1448,7 +1900,7 @@ public static class Scaffolder
                 ENTRYPOINT ["app"]
 
                 """,
-            "typescript" when IsReact(p) => """
+            "typescript" when IsReact(p) || p.Framework == "vue" => """
                 FROM node:24-slim AS build
                 WORKDIR /source
                 COPY . .
@@ -1467,6 +1919,21 @@ public static class Scaffolder
                 USER node
                 EXPOSE 3000
                 CMD ["node", "dist/main.js"]
+
+                """,
+            "cpp" => $"""
+                FROM ubuntu:24.04 AS build
+                RUN apt-get update && apt-get install -y cmake g++ git{(CppLinuxPackages(p) is { Length: > 0 } packages ? " " + packages : "")} && rm -rf /var/lib/apt/lists/*
+                WORKDIR /source
+                COPY . .
+                RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build
+
+                FROM ubuntu:24.04
+                RUN useradd --create-home app
+                COPY --from=build /source/build/{Names.Identifier(p.Name)} /usr/local/bin/app
+                USER app
+                EXPOSE 8080
+                ENTRYPOINT ["app"]
 
                 """,
             _ => """

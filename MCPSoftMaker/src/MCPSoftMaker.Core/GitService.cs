@@ -26,6 +26,10 @@ public static class GitService
     public static Task InitializeAsync(string folder, CancellationToken token) =>
         RunAsync(folder, token, "init", "-b", "main");
 
+    /// <summary>Points a freshly initialized folder at a remote repository, without fetching from it.</summary>
+    public static Task AddRemoteAsync(string folder, string url, CancellationToken token) =>
+        RunAsync(folder, token, "remote", "add", "origin", url);
+
     /// <summary>
     /// Commits every local change, then exchanges commits with the remote repository.
     /// Nothing is ever forced: a conflict cancels the exchange and leaves the local work as it was.

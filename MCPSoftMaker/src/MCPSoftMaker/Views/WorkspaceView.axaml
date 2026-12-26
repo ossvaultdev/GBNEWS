@@ -158,7 +158,8 @@
                      PlaceholderText="{l:Tr 'Example: when the user clicks Save, check the fields, add the customer to the database and refresh the list.'}"
                      AutomationProperties.Name="{l:Tr 'Prompt'}" />
             <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,Auto,Auto,*" ColumnSpacing="6">
-              <Button x:Name="GenerateButton" Content="{l:Label 'GENERATE'}" Classes="primary" Command="{Binding GenerateCommand}" />
+              <Button x:Name="GenerateButton" Content="{l:Label 'GENERATE'}" Classes="primary" Command="{Binding GenerateCommand}"
+                      ToolTip.Tip="{l:Tr 'Asks Claude Code to write the program. Needs Claude Code installed; the rest of MCPSoftMaker works without it.'}" />
               <Button Grid.Column="1" Content="{l:Label 'STOP'}" Command="{Binding StopCommand}" />
               <Button Grid.Column="2" Content="{l:Label 'WHOLE DESIGN'}" Command="{Binding PromptAllCommand}" />
               <Button Grid.Column="3" Content="{l:Label 'LEAVE FOR CLAUDE CODE'}" Command="{Binding QueueCommand}"

@@ -1,0 +1,30 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = L["login_title"];
+}
+
+<section class="checkout">
+    <div class="wrap narrow">
+        <h1>@L["login_title"]</h1>
+
+        @if (Model.Error is not null)
+        {
+            <p class="field-error">@Model.Error</p>
+        }
+
+        <form method="post" class="buy-form">
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <label for="Email">@L["field_email"]</label>
+            <input type="email" id="Email" asp-for="Email" autocomplete="email" required />
+
+            <label for="Password">@L["field_password"]</label>
+            <input type="password" id="Password" asp-for="Password" autocomplete="current-password" required />
+
+            <button type="submit" class="btn btn-big">@L["login_submit"]</button>
+        </form>
+
+        <p>@L["login_no_account"] <a asp-page="/Register" asp-route-returnUrl="@Model.ReturnUrl">@L["nav_register"]</a></p>
+    </div>
+</section>

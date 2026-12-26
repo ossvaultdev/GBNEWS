@@ -99,6 +99,12 @@ public sealed class PackageService(DesignService design, ProjectService projects
             new DirectoryInfo(folder).EnumerateDirectories().Where(d => !Ignored.Contains(d.Name) && d.LinkTarget is null).SelectMany(d => Walk(d.FullName)));
     }
 
+    /// <summary>Folders not worth copying or packaging: build output, caches, the Git history.</summary>
+    internal static bool IsIgnoredDirectory(string name) => Ignored.Contains(name);
+
+    /// <summary>A file that can hold a secret and must never be copied into a shared project.</summary>
+    internal static bool IsSecretFile(string name) => IsSecret(name);
+
     private static bool IsSecret(string name) =>
         (name.Equals(".env", StringComparison.OrdinalIgnoreCase) || name.StartsWith(".env.", StringComparison.OrdinalIgnoreCase))
         && !name.EndsWith(".example", StringComparison.OrdinalIgnoreCase)

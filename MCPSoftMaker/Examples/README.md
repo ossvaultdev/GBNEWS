@@ -1,6 +1,6 @@
 # MCPSoftMaker examples
 
-53 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
+66 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
 **IMPORT THIS EXAMPLE**. From Claude Code, ask: "import the MCPSoftMaker example Calculator in C:\Projects".
 
 ## Working programs
@@ -34,6 +34,13 @@ Their screens, links, functions and data are drawn. The imported project already
 screen. Change the design, then click **WHOLE DESIGN** and **GENERATE** in **CLAUDE CODE**: Claude Code writes
 the program.
 
+### Getting started
+
+| Example | Language and framework | Description |
+| --- | --- | --- |
+| [QtNotes](QtNotes) | C++, Qt Widgets | A sticky-notes window: type a note, add it to the list and watch the count. |
+| [IcedStopwatch](IcedStopwatch) | Rust, Iced | A stopwatch with start, stop and reset, counting in tenths of a second. |
+
 ### Artificial intelligence
 
 | Example | Language and framework | Description |
@@ -62,6 +69,7 @@ the program.
 | [BudgetPlanner](BudgetPlanner) | C#, Avalonia | The budget of a family: accounts, categories, planned and real expenses. |
 | [BankApi](BankApi) | Java, Spring Boot REST | The API of a training bank: accounts, transfers and history, with exact rules. |
 | [PortfolioTracker](PortfolioTracker) | TypeScript or JavaScript, React | Shares and funds: value, gains, share of each one and history. |
+| [WxLedger](WxLedger) | Python, wxPython | A small expense book: add amounts and read the running total. |
 
 ### Games
 
@@ -96,6 +104,8 @@ the program.
 | [SchoolGrades](SchoolGrades) | Java, Swing | Classes, students, marks, averages and school reports. |
 | [PlanetSimulator](PlanetSimulator) | TypeScript or JavaScript, Electron | Planets that attract each other, with their masses, speeds and paths. |
 | [FlashCards](FlashCards) | Python, Kivy | Cards to learn words, shown again just before they are forgotten. |
+| [WxColorMixer](WxColorMixer) | C++, wxWidgets | Mix a colour from red, green and blue and see the result at once. |
+| [FxThermostat](FxThermostat) | Java, JavaFX | A thermostat that shows the current temperature and keeps a short history. |
 
 ### Security
 
@@ -110,6 +120,11 @@ the program.
 | --- | --- | --- |
 | [ChatApi](ChatApi) | TypeScript or JavaScript, Express | Rooms, messages and presence for a chat program, with live messages. |
 | [ShortLinkApi](ShortLinkApi) | C#, ASP.NET Core Minimal API | Makes short addresses, redirects to the long ones and counts the visits. |
+| [CrowStatus](CrowStatus) | C++, Crow | A monitoring API written with Crow: register checks and read their status. |
+| [LitestarCart](LitestarCart) | Python, Litestar | A shopping-cart API served by Litestar, with an OpenAPI schema at /schema. |
+| [FastifyGateway](FastifyGateway) | TypeScript or JavaScript, Fastify | A link-shortening API built with Fastify: create short codes and follow them. |
+| [JavalinTasks](JavalinTasks) | Java, Javalin | A task-list API written with Javalin: add tasks and mark them done. |
+| [EndpointsContacts](EndpointsContacts) | C#, ASP.NET Core FastEndpoints | A contacts API built with ASP.NET Core and FastEndpoints, with a status route. |
 
 ### Web sites
 
@@ -118,6 +133,9 @@ the program.
 | [BlogSite](BlogSite) | TypeScript or JavaScript, Express with EJS pages | A blog with articles in Markdown, comments to approve and an RSS feed. |
 | [KanbanBoard](KanbanBoard) | TypeScript or JavaScript, React | A board of cards to organize the work of a team, by drag and drop. |
 | [EventCalendar](EventCalendar) | Python, Django | The events of an association: calendar, registration, places left and reminders. |
+| [DrogonBlog](DrogonBlog) | C++, Drogon | A small blog whose pages are rendered on the server from CSP templates. |
+| [BottleBoard](BottleBoard) | Python, Bottle | A public message board served by Bottle, with one page that lists every message. |
+| [VueStore](VueStore) | TypeScript or JavaScript, Vue | A shop front built with Vue and Vite: a grid of products and a basket count. |
 
 ## Content of an example
 

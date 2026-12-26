@@ -33,6 +33,10 @@ public sealed class Dialogs
     public Func<string, Task<string?>> ChooseExport { get; set; } = _ => Task.FromResult<string?>(null);
     public Func<Task<string?>> ChooseImport { get; set; } = () => Task.FromResult<string?>(null);
     public Func<Task<string?>> ChooseFolder { get; set; } = () => Task.FromResult<string?>(null);
+    /// <summary>Picks a folder of code written outside MCPSoftMaker, to import it.</summary>
+    public Func<Task<string?>> ChooseImportFolder { get; set; } = () => Task.FromResult<string?>(null);
+    /// <summary>Shows the compatibility report of an external project and asks how to import it.</summary>
+    public Func<ImportInspection, string, Task<ImportOptions?>> ConfirmImport { get; set; } = (_, _) => Task.FromResult<ImportOptions?>(null);
 }
 
 public sealed partial class MainViewModel : ObservableObject
@@ -42,18 +46,22 @@ public sealed partial class MainViewModel : ObservableObject
     private readonly DesignService _design;
     private readonly ProjectService _projects;
     private readonly PackageService _packages;
+    private readonly ImportService _imports;
     private readonly AppService _apps;
+    private readonly LicenseService _license;
     private readonly IReadOnlyList<EditorInfo> _editors;
     private long _version;
     private bool _refreshing;
 
-    public MainViewModel(MetadataStore store, IReadOnlyList<EditorInfo>? editors = null)
+    public MainViewModel(MetadataStore store, IReadOnlyList<EditorInfo>? editors = null, LicenseService? license = null)
     {
         _store = store;
         _design = new DesignService(store);
         _projects = new ProjectService(_design);
         _packages = new PackageService(_design, _projects);
+        _imports = new ImportService(_projects);
         _apps = new AppService(_design);
+        _license = license ?? new LicenseService();
         _editors = editors ?? EditorService.Detect();
         _version = store.ExternalVersion;
         Translator.Current.Load(store);
@@ -63,6 +71,26 @@ public sealed partial class MainViewModel : ObservableObject
 
     /// <summary>The questions asked to the user. Set by the window.</summary>
     public Dialogs Dialogs { get; } = new();
+
+    /// <summary>True while this copy is the free demo, so the badge and the ACTIVATE button show.</summary>
+    public bool IsDemo => _license.IsDemo;
+
+    /// <summary>Turns the demo into the full version with a license key bought on the store.</summary>
+    [RelayCommand]
+    private async Task ActivateLicense()
+    {
+        var key = await Dialogs.AskText("Enter your license key. You can buy one on the MCPSoftMaker store.", "");
+        if (key is null) return;
+        if (_license.Activate(key))
+        {
+            OnPropertyChanged(nameof(IsDemo));
+            await Dialogs.Confirm("Thank you. MCPSoftMaker is now the full version.");
+        }
+        else
+        {
+            await Dialogs.Confirm("That license key is not valid. You can buy one on the MCPSoftMaker store.");
+        }
+    }
 
     public IReadOnlyList<InterfaceLanguage> Languages => Translator.Languages;
 
@@ -94,7 +122,7 @@ public sealed partial class MainViewModel : ObservableObject
             Refresh((Page as WorkspaceViewModel)?.Project.Id);
             return;
         }
-        Page = new WorkspaceViewModel(value.Project, value.Number, _design, _projects, _editors, question => Dialogs.Confirm(question), () => Refresh(value.Project.Id), _apps);
+        Page = new WorkspaceViewModel(value.Project, value.Number, _design, _projects, _editors, question => Dialogs.Confirm(question), () => Refresh(value.Project.Id), _apps, _license);
     }
 
     partial void OnSelectedGroupChanged(string value)
@@ -128,7 +156,7 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void ShowProjects() => Show(() => new ProjectsViewModel(_design, _packages, _apps, Dialogs, ParentFolder, id => Refresh(id), p => Open(p)));
+    private void ShowProjects() => Show(() => new ProjectsViewModel(_design, _packages, _imports, _apps, _license, Dialogs, ParentFolder, id => Refresh(id), p => Open(p)));
 
     [RelayCommand]
     private void ShowExamples() => Show(() => new ExamplesViewModel(_packages, ParentFolder(), Dialogs, (project, status) => Open(project, status)));

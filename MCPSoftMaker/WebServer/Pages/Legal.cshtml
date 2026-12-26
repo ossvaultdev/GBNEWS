@@ -1,0 +1,20 @@
+@page
+@inject Microsoft.Extensions.Options.IOptions<StoreOptions> StoreOpt
+@{
+    ViewData["Title"] = L["legal_title"];
+}
+
+<section class="checkout">
+    <div class="wrap narrow legal">
+        <h1>@L["legal_title"]</h1>
+        <p class="lead">@L["legal_intro"]</p>
+
+        @foreach (var n in new[] { 1, 2, 3, 4, 5, 6 })
+        {
+            <h2>@(L[$"legal_s{n}_t"])</h2>
+            <p>@(L[$"legal_s{n}_b"])</p>
+        }
+
+        <p class="hint">@L["legal_version"] @StoreOpt.Value.LegalVersion</p>
+    </div>
+</section>

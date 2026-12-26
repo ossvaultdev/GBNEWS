@@ -47,6 +47,8 @@ public partial class MainWindow : Window
         model.Dialogs.ChooseExport = ChooseExportAsync;
         model.Dialogs.ChooseImport = ChooseImportAsync;
         model.Dialogs.ChooseFolder = ChooseFolderAsync;
+        model.Dialogs.ChooseImportFolder = ChooseImportFolderAsync;
+        model.Dialogs.ConfirmImport = ConfirmImportAsync;
     }
 
     protected override void OnClosed(EventArgs e)
@@ -137,5 +139,117 @@ public partial class MainWindow : Window
     {
         var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Translator.T("Folder that will contain the project") });
         return folders.Count > 0 ? folders[0].TryGetLocalPath() : null;
+    }
+
+    private async Task<string?> ChooseImportFolderAsync()
+    {
+        var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = Translator.T("Choose a program folder written outside MCPSoftMaker") });
+        return folders.Count > 0 ? folders[0].TryGetLocalPath() : null;
+    }
+
+    /// <summary>Shows the compatibility report of an external program and gathers the import choices.</summary>
+    private async Task<ImportOptions?> ConfirmImportAsync(ImportInspection inspection, string defaultParent)
+    {
+        TextBlock Label(string english) => new() { Text = Translator.T(english), FontWeight = FontWeight.SemiBold, Margin = new Avalonia.Thickness(0, 6, 0, 0) };
+
+        var header = new TextBlock
+        {
+            Text = Translator.T(inspection.Headline), TextWrapping = TextWrapping.Wrap, FontSize = 15, FontWeight = FontWeight.Bold,
+            Foreground = new SolidColorBrush(inspection.Verdict switch
+            {
+                ImportVerdict.Compatible => Color.FromRgb(0x1F, 0x6B, 0x2E),
+                ImportVerdict.NeedsChoice => Color.FromRgb(0x8A, 0x5A, 0x00),
+                _ => Color.FromRgb(0x8C, 0x25, 0x25)
+            })
+        };
+
+        var details = $"{Translator.T("Language detected")}: {inspection.LanguageName}\n" +
+                      $"{Translator.T("Project type")}: {Translator.T(inspection.TypeName)}\n" +
+                      $"{Translator.T("Source files")}: {inspection.Files}\n\n" +
+                      string.Join("\n", inspection.Reasons.Select(r => "• " + Translator.T(r)));
+        var report = new SelectableTextBlock { Text = details, TextWrapping = TextWrapping.Wrap };
+        var reportBox = new Border
+        {
+            Background = new SolidColorBrush(Color.FromRgb(0xF2, 0xF3, 0xF2)), CornerRadius = new Avalonia.CornerRadius(4),
+            Padding = new Avalonia.Thickness(12, 10), Child = report, MaxHeight = 220
+        };
+        var scroll = new ScrollViewer { Content = reportBox, MaxHeight = 220 };
+
+        var name = new TextBox { Text = Names.Project(Path.GetFileName(inspection.SourceFolder.TrimEnd('\\', '/'))) };
+        var frameworks = inspection.Language.Length > 0 ? Catalog.Frameworks.Where(f => f.Language == inspection.Language).ToArray() : [];
+        var framework = new ComboBox
+        {
+            ItemsSource = frameworks, HorizontalAlignment = HorizontalAlignment.Stretch,
+            SelectedItem = frameworks.FirstOrDefault(f => f.Id == inspection.Framework) ?? frameworks.FirstOrDefault(),
+            ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<FrameworkInfo>((f, _) => new TextBlock { Text = f?.Display ?? "" })
+        };
+        var parent = new TextBox { Text = defaultParent };
+        var browse = new Button { Content = Translator.T("Browse..."), MinWidth = 96 };
+        browse.Click += async (_, _) =>
+        {
+            if (await ChooseFolderAsync() is { } picked) parent.Text = picked;
+        };
+        var remote = new TextBox { PlaceholderText = "https://github.com/name/repository.git" };
+        var sync = new CheckBox { Content = Translator.T("Synchronize with GitHub after importing"), IsChecked = true };
+
+        var import = new Button
+        {
+            Content = Translator.T("IMPORT"), Classes = { "primary" }, MinWidth = 96, IsDefault = true,
+            HorizontalContentAlignment = HorizontalAlignment.Center, IsEnabled = inspection.CanImport
+        };
+        var cancel = new Button { Content = Translator.T("CANCEL"), MinWidth = 96, IsCancel = true, HorizontalContentAlignment = HorizontalAlignment.Center };
+
+        var form = new StackPanel { Spacing = 4, Margin = new Avalonia.Thickness(0, 10, 0, 0) };
+        if (inspection.CanImport)
+        {
+            form.Children.Add(Label("Name of the imported project"));
+            form.Children.Add(name);
+            form.Children.Add(Label("Framework"));
+            form.Children.Add(framework);
+            form.Children.Add(Label("Folder that will contain the project"));
+            form.Children.Add(new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), Children = { parent, With(browse, 1) } });
+            form.Children.Add(Label("GitHub repository to save to (optional)"));
+            form.Children.Add(remote);
+            form.Children.Add(sync);
+        }
+
+        var dialog = new Window
+        {
+            Title = Translator.T("Import a program"), Width = 560, SizeToContent = SizeToContent.Height, CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false,
+            Content = new StackPanel
+            {
+                Margin = new Avalonia.Thickness(20), Spacing = 12,
+                Children =
+                {
+                    header, scroll, form,
+                    new StackPanel
+                    {
+                        Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Avalonia.Thickness(0, 6, 0, 0),
+                        HorizontalAlignment = HorizontalAlignment.Right, Children = { import, cancel }
+                    }
+                }
+            }
+        };
+        Dress(dialog);
+        import.Click += (_, _) =>
+        {
+            if (framework.SelectedItem is not FrameworkInfo chosen) return;
+            dialog.Close(new ImportOptions
+            {
+                SourceFolder = inspection.SourceFolder, Name = name.Text ?? "", ParentFolder = (parent.Text ?? "").Trim(),
+                Language = chosen.Language, Framework = chosen.Id, Type = chosen.Type,
+                RemoteUrl = (remote.Text ?? "").Trim(), AutoSync = sync.IsChecked == true, License = chosen.License
+            });
+        };
+        cancel.Click += (_, _) => dialog.Close(null);
+        return await dialog.ShowDialog<ImportOptions?>(this);
+
+        static Control With(Control control, int column)
+        {
+            Grid.SetColumn(control, column);
+            control.Margin = new Avalonia.Thickness(8, 0, 0, 0);
+            return control;
+        }
     }
 }
