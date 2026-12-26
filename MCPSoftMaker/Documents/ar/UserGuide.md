@@ -33,7 +33,7 @@
 | الأداة | لازمة من أجل | التحقق في الطرفية |
 | --- | --- | --- |
 | Windows 10 أو 11، أو Linux مع سطح مكتب رسومي، أو macOS | MCPSoftMaker |  |
-| ‎.NET 11 SDK، ‏https://dotnet.microsoft.com | MCPSoftMaker ومشاريع C#‎ | `dotnet --version` |
+| ‎.NET 11 SDK، ‏https://dotnet.microsoft.com | مشاريع C#‎ | `dotnet --version` |
 | Git، ‏https://git-scm.com | سجل كل مشروع | `git --version` |
 | Claude Code أو إضافته في Visual Studio Code، مع تسجيل الدخول | كتابة البرامج. لا تحتاج إليه الأمثلة الكاملة | `claude --version` |
 
@@ -62,7 +62,7 @@ git config --global user.email "you@example.com"
 
 ### 2.2 الحصول على البرنامج
 
-يوجد الكود المصدري لبرنامج MCPSoftMaker وملفات تثبيته في مستودع خاص. يعرض هذا المستودع البرنامج: مستنداته وأمثلته وصوره.
+نزّل برنامج التثبيت الخاص بنظامك من مجلد [Installation](../../Installation)، ثم اتبع [دليل التثبيت](Installation.md). يوجد الكود المصدري في مستودع خاص.
 
 ### 2.3 تثبيته مع أيقونة
 
@@ -71,7 +71,7 @@ git config --global user.email "you@example.com"
 | النظام | الأيقونة | مجلد البرنامج |
 | --- | --- | --- |
 | Windows | على سطح المكتب | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
-| Linux وأنظمة Unix الأخرى | في قائمة التطبيقات. وفي الطرفية: `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
+| Linux وأنظمة Unix الأخرى | في قائمة التطبيقات. وفي الطرفية: `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
 | macOS | في مجلد التطبيقات داخل مجلدك الشخصي | `~/Applications/MCPSoftMaker.app` |
 
 ### 2.4 اختيار لغتك
@@ -84,9 +84,12 @@ git config --global user.email "you@example.com"
 
 هذا اختياري: يتيح لك إنشاء التصاميم وتعديلها من محادثة (الفصل 10).
 
+يقوم برنامج التثبيت بذلك عندما يكون **Claude Code** محددًا. وللقيام بذلك بنفسك:
+
 <div dir="ltr">
 
 ```
+
 # Windows (PowerShell)
 claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
 # Linux
@@ -107,9 +110,8 @@ claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Content
 
 ### 2.7 إلغاء التثبيت
 
-1. إذا ربطت Claude Code، فشغّل `claude mcp remove --scope user softmaker`.
-2. احذف الأيقونة ومجلد البرنامج (الفصل 2.3). وعلى Linux، الأيقونة هي الملف `~/.local/share/applications/mcpsoftmaker.desktop`.
-3. لحذف قائمة مشاريعك وتصاميمها والبرامج المعتمدة أيضًا، احذف مجلد البيانات: `%LOCALAPPDATA%\MCPSoftMaker` على Windows، و`~/.local/share/MCPSoftMaker` على Linux، و`~/Library/Application Support/MCPSoftMaker` على macOS. مجلدات مشاريعك موجودة في مكان آخر وتبقى.
+1. شغّل برنامج التثبيت وانقر على **إلغاء التثبيت**: يزيل البرنامج وأيقونته وخادم MCP.
+2. لحذف قائمة مشاريعك وتصاميمها والبرامج المعتمدة أيضًا، احذف مجلد البيانات: `%LOCALAPPDATA%\MCPSoftMaker` على Windows، و`~/.local/share/MCPSoftMaker` على Linux، و`~/Library/Application Support/MCPSoftMaker` على macOS. مجلدات مشاريعك موجودة في مكان آخر وتبقى.
 
 ## 3. الخطوات الأولى: تشغيل مثال خلال خمس دقائق
 
@@ -389,7 +391,6 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 
 | الرسالة أو الحالة | الحل |
 | --- | --- |
-| The program could not be built, during the installation<br>تعذّر بناء البرنامج أثناء التثبيت | تحقق من `dotnet --version`: يجب أن يبدأ بالرقم 11 |
 | Close MCPSoftMaker... before installing<br>أغلق MCPSoftMaker... قبل التثبيت | أغلق النافذة وجلسات Claude Code التي تستخدمه |
 | Claude Code was not found<br>لم يُعثر على Claude Code | ثبّت Claude Code أو إضافته في Visual Studio Code، ثم سجّل الدخول |
 | Python, npm, Maven or Rust was not found<br>لم يُعثر على Python أو npm أو Maven أو Rust | ثبّت أداة اللغة (الفصل 2.1)، ثم أعد تشغيل MCPSoftMaker |

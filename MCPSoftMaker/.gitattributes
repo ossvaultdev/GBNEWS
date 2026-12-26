@@ -3,3 +3,6 @@
 *.png binary
 # A script for Linux and macOS cannot start with the line ends of Windows.
 *.sh text eol=lf
+# The installers, and the list with which sha256sum checks them.
+Installation/*/* binary
+Installation/SHA256SUMS text eol=lf

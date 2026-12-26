@@ -31,7 +31,7 @@ MCPSoftMaker बिना स्वयं कोड लिखे प्रोग
 | उपकरण | किसके लिए आवश्यक | किसी टर्मिनल में जाँचें |
 | --- | --- | --- |
 | Windows 10 या 11, एक ग्राफ़िकल डेस्कटॉप वाला Linux, या macOS | MCPSoftMaker |  |
-| .NET 11 SDK, https://dotnet.microsoft.com | MCPSoftMaker, और C# प्रोजेक्ट | `dotnet --version` |
+| .NET 11 SDK, https://dotnet.microsoft.com | C# प्रोजेक्ट | `dotnet --version` |
 | Git, https://git-scm.com | हर प्रोजेक्ट का इतिहास | `git --version` |
 | Claude Code, या इसका Visual Studio Code एक्सटेंशन, साइन इन किया हुआ | प्रोग्राम लिखना. कार्यशील उदाहरणों को इसकी आवश्यकता नहीं है | `claude --version` |
 
@@ -56,7 +56,7 @@ git config --global user.email "you@example.com"
 
 ### 2.2 प्रोग्राम प्राप्त करें
 
-MCPSoftMaker का सोर्स कोड और इसका इंस्टॉलेशन एक निजी रिपॉज़िटरी में हैं. यह रिपॉज़िटरी प्रोग्राम का परिचय देती है: इसके दस्तावेज़, इसके उदाहरण और इसकी छवियाँ.
+[Installation](../../Installation) फ़ोल्डर से अपने सिस्टम का इंस्टॉलर डाउनलोड करें, फिर [इंस्टॉलेशन गाइड](Installation.md) का पालन करें. सोर्स कोड एक निजी रिपॉज़िटरी में है.
 
 ### 2.3 इसे एक आइकन के साथ इंस्टॉल करें
 
@@ -65,7 +65,7 @@ MCPSoftMaker इंस्टॉल हो जाने के बाद, इस�
 | सिस्टम | आइकन | प्रोग्राम का फ़ोल्डर |
 | --- | --- | --- |
 | Windows | डेस्कटॉप पर | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
-| Linux और अन्य Unix | एप्लिकेशन के मेनू में. किसी टर्मिनल में: `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
+| Linux और अन्य Unix | एप्लिकेशन के मेनू में. किसी टर्मिनल में: `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
 | macOS | अपने होम के Applications फ़ोल्डर में | `~/Applications/MCPSoftMaker.app` |
 
 ### 2.4 अपनी भाषा चुनें
@@ -78,7 +78,10 @@ MCPSoftMaker इंस्टॉल हो जाने के बाद, इस�
 
 यह वैकल्पिक है: यह आपको किसी बातचीत से डिज़ाइन बनाने और बदलने देता है (अध्याय 10).
 
+**Claude Code** चुना होने पर इंस्टॉलर यह स्वयं करता है. इसे खुद करने के लिए:
+
 ```
+
 # Windows (PowerShell)
 claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
 # Linux
@@ -97,9 +100,8 @@ MCPSoftMaker और इसका उपयोग करने वाले Claud
 
 ### 2.7 निकालें
 
-1. यदि आपने Claude Code कनेक्ट किया है, तो `claude mcp remove --scope user softmaker` चलाएँ.
-2. प्रोग्राम का आइकन और फ़ोल्डर हटाएँ (अध्याय 2.3). Linux पर, आइकन फ़ाइल `~/.local/share/applications/mcpsoftmaker.desktop` है.
-3. अपने प्रोजेक्ट की सूची, उनके डिज़ाइन और अंतिम रूप दिए गए प्रोग्राम भी हटाने के लिए, डेटा का फ़ोल्डर हटाएँ: Windows पर `%LOCALAPPDATA%\MCPSoftMaker`, Linux पर `~/.local/share/MCPSoftMaker`, macOS पर `~/Library/Application Support/MCPSoftMaker`. आपके प्रोजेक्ट के फ़ोल्डर कहीं और हैं और बने रहते हैं.
+1. इंस्टॉलर शुरू करें और **अनइंस्टॉल** पर क्लिक करें: यह प्रोग्राम, उसका आइकन और MCP सर्वर हटाता है.
+2. अपने प्रोजेक्ट की सूची, उनके डिज़ाइन और अंतिम रूप दिए गए प्रोग्राम भी हटाने के लिए, डेटा का फ़ोल्डर हटाएँ: Windows पर `%LOCALAPPDATA%\MCPSoftMaker`, Linux पर `~/.local/share/MCPSoftMaker`, macOS पर `~/Library/Application Support/MCPSoftMaker`. आपके प्रोजेक्ट के फ़ोल्डर कहीं और हैं और बने रहते हैं.
 
 ## 3. पहले कदम: पाँच मिनट में एक उदाहरण चलाएँ
 
@@ -375,7 +377,6 @@ Claude Code प्रोजेक्ट की फ़ाइलें बदल �
 
 | संदेश या स्थिति | समाधान |
 | --- | --- |
-| The program could not be built, during the installation<br>इंस्टॉलेशन के दौरान, प्रोग्राम बिल्ड नहीं हो सका | `dotnet --version` जाँचें: यह 11 से शुरू होना चाहिए |
 | Close MCPSoftMaker... before installing<br>इंस्टॉल करने से पहले MCPSoftMaker बंद करें... | विंडो और इसका उपयोग करने वाले Claude Code सत्र बंद करें |
 | Claude Code was not found<br>Claude Code नहीं मिला | Claude Code या इसका Visual Studio Code एक्सटेंशन इंस्टॉल करें, फिर साइन इन करें |
 | Python, npm, Maven or Rust was not found<br>Python, npm, Maven या Rust नहीं मिला | भाषा का उपकरण इंस्टॉल करें (अध्याय 2.1), फिर MCPSoftMaker पुनः आरंभ करें |

@@ -31,7 +31,7 @@ MCPSoftMaker 无需您自己编写代码即可制作程序。您用可视化屏�
 | 工具 | 用途 | 在终端中检查 |
 | --- | --- | --- |
 | Windows 10 或 11、带图形桌面的 Linux，或 macOS | MCPSoftMaker |  |
-| .NET 11 SDK，https://dotnet.microsoft.com | MCPSoftMaker 和 C# 项目 | `dotnet --version` |
+| .NET 11 SDK，https://dotnet.microsoft.com | C# 项目 | `dotnet --version` |
 | Git，https://git-scm.com | 每个项目的历史记录 | `git --version` |
 | 已登录的 Claude Code 或其 Visual Studio Code 扩展 | 编写程序。完整示例不需要它 | `claude --version` |
 
@@ -56,7 +56,7 @@ git config --global user.email "you@example.com"
 
 ### 2.2 获取程序
 
-MCPSoftMaker 的源代码及其安装程序位于私有仓库中。本仓库用于介绍该程序：它的文档、示例和图片。
+从 [Installation](../../Installation) 文件夹下载适合您系统的安装程序，然后按照[安装指南](Installation.md)操作。源代码位于私有仓库中。
 
 ### 2.3 安装并创建图标
 
@@ -65,7 +65,7 @@ MCPSoftMaker 的源代码及其安装程序位于私有仓库中。本仓库用�
 | 系统 | 图标 | 程序文件夹 |
 | --- | --- | --- |
 | Windows | 在桌面上 | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
-| Linux 和其他 Unix | 在应用程序菜单中。在终端中：`~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
+| Linux 和其他 Unix | 在应用程序菜单中。在终端中：`~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
 | macOS | 在个人文件夹的“应用程序”文件夹中 | `~/Applications/MCPSoftMaker.app` |
 
 ### 2.4 选择语言
@@ -78,7 +78,10 @@ MCPSoftMaker 的源代码及其安装程序位于私有仓库中。本仓库用�
 
 这是可选的：它让您能在对话中创建和修改设计（第 10 章）。
 
+勾选 **Claude Code** 时，安装程序会完成此操作。要自己操作：
+
 ```
+
 # Windows (PowerShell)
 claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
 # Linux
@@ -97,9 +100,8 @@ claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Content
 
 ### 2.7 卸载
 
-1. 如果您连接过 Claude Code，请运行 `claude mcp remove --scope user softmaker`。
-2. 删除图标和程序文件夹（第 2.3 章）。在 Linux 上，图标是文件 `~/.local/share/applications/mcpsoftmaker.desktop`。
-3. 如果还要删除项目列表、项目的设计和已定稿的程序，请删除数据文件夹：Windows 上为 `%LOCALAPPDATA%\MCPSoftMaker`，Linux 上为 `~/.local/share/MCPSoftMaker`，macOS 上为 `~/Library/Application Support/MCPSoftMaker`。您的项目文件夹在别处，会保留。
+1. 启动安装程序并点击 **卸载**：它会删除程序、图标和 MCP 服务器。
+2. 如果还要删除项目列表、项目的设计和已定稿的程序，请删除数据文件夹：Windows 上为 `%LOCALAPPDATA%\MCPSoftMaker`，Linux 上为 `~/.local/share/MCPSoftMaker`，macOS 上为 `~/Library/Application Support/MCPSoftMaker`。您的项目文件夹在别处，会保留。
 
 ## 3. 第一步：五分钟内运行一个示例
 
@@ -375,7 +377,6 @@ MCPSoftMaker 连接到 Claude Code 后（第 2.5 章），用您自己的话提�
 
 | 消息或情况 | 解决方法 |
 | --- | --- |
-| The program could not be built, during the installation<br>安装过程中无法构建程序 | 检查 `dotnet --version`：必须以 11 开头 |
 | Close MCPSoftMaker... before installing<br>安装前请关闭 MCPSoftMaker... | 关闭窗口和使用它的 Claude Code 会话 |
 | Claude Code was not found<br>找不到 Claude Code | 安装 Claude Code 或其 Visual Studio Code 扩展，然后登录 |
 | Python, npm, Maven or Rust was not found<br>找不到 Python、npm、Maven 或 Rust | 安装该语言的工具（第 2.1 章），然后重新启动 MCPSoftMaker |

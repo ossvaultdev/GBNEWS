@@ -12,6 +12,7 @@ project on your disk. It works on Windows, Linux and macOS.
 
 | Document | Content |
 | --- | --- |
+| [Installation guide](Documents/Installation.md) ([PDF](Documents/Installation.pdf)) | How to download and install the program, and connect it to Claude |
 | [User guide](Documents/UserGuide.md) ([PDF](Documents/UserGuide.pdf)) | How to install and use the program, step by step |
 | [Reference guide](Documents/Guide.md) ([PDF](Documents/MCPSoftMaker_Guide_EN.pdf)) | Every page, option, format and limit |
 | [Examples](Examples/README.md) | 53 projects to import |
@@ -203,7 +204,7 @@ records the intent and the names, never an account or a password.
 
 ## Start
 
-The source code of MCPSoftMaker and its installation are in a private repository. This repository presents the program: its documents, its examples and its images.
+Download the installer of your system from the [Installation](Installation) folder, then follow the [installation guide](Documents/Installation.md). The source code is in a private repository.
 
 ## Use from Claude Code
 
