@@ -24,7 +24,7 @@
         {"kind": "KpiTile", "name": "DayTile", "text": "Today", "x": 632, "y": 24, "width": 288, "height": 96},
         {"kind": "PortfolioTable", "name": "PositionTable", "x": 24, "y": 136, "width": 576, "height": 184},
         {"kind": "Chart", "name": "ShareChart", "text": "Share of each position", "x": 616, "y": 136, "width": 320, "height": 184},
-        {"kind": "MarketChart", "name": "HistoryChart", "text": "Value over time", "x": 24, "y": 336, "width": 912, "height": 240}
+        {"kind": "Chart", "name": "HistoryChart", "text": "Value over time", "x": 24, "y": 336, "width": 912, "height": 240}
       ]
     },
     {
@@ -36,7 +36,7 @@
       "mapX": 300,
       "mapY": 40,
       "controls": [
-        {"kind": "InstrumentPicker", "name": "SymbolPicker", "x": 24, "y": 24, "width": 200, "height": 32},
+        {"kind": "ComboBox", "name": "SymbolPicker", "text": "Symbol", "x": 24, "y": 24, "width": 200, "height": 32},
         {"kind": "TextBox", "name": "QuantityBox", "text": "Quantity", "x": 24, "y": 72, "width": 176, "height": 32},
         {"kind": "TextBox", "name": "PriceBox", "text": "Price", "x": 216, "y": 72, "width": 176, "height": 32},
         {"kind": "DatePicker", "name": "DayPicker", "x": 408, "y": 72, "width": 176, "height": 32},

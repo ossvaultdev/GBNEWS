@@ -56,12 +56,13 @@ Una pagina che lavora resta al suo posto: MCPSoftMaker ti chiede di fermare il l
 | Area | Scopo |
 | --- | --- |
 | Elenco a sinistra | I progetti, filtrati per gruppo |
-| Barra nera | Le schede, poi OPEN EDITOR, FOLDER e SYNCHRONIZE |
-| Intestazione | Numero, gruppo, nome, framework e cartella, PLUG LIST (i plug della schermata) e LOCK |
+| Barra nera | Le schede |
+| Intestazione | Numero, gruppo, nome, framework e cartella, poi OPEN EDITOR, FOLDER, SYNCHRONIZE e LOCK |
+| SIMPLY, EXPERT | La vista: solo ciò che serve a un piccolo programma, o tutto. In alto a destra |
 | Elenco delle lingue | La lingua dell'interfaccia, in alto a destra |
 | PROJECT | L'albero di tutto il progetto. Un clic apre l'oggetto nella scheda giusta |
 | PALETTE | Ciò che puoi trascinare nell'area di disegno. L'elenco in alto sceglie un settore |
-| PROPERTIES | Le impostazioni dell'oggetto scelto. Un valore è salvato quando lasci il campo o premi Invio |
+| PROPERTIES | Le impostazioni dell'oggetto scelto. Un valore è salvato quando lasci il campo o premi Invio. L'elenco sopra sceglie un plug della schermata, e ACTIONS fa i lavori comuni |
 | Barra in basso | Il risultato dell'ultima azione, o il motivo di un rifiuto |
 
 Scegli il nome del progetto, in cima all'albero, per cambiare il gruppo e la descrizione, mostrare la griglia, chiedere una conferma prima di ogni eliminazione, o sincronizzare dopo ogni generazione.
@@ -92,7 +93,7 @@ Ciò che scrivi, il contenuto degli esempi, i disegni nel database, le risposte 
 | GitHub repository<br>Repository GitHub | Facoltativo. Deve esistere. Se contiene già un programma, i suoi file sono conservati |
 | Screen system<br>Sistema di schermate | Finestre indipendenti, MDI o spazi di lavoro per un'applicazione desktop; schermate una sull'altra, o schede in basso, per un telefono |
 | Main data storage<br>Archiviazione principale dei dati | SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV or XML |
-| Optional components<br>Componenti facoltativi | Librerie che Claude Code aggiunge quando scrive il programma. "Free only" nasconde quelle a pagamento |
+| Optional components<br>Componenti facoltativi | Librerie che Claude Code aggiunge quando scrive il programma. "Free only" nasconde quelle a pagamento. Lascia il puntatore su un componente per leggere a cosa serve |
 | Security<br>Sicurezza | La libreria di sicurezza fatta in casa, e per C# l'offuscamento delle stringhe e la protezione anti-manomissione |
 | Editor | Visual Studio Code, Cursor, Visual Studio o Rider, trovato sul computer. Le estensioni del linguaggio sono installate nei primi due |
 
@@ -115,9 +116,8 @@ La prima versione è registrata subito in Git.
 | Progetto | Contenuto |
 | --- | --- |
 | `<Name>.Models` | I modelli addestrati e i client Ollama, senza alcun pacchetto |
-| `<Name>.Finance` | Prezzi, indicatori, previsioni, notizie, serie economiche, dividendi e frazionamenti |
 | `<Name>.Agents`, `<Name>.AgentApp` | Gli agenti IA, e un programma per avviarli in un terminale |
-| `<Name>.Api` | Il server REST per le altre tre |
+| `<Name>.Api` | Il server REST per le altre due |
 | `<Name>.Security` | La libreria di sicurezza fatta in casa: cifrari, TCP e l'ML-KEM post-quantistico, senza alcun pacchetto |
 
 Un programma C# le usa direttamente. Un programma Python, TypeScript, Java o Rust le usa tramite il server REST. La libreria di sicurezza è scritta anche per Rust, come modulo `security` nel progetto.
@@ -152,6 +152,18 @@ Il **nome** di un plug diventa un nome nel codice: lettere, cifre e "_", che com
 
 I nomi dei plug di ogni settore sono nell'appendice B.
 
+### Proprietà e azioni
+
+Le proprietà preparano il lavoro prima che Claude Code scriva il codice, e lui le rispetta. Il pulsante **ACTIONS**, sopra le proprietà, fa subito i lavori comuni, senza Claude Code. Alcuni esempi:
+
+| Oggetto | PROPERTIES | ACTIONS |
+| --- | --- | --- |
+| Schermata | **Title** (Titolo), **Color theme** (Tema dei colori), **First screen** (Prima schermata), **Sign-in required** (Accesso obbligatorio) | **DUPLICATE** (DUPLICA), **ADD A SCREEN OPENED BY THIS ONE** (AGGIUNGI UNA SCHERMATA APERTA DA QUESTA), **WRITE THIS SCREEN WITH CLAUDE** (SCRIVI QUESTA SCHERMATA CON CLAUDE) |
+| Plug | **Data shown** (Dato mostrato), **Required** (Richiesto), **Format to check** (Formato da controllare), **Text color** (Colore del testo), **Keyboard shortcut** (Scorciatoia da tastiera) | **DUPLICATE** (DUPLICA), **CENTER** (CENTRA), **FULL WIDTH** (TUTTA LA LARGHEZZA), **ADD ITS FUNCTION** (AGGIUNGI LA SUA FUNZIONE) |
+| Collegamento | **How it opens** (Come si apre), **Transition** (Transizione), **Only when** (Solo quando) | **REVERSE** (INVERTI), **ADD THE LINK BACK** (AGGIUNGI IL COLLEGAMENTO DI RITORNO), **ADD THE BUTTON THAT OPENS IT** (AGGIUNGI IL PULSANTE CHE LA APRE) |
+| Funzione e passo | **When it runs** (Quando si esegue), **Keep the result as** (Conserva il risultato come), **If it fails** (Se fallisce), **Number of tries** (Numero di tentativi) | **DUPLICATE** (DUPLICA), **ADD THE NEXT STEP** (AGGIUNGI IL PASSO SUCCESSIVO), **INSERT A STEP** (INSERISCI UN PASSO), **ARRANGE THE STEPS** (ORDINA I PASSI) |
+| Dati | **First rows to add** (Prime righe da aggiungere), **Back up** (Copia di sicurezza), **Encrypted connection** (Connessione cifrata) | **DUPLICATE** (DUPLICA) |
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -183,6 +195,23 @@ Una **Condition** ha due collegamenti, chiamati "yes" e "no". Un **Loop** ripete
 | PostgreSQL, SQL Server, MySQL | Server | No: Claude Code scrive la connessione |
 
 Una tabella è una riga: `Name: Field type, Field type`. I tipi sono integer, real, text, boolean e date.
+
+Nel testo di una tabella, queste parole possono seguire il tipo di un campo: `key` (chiave), `required` (richiesto), `unique` (unico), `default` con un valore, e `references` con un'altra tabella e il suo campo:
+
+```
+Orders: Id integer, CustomerId integer required references Customers.Id, State text default 'new'
+```
+
+L'editor delle tabelle è al centro della pagina:
+
+| Pulsante | Che cosa fa |
+| --- | --- |
+| STRUCTURE | Le tabelle e i loro campi. |
+| CONTENT | Le righe del file: leggere, aggiungere, modificare, eliminare. |
+| SQL | I comandi che creano le tabelle, e i tuoi comandi. |
+| READ THE FILE | Porta le tabelle del file nel disegno. |
+| UPDATE THE FILE | Adegua il database al disegno. Le sue righe restano, e prima viene fatta una copia. |
+| WIDE VIEW | Nasconde o mostra i pannelli accanto all'editor. |
 
 ## 8. MODELS
 
@@ -350,7 +379,7 @@ REMOVE elimina il progetto dal database, con le sue richieste e il suo programma
 
 *EXAMPLES.*
 
-53 esempi coprono ogni framework e questi settori: primi passi, intelligenza artificiale, aziende, finanza, giochi, media, applicazioni mobili, scienza e istruzione, sicurezza, API web e siti web. 18 sono programmi funzionanti con i loro test; 35 sono disegni. L'elenco completo è in `MCPSoftMaker/Examples/README.md`.
+65 esempi coprono ogni framework e questi settori: primi passi, intelligenza artificiale, aziende, finanza, giochi, media, applicazioni mobili, scienza e istruzione, sicurezza, API web e siti web. 18 sono programmi funzionanti con i loro test; 47 sono disegni. L'elenco completo è in `MCPSoftMaker/Examples/README.md`.
 
 Un esempio è una cartella con lo stesso contenuto di un progetto esportato. Per aggiungere il tuo:
 
@@ -382,8 +411,6 @@ Un piccolo programma C# accanto al tuo, per qualsiasi linguaggio e per i telefon
 | `GET /api/models` | L'elenco dei modelli |
 | `POST /api/models/{name}/classify`, `/generate` o `/chat` | La risposta di un modello |
 | `POST /api/agents/{name}/run` | Il risultato di un agente |
-| `GET /api/market/{symbol}/history`, `/forecast`, `/news`, `/actions` | Prezzi, previsione, notizie, dividendi e frazionamenti |
-| `GET /api/macro/{code}` | Una serie economica |
 
 Ascolta su `http://127.0.0.1:5080`, solo per questo computer. Con la variabile `API_KEY`, ogni richiesta deve inviarla nell'intestazione `X-Api-Key`. Aggiungi un vero accesso e HTTPS prima di pubblicarlo.
 
@@ -412,11 +439,11 @@ Ascolta su `http://127.0.0.1:5080`, solo per questo computer. Con la variabile `
 | `link_screens` | Collega due schermate, eventualmente attraverso il controllo che apre la seconda. |
 | `add_data_source` | Aggiunge un database o un file a un disegno. Non crea il file. |
 | `add_function` | Aggiunge una funzione fatta di passi che si eseguono uno dopo l'altro. |
+| `set_properties` | Imposta le proprietà di una schermata, di un plug, di un collegamento, di una funzione, di un passo o di una fonte di dati. Senza valori, elenca quelle che questo oggetto può avere. |
 | `create_text_generator` | Addestra un piccolo modello linguistico sui testi dell'utente, su questo computer, e lo aggiunge al progetto come codice C# portabile. Richiede il numero di minuti dato. Imita uno stile: non conosce fatti e non risponde a domande. |
 | `create_text_classifier` | Addestra un modello che smista i testi in categorie, da un file CSV, e lo aggiunge al progetto come codice C# portabile. |
 | `add_ollama_model` | Aggiunge il client C# di un grande modello esistente (LLM, o multimodale) eseguito da Ollama. Non scarica il modello. |
 | `create_api_server` | Aggiunge al progetto un server API REST in C#, con una route per ognuno dei suoi modelli IA, o aggiorna queste route. |
-| `add_financial_frame` | Aggiunge le funzioni finanziarie di LM Market Pulse come libreria C# (prezzi, 12 modelli di previsione, indicatori tecnici, tono delle notizie, serie economiche, dividendi) e le schermate che le usano. Per un programma completo già pronto, usa invece create_project con il framework marketpulse. |
 | `add_ready_screens` | Disegna schermate pronte con le loro funzioni, da modificare in seguito: scienza, amministrazione, finanza, montaggio video e audio, videogioco. |
 | `create_agent` | Aggiunge un agente IA al programma dell'utente, come codice C#: uno semplice, o uno ricorsivo che affida lavoro ad altri agenti. Lo stesso nome cambia i suoi parametri. |
 | `add_skill` | Aggiunge una skill di Claude Code a un progetto, in .claude/skills. Non sostituisce mai una skill esistente. |
@@ -442,6 +469,7 @@ SYNCHRONIZE registra le modifiche, riceve quelle di GitHub, poi invia le tue. Un
 | Database | `softmaker.db`, nella cartella dei dati, o il file indicato da `MCPSOFTMAKER_DB` |
 | Programmi C# e Rust finalizzati | `apps`, accanto al database |
 | Lingua dell'interfaccia | `language.txt`, accanto al database |
+| Vista dell'interfaccia | `view.txt`, accanto al database |
 | Programma installato ed esempi | `%LOCALAPPDATA%\Programs\MCPSoftMaker` su Windows, `~/.local/opt/mcpsoftmaker` su Linux, `~/Applications/MCPSoftMaker.app` su macOS |
 | Disegno letto da Claude Code | `.softmaker/DESIGN.md`, in ogni progetto |
 | Parametri degli agenti | `.softmaker/agents`, nel progetto |
@@ -459,7 +487,7 @@ SYNCHRONIZE registra le modifiche, riceve quelle di GitHub, poi invia le tue. Un
 - Nulla nel database è cifrato: non scrivete mai una password in un design o in una richiesta. Per proteggere i dati di un programma finito, date al progetto la libreria di sicurezza e cifrate i dati voi stessi.
 - I programmi sono avviati senza una shell, quindi un nome non è mai letto come un comando.
 - Un database di una versione precedente è aggiornato al primo avvio.
-- MCPSoftMaker non invia nulla da solo. Claude Code, GitHub, i gestori di pacchetti e i servizi finanziari usano Internet quando lo chiedi.
+- MCPSoftMaker non invia nulla da solo. Claude Code, GitHub e i gestori di pacchetti usano Internet quando lo chiedi.
 
 ### Sicurezza, cifratura e comunicazione
 
@@ -503,20 +531,19 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 - I plug e le schermate pronte sono un disegno: Claude Code scrive il loro codice.
 - MCPSoftMaker è compilato, installato e provato su Windows, Linux (Ubuntu) e macOS da GitHub Actions. Su macOS vengono eseguiti tutti i test tranne quello che verifica che la disposizione sia la stessa in tutte le lingue, che dipende dalla misura del testo del sistema. Su Linux e macOS nessuno ha ancora usato la sua finestra a mano. Un altro sistema Unix, come FreeBSD, richiede una versione di .NET 11 apposita, e non è stato provato.
 - Su Linux e macOS, **STOP** chiude subito un programma finalizzato con una finestra, senza chiedere di salvare.
-- I 18 esempi funzionanti sono stati compilati, e i loro test riescono. I 35 disegni sono stati importati; i programmi che Claude Code scrive a partire da essi non sono stati provati.
+- I 18 esempi funzionanti sono stati compilati, e i loro test riescono. I 47 disegni sono stati importati; i programmi che Claude Code scrive a partire da essi non sono stati provati.
 - RUN e FINALIZE sono stati provati con progetti C#, Python e Rust. I comandi per Node.js e Java sono quelli del loro README, ma non sono stati provati da RUN.
 - La finestra Kivy e il progetto Java per Android non sono stati eseguiti. Nessuna applicazione è stata installata su un telefono. .NET MAUI per computer è stato avviato su Windows, non su un Mac.
 - I Dockerfile e i workflow GitHub Actions non sono stati eseguiti.
 - Gli agenti sono stati provati con server Claude e Ollama simulati.
 - L'interfaccia e i documenti inglesi sono il riferimento: le traduzioni sono state scritte da Claude e non sono state verificate da persone madrelingua.
-- Una previsione non è un consiglio finanziario. Rileggi e prova sempre il codice generato prima di pubblicarlo.
+- Rileggi e prova sempre il codice generato prima di pubblicarlo.
 
 ## Appendice A. Framework e i loro comandi
 
 | Id | Framework | Linguaggio | Tipo | Licenza | Comando |
 | --- | --- | --- | --- | --- | --- |
 | `avalonia` | Avalonia | C# | GUI application | MIT | `dotnet run --project src/App` |
-| `marketpulse` | Financial application: prices, forecasts, news (Avalonia) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `wpf` | WPF (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `winforms` | Windows Forms (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `maui-desktop` | .NET MAUI: Windows and Mac | C# | GUI application | MIT | `dotnet run --project src/App` |
@@ -565,7 +592,7 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
 | Service | **Scheduler**, **WebRequest** |
 | AI | **AiModel**, **AiChat** |
-| Finance | **InstrumentPicker**, **MarketChart**, **VolumeChart**, **IndicatorChart**, **ForecastPanel**, **NewsTable**, **MacroTable**, **CorporateActions**, **PortfolioTable** (Posizioni con costo, valore e guadagno), **BudgetTable** (Budget di ogni mese, con la differenza), **LedgerTable** (Scritture contabili: il dare è sempre uguale all'avere), **LoanCalculator** (Rate di un prestito e relativo piano), **CurrencyConverter** (Importo convertito al tasso di una data scelta) |
+| Finance | **PortfolioTable** (Posizioni con costo, valore e guadagno), **BudgetTable** (Budget di ogni mese, con la differenza), **LedgerTable** (Scritture contabili: il dare è sempre uguale all'avere), **LoanCalculator** (Rate di un prestito e relativo piano), **CurrencyConverter** (Importo convertito al tasso di una data scelta) |
 | Science | **FunctionPlot** (Curve di una o più funzioni, con zoom e il valore sotto il puntatore), **ScatterPlot** (Punti misurati, con barre di errore e una curva adattata), **Histogram** (Distribuzione di una serie, con il numero di classi), **Heatmap** (Tabella di valori mostrati come colori, con una scala), **SurfacePlot** (Superficie in tre dimensioni che ruota con il puntatore), **SpectrumPlot** (Ampiezza per ogni frequenza di un segnale), **FormulaEditor** (Formula scritta dall'utente, controllata durante la digitazione. È analizzata, mai eseguita come codice), **MatrixGrid** (Matrice che l'utente compila), **UnitConverter** (Valore con la sua unità, convertito esattamente), **StatisticsPanel** (Riepilogo di una serie: numero, media, mediana, deviazione, quartili), **SimulationView** (Disegno di un modello che cambia nel tempo: avvio, pausa, passo e velocità), **SensorInput** (Misure lette da uno strumento, con ora e unità), **MoleculeViewer** (Molecola in tre dimensioni, letta da un file MOL o PDB) |
 | Administration | **LoginForm** (Nome e password, con gli errori e l'accesso in corso), **UserTable** (Utenti del programma: cercare, aggiungere, disattivare), **RoleMatrix** (Permessi di ogni ruolo), **AuditLog** (Chi ha fatto che cosa e quando. Si legge soltanto, non si modifica mai), **CalendarView** (Calendario con eventi: giorno, settimana o mese), **ApprovalList** (Richieste da approvare o rifiutare, con un commento), **DocumentList** (Documenti con le loro versioni e la ricerca), **InvoiceEditor** (Fattura o preventivo: righe, imposte e totale), **EmployeeTable** (Dipendenti e le loro schede), **StockTable** (Scorte con un avviso sotto il minimo), **SignatureBox** (Firma tracciata con il puntatore o il dito), **KpiTile** (Un dato importante con la sua variazione), **PrintPreview** (Pagine come saranno stampate o salvate in PDF), **SettingsForm** (Impostazioni del programma, controllate prima di essere salvate) |
 | Video and audio | **VideoPlayer** (Video con riproduzione, pausa, fotogramma per fotogramma e tempo), **Timeline** (Tracce video e audio: spostare, tagliare e rifilare le clip, con la testina), **MediaBin** (File importati con miniatura e durata, da trascinare sulla timeline), **WaveformView** (Forma di un suono, per sceglierne una parte), **AudioMixer** (Livello, bilanciamento, muto e assolo per ogni traccia), **Equalizer** (Livello di ogni banda di frequenze), **LevelMeter** (Livello del suono, con un segnale quando è troppo forte), **EffectsPanel** (Effetti per la clip scelta e le loro impostazioni), **TransitionsPanel** (Transizioni tra due clip), **ColorPanel** (Colori dell'immagine, con una vista prima e dopo), **SubtitleEditor** (Sottotitoli, letti e salvati in SRT o VTT), **RecorderPanel** (Registra una sorgente che l'utente ha scelto e vede), **ExportPanel** (Scrive il risultato, con l'avanzamento e un modo per fermarsi) |
@@ -601,9 +628,6 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | General | Call API | Chiama un servizio web |
 | General | Ask model | Invia un testo a un modello IA del progetto |
 | General | Run agent | Dà un compito a un agente IA del progetto |
-| Finance | Market data | Legge prezzi, una serie economica, dividendi o frazionamenti |
-| Finance | Forecast | Stima i prossimi prezzi |
-| Finance | News sentiment | Legge notizie finanziarie e il loro tono |
 | Science | Statistics | Media, deviazione, correlazione, test |
 | Science | Solve equation | Trova i valori che risolvono un'equazione o un sistema |
 | Science | Fit curve | Trova la curva più vicina ai punti misurati |
@@ -747,6 +771,7 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 
 | English | Italiano |
 | --- | --- |
+| ACTIONS | AZIONI |
 | ADD OR CHANGE | AGGIUNGI / MODIFICA |
 | ADD READY-MADE SCREENS | AGGIUNGI SCHERMATE PRONTE |
 | ADD TO PROJECT | AGGIUNGI |
@@ -763,28 +788,32 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | CHECK | VERIFICA |
 | CLAUDE CODE | CLAUDE CODE |
 | CLAUDE TOOLS | TOOL CLAUDE |
+| CONTENT | CONTENUTO |
 | CREATE PROJECT | CREA IL PROGETTO |
 | CREATE REST API SERVER | CREA SERVER REST API |
 | CREATE THE FILE | CREA IL FILE |
 | DATA | DATI |
 | DECLINE AND QUIT | RIFIUTA ED ESCI |
+| DELETE THE TABLE | ELIMINA LA TABELLA |
 | DELETE | ELIMINA |
 | DESIGN | DISEGNO |
 | DUPLICATE | DUPLICA |
 | EXAMPLES | ESEMPI |
-| EXPORT | ESPORTA |
+| EXECUTE | ESEGUI |
+| EXPERT | ESPERTO |
 | EXPORT DESIGN ONLY | SOLO IL DISEGNO |
+| EXPORT | ESPORTA |
 | FILE | FILE |
 | FINALIZE | FINALIZZA |
-| FOLDER | CARTELLA |
 | FOLDER MISSING | CARTELLA ASSENTE |
+| FOLDER | CARTELLA |
 | FUNCTIONS | FUNZIONI |
 | GENERATE | GENERA |
 | I ACCEPT | ACCETTO |
-| IMPORT | IMPORTA |
 | IMPORT A PROGRAM | IMPORTA UN PROGRAMMA |
 | IMPORT A PROJECT | IMPORTA UN PROGETTO |
 | IMPORT THIS EXAMPLE | IMPORTA QUESTO ESEMPIO |
+| IMPORT | IMPORTA |
 | IN PROGRESS | IN CORSO |
 | INSTALL | INSTALLA |
 | LAUNCH | AVVIA |
@@ -794,32 +823,41 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | LOCK | BLOCCA |
 | LOCKED | BLOCCATO |
 | MODELS | MODELLI |
+| NEW FIELD | NUOVO CAMPO |
 | NEW FUNCTION | NUOVA FUNZIONE |
 | NEW PROJECT | NUOVO PROGETTO |
+| NEW TABLE | NUOVA TABELLA |
 | NEW VERSION | NUOVA VERSIONE |
 | NEXT | AVANTI |
 | NO | NO |
-| OPEN | APRI |
 | OPEN EDITOR | APRI EDITOR |
 | OPEN IN BROWSER | APRI NEL BROWSER |
 | OPEN WORKSPACE | APRI IL PROGETTO |
+| OPEN | APRI |
 | PALETTE | TAVOLOZZA |
-| PLUG LIST | PLUG |
 | PROJECT | PROGETTO |
 | PROJECTS | PROGETTI |
 | PROPERTIES | PROPRIETÀ |
+| READ THE FILE | LEGGI IL FILE |
+| REFRESH | AGGIORNA |
 | REMOVE | RIMUOVI |
 | RENAME | RINOMINA |
 | RUN | ESEGUI |
 | RUNNING | IN CORSO |
 | SAVE | SALVA |
+| SIMPLY | SEMPLICE |
+| SQL OF THE DESIGN | SQL DEL DISEGNO |
+| SQL | SQL |
 | START TRAINING | AVVIA ADDESTRAMENTO |
 | STOP | FERMA |
+| STRUCTURE | STRUTTURA |
 | SYNCHRONIZE | SINCRONIZZA |
 | TEST | PROVA |
 | TRY | PROVA |
 | UNLOCK | SBLOCCA |
+| UPDATE THE FILE | ADEGUA IL FILE |
 | WHOLE DESIGN | DISEGNO INTERO |
+| WIDE VIEW | LARGA |
 | WORKING PROGRAM | PROGRAMMA PRONTO |
 | WRITE WITH CLAUDE | SCRIVI CON CLAUDE |
 | YES | SÌ |
@@ -841,7 +879,6 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | ColorPanel | Colori |
 | ComboBox | Elenco a discesa |
 | Condition | Condizione |
-| CorporateActions | Dividendi e frazionamenti |
 | CurrencyConverter | Convertitore di valute |
 | DataGrid | Tabella |
 | DatePicker | Data |
@@ -857,7 +894,6 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | FileViewer | Visore di file |
 | Finalize | Finalizza |
 | FloatingButton | Pulsante mobile |
-| ForecastPanel | Pannello previsioni |
 | FormulaEditor | Editor di formule |
 | FunctionPlot | Grafico di funzione |
 | GameCanvas | Area di gioco |
@@ -868,9 +904,7 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | Histogram | Istogramma |
 | Hud | Info di gioco |
 | Image | Immagine |
-| IndicatorChart | Grafico indicatori |
 | Instruction | Istruzione |
-| InstrumentPicker | Scelta strumento |
 | Inventory | Inventario |
 | InvoiceEditor | Editor di fatture |
 | KpiTile | Indicatore chiave |
@@ -883,16 +917,13 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | LoginForm | Modulo di accesso |
 | Loop | Ciclo |
 | MCP server | Server MCP |
-| MacroTable | Tabella economica |
 | MapView | Mappa |
-| MarketChart | Grafico dei prezzi |
 | MatrixGrid | Matrice |
 | MediaBin | File importati |
 | Menu | Menu |
 | Minimap | Minimappa |
 | MoleculeViewer | Visore di molecole |
 | MotionSensor | Sensore di movimento |
-| NewsTable | Tabella notizie |
 | Notification | Notifica |
 | Objects of the project | Oggetti del progetto |
 | Opened by | Aperta da |
@@ -935,8 +966,75 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | UserTable | Tabella utenti |
 | VideoPlayer | Lettore video |
 | VirtualJoystick | Joystick virtuale |
-| VolumeChart | Grafico dei volumi |
 | WaveformView | Forma d'onda |
 | WebRequest | Richiesta web |
 | What it does | Che cosa fa |
 | Working programs | Programmi pronti |
+
+## Appendice F. Le proprietà
+
+Le proprietà di ogni oggetto, oltre a nome, testo e dimensione. Una proprietà vuota lascia la scelta a Claude Code.
+
+| Oggetto | PROPERTIES |
+| --- | --- |
+| Schermata di un'applicazione desktop | **Title** (Titolo), **Background color** (Colore dello sfondo), **Color theme** (Tema dei colori), **First screen** (Prima schermata), **Sign-in required** (Accesso obbligatorio), **Role allowed** (Ruolo ammesso), **When it opens** (Quando si apre), **The user can resize it** (L'utente può cambiarne la dimensione), **Place at the opening** (Posizione all'apertura), **Maximized at the opening** (Ingrandita all'apertura), **Close button** (Pulsante di chiusura) |
+| Collegamento tra schermate | **How it opens** (Come si apre), **Close the first screen** (Chiudi la prima schermata), **The user can go back** (L'utente può tornare indietro), **Transition** (Transizione), **Values to pass, one per line** (Valori da passare, uno per riga), **Only when** (Solo quando), **Question before the action** (Domanda prima dell'azione), **Keyboard shortcut** (Scorciatoia da tastiera), **Role allowed** (Ruolo ammesso) |
+| Ogni plug | **Font size** (Dimensione del testo), **Bold** (Grassetto), **Alignment** (Allineamento), **Text color** (Colore del testo), **Background color** (Colore dello sfondo), **When the window grows** (Quando la finestra cresce), **Visible** (Visibile), **Enabled** (Attivato), **Tooltip** (Suggerimento), **Tab order** (Ordine di tabulazione) |
+| Label<br>Etichetta | **Data shown** (Dato mostrato), **On several lines** (Su più righe) |
+| Button<br>Pulsante | **Question before the action** (Domanda prima dell'azione), **Keyboard shortcut** (Scorciatoia da tastiera), **Started by Enter** (Avviato da Invio), **Role allowed** (Ruolo ammesso) |
+| TextBox<br>Casella di testo | **Data shown** (Dato mostrato), **Hint in the empty field** (Aiuto nel campo vuoto), **Required** (Richiesto), **Read only** (Sola lettura), **Maximum length** (Lunghezza massima), **Format to check** (Formato da controllare) |
+| PasswordBox<br>Password | **Hint in the empty field** (Aiuto nel campo vuoto), **Required** (Richiesto), **Minimum length** (Lunghezza minima) |
+| TextArea<br>Testo lungo | **Data shown** (Dato mostrato), **Hint in the empty field** (Aiuto nel campo vuoto), **Required** (Richiesto), **Read only** (Sola lettura), **Maximum length** (Lunghezza massima) |
+| CheckBox<br>Casella di controllo | **Data shown** (Dato mostrato), **Checked at the start** (Spuntato all'inizio) |
+| RadioButton<br>Pulsante di opzione | **Data shown** (Dato mostrato), **Checked at the start** (Spuntato all'inizio), **Group** (Gruppo) |
+| ComboBox<br>Elenco a discesa | **Data shown** (Dato mostrato), **Table** (Tabella), **Items, one per line** (Voci, una per riga), **Required** (Richiesto), **Other values allowed** (Altri valori ammessi) |
+| ListBox<br>Elenco | **Table** (Tabella), **Items, one per line** (Voci, una per riga), **Several choices** (Più scelte) |
+| DataGrid<br>Tabella | **Table** (Tabella), **Columns, one per line** (Colonne, una per riga), **Sort by column** (Ordina per colonna), **Filter** (Filtro), **Read only** (Sola lettura), **Several choices** (Più scelte), **Rows per page** (Righe per pagina) |
+| TreeView<br>Vista ad albero | **Table** (Tabella), **Items, one per line** (Voci, una per riga), **Several choices** (Più scelte) |
+| DatePicker<br>Data | **Data shown** (Dato mostrato), **Required** (Richiesto), **First date** (Prima data), **Last date** (Ultima data) |
+| Slider<br>Cursore | **Data shown** (Dato mostrato), **Minimum** (Minimo), **Maximum** (Massimo), **Value at the start** (Valore iniziale), **Step size** (Incremento) |
+| ProgressBar<br>Barra di avanzamento | **Data shown** (Dato mostrato), **Minimum** (Minimo), **Maximum** (Massimo), **Value at the start** (Valore iniziale) |
+| Image<br>Immagine | **File**, **Size of the image** (Dimensione dell'immagine), **Description for screen readers** (Descrizione per i lettori di schermo) |
+| Chart<br>Grafico | **Table** (Tabella), **Kind of chart** (Tipo di grafico), **Horizontal axis** (Asse orizzontale), **Vertical axis** (Asse verticale), **Legend** (Legenda), **Refresh every, in seconds** (Aggiorna ogni, in secondi) |
+| TextViewer<br>Visore di testo | **Data shown** (Dato mostrato), **Copy button** (Pulsante di copia) |
+| Tabs<br>Schede | **Items, one per line** (Voci, una per riga) |
+| FileViewer<br>Visore di file | **File extensions allowed** (Estensioni di file ammesse) |
+| Scheduler<br>Pianificatore | **Repeat every, in seconds** (Ripeti ogni, in secondi), **Start with the program** (Avvia con il programma) |
+| WebRequest<br>Richiesta web | **Method** (Metodo), **Address** (Indirizzo), **Headers, one per line** (Intestazioni, una per riga), **Time limit in seconds** (Limite di tempo in secondi) |
+| AiModel<br>Modello IA | **Model** (Modello), **Instructions** (Istruzioni), **Time limit in seconds** (Limite di tempo in secondi) |
+| AiChat<br>Chat IA | **Model** (Modello), **Instructions** (Istruzioni), **Keep the conversation** (Conserva la conversazione) |
+| Finance<br>Finanza | **Table** (Tabella), **Read only** (Sola lettura), **Currency** (Valuta), **Decimals** (Decimali) |
+| Science<br>Scienza | **Table** (Tabella), **Unit** (Unità), **Decimals** (Decimali), **Horizontal axis** (Asse orizzontale), **Vertical axis** (Asse verticale), **Refresh every, in seconds** (Aggiorna ogni, in secondi) |
+| Administration<br>Amministrazione | **Table** (Tabella), **Read only** (Sola lettura), **Role allowed** (Ruolo ammesso), **Refresh every, in seconds** (Aggiorna ogni, in secondi) |
+| Video and audio<br>Video e audio | **File**, **Start with the program** (Avvia con il programma), **Repeat** (Ripeti), **Volume in percent** (Volume in percentuale) |
+| Games<br>Giochi | **File**, **Frames per second** (Immagini al secondo) |
+| Menu | **Items, one per line** (Voci, una per riga) |
+| FileDialog<br>Scelta file | **File extensions allowed** (Estensioni di file ammesse), **Several files** (Più file) |
+| Link<br>Collegamento | **Address** (Indirizzo), **Open in a new tab** (Apri in una nuova scheda) |
+| NavBar<br>Barra di navigazione | **Items, one per line** (Voci, una per riga) |
+| Form<br>Modulo | **Table** (Tabella), **Question before the action** (Domanda prima dell'azione) |
+| FileUpload<br>Invio file | **File extensions allowed** (Estensioni di file ammesse), **Several files** (Più file), **Maximum size in MB** (Dimensione massima in MB), **Required** (Richiesto) |
+| Mobile | **Message when the permission is asked** (Messaggio alla richiesta del permesso) |
+| Richiesta di un'API web | **Sign-in required** (Accesso obbligatorio), **Role allowed** (Ruolo ammesso), **Request body** (Corpo della richiesta), **Response** (Risposta), **Success code** (Codice di riuscita), **Requests per minute** (Richieste al minuto), **Keep the answer, in seconds** (Conserva la risposta, in secondi), **Time limit in seconds** (Limite di tempo in secondi) |
+| Funzione | **When it runs** (Quando si esegue), **Repeat every, in seconds** (Ripeti ogni, in secondi), **In the background** (In secondo piano), **Parameters, one per line** (Parametri, uno per riga), **Result** (Risultato), **Message when it fails** (Messaggio se fallisce), **Time limit in seconds** (Limite di tempo in secondi), **Role allowed** (Ruolo ammesso) |
+| Ogni passo | **Keep the result as** (Conserva il risultato come), **If it fails** (Se fallisce), **Number of tries** (Numero di tentativi), **Active** (Attivo) |
+| Read value<br>Leggi valore | **Required** (Richiesto) |
+| Set value<br>Imposta valore | **Value** (Valore) |
+| Open screen<br>Apri schermata | **Values to pass, one per line** (Valori da passare, uno per riga) |
+| Read data<br>Leggi dati | **Table** (Tabella), **Condition** (Condizione), **Sort by** (Ordina per), **Maximum number of rows** (Numero massimo di righe) |
+| Write data<br>Scrivi dati | **Table** (Tabella), **What to write** (Che cosa scrivere), **Values to pass, one per line** (Valori da passare, uno per riga) |
+| Delete data<br>Elimina dati | **Table** (Tabella), **Condition** (Condizione), **Question before the action** (Domanda prima dell'azione) |
+| Condition<br>Condizione | **Condition** (Condizione) |
+| Loop<br>Ciclo | **For each** (Per ogni), **Number of times** (Numero di volte), **Stop when** (Ferma quando) |
+| Calculate<br>Calcola | **Formula**, **Decimals** (Decimali) |
+| Call API<br>Chiama API | **Method** (Metodo), **Address** (Indirizzo), **Headers, one per line** (Intestazioni, una per riga), **Request body** (Corpo della richiesta), **Time limit in seconds** (Limite di tempo in secondi) |
+| Ask model<br>Chiedi al modello | **Question** (Domanda), **Time limit in seconds** (Limite di tempo in secondi) |
+| Run agent<br>Esegui agente | **Question** (Domanda), **Time limit in seconds** (Limite di tempo in secondi) |
+| Check permission<br>Verifica permesso | **Role allowed** (Ruolo ammesso) |
+| Send email<br>Invia e-mail | **To** (A), **Subject** (Oggetto), **Question before the action** (Domanda prima dell'azione) |
+| Schedule task<br>Pianifica attività | **Repeat every, in seconds** (Ripeti ogni, in secondi) |
+| Compose email | **To** (A), **Subject** (Oggetto) |
+| Show message<br>Mostra messaggio | **Message** (Messaggio), **Kind of message** (Tipo di messaggio) |
+| Collegamento tra passi | **Followed when** (Seguito quando), **Condition** (Condizione), **Priority** (Priorità), **Wait in milliseconds** (Attesa in millisecondi), **Values to pass, one per line** (Valori da passare, uno per riga), **Active** (Attivo) |
+| File | **Back up** (Copia di sicurezza), **Copies to keep** (Copie da conservare), **Separator** (Separatore), **Read only** (Sola lettura), **Create the tables** (Crea le tabelle), **First rows to add** (Prime righe da aggiungere) |
+| Server di database | **Port** (Porta), **Schema**, **User name** (Nome utente), **Environment variable of the password** (Variabile d'ambiente della password), **Encrypted connection** (Connessione cifrata), **Maximum number of connections** (Numero massimo di connessioni), **Time limit in seconds** (Limite di tempo in secondi), **Read only** (Sola lettura), **Create the tables** (Crea le tabelle), **First rows to add** (Prime righe da aggiungere) |

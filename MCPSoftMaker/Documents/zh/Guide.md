@@ -56,12 +56,13 @@ MCPSoftMaker 是二合一的程序：
 | 区域 | 用途 |
 | --- | --- |
 | 左侧列表 | 按组筛选的项目 |
-| 黑色栏 | 选项卡，然后是 OPEN EDITOR、FOLDER 和 SYNCHRONIZE |
-| 标题栏 | 编号、组、名称、框架和文件夹、PLUG LIST（屏幕的插件）和 LOCK |
+| 黑色栏 | 选项卡 |
+| 标题栏 | 编号、组、名称、框架和文件夹，然后是 OPEN EDITOR、FOLDER、SYNCHRONIZE 和 LOCK |
+| SIMPLY、EXPERT | 视图：只显示小程序所需的内容，或显示全部。位于右上角 |
 | 语言列表 | 界面语言，位于右上角 |
 | PROJECT | 整个项目的树形图。单击会在相应的选项卡中打开对象 |
 | PALETTE | 可以拖到绘图区的内容。顶部的列表用于选择领域 |
-| PROPERTIES | 所选对象的设置。离开字段或按 Enter 键时会保存值 |
+| PROPERTIES | 所选对象的设置。离开字段或按 Enter 键时会保存值。上方的列表用于选择屏幕的插件，ACTIONS 用于完成常见工作 |
 | 底部栏 | 上次操作的结果，或被拒绝的原因 |
 
 选择树顶部的项目名称，可以更改其组和说明、显示网格、在每次删除前要求确认，或在每次生成后同步。
@@ -92,7 +93,7 @@ MCPSoftMaker 是二合一的程序：
 | GitHub repository<br>GitHub 仓库 | 可选。它必须存在。如果其中已有程序，其文件会保留 |
 | Screen system<br>屏幕系统 | 桌面应用可用独立窗口、MDI 或工作区；手机可用层叠屏幕或底部选项卡 |
 | Main data storage<br>主要数据存储 | SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV 或 XML |
-| Optional components<br>可选组件 | Claude Code 编写程序时添加的库。“Free only”会隐藏付费组件 |
+| Optional components<br>可选组件 | Claude Code 编写程序时添加的库。“Free only”会隐藏付费组件。将指针停在组件上，即可阅读它的用途 |
 | Security<br>安全 | 自制的安全库，对 C# 还包括字符串的混淆和防篡改保护 |
 | Editor<br>编辑器 | 在电脑上找到的 Visual Studio Code、Cursor、Visual Studio 或 Rider。前两者会安装该语言的扩展 |
 
@@ -115,9 +116,8 @@ MCPSoftMaker 是二合一的程序：
 | 项目 | 内容 |
 | --- | --- |
 | `<Name>.Models` | 训练好的模型和 Ollama 客户端，不需要任何软件包 |
-| `<Name>.Finance` | 价格、指标、预测、新闻、经济数据序列、股息和拆股 |
 | `<Name>.Agents`, `<Name>.AgentApp` | AI 代理，以及在终端中运行它们的程序 |
-| `<Name>.Api` | 供其他三者使用的 REST 服务器 |
+| `<Name>.Api` | 供其他两者使用的 REST 服务器 |
 | `<Name>.Security` | 自制的安全库：各种密码、TCP 以及后量子 ML-KEM，不依赖任何包 |
 
 C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 REST 服务器使用它们。安全库也为 Rust 编写，作为项目中的 `security` 模块。
@@ -152,6 +152,18 @@ C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 R
 
 各领域的插件名称见附录 B。
 
+### 属性和操作
+
+属性在 Claude Code 编写代码之前做好准备，Claude Code 会遵守它们。属性上方的 **ACTIONS** 按钮可立即完成常见工作，无需 Claude Code。示例：
+
+| 对象 | PROPERTIES | ACTIONS |
+| --- | --- | --- |
+| 屏幕 | **Title** (标题), **Color theme** (颜色主题), **First screen** (第一个屏幕), **Sign-in required** (需要登录) | **DUPLICATE** (复制), **ADD A SCREEN OPENED BY THIS ONE** (添加由此屏幕打开的屏幕), **WRITE THIS SCREEN WITH CLAUDE** (让 CLAUDE 编写此屏幕) |
+| 插件 | **Data shown** (显示的数据), **Required** (必填), **Format to check** (要检查的格式), **Text color** (文字颜色), **Keyboard shortcut** (键盘快捷键) | **DUPLICATE** (复制), **CENTER** (居中), **FULL WIDTH** (全宽), **ADD ITS FUNCTION** (添加它的函数) |
+| 链接 | **How it opens** (打开方式), **Transition** (过渡), **Only when** (仅当) | **REVERSE** (反向), **ADD THE LINK BACK** (添加返回链接), **ADD THE BUTTON THAT OPENS IT** (添加打开它的按钮) |
+| 函数和步骤 | **When it runs** (何时运行), **Keep the result as** (将结果保存为), **If it fails** (如果失败), **Number of tries** (尝试次数) | **DUPLICATE** (复制), **ADD THE NEXT STEP** (添加下一步), **INSERT A STEP** (插入步骤), **ARRANGE THE STEPS** (整理步骤) |
+| 数据 | **First rows to add** (要添加的首批行), **Back up** (备份), **Encrypted connection** (加密连接) | **DUPLICATE** (复制) |
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -183,6 +195,23 @@ C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 R
 | PostgreSQL, SQL Server, MySQL | 服务器 | 否：连接由 Claude Code 编写 |
 
 一个表占一行：`Name: Field type, Field type`。类型有 integer、real、text、boolean 和 date。
+
+在表的文本中，字段类型之后可以使用这些词：`key`（键）、`required`（必填）、`unique`（唯一）、`default` 加一个值，以及 `references` 加另一个表及其字段：
+
+```
+Orders: Id integer, CustomerId integer required references Customers.Id, State text default 'new'
+```
+
+表的编辑器位于页面中央：
+
+| 按钮 | 作用 |
+| --- | --- |
+| STRUCTURE | 表及其字段。 |
+| CONTENT | 文件中的行：读取、添加、修改、删除。 |
+| SQL | 创建这些表的命令，以及您自己的命令。 |
+| READ THE FILE | 把文件中的表带入设计。 |
+| UPDATE THE FILE | 使数据库与设计一致。保留其中的行，并事先制作副本。 |
+| WIDE VIEW | 隐藏或显示编辑器旁边的面板。 |
 
 ## 8. MODELS
 
@@ -350,7 +379,7 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 
 *EXAMPLES.*
 
-53 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、安全、Web API 和网站。18 个是带测试的完整程序；35 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
+65 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、安全、Web API 和网站。18 个是带测试的完整程序；47 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
 
 示例是一个文件夹，其内容与导出的项目相同。要添加您自己的示例：
 
@@ -382,8 +411,6 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 | `GET /api/models` | 模型列表 |
 | `POST /api/models/{name}/classify`、`/generate` 或 `/chat` | 模型的回答 |
 | `POST /api/agents/{name}/run` | 代理的结果 |
-| `GET /api/market/{symbol}/history`, `/forecast`, `/news`, `/actions` | 价格、预测、新闻、股息和拆股 |
-| `GET /api/macro/{code}` | 经济数据序列 |
 
 它监听 `http://127.0.0.1:5080`，仅供本机使用。设置变量 `API_KEY` 后，每个请求都必须在标头 `X-Api-Key` 中发送它。发布之前，请添加真正的登录功能和 HTTPS。
 
@@ -412,11 +439,11 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 | `link_screens` | 链接两个屏幕，可选择通过打开第二个屏幕的控件来链接。 |
 | `add_data_source` | 向设计中添加数据库或文件。不会创建该文件。 |
 | `add_function` | 添加由依次运行的步骤组成的函数。 |
+| `set_properties` | 设置屏幕、插件、链接、函数、步骤或数据源的属性。不提供值时，列出该对象可以具有的属性。 |
 | `create_text_generator` | 在本机上用用户自己的文本训练小型语言模型，并以可移植的 C# 代码添加到项目中。所需时间为给定的分钟数。它模仿风格：不了解事实，也不回答问题。 |
 | `create_text_classifier` | 根据 CSV 文件训练把文本分到各类别的模型，并以可移植的 C# 代码添加到项目中。 |
 | `add_ollama_model` | 添加由 Ollama 运行的已有大型模型（LLM 或多模态）的 C# 客户端。不会下载模型。 |
 | `create_api_server` | 向项目添加 C# REST API 服务器，每个 AI 模型一个路由，或更新这些路由。 |
-| `add_financial_frame` | 以 C# 库的形式添加 LM Market Pulse 的金融功能（价格、12 种预测模型、技术指标、新闻情绪、经济数据序列、股息）以及使用它们的屏幕。如需完整的现成程序，请改用 create_project 和框架 marketpulse。 |
 | `add_ready_screens` | 绘制带有函数的现成屏幕，之后可以修改：科学、行政、金融、视频和音频编辑、电子游戏。 |
 | `create_agent` | 以 C# 代码向用户的程序添加 AI 代理：简单代理，或把工作交给其他代理的递归代理。使用相同名称会更改其参数。 |
 | `add_skill` | 向项目的 .claude/skills 添加 Claude Code 技能。绝不会替换已有技能。 |
@@ -442,6 +469,7 @@ SYNCHRONIZE 会记录更改，获取 GitHub 上的更改，然后发送您的更
 | 数据库 | 数据文件夹中的 `softmaker.db`，或 `MCPSOFTMAKER_DB` 指定的文件 |
 | 已定稿的 C# 和 Rust 程序 | `apps`，位于数据库旁边 |
 | 界面语言 | `language.txt`，位于数据库旁边 |
+| 界面视图 | `view.txt`，位于数据库旁边 |
 | 已安装的程序和示例 | Windows 上为 `%LOCALAPPDATA%\Programs\MCPSoftMaker`，Linux 上为 `~/.local/opt/mcpsoftmaker`，macOS 上为 `~/Applications/MCPSoftMaker.app` |
 | Claude Code 读取的设计 | `.softmaker/DESIGN.md`，位于每个项目中 |
 | 代理的参数 | `.softmaker/agents`，位于项目中 |
@@ -459,7 +487,7 @@ SYNCHRONIZE 会记录更改，获取 GitHub 上的更改，然后发送您的更
 - 数据库中没有任何内容被加密：绝不要在设计或请求中写入口令。要保护完成的程序的数据，请为项目加入安全库并自行加密数据。
 - 程序启动时不使用 shell，因此名称绝不会被当作命令读取。
 - 旧版本的数据库会在首次启动时更新。
-- MCPSoftMaker 不会自行发送任何内容。只有在您要求时，Claude Code、GitHub、软件包管理器和金融服务才会使用互联网。
+- MCPSoftMaker 不会自行发送任何内容。只有在您要求时，Claude Code、GitHub 和软件包管理器才会使用互联网。
 
 ### 安全、加密与通信
 
@@ -503,20 +531,19 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - 插件和现成屏幕只是设计：其代码由 Claude Code 编写。
 - GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
-- 18 个完整示例已构建，测试通过。35 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
+- 18 个完整示例已构建，测试通过。47 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
 - RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令与其 README 中的相同，但尚未从 RUN 中试过。
 - Kivy 窗口和 Android Java 项目尚未运行过。尚未在手机上安装过任何应用。用于电脑的 .NET MAUI 已在 Windows 上启动，未在 Mac 上测试。
 - Dockerfile 和 GitHub Actions 工作流尚未运行过。
 - 代理是用模拟的 Claude 和 Ollama 服务器测试的。
 - 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
-- 预测不构成财务建议。发布之前，请务必检查和测试生成的代码。
+- 发布之前，请务必检查和测试生成的代码。
 
 ## 附录 A. 框架及其命令
 
 | Id | 框架 | 语言 | 类型 | 许可证 | 命令 |
 | --- | --- | --- | --- | --- | --- |
 | `avalonia` | Avalonia | C# | GUI application | MIT | `dotnet run --project src/App` |
-| `marketpulse` | Financial application: prices, forecasts, news (Avalonia) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `wpf` | WPF (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `winforms` | Windows Forms (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `maui-desktop` | .NET MAUI: Windows and Mac | C# | GUI application | MIT | `dotnet run --project src/App` |
@@ -565,7 +592,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
 | Service | **Scheduler**, **WebRequest** |
 | AI | **AiModel**, **AiChat** |
-| Finance | **InstrumentPicker**, **MarketChart**, **VolumeChart**, **IndicatorChart**, **ForecastPanel**, **NewsTable**, **MacroTable**, **CorporateActions**, **PortfolioTable** (持仓及其成本、价值和收益), **BudgetTable** (每月预算及差额), **LedgerTable** (会计分录：借方始终等于贷方), **LoanCalculator** (贷款的还款额及其还款计划), **CurrencyConverter** (按指定日期的汇率换算的金额) |
+| Finance | **PortfolioTable** (持仓及其成本、价值和收益), **BudgetTable** (每月预算及差额), **LedgerTable** (会计分录：借方始终等于贷方), **LoanCalculator** (贷款的还款额及其还款计划), **CurrencyConverter** (按指定日期的汇率换算的金额) |
 | Science | **FunctionPlot** (一个或多个函数的曲线，可缩放并显示指针处的值), **ScatterPlot** (测量点，带误差线和拟合曲线), **Histogram** (数据序列的分布，可设定组数), **Heatmap** (以颜色显示的数值表，带刻度), **SurfacePlot** (随指针旋转的三维曲面), **SpectrumPlot** (信号中各频率的振幅), **FormulaEditor** (由用户编写并在输入时检查的公式。只解析，绝不作为代码运行), **MatrixGrid** (由用户填写的矩阵), **UnitConverter** (带单位的数值，精确换算), **StatisticsPanel** (数据序列摘要：数量、平均值、中位数、偏差、四分位数), **SimulationView** (随时间变化的模型图：开始、暂停、单步和速度), **SensorInput** (从仪器读取的测量值，带时间和单位), **MoleculeViewer** (从 MOL 或 PDB 文件读取的三维分子) |
 | Administration | **LoginForm** (姓名和密码，显示错误和登录进度), **UserTable** (程序的用户：搜索、添加、停用), **RoleMatrix** (每个角色的权限), **AuditLog** (谁在何时做了什么。只读，绝不更改), **CalendarView** (带事件的日历：日、周或月), **ApprovalList** (待批准或拒绝的请求，可附评论), **DocumentList** (文档及其版本和搜索), **InvoiceEditor** (发票或报价单：明细、税费和总计), **EmployeeTable** (员工及其档案), **StockTable** (库存，低于最小值时提醒), **SignatureBox** (用指针或手指绘制的签名), **KpiTile** (一个重要数字及其变化), **PrintPreview** (打印或保存为 PDF 时的页面效果), **SettingsForm** (程序设置，保存前会检查) |
 | Video and audio | **VideoPlayer** (视频，带播放、暂停、逐帧和时间), **Timeline** (视频和音频轨道：移动、剪切和修剪片段，带播放头), **MediaBin** (导入的文件，带缩略图和时长，可拖到时间线上), **WaveformView** (声音的波形，用于选择其中一部分), **AudioMixer** (每条轨道的音量、平衡、静音和独奏), **Equalizer** (每个频段的电平), **LevelMeter** (声音的电平，过大时有提示), **EffectsPanel** (所选片段的效果及其设置), **TransitionsPanel** (两个片段之间的过渡), **ColorPanel** (图像的颜色，带前后对比视图), **SubtitleEditor** (字幕，以 SRT 或 VTT 格式读取和保存), **RecorderPanel** (录制用户已选择并能看到的来源), **ExportPanel** (写出结果，显示进度并可停止) |
@@ -601,9 +628,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | General | Call API | 调用 Web 服务 |
 | General | Ask model | 把文本发送给项目的 AI 模型 |
 | General | Run agent | 把任务交给项目的 AI 代理 |
-| Finance | Market data | 读取价格、经济数据序列、股息或拆股 |
-| Finance | Forecast | 估计接下来的价格 |
-| Finance | News sentiment | 读取金融新闻及其情绪 |
 | Science | Statistics | 平均值、偏差、相关性、检验 |
 | Science | Solve equation | 求解方程或方程组的值 |
 | Science | Fit curve | 找出最接近测量点的曲线 |
@@ -747,6 +771,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | 中文 |
 | --- | --- |
+| ACTIONS | 操作 |
 | ADD OR CHANGE | 添加或更改 |
 | ADD READY-MADE SCREENS | 添加现成屏幕 |
 | ADD TO PROJECT | 添加到项目 |
@@ -763,28 +788,32 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CHECK | 检查 |
 | CLAUDE CODE | CLAUDE CODE |
 | CLAUDE TOOLS | CLAUDE 工具 |
+| CONTENT | 内容 |
 | CREATE PROJECT | 创建项目 |
 | CREATE REST API SERVER | 创建 REST API 服务器 |
 | CREATE THE FILE | 创建文件 |
 | DATA | 数据 |
 | DECLINE AND QUIT | 拒绝并退出 |
+| DELETE THE TABLE | 删除表 |
 | DELETE | 删除 |
 | DESIGN | 设计 |
 | DUPLICATE | 复制 |
 | EXAMPLES | 示例 |
-| EXPORT | 导出 |
+| EXECUTE | 执行 |
+| EXPERT | 专家 |
 | EXPORT DESIGN ONLY | 仅导出设计 |
+| EXPORT | 导出 |
 | FILE | 文件 |
 | FINALIZE | 定稿 |
-| FOLDER | 文件夹 |
 | FOLDER MISSING | 缺少文件夹 |
+| FOLDER | 文件夹 |
 | FUNCTIONS | 函数 |
 | GENERATE | 生成 |
 | I ACCEPT | 我接受 |
-| IMPORT | 导入 |
 | IMPORT A PROGRAM | 导入程序 |
 | IMPORT A PROJECT | 导入项目 |
 | IMPORT THIS EXAMPLE | 导入此示例 |
+| IMPORT | 导入 |
 | IN PROGRESS | 进行中 |
 | INSTALL | 安装 |
 | LAUNCH | 启动 |
@@ -794,32 +823,41 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LOCK | 锁定 |
 | LOCKED | 已锁定 |
 | MODELS | 模型 |
+| NEW FIELD | 新建字段 |
 | NEW FUNCTION | 新建函数 |
 | NEW PROJECT | 新建项目 |
+| NEW TABLE | 新建表 |
 | NEW VERSION | 新版本 |
 | NEXT | 下一步 |
 | NO | 否 |
-| OPEN | 打开 |
 | OPEN EDITOR | 打开编辑器 |
 | OPEN IN BROWSER | 在浏览器中打开 |
 | OPEN WORKSPACE | 打开工作区 |
+| OPEN | 打开 |
 | PALETTE | 工具板 |
-| PLUG LIST | 插件列表 |
 | PROJECT | 项目 |
 | PROJECTS | 项目 |
 | PROPERTIES | 属性 |
+| READ THE FILE | 读取文件 |
+| REFRESH | 刷新 |
 | REMOVE | 移除 |
 | RENAME | 重命名 |
 | RUN | 运行 |
 | RUNNING | 运行中 |
 | SAVE | 保存 |
+| SIMPLY | 简单 |
+| SQL OF THE DESIGN | 设计的 SQL |
+| SQL | SQL |
 | START TRAINING | 开始训练 |
 | STOP | 停止 |
+| STRUCTURE | 结构 |
 | SYNCHRONIZE | 同步 |
 | TEST | 测试 |
 | TRY | 试用 |
 | UNLOCK | 解锁 |
+| UPDATE THE FILE | 更新文件 |
 | WHOLE DESIGN | 整个设计 |
+| WIDE VIEW | 宽视图 |
 | WORKING PROGRAM | 可运行程序 |
 | WRITE WITH CLAUDE | 用 CLAUDE 编写 |
 | YES | 是 |
@@ -841,7 +879,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | ColorPanel | 颜色面板 |
 | ComboBox | 下拉列表 |
 | Condition | 条件 |
-| CorporateActions | 公司行动 |
 | CurrencyConverter | 货币换算 |
 | DataGrid | 表格 |
 | DatePicker | 日期选择 |
@@ -857,7 +894,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FileViewer | 文件查看 |
 | Finalize | 定稿 |
 | FloatingButton | 悬浮按钮 |
-| ForecastPanel | 预测面板 |
 | FormulaEditor | 公式编辑器 |
 | FunctionPlot | 函数图 |
 | GameCanvas | 游戏画布 |
@@ -868,9 +904,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Histogram | 直方图 |
 | Hud | 游戏信息 |
 | Image | 图像 |
-| IndicatorChart | 指标图 |
 | Instruction | 指令 |
-| InstrumentPicker | 品种选择 |
 | Inventory | 物品栏 |
 | InvoiceEditor | 发票编辑器 |
 | KpiTile | 指标卡 |
@@ -883,16 +917,13 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LoginForm | 登录表单 |
 | Loop | 循环 |
 | MCP server | MCP 服务器 |
-| MacroTable | 宏观数据表 |
 | MapView | 地图 |
-| MarketChart | 行情图 |
 | MatrixGrid | 矩阵 |
 | MediaBin | 素材库 |
 | Menu | 菜单 |
 | Minimap | 小地图 |
 | MoleculeViewer | 分子查看器 |
 | MotionSensor | 运动传感器 |
-| NewsTable | 新闻表 |
 | Notification | 通知 |
 | Objects of the project | 项目的对象 |
 | Opened by | 打开方式 |
@@ -935,8 +966,75 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | UserTable | 用户表 |
 | VideoPlayer | 视频播放器 |
 | VirtualJoystick | 虚拟摇杆 |
-| VolumeChart | 成交量图 |
 | WaveformView | 波形 |
 | WebRequest | Web 请求 |
 | What it does | 作用 |
 | Working programs | 可运行程序 |
+
+## 附录 F. 属性
+
+每个对象除名称、文本和大小以外的属性。空属性由 Claude Code 决定。
+
+| 对象 | PROPERTIES |
+| --- | --- |
+| 桌面应用的屏幕 | **Title** (标题), **Background color** (背景颜色), **Color theme** (颜色主题), **First screen** (第一个屏幕), **Sign-in required** (需要登录), **Role allowed** (允许的角色), **When it opens** (打开时), **The user can resize it** (用户可以调整大小), **Place at the opening** (打开时的位置), **Maximized at the opening** (打开时最大化), **Close button** (关闭按钮) |
+| 屏幕之间的链接 | **How it opens** (打开方式), **Close the first screen** (关闭第一个屏幕), **The user can go back** (用户可以返回), **Transition** (过渡), **Values to pass, one per line** (要传递的值，每行一个), **Only when** (仅当), **Question before the action** (操作前的提问), **Keyboard shortcut** (键盘快捷键), **Role allowed** (允许的角色) |
+| 所有插件 | **Font size** (字号), **Bold** (粗体), **Alignment** (对齐), **Text color** (文字颜色), **Background color** (背景颜色), **When the window grows** (窗口变大时), **Visible** (可见), **Enabled** (启用), **Tooltip** (工具提示), **Tab order** (Tab 顺序) |
+| Label<br>标签 | **Data shown** (显示的数据), **On several lines** (多行显示) |
+| Button<br>按钮 | **Question before the action** (操作前的提问), **Keyboard shortcut** (键盘快捷键), **Started by Enter** (按回车启动), **Role allowed** (允许的角色) |
+| TextBox<br>文本框 | **Data shown** (显示的数据), **Hint in the empty field** (空字段中的提示), **Required** (必填), **Read only** (只读), **Maximum length** (最大长度), **Format to check** (要检查的格式) |
+| PasswordBox<br>密码框 | **Hint in the empty field** (空字段中的提示), **Required** (必填), **Minimum length** (最小长度) |
+| TextArea<br>多行文本 | **Data shown** (显示的数据), **Hint in the empty field** (空字段中的提示), **Required** (必填), **Read only** (只读), **Maximum length** (最大长度) |
+| CheckBox<br>复选框 | **Data shown** (显示的数据), **Checked at the start** (初始为选中) |
+| RadioButton<br>单选按钮 | **Data shown** (显示的数据), **Checked at the start** (初始为选中), **Group** (组) |
+| ComboBox<br>下拉列表 | **Data shown** (显示的数据), **Table** (表), **Items, one per line** (项目，每行一个), **Required** (必填), **Other values allowed** (允许其他值) |
+| ListBox<br>列表 | **Table** (表), **Items, one per line** (项目，每行一个), **Several choices** (可多选) |
+| DataGrid<br>表格 | **Table** (表), **Columns, one per line** (列，每行一个), **Sort by column** (按列排序), **Filter** (筛选), **Read only** (只读), **Several choices** (可多选), **Rows per page** (每页行数) |
+| TreeView<br>树形视图 | **Table** (表), **Items, one per line** (项目，每行一个), **Several choices** (可多选) |
+| DatePicker<br>日期选择 | **Data shown** (显示的数据), **Required** (必填), **First date** (最早日期), **Last date** (最晚日期) |
+| Slider<br>滑块 | **Data shown** (显示的数据), **Minimum** (最小值), **Maximum** (最大值), **Value at the start** (初始值), **Step size** (步长) |
+| ProgressBar<br>进度条 | **Data shown** (显示的数据), **Minimum** (最小值), **Maximum** (最大值), **Value at the start** (初始值) |
+| Image<br>图像 | **File** (文件), **Size of the image** (图像大小), **Description for screen readers** (供屏幕阅读器使用的说明) |
+| Chart<br>图表 | **Table** (表), **Kind of chart** (图表类型), **Horizontal axis** (横轴), **Vertical axis** (纵轴), **Legend** (图例), **Refresh every, in seconds** (刷新间隔（秒）) |
+| TextViewer<br>文本查看 | **Data shown** (显示的数据), **Copy button** (复制按钮) |
+| Tabs<br>选项卡 | **Items, one per line** (项目，每行一个) |
+| FileViewer<br>文件查看 | **File extensions allowed** (允许的文件扩展名) |
+| Scheduler<br>定时器 | **Repeat every, in seconds** (重复间隔（秒）), **Start with the program** (随程序启动) |
+| WebRequest<br>Web 请求 | **Method** (方法), **Address** (地址), **Headers, one per line** (标头，每行一个), **Time limit in seconds** (时间限制（秒）) |
+| AiModel<br>AI 模型 | **Model** (模型), **Instructions** (说明), **Time limit in seconds** (时间限制（秒）) |
+| AiChat<br>AI 聊天 | **Model** (模型), **Instructions** (说明), **Keep the conversation** (保留对话) |
+| Finance<br>金融 | **Table** (表), **Read only** (只读), **Currency** (货币), **Decimals** (小数位数) |
+| Science<br>科学 | **Table** (表), **Unit** (单位), **Decimals** (小数位数), **Horizontal axis** (横轴), **Vertical axis** (纵轴), **Refresh every, in seconds** (刷新间隔（秒）) |
+| Administration<br>行政 | **Table** (表), **Read only** (只读), **Role allowed** (允许的角色), **Refresh every, in seconds** (刷新间隔（秒）) |
+| Video and audio<br>视频和音频 | **File** (文件), **Start with the program** (随程序启动), **Repeat** (重复), **Volume in percent** (音量百分比) |
+| Games<br>游戏 | **File** (文件), **Frames per second** (每秒帧数) |
+| Menu<br>菜单 | **Items, one per line** (项目，每行一个) |
+| FileDialog<br>文件对话框 | **File extensions allowed** (允许的文件扩展名), **Several files** (多个文件) |
+| Link<br>链接 | **Address** (地址), **Open in a new tab** (在新标签页中打开) |
+| NavBar<br>导航栏 | **Items, one per line** (项目，每行一个) |
+| Form<br>表单 | **Table** (表), **Question before the action** (操作前的提问) |
+| FileUpload<br>文件上传 | **File extensions allowed** (允许的文件扩展名), **Several files** (多个文件), **Maximum size in MB** (最大大小（MB）), **Required** (必填) |
+| Mobile<br>移动 | **Message when the permission is asked** (请求权限时的消息) |
+| Web API 的请求 | **Sign-in required** (需要登录), **Role allowed** (允许的角色), **Request body** (请求正文), **Response** (响应), **Success code** (成功代码), **Requests per minute** (每分钟请求数), **Keep the answer, in seconds** (保留响应（秒）), **Time limit in seconds** (时间限制（秒）) |
+| 函数 | **When it runs** (何时运行), **Repeat every, in seconds** (重复间隔（秒）), **In the background** (在后台), **Parameters, one per line** (参数，每行一个), **Result** (结果), **Message when it fails** (失败时的消息), **Time limit in seconds** (时间限制（秒）), **Role allowed** (允许的角色) |
+| 所有步骤 | **Keep the result as** (将结果保存为), **If it fails** (如果失败), **Number of tries** (尝试次数), **Active** (有效) |
+| Read value<br>读取值 | **Required** (必填) |
+| Set value<br>设置值 | **Value** (值) |
+| Open screen<br>打开屏幕 | **Values to pass, one per line** (要传递的值，每行一个) |
+| Read data<br>读取数据 | **Table** (表), **Condition** (条件), **Sort by** (排序依据), **Maximum number of rows** (最大行数) |
+| Write data<br>写入数据 | **Table** (表), **What to write** (写入内容), **Values to pass, one per line** (要传递的值，每行一个) |
+| Delete data<br>删除数据 | **Table** (表), **Condition** (条件), **Question before the action** (操作前的提问) |
+| Condition<br>条件 | **Condition** (条件) |
+| Loop<br>循环 | **For each** (对于每个), **Number of times** (次数), **Stop when** (停止条件) |
+| Calculate<br>计算 | **Formula** (公式), **Decimals** (小数位数) |
+| Call API<br>调用 API | **Method** (方法), **Address** (地址), **Headers, one per line** (标头，每行一个), **Request body** (请求正文), **Time limit in seconds** (时间限制（秒）) |
+| Ask model<br>询问模型 | **Question** (问题), **Time limit in seconds** (时间限制（秒）) |
+| Run agent<br>运行智能体 | **Question** (问题), **Time limit in seconds** (时间限制（秒）) |
+| Check permission<br>检查权限 | **Role allowed** (允许的角色) |
+| Send email<br>发送邮件 | **To** (收件人), **Subject** (主题), **Question before the action** (操作前的提问) |
+| Schedule task<br>安排任务 | **Repeat every, in seconds** (重复间隔（秒）) |
+| Compose email | **To** (收件人), **Subject** (主题) |
+| Show message<br>显示消息 | **Message** (消息), **Kind of message** (消息类型) |
+| 步骤之间的链接 | **Followed when** (何时沿此链接), **Condition** (条件), **Priority** (优先级), **Wait in milliseconds** (等待（毫秒）), **Values to pass, one per line** (要传递的值，每行一个), **Active** (有效) |
+| 文件 | **Back up** (备份), **Copies to keep** (保留的副本数), **Separator** (分隔符), **Read only** (只读), **Create the tables** (创建表), **First rows to add** (要添加的首批行) |
+| 数据库服务器 | **Port** (端口), **Schema** (架构), **User name** (用户名), **Environment variable of the password** (密码的环境变量), **Encrypted connection** (加密连接), **Maximum number of connections** (最大连接数), **Time limit in seconds** (时间限制（秒）), **Read only** (只读), **Create the tables** (创建表), **First rows to add** (要添加的首批行) |

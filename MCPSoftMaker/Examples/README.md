@@ -65,7 +65,6 @@ the program.
 
 | Example | Language and framework | Description |
 | --- | --- | --- |
-| [MarketDashboard](MarketDashboard) | C#, Financial application | The whole LM Market Pulse application under your own name: prices, forecasts, news and economy. |
 | [BudgetPlanner](BudgetPlanner) | C#, Avalonia | The budget of a family: accounts, categories, planned and real expenses. |
 | [BankApi](BankApi) | Java, Spring Boot REST | The API of a training bank: accounts, transfers and history, with exact rules. |
 | [PortfolioTracker](PortfolioTracker) | TypeScript or JavaScript, React | Shares and funds: value, gains, share of each one and history. |

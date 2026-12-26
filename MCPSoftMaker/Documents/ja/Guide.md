@@ -56,12 +56,13 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | 領域 | 用途 |
 | --- | --- |
 | 左側のリスト | グループで絞り込んだプロジェクト |
-| 黒いバー | タブ、続いて OPEN EDITOR、FOLDER、SYNCHRONIZE |
-| ヘッダー | 番号、グループ、名前、フレームワーク、フォルダー、PLUG LIST（画面のプラグ）、LOCK |
+| 黒いバー | タブ |
+| ヘッダー | 番号、グループ、名前、フレームワーク、フォルダー、続いて OPEN EDITOR、FOLDER、SYNCHRONIZE、LOCK |
+| SIMPLY、EXPERT | 表示：小さなプログラムに必要なものだけ、またはすべて。右上にあります |
 | 言語リスト | インターフェースの言語（右上） |
 | PROJECT | プロジェクト全体のツリー。クリックすると、該当するタブでオブジェクトが開きます |
 | PALETTE | 描画領域にドラッグできるもの。上部のリストで分野を選びます |
-| PROPERTIES | 選択したオブジェクトの設定。フィールドを離れるか Enter キーを押すと値が保存されます |
+| PROPERTIES | 選択したオブジェクトの設定。フィールドを離れるか Enter キーを押すと値が保存されます。上のリストで画面のプラグを選び、ACTIONS でよくある作業を行います |
 | 下部のバー | 最後の操作の結果、または拒否された理由 |
 
 ツリーの一番上にあるプロジェクト名を選ぶと、グループと説明の変更、グリッドの表示、削除前の確認、生成後の同期を設定できます。
@@ -92,7 +93,7 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | GitHub repository<br>GitHub リポジトリ | 任意。存在している必要があります。すでにプログラムがある場合、そのファイルは残ります |
 | Screen system<br>画面の方式 | デスクトップアプリでは独立したウィンドウ、MDI、ワークスペース。スマートフォンでは重なる画面、または下部のタブ |
 | Main data storage<br>主なデータ保存先 | SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV、XML |
-| Optional components<br>オプションのコンポーネント | Claude Code がプログラムを書くときに追加するライブラリ。「Free only」は有料のものを隠します |
+| Optional components<br>オプションのコンポーネント | Claude Code がプログラムを書くときに追加するライブラリ。「Free only」は有料のものを隠します。コンポーネントにポインターを置くと、その用途が読めます |
 | Security<br>セキュリティ | 自前のセキュリティライブラリ。C# では文字列の難読化と改ざん防止も |
 | Editor<br>エディター | コンピューターで見つかった Visual Studio Code、Cursor、Visual Studio、Rider。最初の 2 つには言語の拡張機能がインストールされます |
 
@@ -115,9 +116,8 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | プロジェクト | 内容 |
 | --- | --- |
 | `<Name>.Models` | 訓練済みモデルと Ollama クライアント。パッケージは不要 |
-| `<Name>.Finance` | 価格、指標、予測、ニュース、経済データ系列、配当、株式分割 |
 | `<Name>.Agents`, `<Name>.AgentApp` | AI エージェントと、それをターミナルで実行するプログラム |
-| `<Name>.Api` | 他の 3 つのための REST サーバー |
+| `<Name>.Api` | 他の 2 つのための REST サーバー |
 | `<Name>.Security` | 自前のセキュリティライブラリ：各種暗号、TCP、そして後量子の ML-KEM を、パッケージなしで |
 
 C# プログラムはそれらを直接使います。Python、TypeScript、Java、Rust のプログラムは REST サーバー経由で使います。セキュリティライブラリは Rust 用にも、プロジェクト内の `security` モジュールとして書かれています。
@@ -152,6 +152,18 @@ C# プログラムはそれらを直接使います。Python、TypeScript、Java
 
 各分野のプラグの名前は付録 B にあります。
 
+### プロパティと操作
+
+プロパティは Claude Code がコードを書く前の準備で、Claude Code はそれを守ります。プロパティの上の **ACTIONS** ボタンは、よくある作業を Claude Code なしですぐに行います。例：
+
+| オブジェクト | PROPERTIES | ACTIONS |
+| --- | --- | --- |
+| 画面 | **Title** (タイトル), **Color theme** (配色テーマ), **First screen** (最初の画面), **Sign-in required** (サインインが必要) | **DUPLICATE** (複製), **ADD A SCREEN OPENED BY THIS ONE** (この画面が開く画面を追加), **WRITE THIS SCREEN WITH CLAUDE** (この画面を CLAUDE に書かせる) |
+| プラグ | **Data shown** (表示するデータ), **Required** (必須), **Format to check** (確認する形式), **Text color** (文字の色), **Keyboard shortcut** (ショートカットキー) | **DUPLICATE** (複製), **CENTER** (中央に置く), **FULL WIDTH** (幅いっぱい), **ADD ITS FUNCTION** (関数を追加) |
+| リンク | **How it opens** (開き方), **Transition** (切り替え効果), **Only when** (次の場合のみ) | **REVERSE** (逆にする), **ADD THE LINK BACK** (戻りのリンクを追加), **ADD THE BUTTON THAT OPENS IT** (これを開くボタンを追加) |
+| 関数とステップ | **When it runs** (実行のタイミング), **Keep the result as** (結果の保存名), **If it fails** (失敗した場合), **Number of tries** (試行回数) | **DUPLICATE** (複製), **ADD THE NEXT STEP** (次のステップを追加), **INSERT A STEP** (ステップを挿入), **ARRANGE THE STEPS** (ステップを整理) |
+| データ | **First rows to add** (最初に追加する行), **Back up** (バックアップ), **Encrypted connection** (暗号化接続) | **DUPLICATE** (複製) |
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -183,6 +195,23 @@ C# プログラムはそれらを直接使います。Python、TypeScript、Java
 | PostgreSQL, SQL Server, MySQL | サーバー | なし：接続は Claude Code が書きます |
 
 テーブルは 1 行で書きます：`Name: Field type, Field type`。型は integer、real、text、boolean、date です。
+
+テーブルのテキストでは、フィールドの型の後に次の語を書けます：`key`（キー）、`required`（必須）、`unique`（一意）、値を付けた `default`、別のテーブルとそのフィールドを付けた `references`：
+
+```
+Orders: Id integer, CustomerId integer required references Customers.Id, State text default 'new'
+```
+
+テーブルのエディターはページの中央にあります：
+
+| ボタン | 動作 |
+| --- | --- |
+| STRUCTURE | テーブルとそのフィールド。 |
+| CONTENT | ファイルの行：読む、追加、変更、削除。 |
+| SQL | テーブルを作るコマンドと、自分のコマンド。 |
+| READ THE FILE | ファイルのテーブルを設計に取り込みます。 |
+| UPDATE THE FILE | データベースを設計に合わせます。行は残り、先にコピーが作られます。 |
+| WIDE VIEW | エディターの横のパネルを隠す、または表示します。 |
 
 ## 8. MODELS
 
@@ -350,7 +379,7 @@ REMOVE は、依頼とファイナライズしたプログラムとともに、�
 
 *EXAMPLES.*
 
-53 個のサンプルは、すべてのフレームワークと次の分野をカバーします：入門、人工知能、ビジネス、金融、ゲーム、メディア、モバイルアプリ、科学と教育、セキュリティ、Web API、Web サイト。18 個はテスト付きの完成したプログラムで、35 個はデザインです。完全な一覧は `MCPSoftMaker/Examples/README.md` にあります。
+65 個のサンプルは、すべてのフレームワークと次の分野をカバーします：入門、人工知能、ビジネス、金融、ゲーム、メディア、モバイルアプリ、科学と教育、セキュリティ、Web API、Web サイト。18 個はテスト付きの完成したプログラムで、47 個はデザインです。完全な一覧は `MCPSoftMaker/Examples/README.md` にあります。
 
 サンプルは、エクスポートしたプロジェクトと同じ内容のフォルダーです。自分のサンプルを追加するには：
 
@@ -382,8 +411,6 @@ C# Web プログラムは、通常のポートが使用中の場合、空いて�
 | `GET /api/models` | モデルの一覧 |
 | `POST /api/models/{name}/classify`、`/generate`、`/chat` | モデルの回答 |
 | `POST /api/agents/{name}/run` | エージェントの結果 |
-| `GET /api/market/{symbol}/history`, `/forecast`, `/news`, `/actions` | 価格、予測、ニュース、配当、株式分割 |
-| `GET /api/macro/{code}` | 経済データ系列 |
 
 `http://127.0.0.1:5080` で待ち受け、このコンピューターからのみ使えます。変数 `API_KEY` を設定すると、各リクエストはヘッダー `X-Api-Key` でそれを送る必要があります。公開する前に、本格的なサインインと HTTPS を追加してください。
 
@@ -412,11 +439,11 @@ C# Web プログラムは、通常のポートが使用中の場合、空いて�
 | `link_screens` | 2 つの画面をリンクします。2 つ目を開くコントロールを指定することもできます。 |
 | `add_data_source` | データベースまたはファイルをデザインに追加します。ファイル自体は作成しません。 |
 | `add_function` | 順番に実行されるステップからなる関数を追加します。 |
+| `set_properties` | 画面、プラグ、リンク、関数、ステップ、データソースのプロパティを設定します。値がなければ、そのオブジェクトが持てるプロパティを一覧にします。 |
 | `create_text_generator` | このコンピューターでユーザー自身の文章を使って小さな言語モデルを訓練し、移植可能な C# コードとしてプロジェクトに追加します。指定した分数がかかります。文体をまねるもので、事実を知らず、質問にも答えません。 |
 | `create_text_classifier` | CSV ファイルからテキストをカテゴリーに分けるモデルを訓練し、移植可能な C# コードとしてプロジェクトに追加します。 |
 | `add_ollama_model` | Ollama で動作する既存の大きなモデル（LLM またはマルチモーダル）の C# クライアントを追加します。モデルはダウンロードしません。 |
 | `create_api_server` | AI モデルごとに 1 つのルートを持つ C# の REST API サーバーをプロジェクトに追加するか、これらのルートを更新します。 |
-| `add_financial_frame` | LM Market Pulse の金融機能を C# ライブラリとして追加し（価格、12 種類の予測モデル、テクニカル指標、ニュースのセンチメント、経済データ系列、配当）、それらを使う画面も追加します。完成した既製プログラムが必要な場合は、代わりにフレームワーク marketpulse を指定して create_project を使ってください。 |
 | `add_ready_screens` | 関数付きの既製の画面を描きます。後から変更できます：科学、管理業務、金融、動画と音声の編集、ビデオゲーム。 |
 | `create_agent` | ユーザーのプログラムに AI エージェントを C# コードとして追加します。単純なもの、または他のエージェントに作業を任せる再帰的なものです。同じ名前を指定すると、そのパラメーターを変更します。 |
 | `add_skill` | プロジェクトの .claude/skills に Claude Code のスキルを追加します。既存のものを置き換えることはありません。 |
@@ -442,6 +469,7 @@ SYNCHRONIZE は変更を記録し、GitHub の変更を取得してから、自�
 | データベース | データフォルダーの `softmaker.db`、または `MCPSOFTMAKER_DB` で指定したファイル |
 | ファイナライズした C# と Rust のプログラム | データベースの隣の `apps` |
 | インターフェースの言語 | `language.txt`（データベースと同じ場所） |
+| インターフェースの表示 | `view.txt`（データベースと同じ場所） |
 | インストールされたプログラムとサンプル | Windows では `%LOCALAPPDATA%\Programs\MCPSoftMaker`、Linux では `~/.local/opt/mcpsoftmaker`、macOS では `~/Applications/MCPSoftMaker.app` |
 | Claude Code が読むデザイン | 各プロジェクト内の `.softmaker/DESIGN.md` |
 | エージェントのパラメーター | プロジェクト内の `.softmaker/agents` |
@@ -459,7 +487,7 @@ SYNCHRONIZE は変更を記録し、GitHub の変更を取得してから、自�
 - データベースの中は何も暗号化されません。設計や依頼にパスワードを決して書かないでください。完成したプログラムのデータを守るには、プロジェクトにセキュリティライブラリを付け、データは自分で暗号化してください。
 - プログラムはシェルを使わずに起動されるため、名前がコマンドとして読まれることはありません。
 - 以前のバージョンのデータベースは、最初の起動時に更新されます。
-- MCPSoftMaker が自動的に何かを送信することはありません。Claude Code、GitHub、パッケージマネージャー、金融サービスは、依頼したときにインターネットを使います。
+- MCPSoftMaker が自動的に何かを送信することはありません。Claude Code、GitHub、パッケージマネージャーは、依頼したときにインターネットを使います。
 
 ### セキュリティ、暗号化、通信
 
@@ -503,20 +531,19 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - プラグと既製の画面はデザインであり、コードは Claude Code が書きます。
 - MCPSoftMaker は GitHub Actions により Windows、Linux（Ubuntu）、macOS でビルド、インストール、テストされています。macOS では、各言語でレイアウトが同じかを確認するテスト（システムの文字計測に依存します）以外は、すべてのテストが実行されます。Linux と macOS では、ウィンドウを実際に手で操作した人はまだいません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
 - Linux と macOS では、**STOP** はウィンドウを持つファイナライズ済みプログラムを、保存の確認なしにすぐ終了します。
-- 完成済みの 18 個のサンプルはビルドし、テストに合格しています。35 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
+- 完成済みの 18 個のサンプルはビルドし、テストに合格しています。47 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
 - RUN と FINALIZE は C#、Python、Rust のプロジェクトでテスト済みです。Node.js と Java のコマンドは各 README のものと同じですが、RUN からは試していません。
 - Kivy のウィンドウと Android Java プロジェクトは実行していません。スマートフォンにインストールしたアプリはありません。コンピューター用の .NET MAUI は Windows で起動しましたが、Mac では試していません。
 - Dockerfile と GitHub Actions のワークフローは実行していません。
 - エージェントは模擬の Claude サーバーと Ollama サーバーでテストしました。
 - 英語のインターフェースと英語のドキュメントが正式版です。翻訳は Claude が作成したもので、母語話者による確認は受けていません。
-- 予測は金融上の助言ではありません。公開する前に、生成されたコードを必ず確認してテストしてください。
+- 公開する前に、生成されたコードを必ず確認してテストしてください。
 
 ## 付録 A. フレームワークとそのコマンド
 
 | Id | フレームワーク | 言語 | 種類 | ライセンス | コマンド |
 | --- | --- | --- | --- | --- | --- |
 | `avalonia` | Avalonia | C# | GUI application | MIT | `dotnet run --project src/App` |
-| `marketpulse` | Financial application: prices, forecasts, news (Avalonia) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `wpf` | WPF (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `winforms` | Windows Forms (Windows only) | C# | GUI application | MIT | `dotnet run --project src/App` |
 | `maui-desktop` | .NET MAUI: Windows and Mac | C# | GUI application | MIT | `dotnet run --project src/App` |
@@ -565,7 +592,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
 | Service | **Scheduler**, **WebRequest** |
 | AI | **AiModel**, **AiChat** |
-| Finance | **InstrumentPicker**, **MarketChart**, **VolumeChart**, **IndicatorChart**, **ForecastPanel**, **NewsTable**, **MacroTable**, **CorporateActions**, **PortfolioTable** (保有銘柄とその取得額、評価額、損益), **BudgetTable** (月ごとの予算と差額), **LedgerTable** (会計仕訳：借方は常に貸方と等しい), **LoanCalculator** (ローンの返済額と返済計画), **CurrencyConverter** (指定した日付のレートで換算した金額) |
+| Finance | **PortfolioTable** (保有銘柄とその取得額、評価額、損益), **BudgetTable** (月ごとの予算と差額), **LedgerTable** (会計仕訳：借方は常に貸方と等しい), **LoanCalculator** (ローンの返済額と返済計画), **CurrencyConverter** (指定した日付のレートで換算した金額) |
 | Science | **FunctionPlot** (1 つ以上の関数の曲線。拡大縮小と、ポインター位置の値の表示), **ScatterPlot** (誤差範囲と近似曲線を伴う測定点), **Histogram** (データ系列の分布。階級数を指定), **Heatmap** (色で表した値の表。目盛り付き), **SurfacePlot** (ポインターで回転する 3 次元の曲面), **SpectrumPlot** (信号の各周波数の振幅), **FormulaEditor** (ユーザーが書き、入力中に確認される数式。解析されるだけで、コードとして実行されることはありません), **MatrixGrid** (ユーザーが入力する行列), **UnitConverter** (単位付きの値を正確に換算), **StatisticsPanel** (データ系列の要約：個数、平均、中央値、偏差、四分位数), **SimulationView** (時間とともに変化するモデルの描画：開始、一時停止、ステップ、速度), **SensorInput** (機器から読み取った測定値。時刻と単位付き), **MoleculeViewer** (MOL または PDB ファイルから読み取った 3 次元の分子) |
 | Administration | **LoginForm** (名前とパスワード。エラーとサインインの進行状況を表示), **UserTable** (プログラムのユーザー：検索、追加、無効化), **RoleMatrix** (役割ごとの権限), **AuditLog** (誰が、何を、いつ行ったか。読み取り専用で、変更はできません), **CalendarView** (予定の入ったカレンダー：日、週、月), **ApprovalList** (承認または却下する申請。コメント付き), **DocumentList** (ドキュメントとそのバージョン、検索), **InvoiceEditor** (請求書または見積書：明細、税、合計), **EmployeeTable** (従業員とその記録), **StockTable** (在庫。最小値を下回ると警告), **SignatureBox** (ポインターまたは指で描く署名), **KpiTile** (重要な数値 1 つとその変化), **PrintPreview** (印刷または PDF 保存時のページ表示), **SettingsForm** (プログラムの設定。保存前に確認) |
 | Video and audio | **VideoPlayer** (再生、一時停止、コマ送り、時間表示のある動画), **Timeline** (動画と音声のトラック：クリップの移動、カット、トリミング。再生ヘッド付き), **MediaBin** (サムネイルと長さが表示される、タイムラインにドラッグできるインポート済みファイル), **WaveformView** (音の波形。一部を選択するためのもの), **AudioMixer** (トラックごとの音量、バランス、ミュート、ソロ), **Equalizer** (各周波数帯のレベル), **LevelMeter** (音のレベル。大きすぎるときは表示で知らせます), **EffectsPanel** (選択したクリップのエフェクトとその設定), **TransitionsPanel** (2 つのクリップ間のトランジション), **ColorPanel** (画像の色。変更前と変更後の表示付き), **SubtitleEditor** (SRT または VTT で読み込み、保存する字幕), **RecorderPanel** (ユーザーが選び、見えている音源や映像を録画、録音します), **ExportPanel** (結果を書き出します。進行状況を表示し、停止できます) |
@@ -601,9 +628,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | General | Call API | Web サービスを呼び出します |
 | General | Ask model | プロジェクトの AI モデルにテキストを送ります |
 | General | Run agent | プロジェクトの AI エージェントにタスクを与えます |
-| Finance | Market data | 価格、経済データ系列、配当、株式分割を読み取ります |
-| Finance | Forecast | 次の価格を推定します |
-| Finance | News sentiment | 金融ニュースとそのセンチメントを読み取ります |
 | Science | Statistics | 平均、偏差、相関、検定 |
 | Science | Solve equation | 方程式または連立方程式を解く値を求めます |
 | Science | Fit curve | 測定点に最も近い曲線を求めます |
@@ -747,6 +771,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | 日本語 |
 | --- | --- |
+| ACTIONS | 操作 |
 | ADD OR CHANGE | 追加・変更 |
 | ADD READY-MADE SCREENS | 既製の画面を追加 |
 | ADD TO PROJECT | プロジェクトに追加 |
@@ -763,28 +788,32 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CHECK | 確認 |
 | CLAUDE CODE | CLAUDE CODE |
 | CLAUDE TOOLS | CLAUDE ツール |
+| CONTENT | 内容 |
 | CREATE PROJECT | プロジェクトを作成 |
 | CREATE REST API SERVER | REST API サーバーを作成 |
 | CREATE THE FILE | ファイルを作成 |
 | DATA | データ |
 | DECLINE AND QUIT | 拒否して終了 |
+| DELETE THE TABLE | テーブルを削除 |
 | DELETE | 削除 |
 | DESIGN | 設計 |
 | DUPLICATE | 複製 |
 | EXAMPLES | 例 |
-| EXPORT | 書き出し |
+| EXECUTE | 実行 |
+| EXPERT | 上級 |
 | EXPORT DESIGN ONLY | 設計のみ書き出し |
+| EXPORT | 書き出し |
 | FILE | ファイル |
 | FINALIZE | 仕上げ |
-| FOLDER | フォルダー |
 | FOLDER MISSING | フォルダーなし |
+| FOLDER | フォルダー |
 | FUNCTIONS | 関数 |
 | GENERATE | 生成 |
 | I ACCEPT | 同意する |
-| IMPORT | 取り込む |
 | IMPORT A PROGRAM | プログラムを取り込む |
 | IMPORT A PROJECT | プロジェクトを取り込む |
 | IMPORT THIS EXAMPLE | この例を取り込む |
+| IMPORT | 取り込む |
 | IN PROGRESS | 作業中 |
 | INSTALL | インストール |
 | LAUNCH | 起動 |
@@ -794,32 +823,41 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LOCK | ロック |
 | LOCKED | ロック中 |
 | MODELS | モデル |
+| NEW FIELD | 新しいフィールド |
 | NEW FUNCTION | 新しい関数 |
 | NEW PROJECT | 新しいプロジェクト |
+| NEW TABLE | 新しいテーブル |
 | NEW VERSION | 新しい版 |
 | NEXT | 次へ |
 | NO | いいえ |
-| OPEN | 開く |
 | OPEN EDITOR | エディターを開く |
 | OPEN IN BROWSER | ブラウザーで開く |
 | OPEN WORKSPACE | ワークスペースを開く |
+| OPEN | 開く |
 | PALETTE | パレット |
-| PLUG LIST | プラグ一覧 |
 | PROJECT | プロジェクト |
 | PROJECTS | プロジェクト |
 | PROPERTIES | プロパティ |
+| READ THE FILE | ファイルを読む |
+| REFRESH | 再読み込み |
 | REMOVE | 取り除く |
 | RENAME | 名前の変更 |
 | RUN | 実行 |
 | RUNNING | 実行中 |
 | SAVE | 保存 |
+| SIMPLY | シンプル |
+| SQL OF THE DESIGN | 設計の SQL |
+| SQL | SQL |
 | START TRAINING | 学習を開始 |
 | STOP | 停止 |
+| STRUCTURE | 構造 |
 | SYNCHRONIZE | 同期 |
 | TEST | テスト |
 | TRY | 試す |
 | UNLOCK | 解除 |
+| UPDATE THE FILE | ファイルを更新 |
 | WHOLE DESIGN | 設計全体 |
+| WIDE VIEW | 広い表示 |
 | WORKING PROGRAM | 動作するプログラム |
 | WRITE WITH CLAUDE | CLAUDE で書く |
 | YES | はい |
@@ -841,7 +879,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | ColorPanel | カラーパネル |
 | ComboBox | ドロップダウン |
 | Condition | 条件 |
-| CorporateActions | 配当と分割 |
 | CurrencyConverter | 通貨換算 |
 | DataGrid | 表 |
 | DatePicker | 日付選択 |
@@ -857,7 +894,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FileViewer | ファイル表示 |
 | Finalize | 仕上げ |
 | FloatingButton | フローティングボタン |
-| ForecastPanel | 予測パネル |
 | FormulaEditor | 数式エディター |
 | FunctionPlot | 関数グラフ |
 | GameCanvas | ゲーム画面 |
@@ -868,9 +904,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Histogram | ヒストグラム |
 | Hud | ゲーム情報 |
 | Image | 画像 |
-| IndicatorChart | 指標チャート |
 | Instruction | 命令 |
-| InstrumentPicker | 銘柄選択 |
 | Inventory | 持ち物 |
 | InvoiceEditor | 請求書エディター |
 | KpiTile | 指標タイル |
@@ -883,16 +917,13 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LoginForm | サインインフォーム |
 | Loop | 繰り返し |
 | MCP server | MCP サーバー |
-| MacroTable | 経済指標表 |
 | MapView | 地図 |
-| MarketChart | 価格チャート |
 | MatrixGrid | 行列 |
 | MediaBin | 取り込んだ素材 |
 | Menu | メニュー |
 | Minimap | ミニマップ |
 | MoleculeViewer | 分子表示 |
 | MotionSensor | モーションセンサー |
-| NewsTable | ニュース表 |
 | Notification | 通知 |
 | Objects of the project | プロジェクトのオブジェクト |
 | Opened by | 開く操作 |
@@ -935,8 +966,75 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | UserTable | ユーザー表 |
 | VideoPlayer | 動画プレーヤー |
 | VirtualJoystick | 仮想スティック |
-| VolumeChart | 出来高チャート |
 | WaveformView | 波形 |
 | WebRequest | Web リクエスト |
 | What it does | 動作の説明 |
 | Working programs | 動作するプログラム |
+
+## 付録 F. プロパティ
+
+名前、テキスト、大きさ以外の、各オブジェクトのプロパティ。空のプロパティは Claude Code が決めます。
+
+| オブジェクト | PROPERTIES |
+| --- | --- |
+| デスクトップアプリの画面 | **Title** (タイトル), **Background color** (背景の色), **Color theme** (配色テーマ), **First screen** (最初の画面), **Sign-in required** (サインインが必要), **Role allowed** (許可する役割), **When it opens** (開くとき), **The user can resize it** (ユーザーが大きさを変更できる), **Place at the opening** (開くときの位置), **Maximized at the opening** (開くとき最大化), **Close button** (閉じるボタン) |
+| 画面間のリンク | **How it opens** (開き方), **Close the first screen** (最初の画面を閉じる), **The user can go back** (ユーザーが戻れる), **Transition** (切り替え効果), **Values to pass, one per line** (渡す値、1 行に 1 つ), **Only when** (次の場合のみ), **Question before the action** (操作の前の質問), **Keyboard shortcut** (ショートカットキー), **Role allowed** (許可する役割) |
+| すべてのプラグ | **Font size** (文字の大きさ), **Bold** (太字), **Alignment** (配置), **Text color** (文字の色), **Background color** (背景の色), **When the window grows** (ウィンドウが大きくなるとき), **Visible** (表示), **Enabled** (有効), **Tooltip** (ツールチップ), **Tab order** (タブの順番) |
+| Label<br>ラベル | **Data shown** (表示するデータ), **On several lines** (複数行に表示) |
+| Button<br>ボタン | **Question before the action** (操作の前の質問), **Keyboard shortcut** (ショートカットキー), **Started by Enter** (Enter で実行), **Role allowed** (許可する役割) |
+| TextBox<br>テキスト入力 | **Data shown** (表示するデータ), **Hint in the empty field** (空欄のヒント), **Required** (必須), **Read only** (読み取り専用), **Maximum length** (最大の長さ), **Format to check** (確認する形式) |
+| PasswordBox<br>パスワード入力 | **Hint in the empty field** (空欄のヒント), **Required** (必須), **Minimum length** (最小の長さ) |
+| TextArea<br>複数行テキスト | **Data shown** (表示するデータ), **Hint in the empty field** (空欄のヒント), **Required** (必須), **Read only** (読み取り専用), **Maximum length** (最大の長さ) |
+| CheckBox<br>チェックボックス | **Data shown** (表示するデータ), **Checked at the start** (最初から選択) |
+| RadioButton<br>ラジオボタン | **Data shown** (表示するデータ), **Checked at the start** (最初から選択), **Group** (グループ) |
+| ComboBox<br>ドロップダウン | **Data shown** (表示するデータ), **Table** (テーブル), **Items, one per line** (項目、1 行に 1 つ), **Required** (必須), **Other values allowed** (他の値も可能) |
+| ListBox<br>リスト | **Table** (テーブル), **Items, one per line** (項目、1 行に 1 つ), **Several choices** (複数選択) |
+| DataGrid<br>表 | **Table** (テーブル), **Columns, one per line** (列、1 行に 1 つ), **Sort by column** (列で並べ替え), **Filter** (フィルター), **Read only** (読み取り専用), **Several choices** (複数選択), **Rows per page** (1 ページの行数) |
+| TreeView<br>ツリー | **Table** (テーブル), **Items, one per line** (項目、1 行に 1 つ), **Several choices** (複数選択) |
+| DatePicker<br>日付選択 | **Data shown** (表示するデータ), **Required** (必須), **First date** (最初の日付), **Last date** (最後の日付) |
+| Slider<br>スライダー | **Data shown** (表示するデータ), **Minimum** (最小), **Maximum** (最大), **Value at the start** (最初の値), **Step size** (刻み幅) |
+| ProgressBar<br>進行状況バー | **Data shown** (表示するデータ), **Minimum** (最小), **Maximum** (最大), **Value at the start** (最初の値) |
+| Image<br>画像 | **File** (ファイル), **Size of the image** (画像の大きさ), **Description for screen readers** (読み上げソフト用の説明) |
+| Chart<br>グラフ | **Table** (テーブル), **Kind of chart** (グラフの種類), **Horizontal axis** (横軸), **Vertical axis** (縦軸), **Legend** (凡例), **Refresh every, in seconds** (更新の間隔（秒）) |
+| TextViewer<br>テキスト表示 | **Data shown** (表示するデータ), **Copy button** (コピーボタン) |
+| Tabs<br>タブ | **Items, one per line** (項目、1 行に 1 つ) |
+| FileViewer<br>ファイル表示 | **File extensions allowed** (許可するファイル拡張子) |
+| Scheduler<br>スケジューラー | **Repeat every, in seconds** (繰り返しの間隔（秒）), **Start with the program** (プログラムと同時に開始) |
+| WebRequest<br>Web リクエスト | **Method** (メソッド), **Address** (アドレス), **Headers, one per line** (ヘッダー、1 行に 1 つ), **Time limit in seconds** (制限時間（秒）) |
+| AiModel<br>AI モデル | **Model** (モデル), **Instructions** (指示), **Time limit in seconds** (制限時間（秒）) |
+| AiChat<br>AI チャット | **Model** (モデル), **Instructions** (指示), **Keep the conversation** (会話を保持) |
+| Finance<br>金融 | **Table** (テーブル), **Read only** (読み取り専用), **Currency** (通貨), **Decimals** (小数の桁数) |
+| Science<br>科学 | **Table** (テーブル), **Unit** (単位), **Decimals** (小数の桁数), **Horizontal axis** (横軸), **Vertical axis** (縦軸), **Refresh every, in seconds** (更新の間隔（秒）) |
+| Administration<br>管理業務 | **Table** (テーブル), **Read only** (読み取り専用), **Role allowed** (許可する役割), **Refresh every, in seconds** (更新の間隔（秒）) |
+| Video and audio<br>動画と音声 | **File** (ファイル), **Start with the program** (プログラムと同時に開始), **Repeat** (繰り返す), **Volume in percent** (音量（パーセント）) |
+| Games<br>ゲーム | **File** (ファイル), **Frames per second** (1 秒あたりのフレーム数) |
+| Menu<br>メニュー | **Items, one per line** (項目、1 行に 1 つ) |
+| FileDialog<br>ファイル選択 | **File extensions allowed** (許可するファイル拡張子), **Several files** (複数のファイル) |
+| Link<br>リンク | **Address** (アドレス), **Open in a new tab** (新しいタブで開く) |
+| NavBar<br>ナビゲーションバー | **Items, one per line** (項目、1 行に 1 つ) |
+| Form<br>フォーム | **Table** (テーブル), **Question before the action** (操作の前の質問) |
+| FileUpload<br>ファイル送信 | **File extensions allowed** (許可するファイル拡張子), **Several files** (複数のファイル), **Maximum size in MB** (最大サイズ（MB）), **Required** (必須) |
+| Mobile<br>モバイル | **Message when the permission is asked** (許可を求めるときのメッセージ) |
+| Web API のリクエスト | **Sign-in required** (サインインが必要), **Role allowed** (許可する役割), **Request body** (リクエストの本文), **Response** (応答), **Success code** (成功コード), **Requests per minute** (1 分あたりのリクエスト数), **Keep the answer, in seconds** (応答を保持（秒）), **Time limit in seconds** (制限時間（秒）) |
+| 関数 | **When it runs** (実行のタイミング), **Repeat every, in seconds** (繰り返しの間隔（秒）), **In the background** (バックグラウンドで), **Parameters, one per line** (パラメーター、1 行に 1 つ), **Result** (結果), **Message when it fails** (失敗時のメッセージ), **Time limit in seconds** (制限時間（秒）), **Role allowed** (許可する役割) |
+| すべてのステップ | **Keep the result as** (結果の保存名), **If it fails** (失敗した場合), **Number of tries** (試行回数), **Active** (有効にする) |
+| Read value<br>値を読む | **Required** (必須) |
+| Set value<br>値を設定 | **Value** (値) |
+| Open screen<br>画面を開く | **Values to pass, one per line** (渡す値、1 行に 1 つ) |
+| Read data<br>データを読む | **Table** (テーブル), **Condition** (条件), **Sort by** (並べ替えの基準), **Maximum number of rows** (最大行数) |
+| Write data<br>データを書く | **Table** (テーブル), **What to write** (書き込む内容), **Values to pass, one per line** (渡す値、1 行に 1 つ) |
+| Delete data<br>データを削除 | **Table** (テーブル), **Condition** (条件), **Question before the action** (操作の前の質問) |
+| Condition<br>条件 | **Condition** (条件) |
+| Loop<br>繰り返し | **For each** (それぞれについて), **Number of times** (回数), **Stop when** (停止の条件) |
+| Calculate<br>計算 | **Formula** (数式), **Decimals** (小数の桁数) |
+| Call API<br>API を呼ぶ | **Method** (メソッド), **Address** (アドレス), **Headers, one per line** (ヘッダー、1 行に 1 つ), **Request body** (リクエストの本文), **Time limit in seconds** (制限時間（秒）) |
+| Ask model<br>モデルに質問 | **Question** (質問), **Time limit in seconds** (制限時間（秒）) |
+| Run agent<br>エージェントを実行 | **Question** (質問), **Time limit in seconds** (制限時間（秒）) |
+| Check permission<br>権限を確認 | **Role allowed** (許可する役割) |
+| Send email<br>メールを送る | **To** (宛先), **Subject** (件名), **Question before the action** (操作の前の質問) |
+| Schedule task<br>タスクを予約 | **Repeat every, in seconds** (繰り返しの間隔（秒）) |
+| Compose email | **To** (宛先), **Subject** (件名) |
+| Show message<br>メッセージを表示 | **Message** (メッセージ), **Kind of message** (メッセージの種類) |
+| ステップ間のリンク | **Followed when** (進む条件), **Condition** (条件), **Priority** (優先度), **Wait in milliseconds** (待ち時間（ミリ秒）), **Values to pass, one per line** (渡す値、1 行に 1 つ), **Active** (有効にする) |
+| ファイル | **Back up** (バックアップ), **Copies to keep** (残すコピーの数), **Separator** (区切り文字), **Read only** (読み取り専用), **Create the tables** (テーブルの作成), **First rows to add** (最初に追加する行) |
+| データベースサーバー | **Port** (ポート), **Schema** (スキーマ), **User name** (ユーザー名), **Environment variable of the password** (パスワードの環境変数), **Encrypted connection** (暗号化接続), **Maximum number of connections** (最大接続数), **Time limit in seconds** (制限時間（秒）), **Read only** (読み取り専用), **Create the tables** (テーブルの作成), **First rows to add** (最初に追加する行) |

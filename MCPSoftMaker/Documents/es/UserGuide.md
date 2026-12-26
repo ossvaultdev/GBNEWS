@@ -116,10 +116,10 @@ Sus proyectos se conservan. La base de datos de una versión anterior se actuali
 5. La primera compilación tarda un poco más. Cuando el servidor está listo, aparece **OPEN IN BROWSER**: haga clic en él.
 6. Haga clic en **STOP** cuando haya terminado.
 
-Hay 53 ejemplos:
+Hay 65 ejemplos:
 
 - **WORKING PROGRAM** (18): el código y sus pruebas están incluidos. No necesitan cuenta de Claude.
-- **DESIGN** (33): las pantallas, los enlaces, las funciones y los datos están dibujados, y el proyecto empieza con una primera pantalla vacía. Cambie el diseño como quiera y deje que Claude Code escriba el programa (capítulo 6).
+- **DESIGN** (47): las pantallas, los enlaces, las funciones y los datos están dibujados, y el proyecto empieza con una primera pantalla vacía. Cambie el diseño como quiera y deje que Claude Code escriba el programa (capítulo 6).
 
 ![Dos ejemplos en el navegador](../images/example-sites.png)
 
@@ -154,6 +154,19 @@ La [lista de los ejemplos](../../Examples/README.md) los describe todos (en ingl
 
 El proyecto es un pequeño programa que ya arranca. Puede comprobarlo enseguida: haga clic en **RUN**.
 
+### SIMPLY o EXPERT
+
+![La vista SIMPLY](../images/new-project-simply.png)
+
+*NEW PROJECT en la vista SIMPLY.*
+
+Dos botones arriba a la derecha de la ventana eligen la vista:
+
+- **SIMPLY**: La primera vista. Solo pide el nombre, la descripción, la carpeta, el lenguaje, el tipo y el almacenamiento, y tiene cinco páginas: DESIGN, LINKS, DATA, CLAUDE CODE y RUN. MCPSoftMaker elige el resto.
+- **EXPERT**: Todas las opciones y todas las páginas. Esta guía describe esta vista.
+
+Puede cambiar en cualquier momento: no se pierde nada, y la elección se guarda para la próxima vez. Deje el puntero dos segundos sobre un framework o un componente para leer para qué sirve. Las opciones de GitHub no están marcadas al principio: márquelas cuando el proyecto esté en GitHub.
+
 ### ¿Qué tipo y qué framework?
 
 | Usted quiere | Elija |
@@ -175,8 +188,7 @@ El proyecto es un pequeño programa que ya arranca. Puede comprobarlo enseguida:
 | Automated tests<br>Pruebas automáticas | Siempre, si puede: RUN y FINALIZE las usan para comprobar el programa |
 | Build on GitHub at each push<br>Compilación en GitHub con cada push | El proyecto está en GitHub |
 | Dockerfile | Publicará un servidor web en un contenedor |
-| REST API server in C#<br>Servidor de API REST en C# | Otro programa o un teléfono debe usar sus modelos, agentes o funciones financieras |
-| Financial functions and screens<br>Funciones y pantallas financieras | Necesita precios, previsiones o noticias financieras |
+| REST API server in C#<br>Servidor de API REST en C# | Otro programa o un teléfono debe usar sus modelos o agentes |
 | Ready-made screens<br>Pantallas ya preparadas | Un campo le conviene: ciencia, administración, finanzas, vídeo y audio, juegos |
 | AI agents, Claude Code tools<br>Agentes de IA, herramientas de Claude Code | Ya sabe cuáles quiere. Ambos se pueden añadir más tarde |
 | Security library<br>Biblioteca de seguridad | Su programa debe cifrar datos, comunicarse por TCP, o usar criptografía poscuántica, sin paquete externo |
@@ -231,6 +243,27 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 
 Los tipos son integer (entero), real (decimal), text (texto), boolean (verdadero o falso) y date (fecha). **CREATE THE FILE** escribe la base de datos SQLite, o el archivo JSON, CSV o XML. Nunca reemplaza un archivo existente.
 
+El editor de las tablas está en el centro de la página:
+
+| Botón | Qué hace |
+| --- | --- |
+| STRUCTURE | Las tablas y sus campos. |
+| CONTENT | Las filas del archivo: leer, añadir, cambiar, eliminar. |
+| SQL | Los comandos que crean las tablas, y los suyos propios. |
+| READ THE FILE | Trae las tablas del archivo al diseño. |
+| UPDATE THE FILE | Adapta la base de datos al diseño. Sus filas se conservan, y antes se hace una copia. |
+| WIDE VIEW | Oculta o muestra los paneles junto al editor. |
+
+![El editor de las filas](../images/data-content.png)
+
+*CONTENT: las filas de una tabla, cambiadas en su sitio.*
+
+En el texto de una tabla, estas palabras pueden seguir al tipo de un campo: `key` (clave), `required` (obligatorio), `unique` (único), `default` con un valor, y `references` con otra tabla y su campo:
+
+```
+Orders: Id integer, CustomerId integer required references Customers.Id, State text default 'new'
+```
+
 No escriba nunca una contraseña aquí, ni en una petición: estos textos no están cifrados, y el diseño va a GitHub con el proyecto.
 
 ### 5.5 Un modelo o un agente
@@ -239,6 +272,18 @@ No escriba nunca una contraseña aquí, ni en una petición: estos textos no est
 - **AGENTS** añade un agente de IA. Elija **Assistant** o **Researcher** en **Start from**, cambie sus instrucciones y sus límites, y añádalo.
 
 Un agente Claude se factura por cada uso, con una clave en la variable `ANTHROPIC_API_KEY`. Un agente Ollama funciona en su ordenador sin ningún coste.
+
+### 5.6 Propiedades y acciones
+
+Las propiedades preparan el trabajo antes de que Claude Code escriba el código, y él las respeta. El botón **ACTIONS**, encima de las propiedades, hace enseguida los trabajos habituales, sin Claude Code. Algunos ejemplos:
+
+| Objeto | PROPERTIES | ACTIONS |
+| --- | --- | --- |
+| Pantalla | **Title** (Título), **Color theme** (Tema de colores), **First screen** (Primera pantalla), **Sign-in required** (Inicio de sesión obligatorio) | **DUPLICATE** (DUPLICAR), **ADD A SCREEN OPENED BY THIS ONE** (AÑADIR UNA PANTALLA ABIERTA POR ESTA), **WRITE THIS SCREEN WITH CLAUDE** (ESCRIBIR ESTA PANTALLA CON CLAUDE) |
+| Plug | **Data shown** (Dato mostrado), **Required** (Obligatorio), **Format to check** (Formato que comprobar), **Text color** (Color del texto), **Keyboard shortcut** (Atajo de teclado) | **DUPLICATE** (DUPLICAR), **CENTER** (CENTRAR), **FULL WIDTH** (TODO EL ANCHO), **ADD ITS FUNCTION** (AÑADIR SU FUNCIÓN) |
+| Enlace | **How it opens** (Cómo se abre), **Transition** (Transición), **Only when** (Solo cuando) | **REVERSE** (INVERTIR), **ADD THE LINK BACK** (AÑADIR EL ENLACE DE VUELTA), **ADD THE BUTTON THAT OPENS IT** (AÑADIR EL BOTÓN QUE LA ABRE) |
+| Función y paso | **When it runs** (Cuándo se ejecuta), **Keep the result as** (Guardar el resultado como), **If it fails** (Si falla), **Number of tries** (Número de intentos) | **DUPLICATE** (DUPLICAR), **ADD THE NEXT STEP** (AÑADIR EL PASO SIGUIENTE), **INSERT A STEP** (INSERTAR UN PASO), **ARRANGE THE STEPS** (ORDENAR LOS PASOS) |
+| Datos | **First rows to add** (Primeras filas que añadir), **Back up** (Copia de seguridad), **Encrypted connection** (Conexión cifrada) | **DUPLICATE** (DUPLICAR) |
 
 ## 6. Hacer que Claude Code escriba el programa
 
@@ -401,4 +446,4 @@ Si las mismas líneas cambiaron en ambos lados, el intercambio se cancela y no s
 - Use **DUPLICATE** con un proyecto antes de probar un cambio grande.
 - Guarde los secretos en variables de entorno, nunca en un diseño, una petición o el código.
 - Añada un inicio de sesión y HTTPS antes de publicar un programa web para otras personas.
-- Una previsión no es un consejo financiero, y una IA puede equivocarse: compruebe los resultados que importan.
+- Una IA puede equivocarse: compruebe los resultados que importan.

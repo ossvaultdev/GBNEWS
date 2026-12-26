@@ -116,10 +116,10 @@ claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Content
 5. 第一次构建时间稍长。服务器就绪后会出现 **OPEN IN BROWSER**：单击它。
 6. 完成后单击 **STOP**。
 
-共有 53 个示例：
+共有 65 个示例：
 
 - **WORKING PROGRAM**（18 个）：包含代码及其测试。不需要 Claude 账户。
-- **DESIGN**（33 个）：屏幕、链接、函数和数据都已绘制，项目从一个空白的首屏开始。按您的意愿修改设计，然后让 Claude Code 编写程序（第 6 章）。
+- **DESIGN**（47 个）：屏幕、链接、函数和数据都已绘制，项目从一个空白的首屏开始。按您的意愿修改设计，然后让 Claude Code 编写程序（第 6 章）。
 
 ![浏览器中的两个示例](../images/example-sites.png)
 
@@ -154,6 +154,19 @@ claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Content
 
 项目是一个已经可以启动的小程序。您可以立即检查：单击 **RUN**。
 
+### SIMPLY 或 EXPERT
+
+![SIMPLY 视图](../images/new-project-simply.png)
+
+*SIMPLY 视图中的 NEW PROJECT。*
+
+窗口右上角的两个按钮用于选择视图：
+
+- **SIMPLY**：初始视图。只要求填写名称、说明、文件夹、语言、类型和存储，并有五个页面：DESIGN、LINKS、DATA、CLAUDE CODE 和 RUN。其余由 MCPSoftMaker 选择。
+- **EXPERT**：所有选项和所有页面。本指南介绍的是此视图。
+
+您可以随时切换：不会丢失任何内容，您的选择也会保留到下次。将指针在框架或组件上停留两秒，即可阅读它的用途。GitHub 选项起初未勾选：项目在 GitHub 上时再勾选。
+
 ### 选择哪种类型和框架？
 
 | 您想要 | 选择 |
@@ -175,8 +188,7 @@ claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Content
 | Automated tests<br>自动化测试 | 尽可能总是勾选：RUN 和 FINALIZE 用它们检查程序 |
 | Build on GitHub at each push<br>每次推送时在 GitHub 上构建 | 项目位于 GitHub 上 |
 | Dockerfile | 您将在容器中发布 Web 服务器 |
-| REST API server in C#<br>C# 编写的 REST API 服务器 | 其他程序或手机需要使用您的模型、代理或金融功能 |
-| Financial functions and screens<br>金融功能和屏幕 | 您需要价格、预测或金融新闻 |
+| REST API server in C#<br>C# 编写的 REST API 服务器 | 其他程序或手机需要使用您的模型或代理 |
 | Ready-made screens<br>现成屏幕 | 某个领域适合您：科学、行政、金融、视频和音频、游戏 |
 | AI agents, Claude Code tools<br>AI 代理、Claude Code 工具 | 您已经知道想要哪些。两者都可以以后添加 |
 | Security library<br>安全库 | 你的程序需要加密数据、通过 TCP 通信，或使用后量子密码学，且不依赖外部包 |
@@ -231,6 +243,27 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 
 类型有 integer（整数）、real（小数）、text（文本）、boolean（真或假）和 date（日期）。**CREATE THE FILE** 会生成 SQLite 数据库，或 JSON、CSV、XML 文件。它绝不会替换已有文件。
 
+表的编辑器位于页面中央：
+
+| 按钮 | 作用 |
+| --- | --- |
+| STRUCTURE | 表及其字段。 |
+| CONTENT | 文件中的行：读取、添加、修改、删除。 |
+| SQL | 创建这些表的命令，以及您自己的命令。 |
+| READ THE FILE | 把文件中的表带入设计。 |
+| UPDATE THE FILE | 使数据库与设计一致。保留其中的行，并事先制作副本。 |
+| WIDE VIEW | 隐藏或显示编辑器旁边的面板。 |
+
+![行编辑器](../images/data-content.png)
+
+*CONTENT：直接修改表中的行。*
+
+在表的文本中，字段类型之后可以使用这些词：`key`（键）、`required`（必填）、`unique`（唯一）、`default` 加一个值，以及 `references` 加另一个表及其字段：
+
+```
+Orders: Id integer, CustomerId integer required references Customers.Id, State text default 'new'
+```
+
 切勿在此处或请求中写入密码：这些文本未加密，而且设计会随项目发送到 GitHub。
 
 ### 5.5 模型或代理
@@ -239,6 +272,18 @@ Orders: Id integer, CustomerId integer, Total real, Day date
 - **AGENTS** 用于添加 AI 代理。在 **Start from** 中选择 **Assistant** 或 **Researcher**，修改其指令和限制，然后添加。
 
 Claude 代理按每次使用计费，密钥放在变量 `ANTHROPIC_API_KEY` 中。Ollama 代理在您的电脑上运行，不产生任何费用。
+
+### 5.6 属性和操作
+
+属性在 Claude Code 编写代码之前做好准备，Claude Code 会遵守它们。属性上方的 **ACTIONS** 按钮可立即完成常见工作，无需 Claude Code。示例：
+
+| 对象 | PROPERTIES | ACTIONS |
+| --- | --- | --- |
+| 屏幕 | **Title** (标题), **Color theme** (颜色主题), **First screen** (第一个屏幕), **Sign-in required** (需要登录) | **DUPLICATE** (复制), **ADD A SCREEN OPENED BY THIS ONE** (添加由此屏幕打开的屏幕), **WRITE THIS SCREEN WITH CLAUDE** (让 CLAUDE 编写此屏幕) |
+| 插件 | **Data shown** (显示的数据), **Required** (必填), **Format to check** (要检查的格式), **Text color** (文字颜色), **Keyboard shortcut** (键盘快捷键) | **DUPLICATE** (复制), **CENTER** (居中), **FULL WIDTH** (全宽), **ADD ITS FUNCTION** (添加它的函数) |
+| 链接 | **How it opens** (打开方式), **Transition** (过渡), **Only when** (仅当) | **REVERSE** (反向), **ADD THE LINK BACK** (添加返回链接), **ADD THE BUTTON THAT OPENS IT** (添加打开它的按钮) |
+| 函数和步骤 | **When it runs** (何时运行), **Keep the result as** (将结果保存为), **If it fails** (如果失败), **Number of tries** (尝试次数) | **DUPLICATE** (复制), **ADD THE NEXT STEP** (添加下一步), **INSERT A STEP** (插入步骤), **ARRANGE THE STEPS** (整理步骤) |
+| 数据 | **First rows to add** (要添加的首批行), **Back up** (备份), **Encrypted connection** (加密连接) | **DUPLICATE** (复制) |
 
 ## 6. 让 Claude Code 编写程序
 
@@ -401,4 +446,4 @@ MCPSoftMaker 连接到 Claude Code 后（第 2.5 章），用您自己的话提�
 - 尝试重大更改之前，先对项目使用 **DUPLICATE**。
 - 把机密信息保存在环境变量中，绝不要放在设计、请求或代码里。
 - 为他人发布网页程序之前，请添加登录功能和 HTTPS。
-- 预测不构成财务建议，AI 也可能出错：请核实重要的结果。
+- AI 可能出错：请核实重要的结果。

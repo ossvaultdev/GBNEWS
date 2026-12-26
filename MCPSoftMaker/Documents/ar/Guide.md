@@ -58,12 +58,13 @@ MCPSoftMaker برنامجان في واحد:
 | المنطقة | الغرض |
 | --- | --- |
 | القائمة في اليسار | المشاريع، مصفّاة حسب المجموعة |
-| الشريط الأسود | علامات التبويب، ثم OPEN EDITOR وFOLDER وSYNCHRONIZE |
-| الرأس | الرقم والمجموعة والاسم وإطار العمل والمجلد وPLUG LIST (عناصر الشاشة) وLOCK |
+| الشريط الأسود | علامات التبويب |
+| الرأس | الرقم والمجموعة والاسم وإطار العمل والمجلد، ثم OPEN EDITOR وFOLDER وSYNCHRONIZE وLOCK |
+| SIMPLY, EXPERT | العرض: ما يحتاجه برنامج صغير فقط، أو كل شيء. في أعلى اليمين |
 | قائمة اللغات | لغة الواجهة، في أعلى اليمين |
 | PROJECT | شجرة المشروع كله. تفتح النقرة الكائن في علامة التبويب المناسبة |
 | PALETTE | ما يمكنك سحبه إلى منطقة الرسم. تحدد القائمة في الأعلى المجال |
-| PROPERTIES | إعدادات الكائن المختار. تُحفظ القيمة عند مغادرة الحقل أو الضغط على Enter |
+| PROPERTIES | إعدادات الكائن المختار. تُحفظ القيمة عند مغادرة الحقل أو الضغط على Enter. تختار القائمة فوقها عنصرًا من الشاشة، وينجز ACTIONS الأعمال الشائعة |
 | الشريط السفلي | نتيجة آخر إجراء، أو سبب الرفض |
 
 اختر اسم المشروع في أعلى الشجرة لتغيير مجموعته ووصفه، أو إظهار الشبكة، أو طلب التأكيد قبل كل حذف، أو المزامنة بعد كل توليد.
@@ -94,7 +95,7 @@ MCPSoftMaker برنامجان في واحد:
 | GitHub repository<br>مستودع GitHub | اختياري. يجب أن يكون موجودًا. إذا كان يحتوي على برنامج، فستبقى ملفاته |
 | Screen system<br>نظام الشاشات | نوافذ مستقلة أو MDI أو مساحات عمل لتطبيق سطح المكتب؛ وشاشات فوق بعضها أو علامات تبويب في الأسفل للهاتف |
 | Main data storage<br>تخزين البيانات الرئيسي | SQLite أو PostgreSQL أو SQL Server أو MySQL أو JSON أو CSV أو XML |
-| Optional components<br>المكوّنات الاختيارية | مكتبات يضيفها Claude Code عند كتابة البرنامج. يخفي «Free only» المكتبات المدفوعة |
+| Optional components<br>المكوّنات الاختيارية | مكتبات يضيفها Claude Code عند كتابة البرنامج. يخفي «Free only» المكتبات المدفوعة. أبق المؤشر على مكوّن لتقرأ فائدته |
 | Security<br>الأمان | مكتبة الأمان المصنوعة ذاتيًا، وللغة C#‎ تعمية السلاسل والحماية من العبث |
 | Editor<br>المحرر | Visual Studio Code أو Cursor أو Visual Studio أو Rider، الموجود على الحاسوب. تُثبَّت إضافات اللغة في الأولين |
 
@@ -117,9 +118,8 @@ MCPSoftMaker برنامجان في واحد:
 | المشروع | المحتوى |
 | --- | --- |
 | `<Name>.Models` | النماذج المدرَّبة وعملاء Ollama، دون أي حزمة |
-| `<Name>.Finance` | الأسعار والمؤشرات والتوقعات والأخبار والسلاسل الاقتصادية وتوزيعات الأرباح وتجزئة الأسهم |
 | `<Name>.Agents`, `<Name>.AgentApp` | وكلاء الذكاء الاصطناعي، وبرنامج لتشغيلهم في طرفية |
-| `<Name>.Api` | خادم REST للثلاثة الأخرى |
+| `<Name>.Api` | خادم REST للاثنين الآخرين |
 | `<Name>.Security` | مكتبة الأمان المصنوعة ذاتيًا: الشِّفرات وTCP وML-KEM ما بعد الكمّي، دون أي حزمة |
 
 يستخدمها برنامج C#‎ مباشرة. أما برنامج Python أو TypeScript أو Java أو Rust فيستخدمها عبر خادم REST. ومكتبة الأمان مكتوبة أيضًا للغة Rust، كوحدة `security` داخل المشروع.
@@ -154,6 +154,18 @@ MCPSoftMaker برنامجان في واحد:
 
 توجد أسماء عناصر كل مجال في الملحق B.
 
+### الخصائص والإجراءات
+
+تهيئ الخصائص العمل قبل أن يكتب Claude Code الشيفرة، وهو يلتزم بها. وينجز زر **ACTIONS**، فوق الخصائص، الأعمال الشائعة فورًا دون Claude Code. بعض الأمثلة:
+
+| الكائن | PROPERTIES | ACTIONS |
+| --- | --- | --- |
+| الشاشة | **Title** (العنوان), **Color theme** (سمة الألوان), **First screen** (الشاشة الأولى), **Sign-in required** (تسجيل الدخول إلزامي) | **DUPLICATE** (تكرار), **ADD A SCREEN OPENED BY THIS ONE** (إضافة شاشة تفتحها هذه), **WRITE THIS SCREEN WITH CLAUDE** (كتابة هذه الشاشة مع CLAUDE) |
+| العنصر | **Data shown** (البيانات المعروضة), **Required** (إلزامي), **Format to check** (الصيغة المطلوب فحصها), **Text color** (لون النص), **Keyboard shortcut** (اختصار لوحة المفاتيح) | **DUPLICATE** (تكرار), **CENTER** (توسيط), **FULL WIDTH** (العرض الكامل), **ADD ITS FUNCTION** (إضافة دالته) |
+| الرابط | **How it opens** (طريقة الفتح), **Transition** (الانتقال), **Only when** (فقط عندما) | **REVERSE** (عكس), **ADD THE LINK BACK** (إضافة رابط العودة), **ADD THE BUTTON THAT OPENS IT** (إضافة الزر الذي يفتحها) |
+| الدالة والخطوة | **When it runs** (وقت التنفيذ), **Keep the result as** (حفظ النتيجة باسم), **If it fails** (عند الفشل), **Number of tries** (عدد المحاولات) | **DUPLICATE** (تكرار), **ADD THE NEXT STEP** (إضافة الخطوة التالية), **INSERT A STEP** (إدراج خطوة), **ARRANGE THE STEPS** (ترتيب الخطوات) |
+| البيانات | **First rows to add** (أول الصفوف المضافة), **Back up** (النسخ الاحتياطي), **Encrypted connection** (اتصال مشفّر) | **DUPLICATE** (تكرار) |
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -185,6 +197,23 @@ MCPSoftMaker برنامجان في واحد:
 | PostgreSQL, SQL Server, MySQL | خادم | لا: يكتب Claude Code الاتصال |
 
 الجدول سطر واحد: `Name: Field type, Field type`. الأنواع هي integer وreal وtext وboolean وdate.
+
+في نص الجدول، يمكن أن تتبع هذه الكلمات نوع الحقل: `key` (مفتاح) و`required` (إلزامي) و`unique` (فريد) و`default` مع قيمة و`references` مع جدول آخر وحقله:
+
+```
+Orders: Id integer, CustomerId integer required references Customers.Id, State text default 'new'
+```
+
+يوجد محرر الجداول في وسط الصفحة:
+
+| الزر | ما يفعله |
+| --- | --- |
+| STRUCTURE | الجداول وحقولها. |
+| CONTENT | صفوف الملف: قراءة وإضافة وتعديل وحذف. |
+| SQL | الأوامر التي تنشئ الجداول، وأوامرك الخاصة. |
+| READ THE FILE | يجلب جداول الملف إلى التصميم. |
+| UPDATE THE FILE | يجعل قاعدة البيانات تتبع التصميم. تبقى صفوفها، وتؤخذ نسخة قبل ذلك. |
+| WIDE VIEW | يخفي اللوحات المجاورة للمحرر أو يظهرها. |
 
 ## 8. MODELS
 
@@ -352,7 +381,7 @@ MCPSoftMaker برنامجان في واحد:
 
 *EXAMPLES.*
 
-يغطي 53 مثالًا كل أطر العمل وهذه المجالات: البداية والذكاء الاصطناعي والأعمال والمالية والألعاب والوسائط وتطبيقات الجوال والعلوم والتعليم والأمان وواجهات API للويب ومواقع الويب. 18 منها برامج كاملة مع اختباراتها، و35 تصاميم. القائمة الكاملة موجودة في `MCPSoftMaker/Examples/README.md`.
+يغطي 65 مثالًا كل أطر العمل وهذه المجالات: البداية والذكاء الاصطناعي والأعمال والمالية والألعاب والوسائط وتطبيقات الجوال والعلوم والتعليم والأمان وواجهات API للويب ومواقع الويب. 18 منها برامج كاملة مع اختباراتها، و47 تصاميم. القائمة الكاملة موجودة في `MCPSoftMaker/Examples/README.md`.
 
 المثال مجلد له محتوى المشروع المصدَّر نفسه. لإضافة مثالك:
 
@@ -384,8 +413,6 @@ MCPSoftMaker برنامجان في واحد:
 | `GET /api/models` | قائمة النماذج |
 | `POST /api/models/{name}/classify` أو `/generate` أو `/chat` | إجابة نموذج |
 | `POST /api/agents/{name}/run` | نتيجة وكيل |
-| `GET /api/market/{symbol}/history`, `/forecast`, `/news`, `/actions` | الأسعار والتوقع والأخبار وتوزيعات الأرباح وتجزئة الأسهم |
-| `GET /api/macro/{code}` | سلسلة اقتصادية |
 
 يستمع على `http://127.0.0.1:5080`، لهذا الحاسوب فقط. مع المتغير `API_KEY`، يجب أن يرسله كل طلب في الترويسة `X-Api-Key`. أضف تسجيل دخول حقيقيًا وHTTPS قبل نشره.
 
@@ -414,11 +441,11 @@ MCPSoftMaker برنامجان في واحد:
 | `link_screens` | تربط شاشتين، واختياريًا عبر عنصر التحكم الذي يفتح الثانية. |
 | `add_data_source` | تضيف قاعدة بيانات أو ملفًا إلى تصميم. ولا تنشئ الملف. |
 | `add_function` | تضيف دالة مكوّنة من خطوات تعمل واحدة بعد الأخرى. |
+| `set_properties` | تضبط خصائص شاشة أو عنصر أو رابط أو دالة أو خطوة أو مصدر بيانات. بدون قيم، تسرد الخصائص الممكنة لهذا الكائن. |
 | `create_text_generator` | تدرّب نموذج لغة صغيرًا على نصوص المستخدم، على هذا الحاسوب، وتضيفه إلى المشروع كشيفرة C#‎ قابلة للنقل. وتستغرق عدد الدقائق المحدد. يقلّد النموذج أسلوبًا: لا يعرف حقائق ولا يجيب عن الأسئلة. |
 | `create_text_classifier` | تدرّب نموذجًا يصنّف النصوص إلى فئات، من ملف CSV، وتضيفه إلى المشروع كشيفرة C#‎ قابلة للنقل. |
 | `add_ollama_model` | تضيف عميل C#‎ لنموذج كبير موجود (LLM أو متعدد الوسائط) يشغّله Ollama. ولا تنزّل النموذج. |
 | `create_api_server` | تضيف إلى المشروع خادم REST API بلغة C#‎، مع مسار لكل نموذج ذكاء اصطناعي فيه، أو تحدّث هذه المسارات. |
-| `add_financial_frame` | تضيف الدوال المالية لـ LM Market Pulse كمكتبة C#‎ (الأسعار و12 نموذج توقع والمؤشرات الفنية ومشاعر الأخبار والسلاسل الاقتصادية وتوزيعات الأرباح) والشاشات التي تستخدمها. للحصول على برنامج جاهز كامل، استخدم create_project مع إطار العمل marketpulse. |
 | `add_ready_screens` | ترسم شاشات جاهزة مع دوالها، لتعديلها بعد ذلك: العلوم والإدارة والمالية وتحرير الفيديو والصوت وألعاب الفيديو. |
 | `create_agent` | تضيف وكيل ذكاء اصطناعي إلى برنامج المستخدم كشيفرة C#‎: وكيلًا بسيطًا، أو تكراريًا يسند العمل إلى وكلاء آخرين. واستخدام الاسم نفسه يغيّر معاملاته. |
 | `add_skill` | تضيف مهارة Claude Code إلى مشروع، في ‎.claude/skills. لا تستبدل أبدًا مهارة موجودة. |
@@ -444,6 +471,7 @@ MCPSoftMaker برنامجان في واحد:
 | قاعدة البيانات | `softmaker.db` في مجلد البيانات، أو الملف المحدد في `MCPSOFTMAKER_DB` |
 | برامج C#‎ وRust المعتمدة | `apps`، بجانب قاعدة البيانات |
 | لغة الواجهة | `language.txt`، بجانب قاعدة البيانات |
+| عرض الواجهة | `view.txt`، بجانب قاعدة البيانات |
 | البرنامج المثبّت والأمثلة | `%LOCALAPPDATA%\Programs\MCPSoftMaker` على Windows، و`~/.local/opt/mcpsoftmaker` على Linux، و`~/Applications/MCPSoftMaker.app` على macOS |
 | التصميم الذي يقرؤه Claude Code | `.softmaker/DESIGN.md`، في كل مشروع |
 | معاملات الوكلاء | `.softmaker/agents`، في المشروع |
@@ -461,7 +489,7 @@ MCPSoftMaker برنامجان في واحد:
 - لا شيء في قاعدة البيانات مُشفَّر: لا تكتب أبدًا كلمة مرور في تصميم أو طلب. ولحماية بيانات برنامج نهائي، امنح المشروع مكتبة الأمان وشفِّر البيانات بنفسك.
 - تُشغَّل البرامج دون صدفة أوامر (shell)، لذلك لا يُقرأ الاسم أبدًا كأمر.
 - تُحدَّث قاعدة بيانات الإصدار السابق عند أول تشغيل.
-- لا يرسل MCPSoftMaker شيئًا من تلقاء نفسه. يستخدم Claude Code وGitHub ومديرو الحزم والخدمات المالية الإنترنت عندما تطلبها.
+- لا يرسل MCPSoftMaker شيئًا من تلقاء نفسه. يستخدم Claude Code وGitHub ومديرو الحزم الإنترنت عندما تطلبها.
 
 ### الأمان والتشفير والاتصال
 
@@ -509,20 +537,19 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - العناصر والشاشات الجاهزة تصميم فقط: يكتب Claude Code شيفرتها.
 - تبني GitHub Actions برنامج MCPSoftMaker وتثبّته وتختبره على Windows وLinux ‏(Ubuntu) وmacOS. وعلى macOS تُشغَّل جميع الاختبارات ما عدا الاختبار الذي يتحقق من أن التخطيط نفسه في كل اللغات، لأنه يعتمد على قياس النص في النظام. ولم يستخدم أحد نافذته يدويًا بعد على Linux وmacOS. ويحتاج أي نظام Unix آخر، مثل FreeBSD، إلى إصدار ‎.NET 11 خاص به، ولم يُجرَّب.
 - على Linux وmacOS، يُنهي **STOP** البرنامج المعتمد ذا النافذة فورًا، دون السؤال عن الحفظ.
-- بُنيت الأمثلة الكاملة الـ18 ونجحت اختباراتها. واستُوردت التصاميم الـ35، لكن البرامج التي يكتبها Claude Code منها لم تُختبر.
+- بُنيت الأمثلة الكاملة الـ18 ونجحت اختباراتها. واستُوردت التصاميم الـ47، لكن البرامج التي يكتبها Claude Code منها لم تُختبر.
 - اختُبر RUN وFINALIZE مع مشاريع C#‎ وPython وRust. أوامر Node.js وJava هي نفسها المذكورة في README، لكنها لم تُجرَّب من RUN.
 - لم تُشغَّل نافذة Kivy ولا مشروع Android Java. ولم يُثبَّت أي تطبيق على هاتف. وشُغّل ‎.NET MAUI للحاسوب على Windows، وليس على Mac.
 - لم تُشغَّل ملفات Dockerfile ولا مسارات عمل GitHub Actions.
 - اختُبر الوكلاء مع خوادم Claude وOllama مُحاكاة.
 - الواجهة الإنجليزية والمستندات الإنجليزية هي المرجع: كتب Claude الترجمات ولم يراجعها متحدثون أصليون.
-- التوقع ليس نصيحة مالية. راجع الشيفرة المولّدة واختبرها دائمًا قبل نشرها.
+- راجع الشيفرة المولّدة واختبرها دائمًا قبل نشرها.
 
 ## الملحق A. أطر العمل وأوامرها
 
 | المعرّف | إطار العمل | اللغة | النوع | الترخيص | الأمر |
 | --- | --- | --- | --- | --- | --- |
 | `avalonia` | Avalonia | C#‎ | GUI application | MIT | `dotnet run --project src/App` |
-| `marketpulse` | Financial application: prices, forecasts, news (Avalonia) | C#‎ | GUI application | MIT | `dotnet run --project src/App` |
 | `wpf` | WPF (Windows only) | C#‎ | GUI application | MIT | `dotnet run --project src/App` |
 | `winforms` | Windows Forms (Windows only) | C#‎ | GUI application | MIT | `dotnet run --project src/App` |
 | `maui-desktop` | ‎.NET MAUI: Windows and Mac | C#‎ | GUI application | MIT | `dotnet run --project src/App` |
@@ -571,7 +598,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
 | Service | **Scheduler**, **WebRequest** |
 | AI | **AiModel**, **AiChat** |
-| Finance | **InstrumentPicker**, **MarketChart**, **VolumeChart**, **IndicatorChart**, **ForecastPanel**, **NewsTable**, **MacroTable**, **CorporateActions**, **PortfolioTable** (المراكز مع تكلفتها وقيمتها وربحها), **BudgetTable** (ميزانية كل شهر مع الفرق), **LedgerTable** (قيود محاسبية: المدين يساوي الدائن دائمًا), **LoanCalculator** (أقساط قرض وجدول سداده), **CurrencyConverter** (مبلغ محوَّل بسعر الصرف في تاريخ معيّن) |
+| Finance | **PortfolioTable** (المراكز مع تكلفتها وقيمتها وربحها), **BudgetTable** (ميزانية كل شهر مع الفرق), **LedgerTable** (قيود محاسبية: المدين يساوي الدائن دائمًا), **LoanCalculator** (أقساط قرض وجدول سداده), **CurrencyConverter** (مبلغ محوَّل بسعر الصرف في تاريخ معيّن) |
 | Science | **FunctionPlot** (منحنيات دالة أو أكثر، مع تكبير والقيمة تحت المؤشر), **ScatterPlot** (نقاط مقيسة مع أشرطة الخطأ ومنحنى ملائم), **Histogram** (توزيع سلسلة مع عدد الفئات), **Heatmap** (جدول قيم معروضة بالألوان مع مقياس), **SurfacePlot** (سطح ثلاثي الأبعاد يدور مع المؤشر), **SpectrumPlot** (السعة لكل تردد في إشارة), **FormulaEditor** (صيغة يكتبها المستخدم وتُفحص أثناء الكتابة. تُحلَّل ولا تُنفَّذ أبدًا كشيفرة), **MatrixGrid** (مصفوفة يملؤها المستخدم), **UnitConverter** (قيمة مع وحدتها، محوَّلة بدقة), **StatisticsPanel** (ملخص سلسلة: العدد والمتوسط والوسيط والانحراف والربيعات), **SimulationView** (رسم نموذج يتغير مع الزمن: بدء وإيقاف مؤقت وخطوة وسرعة), **SensorInput** (قياسات مقروءة من جهاز، مع وقتها ووحدتها), **MoleculeViewer** (جزيء ثلاثي الأبعاد مقروء من ملف MOL أو PDB) |
 | Administration | **LoginForm** (الاسم وكلمة المرور، مع الأخطاء وتقدّم تسجيل الدخول), **UserTable** (مستخدمو البرنامج: بحث وإضافة وتعطيل), **RoleMatrix** (أذونات كل دور), **AuditLog** (من فعل ماذا ومتى. للقراءة فقط ولا يُغيَّر أبدًا), **CalendarView** (تقويم مع أحداث: يوم أو أسبوع أو شهر), **ApprovalList** (طلبات للموافقة أو الرفض مع تعليق), **DocumentList** (مستندات مع إصداراتها وبحث), **InvoiceEditor** (فاتورة أو عرض سعر: البنود والضرائب والمجموع), **EmployeeTable** (الموظفون وسجلاتهم), **StockTable** (المخزون مع تنبيه عند النزول تحت الحد الأدنى), **SignatureBox** (توقيع مرسوم بالمؤشر أو بالإصبع), **KpiTile** (رقم مهم واحد مع تغيّره), **PrintPreview** (الصفحات كما ستُطبع أو تُحفظ بصيغة PDF), **SettingsForm** (إعدادات البرنامج، تُفحص قبل حفظها) |
 | Video and audio | **VideoPlayer** (فيديو مع تشغيل وإيقاف مؤقت وعرض إطار بإطار والوقت), **Timeline** (مسارات فيديو وصوت: تحريك المقاطع وقصّها وتشذيبها، مع رأس التشغيل), **MediaBin** (ملفات مستوردة مع صورة مصغّرة ومدة، لسحبها إلى الخط الزمني), **WaveformView** (شكل الصوت، لاختيار جزء منه), **AudioMixer** (المستوى والتوازن والكتم والعزف المنفرد لكل مسار), **Equalizer** (مستوى كل نطاق ترددات), **LevelMeter** (مستوى الصوت، مع إشارة عندما يكون مرتفعًا جدًا), **EffectsPanel** (مؤثرات المقطع المختار وإعداداتها), **TransitionsPanel** (انتقالات بين مقطعين), **ColorPanel** (ألوان الصورة، مع عرض قبل وبعد), **SubtitleEditor** (ترجمات نصية تُقرأ وتُحفظ بصيغة SRT أو VTT), **RecorderPanel** (يسجّل مصدرًا اختاره المستخدم ويراه), **ExportPanel** (يكتب النتيجة، مع تقدّمها وطريقة لإيقافها) |
@@ -607,9 +634,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | General | Call API | تستدعي خدمة ويب |
 | General | Ask model | ترسل نصًا إلى نموذج ذكاء اصطناعي في المشروع |
 | General | Run agent | تعطي مهمة لوكيل ذكاء اصطناعي في المشروع |
-| Finance | Market data | تقرأ الأسعار أو سلسلة اقتصادية أو توزيعات الأرباح أو تجزئة الأسهم |
-| Finance | Forecast | تقدّر الأسعار التالية |
-| Finance | News sentiment | تقرأ الأخبار المالية ومشاعرها |
 | Science | Statistics | المتوسط والانحراف والارتباط والاختبار الإحصائي |
 | Science | Solve equation | تجد القيم التي تحل معادلة أو نظام معادلات |
 | Science | Fit curve | تجد المنحنى الأقرب إلى النقاط المقيسة |
@@ -753,6 +777,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | العربية |
 | --- | --- |
+| ACTIONS | إجراءات |
 | ADD OR CHANGE | إضافة أو تغيير |
 | ADD READY-MADE SCREENS | إضافة شاشات جاهزة |
 | ADD TO PROJECT | إضافة إلى المشروع |
@@ -769,28 +794,32 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CHECK | فحص |
 | CLAUDE CODE | CLAUDE CODE |
 | CLAUDE TOOLS | أدوات CLAUDE |
+| CONTENT | المحتوى |
 | CREATE PROJECT | إنشاء المشروع |
 | CREATE REST API SERVER | إنشاء خادم REST API |
 | CREATE THE FILE | إنشاء الملف |
 | DATA | البيانات |
 | DECLINE AND QUIT | رفض وخروج |
+| DELETE THE TABLE | حذف الجدول |
 | DELETE | حذف |
 | DESIGN | التصميم |
 | DUPLICATE | تكرار |
 | EXAMPLES | الأمثلة |
-| EXPORT | تصدير |
+| EXECUTE | تنفيذ |
+| EXPERT | خبير |
 | EXPORT DESIGN ONLY | تصدير التصميم فقط |
+| EXPORT | تصدير |
 | FILE | ملف |
 | FINALIZE | إنهاء |
-| FOLDER | المجلد |
 | FOLDER MISSING | المجلد مفقود |
+| FOLDER | المجلد |
 | FUNCTIONS | الدوال |
 | GENERATE | توليد |
 | I ACCEPT | أوافق |
-| IMPORT | استيراد |
 | IMPORT A PROGRAM | استيراد برنامج |
 | IMPORT A PROJECT | استيراد مشروع |
 | IMPORT THIS EXAMPLE | استيراد هذا المثال |
+| IMPORT | استيراد |
 | IN PROGRESS | قيد العمل |
 | INSTALL | تثبيت |
 | LAUNCH | تشغيل |
@@ -800,32 +829,41 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LOCK | قفل |
 | LOCKED | مقفل |
 | MODELS | النماذج |
+| NEW FIELD | حقل جديد |
 | NEW FUNCTION | دالة جديدة |
 | NEW PROJECT | مشروع جديد |
+| NEW TABLE | جدول جديد |
 | NEW VERSION | إصدار جديد |
 | NEXT | التالي |
 | NO | لا |
-| OPEN | فتح |
 | OPEN EDITOR | فتح المحرر |
 | OPEN IN BROWSER | فتح في المتصفح |
 | OPEN WORKSPACE | فتح مساحة العمل |
+| OPEN | فتح |
 | PALETTE | اللوحة |
-| PLUG LIST | العناصر |
 | PROJECT | المشروع |
 | PROJECTS | المشاريع |
 | PROPERTIES | الخصائص |
+| READ THE FILE | قراءة الملف |
+| REFRESH | تحديث |
 | REMOVE | إزالة |
 | RENAME | إعادة تسمية |
 | RUN | التشغيل |
 | RUNNING | يعمل |
 | SAVE | حفظ |
+| SIMPLY | بسيط |
+| SQL OF THE DESIGN | SQL التصميم |
+| SQL | SQL |
 | START TRAINING | بدء التدريب |
 | STOP | إيقاف |
+| STRUCTURE | البنية |
 | SYNCHRONIZE | مزامنة |
 | TEST | اختبار |
 | TRY | جرّب |
 | UNLOCK | فتح القفل |
+| UPDATE THE FILE | تحديث الملف |
 | WHOLE DESIGN | التصميم كاملا |
+| WIDE VIEW | عرض واسع |
 | WORKING PROGRAM | برنامج جاهز |
 | WRITE WITH CLAUDE | الكتابة مع CLAUDE |
 | YES | نعم |
@@ -847,7 +885,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | ColorPanel | لوحة الألوان |
 | ComboBox | قائمة منسدلة |
 | Condition | شرط |
-| CorporateActions | التوزيعات والتجزئة |
 | CurrencyConverter | محول العملات |
 | DataGrid | جدول |
 | DatePicker | اختيار التاريخ |
@@ -863,7 +900,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FileViewer | عارض ملفات |
 | Finalize | إنهاء |
 | FloatingButton | زر عائم |
-| ForecastPanel | لوحة التوقعات |
 | FormulaEditor | محرر الصيغ |
 | FunctionPlot | رسم دالة |
 | GameCanvas | مساحة اللعب |
@@ -874,9 +910,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Histogram | مدرج تكراري |
 | Hud | معلومات اللعبة |
 | Image | صورة |
-| IndicatorChart | مخطط المؤشرات |
 | Instruction | تعليمة |
-| InstrumentPicker | اختيار الأداة المالية |
 | Inventory | المخزون |
 | InvoiceEditor | محرر الفواتير |
 | KpiTile | مؤشر رئيسي |
@@ -889,16 +923,13 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LoginForm | نموذج الدخول |
 | Loop | حلقة |
 | MCP server | خادم MCP |
-| MacroTable | جدول الاقتصاد |
 | MapView | خريطة |
-| MarketChart | مخطط الأسعار |
 | MatrixGrid | مصفوفة |
 | MediaBin | ملفات مستوردة |
 | Menu | قائمة أوامر |
 | Minimap | خريطة مصغرة |
 | MoleculeViewer | عارض الجزيئات |
 | MotionSensor | مستشعر الحركة |
-| NewsTable | جدول الأخبار |
 | Notification | إشعار |
 | Objects of the project | كائنات المشروع |
 | Opened by | يفتحه |
@@ -941,10 +972,77 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | UserTable | جدول المستخدمين |
 | VideoPlayer | مشغل فيديو |
 | VirtualJoystick | عصا تحكم افتراضية |
-| VolumeChart | مخطط الحجم |
 | WaveformView | شكل الموجة |
 | WebRequest | طلب ويب |
 | What it does | ماذا يفعل |
 | Working programs | برامج جاهزة |
+
+## الملحق F. الخصائص
+
+خصائص كل كائن، إضافة إلى اسمه ونصه وحجمه. تترك الخاصية الفارغة الاختيار لـ Claude Code.
+
+| الكائن | PROPERTIES |
+| --- | --- |
+| شاشة تطبيق مكتبي | **Title** (العنوان), **Background color** (لون الخلفية), **Color theme** (سمة الألوان), **First screen** (الشاشة الأولى), **Sign-in required** (تسجيل الدخول إلزامي), **Role allowed** (الدور المسموح), **When it opens** (عند فتحها), **The user can resize it** (يمكن للمستخدم تغيير حجمها), **Place at the opening** (المكان عند الفتح), **Maximized at the opening** (مكبّرة عند الفتح), **Close button** (زر الإغلاق) |
+| رابط بين شاشات | **How it opens** (طريقة الفتح), **Close the first screen** (إغلاق الشاشة الأولى), **The user can go back** (يمكن للمستخدم الرجوع), **Transition** (الانتقال), **Values to pass, one per line** (القيم المرسلة، واحدة في كل سطر), **Only when** (فقط عندما), **Question before the action** (سؤال قبل الإجراء), **Keyboard shortcut** (اختصار لوحة المفاتيح), **Role allowed** (الدور المسموح) |
+| كل العناصر | **Font size** (حجم الخط), **Bold** (غامق), **Alignment** (المحاذاة), **Text color** (لون النص), **Background color** (لون الخلفية), **When the window grows** (عندما تكبر النافذة), **Visible** (مرئي), **Enabled** (مفعّل), **Tooltip** (تلميح), **Tab order** (ترتيب التنقل) |
+| Label<br>تسمية | **Data shown** (البيانات المعروضة), **On several lines** (على عدة أسطر) |
+| Button<br>زر | **Question before the action** (سؤال قبل الإجراء), **Keyboard shortcut** (اختصار لوحة المفاتيح), **Started by Enter** (يبدأ بمفتاح Enter), **Role allowed** (الدور المسموح) |
+| TextBox<br>مربع نص | **Data shown** (البيانات المعروضة), **Hint in the empty field** (تلميح في الحقل الفارغ), **Required** (إلزامي), **Read only** (للقراءة فقط), **Maximum length** (الطول الأقصى), **Format to check** (الصيغة المطلوب فحصها) |
+| PasswordBox<br>كلمة المرور | **Hint in the empty field** (تلميح في الحقل الفارغ), **Required** (إلزامي), **Minimum length** (الطول الأدنى) |
+| TextArea<br>نص طويل | **Data shown** (البيانات المعروضة), **Hint in the empty field** (تلميح في الحقل الفارغ), **Required** (إلزامي), **Read only** (للقراءة فقط), **Maximum length** (الطول الأقصى) |
+| CheckBox<br>خانة اختيار | **Data shown** (البيانات المعروضة), **Checked at the start** (محدد عند البدء) |
+| RadioButton<br>زر خيار | **Data shown** (البيانات المعروضة), **Checked at the start** (محدد عند البدء), **Group** (المجموعة) |
+| ComboBox<br>قائمة منسدلة | **Data shown** (البيانات المعروضة), **Table** (جدول), **Items, one per line** (العناصر، واحد في كل سطر), **Required** (إلزامي), **Other values allowed** (يُسمح بقيم أخرى) |
+| ListBox<br>قائمة | **Table** (جدول), **Items, one per line** (العناصر، واحد في كل سطر), **Several choices** (عدة اختيارات) |
+| DataGrid<br>جدول | **Table** (جدول), **Columns, one per line** (الأعمدة، واحد في كل سطر), **Sort by column** (الفرز حسب العمود), **Filter** (المرشح), **Read only** (للقراءة فقط), **Several choices** (عدة اختيارات), **Rows per page** (الصفوف في كل صفحة) |
+| TreeView<br>عرض شجري | **Table** (جدول), **Items, one per line** (العناصر، واحد في كل سطر), **Several choices** (عدة اختيارات) |
+| DatePicker<br>اختيار التاريخ | **Data shown** (البيانات المعروضة), **Required** (إلزامي), **First date** (أول تاريخ), **Last date** (آخر تاريخ) |
+| Slider<br>شريط تمرير | **Data shown** (البيانات المعروضة), **Minimum** (الحد الأدنى), **Maximum** (الحد الأقصى), **Value at the start** (القيمة عند البدء), **Step size** (مقدار الخطوة) |
+| ProgressBar<br>شريط التقدم | **Data shown** (البيانات المعروضة), **Minimum** (الحد الأدنى), **Maximum** (الحد الأقصى), **Value at the start** (القيمة عند البدء) |
+| Image<br>صورة | **File** (ملف), **Size of the image** (حجم الصورة), **Description for screen readers** (وصف لقارئات الشاشة) |
+| Chart<br>مخطط | **Table** (جدول), **Kind of chart** (نوع الرسم البياني), **Horizontal axis** (المحور الأفقي), **Vertical axis** (المحور العمودي), **Legend** (مفتاح الرسم), **Refresh every, in seconds** (التحديث كل، بالثواني) |
+| TextViewer<br>عارض نص | **Data shown** (البيانات المعروضة), **Copy button** (زر النسخ) |
+| Tabs<br>علامات تبويب | **Items, one per line** (العناصر، واحد في كل سطر) |
+| FileViewer<br>عارض ملفات | **File extensions allowed** (امتدادات الملفات المسموحة) |
+| Scheduler<br>مجدول | **Repeat every, in seconds** (التكرار كل، بالثواني), **Start with the program** (يبدأ مع البرنامج) |
+| WebRequest<br>طلب ويب | **Method** (الطريقة), **Address** (العنوان), **Headers, one per line** (الترويسات، واحدة في كل سطر), **Time limit in seconds** (حد الوقت بالثواني) |
+| AiModel<br>نموذج ذكاء اصطناعي | **Model** (النموذج), **Instructions** (التعليمات), **Time limit in seconds** (حد الوقت بالثواني) |
+| AiChat<br>محادثة ذكاء اصطناعي | **Model** (النموذج), **Instructions** (التعليمات), **Keep the conversation** (الاحتفاظ بالمحادثة) |
+| Finance<br>المالية | **Table** (جدول), **Read only** (للقراءة فقط), **Currency** (العملة), **Decimals** (المنازل العشرية) |
+| Science<br>العلوم | **Table** (جدول), **Unit** (الوحدة), **Decimals** (المنازل العشرية), **Horizontal axis** (المحور الأفقي), **Vertical axis** (المحور العمودي), **Refresh every, in seconds** (التحديث كل، بالثواني) |
+| Administration<br>الإدارة | **Table** (جدول), **Read only** (للقراءة فقط), **Role allowed** (الدور المسموح), **Refresh every, in seconds** (التحديث كل، بالثواني) |
+| Video and audio<br>الفيديو والصوت | **File** (ملف), **Start with the program** (يبدأ مع البرنامج), **Repeat** (تكرار), **Volume in percent** (مستوى الصوت بالمئة) |
+| Games<br>الألعاب | **File** (ملف), **Frames per second** (الإطارات في الثانية) |
+| Menu<br>قائمة أوامر | **Items, one per line** (العناصر، واحد في كل سطر) |
+| FileDialog<br>اختيار ملف | **File extensions allowed** (امتدادات الملفات المسموحة), **Several files** (عدة ملفات) |
+| Link<br>رابط | **Address** (العنوان), **Open in a new tab** (الفتح في علامة تبويب جديدة) |
+| NavBar<br>شريط التنقل | **Items, one per line** (العناصر، واحد في كل سطر) |
+| Form<br>نموذج | **Table** (جدول), **Question before the action** (سؤال قبل الإجراء) |
+| FileUpload<br>رفع ملف | **File extensions allowed** (امتدادات الملفات المسموحة), **Several files** (عدة ملفات), **Maximum size in MB** (الحجم الأقصى بالميغابايت), **Required** (إلزامي) |
+| Mobile<br>الهاتف | **Message when the permission is asked** (الرسالة عند طلب الإذن) |
+| طلب واجهة ويب برمجية | **Sign-in required** (تسجيل الدخول إلزامي), **Role allowed** (الدور المسموح), **Request body** (نص الطلب), **Response** (الاستجابة), **Success code** (رمز النجاح), **Requests per minute** (الطلبات في الدقيقة), **Keep the answer, in seconds** (الاحتفاظ بالإجابة، بالثواني), **Time limit in seconds** (حد الوقت بالثواني) |
+| الدالة | **When it runs** (وقت التنفيذ), **Repeat every, in seconds** (التكرار كل، بالثواني), **In the background** (في الخلفية), **Parameters, one per line** (المعاملات، واحد في كل سطر), **Result** (النتيجة), **Message when it fails** (الرسالة عند الفشل), **Time limit in seconds** (حد الوقت بالثواني), **Role allowed** (الدور المسموح) |
+| كل الخطوات | **Keep the result as** (حفظ النتيجة باسم), **If it fails** (عند الفشل), **Number of tries** (عدد المحاولات), **Active** (نشط) |
+| Read value<br>قراءة قيمة | **Required** (إلزامي) |
+| Set value<br>تعيين قيمة | **Value** (القيمة) |
+| Open screen<br>فتح شاشة | **Values to pass, one per line** (القيم المرسلة، واحدة في كل سطر) |
+| Read data<br>قراءة بيانات | **Table** (جدول), **Condition** (شرط), **Sort by** (الفرز حسب), **Maximum number of rows** (العدد الأقصى للصفوف) |
+| Write data<br>كتابة بيانات | **Table** (جدول), **What to write** (ما الذي يُكتب), **Values to pass, one per line** (القيم المرسلة، واحدة في كل سطر) |
+| Delete data<br>حذف بيانات | **Table** (جدول), **Condition** (شرط), **Question before the action** (سؤال قبل الإجراء) |
+| Condition<br>شرط | **Condition** (شرط) |
+| Loop<br>حلقة | **For each** (لكل), **Number of times** (عدد المرات), **Stop when** (التوقف عندما) |
+| Calculate<br>حساب | **Formula** (الصيغة الحسابية), **Decimals** (المنازل العشرية) |
+| Call API<br>استدعاء API | **Method** (الطريقة), **Address** (العنوان), **Headers, one per line** (الترويسات، واحدة في كل سطر), **Request body** (نص الطلب), **Time limit in seconds** (حد الوقت بالثواني) |
+| Ask model<br>سؤال نموذج | **Question** (سؤال), **Time limit in seconds** (حد الوقت بالثواني) |
+| Run agent<br>تشغيل وكيل | **Question** (سؤال), **Time limit in seconds** (حد الوقت بالثواني) |
+| Check permission<br>التحقق من الصلاحية | **Role allowed** (الدور المسموح) |
+| Send email<br>إرسال بريد | **To** (إلى), **Subject** (الموضوع), **Question before the action** (سؤال قبل الإجراء) |
+| Schedule task<br>جدولة مهمة | **Repeat every, in seconds** (التكرار كل، بالثواني) |
+| Compose email | **To** (إلى), **Subject** (الموضوع) |
+| Show message<br>عرض رسالة | **Message** (رسالة), **Kind of message** (نوع الرسالة) |
+| رابط بين خطوات | **Followed when** (يُتبع عندما), **Condition** (شرط), **Priority** (الأولوية), **Wait in milliseconds** (الانتظار بالملي ثانية), **Values to pass, one per line** (القيم المرسلة، واحدة في كل سطر), **Active** (نشط) |
+| ملف | **Back up** (النسخ الاحتياطي), **Copies to keep** (النسخ المحفوظة), **Separator** (الفاصل), **Read only** (للقراءة فقط), **Create the tables** (إنشاء الجداول), **First rows to add** (أول الصفوف المضافة) |
+| خادم قاعدة بيانات | **Port** (المنفذ), **Schema** (المخطط), **User name** (اسم المستخدم), **Environment variable of the password** (متغير البيئة لكلمة المرور), **Encrypted connection** (اتصال مشفّر), **Maximum number of connections** (العدد الأقصى للاتصالات), **Time limit in seconds** (حد الوقت بالثواني), **Read only** (للقراءة فقط), **Create the tables** (إنشاء الجداول), **First rows to add** (أول الصفوف المضافة) |
 
 </div>

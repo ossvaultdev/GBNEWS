@@ -100,7 +100,7 @@ MCPSoftMaker, after it checks that it is compatible.
 ### How it works
 
 1. **Create** a project: choose the language, the type of program and the framework, or import
-   one of the 53 [examples](./MCPSoftMaker/Examples/README.md), or bring in a program written
+   one of the 65 [examples](./MCPSoftMaker/Examples/README.md), or bring in a program written
    outside MCPSoftMaker. MCPSoftMaker writes a small program that already starts, with a Git repository.
 2. **Draw** the screens, the links between them, the functions and the data.
 3. **Ask** Claude Code to write the program, from the interface or from a Claude Code
@@ -140,8 +140,12 @@ GitHub Actions and a Dockerfile (for web projects) can be added at creation.
 | **APPLICATIONS** | Starts and manages the finalized programs |
 
 Ready-made screens and plugs exist for science, administration, finance, video and audio
-editing, and video games. The financial functions of LM Market Pulse and a REST server
-can be added to a project as C# code.
+editing, and video games. A REST server can be added to a project as C# code.
+
+Two buttons at the top right choose the view: **SIMPLY**, the first one, shows only what a small
+program needs, and **EXPERT** shows every page and option. In both, each object can be prepared
+before Claude Code writes the code: in EXPERT with its properties, in both with the **ACTIONS**
+menu. **DATA** has an editor for the tables and the rows of the database.
 
 ### Start
 

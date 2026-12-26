@@ -13,12 +13,12 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 | [安装指南](Installation.md) ([PDF](Installation.pdf)) | 如何下载并安装程序，以及将其连接到 Claude |
 | [用户指南](UserGuide.md) ([PDF](UserGuide.pdf)) | 如何安装和使用本程序，逐步说明 |
 | [参考指南](Guide.md) ([PDF](Guide.pdf)) | 每个页面、选项、格式和限制 |
-| [示例](../../Examples/README.md) | 53 个可导入的项目（英文） |
+| [示例](../../Examples/README.md) | 65 个可导入的项目（英文） |
 | [所有语言](../README.md) | 十一种语言的文档 |
 
 ## 图片导览
 
-**1. 从示例开始，或从新项目开始。** 其中 18 个示例是带测试的完整程序，35 个是可供修改并交由其编写的设计。
+**1. 从示例开始，或从新项目开始。** 其中 18 个示例是带测试的完整程序，47 个是可供修改并交由其编写的设计。
 
 ![EXAMPLES 页面](../images/examples.png)
 
@@ -50,10 +50,12 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **本地优先**：项目位于带有 Git 仓库的本地文件夹中。可以连接并同步已有的 GitHub 仓库。
 - **编辑器**：查找 Visual Studio Code、Cursor、Visual Studio 和 Rider，并在 Visual Studio Code 和 Cursor 中安装该语言的扩展。
 - **工作区**：每个项目一个工作区，按组排列。树形图显示整个项目。工作区可以锁定。
+- **SIMPLY 和 EXPERT**：右上角的两个按钮用于选择视图。SIMPLY 是初始视图，只显示小程序所需的内容。EXPERT 显示所有页面和选项。
 - **DESIGN**：把插件（控件或端点）拖到屏幕上，移动并调整大小，然后从橙色圆点拖到另一个插件以建立链接。
 - **LINKS**：窗口、MDI 子窗口、工作区、对话框、页面或资源及其相互链接的地图。
 - **FUNCTIONS**：彼此相连并与项目对象相连的步骤。
-- **DATA**：SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV 或 XML，带有表。SQLite 和文件存储可以在项目文件夹中创建。
+- **属性和操作**：屏幕、插件、链接、函数、步骤和数据都有自己的属性，可在 Claude Code 编写代码之前设置。ACTIONS 菜单可立即完成常见工作：复制、对齐、反转链接、插入步骤、整理。
+- **DATA**：SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV 或 XML，带有表。SQLite 和文件存储可以在项目文件夹中创建。编辑器可以建立表、显示和修改文件中的行，并运行 SQL 命令。
 - **MODELS**：一个向导（Scenario、Data、Train、Evaluate、Use），在您的电脑上训练小型文本生成器或文本分类器，或添加已有的 Ollama 模型（LLM 或多模态）。
 - **AGENTS**：供您的程序使用的简单或递归 AI 代理，使用 Claude 或 Ollama。
 - **CLAUDE TOOLS**：供 Claude Code 使用的技能、子代理、钩子和 MCP 服务器。
@@ -62,7 +64,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **APPLICATIONS**：已定稿的程序及其版本和说明，可以启动、停止、更新或移除。
 - **PROJECTS**：复制、重命名、导出、导入或移除数据库中的项目。导出的项目是一个 `.softmaker` 文件，可包含或不包含源代码。机密信息和 Git 忽略的文件不会放入其中。
 - **十一种语言**：界面默认为英文。右上角的列表可将其切换为法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语、俄语或印地语，每个页面的布局保持不变。
-- **EXAMPLES**：覆盖所有框架的 53 个项目，位于 [Examples](../../Examples/README.md) 文件夹中。
+- **EXAMPLES**：覆盖所有框架的 65 个项目，位于 [Examples](../../Examples/README.md) 文件夹中。
 
 ### 桌面应用
 
@@ -116,9 +118,8 @@ DESIGN 和 FUNCTIONS 的工具板提供用于科学、行政、金融、视频�
 | 项目 | 内容 |
 | --- | --- |
 | `<Name>.Models` | 训练好的模型和 Ollama 客户端，不需要任何软件包 |
-| `<Name>.Finance` | LM Market Pulse 的功能：价格、指标、预测、新闻、经济数据序列、股息和拆股 |
 | `<Name>.Agents` | AI 代理及其限制（轮次、层级、代理、令牌、分钟）和审批 |
-| `<Name>.Api` | 供模型、金融功能和代理使用的 REST 服务器 |
+| `<Name>.Api` | 供模型和代理使用的 REST 服务器 |
 | `<Name>.Security` | 自制的安全库：各种密码、TCP 以及后量子 ML-KEM，不依赖任何包 |
 
 Claude 代理使用 Claude API，其费用与 Claude Code 分开计算：
@@ -169,7 +170,7 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 - GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
 - RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令尚未从 RUN 中试过。手机应用无法定稿。
-- Claude Code 从 35 个设计示例编写的程序尚未经过测试。
+- Claude Code 从 47 个设计示例编写的程序尚未经过测试。
 - 导入的项目包含可能由他人编写的代码：只有在您信任作者时才运行它。
 - GitHub 仓库必须已经存在：MCPSoftMaker 不会创建它。
 - 同步冲突绝不会被强制处理：同步会被取消，必须在编辑器中解决冲突。
@@ -180,7 +181,6 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 - 用于电脑的 .NET MAUI 已在 Windows 上构建并启动，未在 Mac 上测试。
 - 代理是用模拟的 Claude 和 Ollama 服务器测试的，未使用真实服务。
 - 训练出的小模型会模仿您文本的风格：它不了解任何事实。多模态模型通过 Ollama 使用，而不是创建。
-- 预测不构成财务建议。
 - REST 服务器只响应本机，并且没有登录功能。发布之前，请添加登录功能并使用 HTTPS。
 - 服务器数据库在设计中描述；连接由 Claude Code 编写。
 
@@ -198,7 +198,7 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 
 ## 结构
 
-- `src/MCPSoftMaker.Core`：元数据、项目文件、软件包、运行、应用、模型、代理、金融、Git、编辑器和 Claude Code。`Portable` 和 `Templates` 存放复制到项目中的代码。
+- `src/MCPSoftMaker.Core`：元数据、项目文件、软件包、运行、应用、模型、代理、Git、编辑器和 Claude Code。`Portable` 和 `Templates` 存放复制到项目中的代码。
 - `src/MCPSoftMaker`：Avalonia 界面，以及使用 `--mcp` 的 MCP 服务器。
 - `Examples`：每个示例一个文件夹，会复制到程序旁边。
 - `Install`：适用于 Windows、Linux 和 macOS 的图形化向导安装程序。
