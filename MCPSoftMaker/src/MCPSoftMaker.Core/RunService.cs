@@ -57,7 +57,7 @@ public static partial class RunService
         "litestar" => "http://127.0.0.1:8000/schema",
         "react" or "react-jsx" or "vue" => "http://localhost:5173",
         "express-ejs" or "axum-askama" => "http://localhost:3000",
-        "express" or "axum" => "http://localhost:3000/api/status",
+        "express" or "axum" or "fastify" => "http://localhost:3000/api/status",
         "spring-thymeleaf" => "http://localhost:8080",
         "spring-api" or "javalin" => "http://localhost:8080/api/status",
         "drogon" => "http://localhost:8080",

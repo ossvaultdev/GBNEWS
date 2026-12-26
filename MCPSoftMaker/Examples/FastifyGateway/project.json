@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "name": "FastifyGateway",
+  "category": "Web APIs",
+  "description": "A link-shortening API built with Fastify: create short codes and follow them.",
+  "guide": "Run it with Node.js: npm install, then start it and call /api/status. Links.ts holds the codes apart from the routes. Ask Claude Code for a click count.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "typescript",
+  "framework": "fastify",
+  "screens": [
+    {
+      "name": "Links",
+      "kind": "Resource",
+      "notes": "The short links.",
+      "width": 800,
+      "height": 360,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "GET",
+          "name": "Status",
+          "text": "/api/status",
+          "x": 24,
+          "y": 24,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "POST",
+          "name": "Shorten",
+          "text": "/api/links",
+          "x": 24,
+          "y": 80,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "GET",
+          "name": "Follow",
+          "text": "/api/links/{code}",
+          "x": 24,
+          "y": 136,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "DELETE",
+          "name": "Remove",
+          "text": "/api/links/{code}",
+          "x": 24,
+          "y": 192,
+          "width": 520,
+          "height": 40
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "ShortenLink",
+      "notes": "Creates a short code for a long address.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Links.Shorten",
+          "detail": "Request"
+        },
+        {
+          "kind": "Calculate",
+          "x": 260,
+          "y": 40,
+          "detail": "Links.code(url)"
+        },
+        {
+          "kind": "Write data",
+          "x": 480,
+          "y": 40,
+          "detail": "Keep code and url"
+        },
+        {
+          "kind": "Set value",
+          "x": 700,
+          "y": 40,
+          "detail": "201: the short link"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ]
+    }
+  ]
+}

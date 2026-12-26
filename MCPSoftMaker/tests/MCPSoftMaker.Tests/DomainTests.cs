@@ -69,9 +69,11 @@ public class DomainTests
             var kinds = Catalog.ControlsFor(type).Select(c => c.Kind).ToArray();
             Assert.Equal(kinds.Length, kinds.Distinct().Count());
             Assert.All(kinds, k => Assert.Equal(k, Catalog.Control(k).Kind));
-            // Each language can create each type.
-            Assert.All(Catalog.Languages, l => Assert.NotEmpty(Catalog.FrameworksFor(l.Id, type)));
         }
+        // Every language can build a desktop application; a phone application needs a language that targets phones.
+        Assert.All(Catalog.Languages, l => Assert.NotEmpty(Catalog.FrameworksFor(l.Id, ProjectType.Gui)));
+        // Every kind of project can be built by at least one language.
+        Assert.All(Enum.GetValues<ProjectType>(), t => Assert.Contains(Catalog.Languages, l => Catalog.FrameworksFor(l.Id, t).Count > 0));
         Assert.Equal(Catalog.Nodes.Count, Catalog.Nodes.Select(n => n.Kind).Distinct().Count());
         Assert.DoesNotContain(Catalog.NodesFor(ProjectType.Gui), n => n.Category == "Mobile");
         foreach (var category in new[] { "Science", "Administration", "Finance", "Video and audio", "Games" })

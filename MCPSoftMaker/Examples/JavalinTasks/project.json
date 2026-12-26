@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "name": "JavalinTasks",
+  "category": "Web APIs",
+  "description": "A task-list API written with Javalin: add tasks and mark them done.",
+  "guide": "Run it with Java, Maven and Javalin, then call /api/status. Tasks.java holds the rules apart from the handlers. Ask Claude Code for due dates.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "java",
+  "framework": "javalin",
+  "screens": [
+    {
+      "name": "Tasks",
+      "kind": "Resource",
+      "notes": "The tasks and their state.",
+      "width": 800,
+      "height": 360,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "GET",
+          "name": "Status",
+          "text": "/api/status",
+          "x": 24,
+          "y": 24,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "GET",
+          "name": "ListTasks",
+          "text": "/api/tasks",
+          "x": 24,
+          "y": 80,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "POST",
+          "name": "AddTask",
+          "text": "/api/tasks",
+          "x": 24,
+          "y": 136,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "PUT",
+          "name": "CompleteTask",
+          "text": "/api/tasks/{id}/done",
+          "x": 24,
+          "y": 192,
+          "width": 520,
+          "height": 40
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "CompleteOneTask",
+      "notes": "Marks a task as done.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Tasks.CompleteTask",
+          "detail": "Request"
+        },
+        {
+          "kind": "Condition",
+          "x": 260,
+          "y": 40,
+          "detail": "Does the task exist?"
+        },
+        {
+          "kind": "Write data",
+          "x": 480,
+          "y": 40,
+          "detail": "Mark it done"
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 160,
+          "detail": "404: no such task"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "yes"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "label": "no"
+        }
+      ]
+    }
+  ]
+}
