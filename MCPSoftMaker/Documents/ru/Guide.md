@@ -747,7 +747,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | Русский |
 | --- | --- |
-| ACTIVATE | АКТИВИРОВАТЬ |
 | ADD OR CHANGE | НОВОЕ / ПРАВКА |
 | ADD READY-MADE SCREENS | ДОБАВИТЬ ГОТОВЫЕ ЭКРАНЫ |
 | ADD TO PROJECT | В ПРОЕКТ |
@@ -770,7 +769,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DATA | ДАННЫЕ |
 | DECLINE AND QUIT | ОТКЛОНИТЬ И ВЫЙТИ |
 | DELETE | УДАЛИТЬ |
-| DEMO | ДЕМО |
 | DESIGN | МАКЕТ |
 | DUPLICATE | КОПИЯ |
 | EXAMPLES | ПРИМЕРЫ |

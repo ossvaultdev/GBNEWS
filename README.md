@@ -170,15 +170,7 @@ options to register the tools in Claude Code, Claude Desktop, Visual Studio Code
 Studio, is in [MCPSoftMaker/Install](./MCPSoftMaker/Install/README.md). The installer, and the
 program on its first run, show a legal notice that must be accepted before use.
 
-### Demo, license and the store
-
-MCPSoftMaker starts as a free **demo**: you can design, run and try everything. Finalizing a
-distributable program and exporting a project are unlocked by a **license key**. Entering the
-key turns the demo into the **full version** in place — no reinstall. The key is bought on the
-**store website** in [MCPSoftMaker/WebServer](./MCPSoftMaker/WebServer/README.md), a C# Razor
-site (Windows and Linux, eleven languages) where a visitor registers, pays **$1** by card,
-PayPal or bank transfer, and receives a license. It stores its customers and orders in a
-database, and shows the legal notices for the sale.
+### Using it from Claude Code
 
 To use it from Claude Code in this repository, build the server once, restart Claude Code,
 approve the `softmaker` server, then type `/softmaker`:

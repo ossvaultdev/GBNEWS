@@ -747,7 +747,6 @@ As palavras da interface em inglês, como nas imagens, e em português, quando e
 
 | English | Português |
 | --- | --- |
-| ACTIVATE | ATIVAR |
 | ADD OR CHANGE | ADICIONAR / MUDAR |
 | ADD READY-MADE SCREENS | ADICIONAR ECRÃS PRONTOS |
 | ADD TO PROJECT | ADICIONAR |
@@ -770,7 +769,6 @@ As palavras da interface em inglês, como nas imagens, e em português, quando e
 | DATA | DADOS |
 | DECLINE AND QUIT | RECUSAR E SAIR |
 | DELETE | ELIMINAR |
-| DEMO | DEMO |
 | DESIGN | DESENHO |
 | DUPLICATE | DUPLICAR |
 | EXAMPLES | EXEMPLOS |

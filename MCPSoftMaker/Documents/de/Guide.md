@@ -747,7 +747,6 @@ Die Wörter der Oberfläche auf Englisch, wie in den Bildern, und auf Deutsch, w
 
 | English | Deutsch |
 | --- | --- |
-| ACTIVATE | AKTIVIEREN |
 | ADD OR CHANGE | NEU / ÄNDERN |
 | ADD READY-MADE SCREENS | FERTIGE BILDSCHIRME |
 | ADD TO PROJECT | ZUM PROJEKT |
@@ -770,7 +769,6 @@ Die Wörter der Oberfläche auf Englisch, wie in den Bildern, und auf Deutsch, w
 | DATA | DATEN |
 | DECLINE AND QUIT | ABLEHNEN UND BEENDEN |
 | DELETE | LÖSCHEN |
-| DEMO | DEMO |
 | DESIGN | ENTWURF |
 | DUPLICATE | DUPLIZIEREN |
 | EXAMPLES | BEISPIELE |

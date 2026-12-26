@@ -747,7 +747,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | 日本語 |
 | --- | --- |
-| ACTIVATE | アクティベート |
 | ADD OR CHANGE | 追加・変更 |
 | ADD READY-MADE SCREENS | 既製の画面を追加 |
 | ADD TO PROJECT | プロジェクトに追加 |
@@ -770,7 +769,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DATA | データ |
 | DECLINE AND QUIT | 拒否して終了 |
 | DELETE | 削除 |
-| DEMO | デモ |
 | DESIGN | 設計 |
 | DUPLICATE | 複製 |
 | EXAMPLES | 例 |

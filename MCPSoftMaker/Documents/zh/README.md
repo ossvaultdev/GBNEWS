@@ -47,7 +47,6 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **导入程序**：引入在 MCPSoftMaker 之外编写的程序。它会识别语言和框架，检查 MCPSoftMaker 是否能够构建它，显示一个验证窗口，并在你确认后将其复制到新项目中，创建一个 Git 仓库，并可推送到 GitHub。构建输出、缓存以及可能包含机密的文件会被排除在外。
 - **有无 Claude Code 皆可**：设计、生成脚手架、在你自己的编辑器中编辑、运行、导出和导入全部无需 Claude Code 即可工作。只有在从 CLAUDE CODE 页面让 MCPSoftMaker 为你编写程序时才需要它。
 - **本地优先**：项目位于带有 Git 仓库的本地文件夹中。可以连接并同步已有的 GitHub 仓库。
-- **演示版与完整版**：MCPSoftMaker 以免费演示版启动；在商店购买的许可证密钥会就地解锁完整版，而完成和导出程序需要完整版。安装程序和首次运行时会显示法律声明，使用前必须接受。
 - **编辑器**：查找 Visual Studio Code、Cursor、Visual Studio 和 Rider，并在 Visual Studio Code 和 Cursor 中安装该语言的扩展。
 - **工作区**：每个项目一个工作区，按组排列。树形图显示整个项目。工作区可以锁定。
 - **DESIGN**：把插件（控件或端点）拖到屏幕上，移动并调整大小，然后从橙色圆点拖到另一个插件以建立链接。
@@ -234,7 +233,6 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 - `src/MCPSoftMaker`：Avalonia 界面，以及使用 `--mcp` 的 MCP 服务器。
 - `Examples`：每个示例一个文件夹，会复制到程序旁边。
 - `Install`：适用于 Windows、Linux 和 macOS 的图形化向导安装程序。
-- `WebServer`：一个用 C# Razor 编写的网站，用于销售 MCPSoftMaker，可部署于 Windows 或 Linux 服务器。
 - `Documents`：十一种语言的文档，每种译文一个文件夹。`python build.py` 生成它们的 PDF 文件。
 - `tests/MCPSoftMaker.Tests`：核心、软件包、界面（模拟鼠标）、MCP 服务器、生成的代码和示例。`Screenshots.cs` 会重新绘制指南中的图片。
 
