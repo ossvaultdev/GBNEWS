@@ -33,11 +33,17 @@ public sealed partial class ExamplesViewModel : WorkPage
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSelection))]
     [NotifyPropertyChangedFor(nameof(Content))]
+    [NotifyPropertyChangedFor(nameof(SelectedDescription))]
+    [NotifyPropertyChangedFor(nameof(SelectedGuide))]
     public partial ExampleInfo? Selected { get; set; }
     [ObservableProperty] public partial string Name { get; set; } = "";
     [ObservableProperty] public partial string ParentFolder { get; set; }
 
     public bool HasSelection => Selected is not null;
+    /// <summary>The description of the chosen example, in the language of the interface.</summary>
+    public string SelectedDescription => Selected?.Document.Description is { Length: > 0 } d ? Translator.T(d) : "";
+    /// <summary>What to do with the chosen example, in the language of the interface.</summary>
+    public string SelectedGuide => Selected?.Document.Guide is { Length: > 0 } g ? Translator.T(g) : "";
     /// <summary>What the project will hold.</summary>
     public string Content => Selected?.Document is not { } d ? "" : string.Join(Environment.NewLine, new[]
     {
@@ -49,7 +55,12 @@ public sealed partial class ExamplesViewModel : WorkPage
 
     private static string List(string title, IEnumerable<string> names) => string.Join(", ", names) is { Length: > 0 } text ? $"{Translator.T(title)}: {text}" : "";
 
-    public override void Rewrite() => OnPropertyChanged(nameof(Content));
+    public override void Rewrite()
+    {
+        OnPropertyChanged(nameof(Content));
+        OnPropertyChanged(nameof(SelectedDescription));
+        OnPropertyChanged(nameof(SelectedGuide));
+    }
 
     partial void OnCategoryChanged(string value) => Load();
     partial void OnSearchChanged(string value) => Load();

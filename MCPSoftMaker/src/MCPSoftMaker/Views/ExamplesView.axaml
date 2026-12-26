@@ -39,9 +39,9 @@
           <ScrollViewer>
             <StackPanel Spacing="10">
               <TextBlock Classes="title" Text="{Binding Selected.Name}" />
-              <TextBlock Text="{Binding Selected.Document.Description}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding SelectedDescription}" TextWrapping="Wrap" />
               <l:Phrase Classes="section" English="What to do with it" />
-              <TextBlock Text="{Binding Selected.Document.Guide}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding SelectedGuide}" TextWrapping="Wrap" />
               <l:Phrase Classes="section" English="What it holds" />
               <TextBlock Text="{Binding Content}" TextWrapping="Wrap" />
               <l:Phrase Classes="hint" IsVisible="{Binding Selected.HasCode}" English="WORKING PROGRAM: its code is included. Import it, then start it in RUN." />
