@@ -57,6 +57,9 @@ are designs to change and to have written.
   MCPSoftMaker write a program for you from the CLAUDE CODE page.
 - **Local first**: the project lives in a local folder with a Git repository. An
   existing GitHub repository can be connected and synchronized.
+- **Demo and full version**: MCPSoftMaker starts as a free demo; a license key bought on the
+  store unlocks the full version in place, which finalizing and exporting a program need. A
+  legal notice, shown by the installer and on first run, must be accepted before use.
 - **Editor**: finds Visual Studio Code, Cursor, Visual Studio and Rider, and
   installs the extensions of the language in Visual Studio Code and Cursor.
 - **Workspaces**: one workspace per project, in groups. A tree shows the whole
@@ -308,6 +311,7 @@ data source: neither is encrypted. The design is also written to
 - `src/MCPSoftMaker`: Avalonia interface, and MCP server with `--mcp`.
 - `Examples`: one folder for each example, copied beside the program.
 - `Install`: the graphical wizard installer for Windows, Linux and macOS.
+- `WebServer`: a C# Razor website to sell MCPSoftMaker, for a Windows or Linux server.
 - `Documents`: the documents in eleven languages, one folder for each translation.
   `python build.py` writes their PDF files.
 - `tests/MCPSoftMaker.Tests`: core, packages, interface (simulated mouse), MCP server,

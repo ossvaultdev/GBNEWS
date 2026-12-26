@@ -747,6 +747,7 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 
 | English | Italiano |
 | --- | --- |
+| ACTIVATE | ATTIVA |
 | ADD OR CHANGE | AGGIUNGI / MODIFICA |
 | ADD READY-MADE SCREENS | AGGIUNGI SCHERMATE PRONTE |
 | ADD TO PROJECT | AGGIUNGI |
@@ -767,7 +768,9 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | CREATE REST API SERVER | CREA SERVER REST API |
 | CREATE THE FILE | CREA IL FILE |
 | DATA | DATI |
+| DECLINE AND QUIT | RIFIUTA ED ESCI |
 | DELETE | ELIMINA |
+| DEMO | DEMO |
 | DESIGN | DISEGNO |
 | DUPLICATE | DUPLICA |
 | EXAMPLES | ESEMPI |
@@ -779,6 +782,7 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | FOLDER MISSING | CARTELLA ASSENTE |
 | FUNCTIONS | FUNZIONI |
 | GENERATE | GENERA |
+| I ACCEPT | ACCETTO |
 | IMPORT | IMPORTA |
 | IMPORT A PROGRAM | IMPORTA UN PROGRAMMA |
 | IMPORT A PROJECT | IMPORTA UN PROGETTO |

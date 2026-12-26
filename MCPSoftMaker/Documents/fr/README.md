@@ -47,6 +47,7 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 - **Importer un programme** : intégrez un programme écrit en dehors de MCPSoftMaker. Il reconnaît le langage et le framework, vérifie que MCPSoftMaker peut le compiler, affiche une fenêtre de validation et, après votre confirmation, le copie dans un nouveau projet, démarre un dépôt Git et peut le pousser vers GitHub. Les sorties de compilation, les caches et les fichiers pouvant contenir des secrets sont exclus.
 - **Avec ou sans Claude Code** : la conception, la génération, l'édition dans votre propre éditeur, l'exécution, l'exportation et l'importation fonctionnent toutes sans Claude Code. Il n'est nécessaire que pour faire écrire un programme par MCPSoftMaker depuis la page CLAUDE CODE.
 - **Local d'abord** : le projet se trouve dans un dossier local avec un dépôt Git. Un dépôt GitHub existant peut être relié et synchronisé.
+- **Démo et version complète** : MCPSoftMaker démarre comme une démo gratuite ; une clé de licence achetée sur la boutique débloque la version complète sur place, nécessaire pour finaliser et exporter un programme. Un avis légal, affiché par l'installateur et au premier lancement, doit être accepté avant utilisation.
 - **Éditeur** : trouve Visual Studio Code, Cursor, Visual Studio et Rider, et installe les extensions du langage dans Visual Studio Code et Cursor.
 - **Espaces de travail** : un par projet, rangés par groupes. Un arbre montre tout le projet. Un espace de travail peut être verrouillé.
 - **DESIGN** : faites glisser des plugs (contrôles ou points d'accès) sur un écran, déplacez-les et changez leur taille, puis tirez d'un point orange vers un autre plug pour les relier.
@@ -233,6 +234,7 @@ Définissez `MCPSOFTMAKER_DB` pour utiliser un autre fichier. Les programmes C# 
 - `src/MCPSoftMaker` : interface Avalonia, et serveur MCP avec `--mcp`.
 - `Examples` : un dossier par exemple, copié à côté du programme.
 - `Install` : l'installateur graphique de type assistant pour Windows, Linux et macOS.
+- `WebServer` : un site web en C# Razor pour vendre MCPSoftMaker, pour un serveur Windows ou Linux.
 - `Documents` : les documents en onze langues, un dossier par traduction. `python build.py` écrit leurs fichiers PDF.
 - `tests/MCPSoftMaker.Tests` : noyau, paquets, interface (souris simulée), serveur MCP, code généré et exemples. `Screenshots.cs` redessine les images des guides.
 

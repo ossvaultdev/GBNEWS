@@ -747,6 +747,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | Русский |
 | --- | --- |
+| ACTIVATE | АКТИВИРОВАТЬ |
 | ADD OR CHANGE | НОВОЕ / ПРАВКА |
 | ADD READY-MADE SCREENS | ДОБАВИТЬ ГОТОВЫЕ ЭКРАНЫ |
 | ADD TO PROJECT | В ПРОЕКТ |
@@ -767,7 +768,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CREATE REST API SERVER | СОЗДАТЬ REST-СЕРВЕР |
 | CREATE THE FILE | СОЗДАТЬ ФАЙЛ |
 | DATA | ДАННЫЕ |
+| DECLINE AND QUIT | ОТКЛОНИТЬ И ВЫЙТИ |
 | DELETE | УДАЛИТЬ |
+| DEMO | ДЕМО |
 | DESIGN | МАКЕТ |
 | DUPLICATE | КОПИЯ |
 | EXAMPLES | ПРИМЕРЫ |
@@ -779,6 +782,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FOLDER MISSING | НЕТ ПАПКИ |
 | FUNCTIONS | ФУНКЦИИ |
 | GENERATE | СОЗДАТЬ |
+| I ACCEPT | Я ПРИНИМАЮ |
 | IMPORT | ИМПОРТ |
 | IMPORT A PROGRAM | ИМПОРТИРОВАТЬ ПРОГРАММУ |
 | IMPORT A PROJECT | ИМПОРТ ПРОЕКТА |
