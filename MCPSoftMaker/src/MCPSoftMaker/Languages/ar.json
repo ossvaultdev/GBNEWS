@@ -1149,5 +1149,20 @@
   "Import a program": "استيراد برنامج",
   "Choose a program folder written outside MCPSoftMaker": "اختر مجلد برنامج مكتوب خارج MCPSoftMaker",
   "Claude Code is not installed. You can still queue a request for later, edit the code in your editor, run and export. Install Claude Code, or its editor extension, to let MCPSoftMaker write the program for you.": "Claude Code غير مثبَّت. لا يزال بإمكانك إدراج طلب للاحقاً، وتحرير الشيفرة في محرّرك، والتشغيل والتصدير. ثبّت Claude Code أو إضافته للمحرّر لكي يكتب MCPSoftMaker البرنامج نيابةً عنك.",
-  "Asks Claude Code to write the program. Needs Claude Code installed; the rest of MCPSoftMaker works without it.": "يطلب من Claude Code كتابة البرنامج. يتطلّب تثبيت Claude Code؛ وبقية MCPSoftMaker تعمل بدونه."
+  "Asks Claude Code to write the program. Needs Claude Code installed; the rest of MCPSoftMaker works without it.": "يطلب من Claude Code كتابة البرنامج. يتطلّب تثبيت Claude Code؛ وبقية MCPSoftMaker تعمل بدونه.",
+  "DEMO": "نسخة تجريبية",
+  "ACTIVATE": "تفعيل",
+  "Enter your license key to unlock the full version.": "أدخِل مفتاح رخصتك لفتح النسخة الكاملة.",
+  "Enter your license key. You can buy one on the MCPSoftMaker store.": "أدخِل مفتاح رخصتك. يمكنك شراء واحد من متجر MCPSoftMaker.",
+  "Thank you. MCPSoftMaker is now the full version.": "شكراً لك. أصبح MCPSoftMaker الآن النسخة الكاملة.",
+  "That license key is not valid. You can buy one on the MCPSoftMaker store.": "مفتاح الرخصة هذا غير صالح. يمكنك شراء واحد من متجر MCPSoftMaker.",
+  "This is the demo. Enter your license key to finalize and ship your program.": "هذه هي النسخة التجريبية. أدخِل مفتاح رخصتك لإنهاء برنامجك وتسليمه.",
+  "This is the demo. Enter your license key to export your project.": "هذه هي النسخة التجريبية. أدخِل مفتاح رخصتك لتصدير مشروعك.",
+  "Before you use MCPSoftMaker": "قبل استخدام MCPSoftMaker",
+  "MCPSoftMaker is provided \"as is\", without warranty of any kind.": "يُقدَّم MCPSoftMaker \"كما هو\" دون أي ضمان من أي نوع.",
+  "To the fullest extent permitted by law, the author declines all responsibility for any damage, data loss or lost profit arising from the use of this software or the code it produces.": "إلى أقصى حدّ يسمح به القانون، يُخلي المؤلف مسؤوليته عن أي ضرر أو فقدان بيانات أو خسارة أرباح ناتجة عن استخدام هذا البرنامج أو الشيفرة التي يُنتجها.",
+  "MCPSoftMaker is proprietary software. The code you generate with it belongs to you and is your responsibility.": "MCPSoftMaker برنامج مملوك. الشيفرة التي تُنشئها به ملك لك وعلى مسؤوليتك.",
+  "You must accept this notice to use MCPSoftMaker. If you do not agree, decline and the program will close.": "يجب أن تقبل هذا الإشعار لاستخدام MCPSoftMaker. إن لم توافق، فارفض وسيُغلق البرنامج.",
+  "I ACCEPT": "أوافق",
+  "DECLINE AND QUIT": "رفض وخروج"
 }

@@ -10,7 +10,7 @@ using MCPSoftMaker.Installer.Core;
 
 namespace MCPSoftMaker.Installer.ViewModels;
 
-public enum WizardPage { Welcome, Options, Working, Finished }
+public enum WizardPage { Welcome, Legal, Options, Working, Finished }
 public enum InstallMode { Install, Repair, Uninstall }
 
 public sealed partial class InstallerViewModel : ObservableObject
@@ -54,6 +54,10 @@ public sealed partial class InstallerViewModel : ObservableObject
     [ObservableProperty] public partial bool Failed { get; set; }
     public ObservableCollection<string> Log { get; } = [];
 
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(NextCommand))]
+    public partial bool AcceptedLegal { get; set; }
+
     // ---- Texts, re-read when the language or the mode changes.
     public string Title => Strings["MCPSoftMaker Setup"];
     public string Tagline => Strings["Design programs and have Claude Code write them."];
@@ -76,10 +80,20 @@ public sealed partial class InstallerViewModel : ObservableObject
     public string CancelText => Strings["Cancel"];
     public string CloseText => Strings["Close"];
     public string WelcomeText => Strings["Welcome"];
+    public string LegalHeading => Strings["Legal notice"];
+    public string LegalTitle => Strings["Before you use MCPSoftMaker"];
+    public string LegalPara1 => Strings["MCPSoftMaker is provided \"as is\", without warranty of any kind."];
+    public string LegalPara2 => Strings["To the fullest extent permitted by law, the author declines all responsibility for any damage, data loss or lost profit arising from the use of this software or the code it produces."];
+    public string LegalPara3 => Strings["MCPSoftMaker is proprietary software. The code you generate with it belongs to you and is your responsibility."];
+    public string LegalAcceptText => Strings["I have read and accept the notice above."];
     public bool RightToLeft => Strings.RightToLeft;
 
     public bool ShowOptions => Mode != InstallMode.Uninstall;
     public string ActionText => Mode switch { InstallMode.Install => InstallText, InstallMode.Repair => RepairText, _ => UninstallText };
+
+    /// <summary>The Back/proceed buttons show on the legal and options pages.</summary>
+    public bool ShowProceed => Page is WizardPage.Legal or WizardPage.Options;
+    public string ProceedText => Page == WizardPage.Legal ? NextText : ActionText;
 
     public string Result => Failed ? "" : Mode switch
     {
@@ -89,6 +103,7 @@ public sealed partial class InstallerViewModel : ObservableObject
     };
 
     public bool OnWelcome => Page == WizardPage.Welcome;
+    public bool OnLegal => Page == WizardPage.Legal;
     public bool OnOptions => Page == WizardPage.Options;
     public bool OnWorking => Page == WizardPage.Working;
     public bool OnFinished => Page == WizardPage.Finished;
@@ -101,7 +116,8 @@ public sealed partial class InstallerViewModel : ObservableObject
             nameof(InstallDesc), nameof(RepairDesc), nameof(UninstallDesc), nameof(LocationLabel), nameof(DesktopShortcutText),
             nameof(IntegrationsHeading), nameof(ClaudeCodeText), nameof(ClaudeDesktopText), nameof(VisualStudioCodeText), nameof(VisualStudioText),
             nameof(BackText), nameof(NextText), nameof(CancelText), nameof(CloseText), nameof(WelcomeText), nameof(RightToLeft),
-            nameof(ShowOptions), nameof(ActionText), nameof(Result), nameof(SelectedLanguage)
+            nameof(LegalHeading), nameof(LegalTitle), nameof(LegalPara1), nameof(LegalPara2), nameof(LegalPara3), nameof(LegalAcceptText),
+            nameof(ShowOptions), nameof(ActionText), nameof(ShowProceed), nameof(ProceedText), nameof(Result), nameof(SelectedLanguage)
         })
         {
             OnPropertyChanged(name);
@@ -110,13 +126,14 @@ public sealed partial class InstallerViewModel : ObservableObject
 
     partial void OnPageChanged(WizardPage value)
     {
-        foreach (var name in new[] { nameof(OnWelcome), nameof(OnOptions), nameof(OnWorking), nameof(OnFinished) }) OnPropertyChanged(name);
+        foreach (var name in new[] { nameof(OnWelcome), nameof(OnLegal), nameof(OnOptions), nameof(OnWorking), nameof(OnFinished), nameof(CanGoBack), nameof(ShowProceed), nameof(ProceedText) }) OnPropertyChanged(name);
         NextCommand.NotifyCanExecuteChanged();
         BackCommand.NotifyCanExecuteChanged();
     }
 
+    // Installing requires accepting the legal notice first; repairing and uninstalling do not.
     [RelayCommand]
-    private void ChooseInstall() { Mode = InstallMode.Install; GoOptionsOrRun(); }
+    private void ChooseInstall() { Mode = InstallMode.Install; Page = WizardPage.Legal; }
 
     [RelayCommand]
     private void ChooseRepair() { Mode = InstallMode.Repair; GoOptionsOrRun(); }
@@ -133,13 +150,28 @@ public sealed partial class InstallerViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanGoBack))]
     private void Back()
     {
-        if (Page == WizardPage.Options) Page = WizardPage.Welcome;
+        Page = Page switch
+        {
+            WizardPage.Legal => WizardPage.Welcome,
+            WizardPage.Options => Mode == InstallMode.Install ? WizardPage.Legal : WizardPage.Welcome,
+            _ => Page
+        };
     }
 
-    public bool CanGoBack => Page == WizardPage.Options;
+    public bool CanGoBack => Page is WizardPage.Legal or WizardPage.Options;
 
-    [RelayCommand]
-    private Task Next() => RunAsync();
+    [RelayCommand(CanExecute = nameof(CanGoNext))]
+    private Task Next()
+    {
+        if (Page == WizardPage.Legal)
+        {
+            Page = WizardPage.Options;
+            return Task.CompletedTask;
+        }
+        return RunAsync();
+    }
+
+    public bool CanGoNext => Page != WizardPage.Legal || AcceptedLegal;
 
     private IReadOnlyList<Integrations.Target> ChosenIntegrations()
     {

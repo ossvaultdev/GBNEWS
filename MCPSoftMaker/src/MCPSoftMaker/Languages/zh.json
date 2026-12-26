@@ -1149,5 +1149,20 @@
   "Import a program": "导入程序",
   "Choose a program folder written outside MCPSoftMaker": "选择一个在 MCPSoftMaker 之外编写的程序文件夹",
   "Claude Code is not installed. You can still queue a request for later, edit the code in your editor, run and export. Install Claude Code, or its editor extension, to let MCPSoftMaker write the program for you.": "未安装 Claude Code。你仍然可以把请求排入队列、在编辑器中修改代码、运行和导出。安装 Claude Code 或其编辑器扩展，即可让 MCPSoftMaker 替你编写程序。",
-  "Asks Claude Code to write the program. Needs Claude Code installed; the rest of MCPSoftMaker works without it.": "请求 Claude Code 编写程序。需要安装 Claude Code；MCPSoftMaker 的其余功能无需它即可使用。"
+  "Asks Claude Code to write the program. Needs Claude Code installed; the rest of MCPSoftMaker works without it.": "请求 Claude Code 编写程序。需要安装 Claude Code；MCPSoftMaker 的其余功能无需它即可使用。",
+  "DEMO": "演示版",
+  "ACTIVATE": "激活",
+  "Enter your license key to unlock the full version.": "输入你的许可证密钥以解锁完整版。",
+  "Enter your license key. You can buy one on the MCPSoftMaker store.": "输入你的许可证密钥。你可以在 MCPSoftMaker 商店购买。",
+  "Thank you. MCPSoftMaker is now the full version.": "谢谢。MCPSoftMaker 现在是完整版。",
+  "That license key is not valid. You can buy one on the MCPSoftMaker store.": "该许可证密钥无效。你可以在 MCPSoftMaker 商店购买。",
+  "This is the demo. Enter your license key to finalize and ship your program.": "这是演示版。输入你的许可证密钥以完成并发布你的程序。",
+  "This is the demo. Enter your license key to export your project.": "这是演示版。输入你的许可证密钥以导出你的项目。",
+  "Before you use MCPSoftMaker": "在使用 MCPSoftMaker 之前",
+  "MCPSoftMaker is provided \"as is\", without warranty of any kind.": "MCPSoftMaker 按“原样”提供，不含任何担保。",
+  "To the fullest extent permitted by law, the author declines all responsibility for any damage, data loss or lost profit arising from the use of this software or the code it produces.": "在法律允许的最大范围内，作者对因使用本软件或其生成的代码而产生的任何损害、数据丢失或利润损失不承担任何责任。",
+  "MCPSoftMaker is proprietary software. The code you generate with it belongs to you and is your responsibility.": "MCPSoftMaker 是专有软件。你用它生成的代码归你所有，并由你负责。",
+  "You must accept this notice to use MCPSoftMaker. If you do not agree, decline and the program will close.": "你必须接受本声明才能使用 MCPSoftMaker。如不同意，请拒绝，程序将关闭。",
+  "I ACCEPT": "我接受",
+  "DECLINE AND QUIT": "拒绝并退出"
 }

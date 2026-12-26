@@ -16,8 +16,22 @@ public partial class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var store = new MetadataStore();
-            desktop.MainWindow = new MainWindow { DataContext = new MainViewModel(store) };
+            var license = new LicenseService();
+            var main = new MainWindow { DataContext = new MainViewModel(store, license: license) };
+            desktop.MainWindow = main;
             desktop.Exit += (_, _) => store.Dispose();
+
+            // On first run (or after the notice changes), the legal notice must be
+            // accepted before anything else. Declining closes the program.
+            if (!license.LegalAccepted)
+            {
+                main.Opened += async (_, _) =>
+                {
+                    var accepted = await new LegalWindow().ShowDialog<bool>(main);
+                    if (accepted) license.AcceptLegal();
+                    else main.Close();
+                };
+            }
         }
         base.OnFrameworkInitializationCompleted();
     }

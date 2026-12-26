@@ -1149,5 +1149,20 @@
   "Import a program": "Programm importieren",
   "Choose a program folder written outside MCPSoftMaker": "Ordner eines außerhalb von MCPSoftMaker geschriebenen Programms wählen",
   "Claude Code is not installed. You can still queue a request for later, edit the code in your editor, run and export. Install Claude Code, or its editor extension, to let MCPSoftMaker write the program for you.": "Claude Code ist nicht installiert. Sie können trotzdem eine Anfrage für später einstellen, den Code in Ihrem Editor bearbeiten, starten und exportieren. Installieren Sie Claude Code oder seine Editor-Erweiterung, damit MCPSoftMaker das Programm für Sie schreibt.",
-  "Asks Claude Code to write the program. Needs Claude Code installed; the rest of MCPSoftMaker works without it.": "Bittet Claude Code, das Programm zu schreiben. Erfordert ein installiertes Claude Code; der Rest von MCPSoftMaker funktioniert ohne es."
+  "Asks Claude Code to write the program. Needs Claude Code installed; the rest of MCPSoftMaker works without it.": "Bittet Claude Code, das Programm zu schreiben. Erfordert ein installiertes Claude Code; der Rest von MCPSoftMaker funktioniert ohne es.",
+  "DEMO": "DEMO",
+  "ACTIVATE": "AKTIVIEREN",
+  "Enter your license key to unlock the full version.": "Geben Sie Ihren Lizenzschlüssel ein, um die Vollversion freizuschalten.",
+  "Enter your license key. You can buy one on the MCPSoftMaker store.": "Geben Sie Ihren Lizenzschlüssel ein. Sie können einen im MCPSoftMaker-Store kaufen.",
+  "Thank you. MCPSoftMaker is now the full version.": "Vielen Dank. MCPSoftMaker ist jetzt die Vollversion.",
+  "That license key is not valid. You can buy one on the MCPSoftMaker store.": "Dieser Lizenzschlüssel ist ungültig. Sie können einen im MCPSoftMaker-Store kaufen.",
+  "This is the demo. Enter your license key to finalize and ship your program.": "Dies ist die Demo. Geben Sie Ihren Lizenzschlüssel ein, um Ihr Programm fertigzustellen und auszuliefern.",
+  "This is the demo. Enter your license key to export your project.": "Dies ist die Demo. Geben Sie Ihren Lizenzschlüssel ein, um Ihr Projekt zu exportieren.",
+  "Before you use MCPSoftMaker": "Bevor Sie MCPSoftMaker verwenden",
+  "MCPSoftMaker is provided \"as is\", without warranty of any kind.": "MCPSoftMaker wird „wie besehen\" bereitgestellt, ohne jegliche Gewährleistung.",
+  "To the fullest extent permitted by law, the author declines all responsibility for any damage, data loss or lost profit arising from the use of this software or the code it produces.": "Im größtmöglichen gesetzlich zulässigen Umfang lehnt der Autor jede Verantwortung für Schäden, Datenverlust oder entgangenen Gewinn ab, die aus der Nutzung dieser Software oder des von ihr erzeugten Codes entstehen.",
+  "MCPSoftMaker is proprietary software. The code you generate with it belongs to you and is your responsibility.": "MCPSoftMaker ist proprietäre Software. Der damit erzeugte Code gehört Ihnen und liegt in Ihrer Verantwortung.",
+  "You must accept this notice to use MCPSoftMaker. If you do not agree, decline and the program will close.": "Sie müssen diesen Hinweis akzeptieren, um MCPSoftMaker zu verwenden. Wenn Sie nicht einverstanden sind, lehnen Sie ab und das Programm wird geschlossen.",
+  "I ACCEPT": "ICH AKZEPTIERE",
+  "DECLINE AND QUIT": "ABLEHNEN UND BEENDEN"
 }

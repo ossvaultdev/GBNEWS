@@ -17,7 +17,7 @@ public sealed record ProjectRow(SoftProject Project, int Screens, int Functions,
 
 /// <summary>The PROJECTS page: every project of the database, to open, copy, rename, export, import or remove.</summary>
 public sealed partial class ProjectsViewModel(
-    DesignService design, PackageService packages, ImportService imports, AppService apps, Dialogs dialogs, Func<string> parentFolder,
+    DesignService design, PackageService packages, ImportService imports, AppService apps, LicenseService license, Dialogs dialogs, Func<string> parentFolder,
     Action<long?> changed, Action<SoftProject> open) : WorkPage
 {
     private readonly MetadataStore _store = design.Store;
@@ -106,6 +106,11 @@ public sealed partial class ProjectsViewModel(
     private async Task ExportAsync(bool withFiles)
     {
         if (Selected is not { } row || IsBusy) return;
+        if (license.IsDemo)
+        {
+            Status = "This is the demo. Enter your license key to export your project.";
+            return;
+        }
         if (await dialogs.ChooseExport(row.Project.Name + (withFiles ? "" : "-design")) is not { } path) return;
         Status = "Exporting...";
         await WorkAsync((_, token) => packages.ExportAsync(row.Project, path, withFiles, token), exported =>
