@@ -1,0 +1,12 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+<section class="checkout">
+    <div class="wrap narrow">
+        <h1>@L["error_title"]</h1>
+        <p class="lead">@L["error_msg"]</p>
+        <p><a class="btn" asp-page="/Index">@L["success_home"]</a></p>
+    </div>
+</section>
