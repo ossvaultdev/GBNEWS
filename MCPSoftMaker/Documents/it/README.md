@@ -17,7 +17,7 @@ MCPSoftMaker è un programma grafico e un server MCP per Claude Code. Disegni un
 
 ## Visita in immagini
 
-**1. Parti da un esempio o da un nuovo progetto.** 18 esempi sono programmi completi con i loro test, e 33 sono disegni da modificare e da far scrivere.
+**1. Parti da un esempio o da un nuovo progetto.** 18 esempi sono programmi completi con i loro test e 35 sono bozze da modificare e da far scrivere.
 
 ![La pagina EXAMPLES](../images/examples.png)
 
@@ -43,7 +43,9 @@ MCPSoftMaker è un programma grafico e un server MCP per Claude Code. Disegni un
 
 ## Funzionalità
 
-- **Nuovo progetto**: applicazione desktop, server web, API web o applicazione mobile in C#, Python, TypeScript, JavaScript, Java o Rust. Ogni framework mostra la sua licenza, e i componenti a pagamento sono segnalati. Test, GitHub Actions, Dockerfile, licenza e README sono facoltativi o inclusi.
+- **Nuovo progetto**: applicazione desktop, server web, API web o applicazione mobile in C#, Python, TypeScript, JavaScript, Java, Rust o C++. Ogni framework mostra la sua licenza e i componenti a pagamento sono segnalati. Test, GitHub Actions, Dockerfile, licenza e README sono facoltativi o inclusi.
+- **Importa un programma**: porta un programma scritto al di fuori di MCPSoftMaker. Riconosce il linguaggio e il framework, verifica che MCPSoftMaker possa compilarlo, mostra una finestra di convalida e, dopo la tua conferma, lo copia in un nuovo progetto, avvia un repository Git e può inviarlo a GitHub. Gli output di compilazione, le cache e i file che possono contenere segreti vengono esclusi.
+- **Con o senza Claude Code**: progettazione, generazione dell'impalcatura, modifica nel tuo editor, esecuzione, esportazione e importazione funzionano tutte senza Claude Code. Serve solo per far scrivere un programma da MCPSoftMaker dalla pagina CLAUDE CODE.
 - **Prima in locale**: il progetto vive in una cartella locale con un repository Git. Un repository GitHub esistente può essere collegato e sincronizzato.
 - **Editor**: trova Visual Studio Code, Cursor, Visual Studio e Rider, e installa le estensioni del linguaggio in Visual Studio Code e Cursor.
 - **Spazi di lavoro**: uno spazio di lavoro per progetto, in gruppi. Un albero mostra tutto il progetto. Uno spazio di lavoro può essere bloccato.
@@ -66,10 +68,11 @@ MCPSoftMaker è un programma grafico e un server MCP per Claude Code. Disegni un
 | Linguaggio | Framework |
 | --- | --- |
 | C# | Avalonia, .NET MAUI (Windows and Mac), WPF, Windows Forms |
-| Python | Tkinter, PySide6 |
+| Python | Tkinter, PySide6, wxPython |
 | TypeScript | Electron |
-| Java | Swing |
-| Rust | egui |
+| Java | Swing, JavaFX |
+| Rust | egui, Iced |
+| C++ | Qt Widgets (CMake), wxWidgets (CMake) |
 
 I programmi WPF e Windows Forms si avviano solo su Windows. Linux e macOS possono comunque compilarli. Un progetto .NET MAUI richiede un'installazione in più, che chiede i diritti di amministratore: `dotnet workload install maui-windows`.
 
@@ -77,11 +80,12 @@ I programmi WPF e Windows Forms si avviano solo su Windows. Linux e macOS posson
 
 | Linguaggio | Sito web | API web |
 | --- | --- | --- |
-| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers |
-| Python | Django, Flask con Jinja2, FastAPI con Jinja2 | FastAPI |
-| TypeScript or JavaScript | React (TSX o JSX), Express con EJS | Express |
-| Java | Spring Boot con Thymeleaf | Spring Boot REST |
+| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers, FastEndpoints |
+| Python | Django, Flask con Jinja2, FastAPI con Jinja2, Bottle | FastAPI, Litestar |
+| TypeScript or JavaScript | React (TSX o JSX), Vue (Vite), Express con EJS | Express, Fastify |
+| Java | Spring Boot con Thymeleaf | Spring Boot REST, Javalin |
 | Rust | Axum con Askama | Axum |
+| C++ | Drogon con pagine CSP (CMake) | Crow (CMake) |
 
 - **Django** è fornito con il suo sito di amministrazione e SQLite. Su un vero server, imposta `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` e, dietro HTTPS, `DJANGO_TRUSTED_ORIGINS`.
 - **React** usa Vite. Le pagine funzionano nel browser: i loro dati vengono da un'API web. Il Dockerfile le serve con nginx.
@@ -149,7 +153,7 @@ La tavolozza FUNCTIONS ha un gruppo **Email** perché un programma possa usare l
 
 ## Avvio
 
-Servono il .NET 11 SDK, Git e Claude Code (o la sua estensione per Visual Studio Code) collegato al tuo account.
+Ti servono l'SDK .NET 11 e Git. Claude Code (o la sua estensione per Visual Studio Code), con l'accesso effettuato al tuo account, serve solo per far scrivere un programma da MCPSoftMaker; tutto il resto funziona senza. Ogni framework ha bisogno anche dei propri strumenti, come Python, Node.js, Java, Rust, oppure CMake e un compilatore C++ per un progetto C++.
 
 Questi comandi sono gli stessi su Windows, Linux e macOS:
 
@@ -170,6 +174,10 @@ Su Linux, macOS e altri sistemi Unix, per installarlo con un'icona tra le applic
 ```
 ./MCPSoftMaker/install.sh
 ```
+
+### Programmi di installazione grafici
+
+Per chi non compila dai sorgenti, la cartella [Install](../../Install/README.md) contiene un programma di installazione in stile procedura guidata, scritto in C# e Avalonia, che funziona su Windows, Linux e macOS. Installa, ripara o disinstalla MCPSoftMaker per l'utente corrente, con un selettore di lingua per le undici lingue in alto a destra, e può registrare gli strumenti MCPSoftMaker in Claude Code, Claude Desktop, Visual Studio Code e Visual Studio. Ogni build raggruppa il programma MCPSoftMaker compilato per il proprio sistema operativo, così l'utente non ha bisogno di altro.
 
 ## Uso da Claude Code
 
@@ -192,7 +200,7 @@ Claude può aprire l'interfaccia, importare un esempio, creare, duplicare ed esp
 - MCPSoftMaker è compilato, installato e provato su Windows, Linux (Ubuntu) e macOS da GitHub Actions. Su macOS vengono eseguiti tutti i test tranne quello che verifica che la disposizione sia la stessa in tutte le lingue, che dipende dalla misura del testo del sistema. Su Linux e macOS nessuno ha ancora usato la sua finestra a mano. Un altro sistema Unix, come FreeBSD, richiede una versione di .NET 11 apposita, e non è stato provato.
 - Su Linux e macOS, **STOP** chiude subito un programma finalizzato con una finestra, senza chiedere di salvare.
 - RUN e FINALIZE sono stati provati con progetti C#, Python e Rust. I comandi per Node.js e Java non sono stati provati da RUN. Un'applicazione per telefono non può essere finalizzata.
-- I programmi che Claude Code scrive a partire dai 33 esempi di disegno non sono stati provati.
+- I programmi che Claude Code scrive a partire dai 35 esempi di progettazione non sono stati testati.
 - Un progetto importato contiene codice che può essere stato scritto da qualcun altro: eseguilo solo se ti fidi del suo autore.
 - Il repository GitHub deve già esistere: MCPSoftMaker non lo crea.
 - Un conflitto di sincronizzazione non è mai forzato: è annullato e va risolto in un editor.
@@ -224,6 +232,7 @@ Imposta `MCPSOFTMAKER_DB` per usare un altro file. I programmi C# e Rust finaliz
 - `src/MCPSoftMaker.Core`: metadati, file dei progetti, pacchetti, esecuzione, applicazioni, modelli, agenti, finanza, Git, editor e Claude Code. `Portable` e `Templates` contengono il codice copiato nei progetti.
 - `src/MCPSoftMaker`: interfaccia Avalonia, e server MCP con `--mcp`.
 - `Examples`: una cartella per ogni esempio, copiata accanto al programma.
+- `Install`: il programma di installazione grafico in stile procedura guidata per Windows, Linux e macOS.
 - `Documents`: i documenti in undici lingue, una cartella per ogni traduzione. `python build.py` scrive i loro file PDF.
 - `tests/MCPSoftMaker.Tests`: nucleo, pacchetti, interfaccia (mouse simulato), server MCP, codice generato ed esempi. `Screenshots.cs` ridisegna le immagini delle guide.
 

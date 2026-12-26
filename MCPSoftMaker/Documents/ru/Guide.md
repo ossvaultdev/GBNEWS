@@ -779,6 +779,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FOLDER MISSING | НЕТ ПАПКИ |
 | FUNCTIONS | ФУНКЦИИ |
 | GENERATE | СОЗДАТЬ |
+| IMPORT | ИМПОРТ |
+| IMPORT A PROGRAM | ИМПОРТИРОВАТЬ ПРОГРАММУ |
 | IMPORT A PROJECT | ИМПОРТ ПРОЕКТА |
 | IMPORT THIS EXAMPLE | ИМПОРТ ПРИМЕРА |
 | IN PROGRESS | В РАБОТЕ |

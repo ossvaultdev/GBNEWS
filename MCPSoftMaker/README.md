@@ -17,7 +17,7 @@ project on your disk. It works on Windows, Linux and macOS.
 
 ## A tour in images
 
-**1. Start from an example, or from a new project.** 18 examples are complete programs with their tests, and 33
+**1. Start from an example, or from a new project.** 18 examples are complete programs with their tests, and 35
 are designs to change and to have written.
 
 ![The EXAMPLES page](Documents/images/examples.png)
@@ -45,9 +45,16 @@ are designs to change and to have written.
 ## Features
 
 - **New project**: desktop application, web server, web API or mobile application in
-  C#, Python, TypeScript, JavaScript, Java or Rust. Each framework shows its license, and
+  C#, Python, TypeScript, JavaScript, Java, Rust or C++. Each framework shows its license, and
   paid components are marked. Tests, GitHub Actions, Dockerfile, license and README are
   optional or included.
+- **Import a program**: bring in a program written outside MCPSoftMaker. It recognizes the
+  language and framework, checks that MCPSoftMaker can build it, shows a validation window,
+  and on your confirmation copies it into a new project, starts a Git repository and can push
+  to GitHub. Build output, caches and files that can hold secrets are left out.
+- **With or without Claude Code**: designing, scaffolding, editing in your own editor,
+  running, exporting and importing all work without Claude Code. It is needed only to have
+  MCPSoftMaker write a program for you from the CLAUDE CODE page.
 - **Local first**: the project lives in a local folder with a Git repository. An
   existing GitHub repository can be connected and synchronized.
 - **Editor**: finds Visual Studio Code, Cursor, Visual Studio and Rider, and
@@ -84,10 +91,11 @@ are designs to change and to have written.
 | Language | Frameworks |
 | --- | --- |
 | C# | Avalonia, .NET MAUI (Windows and Mac), WPF, Windows Forms |
-| Python | Tkinter, PySide6 |
+| Python | Tkinter, PySide6, wxPython |
 | TypeScript | Electron |
-| Java | Swing |
-| Rust | egui |
+| Java | Swing, JavaFX |
+| Rust | egui, Iced |
+| C++ | Qt Widgets (CMake), wxWidgets (CMake) |
 
 WPF and Windows Forms programs only start on Windows. Linux and macOS can still build them. A .NET MAUI project needs one more installation, which asks for administrator rights:
 `dotnet workload install maui-windows`.
@@ -96,11 +104,12 @@ WPF and Windows Forms programs only start on Windows. Linux and macOS can still 
 
 | Language | Web site | Web API |
 | --- | --- | --- |
-| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers |
-| Python | Django, Flask with Jinja2, FastAPI with Jinja2 | FastAPI |
-| TypeScript or JavaScript | React (TSX or JSX), Express with EJS | Express |
-| Java | Spring Boot with Thymeleaf | Spring Boot REST |
+| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers, FastEndpoints |
+| Python | Django, Flask with Jinja2, FastAPI with Jinja2, Bottle | FastAPI, Litestar |
+| TypeScript or JavaScript | React (TSX or JSX), Vue (Vite), Express with EJS | Express, Fastify |
+| Java | Spring Boot with Thymeleaf | Spring Boot REST, Javalin |
 | Rust | Axum with Askama | Axum |
+| C++ | Drogon with CSP pages (CMake) | Crow (CMake) |
 
 - **Django** comes with its administration site and SQLite. On a real server, set
   `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` and, behind HTTPS, `DJANGO_TRUSTED_ORIGINS`.
@@ -192,8 +201,10 @@ records the intent and the names, never an account or a password.
 
 ## Start
 
-You need the .NET 11 SDK, Git, and Claude Code (or its Visual Studio Code
-extension) signed in to your account.
+You need the .NET 11 SDK and Git. Claude Code (or its Visual Studio Code extension),
+signed in to your account, is needed only to have MCPSoftMaker write a program for you;
+everything else works without it. Each framework also needs its own tools, such as
+Python, Node.js, Java, Rust, or CMake and a C++ compiler for a C++ project.
 
 These commands are the same on Windows, Linux and macOS:
 
@@ -214,6 +225,15 @@ On Linux, macOS and other Unix systems, to install it with an icon among the app
 ```
 ./MCPSoftMaker/install.sh
 ```
+
+### Graphical installers
+
+For people who do not build from source, the [Install](Install/README.md) folder holds a
+wizard-style installer, written in C# and Avalonia, that runs on Windows, Linux and macOS.
+It installs, repairs or uninstalls MCPSoftMaker for the current user, with a language picker
+for the eleven languages at the top right, and can register the MCPSoftMaker tools in
+Claude Code, Claude Desktop, Visual Studio Code and Visual Studio. Each build bundles the
+MCPSoftMaker program compiled for its own operating system, so the user needs nothing else.
 
 ## Use from Claude Code
 
@@ -243,7 +263,7 @@ language. Other commands are refused. Review the code before you publish it.
 - On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
 - RUN and FINALIZE have been tested with C#, Python and Rust projects. The commands for Node.js and
   Java have not been tried from RUN. An application for a phone cannot be finalized.
-- The programs that Claude Code writes from the 33 design examples have not been tested.
+- The programs that Claude Code writes from the 35 design examples have not been tested.
 - An imported project holds code that somebody else may have written: run it only if you trust
   its author.
 - The GitHub repository must already exist: MCPSoftMaker does not create it.
@@ -287,6 +307,7 @@ data source: neither is encrypted. The design is also written to
   editors and Claude Code. `Portable` and `Templates` hold the code copied into projects.
 - `src/MCPSoftMaker`: Avalonia interface, and MCP server with `--mcp`.
 - `Examples`: one folder for each example, copied beside the program.
+- `Install`: the graphical wizard installer for Windows, Linux and macOS.
 - `Documents`: the documents in eleven languages, one folder for each translation.
   `python build.py` writes their PDF files.
 - `tests/MCPSoftMaker.Tests`: core, packages, interface (simulated mouse), MCP server,
