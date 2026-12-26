@@ -33,7 +33,9 @@ public static partial class RunService
             return new RunPlan([], new RunCommand("dotnet", "run", "--project", $"src/{project.Code}.Api"), testing, "http://127.0.0.1:5080/api/status", "");
         }
         // The packages are installed once by PrepareAsync. A change of the Django models is applied at each start.
-        var prepare = project.Framework == "django" ? install.Split('\n').Skip(1).Select(c => Command(project, c)).ToArray() : [];
+        // C++ configures CMake before each build, so a new source file is picked up.
+        RunCommand[] prepare = project.Framework == "django" ? install.Split('\n').Skip(1).Select(c => Command(project, c)).ToArray()
+            : project.Language == "cpp" ? [Command(project, install)] : [];
         return new RunPlan(prepare, Command(project, start), testing, Address(project), project.Framework switch
         {
             "maui" or "android-java" => "Connect an Android phone or start an emulator first.",
@@ -56,6 +58,8 @@ public static partial class RunService
         "express" or "axum" => "http://localhost:3000/api/status",
         "spring-thymeleaf" => "http://localhost:8080",
         "spring-api" => "http://localhost:8080/api/status",
+        "drogon" => "http://localhost:8080",
+        "crow" => "http://localhost:8080/api/status",
         "pwa" => "http://localhost:5000",
         _ => null
     };
@@ -165,6 +169,8 @@ public static partial class RunService
         "mvn" => "Maven was not found. Install Java and Maven (https://maven.apache.org), then restart MCPSoftMaker.",
         "gradle" => "Gradle was not found. Open the project in Android Studio, which brings Java, Gradle and the Android SDK.",
         "cargo" => "Rust was not found. Install it from https://rustup.rs, then restart MCPSoftMaker.",
+        "cmake" => "CMake was not found. Install it from https://cmake.org and a C++ compiler, then restart MCPSoftMaker.",
+        "ctest" => "CMake was not found. Install it from https://cmake.org and a C++ compiler, then restart MCPSoftMaker.",
         "dotnet" => "The .NET SDK was not found. Install it from https://dotnet.microsoft.com, then restart MCPSoftMaker.",
         var other => $"{other} was not found."
     };

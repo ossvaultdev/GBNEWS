@@ -51,6 +51,7 @@ public static class ClaudeService
             "python" => ["python -m pytest", "python -m pip install", "python -m py_compile"],
             "typescript" => ["npm install", "npm run build", "npm test"],
             "rust" => ["cargo build", "cargo check", "cargo test", "cargo clippy", "cargo fmt", "cargo add"],
+            "cpp" => ["cmake", "ctest"],
             _ => ["mvn test", "mvn compile", "mvn package"]
         };
         List<string> arguments =

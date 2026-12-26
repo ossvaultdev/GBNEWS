@@ -38,7 +38,8 @@ public static class Catalog
         new("python", "Python", ["ms-python.python", "ms-python.vscode-pylance"], "python -m pytest"),
         new("typescript", "TypeScript", ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"], "npm run build"),
         new("java", "Java", ["vscjava.vscode-java-pack"], "mvn test"),
-        new("rust", "Rust", ["rust-lang.rust-analyzer", "tamasfe.even-better-toml"], "cargo build")
+        new("rust", "Rust", ["rust-lang.rust-analyzer", "tamasfe.even-better-toml"], "cargo build"),
+        new("cpp", "C++", ["ms-vscode.cpptools", "ms-vscode.cmake-tools"], "cmake --build build")
     ];
 
     public static IReadOnlyList<FrameworkInfo> Frameworks { get; } =
@@ -76,7 +77,11 @@ public static class Catalog
         new("kivy", "Kivy: Android, iPhone and computer", "python", ProjectType.Mobile, "MIT"),
         new("expo", "React Native with Expo: Android and iPhone", "typescript", ProjectType.Mobile, "MIT", Extensions: ["expo.vscode-expo-tools"]),
         new("android-java", "Android views", "java", ProjectType.Mobile, "Apache-2.0", Extensions: ["vscjava.vscode-gradle"]),
-        new("dioxus", "Dioxus: Android, iPhone and computer", "rust", ProjectType.Mobile, "MIT / Apache-2.0", Extensions: ["dioxuslabs.dioxus"])
+        new("dioxus", "Dioxus: Android, iPhone and computer", "rust", ProjectType.Mobile, "MIT / Apache-2.0", Extensions: ["dioxuslabs.dioxus"]),
+        new("qt", "Qt Widgets (CMake)", "cpp", ProjectType.Gui, "LGPL-3.0 / commercial"),
+        new("wxwidgets", "wxWidgets (CMake)", "cpp", ProjectType.Gui, "wxWindows Licence"),
+        new("drogon", "Drogon with CSP pages (CMake)", "cpp", ProjectType.WebServer, "MIT"),
+        new("crow", "Crow (CMake)", "cpp", ProjectType.WebApi, "BSD-3-Clause")
     ];
 
     public static bool IsServer(ProjectType type) => type is ProjectType.WebServer or ProjectType.WebApi;

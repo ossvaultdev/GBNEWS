@@ -42,6 +42,7 @@ public static class Scaffolder
         "python" => Python(p, tests),
         "typescript" => TypeScript(p, tests),
         "rust" => RustScaffolder.Files(p, tests),
+        "cpp" => Cpp(p, tests),
         _ => Java(p, tests)
     };
 
@@ -172,6 +173,7 @@ public static class Scaffolder
             : "python -m app.main", "python -m pytest"),
         "typescript" => ("npm install", "npm start", "npm test"),
         "rust" => ("", "cargo run", "cargo test"),
+        "cpp" => ("cmake -S . -B build", "cmake --build build --target run", "ctest --test-dir build --output-on-failure"),
         _ => ("", p.Framework == "swing" ? "mvn compile exec:java" : "mvn spring-boot:run", "mvn test")
     };
 
@@ -1326,6 +1328,172 @@ public static class Scaffolder
         return files;
     }
 
+    // --------------------------------------------------------------- C++
+
+    /// <summary>The Ubuntu packages a C++ framework needs, for the workflow and the Dockerfile.</summary>
+    internal static string CppLinuxPackages(SoftProject p) => p.Framework switch
+    {
+        "qt" => "qt6-base-dev",
+        "wxwidgets" => "libwxgtk3.2-dev",
+        "drogon" => "libjsoncpp-dev uuid-dev zlib1g-dev libssl-dev",
+        _ => ""
+    };
+
+    private static Dictionary<string, string> Cpp(SoftProject p, bool tests)
+    {
+        var exe = Names.Identifier(p.Name);
+        var server = Catalog.IsServer(p.Type);
+        // Each framework: how CMake finds it, and what the executable links against.
+        var (find, link) = p.Framework switch
+        {
+            "qt" => ("""
+                find_package(Qt6 REQUIRED COMPONENTS Widgets)
+                set(CMAKE_AUTOMOC ON)
+                """, "Qt6::Widgets"),
+            "wxwidgets" => ("""
+                find_package(wxWidgets REQUIRED COMPONENTS core base)
+                include(${wxWidgets_USE_FILE})
+                """, "${wxWidgets_LIBRARIES}"),
+            "drogon" => ("""
+                include(FetchContent)
+                FetchContent_Declare(Drogon GIT_REPOSITORY https://github.com/drogonframework/drogon.git GIT_TAG v1.9.8 GIT_SHALLOW TRUE)
+                FetchContent_MakeAvailable(Drogon)
+                """, "Drogon::Drogon"),
+            _ => ("""
+                include(FetchContent)
+                FetchContent_Declare(Crow GIT_REPOSITORY https://github.com/CrowCpp/Crow.git GIT_TAG v1.2.1.2 GIT_SHALLOW TRUE)
+                FetchContent_MakeAvailable(Crow)
+                """, "Crow::Crow")
+        };
+        var files = new Dictionary<string, string>
+        {
+            ["CMakeLists.txt"] = $"""
+                cmake_minimum_required(VERSION 3.21)
+                project({exe} CXX)
+
+                set(CMAKE_CXX_STANDARD 20)
+                set(CMAKE_CXX_STANDARD_REQUIRED ON)
+                if(NOT CMAKE_BUILD_TYPE)
+                  set(CMAKE_BUILD_TYPE Release)
+                endif()
+
+                {find.Trim()}
+
+                add_executable({exe} src/main.cpp)
+                target_include_directories({exe} PRIVATE src)
+                target_link_libraries({exe} PRIVATE {link})
+
+                # "cmake --build build --target run" starts the program.
+                add_custom_target(run COMMAND $<TARGET_FILE:{exe}> DEPENDS {exe} USES_TERMINAL)
+                {(tests ? $"""
+
+                    enable_testing()
+                    add_executable({exe}_tests tests/test_app.cpp)
+                    target_include_directories({exe}_tests PRIVATE src)
+                    add_test(NAME {exe}_tests COMMAND {exe}_tests)
+                    """ : "")}
+                """,
+            ["src/app_info.hpp"] = $"""
+                #pragma once
+
+                inline constexpr const char *kAppName = "{p.Name}";
+                """,
+            ["src/main.cpp"] = p.Framework switch
+            {
+                "qt" => """
+                    #include <QApplication>
+                    #include <QLabel>
+                    #include <Qt>
+
+                    #include "app_info.hpp"
+
+                    int main(int argc, char *argv[]) {
+                        QApplication app(argc, argv);
+                        QLabel label(QString::fromUtf8(kAppName));
+                        label.setAlignment(Qt::AlignCenter);
+                        label.setWindowTitle(QString::fromUtf8(kAppName));
+                        label.resize(800, 500);
+                        label.show();
+                        return app.exec();
+                    }
+                    """,
+                "wxwidgets" => """
+                    #include <wx/wx.h>
+
+                    #include "app_info.hpp"
+
+                    class App : public wxApp {
+                    public:
+                        bool OnInit() override {
+                            auto *frame = new wxFrame(nullptr, wxID_ANY, kAppName, wxDefaultPosition, wxSize(800, 500));
+                            new wxStaticText(frame, wxID_ANY, kAppName, wxPoint(20, 20));
+                            frame->Centre();
+                            frame->Show(true);
+                            return true;
+                        }
+                    };
+
+                    wxIMPLEMENT_APP(App);
+                    """,
+                "drogon" => """
+                    #include <drogon/drogon.h>
+
+                    #include <functional>
+                    #include <string>
+
+                    #include "app_info.hpp"
+
+                    int main() {
+                        drogon::app().registerHandler(
+                            "/",
+                            [](const drogon::HttpRequestPtr &,
+                               std::function<void(const drogon::HttpResponsePtr &)> &&callback) {
+                                auto response = drogon::HttpResponse::newHttpResponse();
+                                response->setContentTypeCode(drogon::CT_TEXT_HTML);
+                                response->setBody(std::string("<!DOCTYPE html>\n<html lang=\"en\"><head>"
+                                                              "<meta charset=\"utf-8\"><title>") +
+                                                  kAppName + "</title></head><body><main><h1>" + kAppName +
+                                                  "</h1></main></body></html>");
+                                callback(response);
+                            });
+                        drogon::app().addListener("0.0.0.0", 8080).run();
+                        return 0;
+                    }
+                    """,
+                _ => """
+                    #include <crow.h>
+
+                    #include "app_info.hpp"
+
+                    int main() {
+                        crow::SimpleApp app;
+                        CROW_ROUTE(app, "/api/status")([] {
+                            crow::json::wvalue data;
+                            data["name"] = kAppName;
+                            data["state"] = "ok";
+                            return data;
+                        });
+                        app.port(8080).multithreaded().run();
+                    }
+                    """
+            }
+        };
+        if (tests)
+        {
+            files["tests/test_app.cpp"] = $$"""
+                #include <cstring>
+
+                #include "app_info.hpp"
+
+                // A tiny test without a framework: it returns 0 when it passes.
+                int main() {
+                    return std::strcmp(kAppName, "{{p.Name}}") == 0 ? 0 : 1;
+                }
+                """;
+        }
+        return files;
+    }
+
     // ------------------------------------------------------ Shared files
 
     private static string Workflow(SoftProject p, bool tests)
@@ -1357,6 +1525,11 @@ public static class Scaffolder
             "rust" => $"""
                       - run: rustup update stable --no-self-update
                 {(RustScaffolder.LinuxPackages(p) is { Length: > 0 } packages ? $"      - run: sudo apt-get update && sudo apt-get install -y {packages}\n" : "")}      - run: cargo {(tests ? "test" : "build")}
+                """,
+            // CMake and a C++ compiler are already installed on the computers of GitHub.
+            "cpp" => $"""
+                      - run: sudo apt-get update && sudo apt-get install -y cmake g++{(CppLinuxPackages(p) is { Length: > 0 } packages ? " " + packages : "")}
+                      - run: cmake -S . -B build && cmake --build build{(tests ? "\n      - run: ctest --test-dir build --output-on-failure" : "")}
                 """,
             _ => $"""
                       - uses: actions/setup-java@v5
@@ -1467,6 +1640,21 @@ public static class Scaffolder
                 USER node
                 EXPOSE 3000
                 CMD ["node", "dist/main.js"]
+
+                """,
+            "cpp" => $"""
+                FROM ubuntu:24.04 AS build
+                RUN apt-get update && apt-get install -y cmake g++ git{(CppLinuxPackages(p) is { Length: > 0 } packages ? " " + packages : "")} && rm -rf /var/lib/apt/lists/*
+                WORKDIR /source
+                COPY . .
+                RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build
+
+                FROM ubuntu:24.04
+                RUN useradd --create-home app
+                COPY --from=build /source/build/{Names.Identifier(p.Name)} /usr/local/bin/app
+                USER app
+                EXPOSE 8080
+                ENTRYPOINT ["app"]
 
                 """,
             _ => """
