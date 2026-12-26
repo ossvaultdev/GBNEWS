@@ -779,6 +779,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FOLDER MISSING | 缺少文件夹 |
 | FUNCTIONS | 函数 |
 | GENERATE | 生成 |
+| IMPORT | 导入 |
+| IMPORT A PROGRAM | 导入程序 |
 | IMPORT A PROJECT | 导入项目 |
 | IMPORT THIS EXAMPLE | 导入此示例 |
 | IN PROGRESS | 进行中 |

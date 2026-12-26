@@ -17,7 +17,7 @@ MCPSoftMaker, Claude Code के लिए एक ग्राफ़िकल �
 
 ## छवियों में एक झलक
 
-**1. किसी उदाहरण से, या किसी नए प्रोजेक्ट से शुरू करें.** 18 उदाहरण अपने परीक्षणों सहित पूर्ण प्रोग्राम हैं, और 33 ऐसे डिज़ाइन हैं जिन्हें बदला और लिखवाया जा सकता है.
+**1. किसी उदाहरण से, या नए प्रोजेक्ट से शुरू करें।** 18 उदाहरण अपने परीक्षणों सहित पूर्ण प्रोग्राम हैं, और 35 ऐसे डिज़ाइन हैं जिन्हें बदला और लिखवाया जा सकता है.
 
 ![EXAMPLES पेज](../images/examples.png)
 
@@ -43,7 +43,9 @@ MCPSoftMaker, Claude Code के लिए एक ग्राफ़िकल �
 
 ## विशेषताएँ
 
-- **New project**: C#, Python, TypeScript, JavaScript, Java या Rust में डेस्कटॉप एप्लिकेशन, वेब सर्वर, वेब API या मोबाइल एप्लिकेशन. हर फ़्रेमवर्क अपना लाइसेंस दिखाता है, और सशुल्क घटक चिह्नित होते हैं. परीक्षण, GitHub Actions, Dockerfile, लाइसेंस और README वैकल्पिक या शामिल हैं.
+- **नया प्रोजेक्ट**: C#, Python, TypeScript, JavaScript, Java, Rust या C++ में डेस्कटॉप एप्लिकेशन, वेब सर्वर, वेब API या मोबाइल एप्लिकेशन. प्रत्येक फ़्रेमवर्क अपना लाइसेंस दिखाता है, और सशुल्क घटक चिह्नित होते हैं. टेस्ट, GitHub Actions, Dockerfile, लाइसेंस और README वैकल्पिक या शामिल होते हैं.
+- **प्रोग्राम आयात करें**: MCPSoftMaker के बाहर लिखा गया कोई प्रोग्राम लाएँ. यह भाषा और फ़्रेमवर्क को पहचानता है, जाँचता है कि MCPSoftMaker उसे बिल्ड कर सकता है या नहीं, एक सत्यापन विंडो दिखाता है, और आपकी पुष्टि पर उसे एक नए प्रोजेक्ट में कॉपी करता है, एक Git रिपॉज़िटरी शुरू करता है और उसे GitHub पर पुश कर सकता है. बिल्ड आउटपुट, कैश और वे फ़ाइलें जिनमें गुप्त जानकारी हो सकती है, छोड़ दी जाती हैं.
+- **Claude Code के साथ या उसके बिना**: डिज़ाइन करना, स्कैफ़ोल्डिंग, अपने स्वयं के एडिटर में संपादन, चलाना, निर्यात और आयात — ये सब Claude Code के बिना काम करते हैं. इसकी आवश्यकता केवल तब होती है जब CLAUDE CODE पेज से MCPSoftMaker से अपने लिए प्रोग्राम लिखवाना हो.
 - **Local first**: प्रोजेक्ट एक Git रिपॉज़िटरी के साथ एक स्थानीय फ़ोल्डर में रहता है. एक मौजूदा GitHub रिपॉज़िटरी को जोड़ा और सिंक्रनाइज़ किया जा सकता है.
 - **Editor**: Visual Studio Code, Cursor, Visual Studio और Rider को खोजता है, और Visual Studio Code तथा Cursor में भाषा के एक्सटेंशन इंस्टॉल करता है.
 - **Workspaces**: हर प्रोजेक्ट के लिए एक वर्कस्पेस, समूहों में. एक ट्री पूरा प्रोजेक्ट दिखाता है. एक वर्कस्पेस लॉक किया जा सकता है.
@@ -66,10 +68,11 @@ MCPSoftMaker, Claude Code के लिए एक ग्राफ़िकल �
 | भाषा | फ़्रेमवर्क |
 | --- | --- |
 | C# | Avalonia, .NET MAUI (Windows and Mac), WPF, Windows Forms |
-| Python | Tkinter, PySide6 |
+| Python | Tkinter, PySide6, wxPython |
 | TypeScript | Electron |
-| Java | Swing |
-| Rust | egui |
+| Java | Swing, JavaFX |
+| Rust | egui, Iced |
+| C++ | Qt Widgets (CMake), wxWidgets (CMake) |
 
 WPF और Windows Forms प्रोग्राम केवल Windows पर शुरू होते हैं. Linux और macOS फिर भी उन्हें बिल्ड कर सकते हैं. एक .NET MAUI प्रोजेक्ट को एक और इंस्टॉलेशन चाहिए, जो प्रशासक अधिकार माँगता है: `dotnet workload install maui-windows`.
 
@@ -77,11 +80,12 @@ WPF और Windows Forms प्रोग्राम केवल Windows पर
 
 | भाषा | वेब साइट | वेब API |
 | --- | --- | --- |
-| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers |
-| Python | Django, Jinja2 के साथ Flask, Jinja2 के साथ FastAPI | FastAPI |
-| TypeScript or JavaScript | React (TSX या JSX), EJS के साथ Express | Express |
-| Java | Thymeleaf के साथ Spring Boot | Spring Boot REST |
+| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers, FastEndpoints |
+| Python | Django, Jinja2 के साथ Flask, Jinja2 के साथ FastAPI, Bottle | FastAPI, Litestar |
+| TypeScript or JavaScript | React (TSX या JSX), Vue (Vite), EJS के साथ Express | Express, Fastify |
+| Java | Thymeleaf के साथ Spring Boot | Spring Boot REST, Javalin |
 | Rust | Askama के साथ Axum | Axum |
+| C++ | CSP पेजों के साथ Drogon (CMake) | Crow (CMake) |
 
 - **Django** अपनी प्रशासन साइट और SQLite के साथ आता है. किसी वास्तविक सर्वर पर, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` और, HTTPS के पीछे, `DJANGO_TRUSTED_ORIGINS` सेट करें.
 - **React** Vite का उपयोग करता है. पेज ब्राउज़र में चलते हैं: उनका डेटा एक वेब API से आता है. Dockerfile उन्हें nginx के साथ परोसता है.
@@ -149,7 +153,7 @@ FUNCTIONS पैलेट में एक **Email** समूह है ता�
 
 ## शुरुआत
 
-आपको .NET 11 SDK, Git, और अपने खाते में साइन इन किया हुआ Claude Code (या इसका Visual Studio Code एक्सटेंशन) चाहिए.
+आपको .NET 11 SDK और Git की आवश्यकता है. आपके खाते में साइन-इन किया हुआ Claude Code (या उसका Visual Studio Code एक्सटेंशन) केवल तभी आवश्यक है जब MCPSoftMaker से अपने लिए प्रोग्राम लिखवाना हो; बाकी सब कुछ इसके बिना काम करता है. प्रत्येक फ़्रेमवर्क को अपने स्वयं के उपकरण भी चाहिए, जैसे Python, Node.js, Java, Rust, या किसी C++ प्रोजेक्ट के लिए CMake और एक C++ कंपाइलर.
 
 ये कमांड Windows, Linux और macOS पर एक जैसे हैं:
 
@@ -170,6 +174,10 @@ Linux, macOS और अन्य Unix सिस्टम पर, इसे ए�
 ```
 ./MCPSoftMaker/install.sh
 ```
+
+### ग्राफ़िकल इंस्टॉलर
+
+जो लोग स्रोत से बिल्ड नहीं करते, उनके लिए [Install](../../Install/README.md) फ़ोल्डर में C# और Avalonia में लिखा एक विज़ार्ड-शैली का इंस्टॉलर है, जो Windows, Linux और macOS पर चलता है. यह वर्तमान उपयोगकर्ता के लिए MCPSoftMaker को इंस्टॉल, रिपेयर या अनइंस्टॉल करता है, ऊपर दाईं ओर ग्यारह भाषाओं के लिए एक भाषा चयनकर्ता के साथ, और MCPSoftMaker उपकरणों को Claude Code, Claude Desktop, Visual Studio Code और Visual Studio में पंजीकृत कर सकता है. प्रत्येक बिल्ड अपने स्वयं के ऑपरेटिंग सिस्टम के लिए संकलित MCPSoftMaker प्रोग्राम को बंडल करता है, इसलिए उपयोगकर्ता को और कुछ नहीं चाहिए.
 
 ## Claude Code से उपयोग
 
@@ -192,7 +200,7 @@ Claude इंटरफ़ेस खोल सकता है, कोई उद�
 - MCPSoftMaker को GitHub Actions द्वारा Windows, Linux (Ubuntu) और macOS पर बिल्ड, इंस्टॉल और परीक्षण किया जाता है. macOS पर, हर परीक्षण चलता है सिवाय उसके जो जाँचता है कि लेआउट हर भाषा में एक समान है, जो सिस्टम के पाठ-मापन पर निर्भर करता है. Linux और macOS पर, अभी तक किसी ने इसकी विंडो को हाथ से उपयोग नहीं किया है. कोई अन्य Unix सिस्टम, जैसे FreeBSD, को इसके लिए .NET 11 के एक संस्करण की आवश्यकता है, और इसे आज़माया नहीं गया है.
 - Linux और macOS पर, **STOP** एक विंडो वाले अंतिम रूप दिए गए प्रोग्राम को तुरंत समाप्त करता है, सहेजने के लिए पूछे बिना.
 - RUN और FINALIZE को C#, Python और Rust प्रोजेक्ट के साथ परीक्षण किया गया है. Node.js और Java के कमांड RUN से आज़माए नहीं गए हैं. किसी फ़ोन के लिए एक एप्लिकेशन को अंतिम रूप नहीं दिया जा सकता.
-- Claude Code जो प्रोग्राम 33 डिज़ाइन उदाहरणों से लिखता है, उनका परीक्षण नहीं किया गया है.
+- Claude Code जो प्रोग्राम 35 डिज़ाइन उदाहरणों से लिखता है, उनका परीक्षण नहीं किया गया है.
 - एक आयातित प्रोजेक्ट में ऐसा कोड होता है जो किसी और ने लिखा हो सकता है: इसे केवल तभी चलाएँ जब आप इसके लेखक पर भरोसा करते हों.
 - GitHub रिपॉज़िटरी पहले से मौजूद होनी चाहिए: MCPSoftMaker इसे नहीं बनाता.
 - किसी सिंक्रनाइज़ेशन विरोध को कभी बलपूर्वक नहीं किया जाता: इसे रद्द किया जाता है और इसे किसी संपादक में हल किया जाना चाहिए.
@@ -224,6 +232,7 @@ Claude इंटरफ़ेस खोल सकता है, कोई उद�
 - `src/MCPSoftMaker.Core`: मेटाडेटा, प्रोजेक्ट फ़ाइलें, पैकेज, रन, एप्लिकेशन, मॉडल, एजेंट, वित्त, Git, संपादक और Claude Code. `Portable` और `Templates` प्रोजेक्ट में कॉपी किया गया कोड रखते हैं.
 - `src/MCPSoftMaker`: Avalonia इंटरफ़ेस, और `--mcp` के साथ MCP सर्वर.
 - `Examples`: हर उदाहरण के लिए एक फ़ोल्डर, प्रोग्राम के बगल में कॉपी किया गया.
+- `Install`: Windows, Linux और macOS के लिए ग्राफ़िकल विज़ार्ड इंस्टॉलर.
 - `Documents`: ग्यारह भाषाओं में दस्तावेज़, हर अनुवाद के लिए एक फ़ोल्डर. `python build.py` उनकी PDF फ़ाइलें लिखता है.
 - `tests/MCPSoftMaker.Tests`: कोर, पैकेज, इंटरफ़ेस (नकली माउस), MCP सर्वर, जेनरेट किया गया कोड और उदाहरण. `Screenshots.cs` गाइड की छवियाँ फिर से बनाता है.
 

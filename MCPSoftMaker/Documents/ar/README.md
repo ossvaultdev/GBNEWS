@@ -19,7 +19,7 @@
 
 ## جولة بالصور
 
-**1. ابدأ من مثال أو من مشروع جديد.** 18 مثالًا هي برامج كاملة مع اختباراتها، و33 هي تصاميم يمكن تعديلها وطلب كتابتها.
+**1. ابدأ من مثال أو من مشروع جديد.** 18 مثالاً هي برامج كاملة مع اختباراتها، و35 هي تصاميم يمكن تعديلها وطلب كتابتها.
 
 ![صفحة EXAMPLES](../images/examples.png)
 
@@ -45,7 +45,9 @@
 
 ## الميزات
 
-- **مشروع جديد**: تطبيق سطح مكتب أو خادم ويب أو واجهة API للويب أو تطبيق جوال بلغة C#‎ أو Python أو TypeScript أو JavaScript أو Java أو Rust. يعرض كل إطار عمل ترخيصه، والمكوّنات المدفوعة مميّزة بعلامة. الاختبارات وGitHub Actions وDockerfile والترخيص وREADME اختيارية أو مضمّنة.
+- **مشروع جديد**: تطبيق سطح مكتب أو خادم ويب أو واجهة برمجة تطبيقات ويب (API) أو تطبيق محمول بلغة C#‎ أو Python أو TypeScript أو JavaScript أو Java أو Rust أو C++. يعرض كل إطار عمل رخصته، وتُحدَّد المكوّنات المدفوعة. الاختبارات وGitHub Actions وDockerfile والرخصة وREADME اختيارية أو مضمّنة.
+- **استيراد برنامج**: أدخِل برنامجاً مكتوباً خارج MCPSoftMaker. يتعرّف على اللغة وإطار العمل، ويتحقّق من قدرة MCPSoftMaker على بنائه، ويعرض نافذة تحقّق، وبعد تأكيدك ينسخه إلى مشروع جديد، ويبدأ مستودع Git، ويمكنه دفعه إلى GitHub. تُستبعَد مخرجات البناء والذواكر المؤقتة والملفات التي قد تحتوي على أسرار.
+- **مع Claude Code أو بدونه**: التصميم والسقالة والتحرير في محرّرك الخاص والتشغيل والتصدير والاستيراد تعمل جميعها دون Claude Code. وهو مطلوب فقط لجعل MCPSoftMaker يكتب لك برنامجاً من صفحة CLAUDE CODE.
 - **محلي أولًا**: يوجد المشروع في مجلد محلي مع مستودع Git. ويمكن ربط مستودع GitHub موجود ومزامنته.
 - **المحرر**: يعثر على Visual Studio Code وCursor وVisual Studio وRider، ويثبّت إضافات اللغة في Visual Studio Code وCursor.
 - **مساحات العمل**: مساحة لكل مشروع، ضمن مجموعات. تعرض شجرة المشروع كله. ويمكن قفل مساحة العمل.
@@ -68,10 +70,11 @@
 | اللغة | أطر العمل |
 | --- | --- |
 | C#‎ | Avalonia, ‎.NET MAUI (Windows and Mac), WPF, Windows Forms |
-| Python | Tkinter, PySide6 |
+| Python | Tkinter, PySide6, wxPython |
 | TypeScript | Electron |
-| Java | Swing |
-| Rust | egui |
+| Java | Swing, JavaFX |
+| Rust | egui, Iced |
+| C++ | Qt Widgets (CMake), wxWidgets (CMake) |
 
 برامج WPF وWindows Forms لا تعمل إلا على Windows، لكن يمكن بناؤها على Linux وmacOS. يحتاج مشروع ‎.NET MAUI إلى تثبيت إضافي يتطلب صلاحيات المسؤول: `dotnet workload install maui-windows`.
 
@@ -79,11 +82,12 @@
 
 | اللغة | موقع ويب | واجهة API للويب |
 | --- | --- | --- |
-| C#‎ | Blazor Server, Razor Pages, MVC | Minimal API, Controllers |
-| Python | Django، ‏Flask مع Jinja2، ‏FastAPI مع Jinja2 | FastAPI |
-| TypeScript or JavaScript | React ‏(TSX أو JSX)، ‏Express مع EJS | Express |
-| Java | Spring Boot مع Thymeleaf | Spring Boot REST |
+| C#‎ | Blazor Server, Razor Pages, MVC | Minimal API, Controllers, FastEndpoints |
+| Python | Django، ‏Flask مع Jinja2، ‏FastAPI مع Jinja2، ‏Bottle | FastAPI, Litestar |
+| TypeScript or JavaScript | React ‏(TSX أو JSX)، ‏Vue ‏(Vite)، ‏Express مع EJS | Express, Fastify |
+| Java | Spring Boot مع Thymeleaf | Spring Boot REST, Javalin |
 | Rust | Axum مع Askama | Axum |
+| C++ | Drogon مع صفحات CSP ‏(CMake) | Crow (CMake) |
 
 - يأتي **Django** مع موقع الإدارة الخاص به وSQLite. على خادم حقيقي، عيّن `DJANGO_SECRET_KEY` و`DJANGO_ALLOWED_HOSTS`، وخلف HTTPS عيّن أيضًا `DJANGO_TRUSTED_ORIGINS`.
 - يستخدم **React** أداة Vite. تعمل الصفحات في المتصفح، وتأتي بياناتها من واجهة API للويب. ويقدّمها Dockerfile بواسطة nginx.
@@ -155,7 +159,7 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 ## البدء
 
-تحتاج إلى ‎.NET 11 SDK وGit وClaude Code (أو إضافته في Visual Studio Code) مع تسجيل الدخول إلى حسابك.
+تحتاج إلى SDK ‎.NET 11 وGit. ولا يلزم Claude Code (أو امتداده لـ Visual Studio Code) بعد تسجيل الدخول إلى حسابك إلا لجعل MCPSoftMaker يكتب لك برنامجاً؛ وكل شيء آخر يعمل دونه. كما يحتاج كل إطار عمل إلى أدواته الخاصة، مثل Python وNode.js وJava وRust، أو CMake ومترجم C++ لمشروع C++.
 
 هذه الأوامر هي نفسها على Windows وLinux وmacOS:
 
@@ -189,6 +193,10 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 
 </div>
 
+### برامج تثبيت رسومية
+
+لمن لا يبنون من المصدر، يحتوي مجلّد [Install](../../Install/README.md) على مثبّت بأسلوب المعالج، مكتوب بلغة C#‎ وAvalonia، يعمل على Windows وLinux وmacOS. يقوم بتثبيت MCPSoftMaker أو إصلاحه أو إزالته للمستخدم الحالي، مع مُنتقي لغة للغات الإحدى عشرة في أعلى اليمين، ويمكنه تسجيل أدوات MCPSoftMaker في Claude Code وClaude Desktop وVisual Studio Code وVisual Studio. تتضمّن كل نسخة بناء برنامج MCPSoftMaker المُترجَم لنظام تشغيله الخاص، بحيث لا يحتاج المستخدم إلى أي شيء آخر.
+
 ## الاستخدام من Claude Code
 
 في هذا المستودع، يعرّف الملف `.mcp.json` الخادم `softmaker`. ابنِه مرة واحدة، وأعد تشغيل Claude Code، ووافق على الخادم، ثم اكتب `/softmaker`:
@@ -214,7 +222,7 @@ dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
 - تبني GitHub Actions برنامج MCPSoftMaker وتثبّته وتختبره على Windows وLinux ‏(Ubuntu) وmacOS. وعلى macOS تُشغَّل جميع الاختبارات ما عدا الاختبار الذي يتحقق من أن التخطيط نفسه في كل اللغات، لأنه يعتمد على قياس النص في النظام. ولم يستخدم أحد نافذته يدويًا بعد على Linux وmacOS. ويحتاج أي نظام Unix آخر، مثل FreeBSD، إلى إصدار ‎.NET 11 خاص به، ولم يُجرَّب.
 - على Linux وmacOS، يُنهي **STOP** البرنامج المعتمد ذا النافذة فورًا، دون السؤال عن الحفظ.
 - اختُبر RUN وFINALIZE مع مشاريع C#‎ وPython وRust. أما أوامر Node.js وJava فلم تُجرَّب من RUN. ولا يمكن اعتماد تطبيق مخصص للهاتف.
-- لم تُختبر البرامج التي يكتبها Claude Code انطلاقًا من التصاميم الـ33.
+- البرامج التي يكتبها Claude Code من أمثلة التصميم الـ35 لم تُختبَر.
 - يحتوي المشروع المستورد على شيفرة ربما كتبها شخص آخر: لا تشغّله إلا إذا كنت تثق بمؤلفه.
 - يجب أن يكون مستودع GitHub موجودًا مسبقًا: لا ينشئه MCPSoftMaker.
 - لا يُفرض حل تعارض المزامنة أبدًا: تُلغى المزامنة ويجب حل التعارض في محرر.
@@ -246,6 +254,7 @@ dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
 - `src/MCPSoftMaker.Core`: البيانات الوصفية وملفات المشاريع والحزم والتشغيل والتطبيقات والنماذج والوكلاء والمالية وGit والمحررات وClaude Code. يحتوي `Portable` و`Templates` على الشيفرة التي تُنسخ إلى المشاريع.
 - `src/MCPSoftMaker`: واجهة Avalonia، وخادم MCP مع `--mcp`.
 - `Examples`: مجلد لكل مثال، يُنسخ بجانب البرنامج.
+- `Install`: مثبّت رسومي بأسلوب المعالج لنظام Windows وLinux وmacOS.
 - `Documents`: المستندات بإحدى عشرة لغة، مجلد لكل ترجمة. يكتب `python build.py` ملفات PDF الخاصة بها.
 - `tests/MCPSoftMaker.Tests`: النواة والحزم والواجهة (فأرة مُحاكاة) وخادم MCP والشيفرة المولّدة والأمثلة. يعيد `Screenshots.cs` رسم صور الأدلة.
 

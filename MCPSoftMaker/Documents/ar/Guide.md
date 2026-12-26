@@ -785,6 +785,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FOLDER MISSING | المجلد مفقود |
 | FUNCTIONS | الدوال |
 | GENERATE | توليد |
+| IMPORT | استيراد |
+| IMPORT A PROGRAM | استيراد برنامج |
 | IMPORT A PROJECT | استيراد مشروع |
 | IMPORT THIS EXAMPLE | استيراد هذا المثال |
 | IN PROGRESS | قيد العمل |

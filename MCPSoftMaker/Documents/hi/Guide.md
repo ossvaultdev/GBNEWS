@@ -779,6 +779,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FOLDER MISSING | फ़ोल्डर गायब |
 | FUNCTIONS | फ़ंक्शन |
 | GENERATE | जेनरेट करें |
+| IMPORT | आयात करें |
+| IMPORT A PROGRAM | एक प्रोग्राम आयात करें |
 | IMPORT A PROJECT | एक प्रोजेक्ट आयात करें |
 | IMPORT THIS EXAMPLE | यह उदाहरण आयात करें |
 | IN PROGRESS | प्रगति में |
