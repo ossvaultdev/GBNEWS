@@ -81,7 +81,7 @@ def read(source, pictures):
     """The body of the guide, its title and its chapters."""
     text = re.sub(r"^</?div.*>$", "", source.read_text(encoding="utf-8"), flags=re.M)
     # The choice of the language is for the web pages only.
-    lines = [line for line in text.splitlines() if not (" | " in line and "**" in line and line.count("](") == 9)]
+    lines = [line for line in text.splitlines() if not (" | " in line and "**" in line and line.count("](") == len(CONTENTS) - 1)]
     out, chapters, title, i = [], [], "", 0
 
     def block(test):
@@ -170,6 +170,7 @@ def main():
     jobs = []
     for language in sys.argv[1:] or CONTENTS:
         folder = HERE if language == "en" else HERE / language
+        jobs.append((language, folder / "Installation.md", folder / "Installation.pdf"))
         jobs.append((language, folder / "UserGuide.md", folder / "UserGuide.pdf"))
         jobs.append((language, folder / "Guide.md", folder / ("MCPSoftMaker_Guide_EN.pdf" if language == "en" else "Guide.pdf")))
     try:

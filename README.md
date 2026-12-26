@@ -145,13 +145,24 @@ can be added to a project as C# code.
 
 ### Start
 
-The source code of MCPSoftMaker and its installation are in a private repository. This
-repository presents the program: its documents, its examples and its images.
+Download the installer of your system: one program installs MCPSoftMaker and connects it to
+Claude Code. .NET is not needed, nor are administrator rights.
+
+| System | Installer |
+| --- | --- |
+| Windows | [MCPSoftMakerSetup.exe](./MCPSoftMaker/Installation/WINDOWS/MCPSoftMakerSetup.exe) |
+| Linux (x64) | [MCPSoftMakerSetup](./MCPSoftMaker/Installation/LINUX/MCPSoftMakerSetup) |
+| macOS | [Apple silicon](./MCPSoftMaker/Installation/MACOS/MCPSoftMakerSetup-AppleSilicon) or [Intel](./MCPSoftMaker/Installation/MACOS/MCPSoftMakerSetup-Intel) |
+
+Then follow the [installation guide](./MCPSoftMaker/Documents/Installation.md). The source code
+of MCPSoftMaker is in a private repository.
 
 ### Documentation
 
 - [MCPSoftMaker/README.md](./MCPSoftMaker/README.md): all the features, the limits and
   the structure of the code.
+- [Installation guide](./MCPSoftMaker/Documents/Installation.md): how to install it and connect it to Claude
+  ([PDF](./MCPSoftMaker/Documents/Installation.pdf)).
 - [User guide](./MCPSoftMaker/Documents/UserGuide.md): how to use it, step by step
   ([PDF](./MCPSoftMaker/Documents/UserGuide.pdf)).
 - [Reference guide](./MCPSoftMaker/Documents/Guide.md): every page, option and format

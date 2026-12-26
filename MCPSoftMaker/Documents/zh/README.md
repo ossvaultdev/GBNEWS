@@ -10,6 +10,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 
 | 文档 | 内容 |
 | --- | --- |
+| [安装指南](Installation.md) ([PDF](Installation.pdf)) | 如何下载并安装程序，以及将其连接到 Claude |
 | [用户指南](UserGuide.md) ([PDF](UserGuide.pdf)) | 如何安装和使用本程序，逐步说明 |
 | [参考指南](Guide.md) ([PDF](Guide.pdf)) | 每个页面、选项、格式和限制 |
 | [示例](../../Examples/README.md) | 53 个可导入的项目（英文） |
@@ -153,7 +154,7 @@ FUNCTIONS 工具板有一个 **Email** 组，让程序能够以客户端、服�
 
 ## 开始
 
-MCPSoftMaker 的源代码及其安装程序位于私有仓库中。本仓库用于介绍该程序：它的文档、示例和图片。
+从 [Installation](../../Installation) 文件夹下载适合您系统的安装程序，然后按照[安装指南](Installation.md)操作。源代码位于私有仓库中。
 
 ## 从 Claude Code 中使用
 
