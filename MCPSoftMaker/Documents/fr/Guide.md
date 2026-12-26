@@ -747,6 +747,7 @@ Les mots de l'interface en anglais, comme dans les images, et en français, quan
 
 | English | Français |
 | --- | --- |
+| ACTIVATE | ACTIVER |
 | ADD OR CHANGE | AJOUTER / MODIFIER |
 | ADD READY-MADE SCREENS | AJOUTER DES ÉCRANS PRÊTS |
 | ADD TO PROJECT | AJOUTER AU PROJET |
@@ -767,7 +768,9 @@ Les mots de l'interface en anglais, comme dans les images, et en français, quan
 | CREATE REST API SERVER | CRÉER LE SERVEUR REST |
 | CREATE THE FILE | CRÉER LE FICHIER |
 | DATA | DONNÉES |
+| DECLINE AND QUIT | REFUSER ET QUITTER |
 | DELETE | SUPPRIMER |
+| DEMO | DÉMO |
 | DESIGN | DESSIN |
 | DUPLICATE | DUPLIQUER |
 | EXAMPLES | EXEMPLES |
@@ -779,6 +782,7 @@ Les mots de l'interface en anglais, comme dans les images, et en français, quan
 | FOLDER MISSING | DOSSIER ABSENT |
 | FUNCTIONS | FONCTIONS |
 | GENERATE | GÉNÉRER |
+| I ACCEPT | J'ACCEPTE |
 | IMPORT | IMPORTER |
 | IMPORT A PROGRAM | IMPORTER UN PROGRAMME |
 | IMPORT A PROJECT | IMPORTER UN PROJET |

@@ -753,6 +753,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | العربية |
 | --- | --- |
+| ACTIVATE | تفعيل |
 | ADD OR CHANGE | إضافة أو تغيير |
 | ADD READY-MADE SCREENS | إضافة شاشات جاهزة |
 | ADD TO PROJECT | إضافة إلى المشروع |
@@ -773,7 +774,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CREATE REST API SERVER | إنشاء خادم REST API |
 | CREATE THE FILE | إنشاء الملف |
 | DATA | البيانات |
+| DECLINE AND QUIT | رفض وخروج |
 | DELETE | حذف |
+| DEMO | نسخة تجريبية |
 | DESIGN | التصميم |
 | DUPLICATE | تكرار |
 | EXAMPLES | الأمثلة |
@@ -785,6 +788,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FOLDER MISSING | المجلد مفقود |
 | FUNCTIONS | الدوال |
 | GENERATE | توليد |
+| I ACCEPT | أوافق |
 | IMPORT | استيراد |
 | IMPORT A PROGRAM | استيراد برنامج |
 | IMPORT A PROJECT | استيراد مشروع |
