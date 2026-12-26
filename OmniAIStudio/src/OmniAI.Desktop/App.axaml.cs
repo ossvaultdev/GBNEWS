@@ -43,9 +43,22 @@ public partial class App : Application
             services.AddSingleton<MainWindow>();
 
             _services = services.BuildServiceProvider();
-            desktop.MainWindow = _services.GetRequiredService<MainWindow>();
+            var mainWindow = _services.GetRequiredService<MainWindow>();
+            desktop.MainWindow = mainWindow;
             _services.GetRequiredService<MainViewModel>().LoadProjectsCommand.Execute(null);
             desktop.Exit += (_, _) => _services.Dispose();
+
+            // À la première utilisation (ou après un changement de l'avis), l'avis légal
+            // doit être accepté avant toute chose. Refuser ferme le programme.
+            if (!LegalGate.Accepted)
+            {
+                mainWindow.Opened += async (_, _) =>
+                {
+                    var accepted = await new LegalWindow().ShowDialog<bool>(mainWindow);
+                    if (accepted) LegalGate.Accept();
+                    else mainWindow.Close();
+                };
+            }
         }
 
         base.OnFrameworkInitializationCompleted();
