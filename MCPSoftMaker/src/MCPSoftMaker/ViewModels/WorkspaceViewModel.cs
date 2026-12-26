@@ -40,7 +40,6 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
     private readonly Func<string, Task<bool>> _confirm;
     private readonly Action _projectChanged;
     private readonly AppService _apps;
-    private readonly LicenseService _license;
     private readonly OutputBuffer _claudeOutput, _runOutput;
 
     private CancellationTokenSource? _cancellation;
@@ -55,8 +54,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
 
     public WorkspaceViewModel(
         SoftProject project, int number, DesignService design, ProjectService projects,
-        IReadOnlyList<EditorInfo> editors, Func<string, Task<bool>> confirm, Action projectChanged, AppService apps,
-        LicenseService license)
+        IReadOnlyList<EditorInfo> editors, Func<string, Task<bool>> confirm, Action projectChanged, AppService apps)
     {
         Project = project;
         Number = number.ToString("000", CultureInfo.InvariantCulture);
@@ -66,7 +64,6 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
         _confirm = confirm;
         _projectChanged = projectChanged;
         _apps = apps;
-        _license = license;
         _claudeOutput = new OutputBuffer(text => Output = text);
         _runOutput = new OutputBuffer(text => RunOutput = text);
         RunTargets = RunService.Targets(project);

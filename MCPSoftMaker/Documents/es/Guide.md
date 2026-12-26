@@ -747,7 +747,6 @@ Las palabras de la interfaz en inglés, como en las imágenes, y en español, cu
 
 | English | Español |
 | --- | --- |
-| ACTIVATE | ACTIVAR |
 | ADD OR CHANGE | AÑADIR O CAMBIAR |
 | ADD READY-MADE SCREENS | AÑADIR PANTALLAS LISTAS |
 | ADD TO PROJECT | AÑADIR |
@@ -770,7 +769,6 @@ Las palabras de la interfaz en inglés, como en las imágenes, y en español, cu
 | DATA | DATOS |
 | DECLINE AND QUIT | RECHAZAR Y SALIR |
 | DELETE | ELIMINAR |
-| DEMO | DEMO |
 | DESIGN | DISEÑO |
 | DUPLICATE | DUPLICAR |
 | EXAMPLES | EJEMPLOS |

@@ -74,11 +74,6 @@ public sealed partial class WorkspaceViewModel
     [RelayCommand(CanExecute = nameof(IsIdle))]
     private Task FinishAsync()
     {
-        if (_license.IsDemo)
-        {
-            Status = "This is the demo. Enter your license key to finalize and ship your program.";
-            return Task.CompletedTask;
-        }
         return ExecuteAsync("Testing and building the final version...", async (output, token) =>
         {
             var app = await _apps.FinishAsync(Project, Version, ReleaseNotes, output, token);

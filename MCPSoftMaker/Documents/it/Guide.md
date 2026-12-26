@@ -747,7 +747,6 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 
 | English | Italiano |
 | --- | --- |
-| ACTIVATE | ATTIVA |
 | ADD OR CHANGE | AGGIUNGI / MODIFICA |
 | ADD READY-MADE SCREENS | AGGIUNGI SCHERMATE PRONTE |
 | ADD TO PROJECT | AGGIUNGI |
@@ -770,7 +769,6 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | DATA | DATI |
 | DECLINE AND QUIT | RIFIUTA ED ESCI |
 | DELETE | ELIMINA |
-| DEMO | DEMO |
 | DESIGN | DISEGNO |
 | DUPLICATE | DUPLICA |
 | EXAMPLES | ESEMPI |

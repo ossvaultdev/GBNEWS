@@ -604,11 +604,7 @@ public partial class InterfaceTests
 
     private static (MainWindow, MainViewModel) Open(TemporaryWorkspace workspace)
     {
-        // The interface tests exercise the full version: a license in the workspace folder.
-        var license = new LicenseService(workspace.Folder);
-        license.Activate("MSM-0000000000000000");
-        license.AcceptLegal();
-        var model = new MainViewModel(workspace.Store, [], license);
+        var model = new MainViewModel(workspace.Store, []);
         var window = new MainWindow { DataContext = model };
         window.Show();
         Settle();

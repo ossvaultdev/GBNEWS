@@ -747,7 +747,6 @@ Les mots de l'interface en anglais, comme dans les images, et en français, quan
 
 | English | Français |
 | --- | --- |
-| ACTIVATE | ACTIVER |
 | ADD OR CHANGE | AJOUTER / MODIFIER |
 | ADD READY-MADE SCREENS | AJOUTER DES ÉCRANS PRÊTS |
 | ADD TO PROJECT | AJOUTER AU PROJET |
@@ -770,7 +769,6 @@ Les mots de l'interface en anglais, comme dans les images, et en français, quan
 | DATA | DONNÉES |
 | DECLINE AND QUIT | REFUSER ET QUITTER |
 | DELETE | SUPPRIMER |
-| DEMO | DÉMO |
 | DESIGN | DESSIN |
 | DUPLICATE | DUPLIQUER |
 | EXAMPLES | EXEMPLES |

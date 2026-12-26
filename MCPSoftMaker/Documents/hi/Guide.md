@@ -747,7 +747,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | हिन्दी |
 | --- | --- |
-| ACTIVATE | सक्रिय करें |
 | ADD OR CHANGE | जोड़ें या बदलें |
 | ADD READY-MADE SCREENS | तैयार स्क्रीन जोड़ें |
 | ADD TO PROJECT | प्रोजेक्ट में जोड़ें |
@@ -770,7 +769,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DATA | डेटा |
 | DECLINE AND QUIT | अस्वीकार करें और बाहर निकलें |
 | DELETE | हटाएँ |
-| DEMO | डेमो |
 | DESIGN | डिज़ाइन |
 | DUPLICATE | डुप्लिकेट करें |
 | EXAMPLES | उदाहरण |

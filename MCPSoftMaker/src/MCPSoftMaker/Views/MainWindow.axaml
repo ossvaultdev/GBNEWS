@@ -43,13 +43,6 @@
             </DataTemplate>
           </ListBox.ItemTemplate>
         </ListBox>
-        <StackPanel Grid.Row="5" Spacing="6" Margin="0,8,0,0" IsVisible="{Binding IsDemo}">
-          <Border Background="#C9972A" CornerRadius="3" Padding="6,3" HorizontalAlignment="Left">
-            <l:Phrase English="DEMO" FontWeight="Bold" Foreground="White" />
-          </Border>
-          <Button Classes="menu" Content="{l:Label 'ACTIVATE'}" Command="{Binding ActivateLicenseCommand}"
-                  ToolTip.Tip="{l:Tr 'Enter your license key to unlock the full version.'}" />
-        </StackPanel>
       </Grid>
     </Border>
     <ContentControl Grid.Column="1" Content="{Binding Page}">

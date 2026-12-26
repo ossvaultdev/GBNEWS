@@ -753,7 +753,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | العربية |
 | --- | --- |
-| ACTIVATE | تفعيل |
 | ADD OR CHANGE | إضافة أو تغيير |
 | ADD READY-MADE SCREENS | إضافة شاشات جاهزة |
 | ADD TO PROJECT | إضافة إلى المشروع |
@@ -776,7 +775,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DATA | البيانات |
 | DECLINE AND QUIT | رفض وخروج |
 | DELETE | حذف |
-| DEMO | نسخة تجريبية |
 | DESIGN | التصميم |
 | DUPLICATE | تكرار |
 | EXAMPLES | الأمثلة |
