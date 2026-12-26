@@ -153,41 +153,9 @@ La paleta FUNCTIONS tiene un grupo **Email** para que un programa use el correo 
 
 ## Inicio
 
-Necesitas el SDK de .NET 11 y Git. Claude Code (o su extensión para Visual Studio Code), con la sesión iniciada en tu cuenta, solo es necesario para que MCPSoftMaker te escriba un programa; todo lo demás funciona sin él. Cada framework también necesita sus propias herramientas, como Python, Node.js, Java, Rust, o CMake y un compilador de C++ para un proyecto C++.
-
-Estos comandos son los mismos en Windows, Linux y macOS:
-
-```
-git clone https://github.com/ossvaultdev/GBNEWS.git
-cd GBNEWS
-dotnet run --project MCPSoftMaker/src/MCPSoftMaker
-```
-
-En Windows, para instalar el programa con un icono en el escritorio:
-
-```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
-```
-
-En Linux, macOS y otros sistemas Unix, para instalarlo con un icono entre las aplicaciones:
-
-```
-./MCPSoftMaker/install.sh
-```
-
-### Instaladores gráficos
-
-Para quienes no compilan desde el código fuente, la carpeta [Install](../../Install/README.md) contiene un instalador de tipo asistente, escrito en C# y Avalonia, que funciona en Windows, Linux y macOS. Instala, repara o desinstala MCPSoftMaker para el usuario actual, con un selector de idioma para los once idiomas en la parte superior derecha, y puede registrar las herramientas de MCPSoftMaker en Claude Code, Claude Desktop, Visual Studio Code y Visual Studio. Cada compilación incluye el programa MCPSoftMaker compilado para su propio sistema operativo, de modo que el usuario no necesita nada más.
+El código fuente de MCPSoftMaker y su instalación están en un repositorio privado. Este repositorio presenta el programa: sus documentos, sus ejemplos y sus imágenes.
 
 ## Uso desde Claude Code
-
-En este repositorio, `.mcp.json` declara el servidor `softmaker`. Compílelo una vez, reinicie Claude Code, apruebe el servidor y escriba `/softmaker`:
-
-```
-dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
-```
-
-Para usarlo desde cualquier carpeta, instálelo con `install.ps1 -ClaudeCode` en Windows, o con `install.sh --claude-code` en Linux y macOS.
 
 Claude puede abrir la interfaz, importar un ejemplo, crear, duplicar y exportar proyectos, añadir pantallas, controles, enlaces, fuentes de datos, funciones, pantallas ya preparadas, modelos, agentes, un servidor REST y herramientas de Claude Code, leer un diseño y procesar las peticiones guardadas con **LEAVE FOR CLAUDE CODE**. La interfaz abierta muestra los cambios en menos de dos segundos.
 

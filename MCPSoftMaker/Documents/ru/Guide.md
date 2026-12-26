@@ -391,9 +391,9 @@ REMOVE удаляет проект из базы данных вместе с е
 
 | Установка | Команда |
 | --- | --- |
-| В репозитории GBNEWS | `dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release`, затем перезапустите Claude Code и одобрите сервер `softmaker` |
-| В любой папке, в Windows | `install.ps1 -ClaudeCode` |
-| В любой папке, в Linux и macOS | `install.sh --claude-code` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp` |
 
 | Инструмент | Что она делает |
 | --- | --- |

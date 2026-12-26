@@ -145,45 +145,14 @@ can be added to a project as C# code.
 
 ### Start
 
-You need the .NET 11 SDK and Git. Claude Code, signed in to your account, is needed only to
-have MCPSoftMaker write a program for you; everything else works without it. Each framework
-also needs its own tools, such as Python, Node.js, Java, Rust, or CMake and a C++ compiler.
-
-```
-dotnet run --project MCPSoftMaker/src/MCPSoftMaker
-```
-
-On Windows, to install the program with an icon on the desktop:
-
-```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
-```
-
-On Linux, macOS and other Unix systems, to install it with an icon among the applications:
-
-```
-./MCPSoftMaker/install.sh
-```
-
-A graphical, wizard-style installer for Windows, Linux and macOS, with a language picker and
-options to register the tools in Claude Code, Claude Desktop, Visual Studio Code and Visual
-Studio, is in [MCPSoftMaker/Install](./MCPSoftMaker/Install/README.md). The installer, and the
-program on its first run, show a legal notice that must be accepted before use.
-
-### Using it from Claude Code
-
-To use it from Claude Code in this repository, build the server once, restart Claude Code,
-approve the `softmaker` server, then type `/softmaker`:
-
-```
-dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
-```
+The source code of MCPSoftMaker and its installation are in a private repository. This
+repository presents the program: its documents, its examples and its images.
 
 ### Documentation
 
 - [MCPSoftMaker/README.md](./MCPSoftMaker/README.md): all the features, the limits and
   the structure of the code.
-- [User guide](./MCPSoftMaker/Documents/UserGuide.md): how to install and use it, step by step
+- [User guide](./MCPSoftMaker/Documents/UserGuide.md): how to use it, step by step
   ([PDF](./MCPSoftMaker/Documents/UserGuide.pdf)).
 - [Reference guide](./MCPSoftMaker/Documents/Guide.md): every page, option and format
   ([PDF](./MCPSoftMaker/Documents/MCPSoftMaker_Guide_EN.pdf)),

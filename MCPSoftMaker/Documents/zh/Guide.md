@@ -391,9 +391,9 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 
 | 安装 | 命令 |
 | --- | --- |
-| 在 GBNEWS 仓库中 | `dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release`，然后重新启动 Claude Code 并批准 `softmaker` 服务器 |
-| 在任何文件夹中，Windows | `install.ps1 -ClaudeCode` |
-| 在任何文件夹中，Linux 和 macOS | `install.sh --claude-code` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp` |
 
 | 工具 | 作用 |
 | --- | --- |

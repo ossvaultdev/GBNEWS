@@ -153,41 +153,9 @@ FUNCTIONS 工具板有一个 **Email** 组，让程序能够以客户端、服�
 
 ## 开始
 
-你需要 .NET 11 SDK 和 Git。只有在让 MCPSoftMaker 为你编写程序时，才需要登录到你账户的 Claude Code（或其 Visual Studio Code 扩展）；其他一切都无需它即可工作。每个框架还需要自己的工具，例如 Python、Node.js、Java、Rust，或者用于 C++ 项目的 CMake 和 C++ 编译器。
-
-这些命令在 Windows、Linux 和 macOS 上相同：
-
-```
-git clone https://github.com/ossvaultdev/GBNEWS.git
-cd GBNEWS
-dotnet run --project MCPSoftMaker/src/MCPSoftMaker
-```
-
-在 Windows 上，安装程序并在桌面上创建图标：
-
-```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
-```
-
-在 Linux、macOS 和其他 Unix 系统上，安装程序并在应用程序中创建图标：
-
-```
-./MCPSoftMaker/install.sh
-```
-
-### 图形化安装程序
-
-对于不从源码构建的人，[Install](../../Install/README.md) 文件夹提供了一个用 C# 和 Avalonia 编写的向导式安装程序，可在 Windows、Linux 和 macOS 上运行。它为当前用户安装、修复或卸载 MCPSoftMaker，右上角有一个用于十一种语言的语言选择器，并可将 MCPSoftMaker 工具注册到 Claude Code、Claude Desktop、Visual Studio Code 和 Visual Studio 中。每个版本都捆绑了为各自操作系统编译的 MCPSoftMaker 程序，因此用户无需其他任何东西。
+MCPSoftMaker 的源代码及其安装程序位于私有仓库中。本仓库用于介绍该程序：它的文档、示例和图片。
 
 ## 从 Claude Code 中使用
-
-在本仓库中，`.mcp.json` 声明了 `softmaker` 服务器。构建一次，重新启动 Claude Code，批准该服务器，然后输入 `/softmaker`：
-
-```
-dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
-```
-
-要在任何文件夹中使用它，请在 Windows 上用 `install.ps1 -ClaudeCode` 安装，在 Linux 和 macOS 上用 `install.sh --claude-code` 安装。
 
 Claude 可以打开界面、导入示例、创建、复制和导出项目，添加屏幕、控件、链接、数据源、函数、现成屏幕、模型、代理、REST 服务器和 Claude Code 工具，读取设计，并处理用 **LEAVE FOR CLAUDE CODE** 保存的请求。打开的界面会在两秒内显示其更改。
 

@@ -56,34 +56,17 @@ git config --global user.email "you@example.com"
 
 ### 2.2 Scaricare il programma
 
-```
-git clone https://github.com/ossvaultdev/GBNEWS.git
-cd GBNEWS
-```
+Il codice sorgente di MCPSoftMaker e la sua installazione sono in un repository privato. Questo repository presenta il programma: i suoi documenti, i suoi esempi e le sue immagini.
 
 ### 2.3 Installarlo con un'icona
 
-Su Windows:
-
-```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
-```
-
-Su Linux, macOS e altri sistemi Unix:
-
-```
-./MCPSoftMaker/install.sh
-```
-
-Lo script compila MCPSoftMaker e lo copia con i suoi esempi. Non servono diritti di amministratore. Poi avvialo dalla sua icona:
+Una volta installato MCPSoftMaker, avvialo dalla sua icona:
 
 | Sistema | Icona | Cartella del programma |
 | --- | --- | --- |
 | Windows | Sul desktop | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
 | Linux e altri Unix | Nel menu delle applicazioni. In un terminale: `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
 | macOS | Nella cartella Applicazioni della tua cartella personale | `~/Applications/MCPSoftMaker.app` |
-
-Per provarlo senza installarlo: `dotnet run --project MCPSoftMaker/src/MCPSoftMaker`
 
 ### 2.4 Scegliere la tua lingua
 
@@ -96,15 +79,19 @@ Ciò che scrivi, gli esempi e i disegni restano come sono. I documenti danno le 
 È facoltativo: permette di creare e modificare disegni da una conversazione (capitolo 10).
 
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   (Windows)
-./MCPSoftMaker/install.sh --claude-code                                         (Linux, macOS)
+# Windows (PowerShell)
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+# Linux
+claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
+# macOS
+claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp
 ```
 
 Riavvia Claude Code, poi chiedi: "open MCPSoftMaker".
 
 ### 2.6 Aggiornare
 
-Chiudi MCPSoftMaker e le sessioni di Claude Code che lo usano, esegui `git pull`, poi installalo di nuovo come nel capitolo 2.3.
+Chiudi MCPSoftMaker e le sessioni di Claude Code che lo usano, poi installa la nuova versione.
 
 I tuoi progetti sono conservati. Il database di una versione precedente si aggiorna da solo al primo avvio.
 

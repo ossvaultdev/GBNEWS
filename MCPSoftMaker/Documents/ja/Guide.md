@@ -391,9 +391,9 @@ C# Web プログラムは、通常のポートが使用中の場合、空いて�
 
 | インストール | コマンド |
 | --- | --- |
-| GBNEWS リポジトリ内 | `dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release` を実行し、Claude Code を再起動して `softmaker` サーバーを承認します |
-| すべてのフォルダー（Windows） | `install.ps1 -ClaudeCode` |
-| すべてのフォルダー（Linux と macOS） | `install.sh --claude-code` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp` |
 
 | ツール | 動作 |
 | --- | --- |

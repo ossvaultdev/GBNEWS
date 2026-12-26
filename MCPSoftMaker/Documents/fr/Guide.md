@@ -391,9 +391,9 @@ Il écoute sur `http://127.0.0.1:5080`, pour cet ordinateur seulement. Avec la v
 
 | Installation | Commande |
 | --- | --- |
-| Dans le dépôt GBNEWS | `dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release`, puis redémarrez Claude Code et approuvez le serveur `softmaker` |
-| Dans tous les dossiers, sous Windows | `install.ps1 -ClaudeCode` |
-| Dans tous les dossiers, sous Linux et macOS | `install.sh --claude-code` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp` |
 
 | Outil | Ce qu'il fait |
 | --- | --- |
