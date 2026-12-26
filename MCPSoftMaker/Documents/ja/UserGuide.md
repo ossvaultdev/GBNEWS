@@ -31,7 +31,7 @@ MCPSoftMaker は、自分でコードを書かずにプログラムを作るた�
 | ツール | 用途 | ターミナルでの確認 |
 | --- | --- | --- |
 | Windows 10 または 11、グラフィカルデスクトップのある Linux、または macOS | MCPSoftMaker |  |
-| .NET 11 SDK、https://dotnet.microsoft.com | MCPSoftMaker と C# プロジェクト | `dotnet --version` |
+| .NET 11 SDK、https://dotnet.microsoft.com | C# プロジェクト | `dotnet --version` |
 | Git、https://git-scm.com | 各プロジェクトの履歴 | `git --version` |
 | Claude Code またはその Visual Studio Code 拡張機能（サインイン済み） | プログラムの作成。完成済みのサンプルには不要です | `claude --version` |
 
@@ -56,7 +56,7 @@ git config --global user.email "you@example.com"
 
 ### 2.2 プログラムを入手する
 
-MCPSoftMaker のソースコードとインストール用ファイルは、非公開のリポジトリにあります。このリポジトリでは、ドキュメント、サンプル、画像でプログラムを紹介しています。
+[Installation](../../Installation) フォルダーからお使いのシステムのインストーラーをダウンロードし、[インストールガイド](Installation.md)に従います。ソースコードは非公開のリポジトリにあります。
 
 ### 2.3 アイコン付きでインストールする
 
@@ -65,7 +65,7 @@ MCPSoftMaker をインストールしたら、アイコンから起動します�
 | システム | アイコン | プログラムのフォルダー |
 | --- | --- | --- |
 | Windows | デスクトップ | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
-| Linux とその他の Unix | アプリケーションのメニュー。ターミナルでは `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
+| Linux とその他の Unix | アプリケーションのメニュー。ターミナルでは `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
 | macOS | ホームフォルダーの「アプリケーション」フォルダー | `~/Applications/MCPSoftMaker.app` |
 
 ### 2.4 言語を選ぶ
@@ -78,7 +78,10 @@ MCPSoftMaker をインストールしたら、アイコンから起動します�
 
 これは任意です。接続すると、会話からデザインを作成、変更できます（第 10 章）。
 
+**Claude Code** にチェックが付いていれば、インストーラーが行います。自分で行うには：
+
 ```
+
 # Windows (PowerShell)
 claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
 # Linux
@@ -97,9 +100,8 @@ MCPSoftMaker と、それを使用中の Claude Code セッションを閉じて
 
 ### 2.7 アンインストール
 
-1. Claude Code に接続していた場合は、`claude mcp remove --scope user softmaker` を実行します。
-2. アイコンとプログラムのフォルダーを削除します（2.3 章）。Linux では、アイコンはファイル `~/.local/share/applications/mcpsoftmaker.desktop` です。
-3. プロジェクトの一覧、デザイン、ファイナライズしたプログラムも削除するには、データフォルダー（Windows では `%LOCALAPPDATA%\MCPSoftMaker`、Linux では `~/.local/share/MCPSoftMaker`、macOS では `~/Library/Application Support/MCPSoftMaker`）を削除します。プロジェクトのフォルダーは別の場所にあり、残ります。
+1. インストーラーを起動して **アンインストール** をクリックします。プログラム、アイコン、MCP サーバーが削除されます。
+2. プロジェクトの一覧、デザイン、ファイナライズしたプログラムも削除するには、データフォルダー（Windows では `%LOCALAPPDATA%\MCPSoftMaker`、Linux では `~/.local/share/MCPSoftMaker`、macOS では `~/Library/Application Support/MCPSoftMaker`）を削除します。プロジェクトのフォルダーは別の場所にあり、残ります。
 
 ## 3. 最初のステップ：5 分でサンプルを実行する
 
@@ -375,7 +377,6 @@ MCPSoftMaker を Claude Code に接続すると（第 2.5 章）、自分の言�
 
 | メッセージまたは状況 | 解決方法 |
 | --- | --- |
-| The program could not be built, during the installation<br>インストール中にプログラムをビルドできなかった | `dotnet --version` を確認します。11 で始まる必要があります |
 | Close MCPSoftMaker... before installing<br>インストール前に MCPSoftMaker を閉じてください... | ウィンドウと、それを使っている Claude Code のセッションを閉じます |
 | Claude Code was not found<br>Claude Code が見つからない | Claude Code またはその Visual Studio Code 拡張機能をインストールし、サインインします |
 | Python, npm, Maven or Rust was not found<br>Python、npm、Maven、Rust が見つからない | その言語のツールをインストールし（第 2.1 章）、MCPSoftMaker を再起動します |

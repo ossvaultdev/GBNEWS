@@ -12,6 +12,7 @@
 
 | المستند | المحتوى |
 | --- | --- |
+| [دليل التثبيت](Installation.md) ([PDF](Installation.pdf)) | كيفية تنزيل البرنامج وتثبيته وربطه بأداة Claude |
 | [دليل المستخدم](UserGuide.md) ([PDF](UserGuide.pdf)) | كيفية تثبيت البرنامج واستخدامه، خطوة بخطوة |
 | [الدليل المرجعي](Guide.md) ([PDF](Guide.pdf)) | كل صفحة وخيار وتنسيق وحدّ |
 | [الأمثلة](../../Examples/README.md) | 53 مشروعًا للاستيراد (بالإنجليزية) |
@@ -159,7 +160,7 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 ## البدء
 
-يوجد الكود المصدري لبرنامج MCPSoftMaker وملفات تثبيته في مستودع خاص. يعرض هذا المستودع البرنامج: مستنداته وأمثلته وصوره.
+نزّل برنامج التثبيت الخاص بنظامك من مجلد [Installation](../../Installation)، ثم اتبع [دليل التثبيت](Installation.md). يوجد الكود المصدري في مستودع خاص.
 
 ## الاستخدام من Claude Code
 

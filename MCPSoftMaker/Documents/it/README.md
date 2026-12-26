@@ -10,6 +10,7 @@ MCPSoftMaker è un programma grafico e un server MCP per Claude Code. Disegni un
 
 | Documento | Contenuto |
 | --- | --- |
+| [Guida all'installazione](Installation.md) ([PDF](Installation.pdf)) | Come scaricare e installare il programma, e collegarlo a Claude |
 | [Guida per l'utente](UserGuide.md) ([PDF](UserGuide.pdf)) | Come installare e usare il programma, passo per passo |
 | [Guida di riferimento](Guide.md) ([PDF](Guide.pdf)) | Ogni pagina, opzione, formato e limite |
 | [Esempi](../../Examples/README.md) | 53 progetti da importare (in inglese) |
@@ -153,7 +154,7 @@ La tavolozza FUNCTIONS ha un gruppo **Email** perché un programma possa usare l
 
 ## Avvio
 
-Il codice sorgente di MCPSoftMaker e la sua installazione sono in un repository privato. Questo repository presenta il programma: i suoi documenti, i suoi esempi e le sue immagini.
+Scarica il programma di installazione del tuo sistema dalla cartella [Installation](../../Installation), poi segui la [guida all'installazione](Installation.md). Il codice sorgente è in un repository privato.
 
 ## Uso da Claude Code
 

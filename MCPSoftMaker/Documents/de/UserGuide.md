@@ -31,7 +31,7 @@ MCPSoftMaker erstellt Programme, ohne dass Sie den Code selbst schreiben. Sie ze
 | Werkzeug | Gebraucht für | Im Terminal prüfen |
 | --- | --- | --- |
 | Windows 10 oder 11, Linux mit grafischem Desktop oder macOS | MCPSoftMaker |  |
-| .NET 11 SDK, https://dotnet.microsoft.com | MCPSoftMaker und die C#-Projekte | `dotnet --version` |
+| .NET 11 SDK, https://dotnet.microsoft.com | Die C#-Projekte | `dotnet --version` |
 | Git, https://git-scm.com | Den Verlauf jedes Projekts | `git --version` |
 | Claude Code oder seine Visual-Studio-Code-Erweiterung, angemeldet | Das Schreiben der Programme. Die vollständigen Beispiele brauchen es nicht | `claude --version` |
 
@@ -56,7 +56,7 @@ git config --global user.email "you@example.com"
 
 ### 2.2 Das Programm holen
 
-Der Quellcode von MCPSoftMaker und seine Installation liegen in einem privaten Repository. Dieses Repository stellt das Programm vor: seine Dokumente, seine Beispiele und seine Bilder.
+Laden Sie das Installationsprogramm für Ihr System aus dem Ordner [Installation](../../Installation) herunter und folgen Sie der [Installationsanleitung](Installation.md). Der Quellcode liegt in einem privaten Repository.
 
 ### 2.3 Mit einem Symbol installieren
 
@@ -65,7 +65,7 @@ Sobald MCPSoftMaker installiert ist, starten Sie es über sein Symbol:
 | System | Symbol | Programmordner |
 | --- | --- | --- |
 | Windows | Auf dem Desktop | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
-| Linux und andere Unix | Im Anwendungsmenü. In einem Terminal: `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
+| Linux und andere Unix | Im Anwendungsmenü. In einem Terminal: `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
 | macOS | Im Ordner „Applications“ Ihres persönlichen Ordners | `~/Applications/MCPSoftMaker.app` |
 
 ### 2.4 Ihre Sprache wählen
@@ -78,7 +78,10 @@ Was Sie schreiben, die Beispiele und die Entwürfe bleiben unverändert. Die Dok
 
 Das ist optional: Damit können Sie Entwürfe aus einem Gespräch erstellen und ändern (Kapitel 10).
 
+Das Installationsprogramm erledigt das, wenn **Claude Code** angekreuzt ist. Um es selbst zu tun:
+
 ```
+
 # Windows (PowerShell)
 claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
 # Linux
@@ -97,9 +100,8 @@ Ihre Projekte bleiben erhalten. Die Datenbank einer früheren Version wird beim 
 
 ### 2.7 Entfernen
 
-1. Wenn Sie Claude Code verbunden haben, führen Sie `claude mcp remove --scope user softmaker` aus.
-2. Löschen Sie das Symbol und den Programmordner (Kapitel 2.3). Unter Linux ist das Symbol die Datei `~/.local/share/applications/mcpsoftmaker.desktop`.
-3. Um auch die Liste Ihrer Projekte, ihre Entwürfe und die finalisierten Programme zu löschen, löschen Sie den Datenordner: `%LOCALAPPDATA%\MCPSoftMaker` unter Windows, `~/.local/share/MCPSoftMaker` unter Linux, `~/Library/Application Support/MCPSoftMaker` unter macOS. Die Ordner Ihrer Projekte liegen anderswo und bleiben.
+1. Starten Sie das Installationsprogramm und klicken Sie auf **Deinstallieren**: Es entfernt das Programm, sein Symbol und den MCP-Server.
+2. Um auch die Liste Ihrer Projekte, ihre Entwürfe und die finalisierten Programme zu löschen, löschen Sie den Datenordner: `%LOCALAPPDATA%\MCPSoftMaker` unter Windows, `~/.local/share/MCPSoftMaker` unter Linux, `~/Library/Application Support/MCPSoftMaker` unter macOS. Die Ordner Ihrer Projekte liegen anderswo und bleiben.
 
 ## 3. Erste Schritte: ein Beispiel in fünf Minuten starten
 
@@ -375,7 +377,6 @@ Wenn dieselben Zeilen auf beiden Seiten geändert wurden, wird der Abgleich abge
 
 | Meldung oder Situation | Lösung |
 | --- | --- |
-| The program could not be built, during the installation<br>Das Programm konnte während der Installation nicht kompiliert werden | Prüfen Sie `dotnet --version`: Die Nummer muss mit 11 beginnen |
 | Close MCPSoftMaker... before installing<br>Schließen Sie MCPSoftMaker... vor der Installation | Schließen Sie das Fenster und die Claude-Code-Sitzungen, die es verwenden |
 | Claude Code was not found<br>Claude Code wurde nicht gefunden | Installieren Sie Claude Code oder seine Visual-Studio-Code-Erweiterung und melden Sie sich an |
 | Python, npm, Maven or Rust was not found<br>Python, npm, Maven oder Rust wurde nicht gefunden | Installieren Sie das Werkzeug der Sprache (Kapitel 2.1) und starten Sie MCPSoftMaker neu |

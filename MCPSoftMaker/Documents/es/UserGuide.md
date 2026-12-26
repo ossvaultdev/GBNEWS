@@ -31,7 +31,7 @@ MCPSoftMaker crea programas sin que usted escriba su código. Usted dibuja las p
 | Herramienta | Necesaria para | Comprobar en un terminal |
 | --- | --- | --- |
 | Windows 10 u 11, Linux con un escritorio gráfico, o macOS | MCPSoftMaker |  |
-| SDK de .NET 11, https://dotnet.microsoft.com | MCPSoftMaker y los proyectos C# | `dotnet --version` |
+| SDK de .NET 11, https://dotnet.microsoft.com | Los proyectos C# | `dotnet --version` |
 | Git, https://git-scm.com | El historial de cada proyecto | `git --version` |
 | Claude Code, o su extensión de Visual Studio Code, con la sesión iniciada | Escribir los programas. Los ejemplos completos no lo necesitan | `claude --version` |
 
@@ -56,7 +56,7 @@ git config --global user.email "you@example.com"
 
 ### 2.2 Obtener el programa
 
-El código fuente de MCPSoftMaker y su instalación están en un repositorio privado. Este repositorio presenta el programa: sus documentos, sus ejemplos y sus imágenes.
+Descargue el instalador de su sistema de la carpeta [Installation](../../Installation) y siga la [guía de instalación](Installation.md). El código fuente está en un repositorio privado.
 
 ### 2.3 Instalarlo con un icono
 
@@ -65,7 +65,7 @@ Una vez instalado MCPSoftMaker, inícielo con su icono:
 | Sistema | Icono | Carpeta del programa |
 | --- | --- | --- |
 | Windows | En el escritorio | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
-| Linux y otros Unix | En el menú de aplicaciones. En un terminal: `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
+| Linux y otros Unix | En el menú de aplicaciones. En un terminal: `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
 | macOS | En la carpeta Aplicaciones de su carpeta personal | `~/Applications/MCPSoftMaker.app` |
 
 ### 2.4 Elegir su idioma
@@ -78,7 +78,10 @@ Lo que usted escribe, los ejemplos y los diseños quedan como están. Los docume
 
 Es opcional: permite crear y modificar diseños desde una conversación (capítulo 10).
 
+El instalador lo hace cuando **Claude Code** está marcado. Para hacerlo usted mismo:
+
 ```
+
 # Windows (PowerShell)
 claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
 # Linux
@@ -97,9 +100,8 @@ Sus proyectos se conservan. La base de datos de una versión anterior se actuali
 
 ### 2.7 Desinstalar
 
-1. Si lo conectó a Claude Code, ejecute `claude mcp remove --scope user softmaker`.
-2. Elimine el icono y la carpeta del programa (capítulo 2.3). En Linux, el icono es el archivo `~/.local/share/applications/mcpsoftmaker.desktop`.
-3. Para eliminar también la lista de sus proyectos, sus diseños y los programas finalizados, elimine la carpeta de datos: `%LOCALAPPDATA%\MCPSoftMaker` en Windows, `~/.local/share/MCPSoftMaker` en Linux, `~/Library/Application Support/MCPSoftMaker` en macOS. Las carpetas de sus proyectos están en otro lugar y se quedan.
+1. Inicie el instalador y haga clic en **Desinstalar**: quita el programa, su icono y el servidor MCP.
+2. Para eliminar también la lista de sus proyectos, sus diseños y los programas finalizados, elimine la carpeta de datos: `%LOCALAPPDATA%\MCPSoftMaker` en Windows, `~/.local/share/MCPSoftMaker` en Linux, `~/Library/Application Support/MCPSoftMaker` en macOS. Las carpetas de sus proyectos están en otro lugar y se quedan.
 
 ## 3. Primeros pasos: ejecutar un ejemplo en cinco minutos
 
@@ -375,7 +377,6 @@ Si las mismas líneas cambiaron en ambos lados, el intercambio se cancela y no s
 
 | Mensaje o situación | Solución |
 | --- | --- |
-| The program could not be built, during the installation<br>No se pudo compilar el programa durante la instalación | Compruebe `dotnet --version`: debe empezar por 11 |
 | Close MCPSoftMaker... before installing<br>Cierre MCPSoftMaker... antes de instalar | Cierre la ventana y las sesiones de Claude Code que lo usan |
 | Claude Code was not found<br>No se encontró Claude Code | Instale Claude Code o su extensión de Visual Studio Code e inicie sesión |
 | Python, npm, Maven or Rust was not found<br>No se encontró Python, npm, Maven o Rust | Instale la herramienta del lenguaje (capítulo 2.1) y reinicie MCPSoftMaker |
