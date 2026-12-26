@@ -6,6 +6,7 @@ product name and its tagline — no personal details.
 | File | Size | Use |
 |------|------|-----|
 | `logo-1024.png` | 1024×1024 | The app mark. Also saved as `src/MCPSoftMaker/softmaker.png` and `src/MCPSoftMaker/Assets/softmaker.ico`. |
+| `github-avatar-1000x1000.png` | 1000×1000 | GitHub profile or organization **avatar** (square). |
 | `github-social-1280x640.png` | 1280×640 | GitHub **Settings → Social preview**. |
 | `linkedin-banner-1584x396.png` | 1584×396 | LinkedIn profile or company **cover image**. |
 | `linkedin-post-1200x1500.png` | 1200×1500 | A LinkedIn **post** (portrait). |
