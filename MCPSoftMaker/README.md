@@ -1,5 +1,7 @@
 # MCPSoftMaker
 
+![MCPSoftMaker](Branding/linkedin-banner-1584x396.png)
+
 **English** | [Français](Documents/fr/README.md) | [Deutsch](Documents/de/README.md) | [Italiano](Documents/it/README.md) | [Español](Documents/es/README.md) | [Português](Documents/pt/README.md) | [中文](Documents/zh/README.md) | [日本語](Documents/ja/README.md) | [العربية](Documents/ar/README.md) | [Русский](Documents/ru/README.md) | [हिन्दी](Documents/hi/README.md)
 
 MCPSoftMaker is a graphical program and an MCP server for Claude Code. You draw a

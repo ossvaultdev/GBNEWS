@@ -1,5 +1,7 @@
 # GBNEWS
 
+![MCPSoftMaker](./MCPSoftMaker/Branding/linkedin-banner-1584x396.png)
+
 This repository contains four independent .NET 11 applications:
 
 | Project | Type | Purpose | Documentation |
