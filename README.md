@@ -9,7 +9,7 @@ This repository contains four independent .NET 11 applications:
 | **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects and use local models | [OmniAIStudio/README.md](./OmniAIStudio/README.md) |
 | **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with a visual screen and have Claude Code write them | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
 
-This repository is developed by Antonio Scrima ([GB News](https://www.gbnews.ch/)).
+This repository is developed by Antonio Scrima.
 
 ## Getting started
 
@@ -89,15 +89,17 @@ dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
 
 MCPSoftMaker is a desktop application (Avalonia) and an MCP server for Claude Code. You
 draw a program with a visual screen, and Claude Code writes its source code in a real
-project on your disk. It works on Windows, Linux and macOS.
+project on your disk. It works on Windows, Linux and macOS, and everything but the "write
+it for me" step works without Claude Code. You can also import a program written outside
+MCPSoftMaker, after it checks that it is compatible.
 
 ![A shop drawn in MCPSoftMaker](./MCPSoftMaker/Documents/images/design.png)
 
 ### How it works
 
 1. **Create** a project: choose the language, the type of program and the framework, or import
-   one of the 51 [examples](./MCPSoftMaker/Examples/README.md).
-   MCPSoftMaker writes a small program that already starts, with a Git repository.
+   one of the 53 [examples](./MCPSoftMaker/Examples/README.md), or bring in a program written
+   outside MCPSoftMaker. MCPSoftMaker writes a small program that already starts, with a Git repository.
 2. **Draw** the screens, the links between them, the functions and the data.
 3. **Ask** Claude Code to write the program, from the interface or from a Claude Code
    session. It reads the design in `.softmaker/DESIGN.md`.
@@ -108,12 +110,12 @@ project on your disk. It works on Windows, Linux and macOS.
 
 ### Languages and frameworks
 
-| | C# | Python | TypeScript / JavaScript | Java | Rust |
-| --- | --- | --- | --- | --- | --- |
-| **Desktop** | Avalonia, .NET MAUI, WPF, Windows Forms | Tkinter, PySide6 | Electron | Swing | egui |
-| **Web site** | Blazor, Razor Pages, MVC | Django, Flask with Jinja2, FastAPI with Jinja2 | React (TSX or JSX), Express with EJS | Spring Boot with Thymeleaf | Axum with Askama |
-| **Web API** | Minimal API, Controllers | FastAPI | Express | Spring Boot REST | Axum |
-| **Mobile** | Avalonia, .NET MAUI, Blazor PWA | Kivy | Expo (React Native) | Android views | Dioxus |
+| | C# | Python | TypeScript / JavaScript | Java | Rust | C++ |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Desktop** | Avalonia, .NET MAUI, WPF, Windows Forms | Tkinter, PySide6, wxPython | Electron | Swing, JavaFX | egui, Iced | Qt Widgets, wxWidgets |
+| **Web site** | Blazor, Razor Pages, MVC | Django, Flask, FastAPI with Jinja2, Bottle | React (TSX or JSX), Vue, Express with EJS | Spring Boot with Thymeleaf | Axum with Askama | Drogon |
+| **Web API** | Minimal API, Controllers, FastEndpoints | FastAPI, Litestar | Express, Fastify | Spring Boot REST, Javalin | Axum | Crow |
+| **Mobile** | Avalonia, .NET MAUI, Blazor PWA | Kivy | Expo (React Native) | Android views | Dioxus | — |
 
 Each framework and component shows its license, and paid components are marked. Tests,
 GitHub Actions and a Dockerfile (for web projects) can be added at creation.
@@ -131,7 +133,7 @@ GitHub Actions and a Dockerfile (for web projects) can be added at creation.
 | **CLAUDE TOOLS** | Creates skills, sub-agents, hooks and MCP servers for Claude Code |
 | **CLAUDE CODE** | Sends the design and your request to Claude Code |
 | **RUN** | Starts, tests and finalizes the program |
-| **PROJECTS** | Duplicates, renames, exports, imports and removes the projects |
+| **PROJECTS** | Duplicates, renames, exports, imports (including a program made outside MCPSoftMaker) and removes the projects |
 | **EXAMPLES** | Imports a ready example, with its description |
 | **APPLICATIONS** | Starts and manages the finalized programs |
 
@@ -141,8 +143,9 @@ can be added to a project as C# code.
 
 ### Start
 
-You need the .NET 11 SDK, Git, and Claude Code signed in to your account. Each framework
-also needs its own tools, such as Python, Node.js, Java or Rust.
+You need the .NET 11 SDK and Git. Claude Code, signed in to your account, is needed only to
+have MCPSoftMaker write a program for you; everything else works without it. Each framework
+also needs its own tools, such as Python, Node.js, Java, Rust, or CMake and a C++ compiler.
 
 ```
 dotnet run --project MCPSoftMaker/src/MCPSoftMaker
@@ -159,6 +162,21 @@ On Linux, macOS and other Unix systems, to install it with an icon among the app
 ```
 ./MCPSoftMaker/install.sh
 ```
+
+A graphical, wizard-style installer for Windows, Linux and macOS, with a language picker and
+options to register the tools in Claude Code, Claude Desktop, Visual Studio Code and Visual
+Studio, is in [MCPSoftMaker/Install](./MCPSoftMaker/Install/README.md). The installer, and the
+program on its first run, show a legal notice that must be accepted before use.
+
+### Demo, license and the store
+
+MCPSoftMaker starts as a free **demo**: you can design, run and try everything. Finalizing a
+distributable program and exporting a project are unlocked by a **license key**. Entering the
+key turns the demo into the **full version** in place — no reinstall. The key is bought on the
+**store website** in [MCPSoftMaker/WebServer](./MCPSoftMaker/WebServer/README.md), a C# Razor
+site (Windows and Linux, eleven languages) where a visitor registers, pays **$1** by card,
+PayPal or bank transfer, and receives a license. It stores its customers and orders in a
+database, and shows the legal notices for the sale.
 
 To use it from Claude Code in this repository, build the server once, restart Claude Code,
 approve the `softmaker` server, then type `/softmaker`:
@@ -179,7 +197,7 @@ dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
 
 ## License
 
-Copyright (c) 2026 Antonio Scrima (GB News). All rights reserved.
+Copyright (c) 2026 Antonio Scrima. All rights reserved.
 
 The source code is available for viewing only. Using, copying, modifying or
 distributing it requires prior written permission: see [LICENSE](./LICENSE).

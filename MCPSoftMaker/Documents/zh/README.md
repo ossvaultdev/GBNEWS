@@ -17,7 +17,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 
 ## 图片导览
 
-**1. 从示例或新项目开始。** 18 个示例是带测试的完整程序，33 个是可以修改并交给 Claude Code 编写的设计。
+**1. 从示例开始，或从新项目开始。** 其中 18 个示例是带测试的完整程序，35 个是可供修改并交由其编写的设计。
 
 ![EXAMPLES 页面](../images/examples.png)
 
@@ -43,8 +43,11 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 
 ## 功能
 
-- **新项目**：用 C#、Python、TypeScript、JavaScript、Java 或 Rust 编写的桌面应用、Web 服务器、Web API 或移动应用。每个框架都显示其许可证，付费组件会有标记。测试、GitHub Actions、Dockerfile、许可证和 README 为可选或已包含。
+- **新建项目**：使用 C#、Python、TypeScript、JavaScript、Java、Rust 或 C++ 的桌面应用、Web 服务器、Web API 或移动应用。每个框架都会显示其许可证，付费组件会被标记。测试、GitHub Actions、Dockerfile、许可证和 README 为可选项或已包含在内。
+- **导入程序**：引入在 MCPSoftMaker 之外编写的程序。它会识别语言和框架，检查 MCPSoftMaker 是否能够构建它，显示一个验证窗口，并在你确认后将其复制到新项目中，创建一个 Git 仓库，并可推送到 GitHub。构建输出、缓存以及可能包含机密的文件会被排除在外。
+- **有无 Claude Code 皆可**：设计、生成脚手架、在你自己的编辑器中编辑、运行、导出和导入全部无需 Claude Code 即可工作。只有在从 CLAUDE CODE 页面让 MCPSoftMaker 为你编写程序时才需要它。
 - **本地优先**：项目位于带有 Git 仓库的本地文件夹中。可以连接并同步已有的 GitHub 仓库。
+- **演示版与完整版**：MCPSoftMaker 以免费演示版启动；在商店购买的许可证密钥会就地解锁完整版，而完成和导出程序需要完整版。安装程序和首次运行时会显示法律声明，使用前必须接受。
 - **编辑器**：查找 Visual Studio Code、Cursor、Visual Studio 和 Rider，并在 Visual Studio Code 和 Cursor 中安装该语言的扩展。
 - **工作区**：每个项目一个工作区，按组排列。树形图显示整个项目。工作区可以锁定。
 - **DESIGN**：把插件（控件或端点）拖到屏幕上，移动并调整大小，然后从橙色圆点拖到另一个插件以建立链接。
@@ -66,10 +69,11 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 | 语言 | 框架 |
 | --- | --- |
 | C# | Avalonia, .NET MAUI (Windows and Mac), WPF, Windows Forms |
-| Python | Tkinter, PySide6 |
+| Python | Tkinter, PySide6, wxPython |
 | TypeScript | Electron |
-| Java | Swing |
-| Rust | egui |
+| Java | Swing, JavaFX |
+| Rust | egui, Iced |
+| C++ | Qt Widgets (CMake), wxWidgets (CMake) |
 
 WPF 和 Windows Forms 程序只能在 Windows 上启动，但 Linux 和 macOS 仍可以构建它们。.NET MAUI 项目还需要一项安装，要求管理员权限：`dotnet workload install maui-windows`。
 
@@ -77,11 +81,12 @@ WPF 和 Windows Forms 程序只能在 Windows 上启动，但 Linux 和 macOS �
 
 | 语言 | 网站 | Web API |
 | --- | --- | --- |
-| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers |
-| Python | Django、使用 Jinja2 的 Flask、使用 Jinja2 的 FastAPI | FastAPI |
-| TypeScript or JavaScript | React（TSX 或 JSX）、使用 EJS 的 Express | Express |
-| Java | 使用 Thymeleaf 的 Spring Boot | Spring Boot REST |
+| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers, FastEndpoints |
+| Python | Django、使用 Jinja2 的 Flask、使用 Jinja2 的 FastAPI、Bottle | FastAPI, Litestar |
+| TypeScript or JavaScript | React（TSX 或 JSX）、Vue（Vite）、使用 EJS 的 Express | Express, Fastify |
+| Java | 使用 Thymeleaf 的 Spring Boot | Spring Boot REST, Javalin |
 | Rust | Axum 与 Askama | Axum |
+| C++ | 使用 CSP 页面的 Drogon（CMake） | Crow (CMake) |
 
 - **Django** 自带管理站点和 SQLite。在真实服务器上，请设置 `DJANGO_SECRET_KEY`、`DJANGO_ALLOWED_HOSTS`，使用 HTTPS 时还要设置 `DJANGO_TRUSTED_ORIGINS`。
 - **React** 使用 Vite。页面在浏览器中运行：其数据来自 Web API。Dockerfile 用 nginx 提供这些页面。
@@ -149,7 +154,7 @@ FUNCTIONS 工具板有一个 **Email** 组，让程序能够以客户端、服�
 
 ## 开始
 
-您需要 .NET 11 SDK、Git，以及已登录您账户的 Claude Code（或其 Visual Studio Code 扩展）。
+你需要 .NET 11 SDK 和 Git。只有在让 MCPSoftMaker 为你编写程序时，才需要登录到你账户的 Claude Code（或其 Visual Studio Code 扩展）；其他一切都无需它即可工作。每个框架还需要自己的工具，例如 Python、Node.js、Java、Rust，或者用于 C++ 项目的 CMake 和 C++ 编译器。
 
 这些命令在 Windows、Linux 和 macOS 上相同：
 
@@ -170,6 +175,10 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 ```
 ./MCPSoftMaker/install.sh
 ```
+
+### 图形化安装程序
+
+对于不从源码构建的人，[Install](../../Install/README.md) 文件夹提供了一个用 C# 和 Avalonia 编写的向导式安装程序，可在 Windows、Linux 和 macOS 上运行。它为当前用户安装、修复或卸载 MCPSoftMaker，右上角有一个用于十一种语言的语言选择器，并可将 MCPSoftMaker 工具注册到 Claude Code、Claude Desktop、Visual Studio Code 和 Visual Studio 中。每个版本都捆绑了为各自操作系统编译的 MCPSoftMaker 程序，因此用户无需其他任何东西。
 
 ## 从 Claude Code 中使用
 
@@ -192,7 +201,7 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 - GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
 - RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令尚未从 RUN 中试过。手机应用无法定稿。
-- Claude Code 根据 33 个设计示例编写的程序尚未测试。
+- Claude Code 从 35 个设计示例编写的程序尚未经过测试。
 - 导入的项目包含可能由他人编写的代码：只有在您信任作者时才运行它。
 - GitHub 仓库必须已经存在：MCPSoftMaker 不会创建它。
 - 同步冲突绝不会被强制处理：同步会被取消，必须在编辑器中解决冲突。
@@ -224,6 +233,8 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 - `src/MCPSoftMaker.Core`：元数据、项目文件、软件包、运行、应用、模型、代理、金融、Git、编辑器和 Claude Code。`Portable` 和 `Templates` 存放复制到项目中的代码。
 - `src/MCPSoftMaker`：Avalonia 界面，以及使用 `--mcp` 的 MCP 服务器。
 - `Examples`：每个示例一个文件夹，会复制到程序旁边。
+- `Install`：适用于 Windows、Linux 和 macOS 的图形化向导安装程序。
+- `WebServer`：一个用 C# Razor 编写的网站，用于销售 MCPSoftMaker，可部署于 Windows 或 Linux 服务器。
 - `Documents`：十一种语言的文档，每种译文一个文件夹。`python build.py` 生成它们的 PDF 文件。
 - `tests/MCPSoftMaker.Tests`：核心、软件包、界面（模拟鼠标）、MCP 服务器、生成的代码和示例。`Screenshots.cs` 会重新绘制指南中的图片。
 

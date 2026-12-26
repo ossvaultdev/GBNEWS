@@ -747,6 +747,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | 日本語 |
 | --- | --- |
+| ACTIVATE | アクティベート |
 | ADD OR CHANGE | 追加・変更 |
 | ADD READY-MADE SCREENS | 既製の画面を追加 |
 | ADD TO PROJECT | プロジェクトに追加 |
@@ -767,7 +768,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CREATE REST API SERVER | REST API サーバーを作成 |
 | CREATE THE FILE | ファイルを作成 |
 | DATA | データ |
+| DECLINE AND QUIT | 拒否して終了 |
 | DELETE | 削除 |
+| DEMO | デモ |
 | DESIGN | 設計 |
 | DUPLICATE | 複製 |
 | EXAMPLES | 例 |
@@ -779,6 +782,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FOLDER MISSING | フォルダーなし |
 | FUNCTIONS | 関数 |
 | GENERATE | 生成 |
+| I ACCEPT | 同意する |
+| IMPORT | 取り込む |
+| IMPORT A PROGRAM | プログラムを取り込む |
 | IMPORT A PROJECT | プロジェクトを取り込む |
 | IMPORT THIS EXAMPLE | この例を取り込む |
 | IN PROGRESS | 作業中 |

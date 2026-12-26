@@ -17,7 +17,7 @@ MCPSoftMaker ist ein grafisches Programm und ein MCP-Server für Claude Code. Si
 
 ## Ein Rundgang in Bildern
 
-**1. Beginnen Sie mit einem Beispiel oder einem neuen Projekt.** 18 Beispiele sind vollständige Programme mit ihren Tests, und 33 sind Entwürfe, die Sie ändern und schreiben lassen.
+**1. Beginnen Sie mit einem Beispiel oder einem neuen Projekt.** 18 Beispiele sind vollständige Programme mit ihren Tests, und 35 sind Entwürfe zum Ändern und Schreibenlassen.
 
 ![Die Seite EXAMPLES](../images/examples.png)
 
@@ -43,8 +43,11 @@ MCPSoftMaker ist ein grafisches Programm und ein MCP-Server für Claude Code. Si
 
 ## Funktionen
 
-- **Neues Projekt**: Desktop-Anwendung, Webserver, Web-API oder mobile Anwendung in C#, Python, TypeScript, JavaScript, Java oder Rust. Jedes Framework zeigt seine Lizenz, und kostenpflichtige Komponenten sind gekennzeichnet. Tests, GitHub Actions, Dockerfile, Lizenz und README sind optional oder enthalten.
+- **Neues Projekt**: Desktop-Anwendung, Webserver, Web-API oder mobile Anwendung in C#, Python, TypeScript, JavaScript, Java, Rust oder C++. Jedes Framework zeigt seine Lizenz an, und kostenpflichtige Komponenten sind gekennzeichnet. Tests, GitHub Actions, Dockerfile, Lizenz und README sind optional oder enthalten.
+- **Ein Programm importieren**: Holen Sie ein außerhalb von MCPSoftMaker geschriebenes Programm herein. Es erkennt die Sprache und das Framework, prüft, ob MCPSoftMaker es bauen kann, zeigt ein Prüffenster und kopiert es nach Ihrer Bestätigung in ein neues Projekt, legt ein Git-Repository an und kann es zu GitHub pushen. Build-Ausgaben, Caches und Dateien, die Geheimnisse enthalten können, bleiben außen vor.
+- **Mit oder ohne Claude Code**: Entwerfen, Gerüstbau, Bearbeiten im eigenen Editor, Ausführen, Exportieren und Importieren funktionieren alle ohne Claude Code. Es wird nur benötigt, um MCPSoftMaker über die Seite CLAUDE CODE ein Programm für Sie schreiben zu lassen.
 - **Zuerst lokal**: Das Projekt liegt in einem lokalen Ordner mit einem Git-Repository. Ein vorhandenes GitHub-Repository kann verbunden und synchronisiert werden.
+- **Demo und Vollversion**: MCPSoftMaker startet als kostenlose Demo; ein im Store gekaufter Lizenzschlüssel schaltet die Vollversion an Ort und Stelle frei, die zum Fertigstellen und Exportieren eines Programms nötig ist. Ein rechtlicher Hinweis, der vom Installationsprogramm und beim ersten Start angezeigt wird, muss vor der Nutzung akzeptiert werden.
 - **Editor**: findet Visual Studio Code, Cursor, Visual Studio und Rider und installiert die Erweiterungen der Sprache in Visual Studio Code und Cursor.
 - **Arbeitsbereiche**: ein Arbeitsbereich pro Projekt, in Gruppen. Ein Baum zeigt das ganze Projekt. Ein Arbeitsbereich kann gesperrt werden.
 - **DESIGN**: Ziehen Sie Plugs (Steuerelemente oder Endpunkte) auf einen Bildschirm, verschieben Sie sie und ändern Sie ihre Größe, und ziehen Sie dann von einem orangefarbenen Punkt zu einem anderen Plug, um sie zu verbinden.
@@ -66,10 +69,11 @@ MCPSoftMaker ist ein grafisches Programm und ein MCP-Server für Claude Code. Si
 | Sprache | Frameworks |
 | --- | --- |
 | C# | Avalonia, .NET MAUI (Windows and Mac), WPF, Windows Forms |
-| Python | Tkinter, PySide6 |
+| Python | Tkinter, PySide6, wxPython |
 | TypeScript | Electron |
-| Java | Swing |
-| Rust | egui |
+| Java | Swing, JavaFX |
+| Rust | egui, Iced |
+| C++ | Qt Widgets (CMake), wxWidgets (CMake) |
 
 WPF- und Windows-Forms-Programme starten nur unter Windows. Linux und macOS können sie trotzdem kompilieren. Ein .NET-MAUI-Projekt braucht eine weitere Installation, die Administratorrechte verlangt: `dotnet workload install maui-windows`.
 
@@ -77,11 +81,12 @@ WPF- und Windows-Forms-Programme starten nur unter Windows. Linux und macOS kön
 
 | Sprache | Website | Web-API |
 | --- | --- | --- |
-| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers |
-| Python | Django, Flask mit Jinja2, FastAPI mit Jinja2 | FastAPI |
-| TypeScript or JavaScript | React (TSX oder JSX), Express mit EJS | Express |
-| Java | Spring Boot mit Thymeleaf | Spring Boot REST |
+| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers, FastEndpoints |
+| Python | Django, Flask mit Jinja2, FastAPI mit Jinja2, Bottle | FastAPI, Litestar |
+| TypeScript or JavaScript | React (TSX oder JSX), Vue (Vite), Express mit EJS | Express, Fastify |
+| Java | Spring Boot mit Thymeleaf | Spring Boot REST, Javalin |
 | Rust | Axum mit Askama | Axum |
+| C++ | Drogon mit CSP-Seiten (CMake) | Crow (CMake) |
 
 - **Django** bringt seine Verwaltungsseite und SQLite mit. Setzen Sie auf einem echten Server `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` und, hinter HTTPS, `DJANGO_TRUSTED_ORIGINS`.
 - **React** verwendet Vite. Die Seiten laufen im Browser: Ihre Daten kommen von einer Web-API. Das Dockerfile liefert sie mit nginx aus.
@@ -149,7 +154,7 @@ Die FUNCTIONS-Palette hat eine Gruppe **Email**, damit ein Programm E-Mail als C
 
 ## Start
 
-Sie brauchen das .NET 11 SDK, Git und Claude Code (oder seine Visual-Studio-Code-Erweiterung), angemeldet mit Ihrem Konto.
+Sie benötigen das .NET 11 SDK und Git. Claude Code (oder seine Erweiterung für Visual Studio Code), bei Ihrem Konto angemeldet, wird nur benötigt, um MCPSoftMaker ein Programm für Sie schreiben zu lassen; alles andere funktioniert ohne. Jedes Framework benötigt außerdem seine eigenen Werkzeuge, etwa Python, Node.js, Java, Rust oder CMake und einen C++-Compiler für ein C++-Projekt.
 
 Diese Befehle sind unter Windows, Linux und macOS gleich:
 
@@ -170,6 +175,10 @@ Unter Linux, macOS und anderen Unix-Systemen mit einem Symbol bei den Anwendunge
 ```
 ./MCPSoftMaker/install.sh
 ```
+
+### Grafische Installationsprogramme
+
+Für diejenigen, die nicht aus dem Quellcode bauen, enthält der Ordner [Install](../../Install/README.md) ein assistentenartiges Installationsprogramm, geschrieben in C# und Avalonia, das unter Windows, Linux und macOS läuft. Es installiert, repariert oder deinstalliert MCPSoftMaker für den aktuellen Benutzer, mit einer Sprachauswahl für die elf Sprachen oben rechts, und kann die MCPSoftMaker-Werkzeuge in Claude Code, Claude Desktop, Visual Studio Code und Visual Studio registrieren. Jeder Build bündelt das für das jeweilige Betriebssystem kompilierte MCPSoftMaker-Programm, sodass der Benutzer nichts weiter benötigt.
 
 ## Verwendung aus Claude Code
 
@@ -192,7 +201,7 @@ Claude kann die Oberfläche öffnen, ein Beispiel importieren, Projekte anlegen,
 - MCPSoftMaker wird unter Windows, Linux (Ubuntu) und macOS von GitHub Actions kompiliert, installiert und getestet. Unter macOS laufen alle Tests außer dem, der prüft, ob das Layout in allen Sprachen gleich ist, da dieser von der Textmessung des Systems abhängt. Unter Linux und macOS hat noch niemand sein Fenster von Hand benutzt. Ein anderes Unix-System wie FreeBSD braucht eine eigene Version von .NET 11 und wurde nicht ausprobiert.
 - Unter Linux und macOS beendet **STOP** ein finalisiertes Programm mit Fenster sofort, ohne nach dem Speichern zu fragen.
 - RUN und FINALIZE wurden mit C#-, Python- und Rust-Projekten getestet. Die Befehle für Node.js und Java wurden aus RUN noch nicht ausprobiert. Eine Anwendung für ein Telefon kann nicht finalisiert werden.
-- Die Programme, die Claude Code aus den 33 Entwürfen schreibt, wurden nicht getestet.
+- Die Programme, die Claude Code aus den 35 Entwurfsbeispielen schreibt, wurden nicht getestet.
 - Ein importiertes Projekt enthält Code, den jemand anderes geschrieben haben kann: Führen Sie ihn nur aus, wenn Sie dem Autor vertrauen.
 - Das GitHub-Repository muss bereits existieren: MCPSoftMaker legt es nicht an.
 - Ein Synchronisierungskonflikt wird nie erzwungen: Der Abgleich wird abgebrochen, und der Konflikt muss in einem Editor gelöst werden.
@@ -224,6 +233,8 @@ Setzen Sie `MCPSOFTMAKER_DB`, um eine andere Datei zu verwenden. Die finalisiert
 - `src/MCPSoftMaker.Core`: Metadaten, Projektdateien, Pakete, Ausführung, Anwendungen, Modelle, Agenten, Finanzen, Git, Editoren und Claude Code. `Portable` und `Templates` enthalten den Code, der in Projekte kopiert wird.
 - `src/MCPSoftMaker`: Avalonia-Oberfläche und MCP-Server mit `--mcp`.
 - `Examples`: ein Ordner für jedes Beispiel, neben das Programm kopiert.
+- `Install`: das grafische Assistenten-Installationsprogramm für Windows, Linux und macOS.
+- `WebServer`: eine C#-Razor-Website zum Verkauf von MCPSoftMaker, für einen Windows- oder Linux-Server.
 - `Documents`: die Dokumente in elf Sprachen, ein Ordner für jede Übersetzung. `python build.py` schreibt ihre PDF-Dateien.
 - `tests/MCPSoftMaker.Tests`: Kern, Pakete, Oberfläche (simulierte Maus), MCP-Server, erzeugter Code und Beispiele. `Screenshots.cs` zeichnet die Bilder der Handbücher neu.
 

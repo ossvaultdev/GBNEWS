@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "name": "BottleBoard",
+  "category": "Web sites",
+  "description": "A public message board served by Bottle, with one page that lists every message.",
+  "guide": "Run it with Python and Bottle, then open the page. Board.py keeps the messages apart from the routes. Ask Claude Code for a name next to each message.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "python",
+  "framework": "bottle",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The board and the box to post.",
+      "width": 960,
+      "height": 528,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "Heading",
+          "text": "Message board",
+          "x": 24,
+          "y": 24,
+          "width": 912,
+          "height": 32
+        },
+        {
+          "kind": "ListBox",
+          "name": "Messages",
+          "text": "One message on each line",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 300
+        },
+        {
+          "kind": "TextBox",
+          "name": "NewMessage",
+          "text": "Write a message",
+          "x": 24,
+          "y": 388,
+          "width": 720,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "Post",
+          "text": "Post",
+          "x": 760,
+          "y": 388,
+          "width": 176,
+          "height": 32
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "PostMessage",
+      "notes": "Adds a message and shows the board again.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Home.Post",
+          "detail": "Click"
+        },
+        {
+          "kind": "Read value",
+          "x": 260,
+          "y": 40,
+          "target": "control:Home.NewMessage",
+          "detail": "The text"
+        },
+        {
+          "kind": "Write data",
+          "x": 480,
+          "y": 40,
+          "detail": "Append the message"
+        },
+        {
+          "kind": "Set value",
+          "x": 700,
+          "y": 40,
+          "target": "control:Home.Messages",
+          "detail": "The whole board"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ]
+    }
+  ]
+}

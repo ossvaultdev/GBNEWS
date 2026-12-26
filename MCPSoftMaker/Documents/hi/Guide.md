@@ -747,6 +747,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | English | हिन्दी |
 | --- | --- |
+| ACTIVATE | सक्रिय करें |
 | ADD OR CHANGE | जोड़ें या बदलें |
 | ADD READY-MADE SCREENS | तैयार स्क्रीन जोड़ें |
 | ADD TO PROJECT | प्रोजेक्ट में जोड़ें |
@@ -767,7 +768,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CREATE REST API SERVER | REST API सर्वर बनाएँ |
 | CREATE THE FILE | फ़ाइल बनाएँ |
 | DATA | डेटा |
+| DECLINE AND QUIT | अस्वीकार करें और बाहर निकलें |
 | DELETE | हटाएँ |
+| DEMO | डेमो |
 | DESIGN | डिज़ाइन |
 | DUPLICATE | डुप्लिकेट करें |
 | EXAMPLES | उदाहरण |
@@ -779,6 +782,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FOLDER MISSING | फ़ोल्डर गायब |
 | FUNCTIONS | फ़ंक्शन |
 | GENERATE | जेनरेट करें |
+| I ACCEPT | मैं स्वीकार करता हूँ |
+| IMPORT | आयात करें |
+| IMPORT A PROGRAM | एक प्रोग्राम आयात करें |
 | IMPORT A PROJECT | एक प्रोजेक्ट आयात करें |
 | IMPORT THIS EXAMPLE | यह उदाहरण आयात करें |
 | IN PROGRESS | प्रगति में |

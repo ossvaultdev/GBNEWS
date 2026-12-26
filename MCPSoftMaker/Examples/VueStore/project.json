@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "name": "VueStore",
+  "category": "Web sites",
+  "description": "A shop front built with Vue and Vite: a grid of products and a basket count.",
+  "guide": "Run it with Node.js: npm install, then start it and open the page. Catalog.ts holds the products apart from the components. Ask Claude Code for a product page.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "typescript",
+  "framework": "vue",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The products and the basket.",
+      "width": 960,
+      "height": 528,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "Brand",
+          "text": "Vue Store",
+          "x": 24,
+          "y": 24,
+          "width": 600,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "Basket",
+          "text": "Basket: 0",
+          "x": 744,
+          "y": 24,
+          "width": 192,
+          "height": 32
+        },
+        {
+          "kind": "ListBox",
+          "name": "Products",
+          "text": "Name | Price | Add",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 408,
+          "notes": "One card for each product."
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddToBasket",
+      "notes": "Adds a product and updates the basket.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Home.Products",
+          "detail": "Add"
+        },
+        {
+          "kind": "Calculate",
+          "x": 260,
+          "y": 40,
+          "detail": "Basket.add(product)"
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:Home.Basket",
+          "detail": "Number of items"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "name": "IcedStopwatch",
+  "category": "Getting started",
+  "description": "A stopwatch with start, stop and reset, counting in tenths of a second.",
+  "guide": "Run it with Rust and Cargo. Clock.rs keeps the elapsed time apart from the window, so the tests advance it without waiting. Ask Claude Code for laps.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "rust",
+  "framework": "iced",
+  "screens": [
+    {
+      "name": "Watch",
+      "kind": "Window",
+      "notes": "The time and the three buttons.",
+      "width": 480,
+      "height": 260,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "Time",
+          "text": "00:00.0",
+          "x": 24,
+          "y": 24,
+          "width": 432,
+          "height": 96
+        },
+        {
+          "kind": "Button",
+          "name": "Start",
+          "text": "Start",
+          "x": 24,
+          "y": 140,
+          "width": 128,
+          "height": 48
+        },
+        {
+          "kind": "Button",
+          "name": "Stop",
+          "text": "Stop",
+          "x": 176,
+          "y": 140,
+          "width": 128,
+          "height": 48
+        },
+        {
+          "kind": "Button",
+          "name": "Reset",
+          "text": "Reset",
+          "x": 328,
+          "y": 140,
+          "width": 128,
+          "height": 48
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "StartClock",
+      "notes": "Starts the clock and shows the time.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Watch.Start",
+          "detail": "Click"
+        },
+        {
+          "kind": "Calculate",
+          "x": 260,
+          "y": 40,
+          "detail": "Clock.start()"
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:Watch.Time",
+          "detail": "The elapsed time"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    }
+  ]
+}

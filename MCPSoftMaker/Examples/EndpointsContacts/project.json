@@ -1,0 +1,118 @@
+{
+  "format": 1,
+  "name": "EndpointsContacts",
+  "category": "Web APIs",
+  "description": "A contacts API built with ASP.NET Core and FastEndpoints, with a status route.",
+  "guide": "Run it, then call /api/status. Contacts.cs holds the rules apart from the endpoints. Ask Claude Code for a search by name.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "csharp",
+  "framework": "fastendpoints",
+  "screens": [
+    {
+      "name": "Contacts",
+      "kind": "Resource",
+      "notes": "The contacts.",
+      "width": 800,
+      "height": 360,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "GET",
+          "name": "Status",
+          "text": "/api/status",
+          "x": 24,
+          "y": 24,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "GET",
+          "name": "ListContacts",
+          "text": "/api/contacts?search=ada",
+          "x": 24,
+          "y": 80,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "POST",
+          "name": "AddContact",
+          "text": "/api/contacts",
+          "x": 24,
+          "y": 136,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "PUT",
+          "name": "EditContact",
+          "text": "/api/contacts/{id}",
+          "x": 24,
+          "y": 192,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "DELETE",
+          "name": "RemoveContact",
+          "text": "/api/contacts/{id}",
+          "x": 24,
+          "y": 248,
+          "width": 520,
+          "height": 40
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddOneContact",
+      "notes": "Adds a contact after a check.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Contacts.AddContact",
+          "detail": "Request"
+        },
+        {
+          "kind": "Condition",
+          "x": 260,
+          "y": 40,
+          "detail": "Is the email valid?"
+        },
+        {
+          "kind": "Write data",
+          "x": 480,
+          "y": 40,
+          "detail": "The contact"
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 160,
+          "detail": "400: invalid email"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "yes"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "label": "no"
+        }
+      ]
+    }
+  ]
+}

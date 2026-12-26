@@ -747,6 +747,7 @@ Las palabras de la interfaz en inglés, como en las imágenes, y en español, cu
 
 | English | Español |
 | --- | --- |
+| ACTIVATE | ACTIVAR |
 | ADD OR CHANGE | AÑADIR O CAMBIAR |
 | ADD READY-MADE SCREENS | AÑADIR PANTALLAS LISTAS |
 | ADD TO PROJECT | AÑADIR |
@@ -767,7 +768,9 @@ Las palabras de la interfaz en inglés, como en las imágenes, y en español, cu
 | CREATE REST API SERVER | CREAR SERVIDOR REST |
 | CREATE THE FILE | CREAR EL ARCHIVO |
 | DATA | DATOS |
+| DECLINE AND QUIT | RECHAZAR Y SALIR |
 | DELETE | ELIMINAR |
+| DEMO | DEMO |
 | DESIGN | DISEÑO |
 | DUPLICATE | DUPLICAR |
 | EXAMPLES | EJEMPLOS |
@@ -779,6 +782,9 @@ Las palabras de la interfaz en inglés, como en las imágenes, y en español, cu
 | FOLDER MISSING | FALTA LA CARPETA |
 | FUNCTIONS | FUNCIONES |
 | GENERATE | GENERAR |
+| I ACCEPT | ACEPTO |
+| IMPORT | IMPORTAR |
+| IMPORT A PROGRAM | IMPORTAR UN PROGRAMA |
 | IMPORT A PROJECT | IMPORTAR UN PROYECTO |
 | IMPORT THIS EXAMPLE | IMPORTAR ESTE EJEMPLO |
 | IN PROGRESS | EN CURSO |

@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "name": "LitestarCart",
+  "category": "Web APIs",
+  "description": "A shopping-cart API served by Litestar, with an OpenAPI schema at /schema.",
+  "guide": "Run it with Python and Litestar, then open /schema. Cart.py holds the rules apart from the handlers. Ask Claude Code for a discount code.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "python",
+  "framework": "litestar",
+  "screens": [
+    {
+      "name": "Cart",
+      "kind": "Resource",
+      "notes": "The items of a cart.",
+      "width": 800,
+      "height": 360,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "GET",
+          "name": "ReadCart",
+          "text": "/api/cart",
+          "x": 24,
+          "y": 24,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "POST",
+          "name": "AddItem",
+          "text": "/api/cart/items",
+          "x": 24,
+          "y": 80,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "PUT",
+          "name": "SetQuantity",
+          "text": "/api/cart/items/{id}",
+          "x": 24,
+          "y": 136,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "DELETE",
+          "name": "RemoveItem",
+          "text": "/api/cart/items/{id}",
+          "x": 24,
+          "y": 192,
+          "width": 520,
+          "height": 40
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddOneItem",
+      "notes": "Adds an item to the cart.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Cart.AddItem",
+          "detail": "Request"
+        },
+        {
+          "kind": "Condition",
+          "x": 260,
+          "y": 40,
+          "detail": "Is the item in stock?"
+        },
+        {
+          "kind": "Write data",
+          "x": 480,
+          "y": 40,
+          "detail": "Add to the cart"
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 160,
+          "detail": "409: out of stock"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "yes"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "label": "no"
+        }
+      ]
+    }
+  ]
+}

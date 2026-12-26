@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "name": "WxLedger",
+  "category": "Finance",
+  "description": "A small expense book: add amounts and read the running total.",
+  "guide": "Run it with Python and wxPython. Ledger.py adds the amounts with exact decimals, apart from the window. Ask Claude Code for a column of dates and a monthly total.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "python",
+  "framework": "wxpython",
+  "screens": [
+    {
+      "name": "Book",
+      "kind": "Window",
+      "notes": "The expenses and their total.",
+      "width": 520,
+      "height": 340,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "ListBox",
+          "name": "Expenses",
+          "text": "Label | Amount",
+          "x": 24,
+          "y": 24,
+          "width": 472,
+          "height": 176
+        },
+        {
+          "kind": "TextBox",
+          "name": "Label",
+          "text": "What for",
+          "x": 24,
+          "y": 212,
+          "width": 232,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "Amount",
+          "text": "0.00",
+          "x": 264,
+          "y": 212,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "Record",
+          "text": "Record",
+          "x": 416,
+          "y": 212,
+          "width": 80,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "Total",
+          "text": "Total: 0.00",
+          "x": 24,
+          "y": 256,
+          "width": 472,
+          "height": 24
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "RecordExpense",
+      "notes": "Adds one expense and updates the total.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Book.Record",
+          "detail": "Click"
+        },
+        {
+          "kind": "Read value",
+          "x": 260,
+          "y": 40,
+          "target": "control:Book.Amount",
+          "detail": "The amount"
+        },
+        {
+          "kind": "Calculate",
+          "x": 480,
+          "y": 40,
+          "detail": "Ledger.Add(amount)"
+        },
+        {
+          "kind": "Set value",
+          "x": 700,
+          "y": 40,
+          "target": "control:Book.Expenses",
+          "detail": "Append the line"
+        },
+        {
+          "kind": "Set value",
+          "x": 920,
+          "y": 40,
+          "target": "control:Book.Total",
+          "detail": "New total"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "to": 4
+        }
+      ]
+    }
+  ]
+}

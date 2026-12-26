@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "name": "DrogonBlog",
+  "category": "Web sites",
+  "description": "A small blog whose pages are rendered on the server from CSP templates.",
+  "guide": "Run it on a computer with Drogon and CMake, then open the home page. Blog.cpp holds the posts apart from the controllers. Ask Claude Code for comments.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "cpp",
+  "framework": "drogon",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The latest posts.",
+      "width": 960,
+      "height": 528,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "Title",
+          "text": "The MCPSoftMaker blog",
+          "x": 24,
+          "y": 24,
+          "width": 912,
+          "height": 32
+        },
+        {
+          "kind": "ListBox",
+          "name": "Posts",
+          "text": "Title | Date | Read",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 300,
+          "notes": "One link for each post."
+        },
+        {
+          "kind": "Label",
+          "name": "Footer",
+          "text": "Written with MCPSoftMaker",
+          "x": 24,
+          "y": 388,
+          "width": 912,
+          "height": 24
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "ShowPosts",
+      "notes": "Lists the posts, newest first.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Home.Posts",
+          "detail": "Open"
+        },
+        {
+          "kind": "Read data",
+          "x": 260,
+          "y": 40,
+          "detail": "The posts"
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:Home.Posts",
+          "detail": "Newest first"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    }
+  ]
+}

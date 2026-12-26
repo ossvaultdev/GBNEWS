@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "name": "QtNotes",
+  "category": "Getting started",
+  "description": "A sticky-notes window: type a note, add it to the list and watch the count.",
+  "guide": "Run it on a computer with Qt and CMake. Notes.cpp keeps the list of notes apart from the window, so the tests use it directly. Ask Claude Code for a search box or saving to a file.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "cpp",
+  "framework": "qt",
+  "screens": [
+    {
+      "name": "Board",
+      "kind": "Window",
+      "notes": "The notes and the box to add one.",
+      "width": 520,
+      "height": 360,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "ListBox",
+          "name": "Notes",
+          "text": "One note on each line",
+          "x": 24,
+          "y": 24,
+          "width": 472,
+          "height": 196,
+          "notes": "Every note that was added."
+        },
+        {
+          "kind": "TextBox",
+          "name": "Entry",
+          "text": "Write a note",
+          "x": 24,
+          "y": 232,
+          "width": 360,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "Add",
+          "text": "Add",
+          "x": 400,
+          "y": 232,
+          "width": 96,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "Count",
+          "text": "0 notes",
+          "x": 24,
+          "y": 280,
+          "width": 472,
+          "height": 24
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "AddNote",
+      "notes": "Each click appends the text and updates the count.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Board.Add",
+          "detail": "Click"
+        },
+        {
+          "kind": "Read value",
+          "x": 260,
+          "y": 40,
+          "target": "control:Board.Entry",
+          "detail": "The text of the note"
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:Board.Notes",
+          "detail": "Append the note"
+        },
+        {
+          "kind": "Set value",
+          "x": 700,
+          "y": 40,
+          "target": "control:Board.Count",
+          "detail": "Number of notes"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ]
+    }
+  ]
+}

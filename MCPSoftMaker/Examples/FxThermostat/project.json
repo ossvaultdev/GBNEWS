@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "name": "FxThermostat",
+  "category": "Science and education",
+  "description": "A thermostat that shows the current temperature and keeps a short history.",
+  "guide": "Run it with Java, Maven and JavaFX. Thermostat.java holds the target and the readings, apart from the window. Ask Claude Code for a warning when the room is too cold.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "java",
+  "framework": "javafx",
+  "screens": [
+    {
+      "name": "Panel",
+      "kind": "Window",
+      "notes": "The target, the reading and the history.",
+      "width": 560,
+      "height": 360,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "Target",
+          "text": "20",
+          "x": 24,
+          "y": 24,
+          "width": 160,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "SetTarget",
+          "text": "Set",
+          "x": 200,
+          "y": 24,
+          "width": 96,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "Current",
+          "text": "Current: 18.5",
+          "x": 312,
+          "y": 24,
+          "width": 224,
+          "height": 32
+        },
+        {
+          "kind": "Chart",
+          "name": "History",
+          "text": "Temperature over time",
+          "x": 24,
+          "y": 72,
+          "width": 512,
+          "height": 256
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "ChangeTarget",
+      "notes": "Reads the target and updates the history.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Panel.SetTarget",
+          "detail": "Click"
+        },
+        {
+          "kind": "Read value",
+          "x": 260,
+          "y": 40,
+          "target": "control:Panel.Target",
+          "detail": "The wanted temperature"
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:Panel.History",
+          "detail": "Add a point"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    }
+  ]
+}

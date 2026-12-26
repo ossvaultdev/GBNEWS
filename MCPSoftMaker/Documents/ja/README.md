@@ -17,7 +17,7 @@ MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code �
 
 ## 画像で見る概要
 
-**1. サンプルまたは新しいプロジェクトから始めます。** 18 個のサンプルはテスト付きの完成したプログラムで、33 個は変更して Claude Code に書かせるためのデザインです。
+**1. 例から始めるか、新しいプロジェクトから始めます。** 18 個の例はテスト付きの完全なプログラムで、35 個は変更して書かせるための設計です。
 
 ![EXAMPLES ページ](../images/examples.png)
 
@@ -43,8 +43,11 @@ MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code �
 
 ## 機能
 
-- **新規プロジェクト**：C#、Python、TypeScript、JavaScript、Java、Rust によるデスクトップアプリ、Web サーバー、Web API、モバイルアプリ。各フレームワークにはライセンスが表示され、有料コンポーネントには印が付きます。テスト、GitHub Actions、Dockerfile、ライセンス、README は、任意で選ぶか、最初から含まれています。
+- **新規プロジェクト**：C#、Python、TypeScript、JavaScript、Java、Rust または C++ によるデスクトップアプリケーション、Web サーバー、Web API、モバイルアプリケーション。各フレームワークはそのライセンスを表示し、有料コンポーネントには印が付きます。テスト、GitHub Actions、Dockerfile、ライセンス、README は任意または同梱です。
+- **プログラムをインポート**：MCPSoftMaker の外で書かれたプログラムを取り込みます。言語とフレームワークを認識し、MCPSoftMaker がビルドできるか確認し、検証ウィンドウを表示し、あなたの確認後に新しいプロジェクトへコピーし、Git リポジトリを作成し、GitHub へプッシュできます。ビルド成果物、キャッシュ、機密を含み得るファイルは除外されます。
+- **Claude Code のあり・なしどちらでも**：設計、スキャフォールディング、自分のエディターでの編集、実行、エクスポート、インポートはすべて Claude Code なしで動作します。CLAUDE CODE ページから MCPSoftMaker にプログラムを書かせるときにのみ必要です。
 - **ローカル優先**：プロジェクトは Git リポジトリのあるローカルフォルダーに置かれます。既存の GitHub リポジトリを接続して同期できます。
+- **デモ版と完全版**：MCPSoftMaker は無料のデモとして起動します。ストアで購入したライセンスキーがその場で完全版を解除し、プログラムの最終化とエクスポートには完全版が必要です。法的通知がインストーラーと初回起動時に表示され、使用前に同意する必要があります。
 - **エディター**：Visual Studio Code、Cursor、Visual Studio、Rider を検出し、Visual Studio Code と Cursor には言語の拡張機能をインストールします。
 - **ワークスペース**：プロジェクトごとに 1 つあり、グループに分けられます。ツリーにプロジェクト全体が表示されます。ワークスペースはロックできます。
 - **DESIGN**：プラグ（コントロールまたはエンドポイント）を画面にドラッグし、移動やサイズ変更をしてから、オレンジ色の点を別のプラグまでドラッグしてリンクします。
@@ -66,10 +69,11 @@ MCPSoftMaker は、グラフィカルなプログラムであり、Claude Code �
 | 言語 | フレームワーク |
 | --- | --- |
 | C# | Avalonia, .NET MAUI (Windows and Mac), WPF, Windows Forms |
-| Python | Tkinter, PySide6 |
+| Python | Tkinter, PySide6, wxPython |
 | TypeScript | Electron |
-| Java | Swing |
-| Rust | egui |
+| Java | Swing, JavaFX |
+| Rust | egui, Iced |
+| C++ | Qt Widgets (CMake), wxWidgets (CMake) |
 
 WPF と Windows Forms のプログラムは Windows でのみ起動します。Linux と macOS でもビルドはできます。.NET MAUI プロジェクトには追加のインストールが 1 つ必要で、管理者権限が求められます：`dotnet workload install maui-windows`。
 
@@ -77,11 +81,12 @@ WPF と Windows Forms のプログラムは Windows でのみ起動します。L
 
 | 言語 | Web サイト | Web API |
 | --- | --- | --- |
-| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers |
-| Python | Django、Flask（Jinja2）、FastAPI（Jinja2） | FastAPI |
-| TypeScript or JavaScript | React（TSX または JSX）、Express（EJS） | Express |
-| Java | Spring Boot（Thymeleaf） | Spring Boot REST |
+| C# | Blazor Server, Razor Pages, MVC | Minimal API, Controllers, FastEndpoints |
+| Python | Django、Flask（Jinja2）、FastAPI（Jinja2）、Bottle | FastAPI, Litestar |
+| TypeScript or JavaScript | React（TSX または JSX）、Vue（Vite）、Express（EJS） | Express, Fastify |
+| Java | Spring Boot（Thymeleaf） | Spring Boot REST, Javalin |
 | Rust | Axum と Askama | Axum |
+| C++ | Drogon（CSP ページ、CMake） | Crow (CMake) |
 
 - **Django** には管理サイトと SQLite が付属します。実際のサーバーでは `DJANGO_SECRET_KEY`、`DJANGO_ALLOWED_HOSTS` を設定し、HTTPS を使う場合は `DJANGO_TRUSTED_ORIGINS` も設定してください。
 - **React** は Vite を使います。ページはブラウザーで動作し、データは Web API から取得します。Dockerfile は nginx でページを配信します。
@@ -149,7 +154,7 @@ FUNCTIONS パレットには **Email** グループがあり、プログラム�
 
 ## はじめに
 
-.NET 11 SDK、Git、そしてアカウントにサインイン済みの Claude Code（またはその Visual Studio Code 拡張機能）が必要です。
+.NET 11 SDK と Git が必要です。アカウントにサインインした Claude Code（またはその Visual Studio Code 拡張機能）は、MCPSoftMaker にプログラムを書かせるときにのみ必要で、それ以外はすべてなしで動作します。各フレームワークには、Python、Node.js、Java、Rust、または C++ プロジェクト向けの CMake と C++ コンパイラーなど、独自のツールも必要です。
 
 これらのコマンドは Windows、Linux、macOS で共通です：
 
@@ -170,6 +175,10 @@ Linux、macOS、その他の Unix システムで、アプリケーションの�
 ```
 ./MCPSoftMaker/install.sh
 ```
+
+### グラフィカルインストーラー
+
+ソースからビルドしない人のために、[Install](../../Install/README.md) フォルダーには C# と Avalonia で書かれたウィザード形式のインストーラーがあり、Windows、Linux、macOS で動作します。現在のユーザー向けに MCPSoftMaker をインストール、修復、アンインストールでき、右上に十一言語用の言語セレクターがあり、MCPSoftMaker のツールを Claude Code、Claude Desktop、Visual Studio Code、Visual Studio に登録できます。各ビルドにはそれぞれのオペレーティングシステム向けにコンパイルされた MCPSoftMaker プログラムが同梱されているため、ユーザーは他に何も必要ありません。
 
 ## Claude Code からの使用
 
@@ -192,7 +201,7 @@ Claude は、インターフェースを開く、サンプルをインポート�
 - MCPSoftMaker は GitHub Actions により Windows、Linux（Ubuntu）、macOS でビルド、インストール、テストされています。macOS では、各言語でレイアウトが同じかを確認するテスト（システムの文字計測に依存します）以外は、すべてのテストが実行されます。Linux と macOS では、ウィンドウを実際に手で操作した人はまだいません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
 - Linux と macOS では、**STOP** はウィンドウを持つファイナライズ済みプログラムを、保存の確認なしにすぐ終了します。
 - RUN と FINALIZE は C#、Python、Rust のプロジェクトでテスト済みです。Node.js と Java のコマンドは RUN からは試していません。スマートフォン用アプリはファイナライズできません。
-- 33 個のデザインサンプルから Claude Code が書くプログラムはテストしていません。
+- Claude Code が 35 個の設計例から書くプログラムはテストされていません。
 - インポートしたプロジェクトには他の人が書いたコードが含まれている可能性があります。作成者を信頼できる場合にのみ実行してください。
 - GitHub リポジトリはあらかじめ存在している必要があります。MCPSoftMaker は作成しません。
 - 同期の競合が強制的に処理されることはありません。同期は取り消され、エディターで解決する必要があります。
@@ -224,6 +233,8 @@ Claude は、インターフェースを開く、サンプルをインポート�
 - `src/MCPSoftMaker.Core`：メタデータ、プロジェクトファイル、パッケージ、実行、アプリ、モデル、エージェント、金融、Git、エディター、Claude Code。`Portable` と `Templates` には、プロジェクトにコピーするコードがあります。
 - `src/MCPSoftMaker`：Avalonia のインターフェースと、`--mcp` で起動する MCP サーバー。
 - `Examples`：サンプルごとに 1 つのフォルダー。プログラムの隣にコピーされます。
+- `Install`：Windows、Linux、macOS 向けのグラフィカルなウィザードインストーラー。
+- `WebServer`：MCPSoftMaker を販売するための C# Razor 製ウェブサイトで、Windows または Linux サーバー向けです。
 - `Documents`：11 言語のドキュメント。翻訳ごとに 1 つのフォルダーがあります。`python build.py` が PDF ファイルを作成します。
 - `tests/MCPSoftMaker.Tests`：コア、パッケージ、インターフェース（模擬マウス）、MCP サーバー、生成されたコード、サンプル。`Screenshots.cs` はガイドの画像を描き直します。
 

@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "name": "CrowStatus",
+  "category": "Web APIs",
+  "description": "A monitoring API written with Crow: register checks and read their status.",
+  "guide": "Run it on a computer with Crow and CMake, then call /api/status. Monitor.cpp holds the checks apart from the routes. Ask Claude Code for a history of each check.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "cpp",
+  "framework": "crow",
+  "screens": [
+    {
+      "name": "Checks",
+      "kind": "Resource",
+      "notes": "The checks and their last result.",
+      "width": 800,
+      "height": 360,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "GET",
+          "name": "Status",
+          "text": "/api/status",
+          "x": 24,
+          "y": 24,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "GET",
+          "name": "ListChecks",
+          "text": "/api/checks",
+          "x": 24,
+          "y": 80,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "POST",
+          "name": "AddCheck",
+          "text": "/api/checks",
+          "x": 24,
+          "y": 136,
+          "width": 520,
+          "height": 40
+        },
+        {
+          "kind": "PUT",
+          "name": "RunCheck",
+          "text": "/api/checks/{id}/run",
+          "x": 24,
+          "y": 192,
+          "width": 520,
+          "height": 40
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "RunOneCheck",
+      "notes": "Runs a check and records its result.",
+      "steps": [
+        {
+          "kind": "Event",
+          "x": 40,
+          "y": 40,
+          "target": "control:Checks.RunCheck",
+          "detail": "Request"
+        },
+        {
+          "kind": "Calculate",
+          "x": 260,
+          "y": 40,
+          "detail": "Monitor.run(id)"
+        },
+        {
+          "kind": "Write data",
+          "x": 480,
+          "y": 40,
+          "detail": "The result"
+        },
+        {
+          "kind": "Set value",
+          "x": 700,
+          "y": 40,
+          "detail": "200: up or down"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ]
+    }
+  ]
+}
