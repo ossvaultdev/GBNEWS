@@ -1147,5 +1147,7 @@
   "Synchronize with GitHub after importing": "Sincronizza con GitHub dopo l'importazione",
   "IMPORT": "IMPORTA",
   "Import a program": "Importa un programma",
-  "Choose a program folder written outside MCPSoftMaker": "Scegli la cartella di un programma scritto fuori da MCPSoftMaker"
+  "Choose a program folder written outside MCPSoftMaker": "Scegli la cartella di un programma scritto fuori da MCPSoftMaker",
+  "Claude Code is not installed. You can still queue a request for later, edit the code in your editor, run and export. Install Claude Code, or its editor extension, to let MCPSoftMaker write the program for you.": "Claude Code non è installato. Puoi comunque mettere in coda una richiesta per dopo, modificare il codice nel tuo editor, avviare ed esportare. Installa Claude Code, o la sua estensione per l'editor, perché MCPSoftMaker scriva il programma al posto tuo.",
+  "Asks Claude Code to write the program. Needs Claude Code installed; the rest of MCPSoftMaker works without it.": "Chiede a Claude Code di scrivere il programma. Richiede Claude Code installato; il resto di MCPSoftMaker funziona senza."
 }

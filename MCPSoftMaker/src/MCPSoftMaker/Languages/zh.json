@@ -1147,5 +1147,7 @@
   "Synchronize with GitHub after importing": "导入后与 GitHub 同步",
   "IMPORT": "导入",
   "Import a program": "导入程序",
-  "Choose a program folder written outside MCPSoftMaker": "选择一个在 MCPSoftMaker 之外编写的程序文件夹"
+  "Choose a program folder written outside MCPSoftMaker": "选择一个在 MCPSoftMaker 之外编写的程序文件夹",
+  "Claude Code is not installed. You can still queue a request for later, edit the code in your editor, run and export. Install Claude Code, or its editor extension, to let MCPSoftMaker write the program for you.": "未安装 Claude Code。你仍然可以把请求排入队列、在编辑器中修改代码、运行和导出。安装 Claude Code 或其编辑器扩展，即可让 MCPSoftMaker 替你编写程序。",
+  "Asks Claude Code to write the program. Needs Claude Code installed; the rest of MCPSoftMaker works without it.": "请求 Claude Code 编写程序。需要安装 Claude Code；MCPSoftMaker 的其余功能无需它即可使用。"
 }

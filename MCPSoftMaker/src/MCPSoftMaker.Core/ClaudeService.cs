@@ -7,6 +7,18 @@ public sealed record ClaudeResult(bool Success, string Text, string Session);
 /// <summary>Runs Claude Code in the folder of a project, with the user's own Claude account.</summary>
 public static class ClaudeService
 {
+    private static bool? _available;
+
+    /// <summary>
+    /// True when Claude Code is installed on this computer. The rest of MCPSoftMaker works without it:
+    /// you design, scaffold, edit in your own editor, run, export and import; only the requests sent to
+    /// Claude Code from the CLAUDE CODE tab need it. Checked once; call <see cref="Refresh"/> after an install.
+    /// </summary>
+    public static bool Available => _available ??= Find() is not null;
+
+    /// <summary>Looks again for Claude Code, after the user may have installed it.</summary>
+    public static void Refresh() => _available = null;
+
     public static string? Find()
     {
         if (Environment.GetEnvironmentVariable("MCPSOFTMAKER_CLAUDE") is { Length: > 0 } custom)

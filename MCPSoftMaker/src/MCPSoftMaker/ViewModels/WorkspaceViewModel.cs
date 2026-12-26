@@ -116,6 +116,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
     [ObservableProperty] public partial string Output { get; set; } = "";
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(GenerateCommand))]
+    [NotifyPropertyChangedFor(nameof(CanGenerate))]
     [NotifyCanExecuteChangedFor(nameof(SynchronizeCommand))]
     [NotifyCanExecuteChangedFor(nameof(StopCommand))]
     [NotifyCanExecuteChangedFor(nameof(RunCommand))]
@@ -140,6 +141,10 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
     public bool IsClaude => Stage == Stage.Claude;
     public bool IsRun => Stage == Stage.Run;
     public bool IsIdle => !IsBusy;
+    /// <summary>True when Claude Code is installed. When it is not, MCPSoftMaker still designs, scaffolds, runs, exports and imports.</summary>
+    public bool ClaudeAvailable => ClaudeService.Available;
+    public bool ClaudeMissing => !ClaudeAvailable;
+    public bool CanGenerate => IsIdle && ClaudeAvailable;
     public bool HasCategories => Stage is Stage.Design or Stage.Functions;
     public bool HasPalette => Stage is not (Stage.Models or Stage.Agents or Stage.Tools or Stage.Claude or Stage.Run);
 
@@ -176,6 +181,10 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
         if (value == Stage.Tools) ClaudeTools.Load();
         if (value == Stage.Run) LoadRun();
         if (value == Stage.Agents) Agents.Load(_selection as AiModel);
+        if (value == Stage.Claude && ClaudeMissing)
+        {
+            Status = "Claude Code is not installed. You can still queue a request for later, edit the code in your editor, run and export. Install Claude Code, or its editor extension, to let MCPSoftMaker write the program for you.";
+        }
         LoadPalette();
         SurfacesChanged?.Invoke();
     }
@@ -873,7 +882,7 @@ public sealed partial class WorkspaceViewModel : ObservableObject, IPage
         Reload();
     }
 
-    [RelayCommand(CanExecute = nameof(IsIdle))]
+    [RelayCommand(CanExecute = nameof(CanGenerate))]
     private Task GenerateAsync() => WorkAsync(async token =>
     {
         if (NewRequest() is not { } request) return;
