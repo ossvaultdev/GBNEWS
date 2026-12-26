@@ -153,41 +153,9 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 ## Запуск
 
-Вам нужны SDK .NET 11 и Git. Claude Code (или его расширение для Visual Studio Code), с выполненным входом в ваш аккаунт, нужен только для того, чтобы MCPSoftMaker написал для вас программу; всё остальное работает без него. Каждому фреймворку также нужны свои инструменты, например Python, Node.js, Java, Rust или CMake и компилятор C++ для проекта на C++.
-
-Эти команды одинаковы в Windows, Linux и macOS:
-
-```
-git clone https://github.com/ossvaultdev/GBNEWS.git
-cd GBNEWS
-dotnet run --project MCPSoftMaker/src/MCPSoftMaker
-```
-
-В Windows, чтобы установить программу со значком на рабочем столе:
-
-```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
-```
-
-В Linux, macOS и других системах Unix, чтобы установить её со значком среди приложений:
-
-```
-./MCPSoftMaker/install.sh
-```
-
-### Графические установщики
-
-Для тех, кто не собирает из исходного кода, папка [Install](../../Install/README.md) содержит установщик в стиле мастера, написанный на C# и Avalonia, который работает в Windows, Linux и macOS. Он устанавливает, восстанавливает или удаляет MCPSoftMaker для текущего пользователя, с выбором языка из одиннадцати языков в правом верхнем углу, и может зарегистрировать инструменты MCPSoftMaker в Claude Code, Claude Desktop, Visual Studio Code и Visual Studio. Каждая сборка включает программу MCPSoftMaker, скомпилированную для своей операционной системы, так что пользователю больше ничего не нужно.
+Исходный код MCPSoftMaker и средства его установки находятся в закрытом репозитории. Этот репозиторий представляет программу: её документы, примеры и изображения.
 
 ## Использование из Claude Code
-
-В этом репозитории файл `.mcp.json` объявляет сервер `softmaker`. Соберите его один раз, перезапустите Claude Code, одобрите сервер и введите `/softmaker`:
-
-```
-dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
-```
-
-Чтобы использовать его из любой папки, установите его командой `install.ps1 -ClaudeCode` в Windows или `install.sh --claude-code` в Linux и macOS.
 
 Claude может открыть интерфейс, импортировать пример, создавать, копировать и экспортировать проекты, добавлять экраны, элементы управления, связи, источники данных, функции, готовые экраны, модели, агентов, сервер REST и инструменты Claude Code, читать дизайн и обрабатывать запросы, сохранённые кнопкой **LEAVE FOR CLAUDE CODE**. Открытый интерфейс показывает изменения в течение двух секунд.
 

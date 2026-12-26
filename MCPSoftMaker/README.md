@@ -203,50 +203,9 @@ records the intent and the names, never an account or a password.
 
 ## Start
 
-You need the .NET 11 SDK and Git. Claude Code (or its Visual Studio Code extension),
-signed in to your account, is needed only to have MCPSoftMaker write a program for you;
-everything else works without it. Each framework also needs its own tools, such as
-Python, Node.js, Java, Rust, or CMake and a C++ compiler for a C++ project.
-
-These commands are the same on Windows, Linux and macOS:
-
-```
-git clone https://github.com/ossvaultdev/GBNEWS.git
-cd GBNEWS
-dotnet run --project MCPSoftMaker/src/MCPSoftMaker
-```
-
-On Windows, to install the program with an icon on the desktop:
-
-```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
-```
-
-On Linux, macOS and other Unix systems, to install it with an icon among the applications:
-
-```
-./MCPSoftMaker/install.sh
-```
-
-### Graphical installers
-
-For people who do not build from source, the [Install](Install/README.md) folder holds a
-wizard-style installer, written in C# and Avalonia, that runs on Windows, Linux and macOS.
-It installs, repairs or uninstalls MCPSoftMaker for the current user, with a language picker
-for the eleven languages at the top right, and can register the MCPSoftMaker tools in
-Claude Code, Claude Desktop, Visual Studio Code and Visual Studio. Each build bundles the
-MCPSoftMaker program compiled for its own operating system, so the user needs nothing else.
+The source code of MCPSoftMaker and its installation are in a private repository. This repository presents the program: its documents, its examples and its images.
 
 ## Use from Claude Code
-
-In this repository, `.mcp.json` declares the `softmaker` server. Build it once,
-restart Claude Code, approve the server, then type `/softmaker`:
-
-```
-dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
-```
-
-To use it from any folder, install it with `install.ps1 -ClaudeCode` on Windows, or `install.sh --claude-code` on Linux and macOS.
 
 Claude can open the interface, import an example, create, duplicate and export projects, add screens, controls, links, data
 sources, functions, ready-made screens, models, agents, a REST server and Claude Code

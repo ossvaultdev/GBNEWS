@@ -393,9 +393,9 @@ MCPSoftMaker برنامجان في واحد:
 
 | التثبيت | الأمر |
 | --- | --- |
-| في مستودع GBNEWS | `dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release`، ثم أعد تشغيل Claude Code ووافق على الخادم `softmaker` |
-| في كل المجلدات، على Windows | `install.ps1 -ClaudeCode` |
-| في كل المجلدات، على Linux وmacOS | `install.sh --claude-code` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp` |
 
 | الأداة | ما يفعله |
 | --- | --- |

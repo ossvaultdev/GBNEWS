@@ -56,34 +56,17 @@ git config --global user.email "you@example.com"
 
 ### 2.2 获取程序
 
-```
-git clone https://github.com/ossvaultdev/GBNEWS.git
-cd GBNEWS
-```
+MCPSoftMaker 的源代码及其安装程序位于私有仓库中。本仓库用于介绍该程序：它的文档、示例和图片。
 
 ### 2.3 安装并创建图标
 
-在 Windows 上：
-
-```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
-```
-
-在 Linux、macOS 和其他 Unix 系统上：
-
-```
-./MCPSoftMaker/install.sh
-```
-
-脚本会构建 MCPSoftMaker，并将其连同示例一起复制。不需要管理员权限。然后通过图标启动它：
+安装 MCPSoftMaker 后，通过图标启动它：
 
 | 系统 | 图标 | 程序文件夹 |
 | --- | --- | --- |
 | Windows | 在桌面上 | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
 | Linux 和其他 Unix | 在应用程序菜单中。在终端中：`~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
 | macOS | 在个人文件夹的“应用程序”文件夹中 | `~/Applications/MCPSoftMaker.app` |
-
-不安装直接试用：`dotnet run --project MCPSoftMaker/src/MCPSoftMaker`
 
 ### 2.4 选择语言
 
@@ -96,15 +79,19 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 这是可选的：它让您能在对话中创建和修改设计（第 10 章）。
 
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   (Windows)
-./MCPSoftMaker/install.sh --claude-code                                         (Linux, macOS)
+# Windows (PowerShell)
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+# Linux
+claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
+# macOS
+claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp
 ```
 
 重新启动 Claude Code，然后说：“打开 MCPSoftMaker”。
 
 ### 2.6 更新
 
-关闭 MCPSoftMaker 和正在使用它的 Claude Code 会话，运行 `git pull`，然后按第 2.3 章重新安装。
+关闭 MCPSoftMaker 和正在使用它的 Claude Code 会话，然后安装新版本。
 
 您的项目会保留。旧版本的数据库会在首次启动时自动更新。
 

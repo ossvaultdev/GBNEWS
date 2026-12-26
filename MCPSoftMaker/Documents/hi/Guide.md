@@ -391,9 +391,9 @@ REMOVE प्रोजेक्ट को डेटाबेस से हटा
 
 | इंस्टॉलेशन | कमांड |
 | --- | --- |
-| GBNEWS रिपॉज़िटरी में | `dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release`, फिर Claude Code पुनः आरंभ करें और `softmaker` सर्वर स्वीकृत करें |
-| हर फ़ोल्डर में, Windows पर | `install.ps1 -ClaudeCode` |
-| हर फ़ोल्डर में, Linux और macOS पर | `install.sh --claude-code` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp` |
 
 | उपकरण | यह क्या करता है |
 | --- | --- |

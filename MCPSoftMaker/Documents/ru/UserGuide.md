@@ -56,34 +56,17 @@ git config --global user.email "you@example.com"
 
 ### 2.2 Получение программы
 
-```
-git clone https://github.com/ossvaultdev/GBNEWS.git
-cd GBNEWS
-```
+Исходный код MCPSoftMaker и средства его установки находятся в закрытом репозитории. Этот репозиторий представляет программу: её документы, примеры и изображения.
 
 ### 2.3 Установка со значком
 
-В Windows:
-
-```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
-```
-
-В Linux, macOS и других системах Unix:
-
-```
-./MCPSoftMaker/install.sh
-```
-
-Сценарий собирает MCPSoftMaker и копирует его вместе с примерами. Права администратора не нужны. Затем запустите его значком:
+После установки MCPSoftMaker запустите его значком:
 
 | Система | Значок | Папка программы |
 | --- | --- | --- |
 | Windows | На рабочем столе | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
 | Linux и другие Unix | В меню приложений. В терминале: `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
 | macOS | В папке «Программы» вашей домашней папки | `~/Applications/MCPSoftMaker.app` |
-
-Чтобы попробовать без установки: `dotnet run --project MCPSoftMaker/src/MCPSoftMaker`
 
 ### 2.4 Выбор языка
 
@@ -96,15 +79,19 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 Это необязательно: так вы сможете создавать и изменять дизайны из беседы (глава 10).
 
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   (Windows)
-./MCPSoftMaker/install.sh --claude-code                                         (Linux, macOS)
+# Windows (PowerShell)
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+# Linux
+claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
+# macOS
+claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp
 ```
 
 Перезапустите Claude Code и попросите: «открой MCPSoftMaker».
 
 ### 2.6 Обновление
 
-Закройте MCPSoftMaker и сеансы Claude Code, которые его используют, выполните `git pull` и установите его снова, как в главе 2.3.
+Закройте MCPSoftMaker и сеансы Claude Code, которые его используют, затем установите новую версию.
 
 Ваши проекты сохраняются. База данных предыдущей версии обновляется сама при первом запуске.
 

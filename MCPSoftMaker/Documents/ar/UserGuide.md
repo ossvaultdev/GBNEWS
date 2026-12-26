@@ -62,46 +62,17 @@ git config --global user.email "you@example.com"
 
 ### 2.2 الحصول على البرنامج
 
-<div dir="ltr">
-
-```
-git clone https://github.com/ossvaultdev/GBNEWS.git
-cd GBNEWS
-```
-
-</div>
+يوجد الكود المصدري لبرنامج MCPSoftMaker وملفات تثبيته في مستودع خاص. يعرض هذا المستودع البرنامج: مستنداته وأمثلته وصوره.
 
 ### 2.3 تثبيته مع أيقونة
 
-على Windows:
-
-<div dir="ltr">
-
-```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
-```
-
-</div>
-
-على Linux وmacOS وأنظمة Unix الأخرى:
-
-<div dir="ltr">
-
-```
-./MCPSoftMaker/install.sh
-```
-
-</div>
-
-يبني البرنامج النصي MCPSoftMaker وينسخه مع أمثلته. لا حاجة إلى صلاحيات المسؤول. ثم شغّله من أيقونته:
+بعد تثبيت MCPSoftMaker، شغّله من أيقونته:
 
 | النظام | الأيقونة | مجلد البرنامج |
 | --- | --- | --- |
 | Windows | على سطح المكتب | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
 | Linux وأنظمة Unix الأخرى | في قائمة التطبيقات. وفي الطرفية: `~/.local/bin/mcpsoftmaker` | `~/.local/opt/mcpsoftmaker` |
 | macOS | في مجلد التطبيقات داخل مجلدك الشخصي | `~/Applications/MCPSoftMaker.app` |
-
-لتجربته دون تثبيت: `dotnet run --project MCPSoftMaker/src/MCPSoftMaker`
 
 ### 2.4 اختيار لغتك
 
@@ -116,8 +87,12 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
 <div dir="ltr">
 
 ```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   (Windows)
-./MCPSoftMaker/install.sh --claude-code                                         (Linux, macOS)
+# Windows (PowerShell)
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+# Linux
+claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
+# macOS
+claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp
 ```
 
 </div>
@@ -126,7 +101,7 @@ powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1 -ClaudeCode   
 
 ### 2.6 التحديث
 
-أغلق MCPSoftMaker وجلسات Claude Code التي تستخدمه، ونفّذ `git pull`، ثم ثبّته من جديد كما في الفصل 2.3.
+أغلق MCPSoftMaker وجلسات Claude Code التي تستخدمه، ثم ثبّت الإصدار الجديد.
 
 تبقى مشاريعك محفوظة. وتُحدَّث قاعدة بيانات الإصدار السابق تلقائيًا عند أول تشغيل.
 

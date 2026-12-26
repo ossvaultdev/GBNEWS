@@ -153,41 +153,9 @@ FUNCTIONS पैलेट में एक **Email** समूह है ता�
 
 ## शुरुआत
 
-आपको .NET 11 SDK और Git की आवश्यकता है. आपके खाते में साइन-इन किया हुआ Claude Code (या उसका Visual Studio Code एक्सटेंशन) केवल तभी आवश्यक है जब MCPSoftMaker से अपने लिए प्रोग्राम लिखवाना हो; बाकी सब कुछ इसके बिना काम करता है. प्रत्येक फ़्रेमवर्क को अपने स्वयं के उपकरण भी चाहिए, जैसे Python, Node.js, Java, Rust, या किसी C++ प्रोजेक्ट के लिए CMake और एक C++ कंपाइलर.
-
-ये कमांड Windows, Linux और macOS पर एक जैसे हैं:
-
-```
-git clone https://github.com/ossvaultdev/GBNEWS.git
-cd GBNEWS
-dotnet run --project MCPSoftMaker/src/MCPSoftMaker
-```
-
-Windows पर, डेस्कटॉप पर एक आइकन के साथ प्रोग्राम इंस्टॉल करने के लिए:
-
-```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
-```
-
-Linux, macOS और अन्य Unix सिस्टम पर, इसे एप्लिकेशन के बीच एक आइकन के साथ इंस्टॉल करने के लिए:
-
-```
-./MCPSoftMaker/install.sh
-```
-
-### ग्राफ़िकल इंस्टॉलर
-
-जो लोग स्रोत से बिल्ड नहीं करते, उनके लिए [Install](../../Install/README.md) फ़ोल्डर में C# और Avalonia में लिखा एक विज़ार्ड-शैली का इंस्टॉलर है, जो Windows, Linux और macOS पर चलता है. यह वर्तमान उपयोगकर्ता के लिए MCPSoftMaker को इंस्टॉल, रिपेयर या अनइंस्टॉल करता है, ऊपर दाईं ओर ग्यारह भाषाओं के लिए एक भाषा चयनकर्ता के साथ, और MCPSoftMaker उपकरणों को Claude Code, Claude Desktop, Visual Studio Code और Visual Studio में पंजीकृत कर सकता है. प्रत्येक बिल्ड अपने स्वयं के ऑपरेटिंग सिस्टम के लिए संकलित MCPSoftMaker प्रोग्राम को बंडल करता है, इसलिए उपयोगकर्ता को और कुछ नहीं चाहिए.
+MCPSoftMaker का सोर्स कोड और इसका इंस्टॉलेशन एक निजी रिपॉज़िटरी में हैं. यह रिपॉज़िटरी प्रोग्राम का परिचय देती है: इसके दस्तावेज़, इसके उदाहरण और इसकी छवियाँ.
 
 ## Claude Code से उपयोग
-
-इस रिपॉज़िटरी में, `.mcp.json` `softmaker` सर्वर घोषित करता है. इसे एक बार बिल्ड करें, Claude Code पुनः आरंभ करें, सर्वर को स्वीकृत करें, फिर `/softmaker` टाइप करें:
-
-```
-dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
-```
-
-किसी भी फ़ोल्डर से इसका उपयोग करने के लिए, इसे Windows पर `install.ps1 -ClaudeCode`, या Linux और macOS पर `install.sh --claude-code` से इंस्टॉल करें.
 
 Claude इंटरफ़ेस खोल सकता है, कोई उदाहरण आयात कर सकता है, प्रोजेक्ट बना, डुप्लिकेट और निर्यात कर सकता है, स्क्रीन, कंट्रोल, लिंक, डेटा स्रोत, फ़ंक्शन, तैयार स्क्रीन, मॉडल, एजेंट, एक REST सर्वर और Claude Code उपकरण जोड़ सकता है, एक डिज़ाइन पढ़ सकता है, और **LEAVE FOR CLAUDE CODE** के साथ सहेजे गए अनुरोध प्रोसेस कर सकता है. खुला इंटरफ़ेस अपने परिवर्तन दो सेकंड के भीतर दिखाता है.
 

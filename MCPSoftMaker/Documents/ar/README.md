@@ -159,57 +159,9 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 ## البدء
 
-تحتاج إلى SDK ‎.NET 11 وGit. ولا يلزم Claude Code (أو امتداده لـ Visual Studio Code) بعد تسجيل الدخول إلى حسابك إلا لجعل MCPSoftMaker يكتب لك برنامجاً؛ وكل شيء آخر يعمل دونه. كما يحتاج كل إطار عمل إلى أدواته الخاصة، مثل Python وNode.js وJava وRust، أو CMake ومترجم C++ لمشروع C++.
-
-هذه الأوامر هي نفسها على Windows وLinux وmacOS:
-
-<div dir="ltr">
-
-```
-git clone https://github.com/ossvaultdev/GBNEWS.git
-cd GBNEWS
-dotnet run --project MCPSoftMaker/src/MCPSoftMaker
-```
-
-</div>
-
-على Windows، لتثبيت البرنامج مع أيقونة على سطح المكتب:
-
-<div dir="ltr">
-
-```
-powershell -ExecutionPolicy Bypass -File MCPSoftMaker/install.ps1
-```
-
-</div>
-
-على Linux وmacOS وأنظمة Unix الأخرى، لتثبيته مع أيقونة بين التطبيقات:
-
-<div dir="ltr">
-
-```
-./MCPSoftMaker/install.sh
-```
-
-</div>
-
-### برامج تثبيت رسومية
-
-لمن لا يبنون من المصدر، يحتوي مجلّد [Install](../../Install/README.md) على مثبّت بأسلوب المعالج، مكتوب بلغة C#‎ وAvalonia، يعمل على Windows وLinux وmacOS. يقوم بتثبيت MCPSoftMaker أو إصلاحه أو إزالته للمستخدم الحالي، مع مُنتقي لغة للغات الإحدى عشرة في أعلى اليمين، ويمكنه تسجيل أدوات MCPSoftMaker في Claude Code وClaude Desktop وVisual Studio Code وVisual Studio. تتضمّن كل نسخة بناء برنامج MCPSoftMaker المُترجَم لنظام تشغيله الخاص، بحيث لا يحتاج المستخدم إلى أي شيء آخر.
+يوجد الكود المصدري لبرنامج MCPSoftMaker وملفات تثبيته في مستودع خاص. يعرض هذا المستودع البرنامج: مستنداته وأمثلته وصوره.
 
 ## الاستخدام من Claude Code
-
-في هذا المستودع، يعرّف الملف `.mcp.json` الخادم `softmaker`. ابنِه مرة واحدة، وأعد تشغيل Claude Code، ووافق على الخادم، ثم اكتب `/softmaker`:
-
-<div dir="ltr">
-
-```
-dotnet build MCPSoftMaker/src/MCPSoftMaker -c Release
-```
-
-</div>
-
-لاستخدامه من أي مجلد، ثبّته بالأمر `install.ps1 -ClaudeCode` على Windows، أو `install.sh --claude-code` على Linux وmacOS.
 
 يستطيع Claude فتح الواجهة واستيراد مثال وإنشاء المشاريع ونسخها وتصديرها، وإضافة شاشات وعناصر تحكم وروابط ومصادر بيانات ودوال وشاشات جاهزة ونماذج ووكلاء وخادم REST وأدوات Claude Code، وقراءة تصميم، ومعالجة الطلبات المحفوظة بواسطة **LEAVE FOR CLAUDE CODE**. وتعرض الواجهة المفتوحة تغييراته خلال ثانيتين.
 
