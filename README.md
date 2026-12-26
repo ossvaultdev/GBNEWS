@@ -176,6 +176,7 @@ Copyright (c) 2026 Antonio Scrima. All rights reserved.
 The source code is available for viewing only. Using, copying, modifying or
 distributing it requires prior written permission: see [LICENSE](./LICENSE).
 As an exception, you may install and use MCPSoftMaker from its published
-[installers](./MCPSoftMaker/Installation).
+[installers](./MCPSoftMaker/Installation), for personal use or to evaluate it. Professional use
+requires prior written permission.
 Third-party components, such as Bootstrap and jQuery in DPRMS, remain under their
 own licenses.
