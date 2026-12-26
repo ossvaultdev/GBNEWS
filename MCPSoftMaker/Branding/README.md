@@ -11,11 +11,32 @@ product name and its tagline — no personal details.
 | `linkedin-banner-1584x396.png` | 1584×396 | LinkedIn profile or company **cover image**. |
 | `linkedin-post-1200x1500.png` | 1200×1500 | A LinkedIn **post** (portrait). |
 
-The mark is a small node graph in the app's palette (green #3F4E49 / #6E8B81, red #8C2525,
-light #ECEEED on dark #211F1F), echoing MCPSoftMaker's visual designer.
+The mark is the **SM** monogram on a maroon rounded square (red #8C2525, white letters),
+set on MCPSoftMaker's light grid background (#2B3532 text, #9DAFA8 chip borders), echoing
+the product's visual designer. Every image shares the same tagline — *"Draw a program with
+a visual screen. Claude Code writes its source code."* — and the language chips
+**C# · C++ · Python · TypeScript · JavaScript · Java · Rust**.
+
+## Previews
+
+### Logo
+![MCPSoftMaker logo](logo-1024.png)
+
+### GitHub avatar
+![GitHub avatar](github-avatar-1000x1000.png)
+
+### GitHub social preview
+![GitHub social preview](github-social-1280x640.png)
+
+### LinkedIn cover
+![LinkedIn cover](linkedin-banner-1584x396.png)
+
+### LinkedIn post
+![LinkedIn post](linkedin-post-1200x1500.png)
 
 ## Regenerating
 
-`scratchpad .../brand/brand.py` builds every image from inline HTML with Microsoft Edge
-or Chrome headless, then refreshes the app logo and icon. It needs `pillow`
-(`pip install pillow`) and a Chromium-based browser.
+`scratchpad .../brand/compose.py` rebuilds the logo, the GitHub social preview and the
+LinkedIn post from the shared palette, reusing the window mock-up cropped from the
+LinkedIn cover so every image stays in the same style. It needs `pillow` and `numpy`
+(`pip install pillow numpy`).
