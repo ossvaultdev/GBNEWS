@@ -2,7 +2,7 @@
   "format": 1,
   "name": "Calculator",
   "category": "Getting started",
-  "description": "A calculator for the mouse and the keyboard, with exact decimal numbers.",
+  "description": "A calculator with its keypad: formulas with parentheses, powers and roots, for the mouse and the keyboard.",
   "guide": "Run it, then read Engine.cs: the rules are separate from the window, so the tests use them directly. Try to ask Claude Code for a percent key or a history.",
   "type": "Gui",
   "navigation": "Windows",
@@ -13,41 +13,1321 @@
       "name": "MainWindow",
       "kind": "Window",
       "notes": "The display and the keys. The keyboard works too.",
-      "width": 560,
-      "height": 320,
+      "width": 360,
+      "height": 504,
       "mapX": 40,
       "mapY": 40,
+      "properties": {
+        "Background color": "#1E2422"
+      },
       "controls": [
-        {"kind": "Label", "name": "Display", "text": "0", "notes": "Shows the number being typed, then the result.", "x": 24, "y": 24, "width": 120, "height": 24},
-        {"kind": "Button", "name": "Digits", "text": "0 to 9", "x": 24, "y": 64, "width": 112, "height": 32},
-        {"kind": "Button", "name": "Operations", "text": "+ - * /", "x": 152, "y": 64, "width": 112, "height": 32},
-        {"kind": "Button", "name": "EqualsKey", "text": "=", "x": 280, "y": 64, "width": 112, "height": 32},
-        {"kind": "Button", "name": "ClearKey", "text": "C", "x": 408, "y": 64, "width": 112, "height": 32}
+        {
+          "kind": "Label",
+          "name": "LastFormula",
+          "text": "=",
+          "notes": "The formula of the last result.",
+          "x": 16,
+          "y": 12,
+          "width": 328,
+          "height": 24,
+          "properties": {
+            "Alignment": "Right",
+            "Text color": "#A8B5B0",
+            "Font size": "14"
+          }
+        },
+        {
+          "kind": "TextBox",
+          "name": "Display",
+          "notes": "The formula being typed, then its result. The keyboard works too.",
+          "x": 16,
+          "y": 40,
+          "width": 328,
+          "height": 56,
+          "properties": {
+            "Font size": "26",
+            "Alignment": "Right",
+            "Text color": "#FFFFFF",
+            "Background color": "#2B322F"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ClearKey",
+          "text": "C",
+          "x": 16,
+          "y": 112,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#B4443C",
+            "Keyboard shortcut": "Escape"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenKey",
+          "text": "(",
+          "x": 100,
+          "y": 112,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "CloseKey",
+          "text": ")",
+          "x": 184,
+          "y": 112,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackKey",
+          "text": "⌫",
+          "x": 268,
+          "y": 112,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#B4443C"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "RootKey",
+          "text": "√",
+          "x": 16,
+          "y": 176,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SquareKey",
+          "text": "x²",
+          "x": 100,
+          "y": 176,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "PowerKey",
+          "text": "xʸ",
+          "x": 184,
+          "y": 176,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "DivideKey",
+          "text": "÷",
+          "x": 268,
+          "y": 176,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit7Key",
+          "text": "7",
+          "x": 16,
+          "y": 240,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#4A5551"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit8Key",
+          "text": "8",
+          "x": 100,
+          "y": 240,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#4A5551"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit9Key",
+          "text": "9",
+          "x": 184,
+          "y": 240,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#4A5551"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "TimesKey",
+          "text": "×",
+          "x": 268,
+          "y": 240,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit4Key",
+          "text": "4",
+          "x": 16,
+          "y": 304,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#4A5551"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit5Key",
+          "text": "5",
+          "x": 100,
+          "y": 304,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#4A5551"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit6Key",
+          "text": "6",
+          "x": 184,
+          "y": 304,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#4A5551"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "MinusKey",
+          "text": "−",
+          "x": 268,
+          "y": 304,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit1Key",
+          "text": "1",
+          "x": 16,
+          "y": 368,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#4A5551"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit2Key",
+          "text": "2",
+          "x": 100,
+          "y": 368,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#4A5551"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit3Key",
+          "text": "3",
+          "x": 184,
+          "y": 368,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#4A5551"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "PlusKey",
+          "text": "+",
+          "x": 268,
+          "y": 368,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit0Key",
+          "text": "0",
+          "x": 16,
+          "y": 432,
+          "width": 160,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#4A5551"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "PointKey",
+          "text": ".",
+          "x": 184,
+          "y": 432,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#4A5551"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "EqualsKey",
+          "text": "=",
+          "x": 268,
+          "y": 432,
+          "width": 76,
+          "height": 56,
+          "properties": {
+            "Font size": "22",
+            "Background color": "#2E7D4F",
+            "Started by Enter": "Yes"
+          }
+        }
       ]
     }
   ],
   "functions": [
     {
-      "name": "PressKey",
-      "notes": "Every key goes through Engine.Press.",
-      "steps": [
-        {"kind": "Event", "target": "control:MainWindow.Digits", "detail": "Click", "x": 40, "y": 40},
-        {"kind": "Calculate", "detail": "Engine.Press", "x": 260, "y": 40},
-        {"kind": "Set value", "target": "control:MainWindow.Display", "detail": "Engine.Display", "x": 480, "y": 40}
-      ],
-      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}]
-    },
-    {
-      "name": "ComputeResult",
+      "name": "PressClear",
       "notes": "",
       "steps": [
-        {"kind": "Event", "target": "control:MainWindow.EqualsKey", "detail": "Click", "x": 40, "y": 40},
-        {"kind": "Calculate", "detail": "Left number, operation, right number", "x": 260, "y": 40},
-        {"kind": "Condition", "detail": "Division by zero?", "x": 480, "y": 40},
-        {"kind": "Show message", "detail": "Division by zero", "x": 700, "y": 40},
-        {"kind": "Set value", "target": "control:MainWindow.Display", "detail": "Result", "x": 700, "y": 160}
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.ClearKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=''"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
       ],
-      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3, "label": "yes"}, {"from": 2, "to": 4, "label": "no"}]
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressOpen",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.OpenKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '('), '(')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressClose",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.CloseKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=join(Display, ')')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressBack",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.BackKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=left(Display, length(Display) - 1)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressRoot",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.RootKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, 'sqrt('), 'sqrt(')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressSquare",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.SquareKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=join(Display, '^2')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressPower",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.PowerKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=join(Display, '^')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressDivide",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.DivideKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=join(Display, '/')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressDigit7",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.Digit7Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '7'), '7')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressDigit8",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.Digit8Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '8'), '8')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressDigit9",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.Digit9Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '9'), '9')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressTimes",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.TimesKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=join(Display, '*')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressDigit4",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.Digit4Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '4'), '4')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressDigit5",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.Digit5Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '5'), '5')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressDigit6",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.Digit6Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '6'), '6')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressMinus",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.MinusKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=join(Display, '-')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressDigit1",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.Digit1Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '1'), '1')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressDigit2",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.Digit2Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '2'), '2')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressDigit3",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.Digit3Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '3'), '3')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressPlus",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.PlusKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=join(Display, '+')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressDigit0",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.Digit0Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '0'), '0')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressPoint",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.PointKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Value": "=if(LastFormula = '=', join(Display, '.'), '.')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "='='"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "name": "PressEquals",
+      "notes": "Engine.Compute reads the formula: powers first, then × and ÷, then + and −.",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.EqualsKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "x": 260,
+          "y": 40,
+          "target": "control:MainWindow.Display",
+          "properties": {
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Set value",
+          "x": 480,
+          "y": 40,
+          "target": "control:MainWindow.LastFormula",
+          "properties": {
+            "Value": "{Display} ="
+          }
+        },
+        {
+          "kind": "Read value",
+          "x": 700,
+          "y": 40,
+          "target": "control:MainWindow.Display"
+        },
+        {
+          "kind": "Evaluate formula",
+          "x": 40,
+          "y": 160,
+          "detail": "The formula of the display"
+        },
+        {
+          "kind": "Set value",
+          "x": 260,
+          "y": 160,
+          "target": "control:MainWindow.Display"
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "to": 5
+        }
+      ]
     }
   ]
 }

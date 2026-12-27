@@ -1,0 +1,3509 @@
+{
+  "format": 1,
+  "name": "GamesBox",
+  "codeName": "",
+  "description": "Five small games in one program: tic-tac-toe, guess the number, dice, rock paper scissors and mental arithmetic, with their scores.",
+  "category": "Games",
+  "guide": "Run it and play. The rules are drawn in FUNCTIONS, with conditions and random numbers: no code was written by hand.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "avalonia",
+  "tools": "",
+  "license": "MIT",
+  "author": "",
+  "complete": false,
+  "written": true,
+  "tests": true,
+  "continuousIntegration": true,
+  "docker": false,
+  "apiServer": false,
+  "security": "",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The first screen: one button for each tool.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ProgramTitle",
+          "text": "Games Box",
+          "notes": "",
+          "x": 24,
+          "y": 16,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "28",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenBoardScreenButton",
+          "text": "Tic-tac-toe",
+          "notes": "",
+          "x": 24,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenGuessScreenButton",
+          "text": "Guess the number",
+          "notes": "",
+          "x": 336,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenDiceScreenButton",
+          "text": "Dice and chances",
+          "notes": "",
+          "x": 648,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenHandsScreenButton",
+          "text": "Rock, paper, scissors",
+          "notes": "",
+          "x": 24,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenArithmeticScreenButton",
+          "text": "Mental arithmetic",
+          "notes": "",
+          "x": 336,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18",
+            "Background color": "#7FC4AE"
+          }
+        }
+      ],
+      "properties": {
+        "Text color": "#F1F4F2",
+        "Background color": "#1E2422"
+      }
+    },
+    {
+      "name": "BoardScreen",
+      "kind": "Window",
+      "notes": "X starts. Three signs in a line win.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "Turn",
+          "text": "X plays",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 56,
+          "properties": {
+            "Font size": "28",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewBoardButton",
+          "text": "New game",
+          "notes": "",
+          "x": 480,
+          "y": 104,
+          "width": 216,
+          "height": 48,
+          "properties": {
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "XWinsLabel",
+          "text": "Games won by X",
+          "notes": "",
+          "x": 480,
+          "y": 184,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "XWins",
+          "text": "=",
+          "notes": "",
+          "x": 712,
+          "y": 184,
+          "width": 120,
+          "height": 32,
+          "properties": {
+            "Value at the start": "0"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "OWinsLabel",
+          "text": "Games won by O",
+          "notes": "",
+          "x": 480,
+          "y": 232,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "OWins",
+          "text": "=",
+          "notes": "",
+          "x": 712,
+          "y": 232,
+          "width": 120,
+          "height": 32,
+          "properties": {
+            "Value at the start": "0"
+          }
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Moves",
+          "text": "=",
+          "notes": "",
+          "x": 480,
+          "y": 296,
+          "width": 120,
+          "height": 32,
+          "properties": {
+            "Visible": "No",
+            "Value at the start": "0"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Square1",
+          "text": "·",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 136,
+          "height": 136,
+          "properties": {
+            "Font size": "56",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Square2",
+          "text": "·",
+          "notes": "",
+          "x": 168,
+          "y": 24,
+          "width": 136,
+          "height": 136,
+          "properties": {
+            "Font size": "56",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Square3",
+          "text": "·",
+          "notes": "",
+          "x": 312,
+          "y": 24,
+          "width": 136,
+          "height": 136,
+          "properties": {
+            "Font size": "56",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Square4",
+          "text": "·",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 136,
+          "height": 136,
+          "properties": {
+            "Font size": "56",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Square5",
+          "text": "·",
+          "notes": "",
+          "x": 168,
+          "y": 168,
+          "width": 136,
+          "height": 136,
+          "properties": {
+            "Font size": "56",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Square6",
+          "text": "·",
+          "notes": "",
+          "x": 312,
+          "y": 168,
+          "width": 136,
+          "height": 136,
+          "properties": {
+            "Font size": "56",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Square7",
+          "text": "·",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 136,
+          "height": 136,
+          "properties": {
+            "Font size": "56",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Square8",
+          "text": "·",
+          "notes": "",
+          "x": 168,
+          "y": 312,
+          "width": 136,
+          "height": 136,
+          "properties": {
+            "Font size": "56",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Square9",
+          "text": "·",
+          "notes": "",
+          "x": 312,
+          "y": 312,
+          "width": 136,
+          "height": 136,
+          "properties": {
+            "Font size": "56",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32,
+          "properties": {
+            "Background color": "#7FC4AE"
+          }
+        }
+      ],
+      "properties": {
+        "Text color": "#F1F4F2",
+        "Background color": "#1E2422"
+      }
+    },
+    {
+      "name": "GuessScreen",
+      "kind": "Window",
+      "notes": "A number between 1 and 100, and as few tries as possible.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "GuessTitle",
+          "text": "I think of a number between 1 and 100",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "24",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Guess",
+          "text": "0",
+          "notes": "",
+          "x": 24,
+          "y": 96,
+          "width": 200,
+          "height": 48,
+          "properties": {
+            "Value at the start": "50",
+            "Font size": "22"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "TryButton",
+          "text": "Try",
+          "notes": "",
+          "x": 240,
+          "y": 96,
+          "width": 200,
+          "height": 48,
+          "properties": {
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewNumberButton",
+          "text": "New number",
+          "notes": "",
+          "x": 736,
+          "y": 96,
+          "width": 200,
+          "height": 48,
+          "properties": {
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Answer",
+          "text": "Click New number to start",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 912,
+          "height": 72,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TriesLabel",
+          "text": "Tries",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Tries",
+          "text": "=",
+          "notes": "",
+          "x": 240,
+          "y": 264,
+          "width": 120,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "BestLabel",
+          "text": "Best game",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Best",
+          "text": "=",
+          "notes": "",
+          "x": 240,
+          "y": 312,
+          "width": 120,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Secret",
+          "text": "=",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 120,
+          "height": 32,
+          "properties": {
+            "Visible": "No"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32,
+          "properties": {
+            "Background color": "#7FC4AE"
+          }
+        }
+      ],
+      "properties": {
+        "Text color": "#F1F4F2",
+        "Background color": "#1E2422"
+      }
+    },
+    {
+      "name": "DiceScreen",
+      "kind": "Window",
+      "notes": "Throws five dice and adds them.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "Die1",
+          "text": "1",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 168,
+          "height": 168,
+          "properties": {
+            "Font size": "72",
+            "Alignment": "Center"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Die2",
+          "text": "2",
+          "notes": "",
+          "x": 210,
+          "y": 24,
+          "width": 168,
+          "height": 168,
+          "properties": {
+            "Font size": "72",
+            "Alignment": "Center"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Die3",
+          "text": "3",
+          "notes": "",
+          "x": 396,
+          "y": 24,
+          "width": 168,
+          "height": 168,
+          "properties": {
+            "Font size": "72",
+            "Alignment": "Center"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Die4",
+          "text": "4",
+          "notes": "",
+          "x": 582,
+          "y": 24,
+          "width": 168,
+          "height": 168,
+          "properties": {
+            "Font size": "72",
+            "Alignment": "Center"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Die5",
+          "text": "5",
+          "notes": "",
+          "x": 768,
+          "y": 24,
+          "width": 168,
+          "height": 168,
+          "properties": {
+            "Font size": "72",
+            "Alignment": "Center"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ThrowDiceButton",
+          "text": "Throw the dice",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 354,
+          "height": 56,
+          "properties": {
+            "Font size": "20",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DiceTotalLabel",
+          "text": "Total",
+          "notes": "",
+          "x": 396,
+          "y": 216,
+          "width": 168,
+          "height": 56
+        },
+        {
+          "kind": "ResultBox",
+          "name": "DiceTotal",
+          "text": "=",
+          "notes": "",
+          "x": 582,
+          "y": 216,
+          "width": 168,
+          "height": 56,
+          "properties": {
+            "Font size": "24"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ThrowsLabel",
+          "text": "Throws",
+          "notes": "",
+          "x": 396,
+          "y": 288,
+          "width": 168,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Throws",
+          "text": "=",
+          "notes": "",
+          "x": 582,
+          "y": 288,
+          "width": 168,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "HighestLabel",
+          "text": "Highest total",
+          "notes": "",
+          "x": 396,
+          "y": 336,
+          "width": 168,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Highest",
+          "text": "=",
+          "notes": "",
+          "x": 582,
+          "y": 336,
+          "width": 168,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChancesButton",
+          "text": "Chances",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 200,
+          "height": 32,
+          "properties": {
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32,
+          "properties": {
+            "Background color": "#7FC4AE"
+          }
+        }
+      ],
+      "properties": {
+        "Text color": "#F1F4F2",
+        "Background color": "#1E2422"
+      }
+    },
+    {
+      "name": "ChanceScreen",
+      "kind": "Window",
+      "notes": "How often a number comes out.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "FacesLabel",
+          "text": "Faces of the die",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Faces",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "6"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "RollsLabel",
+          "text": "Number of throws",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Rolls",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "4"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "OnceLabel",
+          "text": "Chance in one throw, in %",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Once",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "AtLeastOnceLabel",
+          "text": "At least once, in %",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "AtLeastOnce",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ExpectedLabel",
+          "text": "Average total",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Expected",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "One die shows a given face with a chance of 1 / faces.\nAt least once in n throws: 1 - (1 - 1 / faces) ^ n.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32,
+          "properties": {
+            "Background color": "#7FC4AE"
+          }
+        }
+      ],
+      "properties": {
+        "Text color": "#F1F4F2",
+        "Background color": "#1E2422"
+      }
+    },
+    {
+      "name": "HandsScreen",
+      "kind": "Window",
+      "notes": "The player chooses, the computer draws its hand at random.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "RockButton",
+          "text": "Rock",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 96,
+          "properties": {
+            "Font size": "24",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "PaperButton",
+          "text": "Paper",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 96,
+          "properties": {
+            "Font size": "24",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ScissorsButton",
+          "text": "Scissors",
+          "notes": "",
+          "x": 648,
+          "y": 24,
+          "width": 288,
+          "height": 96,
+          "properties": {
+            "Font size": "24",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PlayerHandLabel",
+          "text": "You",
+          "notes": "",
+          "x": 24,
+          "y": 152,
+          "width": 288,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ComputerHandLabel",
+          "text": "Computer",
+          "notes": "",
+          "x": 648,
+          "y": 152,
+          "width": 288,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "PlayerHand",
+          "text": "=",
+          "notes": "",
+          "x": 24,
+          "y": 192,
+          "width": 288,
+          "height": 64,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "ResultBox",
+          "name": "ComputerHand",
+          "text": "=",
+          "notes": "",
+          "x": 648,
+          "y": 192,
+          "width": 288,
+          "height": 64,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "RoundResult",
+          "text": "Choose a hand",
+          "notes": "",
+          "x": 336,
+          "y": 192,
+          "width": 288,
+          "height": 64,
+          "properties": {
+            "Font size": "24",
+            "Alignment": "Center"
+          }
+        },
+        {
+          "kind": "ResultBox",
+          "name": "PlayerScore",
+          "text": "=",
+          "notes": "",
+          "x": 24,
+          "y": 280,
+          "width": 288,
+          "height": 64,
+          "properties": {
+            "Font size": "28",
+            "Value at the start": "0"
+          }
+        },
+        {
+          "kind": "ResultBox",
+          "name": "ComputerScore",
+          "text": "=",
+          "notes": "",
+          "x": 648,
+          "y": 280,
+          "width": 288,
+          "height": 64,
+          "properties": {
+            "Font size": "28",
+            "Value at the start": "0"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewMatchButton",
+          "text": "New match",
+          "notes": "",
+          "x": 336,
+          "y": 288,
+          "width": 288,
+          "height": 48,
+          "properties": {
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32,
+          "properties": {
+            "Background color": "#7FC4AE"
+          }
+        }
+      ],
+      "properties": {
+        "Text color": "#F1F4F2",
+        "Background color": "#1E2422"
+      }
+    },
+    {
+      "name": "ArithmeticScreen",
+      "kind": "Window",
+      "notes": "One question after another; a wrong answer ends the series.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "Question",
+          "text": "7 × 8 = ?",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 912,
+          "height": 96,
+          "properties": {
+            "Font size": "56",
+            "Alignment": "Center"
+          }
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "PlayerAnswer",
+          "text": "0",
+          "notes": "",
+          "x": 312,
+          "y": 144,
+          "width": 336,
+          "height": 56,
+          "properties": {
+            "Font size": "28",
+            "Alignment": "Center"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "CheckAnswerButton",
+          "text": "Check",
+          "notes": "",
+          "x": 312,
+          "y": 216,
+          "width": 336,
+          "height": 48,
+          "properties": {
+            "Started by Enter": "Yes",
+            "Background color": "#7FC4AE"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Verdict",
+          "text": "Write the result",
+          "notes": "",
+          "x": 24,
+          "y": 288,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "24",
+            "Alignment": "Center"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "GoodLabel",
+          "text": "Right answers",
+          "notes": "",
+          "x": 312,
+          "y": 360,
+          "width": 160,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Good",
+          "text": "=",
+          "notes": "",
+          "x": 488,
+          "y": 360,
+          "width": 160,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "SeriesLabel",
+          "text": "Series",
+          "notes": "",
+          "x": 312,
+          "y": 408,
+          "width": 160,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Series",
+          "text": "=",
+          "notes": "",
+          "x": 488,
+          "y": 408,
+          "width": 160,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "LongestLabel",
+          "text": "Longest series",
+          "notes": "",
+          "x": 312,
+          "y": 456,
+          "width": 160,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Longest",
+          "text": "=",
+          "notes": "",
+          "x": 488,
+          "y": 456,
+          "width": 160,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "FactorA",
+          "text": "=",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 80,
+          "height": 32,
+          "properties": {
+            "Visible": "No",
+            "Value at the start": "7"
+          }
+        },
+        {
+          "kind": "ResultBox",
+          "name": "FactorB",
+          "text": "=",
+          "notes": "",
+          "x": 120,
+          "y": 584,
+          "width": 80,
+          "height": 32,
+          "properties": {
+            "Visible": "No",
+            "Value at the start": "8"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32,
+          "properties": {
+            "Background color": "#7FC4AE"
+          }
+        }
+      ],
+      "properties": {
+        "Text color": "#F1F4F2",
+        "Background color": "#1E2422"
+      }
+    }
+  ],
+  "links": [
+    {
+      "from": "MainWindow",
+      "to": "BoardScreen",
+      "control": "OpenBoardScreenButton",
+      "label": ""
+    },
+    {
+      "from": "BoardScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "GuessScreen",
+      "control": "OpenGuessScreenButton",
+      "label": ""
+    },
+    {
+      "from": "GuessScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "DiceScreen",
+      "to": "ChanceScreen",
+      "control": "ChancesButton",
+      "label": "Chances"
+    },
+    {
+      "from": "ChanceScreen",
+      "to": "DiceScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "DiceScreen",
+      "control": "OpenDiceScreenButton",
+      "label": ""
+    },
+    {
+      "from": "DiceScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "HandsScreen",
+      "control": "OpenHandsScreenButton",
+      "label": ""
+    },
+    {
+      "from": "HandsScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "ArithmeticScreen",
+      "control": "OpenArithmeticScreenButton",
+      "label": ""
+    },
+    {
+      "from": "ArithmeticScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    }
+  ],
+  "functions": [
+    {
+      "name": "PlaySquare1",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BoardScreen.Square1",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Condition",
+          "target": "",
+          "detail": "A free square, in a game that goes on",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Condition": "Square1 = '·' and Moves < 9"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square1",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=if(Moves % 2 = 0, 'X', 'O')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=Moves + 1"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Turn",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(Square1 = 'X' and Square2 = 'X' and Square3 = 'X' or Square4 = 'X' and Square5 = 'X' and Square6 = 'X' or Square7 = 'X' and Square8 = 'X' and Square9 = 'X' or Square1 = 'X' and Square4 = 'X' and Square7 = 'X' or Square2 = 'X' and Square5 = 'X' and Square8 = 'X' or Square3 = 'X' and Square6 = 'X' and Square9 = 'X' or Square1 = 'X' and Square5 = 'X' and Square9 = 'X' or Square3 = 'X' and Square5 = 'X' and Square7 = 'X', 'X wins!', if(Square1 = 'O' and Square2 = 'O' and Square3 = 'O' or Square4 = 'O' and Square5 = 'O' and Square6 = 'O' or Square7 = 'O' and Square8 = 'O' and Square9 = 'O' or Square1 = 'O' and Square4 = 'O' and Square7 = 'O' or Square2 = 'O' and Square5 = 'O' and Square8 = 'O' or Square3 = 'O' and Square6 = 'O' and Square9 = 'O' or Square1 = 'O' and Square5 = 'O' and Square9 = 'O' or Square3 = 'O' and Square5 = 'O' and Square7 = 'O', 'O wins!', if(Moves >= 9, 'Nobody wins', if(Moves % 2 = 0, 'X plays', 'O plays'))))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.XWins",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=XWins + 1",
+            "Only when": "Turn = 'X wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.OWins",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=OWins + 1",
+            "Only when": "Turn = 'O wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "9",
+            "Only when": "Turn = 'X wins!' or Turn = 'O wins!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "",
+          "properties": {
+            "Followed when": "The condition is true"
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PlaySquare2",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BoardScreen.Square2",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Condition",
+          "target": "",
+          "detail": "A free square, in a game that goes on",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Condition": "Square2 = '·' and Moves < 9"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square2",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=if(Moves % 2 = 0, 'X', 'O')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=Moves + 1"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Turn",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(Square1 = 'X' and Square2 = 'X' and Square3 = 'X' or Square4 = 'X' and Square5 = 'X' and Square6 = 'X' or Square7 = 'X' and Square8 = 'X' and Square9 = 'X' or Square1 = 'X' and Square4 = 'X' and Square7 = 'X' or Square2 = 'X' and Square5 = 'X' and Square8 = 'X' or Square3 = 'X' and Square6 = 'X' and Square9 = 'X' or Square1 = 'X' and Square5 = 'X' and Square9 = 'X' or Square3 = 'X' and Square5 = 'X' and Square7 = 'X', 'X wins!', if(Square1 = 'O' and Square2 = 'O' and Square3 = 'O' or Square4 = 'O' and Square5 = 'O' and Square6 = 'O' or Square7 = 'O' and Square8 = 'O' and Square9 = 'O' or Square1 = 'O' and Square4 = 'O' and Square7 = 'O' or Square2 = 'O' and Square5 = 'O' and Square8 = 'O' or Square3 = 'O' and Square6 = 'O' and Square9 = 'O' or Square1 = 'O' and Square5 = 'O' and Square9 = 'O' or Square3 = 'O' and Square5 = 'O' and Square7 = 'O', 'O wins!', if(Moves >= 9, 'Nobody wins', if(Moves % 2 = 0, 'X plays', 'O plays'))))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.XWins",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=XWins + 1",
+            "Only when": "Turn = 'X wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.OWins",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=OWins + 1",
+            "Only when": "Turn = 'O wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "9",
+            "Only when": "Turn = 'X wins!' or Turn = 'O wins!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "",
+          "properties": {
+            "Followed when": "The condition is true"
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PlaySquare3",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BoardScreen.Square3",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Condition",
+          "target": "",
+          "detail": "A free square, in a game that goes on",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Condition": "Square3 = '·' and Moves < 9"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square3",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=if(Moves % 2 = 0, 'X', 'O')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=Moves + 1"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Turn",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(Square1 = 'X' and Square2 = 'X' and Square3 = 'X' or Square4 = 'X' and Square5 = 'X' and Square6 = 'X' or Square7 = 'X' and Square8 = 'X' and Square9 = 'X' or Square1 = 'X' and Square4 = 'X' and Square7 = 'X' or Square2 = 'X' and Square5 = 'X' and Square8 = 'X' or Square3 = 'X' and Square6 = 'X' and Square9 = 'X' or Square1 = 'X' and Square5 = 'X' and Square9 = 'X' or Square3 = 'X' and Square5 = 'X' and Square7 = 'X', 'X wins!', if(Square1 = 'O' and Square2 = 'O' and Square3 = 'O' or Square4 = 'O' and Square5 = 'O' and Square6 = 'O' or Square7 = 'O' and Square8 = 'O' and Square9 = 'O' or Square1 = 'O' and Square4 = 'O' and Square7 = 'O' or Square2 = 'O' and Square5 = 'O' and Square8 = 'O' or Square3 = 'O' and Square6 = 'O' and Square9 = 'O' or Square1 = 'O' and Square5 = 'O' and Square9 = 'O' or Square3 = 'O' and Square5 = 'O' and Square7 = 'O', 'O wins!', if(Moves >= 9, 'Nobody wins', if(Moves % 2 = 0, 'X plays', 'O plays'))))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.XWins",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=XWins + 1",
+            "Only when": "Turn = 'X wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.OWins",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=OWins + 1",
+            "Only when": "Turn = 'O wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "9",
+            "Only when": "Turn = 'X wins!' or Turn = 'O wins!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "",
+          "properties": {
+            "Followed when": "The condition is true"
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PlaySquare4",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BoardScreen.Square4",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Condition",
+          "target": "",
+          "detail": "A free square, in a game that goes on",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Condition": "Square4 = '·' and Moves < 9"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square4",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=if(Moves % 2 = 0, 'X', 'O')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=Moves + 1"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Turn",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(Square1 = 'X' and Square2 = 'X' and Square3 = 'X' or Square4 = 'X' and Square5 = 'X' and Square6 = 'X' or Square7 = 'X' and Square8 = 'X' and Square9 = 'X' or Square1 = 'X' and Square4 = 'X' and Square7 = 'X' or Square2 = 'X' and Square5 = 'X' and Square8 = 'X' or Square3 = 'X' and Square6 = 'X' and Square9 = 'X' or Square1 = 'X' and Square5 = 'X' and Square9 = 'X' or Square3 = 'X' and Square5 = 'X' and Square7 = 'X', 'X wins!', if(Square1 = 'O' and Square2 = 'O' and Square3 = 'O' or Square4 = 'O' and Square5 = 'O' and Square6 = 'O' or Square7 = 'O' and Square8 = 'O' and Square9 = 'O' or Square1 = 'O' and Square4 = 'O' and Square7 = 'O' or Square2 = 'O' and Square5 = 'O' and Square8 = 'O' or Square3 = 'O' and Square6 = 'O' and Square9 = 'O' or Square1 = 'O' and Square5 = 'O' and Square9 = 'O' or Square3 = 'O' and Square5 = 'O' and Square7 = 'O', 'O wins!', if(Moves >= 9, 'Nobody wins', if(Moves % 2 = 0, 'X plays', 'O plays'))))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.XWins",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=XWins + 1",
+            "Only when": "Turn = 'X wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.OWins",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=OWins + 1",
+            "Only when": "Turn = 'O wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "9",
+            "Only when": "Turn = 'X wins!' or Turn = 'O wins!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "",
+          "properties": {
+            "Followed when": "The condition is true"
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PlaySquare5",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BoardScreen.Square5",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Condition",
+          "target": "",
+          "detail": "A free square, in a game that goes on",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Condition": "Square5 = '·' and Moves < 9"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square5",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=if(Moves % 2 = 0, 'X', 'O')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=Moves + 1"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Turn",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(Square1 = 'X' and Square2 = 'X' and Square3 = 'X' or Square4 = 'X' and Square5 = 'X' and Square6 = 'X' or Square7 = 'X' and Square8 = 'X' and Square9 = 'X' or Square1 = 'X' and Square4 = 'X' and Square7 = 'X' or Square2 = 'X' and Square5 = 'X' and Square8 = 'X' or Square3 = 'X' and Square6 = 'X' and Square9 = 'X' or Square1 = 'X' and Square5 = 'X' and Square9 = 'X' or Square3 = 'X' and Square5 = 'X' and Square7 = 'X', 'X wins!', if(Square1 = 'O' and Square2 = 'O' and Square3 = 'O' or Square4 = 'O' and Square5 = 'O' and Square6 = 'O' or Square7 = 'O' and Square8 = 'O' and Square9 = 'O' or Square1 = 'O' and Square4 = 'O' and Square7 = 'O' or Square2 = 'O' and Square5 = 'O' and Square8 = 'O' or Square3 = 'O' and Square6 = 'O' and Square9 = 'O' or Square1 = 'O' and Square5 = 'O' and Square9 = 'O' or Square3 = 'O' and Square5 = 'O' and Square7 = 'O', 'O wins!', if(Moves >= 9, 'Nobody wins', if(Moves % 2 = 0, 'X plays', 'O plays'))))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.XWins",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=XWins + 1",
+            "Only when": "Turn = 'X wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.OWins",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=OWins + 1",
+            "Only when": "Turn = 'O wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "9",
+            "Only when": "Turn = 'X wins!' or Turn = 'O wins!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "",
+          "properties": {
+            "Followed when": "The condition is true"
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PlaySquare6",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BoardScreen.Square6",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Condition",
+          "target": "",
+          "detail": "A free square, in a game that goes on",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Condition": "Square6 = '·' and Moves < 9"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square6",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=if(Moves % 2 = 0, 'X', 'O')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=Moves + 1"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Turn",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(Square1 = 'X' and Square2 = 'X' and Square3 = 'X' or Square4 = 'X' and Square5 = 'X' and Square6 = 'X' or Square7 = 'X' and Square8 = 'X' and Square9 = 'X' or Square1 = 'X' and Square4 = 'X' and Square7 = 'X' or Square2 = 'X' and Square5 = 'X' and Square8 = 'X' or Square3 = 'X' and Square6 = 'X' and Square9 = 'X' or Square1 = 'X' and Square5 = 'X' and Square9 = 'X' or Square3 = 'X' and Square5 = 'X' and Square7 = 'X', 'X wins!', if(Square1 = 'O' and Square2 = 'O' and Square3 = 'O' or Square4 = 'O' and Square5 = 'O' and Square6 = 'O' or Square7 = 'O' and Square8 = 'O' and Square9 = 'O' or Square1 = 'O' and Square4 = 'O' and Square7 = 'O' or Square2 = 'O' and Square5 = 'O' and Square8 = 'O' or Square3 = 'O' and Square6 = 'O' and Square9 = 'O' or Square1 = 'O' and Square5 = 'O' and Square9 = 'O' or Square3 = 'O' and Square5 = 'O' and Square7 = 'O', 'O wins!', if(Moves >= 9, 'Nobody wins', if(Moves % 2 = 0, 'X plays', 'O plays'))))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.XWins",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=XWins + 1",
+            "Only when": "Turn = 'X wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.OWins",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=OWins + 1",
+            "Only when": "Turn = 'O wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "9",
+            "Only when": "Turn = 'X wins!' or Turn = 'O wins!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "",
+          "properties": {
+            "Followed when": "The condition is true"
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PlaySquare7",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BoardScreen.Square7",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Condition",
+          "target": "",
+          "detail": "A free square, in a game that goes on",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Condition": "Square7 = '·' and Moves < 9"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square7",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=if(Moves % 2 = 0, 'X', 'O')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=Moves + 1"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Turn",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(Square1 = 'X' and Square2 = 'X' and Square3 = 'X' or Square4 = 'X' and Square5 = 'X' and Square6 = 'X' or Square7 = 'X' and Square8 = 'X' and Square9 = 'X' or Square1 = 'X' and Square4 = 'X' and Square7 = 'X' or Square2 = 'X' and Square5 = 'X' and Square8 = 'X' or Square3 = 'X' and Square6 = 'X' and Square9 = 'X' or Square1 = 'X' and Square5 = 'X' and Square9 = 'X' or Square3 = 'X' and Square5 = 'X' and Square7 = 'X', 'X wins!', if(Square1 = 'O' and Square2 = 'O' and Square3 = 'O' or Square4 = 'O' and Square5 = 'O' and Square6 = 'O' or Square7 = 'O' and Square8 = 'O' and Square9 = 'O' or Square1 = 'O' and Square4 = 'O' and Square7 = 'O' or Square2 = 'O' and Square5 = 'O' and Square8 = 'O' or Square3 = 'O' and Square6 = 'O' and Square9 = 'O' or Square1 = 'O' and Square5 = 'O' and Square9 = 'O' or Square3 = 'O' and Square5 = 'O' and Square7 = 'O', 'O wins!', if(Moves >= 9, 'Nobody wins', if(Moves % 2 = 0, 'X plays', 'O plays'))))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.XWins",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=XWins + 1",
+            "Only when": "Turn = 'X wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.OWins",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=OWins + 1",
+            "Only when": "Turn = 'O wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "9",
+            "Only when": "Turn = 'X wins!' or Turn = 'O wins!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "",
+          "properties": {
+            "Followed when": "The condition is true"
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PlaySquare8",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BoardScreen.Square8",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Condition",
+          "target": "",
+          "detail": "A free square, in a game that goes on",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Condition": "Square8 = '·' and Moves < 9"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square8",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=if(Moves % 2 = 0, 'X', 'O')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=Moves + 1"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Turn",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(Square1 = 'X' and Square2 = 'X' and Square3 = 'X' or Square4 = 'X' and Square5 = 'X' and Square6 = 'X' or Square7 = 'X' and Square8 = 'X' and Square9 = 'X' or Square1 = 'X' and Square4 = 'X' and Square7 = 'X' or Square2 = 'X' and Square5 = 'X' and Square8 = 'X' or Square3 = 'X' and Square6 = 'X' and Square9 = 'X' or Square1 = 'X' and Square5 = 'X' and Square9 = 'X' or Square3 = 'X' and Square5 = 'X' and Square7 = 'X', 'X wins!', if(Square1 = 'O' and Square2 = 'O' and Square3 = 'O' or Square4 = 'O' and Square5 = 'O' and Square6 = 'O' or Square7 = 'O' and Square8 = 'O' and Square9 = 'O' or Square1 = 'O' and Square4 = 'O' and Square7 = 'O' or Square2 = 'O' and Square5 = 'O' and Square8 = 'O' or Square3 = 'O' and Square6 = 'O' and Square9 = 'O' or Square1 = 'O' and Square5 = 'O' and Square9 = 'O' or Square3 = 'O' and Square5 = 'O' and Square7 = 'O', 'O wins!', if(Moves >= 9, 'Nobody wins', if(Moves % 2 = 0, 'X plays', 'O plays'))))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.XWins",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=XWins + 1",
+            "Only when": "Turn = 'X wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.OWins",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=OWins + 1",
+            "Only when": "Turn = 'O wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "9",
+            "Only when": "Turn = 'X wins!' or Turn = 'O wins!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "",
+          "properties": {
+            "Followed when": "The condition is true"
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PlaySquare9",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BoardScreen.Square9",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Condition",
+          "target": "",
+          "detail": "A free square, in a game that goes on",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Condition": "Square9 = '·' and Moves < 9"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square9",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=if(Moves % 2 = 0, 'X', 'O')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=Moves + 1"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Turn",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(Square1 = 'X' and Square2 = 'X' and Square3 = 'X' or Square4 = 'X' and Square5 = 'X' and Square6 = 'X' or Square7 = 'X' and Square8 = 'X' and Square9 = 'X' or Square1 = 'X' and Square4 = 'X' and Square7 = 'X' or Square2 = 'X' and Square5 = 'X' and Square8 = 'X' or Square3 = 'X' and Square6 = 'X' and Square9 = 'X' or Square1 = 'X' and Square5 = 'X' and Square9 = 'X' or Square3 = 'X' and Square5 = 'X' and Square7 = 'X', 'X wins!', if(Square1 = 'O' and Square2 = 'O' and Square3 = 'O' or Square4 = 'O' and Square5 = 'O' and Square6 = 'O' or Square7 = 'O' and Square8 = 'O' and Square9 = 'O' or Square1 = 'O' and Square4 = 'O' and Square7 = 'O' or Square2 = 'O' and Square5 = 'O' and Square8 = 'O' or Square3 = 'O' and Square6 = 'O' and Square9 = 'O' or Square1 = 'O' and Square5 = 'O' and Square9 = 'O' or Square3 = 'O' and Square5 = 'O' and Square7 = 'O', 'O wins!', if(Moves >= 9, 'Nobody wins', if(Moves % 2 = 0, 'X plays', 'O plays'))))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.XWins",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=XWins + 1",
+            "Only when": "Turn = 'X wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.OWins",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=OWins + 1",
+            "Only when": "Turn = 'O wins!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "9",
+            "Only when": "Turn = 'X wins!' or Turn = 'O wins!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "",
+          "properties": {
+            "Followed when": "The condition is true"
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "NewBoard",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BoardScreen.NewBoardButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square1",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "·"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square2",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "·"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square3",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "·"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square4",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "·"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square5",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "·"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square6",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "·"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square7",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "·"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square8",
+          "detail": "",
+          "x": 40,
+          "y": 280,
+          "properties": {
+            "Value": "·"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Square9",
+          "detail": "",
+          "x": 260,
+          "y": 280,
+          "properties": {
+            "Value": "·"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Moves",
+          "detail": "",
+          "x": 480,
+          "y": 280,
+          "properties": {
+            "Value": "0"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BoardScreen.Turn",
+          "detail": "",
+          "x": 700,
+          "y": 280,
+          "properties": {
+            "Value": "X plays"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "label": ""
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "label": ""
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "NewNumber",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:GuessScreen.NewNumberButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "random(1, 100)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:GuessScreen.Secret",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:GuessScreen.Tries",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "0"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:GuessScreen.Answer",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "Your turn!"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "TryNumber",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:GuessScreen.TryButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:GuessScreen.Secret",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "=random(1, 100)",
+            "Only when": "Secret = ''"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:GuessScreen.Tries",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=Tries + 1"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:GuessScreen.Answer",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=if(Guess = Secret, join('Found in ', Tries, ' tries!'), if(Guess < Secret, 'Higher...', 'Lower...'))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:GuessScreen.Best",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(Best = '' or Tries < Best, Tries, Best)",
+            "Only when": "Guess = Secret"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:GuessScreen.Secret",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=''",
+            "Only when": "Guess = Secret"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ThrowDice",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:DiceScreen.ThrowDiceButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DiceScreen.Die1",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "=random(1, 6)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DiceScreen.Die2",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=random(1, 6)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DiceScreen.Die3",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=random(1, 6)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DiceScreen.Die4",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=random(1, 6)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DiceScreen.Die5",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=random(1, 6)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DiceScreen.DiceTotal",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=Die1 + Die2 + Die3 + Die4 + Die5"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DiceScreen.Throws",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "=Throws + 1"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DiceScreen.Highest",
+          "detail": "",
+          "x": 40,
+          "y": 280,
+          "properties": {
+            "Value": "=max(Highest, DiceTotal)"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeChance",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ChanceScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(100 / Faces, 3)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ChanceScreen.Once",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(100 * (1 - (1 - 1 / Faces) ^ Rolls), 3)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ChanceScreen.AtLeastOnce",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Rolls * (Faces + 1) / 2, 2)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ChanceScreen.Expected",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PlayRock",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:HandsScreen.RockButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.PlayerHand",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "Rock"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.ComputerHand",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=random(1, 3)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.ComputerHand",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=if(ComputerHand = 1, 'Rock', if(ComputerHand = 2, 'Paper', 'Scissors'))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.RoundResult",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(PlayerHand = ComputerHand, 'Draw', if(PlayerHand = 'Rock' and ComputerHand = 'Scissors' or PlayerHand = 'Paper' and ComputerHand = 'Rock' or PlayerHand = 'Scissors' and ComputerHand = 'Paper', 'You win!', 'You lose!'))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.PlayerScore",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=PlayerScore + 1",
+            "Only when": "RoundResult = 'You win!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.ComputerScore",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=ComputerScore + 1",
+            "Only when": "RoundResult = 'You lose!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PlayPaper",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:HandsScreen.PaperButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.PlayerHand",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "Paper"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.ComputerHand",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=random(1, 3)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.ComputerHand",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=if(ComputerHand = 1, 'Rock', if(ComputerHand = 2, 'Paper', 'Scissors'))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.RoundResult",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(PlayerHand = ComputerHand, 'Draw', if(PlayerHand = 'Rock' and ComputerHand = 'Scissors' or PlayerHand = 'Paper' and ComputerHand = 'Rock' or PlayerHand = 'Scissors' and ComputerHand = 'Paper', 'You win!', 'You lose!'))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.PlayerScore",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=PlayerScore + 1",
+            "Only when": "RoundResult = 'You win!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.ComputerScore",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=ComputerScore + 1",
+            "Only when": "RoundResult = 'You lose!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PlayScissors",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:HandsScreen.ScissorsButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.PlayerHand",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "Scissors"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.ComputerHand",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=random(1, 3)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.ComputerHand",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=if(ComputerHand = 1, 'Rock', if(ComputerHand = 2, 'Paper', 'Scissors'))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.RoundResult",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(PlayerHand = ComputerHand, 'Draw', if(PlayerHand = 'Rock' and ComputerHand = 'Scissors' or PlayerHand = 'Paper' and ComputerHand = 'Rock' or PlayerHand = 'Scissors' and ComputerHand = 'Paper', 'You win!', 'You lose!'))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.PlayerScore",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=PlayerScore + 1",
+            "Only when": "RoundResult = 'You win!'"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.ComputerScore",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=ComputerScore + 1",
+            "Only when": "RoundResult = 'You lose!'"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "NewMatch",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:HandsScreen.NewMatchButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.PlayerScore",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "0"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.ComputerScore",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "0"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HandsScreen.RoundResult",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "Choose a hand"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "CheckAnswer",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ArithmeticScreen.CheckAnswerButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:ArithmeticScreen.PlayerAnswer",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ArithmeticScreen.Verdict",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "=if(PlayerAnswer = FactorA * FactorB, 'Right!', join('No: ', FactorA, ' × ', FactorB, ' = ', FactorA * FactorB))"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ArithmeticScreen.Good",
+          "detail": "",
+          "x": 700,
+          "y": 40,
+          "properties": {
+            "Value": "=if(PlayerAnswer = FactorA * FactorB, Good + 1, Good + 0)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ArithmeticScreen.Series",
+          "detail": "",
+          "x": 40,
+          "y": 160,
+          "properties": {
+            "Value": "=if(PlayerAnswer = FactorA * FactorB, Series + 1, 0)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ArithmeticScreen.Longest",
+          "detail": "",
+          "x": 260,
+          "y": 160,
+          "properties": {
+            "Value": "=max(Longest, Series)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ArithmeticScreen.FactorA",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "=random(2, 12)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ArithmeticScreen.FactorB",
+          "detail": "",
+          "x": 700,
+          "y": 160,
+          "properties": {
+            "Value": "=random(2, 12)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ArithmeticScreen.Question",
+          "detail": "",
+          "x": 40,
+          "y": 280,
+          "properties": {
+            "Value": "{FactorA} × {FactorB} = ?"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ArithmeticScreen.PlayerAnswer",
+          "detail": "",
+          "x": 260,
+          "y": 280,
+          "properties": {
+            "Value": "=''"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "data": [],
+  "models": [],
+  "agents": []
+}

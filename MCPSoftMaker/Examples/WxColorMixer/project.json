@@ -13,8 +13,8 @@
       "name": "Mixer",
       "kind": "Window",
       "notes": "Three numbers and a preview.",
-      "width": 500,
-      "height": 300,
+      "width": 520,
+      "height": 340,
       "mapX": 40,
       "mapY": 40,
       "controls": [
@@ -23,26 +23,26 @@
           "name": "Red",
           "text": "0",
           "x": 24,
-          "y": 24,
-          "width": 120,
+          "y": 48,
+          "width": 144,
           "height": 32
         },
         {
           "kind": "TextBox",
           "name": "Green",
           "text": "0",
-          "x": 160,
-          "y": 24,
-          "width": 120,
+          "x": 184,
+          "y": 48,
+          "width": 144,
           "height": 32
         },
         {
           "kind": "TextBox",
           "name": "Blue",
           "text": "0",
-          "x": 296,
-          "y": 24,
-          "width": 120,
+          "x": 344,
+          "y": 48,
+          "width": 152,
           "height": 32
         },
         {
@@ -50,18 +50,51 @@
           "name": "Preview",
           "text": "The mixed colour",
           "x": 24,
-          "y": 80,
-          "width": 452,
-          "height": 160
+          "y": 96,
+          "width": 472,
+          "height": 176,
+          "properties": {
+            "Background color": "#3A7D9C",
+            "Text color": "#FFFFFF",
+            "Font size": "20",
+            "Alignment": "Center"
+          }
         },
         {
           "kind": "Button",
           "name": "Apply",
           "text": "Apply",
           "x": 24,
-          "y": 248,
-          "width": 120,
+          "y": 288,
+          "width": 144,
           "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "RedLabel",
+          "text": "Red, 0 to 255",
+          "x": 24,
+          "y": 16,
+          "width": 144,
+          "height": 24
+        },
+        {
+          "kind": "Label",
+          "name": "GreenLabel",
+          "text": "Green, 0 to 255",
+          "x": 184,
+          "y": 16,
+          "width": 144,
+          "height": 24
+        },
+        {
+          "kind": "Label",
+          "name": "BlueLabel",
+          "text": "Blue, 0 to 255",
+          "x": 344,
+          "y": 16,
+          "width": 152,
+          "height": 24
         }
       ]
     }

@@ -13,16 +13,87 @@
       "name": "MainWindow",
       "kind": "Window",
       "notes": "The result changes while the user types.",
-      "width": 480,
+      "width": 460,
       "height": 320,
       "mapX": 40,
       "mapY": 40,
       "controls": [
-        {"kind": "ComboBox", "name": "QuantityBox", "text": "Length | Mass | Temperature | Speed", "x": 24, "y": 24, "width": 176, "height": 32},
-        {"kind": "TextBox", "name": "ValueBox", "text": "1", "x": 24, "y": 72, "width": 176, "height": 32},
-        {"kind": "ComboBox", "name": "FromBox", "text": "Unit", "x": 216, "y": 72, "width": 176, "height": 32},
-        {"kind": "ComboBox", "name": "ToBox", "text": "Unit", "x": 24, "y": 120, "width": 176, "height": 32},
-        {"kind": "Label", "name": "ResultText", "text": "Result", "x": 24, "y": 168, "width": 432, "height": 40}
+        {
+          "kind": "ComboBox",
+          "name": "QuantityBox",
+          "text": "Length | Mass | Temperature | Speed",
+          "x": 136,
+          "y": 24,
+          "width": 300,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "ValueBox",
+          "text": "1",
+          "x": 136,
+          "y": 72,
+          "width": 112,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "FromBox",
+          "text": "metre",
+          "x": 256,
+          "y": 72,
+          "width": 180,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "ToBox",
+          "text": "kilometre",
+          "x": 136,
+          "y": 120,
+          "width": 300,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ResultText",
+          "text": "0.001 kilometre",
+          "x": 24,
+          "y": 184,
+          "width": 412,
+          "height": 96,
+          "properties": {
+            "Font size": "28",
+            "Alignment": "Center"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "QuantityLabel",
+          "text": "Quantity",
+          "x": 24,
+          "y": 28,
+          "width": 104,
+          "height": 24
+        },
+        {
+          "kind": "Label",
+          "name": "FromLabel",
+          "text": "From",
+          "x": 24,
+          "y": 76,
+          "width": 104,
+          "height": 24
+        },
+        {
+          "kind": "Label",
+          "name": "ToLabel",
+          "text": "To",
+          "x": 24,
+          "y": 124,
+          "width": 104,
+          "height": 24
+        }
       ]
     }
   ],
@@ -31,13 +102,59 @@
       "name": "ConvertValue",
       "notes": "",
       "steps": [
-        {"kind": "Event", "target": "control:MainWindow.ValueBox", "detail": "TextChanged", "x": 40, "y": 40},
-        {"kind": "Read value", "target": "control:MainWindow.FromBox", "detail": "First unit", "x": 260, "y": 40},
-        {"kind": "Read value", "target": "control:MainWindow.ToBox", "detail": "Second unit", "x": 480, "y": 40},
-        {"kind": "Convert units", "detail": "Units.Convert", "x": 700, "y": 40},
-        {"kind": "Set value", "target": "control:MainWindow.ResultText", "detail": "Value and unit", "x": 920, "y": 40}
+        {
+          "kind": "Event",
+          "target": "control:MainWindow.ValueBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:MainWindow.FromBox",
+          "detail": "First unit",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:MainWindow.ToBox",
+          "detail": "Second unit",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Convert units",
+          "detail": "Units.Convert",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:MainWindow.ResultText",
+          "detail": "Value and unit",
+          "x": 920,
+          "y": 40
+        }
       ],
-      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}, {"from": 3, "to": 4}]
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "to": 4
+        }
+      ]
     }
   ]
 }

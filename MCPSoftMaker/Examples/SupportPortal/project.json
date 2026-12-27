@@ -1,0 +1,3084 @@
+{
+  "format": 1,
+  "name": "SupportPortal",
+  "codeName": "",
+  "description": "Requests of the customers, answers, satisfaction and announcements, in the browser.",
+  "category": "Business",
+  "guide": "Run it, then open the address that RUN shows. The forms refuse a wrong e-mail address by themselves.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "python",
+  "framework": "fastapi-jinja2",
+  "tools": "",
+  "license": "MIT",
+  "author": "",
+  "complete": false,
+  "written": true,
+  "tests": true,
+  "continuousIntegration": true,
+  "docker": false,
+  "apiServer": false,
+  "security": "",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The first screen: one button for each tool.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ProgramTitle",
+          "text": "Support Portal",
+          "notes": "",
+          "x": 24,
+          "y": 16,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "28",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenSupportMenuButton",
+          "text": "Customer support",
+          "notes": "",
+          "x": 24,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenAnnouncementsMenuButton",
+          "text": "Announcements",
+          "notes": "",
+          "x": 336,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SupportMenu",
+      "kind": "Page",
+      "notes": "First screen: opens each part of the program.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "ContactsButton",
+          "text": "Contacts",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "RequestsButton",
+          "text": "Requests",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "AnswersButton",
+          "text": "Answers",
+          "notes": "",
+          "x": 648,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "OpinionsButton",
+          "text": "Opinions",
+          "notes": "",
+          "x": 24,
+          "y": 136,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "ScoreByRequestButton",
+          "text": "Satisfaction",
+          "notes": "",
+          "x": 336,
+          "y": 136,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ContactsScreen",
+      "kind": "Page",
+      "notes": "The list of Contacts: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewContactButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeContactButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteContactButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "ContactsGrid",
+          "text": "Contacts",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Contacts",
+            "Columns, one per line": "Id\nName\nEmail\nPhone",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ContactForm",
+      "kind": "Page",
+      "notes": "One row of Contacts: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Contacts.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "EmailLabel",
+          "text": "Email",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "EmailBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Contacts.Email",
+            "Format to check": "E-mail"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PhoneLabel",
+          "text": "Phone",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "PhoneBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Contacts.Phone"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "RequestsScreen",
+      "kind": "Page",
+      "notes": "The list of Requests: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewRequestButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeRequestButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteRequestButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "RequestsGrid",
+          "text": "Requests",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Requests",
+            "Columns, one per line": "Id\nSubject\nContactId\nOpeningDate\nAgent\nClosed",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "RequestForm",
+      "kind": "Page",
+      "notes": "One row of Requests: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "SubjectLabel",
+          "text": "Subject",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "SubjectBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Requests.Subject",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ContactIdLabel",
+          "text": "Contact",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "ContactIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Requests.ContactId",
+            "Table": "Contacts"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "OpeningDateLabel",
+          "text": "Opening date",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "OpeningDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Requests.OpeningDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AgentLabel",
+          "text": "Agent",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "AgentBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Requests.Agent"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ClosedLabel",
+          "text": "Closed",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "CheckBox",
+          "name": "ClosedCheck",
+          "text": "Yes",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Requests.Closed"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "AnswersScreen",
+      "kind": "Page",
+      "notes": "The list of Answers: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewAnswerButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeAnswerButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteAnswerButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "AnswersGrid",
+          "text": "Answers",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Answers",
+            "Columns, one per line": "Id\nRequestId\nDate\nAuthor\nContent",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "AnswerForm",
+      "kind": "Page",
+      "notes": "One row of Answers: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "RequestIdLabel",
+          "text": "Request",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "RequestIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Answers.RequestId",
+            "Table": "Requests"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Answers.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AuthorLabel",
+          "text": "Author",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "AuthorBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Answers.Author",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ContentLabel",
+          "text": "Content",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "ContentBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Answers.Content"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "OpinionsScreen",
+      "kind": "Page",
+      "notes": "The list of Opinions: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewOpinionButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeOpinionButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteOpinionButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "OpinionsGrid",
+          "text": "Opinions",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Opinions",
+            "Columns, one per line": "Id\nRequestId\nScore\nComment",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "OpinionForm",
+      "kind": "Page",
+      "notes": "One row of Opinions: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "RequestIdLabel",
+          "text": "Request",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "RequestIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Opinions.RequestId",
+            "Table": "Requests"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ScoreLabel",
+          "text": "Score",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "ScoreBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Opinions.Score",
+            "Format to check": "Whole number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CommentLabel",
+          "text": "Comment",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "CommentBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Opinions.Comment",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ScoreByRequestScreen",
+      "kind": "Page",
+      "notes": "Satisfaction, drawn from the table Opinions.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Chart",
+          "name": "ScoreByRequestChart",
+          "text": "Satisfaction",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Opinions",
+            "Horizontal axis": "RequestId",
+            "Vertical axis": "Score"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AnnouncementsMenu",
+      "kind": "Page",
+      "notes": "First screen: opens each part of the program.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "TopicsButton",
+          "text": "Topics",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "AnnouncementsButton",
+          "text": "Announcements",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "ReadingsButton",
+          "text": "Readings",
+          "notes": "",
+          "x": 648,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "NewsByTopicButton",
+          "text": "News by topic",
+          "notes": "",
+          "x": 24,
+          "y": 136,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "TopicsScreen",
+      "kind": "Page",
+      "notes": "The list of Topics: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewTopicButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeTopicButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteTopicButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "TopicsGrid",
+          "text": "Topics",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Topics",
+            "Columns, one per line": "Id\nName\nDescription",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "TopicForm",
+      "kind": "Page",
+      "notes": "One row of Topics: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Topics.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DescriptionLabel",
+          "text": "Description",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "DescriptionBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Topics.Description"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "AnnouncementsScreen",
+      "kind": "Page",
+      "notes": "The list of Announcements: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewAnnouncementButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeAnnouncementButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteAnnouncementButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "AnnouncementsGrid",
+          "text": "Announcements",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Announcements",
+            "Columns, one per line": "Id\nTitle\nTopicId\nDate\nAuthor\nContent\nImportant",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "AnnouncementForm",
+      "kind": "Page",
+      "notes": "One row of Announcements: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 640,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "TitleLabel",
+          "text": "Title",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "TitleBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Announcements.Title",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TopicIdLabel",
+          "text": "Topic",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "TopicIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Announcements.TopicId",
+            "Table": "Topics"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Announcements.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AuthorLabel",
+          "text": "Author",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "AuthorBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Announcements.Author"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ContentLabel",
+          "text": "Content",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "ContentBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Announcements.Content"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ImportantLabel",
+          "text": "Important",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "CheckBox",
+          "name": "ImportantCheck",
+          "text": "Yes",
+          "notes": "",
+          "x": 240,
+          "y": 264,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Announcements.Important"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ReadingsScreen",
+      "kind": "Page",
+      "notes": "The list of Readings: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 640,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewReadingButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeReadingButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteReadingButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "ReadingsGrid",
+          "text": "Readings",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Readings",
+            "Columns, one per line": "Id\nAnnouncementId\nReader\nDate",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ReadingForm",
+      "kind": "Page",
+      "notes": "One row of Readings: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 640,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "AnnouncementIdLabel",
+          "text": "Announcement",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "AnnouncementIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Readings.AnnouncementId",
+            "Table": "Announcements"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ReaderLabel",
+          "text": "Reader",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "ReaderBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Readings.Reader",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Readings.Date"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "NewsByTopicScreen",
+      "kind": "Page",
+      "notes": "News by topic, drawn from the table Announcements.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 760,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Chart",
+          "name": "NewsByTopicChart",
+          "text": "News by topic",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Announcements",
+            "Horizontal axis": "TopicId"
+          }
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "SupportMenu",
+      "to": "ContactsScreen",
+      "control": "ContactsButton",
+      "label": ""
+    },
+    {
+      "from": "ContactsScreen",
+      "to": "SupportMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "ContactsScreen",
+      "to": "ContactForm",
+      "control": "NewContactButton",
+      "label": ""
+    },
+    {
+      "from": "ContactForm",
+      "to": "ContactsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "SupportMenu",
+      "to": "RequestsScreen",
+      "control": "RequestsButton",
+      "label": ""
+    },
+    {
+      "from": "RequestsScreen",
+      "to": "SupportMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "RequestsScreen",
+      "to": "RequestForm",
+      "control": "NewRequestButton",
+      "label": ""
+    },
+    {
+      "from": "RequestForm",
+      "to": "RequestsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "SupportMenu",
+      "to": "AnswersScreen",
+      "control": "AnswersButton",
+      "label": ""
+    },
+    {
+      "from": "AnswersScreen",
+      "to": "SupportMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "AnswersScreen",
+      "to": "AnswerForm",
+      "control": "NewAnswerButton",
+      "label": ""
+    },
+    {
+      "from": "AnswerForm",
+      "to": "AnswersScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "SupportMenu",
+      "to": "OpinionsScreen",
+      "control": "OpinionsButton",
+      "label": ""
+    },
+    {
+      "from": "OpinionsScreen",
+      "to": "SupportMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "OpinionsScreen",
+      "to": "OpinionForm",
+      "control": "NewOpinionButton",
+      "label": ""
+    },
+    {
+      "from": "OpinionForm",
+      "to": "OpinionsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "SupportMenu",
+      "to": "ScoreByRequestScreen",
+      "control": "ScoreByRequestButton",
+      "label": ""
+    },
+    {
+      "from": "ScoreByRequestScreen",
+      "to": "SupportMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "Home",
+      "to": "SupportMenu",
+      "control": "OpenSupportMenuButton",
+      "label": ""
+    },
+    {
+      "from": "SupportMenu",
+      "to": "Home",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "AnnouncementsMenu",
+      "to": "TopicsScreen",
+      "control": "TopicsButton",
+      "label": ""
+    },
+    {
+      "from": "TopicsScreen",
+      "to": "AnnouncementsMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "TopicsScreen",
+      "to": "TopicForm",
+      "control": "NewTopicButton",
+      "label": ""
+    },
+    {
+      "from": "TopicForm",
+      "to": "TopicsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "AnnouncementsMenu",
+      "to": "AnnouncementsScreen",
+      "control": "AnnouncementsButton",
+      "label": ""
+    },
+    {
+      "from": "AnnouncementsScreen",
+      "to": "AnnouncementsMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "AnnouncementsScreen",
+      "to": "AnnouncementForm",
+      "control": "NewAnnouncementButton",
+      "label": ""
+    },
+    {
+      "from": "AnnouncementForm",
+      "to": "AnnouncementsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "AnnouncementsMenu",
+      "to": "ReadingsScreen",
+      "control": "ReadingsButton",
+      "label": ""
+    },
+    {
+      "from": "ReadingsScreen",
+      "to": "AnnouncementsMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "ReadingsScreen",
+      "to": "ReadingForm",
+      "control": "NewReadingButton",
+      "label": ""
+    },
+    {
+      "from": "ReadingForm",
+      "to": "ReadingsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "AnnouncementsMenu",
+      "to": "NewsByTopicScreen",
+      "control": "NewsByTopicButton",
+      "label": ""
+    },
+    {
+      "from": "NewsByTopicScreen",
+      "to": "AnnouncementsMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "Home",
+      "to": "AnnouncementsMenu",
+      "control": "OpenAnnouncementsMenuButton",
+      "label": ""
+    },
+    {
+      "from": "AnnouncementsMenu",
+      "to": "Home",
+      "control": "MenuButton",
+      "label": ""
+    }
+  ],
+  "functions": [
+    {
+      "name": "SearchContacts",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ContactsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:ContactsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Contacts"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ContactsScreen.ContactsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeContact",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ContactsScreen.ChangeContactButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Contacts"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ContactForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveContact",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ContactForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Contacts",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ContactsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteContact",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ContactsScreen.DeleteContactButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Contacts",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchRequests",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RequestsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:RequestsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Requests"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:RequestsScreen.RequestsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeRequest",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RequestsScreen.ChangeRequestButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Requests"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:RequestForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveRequest",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RequestForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Requests",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:RequestsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteRequest",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RequestsScreen.DeleteRequestButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Requests",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchAnswers",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnswersScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:AnswersScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Answers"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:AnswersScreen.AnswersGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeAnswer",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnswersScreen.ChangeAnswerButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Answers"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:AnswerForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveAnswer",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnswerForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Answers",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:AnswersScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteAnswer",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnswersScreen.DeleteAnswerButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Answers",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchOpinions",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:OpinionsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:OpinionsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Opinions"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:OpinionsScreen.OpinionsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeOpinion",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:OpinionsScreen.ChangeOpinionButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Opinions"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:OpinionForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveOpinion",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:OpinionForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Opinions",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:OpinionsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteOpinion",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:OpinionsScreen.DeleteOpinionButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Opinions",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchTopics",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TopicsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:TopicsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Topics"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TopicsScreen.TopicsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeTopic",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TopicsScreen.ChangeTopicButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Topics"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:TopicForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveTopic",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TopicForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Topics",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:TopicsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteTopic",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TopicsScreen.DeleteTopicButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Topics",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchAnnouncements",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnnouncementsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:AnnouncementsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Announcements"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:AnnouncementsScreen.AnnouncementsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeAnnouncement",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnnouncementsScreen.ChangeAnnouncementButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Announcements"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:AnnouncementForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveAnnouncement",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnnouncementForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Announcements",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:AnnouncementsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteAnnouncement",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnnouncementsScreen.DeleteAnnouncementButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Announcements",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchReadings",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ReadingsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:ReadingsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Readings"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ReadingsScreen.ReadingsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeReading",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ReadingsScreen.ChangeReadingButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Readings"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ReadingForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveReading",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ReadingForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Readings",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ReadingsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteReading",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ReadingsScreen.DeleteReadingButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Readings",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "MainData",
+      "kind": "SQLite",
+      "location": "data/MainData.db",
+      "tables": "Contacts: Id integer key, Name text required, Email text, Phone text\nRequests: Id integer key, Subject text required, ContactId integer references Contacts.Id, OpeningDate date, Agent text, Closed boolean\nAnswers: Id integer key, RequestId integer references Requests.Id, Date date, Author text required, Content text\nOpinions: Id integer key, RequestId integer references Requests.Id, Score integer, Comment text required\nTopics: Id integer key, Name text required, Description text\nAnnouncements: Id integer key, Title text required, TopicId integer references Topics.Id, Date date, Author text, Content text, Important boolean\nReadings: Id integer key, AnnouncementId integer references Announcements.Id, Reader text required, Date date\nindex RequestsByContactId on Requests: ContactId\nindex AnswersByRequestId on Answers: RequestId\nindex OpinionsByRequestId on Opinions: RequestId\nindex AnnouncementsByTopicId on Announcements: TopicId\nindex ReadingsByAnnouncementId on Readings: AnnouncementId",
+      "notes": "",
+      "properties": {
+        "First rows to add": "Contacts: Clara Weiss, clara@example.org, +41 21 000 00 01\nContacts: Paul Girard, paul@example.org, +41 21 000 00 02\nRequests: The printer does not answer, 1, 2026-02-03, Anna, yes\nRequests: New password, 2, 2026-02-04, Marco, no\nAnswers: 1, 2026-02-03, Anna, The cable was loose.\nOpinions: 1, 5, Quick and kind\nTopics: Service, Hours and maintenance\nAnnouncements: Maintenance on Sunday, 1, 2026-02-06, Anna, The site stops from 8 to 9., yes"
+      }
+    }
+  ],
+  "models": [],
+  "agents": []
+}

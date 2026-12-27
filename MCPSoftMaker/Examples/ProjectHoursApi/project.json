@@ -1,0 +1,381 @@
+{
+  "format": 1,
+  "name": "ProjectHoursApi",
+  "codeName": "",
+  "description": "A REST API for clients, projects, tasks and the hours of each person, with checked values and links between the tables.",
+  "category": "Web APIs",
+  "guide": "Run it, then call GET /api/projects. Each table has its five routes: list, read, add, change and delete.",
+  "type": "WebApi",
+  "navigation": "Resources",
+  "language": "csharp",
+  "framework": "minimalapi",
+  "tools": "",
+  "license": "MIT",
+  "author": "",
+  "complete": false,
+  "written": true,
+  "tests": true,
+  "continuousIntegration": true,
+  "docker": false,
+  "apiServer": false,
+  "security": "",
+  "screens": [
+    {
+      "name": "Status",
+      "kind": "Resource",
+      "notes": "",
+      "width": 800,
+      "height": 500,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "GET",
+          "name": "GetStatus",
+          "text": "/api/status",
+          "notes": "",
+          "x": 40,
+          "y": 40,
+          "width": 360,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "kind": "Resource",
+      "notes": "The rows of Clients: read, add, change and delete.",
+      "width": 800,
+      "height": 500,
+      "mapX": 432,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "GET",
+          "name": "GetClients",
+          "text": "/api/clients",
+          "notes": "",
+          "x": 40,
+          "y": 40,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Response": "List of: Id integer, Name text, Email text, Phone text",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "GET",
+          "name": "GetClient",
+          "text": "/api/clients/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 96,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Response": "Id integer, Name text, Email text, Phone text",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "POST",
+          "name": "AddClient",
+          "text": "/api/clients",
+          "notes": "",
+          "x": 40,
+          "y": 152,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Request body": "Id integer, Name text, Email text, Phone text",
+            "Success code": "201"
+          }
+        },
+        {
+          "kind": "PUT",
+          "name": "ChangeClient",
+          "text": "/api/clients/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 208,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Request body": "Id integer, Name text, Email text, Phone text",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "DELETE",
+          "name": "DeleteClient",
+          "text": "/api/clients/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 264,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Success code": "204"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "kind": "Resource",
+      "notes": "The rows of Projects: read, add, change and delete.",
+      "width": 800,
+      "height": 500,
+      "mapX": 824,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "GET",
+          "name": "GetProjects",
+          "text": "/api/projects",
+          "notes": "",
+          "x": 40,
+          "y": 40,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Response": "List of: Id integer, Name text, ClientId integer, StartDate date, EndDate date, Budget real",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "GET",
+          "name": "GetProject",
+          "text": "/api/projects/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 96,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Response": "Id integer, Name text, ClientId integer, StartDate date, EndDate date, Budget real",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "POST",
+          "name": "AddProject",
+          "text": "/api/projects",
+          "notes": "",
+          "x": 40,
+          "y": 152,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Request body": "Id integer, Name text, ClientId integer, StartDate date, EndDate date, Budget real",
+            "Success code": "201"
+          }
+        },
+        {
+          "kind": "PUT",
+          "name": "ChangeProject",
+          "text": "/api/projects/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 208,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Request body": "Id integer, Name text, ClientId integer, StartDate date, EndDate date, Budget real",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "DELETE",
+          "name": "DeleteProject",
+          "text": "/api/projects/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 264,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Success code": "204"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "kind": "Resource",
+      "notes": "The rows of Tasks: read, add, change and delete.",
+      "width": 800,
+      "height": 500,
+      "mapX": 40,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "GET",
+          "name": "GetTasks",
+          "text": "/api/tasks",
+          "notes": "",
+          "x": 40,
+          "y": 40,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Response": "List of: Id integer, Title text, ProjectId integer, Responsible text, DueDate date, Done boolean",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "GET",
+          "name": "GetTask",
+          "text": "/api/tasks/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 96,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Response": "Id integer, Title text, ProjectId integer, Responsible text, DueDate date, Done boolean",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "POST",
+          "name": "AddTask",
+          "text": "/api/tasks",
+          "notes": "",
+          "x": 40,
+          "y": 152,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Request body": "Id integer, Title text, ProjectId integer, Responsible text, DueDate date, Done boolean",
+            "Success code": "201"
+          }
+        },
+        {
+          "kind": "PUT",
+          "name": "ChangeTask",
+          "text": "/api/tasks/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 208,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Request body": "Id integer, Title text, ProjectId integer, Responsible text, DueDate date, Done boolean",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "DELETE",
+          "name": "DeleteTask",
+          "text": "/api/tasks/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 264,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Success code": "204"
+          }
+        }
+      ]
+    },
+    {
+      "name": "WorkTimes",
+      "kind": "Resource",
+      "notes": "The rows of WorkTimes: read, add, change and delete.",
+      "width": 800,
+      "height": 500,
+      "mapX": 432,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "GET",
+          "name": "GetWorkTimes",
+          "text": "/api/worktimes",
+          "notes": "",
+          "x": 40,
+          "y": 40,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Response": "List of: Id integer, Date date, TaskId integer, Person text, Hours real, Remarks text",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "GET",
+          "name": "GetWorkTime",
+          "text": "/api/worktimes/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 96,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Response": "Id integer, Date date, TaskId integer, Person text, Hours real, Remarks text",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "POST",
+          "name": "AddWorkTime",
+          "text": "/api/worktimes",
+          "notes": "",
+          "x": 40,
+          "y": 152,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Request body": "Id integer, Date date, TaskId integer, Person text, Hours real, Remarks text",
+            "Success code": "201"
+          }
+        },
+        {
+          "kind": "PUT",
+          "name": "ChangeWorkTime",
+          "text": "/api/worktimes/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 208,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Request body": "Id integer, Date date, TaskId integer, Person text, Hours real, Remarks text",
+            "Success code": "200"
+          }
+        },
+        {
+          "kind": "DELETE",
+          "name": "DeleteWorkTime",
+          "text": "/api/worktimes/{id}",
+          "notes": "",
+          "x": 40,
+          "y": 264,
+          "width": 520,
+          "height": 40,
+          "properties": {
+            "Success code": "204"
+          }
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "functions": [],
+  "data": [
+    {
+      "name": "MainData",
+      "kind": "SQLite",
+      "location": "data/MainData.db",
+      "tables": "Clients: Id integer key, Name text required, Email text, Phone text\nProjects: Id integer key, Name text required, ClientId integer references Clients.Id, StartDate date, EndDate date, Budget real\nTasks: Id integer key, Title text required, ProjectId integer references Projects.Id, Responsible text, DueDate date, Done boolean\nWorkTimes: Id integer key, Date date, TaskId integer references Tasks.Id, Person text required, Hours real, Remarks text\nindex ProjectsByClientId on Projects: ClientId\nindex TasksByProjectId on Tasks: ProjectId\nindex WorkTimesByTaskId on WorkTimes: TaskId",
+      "notes": "",
+      "properties": {
+        "First rows to add": "Clients: Blue Lake Ltd, office@bluelake.example, +41 22 000 00 03\nProjects: New web site, 1, 2026-01-05, 2026-04-30, 18000\nTasks: Draw the first page, 1, Anna, 2026-01-20, yes\nTasks: Write the texts, 1, Marco, 2026-02-10, no\nWorkTimes: 2026-01-12, 1, Anna, 6.5, First version\nWorkTimes: 2026-01-13, 1, Anna, 4, Corrections"
+      }
+    }
+  ],
+  "models": [],
+  "agents": []
+}

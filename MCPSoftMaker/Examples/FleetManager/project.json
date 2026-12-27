@@ -1,0 +1,2806 @@
+{
+  "format": 1,
+  "name": "FleetManager",
+  "codeName": "",
+  "description": "The vehicles of a company on the web: bookings, fuel, repairs, visitors, and the chart of the costs.",
+  "category": "Business",
+  "guide": "Run it, then open the address that RUN shows. Several persons can use it together: the data is in one SQLite file.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "csharp",
+  "framework": "razor",
+  "tools": "",
+  "license": "MIT",
+  "author": "",
+  "complete": false,
+  "written": true,
+  "tests": true,
+  "continuousIntegration": true,
+  "docker": false,
+  "apiServer": false,
+  "security": "",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The first screen: one button for each tool.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ProgramTitle",
+          "text": "Fleet Manager",
+          "notes": "",
+          "x": 24,
+          "y": 16,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "28",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenVehiclesMenuButton",
+          "text": "Vehicle fleet",
+          "notes": "",
+          "x": 24,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenVisitorsMenuButton",
+          "text": "Visitors reception",
+          "notes": "",
+          "x": 336,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "VehiclesMenu",
+      "kind": "Page",
+      "notes": "First screen: opens each part of the program.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "VehiclesButton",
+          "text": "Vehicles",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "BookingsButton",
+          "text": "Bookings",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "RefuelsButton",
+          "text": "Refuels",
+          "notes": "",
+          "x": 648,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "RepairsButton",
+          "text": "Repairs",
+          "notes": "",
+          "x": 24,
+          "y": 136,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "FuelCostsButton",
+          "text": "Fuel by vehicle",
+          "notes": "",
+          "x": 336,
+          "y": 136,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "VehiclesScreen",
+      "kind": "Page",
+      "notes": "The list of Vehicles: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewVehicleButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeVehicleButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteVehicleButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "VehiclesGrid",
+          "text": "Vehicles",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Vehicles",
+            "Columns, one per line": "Id\nRegistration\nModel\nYear\nMileage\nAvailable",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "VehicleForm",
+      "kind": "Page",
+      "notes": "One row of Vehicles: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "RegistrationLabel",
+          "text": "Registration",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "RegistrationBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Vehicles.Registration",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ModelLabel",
+          "text": "Model",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "ModelBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Vehicles.Model"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "YearLabel",
+          "text": "Year",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "YearBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Vehicles.Year",
+            "Format to check": "Whole number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MileageLabel",
+          "text": "Mileage",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "MileageBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Vehicles.Mileage",
+            "Format to check": "Whole number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AvailableLabel",
+          "text": "Available",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "CheckBox",
+          "name": "AvailableCheck",
+          "text": "Yes",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Vehicles.Available"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "BookingsScreen",
+      "kind": "Page",
+      "notes": "The list of Bookings: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewBookingButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeBookingButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteBookingButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "BookingsGrid",
+          "text": "Bookings",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Bookings",
+            "Columns, one per line": "Id\nVehicleId\nDriver\nStartDate\nEndDate\nReason",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "BookingForm",
+      "kind": "Page",
+      "notes": "One row of Bookings: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "VehicleIdLabel",
+          "text": "Vehicle",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "VehicleIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Bookings.VehicleId",
+            "Table": "Vehicles"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DriverLabel",
+          "text": "Driver",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "DriverBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Bookings.Driver",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "StartDateLabel",
+          "text": "Start date",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "StartDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Bookings.StartDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "EndDateLabel",
+          "text": "End date",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "EndDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Bookings.EndDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ReasonLabel",
+          "text": "Reason",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "ReasonBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Bookings.Reason"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "RefuelsScreen",
+      "kind": "Page",
+      "notes": "The list of Refuels: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewRefuelButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeRefuelButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteRefuelButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "RefuelsGrid",
+          "text": "Refuels",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Refuels",
+            "Columns, one per line": "Id\nDate\nVehicleId\nLitres\nAmount\nMileage",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "RefuelForm",
+      "kind": "Page",
+      "notes": "One row of Refuels: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Refuels.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "VehicleIdLabel",
+          "text": "Vehicle",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "VehicleIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Refuels.VehicleId",
+            "Table": "Vehicles"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "LitresLabel",
+          "text": "Litres",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "LitresBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Refuels.Litres",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AmountLabel",
+          "text": "Amount",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "AmountBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Refuels.Amount",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MileageLabel",
+          "text": "Mileage",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "MileageBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Refuels.Mileage",
+            "Format to check": "Whole number"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "RepairsScreen",
+      "kind": "Page",
+      "notes": "The list of Repairs: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewRepairButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeRepairButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteRepairButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "RepairsGrid",
+          "text": "Repairs",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Repairs",
+            "Columns, one per line": "Id\nDate\nVehicleId\nDescription\nCost\nGarage",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "RepairForm",
+      "kind": "Page",
+      "notes": "One row of Repairs: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Repairs.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "VehicleIdLabel",
+          "text": "Vehicle",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "VehicleIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Repairs.VehicleId",
+            "Table": "Vehicles"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DescriptionLabel",
+          "text": "Description",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "DescriptionBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Repairs.Description",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CostLabel",
+          "text": "Cost",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "CostBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Repairs.Cost",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "GarageLabel",
+          "text": "Garage",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "GarageBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Repairs.Garage"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "FuelCostsScreen",
+      "kind": "Page",
+      "notes": "Fuel by vehicle, drawn from the table Refuels.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Chart",
+          "name": "FuelCostsChart",
+          "text": "Fuel by vehicle",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Refuels",
+            "Horizontal axis": "VehicleId",
+            "Vertical axis": "Amount"
+          }
+        }
+      ]
+    },
+    {
+      "name": "VisitorsMenu",
+      "kind": "Page",
+      "notes": "First screen: opens each part of the program.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "HostsButton",
+          "text": "Hosts",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "VisitsButton",
+          "text": "Visits",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "HostsScreen",
+      "kind": "Page",
+      "notes": "The list of Hosts: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewHostButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeHostButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteHostButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "HostsGrid",
+          "text": "Hosts",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Hosts",
+            "Columns, one per line": "Id\nName\nDepartment\nPhone",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "HostForm",
+      "kind": "Page",
+      "notes": "One row of Hosts: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Hosts.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DepartmentLabel",
+          "text": "Department",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "DepartmentBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Hosts.Department"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PhoneLabel",
+          "text": "Phone",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "PhoneBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Hosts.Phone"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "VisitsScreen",
+      "kind": "Page",
+      "notes": "The list of Visits: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewVisitButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeVisitButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteVisitButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "VisitsGrid",
+          "text": "Visits",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Visits",
+            "Columns, one per line": "Id\nDate\nVisitor\nCompany\nHostId\nBadge\nArrival\nDeparture",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "VisitForm",
+      "kind": "Page",
+      "notes": "One row of Visits: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 640,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Visits.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "VisitorLabel",
+          "text": "Visitor",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "VisitorBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Visits.Visitor",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CompanyLabel",
+          "text": "Company",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "CompanyBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Visits.Company"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "HostIdLabel",
+          "text": "Host",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "HostIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Visits.HostId",
+            "Table": "Hosts"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "BadgeLabel",
+          "text": "Badge",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "BadgeBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Visits.Badge"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ArrivalLabel",
+          "text": "Arrival",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "ArrivalBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 264,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Visits.Arrival"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DepartureLabel",
+          "text": "Departure",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "DepartureBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 312,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Visits.Departure"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "VehiclesMenu",
+      "to": "VehiclesScreen",
+      "control": "VehiclesButton",
+      "label": ""
+    },
+    {
+      "from": "VehiclesScreen",
+      "to": "VehiclesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "VehiclesScreen",
+      "to": "VehicleForm",
+      "control": "NewVehicleButton",
+      "label": ""
+    },
+    {
+      "from": "VehicleForm",
+      "to": "VehiclesScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "VehiclesMenu",
+      "to": "BookingsScreen",
+      "control": "BookingsButton",
+      "label": ""
+    },
+    {
+      "from": "BookingsScreen",
+      "to": "VehiclesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "BookingsScreen",
+      "to": "BookingForm",
+      "control": "NewBookingButton",
+      "label": ""
+    },
+    {
+      "from": "BookingForm",
+      "to": "BookingsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "VehiclesMenu",
+      "to": "RefuelsScreen",
+      "control": "RefuelsButton",
+      "label": ""
+    },
+    {
+      "from": "RefuelsScreen",
+      "to": "VehiclesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "RefuelsScreen",
+      "to": "RefuelForm",
+      "control": "NewRefuelButton",
+      "label": ""
+    },
+    {
+      "from": "RefuelForm",
+      "to": "RefuelsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "VehiclesMenu",
+      "to": "RepairsScreen",
+      "control": "RepairsButton",
+      "label": ""
+    },
+    {
+      "from": "RepairsScreen",
+      "to": "VehiclesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "RepairsScreen",
+      "to": "RepairForm",
+      "control": "NewRepairButton",
+      "label": ""
+    },
+    {
+      "from": "RepairForm",
+      "to": "RepairsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "VehiclesMenu",
+      "to": "FuelCostsScreen",
+      "control": "FuelCostsButton",
+      "label": ""
+    },
+    {
+      "from": "FuelCostsScreen",
+      "to": "VehiclesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "Home",
+      "to": "VehiclesMenu",
+      "control": "OpenVehiclesMenuButton",
+      "label": ""
+    },
+    {
+      "from": "VehiclesMenu",
+      "to": "Home",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "VisitorsMenu",
+      "to": "HostsScreen",
+      "control": "HostsButton",
+      "label": ""
+    },
+    {
+      "from": "HostsScreen",
+      "to": "VisitorsMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "HostsScreen",
+      "to": "HostForm",
+      "control": "NewHostButton",
+      "label": ""
+    },
+    {
+      "from": "HostForm",
+      "to": "HostsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "VisitorsMenu",
+      "to": "VisitsScreen",
+      "control": "VisitsButton",
+      "label": ""
+    },
+    {
+      "from": "VisitsScreen",
+      "to": "VisitorsMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "VisitsScreen",
+      "to": "VisitForm",
+      "control": "NewVisitButton",
+      "label": ""
+    },
+    {
+      "from": "VisitForm",
+      "to": "VisitsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "Home",
+      "to": "VisitorsMenu",
+      "control": "OpenVisitorsMenuButton",
+      "label": ""
+    },
+    {
+      "from": "VisitorsMenu",
+      "to": "Home",
+      "control": "MenuButton",
+      "label": ""
+    }
+  ],
+  "functions": [
+    {
+      "name": "SearchVehicles",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:VehiclesScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:VehiclesScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Vehicles"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:VehiclesScreen.VehiclesGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeVehicle",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:VehiclesScreen.ChangeVehicleButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Vehicles"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:VehicleForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveVehicle",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:VehicleForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Vehicles",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:VehiclesScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteVehicle",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:VehiclesScreen.DeleteVehicleButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Vehicles",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchBookings",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BookingsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:BookingsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Bookings"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BookingsScreen.BookingsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeBooking",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BookingsScreen.ChangeBookingButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Bookings"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:BookingForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveBooking",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BookingForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Bookings",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:BookingsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteBooking",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BookingsScreen.DeleteBookingButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Bookings",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchRefuels",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RefuelsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:RefuelsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Refuels"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:RefuelsScreen.RefuelsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeRefuel",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RefuelsScreen.ChangeRefuelButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Refuels"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:RefuelForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveRefuel",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RefuelForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Refuels",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:RefuelsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteRefuel",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RefuelsScreen.DeleteRefuelButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Refuels",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchRepairs",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RepairsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:RepairsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Repairs"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:RepairsScreen.RepairsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeRepair",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RepairsScreen.ChangeRepairButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Repairs"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:RepairForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveRepair",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RepairForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Repairs",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:RepairsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteRepair",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RepairsScreen.DeleteRepairButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Repairs",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchHosts",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:HostsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:HostsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Hosts"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HostsScreen.HostsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeHost",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:HostsScreen.ChangeHostButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Hosts"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:HostForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveHost",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:HostForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Hosts",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:HostsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteHost",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:HostsScreen.DeleteHostButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Hosts",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchVisits",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:VisitsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:VisitsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Visits"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:VisitsScreen.VisitsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeVisit",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:VisitsScreen.ChangeVisitButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Visits"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:VisitForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveVisit",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:VisitForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Visits",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:VisitsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteVisit",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:VisitsScreen.DeleteVisitButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Visits",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "MainData",
+      "kind": "SQLite",
+      "location": "data/MainData.db",
+      "tables": "Vehicles: Id integer key, Registration text required unique, Model text, Year integer, Mileage integer, Available boolean\nBookings: Id integer key, VehicleId integer references Vehicles.Id, Driver text required, StartDate date, EndDate date, Reason text\nRefuels: Id integer key, Date date, VehicleId integer references Vehicles.Id, Litres real, Amount real, Mileage integer\nRepairs: Id integer key, Date date, VehicleId integer references Vehicles.Id, Description text required, Cost real, Garage text\nHosts: Id integer key, Name text required, Department text, Phone text\nVisits: Id integer key, Date date, Visitor text required, Company text, HostId integer references Hosts.Id, Badge text, Arrival text, Departure text\nindex BookingsByVehicleId on Bookings: VehicleId\nindex RefuelsByVehicleId on Refuels: VehicleId\nindex RepairsByVehicleId on Repairs: VehicleId\nindex VisitsByHostId on Visits: HostId",
+      "notes": "",
+      "properties": {
+        "First rows to add": "Vehicles: GE 101 202, City van, 2022, 48200, yes\nVehicles: GE 303 404, Electric car, 2024, 15300, yes\nVehicles: GE 505 606, Truck, 2019, 126000, no\nBookings: 1, Anna Keller, 2026-02-02, 2026-02-03, Delivery in Lausanne\nBookings: 2, Marco Bianchi, 2026-02-05, 2026-02-05, Visit of a customer\nRefuels: 2026-01-08, 1, 42.5, 78.20, 47800\nRefuels: 2026-01-19, 3, 110, 202.40, 125600\nRefuels: 2026-01-27, 1, 39.8, 73.10, 48200\nRepairs: 2026-01-21, 3, Brakes, 860, Garage du Lac\nHosts: Anna Keller, Sales, 101\nVisits: 2026-02-02, Luca Moretti, Rossi Studio, 1, A12, 09:30, 11:00"
+      }
+    }
+  ],
+  "models": [],
+  "agents": []
+}

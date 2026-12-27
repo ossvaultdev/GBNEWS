@@ -1,29 +1,42 @@
 # MCPSoftMaker examples
 
-66 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
+75 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
 **IMPORT THIS EXAMPLE**. From Claude Code, ask: "import the MCPSoftMaker example Calculator in C:\Projects".
 
 ## Working programs
 
-Their source code and their tests are included: import one, open **RUN**, then click **RUN**.
+Their source code and their tests are included, or written by MCPSoftMaker while it imports them: import one, open
+**RUN**, then click **RUN**. Ten of them (ScientificCalculator, EngineerToolbox, GamesBox, OfficeDesk, NetworkToolkit,
+LaboratoryManager, FleetManager, TrainingCenter, SupportPortal and ProjectHoursApi) are written from their drawing, with
+no artificial intelligence: change a screen or a formula, then click **WRITE THE PROGRAM** in **RUN**.
 
 | Example | Field | Language and framework | Description |
 | --- | --- | --- | --- |
 | [BooksApi](BooksApi) | Web APIs | C#, ASP.NET Core Controllers | The API of a library: books, search by page, loans and returns. |
-| [Calculator](Calculator) | Getting started | C#, Windows Forms | A calculator for the mouse and the keyboard, with exact decimal numbers. |
+| [Calculator](Calculator) | Getting started | C#, Windows Forms | A calculator with its keypad: formulas with parentheses, powers and roots, for the mouse and the keyboard. |
 | [ContactsApi](ContactsApi) | Web APIs | C#, ASP.NET Core Minimal API | A REST API that adds, finds, changes and deletes contacts, with checked values. |
+| [EngineerToolbox](EngineerToolbox) | Science and education | C#, WPF | Physics for the workshop: forces, heat, fluids, springs, waves, lenses, gases and measurement errors, each with its formulas. |
+| [FleetManager](FleetManager) | Business | C#, ASP.NET Core Razor Pages | The vehicles of a company on the web: bookings, fuel, repairs, visitors, and the chart of the costs. |
 | [FocusTimer](FocusTimer) | Getting started | Rust, egui | A timer that alternates work and breaks, with the time that is left and the periods done. |
+| [GamesBox](GamesBox) | Games | C#, Avalonia | Five small games in one program: tic-tac-toe, guess the number, dice, rock paper scissors and mental arithmetic, with their scores. |
 | [Guestbook](Guestbook) | Web sites | Python, Flask with Jinja2 pages | A guest book whose messages are saved in SQLite. |
 | [InventoryAdmin](InventoryAdmin) | Business | Python, Django | The stock of a small company, with the administration site of Django. |
+| [LaboratoryManager](LaboratoryManager) | Science and education | Python, Tkinter | Samples, methods, analyses, instruments and calibrations of a laboratory, with the calculation of solutions and errors. |
+| [NetworkToolkit](NetworkToolkit) | System and network | Python, Tkinter | Masks and addresses of IPv4 networks, transfer times, availability, storage, password strength, and the plan of the addresses. |
 | [NotesSite](NotesSite) | Web sites | C#, ASP.NET Core Razor Pages | A web site to write, search, change and delete notes. |
+| [OfficeDesk](OfficeDesk) | Business | C#, Avalonia | The desk of a small company: customers, invoices, payments, expenses, contracts, and the calculation of prices, pay and savings. |
 | [ParkingApi](ParkingApi) | Web APIs | Rust, Axum | The API of a car park: entries, exits, free places and the price of each stay. |
 | [PollSite](PollSite) | Web sites | C#, Blazor Server | A poll whose results change live in the browser of every visitor. |
+| [ProjectHoursApi](ProjectHoursApi) | Web APIs | C#, ASP.NET Core Minimal API | A REST API for clients, projects, tasks and the hours of each person, with checked values and links between the tables. |
 | [QuizSite](QuizSite) | Science and education | Python, FastAPI with Jinja2 pages | A quiz with its score and an explanation for each answer. |
 | [RecipeBook](RecipeBook) | Web sites | Rust, Axum with Askama pages | A recipe book whose quantities follow the number of guests, with a search by ingredient. |
+| [ScientificCalculator](ScientificCalculator) | Science and education | C#, Avalonia | A calculator with its keypad, its memory and eight tools: percentages, triangles, volumes, vectors, equations, statistics. |
 | [SnakeGame](SnakeGame) | Games | Python, Tkinter | The classic snake: eat, grow and avoid the walls. |
+| [SupportPortal](SupportPortal) | Business | Python, FastAPI with Jinja2 pages | Requests of the customers, answers, satisfaction and announcements, in the browser. |
 | [TaskList](TaskList) | Getting started | C#, Avalonia | A list of tasks saved on the computer, for Windows, Linux and macOS. |
 | [TextEditor](TextEditor) | Getting started | Python, Tkinter | A text editor with its menu, shortcuts, undo and a count of the words. |
 | [TipCalculator](TipCalculator) | Mobile applications | C#, Blazor WebAssembly | Shares a restaurant bill with its tip. A phone installs it from the browser. |
+| [TrainingCenter](TrainingCenter) | Business | Python, Flask with Jinja2 pages | A web site for a training center: courses, sessions, registrations, payments and the reminders of the team. |
 | [UnitConverter](UnitConverter) | Science and education | C#, WPF | Converts lengths, masses, temperatures and speeds. |
 | [WaterTracker](WaterTracker) | Mobile applications | Rust, Dioxus | Counts the glasses of water of the day and shows what is left before the goal. |
 | [WeatherStationApi](WeatherStationApi) | Science and education | Python, FastAPI | Receives the measurements of weather stations and computes their statistics. |

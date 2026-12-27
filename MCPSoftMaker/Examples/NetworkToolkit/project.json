@@ -1,0 +1,3532 @@
+{
+  "format": 1,
+  "name": "NetworkToolkit",
+  "codeName": "",
+  "description": "Masks and addresses of IPv4 networks, transfer times, availability, storage, password strength, and the plan of the addresses.",
+  "category": "System and network",
+  "guide": "Run it with Python, which already holds Tkinter. The program is in app/designed; what you add in app/custom is never changed.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "python",
+  "framework": "tkinter",
+  "tools": "",
+  "license": "MIT",
+  "author": "",
+  "complete": false,
+  "written": true,
+  "tests": true,
+  "continuousIntegration": true,
+  "docker": false,
+  "apiServer": false,
+  "security": "",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The first screen: one button for each tool.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ProgramTitle",
+          "text": "Network Toolkit",
+          "notes": "",
+          "x": 24,
+          "y": 16,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "28",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenSubnetScreenButton",
+          "text": "IPv4 networks",
+          "notes": "",
+          "x": 24,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenTransferScreenButton",
+          "text": "Transfer time",
+          "notes": "",
+          "x": 336,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenAvailabilityScreenButton",
+          "text": "Service availability",
+          "notes": "",
+          "x": 648,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenStorageScreenButton",
+          "text": "Storage needs",
+          "notes": "",
+          "x": 24,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenPasswordScreenButton",
+          "text": "Password strength",
+          "notes": "",
+          "x": 336,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenSizeScreenButton",
+          "text": "Units of size",
+          "notes": "",
+          "x": 648,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenAddressesMenuButton",
+          "text": "Address plan",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SubnetScreen",
+      "kind": "Window",
+      "notes": "Write the four numbers of an address and the length of its prefix.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "Octet1Label",
+          "text": "First number",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Octet1",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "192"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Octet2Label",
+          "text": "Second number",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Octet2",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "168"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Octet3Label",
+          "text": "Third number",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Octet3",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Octet4Label",
+          "text": "Fourth number",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Octet4",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PrefixLabel",
+          "text": "Length of the prefix",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Prefix",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "24"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MaskLabel",
+          "text": "Mask",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Mask",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "NetworkAddressLabel",
+          "text": "Network",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "NetworkAddress",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "LastAddressLabel",
+          "text": "Broadcast address",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "LastAddress",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "AddressesLabel",
+          "text": "Addresses",
+          "notes": "",
+          "x": 24,
+          "y": 456,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Addresses",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 456,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "DevicesLabel",
+          "text": "For devices",
+          "notes": "",
+          "x": 24,
+          "y": 504,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Devices",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 504,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "192.168.1.10/24 holds 256 addresses, of which 254 can be given to devices.\nThe first address names the network, the last one reaches every device.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "TransferScreen",
+      "kind": "Window",
+      "notes": "How long to wait.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "FileSizeLabel",
+          "text": "Size of the file, in GB",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "FileSize",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "4.7"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "LineSpeedLabel",
+          "text": "Speed of the line, in Mbit/s",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "LineSpeed",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "100"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "EfficiencyLabel",
+          "text": "Part used by the file, in %",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Efficiency",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "90"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TransferSecondsLabel",
+          "text": "Time, in seconds",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "TransferSeconds",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "TransferMinutesLabel",
+          "text": "Time, in minutes",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "TransferMinutes",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "PerHourLabel",
+          "text": "GB sent in one hour",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "PerHour",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Time = size × 8 / speed.\nA real line gives about 90 % of its speed to the file.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "AvailabilityScreen",
+      "kind": "Window",
+      "notes": "What 99.9 % means.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "PromiseLabel",
+          "text": "Availability, in %",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Promise",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "99.9"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SecondLabel",
+          "text": "Second service, in %",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Second",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "99.5"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PerYearLabel",
+          "text": "Failure each year, in minutes",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "PerYear",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "PerMonthLabel",
+          "text": "Failure each month, in minutes",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "PerMonth",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "InSeriesLabel",
+          "text": "Both are needed, in %",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "InSeries",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "InParallelLabel",
+          "text": "One is enough, in %",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "InParallel",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "One year has 525,960 minutes.\nTwo services that need each other multiply their availability; two that replace each other multiply their failures.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "StorageScreen",
+      "kind": "Window",
+      "notes": "How much space to buy.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "DataSizeLabel",
+          "text": "Data today, in GB",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "DataSize",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "500"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "GrowthLabel",
+          "text": "Growth each year, in %",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Growth",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "20"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "StorageYearsLabel",
+          "text": "Years",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "StorageYears",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "3"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CopiesLabel",
+          "text": "Number of copies",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Copies",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "2"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "FutureLabel",
+          "text": "Data at the end, in GB",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Future",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "WithCopiesLabel",
+          "text": "With the copies, in GB",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "WithCopies",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ToBuyLabel",
+          "text": "Space to buy, in GB",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "ToBuy",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Data after some years = data × (1 + growth) ^ years.\nEach copy needs the same space. A disk stays fast under 80 % of its size.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "OpenRaidButton",
+          "text": "Raid",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "RaidScreen",
+      "kind": "Window",
+      "notes": "The useful space of a group of disks.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "DisksLabel",
+          "text": "Number of disks",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Disks",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "4"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DiskSizeLabel",
+          "text": "Size of one disk, in GB",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "DiskSize",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "4000"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "LevelLabel",
+          "text": "RAID level",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "Level",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Items, one per line": "0\n1\n5\n6",
+            "Value at the start": "5"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "UsefulLabel",
+          "text": "Useful space, in GB",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Useful",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "LossesLabel",
+          "text": "Disks that may fail",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Losses",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "RAID 0: no protection. RAID 1: half of the space. RAID 5: one disk is lost. RAID 6: two disks are lost.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PasswordScreen",
+      "kind": "Window",
+      "notes": "Never type a real password here: only its length.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "LettersLabel",
+          "text": "Number of characters",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Letters",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "12"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SignsLabel",
+          "text": "Signs used",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "Signs",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Items, one per line": "10\n26\n52\n62\n95",
+            "Value at the start": "62"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TrialsLabel",
+          "text": "Trials per second, in billions",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Trials",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "BitsLabel",
+          "text": "Strength, in bits",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Bits",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "YearsNeededLabel",
+          "text": "log10 of the years to find it",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "YearsNeeded",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "AdviceLabel",
+          "text": "Advice",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Advice",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Strength in bits = length × log2(signs).\n26 signs: small letters. 52: with capitals. 62: with figures. 95: with every sign.\nThe time supposes a password drawn at random.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "SizeScreen",
+      "kind": "Window",
+      "notes": "Why a disk of 1 TB shows 931 GB.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "DiskGigabytesLabel",
+          "text": "Size written on the box, in GB",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "DiskGigabytes",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1000"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "UsedGibibytesLabel",
+          "text": "Space used, in GiB",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "UsedGibibytes",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "400"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "GibibytesLabel",
+          "text": "Size shown by the system, in GiB",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Gibibytes",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "FreeSpaceLabel",
+          "text": "Free space, in GiB",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "FreeSpace",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "UsedPartLabel",
+          "text": "Used part, in %",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "UsedPart",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "DiskAdviceLabel",
+          "text": "Advice",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "DiskAdvice",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "1 GB is 1,000,000,000 bytes; 1 GiB is 1,073,741,824 bytes.\nWindows writes GB for GiB.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "AddressesMenu",
+      "kind": "Window",
+      "notes": "First screen: opens each part of the program.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "NetworksButton",
+          "text": "Networks",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "DevicesButton",
+          "text": "Devices",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "ChangesButton",
+          "text": "Changes",
+          "notes": "",
+          "x": 648,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "NetworksScreen",
+      "kind": "Window",
+      "notes": "The list of Networks: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewNetworkButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeNetworkButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteNetworkButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "NetworksGrid",
+          "text": "Networks",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Networks",
+            "Columns, one per line": "Id\nName\nFirstAddress\nPrefix\nGateway",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "NetworkForm",
+      "kind": "Window",
+      "notes": "One row of Networks: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Networks.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "FirstAddressLabel",
+          "text": "First address",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "FirstAddressBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Networks.FirstAddress"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PrefixLabel",
+          "text": "Prefix",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "PrefixBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Networks.Prefix",
+            "Format to check": "Whole number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "GatewayLabel",
+          "text": "Gateway",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "GatewayBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Networks.Gateway"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "DevicesScreen",
+      "kind": "Window",
+      "notes": "The list of Devices: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewDeviceButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeDeviceButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteDeviceButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "DevicesGrid",
+          "text": "Devices",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Devices",
+            "Columns, one per line": "Id\nName\nNetworkId\nIpAddress\nMacAddress\nKind",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "DeviceForm",
+      "kind": "Window",
+      "notes": "One row of Devices: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Devices.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "NetworkIdLabel",
+          "text": "Network",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "NetworkIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Devices.NetworkId",
+            "Table": "Networks"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "IpAddressLabel",
+          "text": "Ip address",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "IpAddressBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Devices.IpAddress"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MacAddressLabel",
+          "text": "Mac address",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "MacAddressBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Devices.MacAddress"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "KindLabel",
+          "text": "Kind",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "KindBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Devices.Kind"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ChangesScreen",
+      "kind": "Window",
+      "notes": "The list of Changes: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewChangeButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeChangeButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteChangeButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "ChangesGrid",
+          "text": "Changes",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Changes",
+            "Columns, one per line": "Id\nDate\nDeviceId\nOldAddress\nNewAddress\nAuthor",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ChangeForm",
+      "kind": "Window",
+      "notes": "One row of Changes: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Changes.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DeviceIdLabel",
+          "text": "Device",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "DeviceIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Changes.DeviceId",
+            "Table": "Devices"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "OldAddressLabel",
+          "text": "Old address",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "OldAddressBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Changes.OldAddress",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "NewAddressLabel",
+          "text": "New address",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NewAddressBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Changes.NewAddress"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AuthorLabel",
+          "text": "Author",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "AuthorBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Changes.Author"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "MainWindow",
+      "to": "SubnetScreen",
+      "control": "OpenSubnetScreenButton",
+      "label": ""
+    },
+    {
+      "from": "SubnetScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "TransferScreen",
+      "control": "OpenTransferScreenButton",
+      "label": ""
+    },
+    {
+      "from": "TransferScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "AvailabilityScreen",
+      "control": "OpenAvailabilityScreenButton",
+      "label": ""
+    },
+    {
+      "from": "AvailabilityScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "StorageScreen",
+      "to": "RaidScreen",
+      "control": "OpenRaidButton",
+      "label": ""
+    },
+    {
+      "from": "RaidScreen",
+      "to": "StorageScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "StorageScreen",
+      "control": "OpenStorageScreenButton",
+      "label": ""
+    },
+    {
+      "from": "StorageScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "PasswordScreen",
+      "control": "OpenPasswordScreenButton",
+      "label": ""
+    },
+    {
+      "from": "PasswordScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "SizeScreen",
+      "control": "OpenSizeScreenButton",
+      "label": ""
+    },
+    {
+      "from": "SizeScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "AddressesMenu",
+      "to": "NetworksScreen",
+      "control": "NetworksButton",
+      "label": ""
+    },
+    {
+      "from": "NetworksScreen",
+      "to": "AddressesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "NetworksScreen",
+      "to": "NetworkForm",
+      "control": "NewNetworkButton",
+      "label": ""
+    },
+    {
+      "from": "NetworkForm",
+      "to": "NetworksScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "AddressesMenu",
+      "to": "DevicesScreen",
+      "control": "DevicesButton",
+      "label": ""
+    },
+    {
+      "from": "DevicesScreen",
+      "to": "AddressesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "DevicesScreen",
+      "to": "DeviceForm",
+      "control": "NewDeviceButton",
+      "label": ""
+    },
+    {
+      "from": "DeviceForm",
+      "to": "DevicesScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "AddressesMenu",
+      "to": "ChangesScreen",
+      "control": "ChangesButton",
+      "label": ""
+    },
+    {
+      "from": "ChangesScreen",
+      "to": "AddressesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "ChangesScreen",
+      "to": "ChangeForm",
+      "control": "NewChangeButton",
+      "label": ""
+    },
+    {
+      "from": "ChangeForm",
+      "to": "ChangesScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "AddressesMenu",
+      "control": "OpenAddressesMenuButton",
+      "label": ""
+    },
+    {
+      "from": "AddressesMenu",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    }
+  ],
+  "functions": [
+    {
+      "name": "ComputeSubnet",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:SubnetScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "join(256 - 2 ^ (8 - min(8, max(0, Prefix))), '.', 256 - 2 ^ (8 - min(8, max(0, Prefix - 8))), '.', 256 - 2 ^ (8 - min(8, max(0, Prefix - 16))), '.', 256 - 2 ^ (8 - min(8, max(0, Prefix - 24))))",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SubnetScreen.Mask",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "join(Octet1 - Octet1 % 2 ^ (8 - min(8, max(0, Prefix))), '.', Octet2 - Octet2 % 2 ^ (8 - min(8, max(0, Prefix - 8))), '.', Octet3 - Octet3 % 2 ^ (8 - min(8, max(0, Prefix - 16))), '.', Octet4 - Octet4 % 2 ^ (8 - min(8, max(0, Prefix - 24))))",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SubnetScreen.NetworkAddress",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "join(Octet1 - Octet1 % 2 ^ (8 - min(8, max(0, Prefix))) + 2 ^ (8 - min(8, max(0, Prefix))) - 1, '.', Octet2 - Octet2 % 2 ^ (8 - min(8, max(0, Prefix - 8))) + 2 ^ (8 - min(8, max(0, Prefix - 8))) - 1, '.', Octet3 - Octet3 % 2 ^ (8 - min(8, max(0, Prefix - 16))) + 2 ^ (8 - min(8, max(0, Prefix - 16))) - 1, '.', Octet4 - Octet4 % 2 ^ (8 - min(8, max(0, Prefix - 24))) + 2 ^ (8 - min(8, max(0, Prefix - 24))) - 1)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SubnetScreen.LastAddress",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "2 ^ (32 - Prefix)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SubnetScreen.Addresses",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Prefix >= 31, Addresses, Addresses - 2)",
+          "x": 260,
+          "y": 280
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SubnetScreen.Devices",
+          "detail": "",
+          "x": 480,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "label": ""
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeTransfer",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TransferScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(FileSize * 8000 / (LineSpeed * Efficiency / 100), 1)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TransferScreen.TransferSeconds",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(TransferSeconds / 60, 2)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TransferScreen.TransferMinutes",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(LineSpeed * Efficiency / 100 * 3600 / 8000, 2)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TransferScreen.PerHour",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeAvailability",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AvailabilityScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round((1 - Promise / 100) * 525960, 1)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:AvailabilityScreen.PerYear",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(PerYear / 12, 2)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:AvailabilityScreen.PerMonth",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Promise * Second / 100, 4)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:AvailabilityScreen.InSeries",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(100 - (100 - Promise) * (100 - Second) / 100, 6)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:AvailabilityScreen.InParallel",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeStorage",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:StorageScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(DataSize * (1 + Growth / 100) ^ StorageYears, 1)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StorageScreen.Future",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Future * (1 + Copies), 1)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StorageScreen.WithCopies",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(WithCopies / 0.8, 0)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StorageScreen.ToBuy",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeRaid",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RaidScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Level = 0, Disks * DiskSize, if(Level = 1, Disks * DiskSize / 2, if(Level = 5, (Disks - 1) * DiskSize, (Disks - 2) * DiskSize)))",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:RaidScreen.Useful",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Level = 0, 0, if(Level = 6, 2, 1))",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:RaidScreen.Losses",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputePassword",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PasswordScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Letters * ln(Signs) / ln(2), 1)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PasswordScreen.Bits",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Bits * log(2) - 9 - log(Trials * 2 * 31557600), 2)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PasswordScreen.YearsNeeded",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Bits < 60, 'too weak', if(Bits < 80, 'correct', 'strong'))",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PasswordScreen.Advice",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeSize",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:SizeScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(DiskGigabytes * 1000000000 / 1073741824, 2)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SizeScreen.Gibibytes",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Gibibytes - UsedGibibytes, 2)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SizeScreen.FreeSpace",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(100 * UsedGibibytes / Gibibytes, 1)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SizeScreen.UsedPart",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(UsedPart > 90, 'free some space', if(UsedPart > 80, 'nearly full', 'enough space'))",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SizeScreen.DiskAdvice",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchNetworks",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:NetworksScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:NetworksScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Networks"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:NetworksScreen.NetworksGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeNetwork",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:NetworksScreen.ChangeNetworkButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Networks"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:NetworkForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveNetwork",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:NetworkForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Networks",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:NetworksScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteNetwork",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:NetworksScreen.DeleteNetworkButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Networks",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchDevices",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:DevicesScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:DevicesScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Devices"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DevicesScreen.DevicesGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeDevice",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:DevicesScreen.ChangeDeviceButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Devices"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:DeviceForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveDevice",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:DeviceForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Devices",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:DevicesScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteDevice",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:DevicesScreen.DeleteDeviceButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Devices",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchChanges",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ChangesScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:ChangesScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Changes"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ChangesScreen.ChangesGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeChange",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ChangesScreen.ChangeChangeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Changes"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ChangeForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveChange",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ChangeForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Changes",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ChangesScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteChange",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ChangesScreen.DeleteChangeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Changes",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "MainData",
+      "kind": "SQLite",
+      "location": "data/MainData.db",
+      "tables": "Networks: Id integer key, Name text required, FirstAddress text, Prefix integer, Gateway text\nDevices: Id integer key, Name text required, NetworkId integer references Networks.Id, IpAddress text unique, MacAddress text, Kind text\nChanges: Id integer key, Date date, DeviceId integer references Devices.Id, OldAddress text required, NewAddress text, Author text\nindex DevicesByNetworkId on Devices: NetworkId\nindex ChangesByDeviceId on Changes: DeviceId",
+      "notes": "",
+      "properties": {
+        "First rows to add": "Networks: Office, 192.168.1.0, 24, 192.168.1.1\nNetworks: Guests, 192.168.20.0, 24, 192.168.20.1\nDevices: Printer, 1, 192.168.1.20, 00:11:22:33:44:55, Printer\nDevices: File server, 1, 192.168.1.10, 00:11:22:33:44:66, Server\nDevices: Access point, 2, 192.168.20.2, 00:11:22:33:44:77, Wi-Fi\nChanges: 2026-01-08, 1, 192.168.1.50, 192.168.1.20, Anna"
+      }
+    }
+  ],
+  "models": [],
+  "agents": []
+}
