@@ -1,0 +1,5942 @@
+{
+  "format": 1,
+  "name": "OfficeDesk",
+  "codeName": "",
+  "description": "The desk of a small company: customers, invoices, payments, expenses, contracts, and the calculation of prices, pay and savings.",
+  "category": "Business",
+  "guide": "Run it: the first rows are already there. Look at DATA for the tables, then change a form in DESIGN and write the program again.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "avalonia",
+  "tools": "",
+  "license": "MIT",
+  "author": "",
+  "complete": false,
+  "written": true,
+  "tests": true,
+  "continuousIntegration": true,
+  "docker": false,
+  "apiServer": false,
+  "security": "",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The first screen: one button for each tool.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ProgramTitle",
+          "text": "Office Desk",
+          "notes": "",
+          "x": 24,
+          "y": 16,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "28",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenInvoicesMenuButton",
+          "text": "Invoices and payments",
+          "notes": "",
+          "x": 24,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenExpensesMenuButton",
+          "text": "Expense reports",
+          "notes": "",
+          "x": 336,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenContractsMenuButton",
+          "text": "Contracts and deadlines",
+          "notes": "",
+          "x": 648,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenPriceScreenButton",
+          "text": "Prices, taxes and margins",
+          "notes": "",
+          "x": 24,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenPayScreenButton",
+          "text": "Pay and hours",
+          "notes": "",
+          "x": 336,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenBreakEvenScreenButton",
+          "text": "Break-even point",
+          "notes": "",
+          "x": 648,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenSavingsScreenButton",
+          "text": "Savings and interest",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "InvoicesMenu",
+      "kind": "Window",
+      "notes": "First screen: opens each part of the program.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "CustomersButton",
+          "text": "Customers",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "InvoicesButton",
+          "text": "Invoices",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "PaymentsButton",
+          "text": "Payments",
+          "notes": "",
+          "x": 648,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "InvoicesByCustomerButton",
+          "text": "Invoices by customer",
+          "notes": "",
+          "x": 24,
+          "y": 136,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "PaymentsByDateButton",
+          "text": "Payments",
+          "notes": "",
+          "x": 336,
+          "y": 136,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "CustomersScreen",
+      "kind": "Window",
+      "notes": "The list of Customers: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewCustomerButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeCustomerButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteCustomerButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "CustomersGrid",
+          "text": "Customers",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Customers",
+            "Columns, one per line": "Id\nName\nEmail\nAddress\nCity",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "CustomerForm",
+      "kind": "Window",
+      "notes": "One row of Customers: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Customers.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "EmailLabel",
+          "text": "Email",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "EmailBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Customers.Email",
+            "Format to check": "E-mail"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AddressLabel",
+          "text": "Address",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "AddressBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Customers.Address"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CityLabel",
+          "text": "City",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "CityBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Customers.City"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "InvoicesScreen",
+      "kind": "Window",
+      "notes": "The list of Invoices: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewInvoiceButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeInvoiceButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteInvoiceButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "InvoicesGrid",
+          "text": "Invoices",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Invoices",
+            "Columns, one per line": "Id\nNumber\nDate\nCustomerId\nAmount\nDueDate\nPaid",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "InvoiceForm",
+      "kind": "Window",
+      "notes": "One row of Invoices: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NumberLabel",
+          "text": "Number",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NumberBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Invoices.Number",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Invoices.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CustomerIdLabel",
+          "text": "Customer",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "CustomerIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Invoices.CustomerId",
+            "Table": "Customers"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AmountLabel",
+          "text": "Amount",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "AmountBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Invoices.Amount",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DueDateLabel",
+          "text": "Due date",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DueDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Invoices.DueDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PaidLabel",
+          "text": "Paid",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "CheckBox",
+          "name": "PaidCheck",
+          "text": "Yes",
+          "notes": "",
+          "x": 240,
+          "y": 264,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Invoices.Paid"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PaymentsScreen",
+      "kind": "Window",
+      "notes": "The list of Payments: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewPaymentButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangePaymentButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeletePaymentButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "PaymentsGrid",
+          "text": "Payments",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Payments",
+            "Columns, one per line": "Id\nDate\nInvoiceId\nAmount\nMethod",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PaymentForm",
+      "kind": "Window",
+      "notes": "One row of Payments: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Payments.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "InvoiceIdLabel",
+          "text": "Invoice",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "InvoiceIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Payments.InvoiceId",
+            "Table": "Invoices"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AmountLabel",
+          "text": "Amount",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "AmountBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Payments.Amount",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MethodLabel",
+          "text": "Method",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "MethodBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Payments.Method",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "InvoicesByCustomerScreen",
+      "kind": "Window",
+      "notes": "Invoices by customer, drawn from the table Invoices.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Chart",
+          "name": "InvoicesByCustomerChart",
+          "text": "Invoices by customer",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Invoices",
+            "Horizontal axis": "CustomerId",
+            "Vertical axis": "Amount"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PaymentsByDateScreen",
+      "kind": "Window",
+      "notes": "Payments, drawn from the table Payments.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Chart",
+          "name": "PaymentsByDateChart",
+          "text": "Payments",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Payments",
+            "Horizontal axis": "Date",
+            "Vertical axis": "Amount"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ExpensesMenu",
+      "kind": "Window",
+      "notes": "First screen: opens each part of the program.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "EmployeesButton",
+          "text": "Employees",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "TripsButton",
+          "text": "Trips",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "ExpensesButton",
+          "text": "Expenses",
+          "notes": "",
+          "x": 648,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "ExpensesByCategoryButton",
+          "text": "Expenses by category",
+          "notes": "",
+          "x": 24,
+          "y": 136,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "EmployeesScreen",
+      "kind": "Window",
+      "notes": "The list of Employees: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewEmployeeButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeEmployeeButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteEmployeeButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "EmployeesGrid",
+          "text": "Employees",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Employees",
+            "Columns, one per line": "Id\nName\nDepartment\nEmail",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "EmployeeForm",
+      "kind": "Window",
+      "notes": "One row of Employees: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Employees.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DepartmentLabel",
+          "text": "Department",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "DepartmentBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Employees.Department"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "EmailLabel",
+          "text": "Email",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "EmailBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Employees.Email",
+            "Format to check": "E-mail"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "TripsScreen",
+      "kind": "Window",
+      "notes": "The list of Trips: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewTripButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeTripButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteTripButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "TripsGrid",
+          "text": "Trips",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Trips",
+            "Columns, one per line": "Id\nEmployeeId\nDestination\nStartDate\nEndDate",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "TripForm",
+      "kind": "Window",
+      "notes": "One row of Trips: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "EmployeeIdLabel",
+          "text": "Employee",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "EmployeeIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Trips.EmployeeId",
+            "Table": "Employees"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DestinationLabel",
+          "text": "Destination",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "DestinationBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Trips.Destination",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "StartDateLabel",
+          "text": "Start date",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "StartDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Trips.StartDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "EndDateLabel",
+          "text": "End date",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "EndDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Trips.EndDate"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ExpensesScreen",
+      "kind": "Window",
+      "notes": "The list of Expenses: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 640,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewExpenseButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeExpenseButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteExpenseButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "ExpensesGrid",
+          "text": "Expenses",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Expenses",
+            "Columns, one per line": "Id\nDate\nEmployeeId\nTripId\nCategory\nAmount\nRefunded",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ExpenseForm",
+      "kind": "Window",
+      "notes": "One row of Expenses: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 640,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Expenses.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "EmployeeIdLabel",
+          "text": "Employee",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "EmployeeIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Expenses.EmployeeId",
+            "Table": "Employees"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TripIdLabel",
+          "text": "Trip",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "TripIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Expenses.TripId",
+            "Table": "Trips"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CategoryLabel",
+          "text": "Category",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "CategoryBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Expenses.Category",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AmountLabel",
+          "text": "Amount",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "AmountBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Expenses.Amount",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "RefundedLabel",
+          "text": "Refunded",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "CheckBox",
+          "name": "RefundedCheck",
+          "text": "Yes",
+          "notes": "",
+          "x": 240,
+          "y": 264,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Expenses.Refunded"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ExpensesByCategoryScreen",
+      "kind": "Window",
+      "notes": "Expenses by category, drawn from the table Expenses.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 640,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Chart",
+          "name": "ExpensesByCategoryChart",
+          "text": "Expenses by category",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Expenses",
+            "Horizontal axis": "Category",
+            "Vertical axis": "Amount"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ContractsMenu",
+      "kind": "Window",
+      "notes": "First screen: opens each part of the program.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 760,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "PartnersButton",
+          "text": "Partners",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "ContractsButton",
+          "text": "Contracts",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "RemindersButton",
+          "text": "Reminders",
+          "notes": "",
+          "x": 648,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "ContractCostsButton",
+          "text": "Cost by partner",
+          "notes": "",
+          "x": 24,
+          "y": 136,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PartnersScreen",
+      "kind": "Window",
+      "notes": "The list of Partners: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 760,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewPartnerButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangePartnerButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeletePartnerButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "PartnersGrid",
+          "text": "Partners",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Partners",
+            "Columns, one per line": "Id\nName\nEmail\nPhone",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PartnerForm",
+      "kind": "Window",
+      "notes": "One row of Partners: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 760,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Partners.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "EmailLabel",
+          "text": "Email",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "EmailBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Partners.Email",
+            "Format to check": "E-mail"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PhoneLabel",
+          "text": "Phone",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "PhoneBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Partners.Phone"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ContractsScreen",
+      "kind": "Window",
+      "notes": "The list of Contracts: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 880,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewContractButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeContractButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteContractButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "ContractsGrid",
+          "text": "Contracts",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Contracts",
+            "Columns, one per line": "Id\nTitle\nPartnerId\nStartDate\nEndDate\nNoticeDate\nYearlyCost\nRenewed",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ContractForm",
+      "kind": "Window",
+      "notes": "One row of Contracts: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 880,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "TitleLabel",
+          "text": "Title",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "TitleBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Contracts.Title",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PartnerIdLabel",
+          "text": "Partner",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "PartnerIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Contracts.PartnerId",
+            "Table": "Partners"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "StartDateLabel",
+          "text": "Start date",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "StartDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Contracts.StartDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "EndDateLabel",
+          "text": "End date",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "EndDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Contracts.EndDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "NoticeDateLabel",
+          "text": "Notice date",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "NoticeDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Contracts.NoticeDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "YearlyCostLabel",
+          "text": "Yearly cost",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "YearlyCostBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 264,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Contracts.YearlyCost",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "RenewedLabel",
+          "text": "Renewed",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "CheckBox",
+          "name": "RenewedCheck",
+          "text": "Yes",
+          "notes": "",
+          "x": 240,
+          "y": 312,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Contracts.Renewed"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "RemindersScreen",
+      "kind": "Window",
+      "notes": "The list of Reminders: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 880,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewReminderButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeReminderButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteReminderButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "RemindersGrid",
+          "text": "Reminders",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Reminders",
+            "Columns, one per line": "Id\nContractId\nDate\nDescription\nDone",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ReminderForm",
+      "kind": "Window",
+      "notes": "One row of Reminders: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 1000,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ContractIdLabel",
+          "text": "Contract",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "ContractIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Reminders.ContractId",
+            "Table": "Contracts"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Reminders.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DescriptionLabel",
+          "text": "Description",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "DescriptionBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Reminders.Description",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DoneLabel",
+          "text": "Done",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "CheckBox",
+          "name": "DoneCheck",
+          "text": "Yes",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Reminders.Done"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ContractCostsScreen",
+      "kind": "Window",
+      "notes": "Cost by partner, drawn from the table Contracts.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 1000,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Chart",
+          "name": "ContractCostsChart",
+          "text": "Cost by partner",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Contracts",
+            "Horizontal axis": "PartnerId",
+            "Vertical axis": "YearlyCost"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PriceScreen",
+      "kind": "Window",
+      "notes": "From the cost to the price that the customer pays.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 1000,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "CostLabel",
+          "text": "Cost",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Cost",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "50"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MarginLabel",
+          "text": "Margin on the cost, in %",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Margin",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "40"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DiscountLabel",
+          "text": "Discount, in %",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Discount",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "0"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TaxRateLabel",
+          "text": "Tax, in %",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "TaxRate",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "20"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "NetPriceLabel",
+          "text": "Price without tax",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "NetPrice",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "TaxLabel",
+          "text": "Tax",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Tax",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "GrossPriceLabel",
+          "text": "Price with tax",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "GrossPrice",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ProfitLabel",
+          "text": "Profit",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Profit",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "MarkRateLabel",
+          "text": "Profit on the price, in %",
+          "notes": "",
+          "x": 24,
+          "y": 456,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "MarkRate",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 456,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Price without tax = cost × (1 + margin / 100).\nThe discount is taken before the tax.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PayScreen",
+      "kind": "Window",
+      "notes": "A simple pay slip.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 1120,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "WorkedLabel",
+          "text": "Hours worked",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Worked",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "172"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "LimitLabel",
+          "text": "Usual hours",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Limit",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "160"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "HourRateLabel",
+          "text": "Pay of one hour",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "HourRate",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "25"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "OvertimeLabel",
+          "text": "Overtime rate, in %",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Overtime",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "125"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ContributionsLabel",
+          "text": "Contributions, in %",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Contributions",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "14"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ExtraLabel",
+          "text": "Overtime hours",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Extra",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "GrossLabel",
+          "text": "Gross pay",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Gross",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "WithheldLabel",
+          "text": "Contributions",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Withheld",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "NetLabel",
+          "text": "Net pay",
+          "notes": "",
+          "x": 24,
+          "y": 456,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Net",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 456,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Hours above the limit are paid at the overtime rate.\nThe contributions of your country can be more detailed: check them before you use the result.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "BreakEvenScreen",
+      "kind": "Window",
+      "notes": "Fixed costs against the margin of each sale.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 1120,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "FixedCostsLabel",
+          "text": "Fixed costs",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "FixedCosts",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "12000"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "UnitPriceLabel",
+          "text": "Price of one unit",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "UnitPrice",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "49"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "UnitCostLabel",
+          "text": "Variable cost of one unit",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "UnitCost",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "19"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SoldLabel",
+          "text": "Units sold",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Sold",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "500"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "UnitMarginLabel",
+          "text": "Margin of one unit",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "UnitMargin",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "UnitsLabel",
+          "text": "Units to sell",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Units",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "TurnoverLabel",
+          "text": "Turnover",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Turnover",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ResultLabel",
+          "text": "Profit or loss",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Result",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "VerdictLabel",
+          "text": "The activity",
+          "notes": "",
+          "x": 24,
+          "y": 456,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Verdict",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 456,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Units = fixed costs / (price - variable cost).\nUnder this number, the activity loses money.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "SavingsScreen",
+      "kind": "Window",
+      "notes": "The capital after some years.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 1120,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "CapitalLabel",
+          "text": "Capital at the start",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Capital",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1000"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PaymentLabel",
+          "text": "Payment each month",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Payment",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "100"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "YearRateLabel",
+          "text": "Yearly rate, in %",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "YearRate",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "3"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "YearsLabel",
+          "text": "Years",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Years",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MonthsLabel",
+          "text": "Number of months",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Months",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "FinalLabel",
+          "text": "Final capital",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Final",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "PaidLabel",
+          "text": "Money that you have paid",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Paid",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "InterestLabel",
+          "text": "Interest earned",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Interest",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Each month: capital × (1 + rate / 12), then the payment.\nThe result neglects taxes and inflation.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "OpenGoalButton",
+          "text": "Goal",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "GoalScreen",
+      "kind": "Window",
+      "notes": "What to put aside each month.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 1240,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "GoalLabel",
+          "text": "Goal",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Goal",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "20000"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "GoalRateLabel",
+          "text": "Yearly rate, in %",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "GoalRate",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "3"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "GoalYearsLabel",
+          "text": "Years",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "GoalYears",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "5"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MonthlyLabel",
+          "text": "Payment each month",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Monthly",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Payment = goal × monthly rate / ((1 + monthly rate) ^ months - 1).",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "InvoicesMenu",
+      "to": "CustomersScreen",
+      "control": "CustomersButton",
+      "label": ""
+    },
+    {
+      "from": "CustomersScreen",
+      "to": "InvoicesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "CustomersScreen",
+      "to": "CustomerForm",
+      "control": "NewCustomerButton",
+      "label": ""
+    },
+    {
+      "from": "CustomerForm",
+      "to": "CustomersScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "InvoicesMenu",
+      "to": "InvoicesScreen",
+      "control": "InvoicesButton",
+      "label": ""
+    },
+    {
+      "from": "InvoicesScreen",
+      "to": "InvoicesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "InvoicesScreen",
+      "to": "InvoiceForm",
+      "control": "NewInvoiceButton",
+      "label": ""
+    },
+    {
+      "from": "InvoiceForm",
+      "to": "InvoicesScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "InvoicesMenu",
+      "to": "PaymentsScreen",
+      "control": "PaymentsButton",
+      "label": ""
+    },
+    {
+      "from": "PaymentsScreen",
+      "to": "InvoicesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "PaymentsScreen",
+      "to": "PaymentForm",
+      "control": "NewPaymentButton",
+      "label": ""
+    },
+    {
+      "from": "PaymentForm",
+      "to": "PaymentsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "InvoicesMenu",
+      "to": "InvoicesByCustomerScreen",
+      "control": "InvoicesByCustomerButton",
+      "label": ""
+    },
+    {
+      "from": "InvoicesByCustomerScreen",
+      "to": "InvoicesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "InvoicesMenu",
+      "to": "PaymentsByDateScreen",
+      "control": "PaymentsByDateButton",
+      "label": ""
+    },
+    {
+      "from": "PaymentsByDateScreen",
+      "to": "InvoicesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "InvoicesMenu",
+      "control": "OpenInvoicesMenuButton",
+      "label": ""
+    },
+    {
+      "from": "InvoicesMenu",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "ExpensesMenu",
+      "to": "EmployeesScreen",
+      "control": "EmployeesButton",
+      "label": ""
+    },
+    {
+      "from": "EmployeesScreen",
+      "to": "ExpensesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "EmployeesScreen",
+      "to": "EmployeeForm",
+      "control": "NewEmployeeButton",
+      "label": ""
+    },
+    {
+      "from": "EmployeeForm",
+      "to": "EmployeesScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "ExpensesMenu",
+      "to": "TripsScreen",
+      "control": "TripsButton",
+      "label": ""
+    },
+    {
+      "from": "TripsScreen",
+      "to": "ExpensesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "TripsScreen",
+      "to": "TripForm",
+      "control": "NewTripButton",
+      "label": ""
+    },
+    {
+      "from": "TripForm",
+      "to": "TripsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "ExpensesMenu",
+      "to": "ExpensesScreen",
+      "control": "ExpensesButton",
+      "label": ""
+    },
+    {
+      "from": "ExpensesScreen",
+      "to": "ExpensesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "ExpensesScreen",
+      "to": "ExpenseForm",
+      "control": "NewExpenseButton",
+      "label": ""
+    },
+    {
+      "from": "ExpenseForm",
+      "to": "ExpensesScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "ExpensesMenu",
+      "to": "ExpensesByCategoryScreen",
+      "control": "ExpensesByCategoryButton",
+      "label": ""
+    },
+    {
+      "from": "ExpensesByCategoryScreen",
+      "to": "ExpensesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "ExpensesMenu",
+      "control": "OpenExpensesMenuButton",
+      "label": ""
+    },
+    {
+      "from": "ExpensesMenu",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "ContractsMenu",
+      "to": "PartnersScreen",
+      "control": "PartnersButton",
+      "label": ""
+    },
+    {
+      "from": "PartnersScreen",
+      "to": "ContractsMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "PartnersScreen",
+      "to": "PartnerForm",
+      "control": "NewPartnerButton",
+      "label": ""
+    },
+    {
+      "from": "PartnerForm",
+      "to": "PartnersScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "ContractsMenu",
+      "to": "ContractsScreen",
+      "control": "ContractsButton",
+      "label": ""
+    },
+    {
+      "from": "ContractsScreen",
+      "to": "ContractsMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "ContractsScreen",
+      "to": "ContractForm",
+      "control": "NewContractButton",
+      "label": ""
+    },
+    {
+      "from": "ContractForm",
+      "to": "ContractsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "ContractsMenu",
+      "to": "RemindersScreen",
+      "control": "RemindersButton",
+      "label": ""
+    },
+    {
+      "from": "RemindersScreen",
+      "to": "ContractsMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "RemindersScreen",
+      "to": "ReminderForm",
+      "control": "NewReminderButton",
+      "label": ""
+    },
+    {
+      "from": "ReminderForm",
+      "to": "RemindersScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "ContractsMenu",
+      "to": "ContractCostsScreen",
+      "control": "ContractCostsButton",
+      "label": ""
+    },
+    {
+      "from": "ContractCostsScreen",
+      "to": "ContractsMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "ContractsMenu",
+      "control": "OpenContractsMenuButton",
+      "label": ""
+    },
+    {
+      "from": "ContractsMenu",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "PriceScreen",
+      "control": "OpenPriceScreenButton",
+      "label": ""
+    },
+    {
+      "from": "PriceScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "PayScreen",
+      "control": "OpenPayScreenButton",
+      "label": ""
+    },
+    {
+      "from": "PayScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "BreakEvenScreen",
+      "control": "OpenBreakEvenScreenButton",
+      "label": ""
+    },
+    {
+      "from": "BreakEvenScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "SavingsScreen",
+      "to": "GoalScreen",
+      "control": "OpenGoalButton",
+      "label": ""
+    },
+    {
+      "from": "GoalScreen",
+      "to": "SavingsScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "SavingsScreen",
+      "control": "OpenSavingsScreenButton",
+      "label": ""
+    },
+    {
+      "from": "SavingsScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    }
+  ],
+  "functions": [
+    {
+      "name": "SearchCustomers",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:CustomersScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:CustomersScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Customers"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:CustomersScreen.CustomersGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeCustomer",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:CustomersScreen.ChangeCustomerButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Customers"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:CustomerForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveCustomer",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:CustomerForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Customers",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:CustomersScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteCustomer",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:CustomersScreen.DeleteCustomerButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Customers",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchInvoices",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InvoicesScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:InvoicesScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Invoices"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:InvoicesScreen.InvoicesGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeInvoice",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InvoicesScreen.ChangeInvoiceButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Invoices"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:InvoiceForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveInvoice",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InvoiceForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Invoices",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:InvoicesScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteInvoice",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InvoicesScreen.DeleteInvoiceButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Invoices",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchPayments",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PaymentsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:PaymentsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Payments"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PaymentsScreen.PaymentsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangePayment",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PaymentsScreen.ChangePaymentButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Payments"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:PaymentForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SavePayment",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PaymentForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Payments",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:PaymentsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeletePayment",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PaymentsScreen.DeletePaymentButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Payments",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchEmployees",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:EmployeesScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:EmployeesScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Employees"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:EmployeesScreen.EmployeesGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeEmployee",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:EmployeesScreen.ChangeEmployeeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Employees"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:EmployeeForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveEmployee",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:EmployeeForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Employees",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:EmployeesScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteEmployee",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:EmployeesScreen.DeleteEmployeeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Employees",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchTrips",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TripsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:TripsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Trips"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TripsScreen.TripsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeTrip",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TripsScreen.ChangeTripButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Trips"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:TripForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveTrip",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TripForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Trips",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:TripsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteTrip",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TripsScreen.DeleteTripButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Trips",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchExpenses",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ExpensesScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:ExpensesScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Expenses"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ExpensesScreen.ExpensesGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeExpense",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ExpensesScreen.ChangeExpenseButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Expenses"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ExpenseForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveExpense",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ExpenseForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Expenses",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ExpensesScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteExpense",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ExpensesScreen.DeleteExpenseButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Expenses",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchPartners",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PartnersScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:PartnersScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Partners"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PartnersScreen.PartnersGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangePartner",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PartnersScreen.ChangePartnerButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Partners"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:PartnerForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SavePartner",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PartnerForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Partners",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:PartnersScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeletePartner",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PartnersScreen.DeletePartnerButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Partners",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchContracts",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ContractsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:ContractsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Contracts"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ContractsScreen.ContractsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeContract",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ContractsScreen.ChangeContractButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Contracts"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ContractForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveContract",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ContractForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Contracts",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ContractsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteContract",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ContractsScreen.DeleteContractButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Contracts",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchReminders",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RemindersScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:RemindersScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Reminders"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:RemindersScreen.RemindersGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeReminder",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RemindersScreen.ChangeReminderButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Reminders"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ReminderForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveReminder",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ReminderForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Reminders",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:RemindersScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteReminder",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RemindersScreen.DeleteReminderButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Reminders",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputePrice",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PriceScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Cost * (1 + Margin / 100) * (1 - Discount / 100), 2)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PriceScreen.NetPrice",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(NetPrice * TaxRate / 100, 2)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PriceScreen.Tax",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(NetPrice + Tax, 2)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PriceScreen.GrossPrice",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(NetPrice - Cost, 2)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PriceScreen.Profit",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(NetPrice = 0, 0, round(100 * Profit / NetPrice, 2))",
+          "x": 260,
+          "y": 280
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PriceScreen.MarkRate",
+          "detail": "",
+          "x": 480,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "label": ""
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputePay",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PayScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "max(0, Worked - Limit)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PayScreen.Extra",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round((Worked - Extra) * HourRate + Extra * HourRate * Overtime / 100, 2)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PayScreen.Gross",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Gross * Contributions / 100, 2)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PayScreen.Withheld",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Gross - Withheld, 2)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PayScreen.Net",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeBreakEven",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:BreakEvenScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(UnitPrice - UnitCost, 2)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BreakEvenScreen.UnitMargin",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(UnitMargin <= 0, 'never', ceil(FixedCosts / if(UnitMargin <= 0, 1, UnitMargin)))",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BreakEvenScreen.Units",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Sold * UnitPrice, 2)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BreakEvenScreen.Turnover",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Sold * UnitMargin - FixedCosts, 2)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BreakEvenScreen.Result",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Result >= 0, 'earns money', 'loses money')",
+          "x": 260,
+          "y": 280
+        },
+        {
+          "kind": "Set value",
+          "target": "control:BreakEvenScreen.Verdict",
+          "detail": "",
+          "x": 480,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "label": ""
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeSavings",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:SavingsScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "Years * 12",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SavingsScreen.Months",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(if(YearRate = 0, Capital + Payment * Months, Capital * (1 + YearRate / 1200) ^ Months + Payment * ((1 + YearRate / 1200) ^ Months - 1) / (YearRate / 1200)), 2)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SavingsScreen.Final",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Capital + Payment * Months, 2)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SavingsScreen.Paid",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Final - Paid, 2)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SavingsScreen.Interest",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeGoal",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:GoalScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(if(GoalRate = 0, Goal / (GoalYears * 12), Goal * (GoalRate / 1200) / ((1 + GoalRate / 1200) ^ (GoalYears * 12) - 1)), 2)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:GoalScreen.Monthly",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "MainData",
+      "kind": "SQLite",
+      "location": "data/MainData.db",
+      "tables": "Customers: Id integer key, Name text required, Email text, Address text, City text\nInvoices: Id integer key, Number text required unique, Date date, CustomerId integer references Customers.Id, Amount real, DueDate date, Paid boolean\nPayments: Id integer key, Date date, InvoiceId integer references Invoices.Id, Amount real, Method text required\nEmployees: Id integer key, Name text required, Department text, Email text\nTrips: Id integer key, EmployeeId integer references Employees.Id, Destination text required, StartDate date, EndDate date\nExpenses: Id integer key, Date date, EmployeeId integer references Employees.Id, TripId integer references Trips.Id, Category text required, Amount real, Refunded boolean\nPartners: Id integer key, Name text required, Email text, Phone text\nContracts: Id integer key, Title text required, PartnerId integer references Partners.Id, StartDate date, EndDate date, NoticeDate date, YearlyCost real, Renewed boolean\nReminders: Id integer key, ContractId integer references Contracts.Id, Date date, Description text required, Done boolean\nindex InvoicesByCustomerId on Invoices: CustomerId\nindex PaymentsByInvoiceId on Payments: InvoiceId\nindex TripsByEmployeeId on Trips: EmployeeId\nindex ExpensesByEmployeeId on Expenses: EmployeeId\nindex ExpensesByTripId on Expenses: TripId\nindex ContractsByPartnerId on Contracts: PartnerId\nindex RemindersByContractId on Reminders: ContractId",
+      "notes": "",
+      "properties": {
+        "First rows to add": "Customers: Blue Lake Ltd, office@bluelake.example, 4 Lake Street, Geneva\nCustomers: Rossi Studio, info@rossi.example, 12 Via Roma, Lugano\nCustomers: North Bakery, hello@north.example, 7 Mill Road, Basel\nInvoices: 2026-001, 2026-01-12, 1, 1250.50, 2026-02-11, yes\nInvoices: 2026-002, 2026-01-20, 2, 480, 2026-02-19, no\nInvoices: 2026-003, 2026-02-02, 1, 960, 2026-03-04, no\nInvoices: 2026-004, 2026-02-14, 3, 215.75, 2026-03-16, no\nPayments: 2026-02-05, 1, 1250.50, Bank transfer\nEmployees: Anna Keller, Sales, anna@office.example\nEmployees: Marco Bianchi, Workshop, marco@office.example\nTrips: 1, Zurich, 2026-01-15, 2026-01-16\nExpenses: 2026-01-15, 1, 1, Train, 98, yes\nExpenses: 2026-01-15, 1, 1, Hotel, 145, yes\nExpenses: 2026-02-03, 2, , Tools, 62.40, no\nPartners: Swift Energy, contracts@swift.example, +41 22 000 00 01\nContracts: Electricity of the office, 1, 2025-01-01, 2026-12-31, 2026-09-30, 2400, no\nReminders: 1, 2026-09-15, Compare the offers, no"
+      }
+    }
+  ],
+  "models": [],
+  "agents": []
+}

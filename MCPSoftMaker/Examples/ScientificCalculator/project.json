@@ -1,0 +1,3990 @@
+{
+  "format": 1,
+  "name": "ScientificCalculator",
+  "codeName": "",
+  "description": "A calculator with its keypad, its memory and eight tools: percentages, triangles, volumes, vectors, equations, statistics.",
+  "category": "Science and education",
+  "guide": "Run it: the menu opens each tool. In FUNCTIONS, open PressEquals to see how the display is computed, then add your own key.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "avalonia",
+  "tools": "",
+  "license": "MIT",
+  "author": "",
+  "complete": false,
+  "written": true,
+  "tests": true,
+  "continuousIntegration": true,
+  "docker": false,
+  "apiServer": false,
+  "security": "",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The first screen: one button for each tool.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ProgramTitle",
+          "text": "Scientific Calculator",
+          "notes": "",
+          "x": 24,
+          "y": 16,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "28",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenKeypadScreenButton",
+          "text": "Pocket calculator",
+          "notes": "",
+          "x": 24,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenPercentageScreenButton",
+          "text": "Percentages and proportions",
+          "notes": "",
+          "x": 336,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenTriangleScreenButton",
+          "text": "Triangles",
+          "notes": "",
+          "x": 648,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenVolumeScreenButton",
+          "text": "Volumes",
+          "notes": "",
+          "x": 24,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenVectorScreenButton",
+          "text": "Vectors",
+          "notes": "",
+          "x": 336,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenSystemScreenButton",
+          "text": "Linear systems",
+          "notes": "",
+          "x": 648,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenNormalScreenButton",
+          "text": "Normal law",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenSequenceTermScreenButton",
+          "text": "Number sequences",
+          "notes": "",
+          "x": 336,
+          "y": 360,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "KeypadScreen",
+      "kind": "Window",
+      "notes": "One button for each key. The user can also type in the display.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "Display",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 592,
+          "height": 56,
+          "properties": {
+            "Font size": "28",
+            "Alignment": "Right"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "LastFormula",
+          "text": "=",
+          "notes": "",
+          "x": 24,
+          "y": 84,
+          "width": 592,
+          "height": 28,
+          "properties": {
+            "Alignment": "Right"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MemoryLabel",
+          "text": "Memory",
+          "notes": "",
+          "x": 640,
+          "y": 24,
+          "width": 144,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Memory",
+          "text": "=",
+          "notes": "",
+          "x": 792,
+          "y": 24,
+          "width": 144,
+          "height": 32,
+          "properties": {
+            "Value at the start": "0"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "HistoryLabel",
+          "text": "Last results",
+          "notes": "",
+          "x": 640,
+          "y": 80,
+          "width": 296,
+          "height": 32
+        },
+        {
+          "kind": "TextArea",
+          "name": "History",
+          "text": "",
+          "notes": "",
+          "x": 640,
+          "y": 120,
+          "width": 296,
+          "height": 472,
+          "properties": {
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ClearKey",
+          "text": "C",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#B4443C"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenKey",
+          "text": "(",
+          "notes": "",
+          "x": 144,
+          "y": 120,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "CloseKey",
+          "text": ")",
+          "notes": "",
+          "x": 264,
+          "y": 120,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackKey",
+          "text": "⌫",
+          "notes": "",
+          "x": 384,
+          "y": 120,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#B4443C"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "RootKey",
+          "text": "√",
+          "notes": "",
+          "x": 504,
+          "y": 120,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit7Key",
+          "text": "7",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit8Key",
+          "text": "8",
+          "notes": "",
+          "x": 144,
+          "y": 216,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit9Key",
+          "text": "9",
+          "notes": "",
+          "x": 264,
+          "y": 216,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "DivideKey",
+          "text": "÷",
+          "notes": "",
+          "x": 384,
+          "y": 216,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "PowerKey",
+          "text": "xʸ",
+          "notes": "",
+          "x": 504,
+          "y": 216,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit4Key",
+          "text": "4",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit5Key",
+          "text": "5",
+          "notes": "",
+          "x": 144,
+          "y": 312,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit6Key",
+          "text": "6",
+          "notes": "",
+          "x": 264,
+          "y": 312,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "TimesKey",
+          "text": "×",
+          "notes": "",
+          "x": 384,
+          "y": 312,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "PercentKey",
+          "text": "%",
+          "notes": "",
+          "x": 504,
+          "y": 312,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit1Key",
+          "text": "1",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit2Key",
+          "text": "2",
+          "notes": "",
+          "x": 144,
+          "y": 408,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit3Key",
+          "text": "3",
+          "notes": "",
+          "x": 264,
+          "y": 408,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "MinusKey",
+          "text": "−",
+          "notes": "",
+          "x": 384,
+          "y": 408,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "MemoryAddKey",
+          "text": "M+",
+          "notes": "",
+          "x": 504,
+          "y": 408,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "Digit0Key",
+          "text": "0",
+          "notes": "",
+          "x": 24,
+          "y": 504,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "PointKey",
+          "text": ".",
+          "notes": "",
+          "x": 144,
+          "y": 504,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "EqualsKey",
+          "text": "=",
+          "notes": "",
+          "x": 264,
+          "y": 504,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2E7D4F",
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "PlusKey",
+          "text": "+",
+          "notes": "",
+          "x": 384,
+          "y": 504,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "MemoryReadKey",
+          "text": "MR",
+          "notes": "",
+          "x": 504,
+          "y": 504,
+          "width": 112,
+          "height": 88,
+          "properties": {
+            "Font size": "28",
+            "Background color": "#2A6F97"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 596,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PercentageScreen",
+      "kind": "Window",
+      "notes": "A part of a whole, and a change.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "WholeLabel",
+          "text": "Whole",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "Whole",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "250"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "RateLabel",
+          "text": "Rate, in %",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "Rate",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "15"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "OldValueLabel",
+          "text": "Old value",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "OldValue",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "80"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "NewValueLabel",
+          "text": "New value",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "NewValue",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "100"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PartLabel",
+          "text": "Part",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Part",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "IncreasedLabel",
+          "text": "Whole plus the part",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Increased",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ReducedLabel",
+          "text": "Whole minus the part",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Reduced",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ChangeLabel",
+          "text": "Change, in %",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Change",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Part = whole × rate / 100.\nChange = 100 × (new - old) / old.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "OpenProportionButton",
+          "text": "Proportion",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ProportionScreen",
+      "kind": "Window",
+      "notes": "If A gives B, then C gives X.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "GivenALabel",
+          "text": "A",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "GivenA",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "3"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "GivenBLabel",
+          "text": "B",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "GivenB",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "12"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "GivenCLabel",
+          "text": "C",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "GivenC",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "7"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "UnknownXLabel",
+          "text": "X",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "UnknownX",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "X = B × C / A.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "TriangleScreen",
+      "kind": "Window",
+      "notes": "A triangle from its three sides.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "SideALabel",
+          "text": "Side a",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "SideA",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "3"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SideBLabel",
+          "text": "Side b",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "SideB",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "4"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SideCLabel",
+          "text": "Side c",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "SideC",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "5"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ShapeLabel",
+          "text": "Kind",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Shape",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "AngleALabel",
+          "text": "Angle A, in degrees",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "AngleA",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "AngleBLabel",
+          "text": "Angle B, in degrees",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "AngleB",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "AngleCLabel",
+          "text": "Angle C, in degrees",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "AngleC",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "PerimeterLabel",
+          "text": "Perimeter",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Perimeter",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "TriangleAreaLabel",
+          "text": "Area",
+          "notes": "",
+          "x": 24,
+          "y": 456,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "TriangleArea",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 456,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Angles: law of cosines.\nArea: formula of Heron.\nA side is always shorter than the sum of the two others.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "VolumeScreen",
+      "kind": "Window",
+      "notes": "The volume and the surface of the usual solids.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "SolidLabel",
+          "text": "Solid",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "Solid",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Items, one per line": "sphere\ncylinder\ncone\nbox",
+            "Value at the start": "sphere"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "RadiusLabel",
+          "text": "Radius or side",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "Radius",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "3"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SolidHeightLabel",
+          "text": "Height",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "SolidHeight",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "5"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SolidVolumeLabel",
+          "text": "Volume",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "SolidVolume",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "SurfaceLabel",
+          "text": "Surface",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Surface",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Sphere: 4/3 π r³. Cylinder: π r² h. Cone: a third of the cylinder. Box: r is the length and h the height, with a square base of side r.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "VectorScreen",
+      "kind": "Window",
+      "notes": "Two vectors of the space.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "AxLabel",
+          "text": "A, x",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "Ax",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AyLabel",
+          "text": "A, y",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "Ay",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "2"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AzLabel",
+          "text": "A, z",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "Az",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "3"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "BxLabel",
+          "text": "B, x",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "Bx",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "4"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ByLabel",
+          "text": "B, y",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "By",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "5"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "BzLabel",
+          "text": "B, z",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "Bz",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "6"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ScalarLabel",
+          "text": "Scalar product",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Scalar",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "CrossLabel",
+          "text": "Vector product",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Cross",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "LengthALabel",
+          "text": "Length of A",
+          "notes": "",
+          "x": 24,
+          "y": 456,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "LengthA",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 456,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "VectorAngleLabel",
+          "text": "Angle, in degrees",
+          "notes": "",
+          "x": 24,
+          "y": 504,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "VectorAngle",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 504,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Scalar product: sum of the products.\nThe vector product is at right angles to both vectors.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "SystemScreen",
+      "kind": "Window",
+      "notes": "a x + b y = e and c x + d y = f.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "CoefALabel",
+          "text": "a",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "CoefA",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "2"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CoefBLabel",
+          "text": "b",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "CoefB",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CoefCLabel",
+          "text": "c",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "CoefC",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CoefDLabel",
+          "text": "d",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "CoefD",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "3"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CoefELabel",
+          "text": "e",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "CoefE",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "5"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CoefFLabel",
+          "text": "f",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "CoefF",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DeterminantLabel",
+          "text": "Determinant",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Determinant",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "UnknownXLabel",
+          "text": "x",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "UnknownX",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "UnknownYLabel",
+          "text": "y",
+          "notes": "",
+          "x": 24,
+          "y": 456,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "UnknownY",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 456,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "InverseLabel",
+          "text": "Inverse matrix",
+          "notes": "",
+          "x": 24,
+          "y": 504,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Inverse",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 504,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Rule of Cramer: x = (e d - b f) / determinant.\nWhen the determinant is zero, the lines are parallel.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "NormalScreen",
+      "kind": "Window",
+      "notes": "Where a value stands in a population.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "PopulationMeanLabel",
+          "text": "Mean",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "PopulationMean",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "100"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PopulationDeviationLabel",
+          "text": "Standard deviation",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "PopulationDeviation",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "15"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ObservedLabel",
+          "text": "Value",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "Observed",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "120"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ScoreLabel",
+          "text": "Standard score z",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Score",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "DensityLabel",
+          "text": "Density",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Density",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "UnderLabel",
+          "text": "Part under the value, in %",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Under",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "IntervalLabel",
+          "text": "95 % of the values",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Interval",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "z = (value - mean) / deviation.\n68 % of the values are within one deviation, 95 % within two.\nThe part under the value uses the formula of Zelen and Severo, exact to 0.00001.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "SequenceTermScreen",
+      "kind": "Window",
+      "notes": "The term of a rank and the sum of the first ones.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "FirstTermLabel",
+          "text": "First term",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "FirstTerm",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "2"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "StepLabel",
+          "text": "Step or ratio",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "Step",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "3"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "RankLabel",
+          "text": "Rank n",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "Rank",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ArithmeticTermLabel",
+          "text": "Arithmetic term",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "ArithmeticTerm",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ArithmeticSumLabel",
+          "text": "Arithmetic sum",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "ArithmeticSum",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "GeometricTermLabel",
+          "text": "Geometric term",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "GeometricTerm",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "GeometricSumLabel",
+          "text": "Geometric sum",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "GeometricSum",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Arithmetic: u(n) = first + (n - 1) × step.\nGeometric: u(n) = first × ratio ^ (n - 1).",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "MainWindow",
+      "to": "KeypadScreen",
+      "control": "OpenKeypadScreenButton",
+      "label": ""
+    },
+    {
+      "from": "KeypadScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "PercentageScreen",
+      "to": "ProportionScreen",
+      "control": "OpenProportionButton",
+      "label": ""
+    },
+    {
+      "from": "ProportionScreen",
+      "to": "PercentageScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "PercentageScreen",
+      "control": "OpenPercentageScreenButton",
+      "label": ""
+    },
+    {
+      "from": "PercentageScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "TriangleScreen",
+      "control": "OpenTriangleScreenButton",
+      "label": ""
+    },
+    {
+      "from": "TriangleScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "VolumeScreen",
+      "control": "OpenVolumeScreenButton",
+      "label": ""
+    },
+    {
+      "from": "VolumeScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "VectorScreen",
+      "control": "OpenVectorScreenButton",
+      "label": ""
+    },
+    {
+      "from": "VectorScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "SystemScreen",
+      "control": "OpenSystemScreenButton",
+      "label": ""
+    },
+    {
+      "from": "SystemScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "NormalScreen",
+      "control": "OpenNormalScreenButton",
+      "label": ""
+    },
+    {
+      "from": "NormalScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "SequenceTermScreen",
+      "control": "OpenSequenceTermScreenButton",
+      "label": ""
+    },
+    {
+      "from": "SequenceTermScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    }
+  ],
+  "functions": [
+    {
+      "name": "PressClear",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.ClearKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "=''"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressOpen",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.OpenKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}("
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressClose",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.CloseKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display})"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressBack",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.BackKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "=left(Display, length(Display) - 1)"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressRoot",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.RootKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}sqrt("
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressDigit7",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.Digit7Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}7"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressDigit8",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.Digit8Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}8"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressDigit9",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.Digit9Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}9"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressDivide",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.DivideKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}/"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressPower",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.PowerKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}^"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressDigit4",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.Digit4Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}4"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressDigit5",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.Digit5Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}5"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressDigit6",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.Digit6Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}6"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressTimes",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.TimesKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}*"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressPercent",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.PercentKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}%"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressDigit1",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.Digit1Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}1"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressDigit2",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.Digit2Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}2"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressDigit3",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.Digit3Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}3"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressMinus",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.MinusKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}-"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressMemoryAdd",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.MemoryAddKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Memory",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "=Memory + Display"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressDigit0",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.Digit0Key",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}0"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressPoint",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.PointKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}."
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressEquals",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.EqualsKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "{Display} ="
+          }
+        },
+        {
+          "kind": "Read value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Evaluate formula",
+          "target": "",
+          "detail": "The formula of the display",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.History",
+          "detail": "",
+          "x": 480,
+          "y": 160,
+          "properties": {
+            "Value": "{LastFormula} {Display}\n{History}"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressPlus",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.PlusKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}+"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "PressMemoryRead",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:KeypadScreen.MemoryReadKey",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.Display",
+          "detail": "",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Value": "{Display}{Memory}"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputePercentage",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PercentageScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Whole * Rate / 100, 6)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PercentageScreen.Part",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Whole + Part, 6)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PercentageScreen.Increased",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Whole - Part, 6)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PercentageScreen.Reduced",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(100 * (NewValue - OldValue) / OldValue, 4)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PercentageScreen.Change",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeProportion",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ProportionScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(GivenB * GivenC / GivenA, 8)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ProportionScreen.UnknownX",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeTriangle",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TriangleScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(SideA + SideB <= SideC or SideA + SideC <= SideB or SideB + SideC <= SideA, 'impossible', if(SideA = SideB and SideB = SideC, 'equilateral', if(SideA = SideB or SideB = SideC or SideA = SideC, 'isosceles', 'any')))",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TriangleScreen.Shape",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(degrees(acos((SideB ^ 2 + SideC ^ 2 - SideA ^ 2) / (2 * SideB * SideC))), 4)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TriangleScreen.AngleA",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(degrees(acos((SideA ^ 2 + SideC ^ 2 - SideB ^ 2) / (2 * SideA * SideC))), 4)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TriangleScreen.AngleB",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(180 - AngleA - AngleB, 4)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TriangleScreen.AngleC",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "SideA + SideB + SideC",
+          "x": 260,
+          "y": 280
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TriangleScreen.Perimeter",
+          "detail": "",
+          "x": 480,
+          "y": 280
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(sqrt(Perimeter / 2 * (Perimeter / 2 - SideA) * (Perimeter / 2 - SideB) * (Perimeter / 2 - SideC)), 6)",
+          "x": 700,
+          "y": 280
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TriangleScreen.TriangleArea",
+          "detail": "",
+          "x": 40,
+          "y": 400
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "label": ""
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "label": ""
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "label": ""
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeVolume",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:VolumeScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(if(Solid = 'sphere', 4 / 3 * pi * Radius ^ 3, if(Solid = 'cylinder', pi * Radius ^ 2 * SolidHeight, if(Solid = 'cone', pi * Radius ^ 2 * SolidHeight / 3, Radius ^ 2 * SolidHeight))), 6)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:VolumeScreen.SolidVolume",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(if(Solid = 'sphere', 4 * pi * Radius ^ 2, if(Solid = 'cylinder', 2 * pi * Radius * (Radius + SolidHeight), if(Solid = 'cone', pi * Radius * (Radius + sqrt(Radius ^ 2 + SolidHeight ^ 2)), 2 * Radius ^ 2 + 4 * Radius * SolidHeight))), 6)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:VolumeScreen.Surface",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeVector",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:VectorScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "Ax * Bx + Ay * By + Az * Bz",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:VectorScreen.Scalar",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "join('(', Ay * Bz - Az * By, '; ', Az * Bx - Ax * Bz, '; ', Ax * By - Ay * Bx, ')')",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:VectorScreen.Cross",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(sqrt(Ax ^ 2 + Ay ^ 2 + Az ^ 2), 6)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:VectorScreen.LengthA",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(degrees(acos(min(1, max(-1, Scalar / (LengthA * sqrt(Bx ^ 2 + By ^ 2 + Bz ^ 2)))))), 4)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:VectorScreen.VectorAngle",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeSystem",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:SystemScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "CoefA * CoefD - CoefB * CoefC",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SystemScreen.Determinant",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Determinant = 0, 'none or many', round((CoefE * CoefD - CoefB * CoefF) / Determinant, 8))",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SystemScreen.UnknownX",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Determinant = 0, 'none or many', round((CoefA * CoefF - CoefE * CoefC) / Determinant, 8))",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SystemScreen.UnknownY",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Determinant = 0, 'none', join('[', round(CoefD / Determinant, 4), ' ', round(-CoefB / Determinant, 4), '; ', round(-CoefC / Determinant, 4), ' ', round(CoefA / Determinant, 4), ']'))",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SystemScreen.Inverse",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeNormal",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:NormalScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round((Observed - PopulationMean) / PopulationDeviation, 6)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:NormalScreen.Score",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(exp(-(Score ^ 2) / 2) / (PopulationDeviation * sqrt(2 * pi)), 8)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:NormalScreen.Density",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(100 * if(Score >= 0, 1 - exp(-(Score ^ 2) / 2) / sqrt(2 * pi) * (0.4361836 / (1 + 0.33267 * abs(Score)) - 0.1201676 / (1 + 0.33267 * abs(Score)) ^ 2 + 0.937298 / (1 + 0.33267 * abs(Score)) ^ 3), exp(-(Score ^ 2) / 2) / sqrt(2 * pi) * (0.4361836 / (1 + 0.33267 * abs(Score)) - 0.1201676 / (1 + 0.33267 * abs(Score)) ^ 2 + 0.937298 / (1 + 0.33267 * abs(Score)) ^ 3)), 3)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:NormalScreen.Under",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "join(round(PopulationMean - 1.96 * PopulationDeviation, 2), ' to ', round(PopulationMean + 1.96 * PopulationDeviation, 2))",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:NormalScreen.Interval",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeSequenceTerm",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:SequenceTermScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "FirstTerm + (Rank - 1) * Step",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SequenceTermScreen.ArithmeticTerm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "Rank * (FirstTerm + ArithmeticTerm) / 2",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SequenceTermScreen.ArithmeticSum",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "FirstTerm * Step ^ (Rank - 1)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SequenceTermScreen.GeometricTerm",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Step = 1, FirstTerm * Rank, FirstTerm * (Step ^ Rank - 1) / (Step - 1))",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SequenceTermScreen.GeometricSum",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "data": [],
+  "models": [],
+  "agents": []
+}

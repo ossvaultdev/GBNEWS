@@ -124,10 +124,12 @@ Ihre Projekte bleiben erhalten. Die Datenbank einer früheren Version wird beim 
 5. Das erste Kompilieren dauert etwas länger. Wenn der Server bereit ist, erscheint **OPEN IN BROWSER**: Klicken Sie darauf.
 6. Klicken Sie auf **STOP**, wenn Sie fertig sind.
 
-Es gibt 65 Beispiele:
+Es gibt 75 Beispiele:
 
-- **WORKING PROGRAM** (18): Der Code und seine Tests sind enthalten. Sie brauchen kein Claude-Konto.
+- **WORKING PROGRAM** (28): Der Code und seine Tests sind enthalten. Sie brauchen kein Claude-Konto.
 - **DESIGN** (47): Die Bildschirme, Verbindungen, Funktionen und Daten sind gezeichnet, und das Projekt beginnt mit einem leeren ersten Bildschirm. Ändern Sie den Entwurf nach Wunsch und lassen Sie dann Claude Code das Programm schreiben (Kapitel 6).
+
+Ein **DESIGN**-Beispiel ist eine Struktur, kein fertiges Programm. Öffnen Sie nach dem Import **CODE AGENT**, klicken Sie auf **WHOLE DESIGN** und dann auf **GENERATE**, um das fertige Programm zu erhalten. MCPSoftMaker erinnert Sie daran.
 
 ![Zwei Beispiele im Browser](../images/example-sites.png)
 
@@ -223,7 +225,7 @@ Alles wird während der Arbeit gespeichert: Es gibt keine Schaltfläche zum Spei
 2. Ziehen Sie einen Plug, etwa eine Schaltfläche oder eine Tabelle, aus der **PALETTE** auf den Bildschirm. Ein Doppelklick fügt ihn auch hinzu. Die Liste über der Palette wählt ein Fachgebiet.
 3. Verschieben Sie ihn mit der Maus oder den Pfeiltasten. Ziehen Sie das Quadrat unten rechts, um die Größe zu ändern. **Delete** entfernt ihn.
 4. Geben Sie ihm rechts einen klaren Namen (**name**) (`SaveButton`, nicht `Button7`) und schreiben Sie in einem Satz, was er tut (**what it does**). Diesem Satz folgt Claude Code.
-5. **ADD READY-MADE SCREENS** zeichnet die Bildschirme eines ganzen Fachgebiets, die Sie dann ändern.
+5. **ADD READY-MADE SCREENS** zeichnet die Bildschirme eines ganzen Fachgebiets, die Sie dann ändern. Jedes der zwölf Gebiete hat mindestens zehn Sätze.
 
 ### 5.2 Von einem Bildschirm zum anderen: LINKS
 
@@ -300,8 +302,17 @@ Innerhalb einer Datei sichert die Datenbank eine Verbindung selbst. Bei einer Ve
 
 ### 5.5 Ein Modell oder ein Agent
 
-- **MODELS** führt Sie in fünf Schritten: Trainieren Sie ein kleines Modell mit eigenen Texten, oder verwenden Sie ein Ollama-Modell.
+- **MODELS**: ein Assistent (Scenario, Data, Train, Evaluate, Use), der ein kleines Modell auf Ihrem Computer trainiert: Texterzeugung, Einordnung von Texten, Fragen und Antworten, Vorhersage einer Zahl oder Textgruppen. Er verwendet auch die Modelle von Ollama und 24 Mikromodelle von Microsoft und anderen Firmen, trainiert ein Modell erneut und verbindet mehrere Modelle zu einem einzigen.
+- **Micro models**: Eine Liste nennt 24 kleine Modelle von Microsoft, Google, Meta, IBM und anderen, die ein gewöhnlicher Computer mit Ollama ausführt. **OPEN ITS PAGE** und **OPEN IT IN OLLAMA** öffnen ihre Links. Eine Rolle und einige Beispiele machen daraus einen Spezialisten.
+- **TRAIN AGAIN OR CHANGE**: Ein Modell lernt neue Daten und behält, was es weiß. Das Ergebnis vergleicht die beiden Versionen mit denselben Daten.
+- **CARD**: Jedes Modell hat seine Etiketten, seine Versionen, seine gemessene Qualität und seine Anleitung.
+- **PLUG IT IN A SCREEN** und **TOOL OF THE AGENTS**: Das Modell wird zu einem Plug mit eigenem Bildschirm oder zu einem Werkzeug, das die Agenten des Programms aufrufen.
+- **Combined model**: Legen Sie die Modelle in eine Zeichenfläche und verbinden Sie ihre Kästen. Die Antwort des einen geht an das nächste, ein Wort an einer Verbindung wählt den Weg, und **VOTE** behält die häufigste Antwort. Das Ergebnis ist ein einziges Modell.
 - **AGENTS** fügt einen KI-Agenten hinzu. Wählen Sie **Assistant** oder **Researcher** in **Start from**, ändern Sie seine Anweisungen und Grenzen und fügen Sie ihn dann hinzu.
+
+![MODELS](../images/combine.png)
+
+*MODELS: mehrere Modelle, zu einem verbunden.*
 
 Ein Claude-Agent wird pro Verwendung abgerechnet, mit einem Schlüssel in der Variablen `ANTHROPIC_API_KEY`. Ein Ollama-Agent läuft kostenlos auf Ihrem Computer.
 
@@ -394,6 +405,8 @@ Die Liste unter den Schaltflächen sagt, was noch zu ergänzen ist, mit der Date
 
 **Auch Python.** Dasselbe geht mit Tkinter, Flask, Bottle und FastAPI (Seiten oder Routen), mit dem Python des Computers (3.10 oder neuer). Die Ordner heißen dann `app/designed` und `app/custom`, und die Tests stehen in `tests/test_designed.py`.
 
+Das Programm befolgt auch diese Eigenschaften: **First rows to add**, **Value at the start**, **Started by Enter** und **Keyboard shortcut**.
+
 ## 7. Starten, testen und finalisieren
 
 ![Die Seite RUN](../images/run.png)
@@ -447,7 +460,7 @@ MCPSoftMaker schreibt das ganze Programm in C# und in Python, mit den Frameworks
 
 1. Wählen Sie **WINDOWS**, **LINUX**, **MACOS** oder alle zugleich.
 2. Prüfen Sie Name, Version, Herausgeber, den Hinweis zum Akzeptieren und das Symbol.
-3. Wählen Sie eine Signatur, wenn Sie ein Zertifikat haben, und klicken Sie auf **CREATE**. Zuerst laufen die Tests.
+3. Wählen Sie eine Signatur, wenn Sie ein Zertifikat haben, und klicken Sie auf **CREATE**. Die Tests laufen nur, wenn Sie **Run the tests of the program first** ankreuzen. Weder bei der Installation noch beim Start des Programms erscheint ein Konsolenfenster.
 
 | Programm | Systeme | Was der Benutzer braucht |
 | --- | --- | --- |
@@ -476,7 +489,7 @@ Klicken Sie auf **PROJECTS** und wählen Sie ein Projekt. Das Suchfeld findet ei
 | EXPORT | Schreibt eine einzige `.softmaker`-Datei mit dem Entwurf und dem Quellcode | Geheimnisse und von Git ignorierte Dateien werden ausgelassen |
 | EXPORT DESIGN ONLY | Schreibt eine kleine Datei ohne den Quellcode |  |
 | REMOVE | Löscht das Projekt aus der Datenbank, mit seinem finalisierten Programm | Die Dateien des Projekts und GitHub werden nicht angetastet |
-| DELETE | Löscht den Entwurf, den Ordner des Projekts und sein Repository auf GitHub endgültig, nachdem Sie den Namen des Projekts geschrieben haben | Nichts kann sie zurückbringen. Um das Repository zu löschen, braucht Ihre GitHub-Anmeldung das Recht `delete_repo`; sonst öffnet sich die Seite des Repositorys |
+| DELETE | Löscht den Entwurf, den Ordner des Projekts und sein Repository auf GitHub endgültig, nach einer Bestätigung | Nichts kann sie zurückbringen. Um das Repository zu löschen, braucht Ihre GitHub-Anmeldung das Recht `delete_repo`; sonst öffnet sich die Seite des Repositorys |
 
 | Zustand | Bedeutung |
 | --- | --- |
@@ -492,6 +505,15 @@ Klicken Sie auf **PROJECTS** und wählen Sie ein Projekt. Das Suchfeld findet ei
 3. Die andere Person klickt auf **PROJECTS**, **IMPORT A PROJECT**, wählt die Datei und dann einen Namen.
 
 Ein Projekt enthält Code, der auf Ihrem Computer läuft. Importieren und starten Sie nur Projekte von Menschen, denen Sie vertrauen, und lesen Sie **CLAUDE TOOLS**, wenn die untere Leiste meldet, dass das Projekt Hooks oder MCP-Server enthält.
+
+### Ein außerhalb von MCPSoftMaker geschriebenes Programm importieren
+
+1. Klicken Sie in **PROJECTS** auf **IMPORT A PROGRAM** und wählen Sie seinen Ordner.
+2. MCPSoftMaker erkennt die Sprache und das Framework und sagt, ob das Programm kompatibel ist. Prüfen Sie das Framework und bestätigen Sie.
+3. Das Programm wird in ein neues Projekt kopiert. Sein Code wird gelesen, nie ausgeführt, und der Entwurf wird gefüllt: die Bildschirme in **DESIGN**, die Verbindungen in **LINKS**, die Funktionen in **FUNCTIONS**, die Tabellen in **DATA** und die Modelle in **MODELS**.
+4. Prüfen und ändern Sie den Entwurf. **WHOLE DESIGN** in **CODE AGENT** schickt ihn danach an den Agenten.
+
+Ein nicht erkannter Teil bleibt im Code: Zeichnen Sie ihn in **DESIGN**, oder fragen Sie den Agenten.
 
 ### Eine Sicherung machen
 

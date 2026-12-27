@@ -124,10 +124,12 @@ Os seus projetos são conservados. A base de dados de uma versão anterior é at
 5. A primeira compilação demora um pouco mais. Quando o servidor está pronto, aparece **OPEN IN BROWSER**: clique nele.
 6. Clique em **STOP** quando terminar.
 
-Há 65 exemplos:
+Há 75 exemplos:
 
-- **WORKING PROGRAM** (18): o código e os seus testes estão incluídos. Não precisam de conta Claude.
+- **WORKING PROGRAM** (28): o código e os seus testes estão incluídos. Não precisam de conta Claude.
 - **DESIGN** (47): os ecrãs, as ligações, as funções e os dados estão desenhados, e o projeto começa com um primeiro ecrã vazio. Altere o design como quiser e deixe o Claude Code escrever o programa (capítulo 6).
+
+Um exemplo **DESIGN** é uma estrutura, não um programa acabado. Depois da importação, abra **CODE AGENT**, clique em **WHOLE DESIGN** e depois em **GENERATE** para obter o programa acabado. O MCPSoftMaker lembra-lho.
 
 ![Dois exemplos no navegador](../images/example-sites.png)
 
@@ -223,7 +225,7 @@ Tudo é guardado enquanto trabalha: não há botão para guardar.
 2. Arraste um plug, como um botão ou uma tabela, da **PALETTE** para o ecrã. Um duplo clique também o adiciona. A lista por cima da paleta escolhe uma área.
 3. Mova-o com o rato ou com as setas. Puxe o quadrado do canto inferior direito para mudar o seu tamanho. **Delete** retira-o.
 4. À direita, dê-lhe um nome (**name**) claro (`SaveButton`, não `Button7`) e escreva o que faz (**what it does**) numa frase. É essa frase que o Claude Code segue.
-5. **ADD READY-MADE SCREENS** desenha os ecrãs de toda uma área, que altera depois.
+5. **ADD READY-MADE SCREENS** desenha os ecrãs de toda uma área, que altera depois. Cada uma das doze áreas tem pelo menos dez conjuntos.
 
 ### 5.2 De um ecrã para outro: LINKS
 
@@ -300,8 +302,17 @@ A própria base de dados garante uma ligação dentro de um ficheiro. Numa liga�
 
 ### 5.5 Um modelo ou um agente
 
-- **MODELS** guia-o em cinco passos: treine um pequeno modelo com os seus próprios textos, ou use um modelo Ollama.
+- **MODELS**: um assistente (Scenario, Data, Train, Evaluate, Use) que treina um pequeno modelo no seu computador: geração de texto, classificação de textos, perguntas e respostas, previsão de um número ou grupos de textos. Também usa os modelos do Ollama e 24 micromodelos da Microsoft e de outras empresas, volta a treinar um modelo e combina vários modelos num só.
+- **Micro models**: uma lista oferece 24 pequenos modelos da Microsoft, Google, Meta, IBM e outros, que um computador comum executa com o Ollama. **OPEN ITS PAGE** e **OPEN IT IN OLLAMA** abrem as suas ligações. Um papel e alguns exemplos fazem dele um especialista.
+- **TRAIN AGAIN OR CHANGE**: um modelo aprende novos dados e guarda o que sabe. O resultado compara as duas versões com os mesmos dados.
+- **CARD**: cada modelo tem as suas etiquetas, as suas versões, a sua qualidade medida e o seu modo de utilização.
+- **PLUG IT IN A SCREEN** e **TOOL OF THE AGENTS**: o modelo torna-se um plug com o seu próprio ecrã, ou uma ferramenta que os agentes do programa chamam.
+- **Combined model**: ponha os modelos numa área de desenho e ligue as suas caixas. A resposta de um vai para o seguinte, uma palavra numa ligação escolhe o caminho, e **VOTE** guarda a resposta mais frequente. O resultado é um só modelo.
 - **AGENTS** adiciona um agente de IA. Escolha **Assistant** ou **Researcher** em **Start from**, altere as suas instruções e os seus limites, e adicione-o.
+
+![MODELS](../images/combine.png)
+
+*MODELS: vários modelos combinados num só.*
 
 Um agente Claude é faturado por cada utilização, com uma chave na variável `ANTHROPIC_API_KEY`. Um agente Ollama funciona no seu computador sem qualquer custo.
 
@@ -394,6 +405,8 @@ A lista por baixo dos botões diz o que falta completar, com o ficheiro. Uma con
 
 **Também Python.** O mesmo funciona com Tkinter, Flask, Bottle e FastAPI (páginas ou rotas), com o Python do computador (3.10 ou posterior). As pastas são então `app/designed` e `app/custom`, e os testes estão em `tests/test_designed.py`.
 
+O programa segue também estas propriedades: **First rows to add**, **Value at the start**, **Started by Enter** e **Keyboard shortcut**.
+
 ## 7. Executar, testar e finalizar
 
 ![A página RUN](../images/run.png)
@@ -447,7 +460,7 @@ O MCPSoftMaker escreve todo o programa em C# e em Python, com os frameworks indi
 
 1. Escolha **WINDOWS**, **LINUX**, **MACOS** ou os três ao mesmo tempo.
 2. Verifique o nome, a versão, o editor, o aviso a aceitar e o ícone.
-3. Escolha uma assinatura se tiver um certificado e clique em **CREATE**. Os testes correm primeiro.
+3. Escolha uma assinatura se tiver um certificado e clique em **CREATE**. Os testes não correm, a menos que marque **Run the tests of the program first**. Nenhuma janela de consola aparece durante a instalação nem no arranque do programa.
 
 | Programa | Sistemas | O que o seu utilizador precisa |
 | --- | --- | --- |
@@ -476,7 +489,7 @@ Clique em **PROJECTS** e escolha um projeto. A caixa de pesquisa encontra um nom
 | EXPORT | Escreve um só ficheiro `.softmaker` com o design e o código-fonte | Os segredos e os ficheiros que o Git ignora ficam de fora |
 | EXPORT DESIGN ONLY | Escreve um ficheiro pequeno sem o código-fonte |  |
 | REMOVE | Apaga o projeto da base de dados, com o seu programa finalizado | Os ficheiros do projeto e o GitHub não são tocados |
-| DELETE | Elimina para sempre o desenho, a pasta do projeto e o seu repositório no GitHub, depois de você escrever o nome do projeto | Nada os pode trazer de volta. Para eliminar o repositório, a sua sessão do GitHub precisa do direito `delete_repo`; sem ele, abre-se a página do repositório |
+| DELETE | Elimina para sempre o desenho, a pasta do projeto e o seu repositório no GitHub, depois de uma confirmação | Nada os pode trazer de volta. Para eliminar o repositório, a sua sessão do GitHub precisa do direito `delete_repo`; sem ele, abre-se a página do repositório |
 
 | Estado | Significado |
 | --- | --- |
@@ -492,6 +505,15 @@ Clique em **PROJECTS** e escolha um projeto. A caixa de pesquisa encontra um nom
 3. A outra pessoa clica em **PROJECTS**, **IMPORT A PROJECT**, escolhe o ficheiro e depois um nome.
 
 Um projeto contém código que é executado no seu computador. Importe e execute só os projetos de pessoas em quem confia, e leia **CLAUDE TOOLS** quando a barra inferior disser que o projeto contém hooks ou servidores MCP.
+
+### Importar um programa feito fora do MCPSoftMaker
+
+1. Em **PROJECTS**, clique em **IMPORT A PROGRAM** e escolha a sua pasta.
+2. O MCPSoftMaker reconhece a linguagem e a framework, e diz se o programa é compatível. Verifique a framework e confirme.
+3. O programa é copiado para um novo projeto. O seu código é lido, nunca executado, e o desenho é preenchido: os ecrãs em **DESIGN**, as ligações em **LINKS**, as funções em **FUNCTIONS**, as tabelas em **DATA** e os modelos em **MODELS**.
+4. Verifique o desenho e altere-o. **WHOLE DESIGN**, em **CODE AGENT**, envia-o depois ao agente.
+
+Uma parte que não é reconhecida fica no código: desenhe-a em **DESIGN**, ou pergunte ao agente.
 
 ### Fazer uma cópia de segurança
 

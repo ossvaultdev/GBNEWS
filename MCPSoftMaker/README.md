@@ -15,7 +15,7 @@ code in a real project on your disk. It works on Windows, Linux and macOS.
 | [Installation guide](Documents/Installation.md) ([PDF](Documents/Installation.pdf)) | How to download and install the program, and connect it to Claude |
 | [User guide](Documents/UserGuide.md) ([PDF](Documents/UserGuide.pdf)) | How to install and use the program, step by step |
 | [Reference guide](Documents/Guide.md) ([PDF](Documents/MCPSoftMaker_Guide_EN.pdf)) | Every page, option, format and limit |
-| [Examples](Examples/README.md) | 65 projects to import |
+| [Examples](Examples/README.md) | 75 projects to import |
 | [All the languages](Documents/README.md) | The documents in eleven languages |
 
 **Demo version.** These installers hold the demo version of MCPSoftMaker: every function, for 10 minutes. Then you wait 10 minutes before you start it again. The 10 minutes go on when the window is closed, and the MCP server shares them. Your projects are saved, and the programs that you make have no time limit.
@@ -39,17 +39,17 @@ Claude Code, or you, can write the rest or go further.
   and its actions.
 - **Several databases**: links between their tables, indexes for a faster reading, and a VIEWER that draws
   them all.
-- **Ready-made screens**: 34 sets in twelve fields, among them finance, system, network, OS and communication.
-  The pointer shows an image of each one.
+- **Ready-made screens**: 124 sets in twelve fields, among them finance, system, network, OS and communication.
+  The pointer shows an image of each one. Each of the twelve fields has at least ten sets.
 - **Science and messages**: plugs, steps and ready-made screens for mathematics, physics, biology and communication, with formulas that really compute.
 - **Light or dark**: the button with the moon or the sun, at the top right.
-- **DELETE**: removes a project, its folder and its GitHub repository, after you have written its name.
+- **DELETE**: removes a project, its folder and its GitHub repository, after a confirmation.
 
 ![VIEW SCREEN](Documents/images/preview.png)
 
 ## A tour in images
 
-**1. Start from an example, or from a new project.** 18 examples are complete programs with their tests, and 47
+**1. Start from an example, or from a new project.** 28 examples are complete programs with their tests, and 47
 are designs to change and to have written.
 
 ![The EXAMPLES page](Documents/images/examples.png)
@@ -87,7 +87,7 @@ are designs to change and to have written.
 - **Import a program**: bring in a program written outside MCPSoftMaker. It recognizes the
   language and framework, checks that MCPSoftMaker can build it, shows a validation window,
   and on your confirmation copies it into a new project, starts a Git repository and can push
-  to GitHub. Build output, caches and files that can hold secrets are left out.
+  to GitHub. Build output, caches and files that can hold secrets are left out. Its screens, links, functions, data and models are read from its code and drawn in MCPSoftMaker.
 - **With or without Claude Code**: designing, trying, writing C# and Python programs from the design, running, exporting
   and importing all work without Claude Code. It writes the programs in the other languages, and what the
   design does not say.
@@ -110,9 +110,7 @@ are designs to change and to have written.
 - **DATA**: SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV or XML, with tables.
   SQLite and file storage can be created in the project folder.
   An editor builds the tables, shows and changes the rows of the file, and runs SQL commands.
-- **MODELS**: a wizard (Scenario, Data, Train, Evaluate, Use) that trains a small
-  text generator or a text classifier on your computer, or adds an existing Ollama
-  model (LLM or multimodal).
+- **MODELS**: a wizard (Scenario, Data, Train, Evaluate, Use) that trains a small model on your computer: text generation, text classification, questions and answers, number prediction or groups of texts. It also uses the models of Ollama and 24 micro models of Microsoft and other companies, trains a model again, and combines several models into one.
 - **AGENTS**: simple or recursive AI agents for your program, with Claude or Ollama.
 - **CLAUDE TOOLS**: skills, sub-agents, hooks and MCP servers for Claude Code.
 - **CODE AGENT**: a prompt that sends the design and your request to Claude Code.
@@ -129,7 +127,7 @@ are designs to change and to have written.
   and files ignored by Git stay out of it.
 - **Eleven languages**: the interface starts in English. The list at the top right changes it to French, German,
   Italian, Spanish, Portuguese, Chinese, Japanese, Arabic, Russian or Hindi, and every page keeps the same layout.
-- **EXAMPLES**: 65 projects for every framework, in the [Examples](Examples/README.md) folder.
+- **EXAMPLES**: 75 projects for every framework, in the [Examples](Examples/README.md) folder.
 
 ### Desktop applications
 
@@ -277,8 +275,7 @@ language. Other commands are refused. Review the code before you publish it.
 - The GitHub repository must already exist: MCPSoftMaker does not create it.
 - A synchronization conflict is never forced: it is cancelled and must be resolved
   in an editor.
-- The design is not read back from the source code. Changes made in the code do not
-  appear in the interface.
+- The design is read from the code when a program is imported. Later changes made in the code do not appear in the interface.
 - The C#, Django, Flask, FastAPI, React, Express, Swing and Spring Boot projects, Tkinter,
   PySide6, Electron, the desktop version of Avalonia mobile, the PWA, Expo and Rust projects have been
   built or tested. The Kivy window and the Android Java project have not been run yet.

@@ -18,7 +18,19 @@
       "mapX": 40,
       "mapY": 40,
       "controls": [
-        {"kind": "Label", "name": "ValueText", "text": "Value of the stock", "x": 24, "y": 24, "width": 400, "height": 24},
+        {
+          "kind": "Label",
+          "name": "ValueText",
+          "text": "Value of the stock",
+          "x": 24,
+          "y": 24,
+          "width": 400,
+          "height": 24,
+          "properties": {
+            "Font size": "18",
+            "Bold": "Yes"
+          }
+        },
         {
           "kind": "StockTable",
           "name": "ItemTable",
@@ -29,7 +41,15 @@
           "width": 912,
           "height": 320
         },
-        {"kind": "Link", "name": "AdminLink", "text": "Change the stock", "x": 24, "y": 400, "width": 120, "height": 24}
+        {
+          "kind": "Link",
+          "name": "AdminLink",
+          "text": "Change the stock",
+          "x": 24,
+          "y": 400,
+          "width": 120,
+          "height": 24
+        }
       ]
     }
   ],
@@ -38,12 +58,48 @@
       "name": "ShowStock",
       "notes": "",
       "steps": [
-        {"kind": "Event", "target": "control:Home.ItemTable", "detail": "Page opened", "x": 40, "y": 40},
-        {"kind": "Read data", "target": "data:Stock", "detail": "Item and Category", "x": 260, "y": 40},
-        {"kind": "Calculate", "detail": "Quantity x price", "x": 480, "y": 40},
-        {"kind": "Set value", "target": "control:Home.ValueText", "detail": "Total", "x": 700, "y": 40}
+        {
+          "kind": "Event",
+          "target": "control:Home.ItemTable",
+          "detail": "Page opened",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:Stock",
+          "detail": "Item and Category",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "detail": "Quantity x price",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:Home.ValueText",
+          "detail": "Total",
+          "x": 700,
+          "y": 40
+        }
       ],
-      "links": [{"from": 0, "to": 1}, {"from": 1, "to": 2}, {"from": 2, "to": 3}]
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ]
     }
   ],
   "data": [

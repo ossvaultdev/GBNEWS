@@ -1,0 +1,3879 @@
+{
+  "format": 1,
+  "name": "EngineerToolbox",
+  "codeName": "",
+  "description": "Physics for the workshop: forces, heat, fluids, springs, waves, lenses, gases and measurement errors, each with its formulas.",
+  "category": "Science and education",
+  "guide": "Run it, change the numbers and click Compute. Each result is a step Calculate in FUNCTIONS: change its formula and write the program again.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "wpf",
+  "tools": "",
+  "license": "MIT",
+  "author": "",
+  "complete": false,
+  "written": true,
+  "tests": true,
+  "continuousIntegration": true,
+  "docker": false,
+  "apiServer": false,
+  "security": "",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The first screen: one button for each tool.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ProgramTitle",
+          "text": "Engineer Toolbox",
+          "notes": "",
+          "x": 24,
+          "y": 16,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "28",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenForceScreenButton",
+          "text": "Forces and work",
+          "notes": "",
+          "x": 24,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenHeatScreenButton",
+          "text": "Heat and mixtures",
+          "notes": "",
+          "x": 336,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenDepthScreenButton",
+          "text": "Fluids and pressure",
+          "notes": "",
+          "x": 648,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenSpringScreenButton",
+          "text": "Springs and pendulums",
+          "notes": "",
+          "x": 24,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenWaveScreenButton",
+          "text": "Waves and light",
+          "notes": "",
+          "x": 336,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenLensScreenButton",
+          "text": "Lenses and mirrors",
+          "notes": "",
+          "x": 648,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenGasScreenButton",
+          "text": "Gases and temperatures",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenErrorScreenButton",
+          "text": "Measurement errors",
+          "notes": "",
+          "x": 336,
+          "y": 360,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenPlanetScreenButton",
+          "text": "Weight on the planets",
+          "notes": "",
+          "x": 648,
+          "y": 360,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ForceScreen",
+      "kind": "Window",
+      "notes": "A box pulled on the floor.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "BoxMassLabel",
+          "text": "Mass, in kg",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "BoxMass",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "50"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "FrictionLabel",
+          "text": "Coefficient of friction",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Friction",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "0.3"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PullForceLabel",
+          "text": "Force, in N",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "PullForce",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "200"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PullDistanceLabel",
+          "text": "Distance, in m",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "PullDistance",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PullTimeLabel",
+          "text": "Time, in s",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "PullTime",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "8"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "BoxWeightLabel",
+          "text": "Weight, in N",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "BoxWeight",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "FrictionForceLabel",
+          "text": "Friction, in N",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "FrictionForce",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "AccelerationLabel",
+          "text": "Acceleration, in m/s²",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Acceleration",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "WorkLabel",
+          "text": "Work, in J",
+          "notes": "",
+          "x": 24,
+          "y": 456,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Work",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 456,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "MeanPowerLabel",
+          "text": "Power, in W",
+          "notes": "",
+          "x": 24,
+          "y": 504,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "MeanPower",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 504,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Weight = m g. Friction = coefficient × weight.\nWork = force × distance. Power = work / time.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "HeatScreen",
+      "kind": "Window",
+      "notes": "The energy to heat a body.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "HeatedMassLabel",
+          "text": "Mass, in kg",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "HeatedMass",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CapacityLabel",
+          "text": "Heat capacity, in J/(kg K)",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Capacity",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "4186"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "StartTemperatureLabel",
+          "text": "First temperature, in °C",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "StartTemperature",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "20"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "EndTemperatureLabel",
+          "text": "Last temperature, in °C",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "EndTemperature",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "100"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "HeaterPowerLabel",
+          "text": "Power of the heater, in W",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "HeaterPower",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "2000"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "HeatEnergyLabel",
+          "text": "Energy, in kJ",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "HeatEnergy",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "HeatTimeLabel",
+          "text": "Time, in s",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "HeatTime",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Q = m c ΔT. Water: c = 4186 J/(kg K).\nThe losses to the air are neglected.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "OpenMixtureButton",
+          "text": "Mixture",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "MixtureScreen",
+      "kind": "Window",
+      "notes": "Two masses of the same liquid.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "Mass1Label",
+          "text": "First mass, in kg",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Mass1",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "2"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Temperature1Label",
+          "text": "First temperature, in °C",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Temperature1",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "80"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Mass2Label",
+          "text": "Second mass, in kg",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Mass2",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "3"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Temperature2Label",
+          "text": "Second temperature, in °C",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Temperature2",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "15"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MixtureTemperatureLabel",
+          "text": "Temperature of the mixture, in °C",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "MixtureTemperature",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "T = (m1 T1 + m2 T2) / (m1 + m2).",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "DepthScreen",
+      "kind": "Window",
+      "notes": "The pressure at a depth, and whether a body floats.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "LiquidDensityLabel",
+          "text": "Density of the liquid, in kg/m³",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "LiquidDensity",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1000"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DepthLabel",
+          "text": "Depth, in m",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Depth",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "BodyVolumeLabel",
+          "text": "Volume of the body, in m³",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "BodyVolume",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "0.05"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "FloatMassLabel",
+          "text": "Mass of the body, in kg",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "FloatMass",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "40"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DepthPressureLabel",
+          "text": "Pressure, in kPa",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "DepthPressure",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "BuoyancyLabel",
+          "text": "Buoyancy, in N",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Buoyancy",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "FloatsLabel",
+          "text": "The body",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Floats",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "P = density × g × depth, plus the pressure of the air (101.325 kPa).\nA body floats when it is lighter than the liquid that it moves.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "OpenFlowButton",
+          "text": "Flow",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "FlowScreen",
+      "kind": "Window",
+      "notes": "The speed of water in a pipe.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "FlowLabel",
+          "text": "Flow, in L/min",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Flow",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "12"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PipeDiameterLabel",
+          "text": "Diameter inside, in mm",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "PipeDiameter",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "16"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "FlowSpeedLabel",
+          "text": "Speed, in m/s",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "FlowSpeed",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Speed = flow / section of the pipe.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "SpringScreen",
+      "kind": "Window",
+      "notes": "A mass at the end of a spring.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "SpringMassLabel",
+          "text": "Mass, in kg",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "SpringMass",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "0.5"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "StiffnessLabel",
+          "text": "Stiffness, in N/m",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Stiffness",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "20"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "StretchLabel",
+          "text": "Stretch, in m",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Stretch",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "0.1"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SpringPeriodLabel",
+          "text": "Period, in s",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "SpringPeriod",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "SpringFrequencyLabel",
+          "text": "Frequency, in Hz",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "SpringFrequency",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "SpringEnergyLabel",
+          "text": "Energy, in J",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "SpringEnergy",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "T = 2 π √(m / k). E = k x² / 2.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "OpenPendulumButton",
+          "text": "Pendulum",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PendulumScreen",
+      "kind": "Window",
+      "notes": "A small mass at the end of a thread.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ThreadLengthLabel",
+          "text": "Length, in m",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "ThreadLength",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PlaceLabel",
+          "text": "Gravity, in m/s²",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Place",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "9.80665"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PendulumPeriodLabel",
+          "text": "Period, in s",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "PendulumPeriod",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "SwingsLabel",
+          "text": "Swings in one minute",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Swings",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "T = 2 π √(L / g), for small angles.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "WaveScreen",
+      "kind": "Window",
+      "notes": "From the frequency to the colour.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "TerahertzLabel",
+          "text": "Frequency, in THz",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Terahertz",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "545"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "NanometresLabel",
+          "text": "Wavelength in a vacuum, in nm",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Nanometres",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "PhotonEnergyLabel",
+          "text": "Energy of a photon, in eV",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "PhotonEnergy",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "LightColorLabel",
+          "text": "Light",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "LightColor",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Wavelength = speed / frequency.\nEnergy of a photon = h × frequency, with h = 6.62607015e-34 J s.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "OpenRefractionButton",
+          "text": "Refraction",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "RefractionScreen",
+      "kind": "Window",
+      "notes": "A ray that goes from one material to another.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "Index1Label",
+          "text": "First index",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Index1",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "Index2Label",
+          "text": "Second index",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Index2",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1.5"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "IncidenceLabel",
+          "text": "Angle of incidence, in degrees",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Incidence",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "30"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "RefractionLabel",
+          "text": "Angle of refraction, in degrees",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Refraction",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Law of Snell: n1 sin(i) = n2 sin(r).\nAir 1.0003, water 1.333, glass 1.5, diamond 2.42.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "LensScreen",
+      "kind": "Window",
+      "notes": "A thin lens.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "FocalLengthLabel",
+          "text": "Focal length, in mm",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "FocalLength",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "50"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ObjectDistanceLabel",
+          "text": "Distance of the object, in mm",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "ObjectDistance",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "200"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ObjectHeightLabel",
+          "text": "Height of the object, in mm",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "ObjectHeight",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "30"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ImageDistanceLabel",
+          "text": "Distance of the image, in mm",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "ImageDistance",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ImageHeightLabel",
+          "text": "Height of the image, in mm",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "ImageHeight",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ImageKindLabel",
+          "text": "The image is",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "ImageKind",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "DioptresLabel",
+          "text": "Power, in dioptres",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Dioptres",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "1 / f = 1 / object + 1 / image.\nA negative image is virtual: it is on the side of the object.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "GasScreen",
+      "kind": "Window",
+      "notes": "The pressure of a gas in a closed volume.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "AmountLabel",
+          "text": "Amount of gas, in mol",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Amount",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TemperatureLabel",
+          "text": "Temperature, in °C",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Temperature",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "25"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "VolumeLabel",
+          "text": "Volume, in L",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Volume",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "24.79"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PressureLabel",
+          "text": "Pressure, in kPa",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Pressure",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "AtmospheresLabel",
+          "text": "Pressure, in atm",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Atmospheres",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "P = n R T / V, with R = 8.314462618 J/(mol K) and T in kelvins.\nThe model neglects the size of the molecules.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "OpenTemperatureButton",
+          "text": "Temperature",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "TemperatureScreen",
+      "kind": "Window",
+      "notes": "One temperature in the three usual scales.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "CelsiusLabel",
+          "text": "Temperature, in °C",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Celsius",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "20"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "KelvinLabel",
+          "text": "In kelvins",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Kelvin",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "FahrenheitLabel",
+          "text": "In °F",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Fahrenheit",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "StateLabel",
+          "text": "Water would be",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "State",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "K = °C + 273.15\n°F = °C × 9 / 5 + 32",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ErrorScreen",
+      "kind": "Window",
+      "notes": "How far the measurements are from their mean.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "FirstLabel",
+          "text": "First measurement",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "First",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10.1"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SecondLabel",
+          "text": "Second measurement",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Second",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "9.9"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ThirdLabel",
+          "text": "Third measurement",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Third",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10.2"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "FourthLabel",
+          "text": "Fourth measurement",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Fourth",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "FifthLabel",
+          "text": "Fifth measurement",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Fifth",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "9.8"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MeanLabel",
+          "text": "Mean",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Mean",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "DeviationLabel",
+          "text": "Standard deviation",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Deviation",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "UncertaintyLabel",
+          "text": "Uncertainty of the mean",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Uncertainty",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "RelativeLabel",
+          "text": "Relative error, in %",
+          "notes": "",
+          "x": 24,
+          "y": 456,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Relative",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 456,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "The mean is the best value.\nThe deviation is the square root of the sum of the squared differences divided by n - 1.\nThe uncertainty of the mean is the deviation divided by the square root of n.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PlanetScreen",
+      "kind": "Window",
+      "notes": "The same mass on another planet.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "BodyMassLabel",
+          "text": "Mass, in kg",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "BodyMass",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "70"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PlanetLabel",
+          "text": "Planet",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "Planet",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Items, one per line": "Mercury\nVenus\nEarth\nMoon\nMars\nJupiter\nSaturn\nUranus\nNeptune",
+            "Value at the start": "Mars"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "GravityLabel",
+          "text": "Gravity, in m/s²",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Gravity",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "PlanetWeightLabel",
+          "text": "Weight, in N",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "PlanetWeight",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "FeelingLabel",
+          "text": "A scale would show, in kg",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Feeling",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "JumpHeightLabel",
+          "text": "A jump of 0.5 m becomes, in m",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "JumpHeight",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Weight = mass × gravity of the planet.\nThe mass of a body is the same everywhere.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "MainWindow",
+      "to": "ForceScreen",
+      "control": "OpenForceScreenButton",
+      "label": ""
+    },
+    {
+      "from": "ForceScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "HeatScreen",
+      "to": "MixtureScreen",
+      "control": "OpenMixtureButton",
+      "label": ""
+    },
+    {
+      "from": "MixtureScreen",
+      "to": "HeatScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "HeatScreen",
+      "control": "OpenHeatScreenButton",
+      "label": ""
+    },
+    {
+      "from": "HeatScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "DepthScreen",
+      "to": "FlowScreen",
+      "control": "OpenFlowButton",
+      "label": ""
+    },
+    {
+      "from": "FlowScreen",
+      "to": "DepthScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "DepthScreen",
+      "control": "OpenDepthScreenButton",
+      "label": ""
+    },
+    {
+      "from": "DepthScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "SpringScreen",
+      "to": "PendulumScreen",
+      "control": "OpenPendulumButton",
+      "label": ""
+    },
+    {
+      "from": "PendulumScreen",
+      "to": "SpringScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "SpringScreen",
+      "control": "OpenSpringScreenButton",
+      "label": ""
+    },
+    {
+      "from": "SpringScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "WaveScreen",
+      "to": "RefractionScreen",
+      "control": "OpenRefractionButton",
+      "label": ""
+    },
+    {
+      "from": "RefractionScreen",
+      "to": "WaveScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "WaveScreen",
+      "control": "OpenWaveScreenButton",
+      "label": ""
+    },
+    {
+      "from": "WaveScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "LensScreen",
+      "control": "OpenLensScreenButton",
+      "label": ""
+    },
+    {
+      "from": "LensScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "GasScreen",
+      "to": "TemperatureScreen",
+      "control": "OpenTemperatureButton",
+      "label": ""
+    },
+    {
+      "from": "TemperatureScreen",
+      "to": "GasScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "GasScreen",
+      "control": "OpenGasScreenButton",
+      "label": ""
+    },
+    {
+      "from": "GasScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "ErrorScreen",
+      "control": "OpenErrorScreenButton",
+      "label": ""
+    },
+    {
+      "from": "ErrorScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "PlanetScreen",
+      "control": "OpenPlanetScreenButton",
+      "label": ""
+    },
+    {
+      "from": "PlanetScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    }
+  ],
+  "functions": [
+    {
+      "name": "ComputeForce",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ForceScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(BoxMass * 9.80665, 3)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ForceScreen.BoxWeight",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(min(PullForce, BoxWeight * Friction), 3)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ForceScreen.FrictionForce",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round((PullForce - FrictionForce) / BoxMass, 4)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ForceScreen.Acceleration",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(PullForce * PullDistance, 2)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ForceScreen.Work",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Work / PullTime, 2)",
+          "x": 260,
+          "y": 280
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ForceScreen.MeanPower",
+          "detail": "",
+          "x": 480,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "label": ""
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeHeat",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:HeatScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(HeatedMass * Capacity * (EndTemperature - StartTemperature) / 1000, 3)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HeatScreen.HeatEnergy",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(HeatEnergy * 1000 / HeaterPower, 1)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:HeatScreen.HeatTime",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeMixture",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MixtureScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round((Mass1 * Temperature1 + Mass2 * Temperature2) / (Mass1 + Mass2), 3)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:MixtureScreen.MixtureTemperature",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeDepth",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:DepthScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(101.325 + LiquidDensity * 9.80665 * Depth / 1000, 3)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DepthScreen.DepthPressure",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(LiquidDensity * 9.80665 * BodyVolume, 3)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DepthScreen.Buoyancy",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(FloatMass < LiquidDensity * BodyVolume, 'floats', 'sinks')",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:DepthScreen.Floats",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeFlow",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:FlowScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Flow / 60000 / (pi * (PipeDiameter / 2000) ^ 2), 4)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:FlowScreen.FlowSpeed",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeSpring",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:SpringScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(2 * pi * sqrt(SpringMass / Stiffness), 5)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SpringScreen.SpringPeriod",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(1 / SpringPeriod, 5)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SpringScreen.SpringFrequency",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Stiffness * Stretch ^ 2 / 2, 5)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SpringScreen.SpringEnergy",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputePendulum",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PendulumScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(2 * pi * sqrt(ThreadLength / Place), 5)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PendulumScreen.PendulumPeriod",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(60 / PendulumPeriod, 2)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PendulumScreen.Swings",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeWave",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:WaveScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(299792.458 / Terahertz, 3)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:WaveScreen.Nanometres",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Terahertz * 0.004135667696, 5)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:WaveScreen.PhotonEnergy",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Nanometres < 380, 'ultraviolet', if(Nanometres < 450, 'violet', if(Nanometres < 495, 'blue', if(Nanometres < 570, 'green', if(Nanometres < 590, 'yellow', if(Nanometres < 620, 'orange', if(Nanometres < 750, 'red', 'infrared')))))))",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:WaveScreen.LightColor",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeRefraction",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:RefractionScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(abs(Index1 * sin(radians(Incidence)) / Index2) > 1, 'total reflection', round(degrees(asin(Index1 * sin(radians(Incidence)) / Index2)), 4))",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:RefractionScreen.Refraction",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeLens",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:LensScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(ObjectDistance = FocalLength, 'infinite', round(1 / if(ObjectDistance = FocalLength, 1, 1 / FocalLength - 1 / ObjectDistance), 4))",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:LensScreen.ImageDistance",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(ObjectDistance = FocalLength, 'infinite', round(-ObjectHeight * FocalLength / if(ObjectDistance = FocalLength, 1, ObjectDistance - FocalLength), 4))",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:LensScreen.ImageHeight",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(ObjectDistance > FocalLength, 'real and upside down', 'virtual and upright')",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:LensScreen.ImageKind",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(1000 / FocalLength, 3)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:LensScreen.Dioptres",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeGas",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:GasScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Amount * 8.314462618 * (Temperature + 273.15) / Volume, 4)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:GasScreen.Pressure",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Pressure / 101.325, 5)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:GasScreen.Atmospheres",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeTemperature",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TemperatureScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Celsius + 273.15, 3)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TemperatureScreen.Kelvin",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Celsius * 9 / 5 + 32, 3)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TemperatureScreen.Fahrenheit",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Celsius <= 0, 'ice', if(Celsius >= 100, 'steam', 'liquid'))",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TemperatureScreen.State",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeError",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ErrorScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round((First + Second + Third + Fourth + Fifth) / 5, 6)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ErrorScreen.Mean",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(sqrt(((First - Mean) ^ 2 + (Second - Mean) ^ 2 + (Third - Mean) ^ 2 + (Fourth - Mean) ^ 2 + (Fifth - Mean) ^ 2) / 4), 6)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ErrorScreen.Deviation",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Deviation / sqrt(5), 6)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ErrorScreen.Uncertainty",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Mean = 0, 0, round(100 * Uncertainty / abs(Mean), 3))",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ErrorScreen.Relative",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputePlanet",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PlanetScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Planet = 'Mercury', 3.7, if(Planet = 'Venus', 8.87, if(Planet = 'Moon', 1.62, if(Planet = 'Mars', 3.71, if(Planet = 'Jupiter', 24.79, if(Planet = 'Saturn', 10.44, if(Planet = 'Uranus', 8.87, if(Planet = 'Neptune', 11.15, 9.81))))))))",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PlanetScreen.Gravity",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(BodyMass * Gravity, 2)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PlanetScreen.PlanetWeight",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(PlanetWeight / 9.81, 2)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PlanetScreen.Feeling",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(0.5 * 9.81 / Gravity, 2)",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PlanetScreen.JumpHeight",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "data": [],
+  "models": [],
+  "agents": []
+}

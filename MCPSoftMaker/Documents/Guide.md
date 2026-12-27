@@ -150,7 +150,7 @@ In the palette, each plug, step and kind carries a small icon that recalls what 
 | Change its size | Pull the square at the bottom right |
 | Delete | Delete key, or DELETE |
 | Link two plugs | Pull the orange point of the first onto the second. A function is created with both |
-| Add a whole field | ADD READY-MADE SCREENS: the screens, their links and their functions |
+| Add a whole field | ADD READY-MADE SCREENS: the screens, their links and their functions. Each of the twelve fields has at least ten sets. |
 
 | Type of project | Kinds of screens |
 | --- | --- |
@@ -276,6 +276,10 @@ The database itself guarantees a link inside one file. For a link between two da
 | Text generation | A small model that writes in the style of your texts | Text files |
 | Text classification | A model that sorts texts into categories | A CSV file with a text and a label |
 | Ollama model | The client of a large model, which can also read pictures | Ollama, where the program runs |
+| Questions and answers | A model that finds the closest answer in your file | A CSV file with a question and an answer |
+| Number prediction | A model that estimates a number, such as a price | A CSV file with columns of values |
+| Text groups | A model that puts similar texts together | Texts, without any label |
+| Combined model | One model made of several others | At least one model of the project |
 
 | Size of a generator | Values | Time |
 | --- | --- | --- |
@@ -285,7 +289,17 @@ The database itself guarantees a link inside one file. For a link between two da
 
 The training runs on your computer. It shows the error on texts kept aside, and STOP keeps the best result. The model becomes a C# class without any package.
 
-A small model imitates: it knows no facts and does not answer questions. MCPSoftMaker does not create multimodal models: it uses those of Ollama.
+A text generator imitates: it knows no facts and does not answer questions. For that, choose **Questions and answers**, a micro model or a large model. MCPSoftMaker does not create multimodal models: it uses those of Ollama.
+
+- **Micro models**: a list gives 24 small models of Microsoft, Google, Meta, IBM and others, which an ordinary computer runs with Ollama. **OPEN ITS PAGE** and **OPEN IT IN OLLAMA** open their links. A role and a few examples make a specialist of it.
+- **TRAIN AGAIN OR CHANGE**: a model learns new data and keeps what it knows. The result compares the two versions on the same data.
+- **CARD**: each model has its labels, its versions, its measured quality and how to use it.
+- **PLUG IT IN A SCREEN** and **TOOL OF THE AGENTS**: the model becomes a plug with its own screen, or a tool that the agents of the program call.
+- **Combined model**: put the models in a drawing area and link their boxes. The answer of one goes to the next, a word on a link chooses the way, and **VOTE** keeps the most frequent answer. The result is one model.
+
+![MODELS](images/combine.png)
+
+*MODELS: several models combined into one.*
 
 ## 9. AGENTS
 
@@ -411,6 +425,8 @@ The list under the buttons says what is left to complete, with the file. A condi
 
 **Python too.** The same works with Tkinter, Flask, Bottle and FastAPI (pages or routes), with the Python of the computer (3.10 or later). The folders are then `app/designed` and `app/custom`, and the tests are in `tests/test_designed.py`.
 
+The program follows these properties too: **First rows to add**, **Value at the start**, **Started by Enter** and **Keyboard shortcut**.
+
 ## 12. RUN
 
 ![RUN](images/run.png)
@@ -456,7 +472,7 @@ MCPSoftMaker writes the whole program in C# and in Python, with the frameworks l
 
 1. Choose **WINDOWS**, **LINUX**, **MACOS** or all of them.
 2. Check the name, the version, the publisher, the notice to accept and the icon.
-3. Choose a signature if you have a certificate, then click **CREATE**. The tests run first.
+3. Choose a signature if you have a certificate, then click **CREATE**. The tests do not run, unless you tick **Run the tests of the program first**. No console window appears during the installation, nor when the program starts.
 
 | Program | Systems | What its user needs |
 | --- | --- | --- |
@@ -509,13 +525,22 @@ The folder must be new or empty. A failed import leaves nothing behind, neither 
 
 MCPSoftMaker does not run an imported program by itself. It warns you when the project holds hooks or MCP servers, which Claude Code would start.
 
+### Import a program made outside MCPSoftMaker
+
+1. In **PROJECTS**, click **IMPORT A PROGRAM** and choose its folder.
+2. MCPSoftMaker recognizes the language and the framework, and says whether the program is compatible. Check the framework, then confirm.
+3. The program is copied into a new project. Its code is read, never run, and the design is filled in: the screens in **DESIGN**, the links in **LINKS**, the functions in **FUNCTIONS**, the tables in **DATA** and the models in **MODELS**.
+4. Check the design and change it. **WHOLE DESIGN**, in **CODE AGENT**, then sends it to the agent.
+
+A part that is not recognized stays in the code: draw it in **DESIGN**, or ask the agent.
+
 ### Remove
 
 REMOVE deletes the project from the database, with its requests and its finalized program. The folder of the project and GitHub are not touched.
 
 ### DELETE
 
-Deletes for good the design, the folder of the project and its repository on GitHub, after you have written the name of the project. Nothing can bring them back. To delete the repository, your sign-in to GitHub needs the right `delete_repo`; without it, the page of the repository opens.
+Deletes for good the design, the folder of the project and its repository on GitHub, after a confirmation. Nothing can bring them back. To delete the repository, your sign-in to GitHub needs the right `delete_repo`; without it, the page of the repository opens.
 
 ## 14. EXAMPLES
 
@@ -523,7 +548,7 @@ Deletes for good the design, the folder of the project and its repository on Git
 
 *EXAMPLES.*
 
-65 examples cover every framework and these fields: getting started, artificial intelligence, business, finance, games, media, mobile applications, science and education, security, web APIs and web sites. 18 are working programs with their tests; 47 are designs. The complete list is in `MCPSoftMaker/Examples/README.md`.
+75 examples cover every framework and these fields: getting started, artificial intelligence, business, finance, games, media, mobile applications, science and education, security, web APIs and web sites. 28 are working programs with their tests; 47 are designs. The complete list is in `MCPSoftMaker/Examples/README.md`.
 
 An example is a folder with the same content as an exported project. To add yours:
 
@@ -573,6 +598,8 @@ It listens to `http://127.0.0.1:5080`, for this computer only. With the variable
 | `list_applications` | Lists the finalized programs that the user starts from the APPLICATIONS page. |
 | `list_examples` | Lists the ready examples that import_project can bring in, with their framework and what they hold. |
 | `import_project` | Creates a project from an example of list_examples, or from a .softmaker file exported by MCPSoftMaker. Never overwrites an existing folder. The code of a file can come from anybody: read it before running it. |
+| `inspect_external_project` | Looks at a folder of code written outside MCPSoftMaker and says whether it can be imported. It never runs this code. |
+| `import_external_project` | Imports this program into a new project, and fills in its design from the code. |
 | `export_project` | Writes a project to one .softmaker file, to keep it or to give it to somebody. Files ignored by Git and files that hold secrets are left out. |
 | `duplicate_project` | Copies a project, with its design and its source code, into a new folder beside the original. |
 | `list_options` | Lists the languages, frameworks with their licenses, storage kinds, controls and function steps. |
@@ -588,6 +615,13 @@ It listens to `http://127.0.0.1:5080`, for this computer only. With the variable
 | `create_text_generator` | Trains a small language model on the user's own texts, on this computer, and adds it to the project as portable C# code. Takes the given number of minutes. It imitates a style: it does not know facts or answer questions. |
 | `create_text_classifier` | Trains a model that sorts texts into categories, from a CSV file, and adds it to the project as portable C# code. |
 | `add_ollama_model` | Adds the C# client of an existing large model (LLM, or multimodal) run by Ollama. It does not download the model. |
+| `train_model` | Trains a model of questions and answers, of number prediction or of text groups, from a CSV file. |
+| `retrain_model` | Trains a model of the project again with new data, and compares the two versions. |
+| `list_micro_models` | Lists the micro models of Microsoft, Google, Meta, IBM and others, with their size, license and links. |
+| `combine_models` | Makes one model from several models of the project. |
+| `use_model` | Puts a model in a ready-made screen, or among the tools of the agents. |
+| `ask_model` | Asks a model of the project, to try it. |
+| `describe_model` | Reads or changes the card of a model: labels, versions, quality and use. |
 | `create_api_server` | Adds a C# REST API server to the project, with one route for each of its AI models, or updates these routes. |
 | `quick_create` | Makes at once the tables, the screens or the routes, the links and the functions of a program, from what it manages. |
 | `write_program` | Writes the source code of a C# or Python program from its design, without any model, and returns what is left to complete. |
@@ -673,12 +707,12 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 
 ## 21. Limits
 
-- The design is not read back from the code: a change made by hand in the code does not appear in the interface.
+- The design is read from the code when a program is imported. Later changes made in the code do not appear in the interface.
 - A GitHub repository must be created on GitHub first.
 - The programs that MCPSoftMaker writes by itself have been built and tried with the C# frameworks listed in chapter 11. The mobile version has been tried on a computer only.
 - MCPSoftMaker is built, installed and tested on Windows, Linux (Ubuntu) and macOS by GitHub Actions. On macOS, every test runs except the one that checks the layout is the same in every language, which depends on the text measurement of the system. On Linux and macOS, nobody has used its window by hand yet. Another Unix system, such as FreeBSD, needs a version of .NET 11 for it, and has not been tried.
 - On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
-- The 18 working examples have been built, and their tests pass. The 47 designs have been imported; the programs that Claude Code writes from them have not been tested.
+- The 28 working examples have been built, and their tests pass. The 47 designs have been imported; the programs that Claude Code writes from them have not been tested.
 - RUN and FINALIZE have been tested with C#, Python and Rust projects. The commands for Node.js and Java are the ones of their README, but have not been tried from RUN.
 - The Kivy window and the Android Java project have not been run. No application has been installed on a phone. .NET MAUI for computers has been started on Windows, not on a Mac.
 - The Dockerfiles and the GitHub Actions workflows have not been run.
@@ -948,12 +982,12 @@ The properties of each object, besides its name, its text and its size. An empty
 | Every plug | **Font size**, **Bold**, **Alignment**, **Text color**, **Background color**, **When the window grows**, **Visible**, **Enabled**, **Tooltip**, **Tab order**, **Font**, **Italic**, **Border color**, **Border thickness**, **Rounded corners**, **Opacity in percent**, **Inner margin**, **Pointer**, **Visible only when**, **Enabled only when**, **Message when the value is refused**, **Keep the value for the next start**, **Name for screen readers**, **Identifier for the tests**, **Remarks for the developer** |
 | Label | **Data shown**, **On several lines** |
 | Button | **Question before the action**, **Keyboard shortcut**, **Started by Enter**, **Role allowed** |
-| TextBox | **Data shown**, **Hint in the empty field**, **Required**, **Read only**, **Maximum length**, **Format to check** |
+| TextBox | **Data shown**, **Value at the start**, **Hint in the empty field**, **Required**, **Read only**, **Maximum length**, **Format to check** |
 | PasswordBox | **Hint in the empty field**, **Required**, **Minimum length** |
-| TextArea | **Data shown**, **Hint in the empty field**, **Required**, **Read only**, **Maximum length** |
+| TextArea | **Data shown**, **Value at the start**, **Hint in the empty field**, **Required**, **Read only**, **Maximum length** |
 | CheckBox | **Data shown**, **Checked at the start** |
 | RadioButton | **Data shown**, **Checked at the start**, **Group** |
-| ComboBox | **Data shown**, **Table**, **Items, one per line**, **Required**, **Other values allowed** |
+| ComboBox | **Data shown**, **Table**, **Items, one per line**, **Value at the start**, **Required**, **Other values allowed** |
 | ListBox | **Table**, **Items, one per line**, **Several choices** |
 | DataGrid | **Table**, **Columns, one per line**, **Sort by column**, **Filter**, **Read only**, **Several choices**, **Rows per page** |
 | TreeView | **Table**, **Items, one per line**, **Several choices** |

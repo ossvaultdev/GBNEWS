@@ -1,0 +1,4291 @@
+{
+  "format": 1,
+  "name": "LaboratoryManager",
+  "codeName": "",
+  "description": "Samples, methods, analyses, instruments and calibrations of a laboratory, with the calculation of solutions and errors.",
+  "category": "Science and education",
+  "guide": "Run it: the first samples are there, with the chart of their results. The database is a SQLite file in the folder data.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "python",
+  "framework": "tkinter",
+  "tools": "",
+  "license": "MIT",
+  "author": "",
+  "complete": false,
+  "written": true,
+  "tests": true,
+  "continuousIntegration": true,
+  "docker": false,
+  "apiServer": false,
+  "security": "",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The first screen: one button for each tool.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ProgramTitle",
+          "text": "Laboratory Manager",
+          "notes": "",
+          "x": 24,
+          "y": 16,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "28",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenSamplesMenuButton",
+          "text": "Sample tracking",
+          "notes": "",
+          "x": 24,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenEquipmentMenuButton",
+          "text": "Laboratory equipment",
+          "notes": "",
+          "x": 336,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenSolutionScreenButton",
+          "text": "Solutions and acidity",
+          "notes": "",
+          "x": 648,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenErrorScreenButton",
+          "text": "Measurement errors",
+          "notes": "",
+          "x": 24,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenEnzymeScreenButton",
+          "text": "Enzyme kinetics",
+          "notes": "",
+          "x": 336,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenCellScreenButton",
+          "text": "Cell counting",
+          "notes": "",
+          "x": 648,
+          "y": 224,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SamplesMenu",
+      "kind": "Window",
+      "notes": "First screen: opens each part of the program.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "SamplesButton",
+          "text": "Samples",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MethodsButton",
+          "text": "Methods",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "AnalysesButton",
+          "text": "Analyses",
+          "notes": "",
+          "x": 648,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "ResultsButton",
+          "text": "Results by sample",
+          "notes": "",
+          "x": 24,
+          "y": 136,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "SamplesScreen",
+      "kind": "Window",
+      "notes": "The list of Samples: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewSampleButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeSampleButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteSampleButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "SamplesGrid",
+          "text": "Samples",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Samples",
+            "Columns, one per line": "Id\nCode\nKind\nCollectionDate\nPlace\nCollector",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "SampleForm",
+      "kind": "Window",
+      "notes": "One row of Samples: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "CodeLabel",
+          "text": "Code",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "CodeBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Samples.Code",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "KindLabel",
+          "text": "Kind",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "KindBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Samples.Kind"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CollectionDateLabel",
+          "text": "Collection date",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "CollectionDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Samples.CollectionDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PlaceLabel",
+          "text": "Place",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "PlaceBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Samples.Place"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CollectorLabel",
+          "text": "Collector",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "CollectorBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Samples.Collector"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "MethodsScreen",
+      "kind": "Window",
+      "notes": "The list of Methods: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewMethodButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeMethodButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteMethodButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "MethodsGrid",
+          "text": "Methods",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Methods",
+            "Columns, one per line": "Id\nName\nUnit\nInstrument",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "MethodForm",
+      "kind": "Window",
+      "notes": "One row of Methods: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Methods.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "UnitLabel",
+          "text": "Unit",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "UnitBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Methods.Unit"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "InstrumentLabel",
+          "text": "Instrument",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "InstrumentBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Methods.Instrument"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "AnalysesScreen",
+      "kind": "Window",
+      "notes": "The list of Analyses: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewAnalyseButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeAnalyseButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteAnalyseButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "AnalysesGrid",
+          "text": "Analyses",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Analyses",
+            "Columns, one per line": "Id\nSampleId\nMethodId\nDate\nResult\nValidated",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "AnalyseForm",
+      "kind": "Window",
+      "notes": "One row of Analyses: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "SampleIdLabel",
+          "text": "Sample",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "SampleIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Analyses.SampleId",
+            "Table": "Samples"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MethodIdLabel",
+          "text": "Method",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "MethodIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Analyses.MethodId",
+            "Table": "Methods"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Analyses.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ResultLabel",
+          "text": "Result",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "ResultBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Analyses.Result",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ValidatedLabel",
+          "text": "Validated",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "CheckBox",
+          "name": "ValidatedCheck",
+          "text": "Yes",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Analyses.Validated"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ResultsScreen",
+      "kind": "Window",
+      "notes": "Results by sample, drawn from the table Analyses.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Chart",
+          "name": "ResultsChart",
+          "text": "Results by sample",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Analyses",
+            "Horizontal axis": "SampleId",
+            "Vertical axis": "Result"
+          }
+        }
+      ]
+    },
+    {
+      "name": "EquipmentMenu",
+      "kind": "Window",
+      "notes": "First screen: opens each part of the program.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "InstrumentsButton",
+          "text": "Instruments",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "CalibrationsButton",
+          "text": "Calibrations",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "InstrumentLoansButton",
+          "text": "Instrument loans",
+          "notes": "",
+          "x": 648,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "InstrumentsScreen",
+      "kind": "Window",
+      "notes": "The list of Instruments: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewInstrumentButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeInstrumentButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteInstrumentButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "InstrumentsGrid",
+          "text": "Instruments",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Instruments",
+            "Columns, one per line": "Id\nName\nSerialNumber\nRoom\nPurchaseDate\nAvailable",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "InstrumentForm",
+      "kind": "Window",
+      "notes": "One row of Instruments: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Instruments.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SerialNumberLabel",
+          "text": "Serial number",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "SerialNumberBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Instruments.SerialNumber"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "RoomLabel",
+          "text": "Room",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "RoomBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Instruments.Room"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PurchaseDateLabel",
+          "text": "Purchase date",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "PurchaseDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Instruments.PurchaseDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AvailableLabel",
+          "text": "Available",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "CheckBox",
+          "name": "AvailableCheck",
+          "text": "Yes",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Instruments.Available"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "CalibrationsScreen",
+      "kind": "Window",
+      "notes": "The list of Calibrations: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewCalibrationButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeCalibrationButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteCalibrationButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "CalibrationsGrid",
+          "text": "Calibrations",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Calibrations",
+            "Columns, one per line": "Id\nDate\nInstrumentId\nTechnician\nError\nNextDateDate",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "CalibrationForm",
+      "kind": "Window",
+      "notes": "One row of Calibrations: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Calibrations.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "InstrumentIdLabel",
+          "text": "Instrument",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "InstrumentIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Calibrations.InstrumentId",
+            "Table": "Instruments"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TechnicianLabel",
+          "text": "Technician",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "TechnicianBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Calibrations.Technician",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ErrorLabel",
+          "text": "Error",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "ErrorBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Calibrations.Error",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "NextDateDateLabel",
+          "text": "Next date date",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "NextDateDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Calibrations.NextDateDate"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "InstrumentLoansScreen",
+      "kind": "Window",
+      "notes": "The list of InstrumentLoans: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 520,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewInstrumentLoanButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeInstrumentLoanButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteInstrumentLoanButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "InstrumentLoansGrid",
+          "text": "Instrument loans",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "InstrumentLoans",
+            "Columns, one per line": "Id\nInstrumentId\nPerson\nLoanDate\nReturnDate",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "InstrumentLoanForm",
+      "kind": "Window",
+      "notes": "One row of InstrumentLoans: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 640,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "InstrumentIdLabel",
+          "text": "Instrument",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "InstrumentIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "InstrumentLoans.InstrumentId",
+            "Table": "Instruments"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PersonLabel",
+          "text": "Person",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "PersonBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "InstrumentLoans.Person",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "LoanDateLabel",
+          "text": "Loan date",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "LoanDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "InstrumentLoans.LoanDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ReturnDateLabel",
+          "text": "Return date",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "ReturnDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "InstrumentLoans.ReturnDate"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "SolutionScreen",
+      "kind": "Window",
+      "notes": "The concentration of a solution made from a solid.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 640,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "MassLabel",
+          "text": "Mass of the solid, in g",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Mass",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "5.844"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MolarMassLabel",
+          "text": "Molar mass, in g/mol",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "MolarMass",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "58.44"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "VolumeLabel",
+          "text": "Volume, in L",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Volume",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "1"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MolesLabel",
+          "text": "Amount, in mol",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Moles",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ConcentrationLabel",
+          "text": "Concentration, in mol/L",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Concentration",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 264,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "MassConcentrationLabel",
+          "text": "Concentration, in g/L",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "MassConcentration",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "Moles = mass / molar mass.\nConcentration = moles / volume.\nThe molar mass of salt (NaCl) is 58.44 g/mol.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "OpenAcidityButton",
+          "text": "Acidity",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "AcidityScreen",
+      "kind": "Window",
+      "notes": "The pH of a solution of a strong acid.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 640,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "IonsLabel",
+          "text": "Concentration of H+, in mol/L",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Ions",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "0.001"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AcidityLabel",
+          "text": "pH",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Acidity",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "BasicityLabel",
+          "text": "pOH",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Basicity",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "KindLabel",
+          "text": "The solution is",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Kind",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "pH = -log10 of the concentration of H+ ions.\npOH = 14 - pH, at 25 degrees.\nUnder 7 the solution is an acid, above 7 it is a base.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ErrorScreen",
+      "kind": "Window",
+      "notes": "How far the measurements are from their mean.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 760,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "FirstLabel",
+          "text": "First measurement",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "First",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10.1"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SecondLabel",
+          "text": "Second measurement",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Second",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "9.9"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ThirdLabel",
+          "text": "Third measurement",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Third",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10.2"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "FourthLabel",
+          "text": "Fourth measurement",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Fourth",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "FifthLabel",
+          "text": "Fifth measurement",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Fifth",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "9.8"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MeanLabel",
+          "text": "Mean",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Mean",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "DeviationLabel",
+          "text": "Standard deviation",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Deviation",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "UncertaintyLabel",
+          "text": "Uncertainty of the mean",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Uncertainty",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "RelativeLabel",
+          "text": "Relative error, in %",
+          "notes": "",
+          "x": 24,
+          "y": 456,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Relative",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 456,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "The mean is the best value.\nThe deviation is the square root of the sum of the squared differences divided by n - 1.\nThe uncertainty of the mean is the deviation divided by the square root of n.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "EnzymeScreen",
+      "kind": "Window",
+      "notes": "The model of Michaelis and Menten.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 760,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "MaximumSpeedLabel",
+          "text": "Vmax, in µmol/min",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "MaximumSpeed",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "100"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "AffinityLabel",
+          "text": "Km, in mmol/L",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Affinity",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "5"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SubstrateLabel",
+          "text": "Substrate, in mmol/L",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Substrate",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "InhibitorLabel",
+          "text": "Inhibitor, in mmol/L",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Inhibitor",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "0"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "InhibitorConstantLabel",
+          "text": "Ki, in mmol/L",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "InhibitorConstant",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "2"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ApparentAffinityLabel",
+          "text": "Km with the inhibitor",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "ApparentAffinity",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "EnzymeSpeedLabel",
+          "text": "Speed, in µmol/min",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "EnzymeSpeed",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "SaturationLabel",
+          "text": "Saturation, in %",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Saturation",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "v = Vmax S / (Km + S).\nA competitive inhibitor multiplies Km by 1 + I / Ki.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "CellScreen",
+      "kind": "Window",
+      "notes": "Cells for each millilitre.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 760,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "LivingCellsLabel",
+          "text": "Living cells",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "LivingCells",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 24,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "180"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DeadCellsLabel",
+          "text": "Dead cells",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "DeadCells",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 72,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "20"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SquaresLabel",
+          "text": "Large squares counted",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "Squares",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 120,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "4"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DilutionFactorLabel",
+          "text": "Dilution",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "DilutionFactor",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 168,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "2"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "SampleVolumeLabel",
+          "text": "Volume of the culture, in mL",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "QuantityInput",
+          "name": "SampleVolume",
+          "text": "",
+          "notes": "",
+          "x": 320,
+          "y": 216,
+          "width": 136,
+          "height": 32,
+          "properties": {
+            "Value at the start": "10"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ComputeButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 24,
+          "y": 264,
+          "width": 432,
+          "height": 32,
+          "properties": {
+            "Started by Enter": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "CellDensityLabel",
+          "text": "Living cells, in thousands for each mL",
+          "notes": "",
+          "x": 24,
+          "y": 312,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "CellDensity",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 312,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "TotalCellsLabel",
+          "text": "Whole culture, in millions",
+          "notes": "",
+          "x": 24,
+          "y": 360,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "TotalCells",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 360,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ViabilityLabel",
+          "text": "Living cells, in %",
+          "notes": "",
+          "x": 24,
+          "y": 408,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "Viability",
+          "text": "=",
+          "notes": "",
+          "x": 320,
+          "y": 408,
+          "width": 136,
+          "height": 32
+        },
+        {
+          "kind": "TextViewer",
+          "name": "HelpText",
+          "text": "One large square of the chamber holds 0.0001 mL.\nCells/mL = mean of a square × dilution × 10,000.",
+          "notes": "",
+          "x": 480,
+          "y": 24,
+          "width": 456,
+          "height": 544
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "SamplesMenu",
+      "to": "SamplesScreen",
+      "control": "SamplesButton",
+      "label": ""
+    },
+    {
+      "from": "SamplesScreen",
+      "to": "SamplesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "SamplesScreen",
+      "to": "SampleForm",
+      "control": "NewSampleButton",
+      "label": ""
+    },
+    {
+      "from": "SampleForm",
+      "to": "SamplesScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "SamplesMenu",
+      "to": "MethodsScreen",
+      "control": "MethodsButton",
+      "label": ""
+    },
+    {
+      "from": "MethodsScreen",
+      "to": "SamplesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MethodsScreen",
+      "to": "MethodForm",
+      "control": "NewMethodButton",
+      "label": ""
+    },
+    {
+      "from": "MethodForm",
+      "to": "MethodsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "SamplesMenu",
+      "to": "AnalysesScreen",
+      "control": "AnalysesButton",
+      "label": ""
+    },
+    {
+      "from": "AnalysesScreen",
+      "to": "SamplesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "AnalysesScreen",
+      "to": "AnalyseForm",
+      "control": "NewAnalyseButton",
+      "label": ""
+    },
+    {
+      "from": "AnalyseForm",
+      "to": "AnalysesScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "SamplesMenu",
+      "to": "ResultsScreen",
+      "control": "ResultsButton",
+      "label": ""
+    },
+    {
+      "from": "ResultsScreen",
+      "to": "SamplesMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "SamplesMenu",
+      "control": "OpenSamplesMenuButton",
+      "label": ""
+    },
+    {
+      "from": "SamplesMenu",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "EquipmentMenu",
+      "to": "InstrumentsScreen",
+      "control": "InstrumentsButton",
+      "label": ""
+    },
+    {
+      "from": "InstrumentsScreen",
+      "to": "EquipmentMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "InstrumentsScreen",
+      "to": "InstrumentForm",
+      "control": "NewInstrumentButton",
+      "label": ""
+    },
+    {
+      "from": "InstrumentForm",
+      "to": "InstrumentsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "EquipmentMenu",
+      "to": "CalibrationsScreen",
+      "control": "CalibrationsButton",
+      "label": ""
+    },
+    {
+      "from": "CalibrationsScreen",
+      "to": "EquipmentMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "CalibrationsScreen",
+      "to": "CalibrationForm",
+      "control": "NewCalibrationButton",
+      "label": ""
+    },
+    {
+      "from": "CalibrationForm",
+      "to": "CalibrationsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "EquipmentMenu",
+      "to": "InstrumentLoansScreen",
+      "control": "InstrumentLoansButton",
+      "label": ""
+    },
+    {
+      "from": "InstrumentLoansScreen",
+      "to": "EquipmentMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "InstrumentLoansScreen",
+      "to": "InstrumentLoanForm",
+      "control": "NewInstrumentLoanButton",
+      "label": ""
+    },
+    {
+      "from": "InstrumentLoanForm",
+      "to": "InstrumentLoansScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "EquipmentMenu",
+      "control": "OpenEquipmentMenuButton",
+      "label": ""
+    },
+    {
+      "from": "EquipmentMenu",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "SolutionScreen",
+      "to": "AcidityScreen",
+      "control": "OpenAcidityButton",
+      "label": ""
+    },
+    {
+      "from": "AcidityScreen",
+      "to": "SolutionScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "SolutionScreen",
+      "control": "OpenSolutionScreenButton",
+      "label": ""
+    },
+    {
+      "from": "SolutionScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "ErrorScreen",
+      "control": "OpenErrorScreenButton",
+      "label": ""
+    },
+    {
+      "from": "ErrorScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "EnzymeScreen",
+      "control": "OpenEnzymeScreenButton",
+      "label": ""
+    },
+    {
+      "from": "EnzymeScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "CellScreen",
+      "control": "OpenCellScreenButton",
+      "label": ""
+    },
+    {
+      "from": "CellScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    }
+  ],
+  "functions": [
+    {
+      "name": "SearchSamples",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:SamplesScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:SamplesScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Samples"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SamplesScreen.SamplesGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeSample",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:SamplesScreen.ChangeSampleButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Samples"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:SampleForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveSample",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:SampleForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Samples",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:SamplesScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteSample",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:SamplesScreen.DeleteSampleButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Samples",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchMethods",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MethodsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:MethodsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Methods"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:MethodsScreen.MethodsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeMethod",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MethodsScreen.ChangeMethodButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Methods"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:MethodForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveMethod",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MethodForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Methods",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:MethodsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteMethod",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MethodsScreen.DeleteMethodButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Methods",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchAnalyses",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnalysesScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:AnalysesScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Analyses"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:AnalysesScreen.AnalysesGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeAnalyse",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnalysesScreen.ChangeAnalyseButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Analyses"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:AnalyseForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveAnalyse",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnalyseForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Analyses",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:AnalysesScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteAnalyse",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AnalysesScreen.DeleteAnalyseButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Analyses",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchInstruments",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InstrumentsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:InstrumentsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Instruments"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:InstrumentsScreen.InstrumentsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeInstrument",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InstrumentsScreen.ChangeInstrumentButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Instruments"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:InstrumentForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveInstrument",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InstrumentForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Instruments",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:InstrumentsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteInstrument",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InstrumentsScreen.DeleteInstrumentButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Instruments",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchCalibrations",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:CalibrationsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:CalibrationsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Calibrations"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:CalibrationsScreen.CalibrationsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeCalibration",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:CalibrationsScreen.ChangeCalibrationButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Calibrations"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:CalibrationForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveCalibration",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:CalibrationForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Calibrations",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:CalibrationsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteCalibration",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:CalibrationsScreen.DeleteCalibrationButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Calibrations",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchInstrumentLoans",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InstrumentLoansScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:InstrumentLoansScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "InstrumentLoans"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:InstrumentLoansScreen.InstrumentLoansGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeInstrumentLoan",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InstrumentLoansScreen.ChangeInstrumentLoanButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "InstrumentLoans"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:InstrumentLoanForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveInstrumentLoan",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InstrumentLoanForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "InstrumentLoans",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:InstrumentLoansScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteInstrumentLoan",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:InstrumentLoansScreen.DeleteInstrumentLoanButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "InstrumentLoans",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeSolution",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:SolutionScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Mass / MolarMass, 6)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SolutionScreen.Moles",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Moles / Volume, 6)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SolutionScreen.Concentration",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Mass / Volume, 4)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:SolutionScreen.MassConcentration",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeAcidity",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:AcidityScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(-log(Ions), 2)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:AcidityScreen.Acidity",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(14 + log(Ions), 2)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:AcidityScreen.Basicity",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Acidity < 7, 'an acid', if(Acidity > 7, 'a base', 'neutral'))",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:AcidityScreen.Kind",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeError",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ErrorScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round((First + Second + Third + Fourth + Fifth) / 5, 6)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ErrorScreen.Mean",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(sqrt(((First - Mean) ^ 2 + (Second - Mean) ^ 2 + (Third - Mean) ^ 2 + (Fourth - Mean) ^ 2 + (Fifth - Mean) ^ 2) / 4), 6)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ErrorScreen.Deviation",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Deviation / sqrt(5), 6)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ErrorScreen.Uncertainty",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "if(Mean = 0, 0, round(100 * Uncertainty / abs(Mean), 3))",
+          "x": 700,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ErrorScreen.Relative",
+          "detail": "",
+          "x": 40,
+          "y": 280
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "label": ""
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeEnzyme",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:EnzymeScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(Affinity * (1 + Inhibitor / InhibitorConstant), 5)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:EnzymeScreen.ApparentAffinity",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(MaximumSpeed * Substrate / (ApparentAffinity + Substrate), 5)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:EnzymeScreen.EnzymeSpeed",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(100 * EnzymeSpeed / MaximumSpeed, 3)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:EnzymeScreen.Saturation",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeCell",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:CellScreen.ComputeButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(LivingCells / Squares * DilutionFactor * 10, 2)",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:CellScreen.CellDensity",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(CellDensity * SampleVolume / 1000, 3)",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:CellScreen.TotalCells",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        },
+        {
+          "kind": "Calculate",
+          "target": "",
+          "detail": "round(100 * LivingCells / (LivingCells + DeadCells), 2)",
+          "x": 260,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:CellScreen.Viability",
+          "detail": "",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "label": ""
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "MainData",
+      "kind": "SQLite",
+      "location": "data/MainData.db",
+      "tables": "Samples: Id integer key, Code text required unique, Kind text, CollectionDate date, Place text, Collector text\nMethods: Id integer key, Name text required, Unit text, Instrument text\nAnalyses: Id integer key, SampleId integer references Samples.Id, MethodId integer references Methods.Id, Date date, Result real, Validated boolean\nInstruments: Id integer key, Name text required, SerialNumber text unique, Room text, PurchaseDate date, Available boolean\nCalibrations: Id integer key, Date date, InstrumentId integer references Instruments.Id, Technician text required, Error real, NextDateDate date\nInstrumentLoans: Id integer key, InstrumentId integer references Instruments.Id, Person text required, LoanDate date, ReturnDate date\nindex AnalysesBySampleId on Analyses: SampleId\nindex AnalysesByMethodId on Analyses: MethodId\nindex CalibrationsByInstrumentId on Calibrations: InstrumentId\nindex InstrumentLoansByInstrumentId on InstrumentLoans: InstrumentId",
+      "notes": "",
+      "properties": {
+        "First rows to add": "Samples: S-001, Water, 2026-01-10, Lake north, Anna\nSamples: S-002, Water, 2026-01-10, Lake south, Anna\nSamples: S-003, Soil, 2026-01-14, Garden, Marco\nMethods: Nitrates, mg/L, Spectrometer\nMethods: Acidity, pH, pH meter\nAnalyses: 1, 1, 2026-01-11, 4.2, yes\nAnalyses: 2, 1, 2026-01-11, 6.8, yes\nAnalyses: 3, 2, 2026-01-15, 6.4, no\nInstruments: Spectrometer, SP-2201, Room 2, 2022-01-15, yes\nInstruments: pH meter, PH-118, Room 1, 2023-06-01, yes\nCalibrations: 2025-12-01, 1, Marco, 0.02, 2026-12-01\nInstrumentLoans: 2, Anna, 2026-01-09, 2026-01-16"
+      }
+    }
+  ],
+  "models": [],
+  "agents": []
+}

@@ -101,7 +101,7 @@ MCPSoftMaker, after it checks that it is compatible.
 ### How it works
 
 1. **Create** a project: choose the language, the type of program and the framework, or import
-   one of the 65 [examples](./MCPSoftMaker/Examples/README.md), or bring in a program written
+   one of the 75 [examples](./MCPSoftMaker/Examples/README.md), or bring in a program written
    outside MCPSoftMaker. MCPSoftMaker writes a small program that already starts, with a Git repository.
 2. **Draw** the screens, the links between them, the functions and the data.
 3. **Write** the program with **WRITE THE PROGRAM** (most C# frameworks and Python, without Claude Code), or ask Claude

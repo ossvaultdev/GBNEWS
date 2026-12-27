@@ -25,7 +25,12 @@
           "x": 24,
           "y": 24,
           "width": 432,
-          "height": 96
+          "height": 96,
+          "properties": {
+            "Font size": "64",
+            "Alignment": "Center",
+            "Bold": "Yes"
+          }
         },
         {
           "kind": "Button",
@@ -34,7 +39,11 @@
           "x": 24,
           "y": 140,
           "width": 128,
-          "height": 48
+          "height": 48,
+          "properties": {
+            "Font size": "18",
+            "Background color": "#2E7D4F"
+          }
         },
         {
           "kind": "Button",
@@ -43,7 +52,11 @@
           "x": 176,
           "y": 140,
           "width": 128,
-          "height": 48
+          "height": 48,
+          "properties": {
+            "Font size": "18",
+            "Background color": "#B4443C"
+          }
         },
         {
           "kind": "Button",
@@ -52,7 +65,11 @@
           "x": 328,
           "y": 140,
           "width": 128,
-          "height": 48
+          "height": 48,
+          "properties": {
+            "Font size": "18",
+            "Background color": "#5B6762"
+          }
         }
       ]
     }

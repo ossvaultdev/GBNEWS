@@ -13,7 +13,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 | [安装指南](Installation.md) ([PDF](Installation.pdf)) | 如何下载并安装程序，以及将其连接到 Claude |
 | [用户指南](UserGuide.md) ([PDF](UserGuide.pdf)) | 如何安装和使用本程序，逐步说明 |
 | [参考指南](Guide.md) ([PDF](Guide.pdf)) | 每个页面、选项、格式和限制 |
-| [示例](../../Examples/README.md) | 65 个可导入的项目（英文） |
+| [示例](../../Examples/README.md) | 75 个可导入的项目（英文） |
 | [所有语言](../README.md) | 十一种语言的文档 |
 
 **演示版。** 这些安装程序包含 MCPSoftMaker 的演示版：所有功能，可用 10 分钟。之后需等待 10 分钟才能再次启动。关闭窗口后 10 分钟继续计时，MCP 服务器也共用这段时间。您的项目会被保存，您制作的程序没有时间限制。
@@ -30,16 +30,16 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **第一个屏幕**：选择首先打开的屏幕，RUN 时也是如此。VIEW 从该屏幕开始重新绘制项目树。
 - **DEFINITION**：双击或右键单击对象，可查看它是什么、它的链接、全部属性和操作。
 - **多个数据库**：表之间的链接、加快读取的索引，以及绘制所有数据库的查看器 VIEWER。
-- **现成屏幕**：十二个领域的 34 套屏幕，包括金融、系统、网络、操作系统和通信。指针会显示每一套的图片。
+- **现成屏幕**：十二个领域的 124 套屏幕，包括金融、系统、网络、操作系统和通信。指针会显示每一套的图片。十二个领域中，每个领域至少有十套。
 - **科学和消息**：用于数学、物理、生物和通信的插件、步骤和现成屏幕，公式会真正计算。
 - **浅色或深色**：右上角带月亮或太阳的按钮。
-- **DELETE**：在您输入项目名称后，删除项目、其文件夹及其 GitHub 仓库。
+- **DELETE**：确认后，删除项目、其文件夹及其 GitHub 仓库。
 
 ![VIEW SCREEN](../images/preview.png)
 
 ## 图片导览
 
-**1. 从示例开始，或从新项目开始。** 其中 18 个示例是带测试的完整程序，47 个是可供修改并交由其编写的设计。
+**1. 从示例开始，或从新项目开始。** 其中 28 个示例是带测试的完整程序，47 个是可供修改并交由其编写的设计。
 
 ![EXAMPLES 页面](../images/examples.png)
 
@@ -70,7 +70,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 ## 功能
 
 - **新建项目**：使用 C#、Python、TypeScript、JavaScript、Java、Rust 或 C++ 的桌面应用、Web 服务器、Web API 或移动应用。每个框架都会显示其许可证，付费组件会被标记。测试、GitHub Actions、Dockerfile、许可证和 README 为可选项或已包含在内。
-- **导入程序**：引入在 MCPSoftMaker 之外编写的程序。它会识别语言和框架，检查 MCPSoftMaker 是否能够构建它，显示一个验证窗口，并在你确认后将其复制到新项目中，创建一个 Git 仓库，并可推送到 GitHub。构建输出、缓存以及可能包含机密的文件会被排除在外。
+- **导入程序**：引入在 MCPSoftMaker 之外编写的程序。它会识别语言和框架，检查 MCPSoftMaker 是否能够构建它，显示一个验证窗口，并在你确认后将其复制到新项目中，创建一个 Git 仓库，并可推送到 GitHub。构建输出、缓存以及可能包含机密的文件会被排除在外。它的屏幕、链接、函数、数据和模型会从代码中读取，并绘制在 MCPSoftMaker 中。
 - **有无 Claude Code 皆可**：设计、生成脚手架、在你自己的编辑器中编辑、运行、导出和导入全部无需 Claude Code 即可工作。只有在从 CODE AGENT 页面让 MCPSoftMaker 为你编写程序时才需要它。
 - **本地优先**：项目位于带有 Git 仓库的本地文件夹中。可以连接并同步已有的 GitHub 仓库。
 - **编辑器**：查找 Visual Studio Code、Cursor、Visual Studio 和 Rider，并在 Visual Studio Code 和 Cursor 中安装该语言的扩展。
@@ -81,7 +81,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **FUNCTIONS**：彼此相连并与项目对象相连的步骤。
 - **属性和操作**：屏幕、插件、链接、函数、步骤和数据都有自己的属性，可在 Claude Code 编写代码之前设置。ACTIONS 菜单可立即完成常见工作：复制、对齐、反转链接、插入步骤、整理。
 - **DATA**：SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV 或 XML，带有表。SQLite 和文件存储可以在项目文件夹中创建。编辑器可以建立表、显示和修改文件中的行，并运行 SQL 命令。
-- **MODELS**：一个向导（Scenario、Data、Train、Evaluate、Use），在您的电脑上训练小型文本生成器或文本分类器，或添加已有的 Ollama 模型（LLM 或多模态）。
+- **MODELS**：一个向导（Scenario、Data、Train、Evaluate、Use），在您的电脑上训练小模型：文本生成、文本分类、问答、数字预测或文本分组。它还可以使用 Ollama 的模型以及微软和其他公司的 24 个微型模型，重新训练模型，并把多个模型合并为一个。
 - **AGENTS**：供您的程序使用的简单或递归 AI 代理，使用 Claude 或 Ollama。
 - **CLAUDE TOOLS**：供 Claude Code 使用的技能、子代理、钩子和 MCP 服务器。
 - **CODE AGENT**：把设计和您的请求发送给 Claude Code。
@@ -91,7 +91,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **APPLICATIONS**：已定稿的程序及其版本和说明，可以启动、停止、更新或移除。
 - **PROJECTS**：复制、重命名、导出、导入或移除数据库中的项目。导出的项目是一个 `.softmaker` 文件，可包含或不包含源代码。机密信息和 Git 忽略的文件不会放入其中。
 - **十一种语言**：界面默认为英文。右上角的列表可将其切换为法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语、俄语或印地语，每个页面的布局保持不变。
-- **EXAMPLES**：覆盖所有框架的 65 个项目，位于 [Examples](../../Examples/README.md) 文件夹中。
+- **EXAMPLES**：覆盖所有框架的 75 个项目，位于 [Examples](../../Examples/README.md) 文件夹中。
 
 ### 桌面应用
 
@@ -206,7 +206,7 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 - 导入的项目包含可能由他人编写的代码：只有在您信任作者时才运行它。
 - GitHub 仓库必须已经存在：MCPSoftMaker 不会创建它。
 - 同步冲突绝不会被强制处理：同步会被取消，必须在编辑器中解决冲突。
-- 不会从源代码反向读取设计。在代码中所做的更改不会出现在界面中。
+- 导入程序时会从代码中读取设计。之后在代码中所做的更改不会显示在界面中。
 - C#、Django、Flask、FastAPI、React、Express、Swing 和 Spring Boot 项目，以及 Tkinter、PySide6、Electron、Avalonia 移动版的桌面版本、PWA、Expo 和 Rust 项目都已构建或测试。Kivy 窗口和 Android Java 项目尚未运行过。
 - Dockerfile 和 GitHub Actions 工作流尚未运行过。
 - 尚未在手机上安装过任何应用。Android、iPhone 和移动版 MAUI 的代码可以编译，但尚未构建安装包。
