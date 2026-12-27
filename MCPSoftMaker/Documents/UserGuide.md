@@ -12,6 +12,8 @@ How to install MCPSoftMaker, then create, run, share and use your programs, step
 
 MCPSoftMaker makes programs without writing their code yourself. You draw the screens, the links and the functions with a visual screen. Claude Code then writes the source code in a real project on your disk, which you can run, test, change and publish.
 
+Write what the program manages, look at its screens while you write, try them, then click RUN. MCPSoftMaker writes the source code by itself for the C# frameworks; Claude Code, or you, can write the rest or go further.
+
 | You want to | Read |
 | --- | --- |
 | Install the program | Chapter 2 |
@@ -71,6 +73,10 @@ Once MCPSoftMaker is installed, start it from its icon:
 Open the list at the top right of the window: English, French, German, Italian, Spanish, Portuguese, Chinese, Japanese, Arabic, Russian or Hindi. The whole interface changes at once, and your choice is kept for the next time.
 
 What you write, the examples and the designs stay as they are. The documents give the words of the interface in English, as in their images; Appendix E of each translated [reference guide](Guide.md) gives them in its language.
+
+The button with the moon or the sun, beside SIMPLE and EXPERT, changes to the dark or to the light mode. This choice is kept too.
+
+![DESIGN](images/design-dark.png)
 
 ### 2.5 Connect it to Claude Code
 
@@ -152,18 +158,29 @@ The [list of the examples](../Examples/README.md) describes them all.
 
 The project is a small program that already starts. You can check it at once: click **RUN**.
 
-### SIMPLY or EXPERT
+### SIMPLE or EXPERT
 
-![The SIMPLY view](images/new-project-simply.png)
+![The SIMPLE view](images/new-project-simple.png)
 
-*NEW PROJECT in the SIMPLY view.*
+*NEW PROJECT in the SIMPLE view.*
 
 Two buttons at the top right of the window choose the view:
 
-- **SIMPLY**: The first view. It asks only for the name, the description, the folder, the language, the type and the storage, and has five pages: DESIGN, LINKS, DATA, CLAUDE CODE and RUN. MCPSoftMaker chooses the rest.
+- **SIMPLE**: The first view. It asks only for the name, the description, the folder, the language, the type and the storage, and has five pages: DESIGN, LINKS, DATA, CLAUDE CODE and RUN. MCPSoftMaker chooses the rest.
 - **EXPERT**: Every option and every page. This guide describes this view.
 
 You can change at any moment: nothing is lost, and the choice is kept for the next time. Leave the pointer for two seconds on a framework or on a component to read what it is for. The options for GitHub are not ticked at first: tick them when the project is on GitHub.
+
+### Quick creation
+
+In **What does the program manage?**, write one thing on each line, then its fields, or choose an example in the list. The screens appear at once on the right:
+
+```
+Customers: Name, Email
+Orders: Date, Customer, Quantity, Paid
+```
+
+MCPSoftMaker guesses the types and the links from the names: *Date* is a date, and *Customer* in *Orders* points to *Customers*. A type can follow a name, such as `Grade real`. It makes the tables, a menu, a list and a form for each table, and the functions that search, save and delete; for a web API, the routes. In a project that already exists, use **QUICK CREATION** in **DESIGN**.
 
 ### Which type and framework?
 
@@ -264,6 +281,19 @@ Orders: Id integer, CustomerId integer required references Customers.Id, State t
 
 Never write a password here, nor in a request: these texts are not encrypted, and the design goes to GitHub with the project.
 
+A project can have several databases: click **NEW DATABASE**. A field can point to a table of another one, and a line that begins with `index` makes the search by these fields faster:
+
+```
+Orders: Id integer key, CustomerId integer required references Clients.Customers.Id, State text
+index OrdersByState on Orders: State
+```
+
+The database itself guarantees a link inside one file. For a link between two databases, the program does the check. **VIEWER** draws all the databases, their tables, their indexes and their links. **CREATE ITS SCREENS** makes the list, the form and the functions of the tables that have none yet.
+
+![VIEWER](images/viewer.png)
+
+*VIEWER: the tables of the databases, and the links between them.*
+
 ### 5.5 A model or an agent
 
 - **MODELS** guides you in five steps: train a small model on your own texts, or use an Ollama model.
@@ -282,6 +312,22 @@ The properties prepare the work before Claude Code writes the code, which respec
 | Link | **How it opens**, **Transition**, **Only when** | **REVERSE**, **ADD THE LINK BACK**, **ADD THE BUTTON THAT OPENS IT** |
 | Function and step | **When it runs**, **Keep the result as**, **If it fails**, **Number of tries** | **DUPLICATE**, **ADD THE NEXT STEP**, **INSERT A STEP**, **ARRANGE THE STEPS** |
 | Data | **First rows to add**, **Back up**, **Encrypted connection** | **DUPLICATE** |
+
+### 5.7 Try and define
+
+- **VIEW SCREEN**, **VIEW PAGE** or **VIEW PROCESS**, at the bottom right, opens the live preview: the buttons, the lists and the functions work with example rows in memory. Nothing is written on the disk, and the preview follows your changes.
+- **Start with**, at the bottom, chooses the first screen of the program. **RUN** opens it first.
+- **VIEW**, above the tree, shows the hierarchy of the program from its first screen: what opens what, and the functions of each part.
+- **DEFINITION**, at the bottom right, or a double click or a right click on an object, opens the window with all its properties, its links and its actions.
+- In **LINKS**, the panel lists the actions of the program: the screen, what starts the action, the action and the screen that opens. A small label on each link says the same.
+- Leave the pointer for two seconds on an action to read what it does, and on a set of ready-made screens to see its image.
+- The line at the bottom proposes the next step, with a button that does it.
+
+![DEFINITION](images/definition.png)
+
+![VIEW SCREEN](images/preview.png)
+
+*The live preview: the program works before its code is written.*
 
 ## 6. Have Claude Code write the program
 
@@ -303,6 +349,18 @@ Advice:
 - Read the code before you publish it.
 
 Claude Code may change the files of the project and run its build, test and package commands. Any other command is refused. It uses your Claude account and its limits.
+
+### Without Claude Code
+
+For a C# project, **RUN** writes the program from the design before it starts it, and **WRITE THE PROGRAM** does it at any moment. No AI and no account are needed. This works with Avalonia (computer and mobile), WPF, Windows Forms, Razor Pages, MVC, Blazor Server, Minimal API, Controllers and FastEndpoints, and with SQLite, JSON and CSV.
+
+| Folder | Content |
+| --- | --- |
+| `src/<Name>/Designed` | What MCPSoftMaker writes: tables, screens, links, functions, routes. It is written again after each change of the design. A file that you change here is kept as you leave it |
+| `src/<Name>/Custom` | What is yours: who may sign in, special plugs, special steps. It is written once, then never changed |
+| `tests/<Name>.Tests/DesignTests.cs` | The tests of the design |
+
+The list under the buttons says what is left to complete, with the file. A condition or a calculation must be a formula, such as `Stock > 0` or `Price * Quantity`: a sentence is asked to the user. Everything that needs a sign-in or a role stays closed until you have written who has the right in `AppRights.cs`. For the other languages, for .NET MAUI and Blazor WebAssembly, and for XML files and database servers, use Claude Code or your editor.
 
 ## 7. Run, test and finalize
 
@@ -352,6 +410,7 @@ Click **PROJECTS**, then choose a project. The search box finds a name, a group,
 | EXPORT | Writes one `.softmaker` file with the design and the source code | Secrets and files that Git ignores are left out |
 | EXPORT DESIGN ONLY | Writes a small file without the source code | |
 | REMOVE | Deletes the project from the database, with its finalized program | The files of the project and GitHub are not touched |
+| DELETE | Deletes for good the design, the folder of the project and its repository on GitHub, after you have written the name of the project | Nothing can bring them back. To delete the repository, your sign-in to GitHub needs the right `delete_repo`; without it, the page of the repository opens |
 
 | State | Meaning |
 | --- | --- |

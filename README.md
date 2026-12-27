@@ -9,7 +9,7 @@ This repository contains four independent .NET 11 applications:
 | **DPRMS** | Web (ASP.NET Core Razor Pages) | Acquire data from APIs, transform it, and export it | [DPRMS/README.md](./DPRMS/README.md) |
 | **LM Market Pulse** | Desktop (Avalonia) | Analyze and forecast market series, with news and macroeconomic data | [LMMarketPulse/README.md](./LMMarketPulse/README.md) |
 | **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects and use local models | [OmniAIStudio/README.md](./OmniAIStudio/README.md) |
-| **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with a visual screen and have Claude Code write them | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
+| **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with a visual screen, try them at once, and have them written with or without Claude Code | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
 
 This repository is developed by Antonio Scrima.
 
@@ -90,9 +90,10 @@ dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
 ## MCPSoftMaker
 
 MCPSoftMaker is a desktop application (Avalonia) and an MCP server for Claude Code. You
-draw a program with a visual screen, and Claude Code writes its source code in a real
-project on your disk. It works on Windows, Linux and macOS, and everything but the "write
-it for me" step works without Claude Code. You can also import a program written outside
+draw a program with a visual screen, try it at once in a live preview, and get its source
+code in a real project on your disk. For most C# frameworks, MCPSoftMaker writes the program
+by itself; Claude Code writes it for every other framework, and adds what a design cannot say.
+It works on Windows, Linux and macOS. You can also import a program written outside
 MCPSoftMaker, after it checks that it is compatible.
 
 ![A shop drawn in MCPSoftMaker](./MCPSoftMaker/Documents/images/design.png)
@@ -103,8 +104,8 @@ MCPSoftMaker, after it checks that it is compatible.
    one of the 65 [examples](./MCPSoftMaker/Examples/README.md), or bring in a program written
    outside MCPSoftMaker. MCPSoftMaker writes a small program that already starts, with a Git repository.
 2. **Draw** the screens, the links between them, the functions and the data.
-3. **Ask** Claude Code to write the program, from the interface or from a Claude Code
-   session. It reads the design in `.softmaker/DESIGN.md`.
+3. **Write** the program with **WRITE THE PROGRAM** (most C# frameworks, without Claude Code), or ask Claude
+   Code, from the interface or from its own session. It reads the design in `.softmaker/DESIGN.md`.
 4. **Run** and test the program from the interface, then finalize it: it joins the list of your
    applications, where one click starts it.
 5. **Open** the project in Visual Studio Code, Cursor, Visual Studio or Rider, and
@@ -129,23 +130,29 @@ GitHub Actions and a Dockerfile (for web projects) can be added at creation.
 | **DESIGN** | Places controls or API endpoints on a screen by drag and drop, and links them |
 | **LINKS** | Shows the map of the windows, dialogs, pages or resources |
 | **FUNCTIONS** | Describes what the program does, as steps linked to each other |
-| **DATA** | Describes SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV or XML data |
+| **DATA** | Describes one or several databases, with their indexes and their links: SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV or XML data |
 | **MODELS** | Trains a small text generator or a text classifier on your computer, or adds an Ollama model |
 | **AGENTS** | Adds simple or recursive AI agents, with Claude or Ollama, limits and approvals |
 | **CLAUDE TOOLS** | Creates skills, sub-agents, hooks and MCP servers for Claude Code |
+| **Preview** | Runs the design with example rows before the program is written |
+| **WRITE THE PROGRAM** | Writes the C# code of the program from the design, without Claude Code |
 | **CLAUDE CODE** | Sends the design and your request to Claude Code |
 | **RUN** | Starts, tests and finalizes the program |
-| **PROJECTS** | Duplicates, renames, exports, imports (including a program made outside MCPSoftMaker) and removes the projects |
+| **PROJECTS** | Duplicates, renames, exports, imports (including a program made outside MCPSoftMaker), removes and deletes the projects |
 | **EXAMPLES** | Imports a ready example, with its description |
 | **APPLICATIONS** | Starts and manages the finalized programs |
 
 Ready-made screens and plugs exist for science, administration, finance, video and audio
-editing, and video games. A REST server can be added to a project as C# code.
+editing, video games, system, network, OS and communication. A REST server can be added to a project as C# code.
 
-Two buttons at the top right choose the view: **SIMPLY**, the first one, shows only what a small
+Two buttons at the top right choose the view: **SIMPLE**, the first one, shows only what a small
 program needs, and **EXPERT** shows every page and option. In both, each object can be prepared
-before Claude Code writes the code: in EXPERT with its properties, in both with the **ACTIONS**
+before the code is written: in EXPERT with its properties, in both with the **ACTIONS**
 menu. **DATA** has an editor for the tables and the rows of the database.
+
+With **QUICK CREATION**, you write what the program manages, one thing on each line, and the
+tables, the screens and the functions are made at once. For most C# frameworks, MCPSoftMaker then
+writes the whole program by itself: Claude Code is optional.
 
 ### Start
 

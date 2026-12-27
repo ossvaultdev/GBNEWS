@@ -14,6 +14,8 @@
 
 MCPSoftMaker 是二合一的程序：
 
+写出程序管理的内容，边写边看它的屏幕，试用它们，然后单击 RUN。对于 C# 框架，MCPSoftMaker 自行编写源代码；其余部分或更进一步的工作可由 Claude Code 或您完成。
+
 - 一个**桌面应用**，您在其中用可视化屏幕绘制程序；
 - 一个供 Claude Code 使用的 **MCP 服务器**，用 `--mcp` 启动，Claude 通过它读取和修改相同的设计。
 
@@ -58,7 +60,7 @@ MCPSoftMaker 是二合一的程序：
 | 左侧列表 | 按组筛选的项目 |
 | 黑色栏 | 选项卡 |
 | 标题栏 | 编号、组、名称、框架和文件夹，然后是 OPEN EDITOR、FOLDER、SYNCHRONIZE 和 LOCK |
-| SIMPLY、EXPERT | 视图：只显示小程序所需的内容，或显示全部。位于右上角 |
+| SIMPLE、EXPERT | 视图：只显示小程序所需的内容，或显示全部。位于右上角 |
 | 语言列表 | 界面语言，位于右上角 |
 | PROJECT | 整个项目的树形图。单击会在相应的选项卡中打开对象 |
 | PALETTE | 可以拖到绘图区的内容。顶部的列表用于选择领域 |
@@ -96,6 +98,17 @@ MCPSoftMaker 是二合一的程序：
 | Optional components<br>可选组件 | Claude Code 编写程序时添加的库。“Free only”会隐藏付费组件。将指针停在组件上，即可阅读它的用途 |
 | Security<br>安全 | 自制的安全库，对 C# 还包括字符串的混淆和防篡改保护 |
 | Editor<br>编辑器 | 在电脑上找到的 Visual Studio Code、Cursor、Visual Studio 或 Rider。前两者会安装该语言的扩展 |
+
+### 快速创建
+
+在 **What does the program manage?** 中，每行写一项，然后写它的字段，或从列表中选择示例。屏幕会立即显示在右侧：
+
+```
+Customers: Name, Email
+Orders: Date, Customer, Quantity, Paid
+```
+
+MCPSoftMaker 根据名称推断类型和链接：*Date* 是日期，*Orders* 中的 *Customer* 指向 *Customers*。名称后可以跟类型，例如 `Grade real`。它会创建表、菜单、每个表的列表和表单，以及搜索、保存和删除的功能；对于 Web API，则创建路由。在已有的项目中，请使用 **DESIGN** 中的 **QUICK CREATION**。
 
 ### 会写出什么
 
@@ -164,6 +177,20 @@ C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 R
 | 函数和步骤 | **When it runs** (何时运行), **Keep the result as** (将结果保存为), **If it fails** (如果失败), **Number of tries** (尝试次数) | **DUPLICATE** (复制), **ADD THE NEXT STEP** (添加下一步), **INSERT A STEP** (插入步骤), **ARRANGE THE STEPS** (整理步骤) |
 | 数据 | **First rows to add** (要添加的首批行), **Back up** (备份), **Encrypted connection** (加密连接) | **DUPLICATE** (复制) |
 
+### 试用与定义
+
+- 右下角的 **VIEW SCREEN**、**VIEW PAGE** 或 **VIEW PROCESS** 打开实时预览：按钮、列表和功能使用内存中的示例行工作。不会向磁盘写入任何内容，预览会跟随您的更改。
+- 底部的 **Start with** 选择程序的第一个屏幕。**RUN** 会首先打开它。
+- 树上方的 **VIEW** 从第一个屏幕开始显示程序的层级：谁打开谁，以及每个部分的功能。
+- 右下角的 **DEFINITION**，或双击、右键单击对象，会打开包含其全部属性、链接和操作的窗口。
+- 在 **LINKS** 中，面板列出程序的操作：屏幕、启动操作的对象、操作以及打开的屏幕。每个链接上的小标签显示相同内容。
+- 将指针在操作上停留两秒可阅读其作用，在一套现成屏幕上停留可查看其图片。
+- 底部的一行会建议下一步，并附有执行它的按钮。
+
+![VIEW SCREEN](../images/preview.png)
+
+*实时预览：程序在代码编写之前就能工作。*
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -212,6 +239,19 @@ Orders: Id integer, CustomerId integer required references Customers.Id, State t
 | READ THE FILE | 把文件中的表带入设计。 |
 | UPDATE THE FILE | 使数据库与设计一致。保留其中的行，并事先制作副本。 |
 | WIDE VIEW | 隐藏或显示编辑器旁边的面板。 |
+
+一个项目可以有多个数据库：单击 **NEW DATABASE**。字段可以指向另一个数据库的表，以 `index` 开头的行可加快按这些字段的搜索：
+
+```
+Orders: Id integer key, CustomerId integer required references Clients.Customers.Id, State text
+index OrdersByState on Orders: State
+```
+
+同一文件内的链接由数据库自身保证。两个数据库之间的链接由程序检查。**VIEWER** 绘制所有数据库及其表、索引和链接。**CREATE ITS SCREENS** 为尚无屏幕的表创建列表、表单和功能。
+
+![VIEWER](../images/viewer.png)
+
+*VIEWER：各数据库的表以及它们之间的链接。*
 
 ## 8. MODELS
 
@@ -304,6 +344,18 @@ Claude 代理需要 `ANTHROPIC_API_KEY`。不使用 Claude Code 订阅。
 
 MCPSoftMaker 会在 PATH、其常用文件夹，或 Visual Studio Code 或 Cursor 的扩展中查找 Claude Code。设置 `MCPSOFTMAKER_CLAUDE` 可使用其他版本。
 
+### 不使用 Claude Code
+
+对于 C# 项目，**RUN** 会在启动前根据设计编写程序，**WRITE THE PROGRAM** 则可随时编写。不需要任何 AI，也不需要帐户。适用于 Avalonia（计算机和移动设备）、WPF、Windows Forms、Razor Pages、MVC、Blazor Server、Minimal API、Controllers 和 FastEndpoints，以及 SQLite、JSON 和 CSV。
+
+| 文件夹 | 内容 |
+| --- | --- |
+| `src/<Name>/Designed` | MCPSoftMaker 编写的内容：表、屏幕、链接、功能、路由。每次更改设计后都会重新编写。您在此更改的文件会保持原样 |
+| `src/<Name>/Custom` | 属于您的内容：谁可以登录、特殊插件、特殊步骤。只写一次，之后永不更改 |
+| `tests/<Name>.Tests/DesignTests.cs` | 设计的测试 |
+
+按钮下方的列表说明还需完成什么以及在哪个文件中。条件或计算必须是公式，例如 `Stock > 0` 或 `Price * Quantity`：如果是句子，则会向用户提问。在您于 `AppRights.cs` 中写明谁有权限之前，所有需要登录或角色的内容都保持关闭。对于其他语言、.NET MAUI 和 Blazor WebAssembly，以及 XML 文件和数据库服务器，请使用 Claude Code 或您的编辑器。
+
 ## 12. RUN
 
 ![RUN](../images/run.png)
@@ -372,6 +424,10 @@ MCPSoftMaker 不会自动运行导入的程序。当项目包含 Claude Code 会
 ### 移除
 
 REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触及项目文件夹和 GitHub。
+
+### DELETE
+
+在您输入项目名称后，永久删除设计、项目文件夹及其 GitHub 仓库。无法恢复。要删除仓库，您的 GitHub 登录需要 `delete_repo` 权限；否则会打开仓库页面。
 
 ## 14. EXAMPLES
 
@@ -444,6 +500,8 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 | `create_text_classifier` | 根据 CSV 文件训练把文本分到各类别的模型，并以可移植的 C# 代码添加到项目中。 |
 | `add_ollama_model` | 添加由 Ollama 运行的已有大型模型（LLM 或多模态）的 C# 客户端。不会下载模型。 |
 | `create_api_server` | 向项目添加 C# REST API 服务器，每个 AI 模型一个路由，或更新这些路由。 |
+| `quick_create` | 根据程序管理的内容，一次创建其表、屏幕或路由、链接和功能。 |
+| `write_program` | 根据设计编写 C# 程序的源代码，不使用任何模型，并返回还需完成的内容。 |
 | `add_ready_screens` | 绘制带有函数的现成屏幕，之后可以修改：科学、行政、金融、视频和音频编辑、电子游戏。 |
 | `create_agent` | 以 C# 代码向用户的程序添加 AI 代理：简单代理，或把工作交给其他代理的递归代理。使用相同名称会更改其参数。 |
 | `add_skill` | 向项目的 .claude/skills 添加 Claude Code 技能。绝不会替换已有技能。 |
@@ -528,7 +586,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 - 不会从代码反向读取设计：在代码中手动所做的更改不会出现在界面中。
 - 必须先在 GitHub 上创建 GitHub 仓库。
-- 插件和现成屏幕只是设计：其代码由 Claude Code 编写。
+- MCPSoftMaker 自行编写的程序已用第 11 章列出的 C# 框架构建并试用。移动版本仅在计算机上试用过。
 - GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
 - 18 个完整示例已构建，测试通过。47 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
@@ -788,12 +846,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CHECK | 检查 |
 | CLAUDE CODE | CLAUDE CODE |
 | CLAUDE TOOLS | CLAUDE 工具 |
+| CLOSE | 关闭 |
 | CONTENT | 内容 |
+| CREATE ITS SCREENS | 创建其屏幕 |
 | CREATE PROJECT | 创建项目 |
 | CREATE REST API SERVER | 创建 REST API 服务器 |
 | CREATE THE FILE | 创建文件 |
+| CREATE | 创建 |
 | DATA | 数据 |
 | DECLINE AND QUIT | 拒绝并退出 |
+| DEFINITION | 定义 |
 | DELETE THE TABLE | 删除表 |
 | DELETE | 删除 |
 | DESIGN | 设计 |
@@ -820,11 +882,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LEAVE FOR CLAUDE CODE | 留给 CLAUDE CODE |
 | LINKS | 链接 |
 | LIST INSTALLED | 列出已安装 |
+| LIVE PREVIEW | 实时预览 |
 | LOCK | 锁定 |
 | LOCKED | 已锁定 |
 | MODELS | 模型 |
+| NEW DATABASE | 新建数据库 |
 | NEW FIELD | 新建字段 |
 | NEW FUNCTION | 新建函数 |
+| NEW INDEX | 新建索引 |
 | NEW PROJECT | 新建项目 |
 | NEW TABLE | 新建表 |
 | NEW VERSION | 新版本 |
@@ -838,6 +903,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | PROJECT | 项目 |
 | PROJECTS | 项目 |
 | PROPERTIES | 属性 |
+| QUICK CREATION | 快速创建 |
 | READ THE FILE | 读取文件 |
 | REFRESH | 刷新 |
 | REMOVE | 移除 |
@@ -845,20 +911,30 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | RUN | 运行 |
 | RUNNING | 运行中 |
 | SAVE | 保存 |
-| SIMPLY | 简单 |
+| SIMPLE | 简单 |
 | SQL OF THE DESIGN | 设计的 SQL |
 | SQL | SQL |
+| START AGAIN | 重新开始 |
 | START TRAINING | 开始训练 |
+| START WITH THIS SCREEN | 从此屏幕开始 |
 | STOP | 停止 |
 | STRUCTURE | 结构 |
 | SYNCHRONIZE | 同步 |
 | TEST | 测试 |
+| TRY THIS FUNCTION | 试用此功能 |
+| TRY THIS SCREEN | 试用此屏幕 |
 | TRY | 试用 |
 | UNLOCK | 解锁 |
 | UPDATE THE FILE | 更新文件 |
+| VIEW PAGE | 查看页面 |
+| VIEW PROCESS | 查看流程 |
+| VIEW SCREEN | 查看屏幕 |
+| VIEW | 层级 |
+| VIEWER | 查看器 |
 | WHOLE DESIGN | 整个设计 |
 | WIDE VIEW | 宽视图 |
 | WORKING PROGRAM | 可运行程序 |
+| WRITE THE PROGRAM | 编写程序 |
 | WRITE WITH CLAUDE | 用 CLAUDE 编写 |
 | YES | 是 |
 | AiChat | AI 聊天 |
@@ -977,9 +1053,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | 对象 | PROPERTIES |
 | --- | --- |
-| 桌面应用的屏幕 | **Title** (标题), **Background color** (背景颜色), **Color theme** (颜色主题), **First screen** (第一个屏幕), **Sign-in required** (需要登录), **Role allowed** (允许的角色), **When it opens** (打开时), **The user can resize it** (用户可以调整大小), **Place at the opening** (打开时的位置), **Maximized at the opening** (打开时最大化), **Close button** (关闭按钮) |
-| 屏幕之间的链接 | **How it opens** (打开方式), **Close the first screen** (关闭第一个屏幕), **The user can go back** (用户可以返回), **Transition** (过渡), **Values to pass, one per line** (要传递的值，每行一个), **Only when** (仅当), **Question before the action** (操作前的提问), **Keyboard shortcut** (键盘快捷键), **Role allowed** (允许的角色) |
-| 所有插件 | **Font size** (字号), **Bold** (粗体), **Alignment** (对齐), **Text color** (文字颜色), **Background color** (背景颜色), **When the window grows** (窗口变大时), **Visible** (可见), **Enabled** (启用), **Tooltip** (工具提示), **Tab order** (Tab 顺序) |
+| 桌面应用的屏幕 | **Title** (标题), **Background color** (背景颜色), **Color theme** (颜色主题), **First screen** (第一个屏幕), **Sign-in required** (需要登录), **Role allowed** (允许的角色), **When it opens** (打开时), **The user can resize it** (用户可以调整大小), **Place at the opening** (打开时的位置), **Maximized at the opening** (打开时最大化), **Close button** (关闭按钮), **Icon** (图标), **Background image** (背景图片), **Smallest width** (最小宽度), **Smallest height** (最小高度), **Scroll bars when needed** (需要时显示滚动条), **When it closes** (关闭时), **Ask before losing changes** (丢失更改前询问), **Refresh every, in seconds** (刷新间隔（秒）), **Write in the log** (写入日志), **Remarks for the developer** (给开发者的备注) |
+| 屏幕之间的链接 | **How it opens** (打开方式), **Close the first screen** (关闭第一个屏幕), **The user can go back** (用户可以返回), **Transition** (过渡), **Values to pass, one per line** (要传递的值，每行一个), **Only when** (仅当), **Question before the action** (操作前的提问), **Keyboard shortcut** (键盘快捷键), **Role allowed** (允许的角色), **Duration of the transition in milliseconds** (过渡时长（毫秒）), **Values to bring back, one per line** (要带回的值，每行一个), **Load the second screen in advance** (预先加载第二个屏幕), **Message when it is refused** (被拒绝时的消息), **Write in the log** (写入日志), **Remarks for the developer** (给开发者的备注) |
+| 所有插件 | **Font size** (字号), **Bold** (粗体), **Alignment** (对齐), **Text color** (文字颜色), **Background color** (背景颜色), **When the window grows** (窗口变大时), **Visible** (可见), **Enabled** (启用), **Tooltip** (工具提示), **Tab order** (Tab 顺序), **Font** (字体), **Italic** (斜体), **Border color** (边框颜色), **Border thickness** (边框粗细), **Rounded corners** (圆角), **Opacity in percent** (不透明度（百分比）), **Inner margin** (内边距), **Pointer** (指针), **Visible only when** (仅在以下情况可见), **Enabled only when** (仅在以下情况启用), **Message when the value is refused** (值被拒绝时的消息), **Keep the value for the next start** (保留该值供下次启动使用), **Name for screen readers** (供屏幕阅读器使用的名称), **Identifier for the tests** (供测试使用的标识符), **Remarks for the developer** (给开发者的备注) |
 | Label<br>标签 | **Data shown** (显示的数据), **On several lines** (多行显示) |
 | Button<br>按钮 | **Question before the action** (操作前的提问), **Keyboard shortcut** (键盘快捷键), **Started by Enter** (按回车启动), **Role allowed** (允许的角色) |
 | TextBox<br>文本框 | **Data shown** (显示的数据), **Hint in the empty field** (空字段中的提示), **Required** (必填), **Read only** (只读), **Maximum length** (最大长度), **Format to check** (要检查的格式) |
@@ -1015,9 +1091,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Form<br>表单 | **Table** (表), **Question before the action** (操作前的提问) |
 | FileUpload<br>文件上传 | **File extensions allowed** (允许的文件扩展名), **Several files** (多个文件), **Maximum size in MB** (最大大小（MB）), **Required** (必填) |
 | Mobile<br>移动 | **Message when the permission is asked** (请求权限时的消息) |
-| Web API 的请求 | **Sign-in required** (需要登录), **Role allowed** (允许的角色), **Request body** (请求正文), **Response** (响应), **Success code** (成功代码), **Requests per minute** (每分钟请求数), **Keep the answer, in seconds** (保留响应（秒）), **Time limit in seconds** (时间限制（秒）) |
-| 函数 | **When it runs** (何时运行), **Repeat every, in seconds** (重复间隔（秒）), **In the background** (在后台), **Parameters, one per line** (参数，每行一个), **Result** (结果), **Message when it fails** (失败时的消息), **Time limit in seconds** (时间限制（秒）), **Role allowed** (允许的角色) |
-| 所有步骤 | **Keep the result as** (将结果保存为), **If it fails** (如果失败), **Number of tries** (尝试次数), **Active** (有效) |
+| Web API 的请求 | **Sign-in required** (需要登录), **Role allowed** (允许的角色), **Request body** (请求正文), **Response** (响应), **Success code** (成功代码), **Requests per minute** (每分钟请求数), **Keep the answer, in seconds** (保留响应（秒）), **Time limit in seconds** (时间限制（秒）), **Format of the answer** (响应格式), **Error answers** (错误响应), **Query parameters, one per line** (查询参数，每行一个), **Maximum size in MB** (最大大小（MB）), **Write in the log** (写入日志), **Remarks for the developer** (给开发者的备注) |
+| 函数 | **When it runs** (何时运行), **Repeat every, in seconds** (重复间隔（秒）), **In the background** (在后台), **Parameters, one per line** (参数，每行一个), **Result** (结果), **Message when it fails** (失败时的消息), **Time limit in seconds** (时间限制（秒）), **Role allowed** (允许的角色), **Only one at a time** (一次只运行一个), **The user can stop it** (用户可以停止它), **Undo everything when it fails** (失败时全部撤销), **Example of a call and its result** (调用示例及其结果), **Write in the log** (写入日志), **Remarks for the developer** (给开发者的备注) |
+| 所有步骤 | **Keep the result as** (将结果保存为), **If it fails** (如果失败), **Number of tries** (尝试次数), **Active** (有效), **Only when** (仅当), **Wait before, in milliseconds** (事先等待（毫秒）), **Message when it fails** (失败时的消息), **Write in the log** (写入日志), **Remarks for the developer** (给开发者的备注) |
 | Read value<br>读取值 | **Required** (必填) |
 | Set value<br>设置值 | **Value** (值) |
 | Open screen<br>打开屏幕 | **Values to pass, one per line** (要传递的值，每行一个) |
@@ -1035,6 +1111,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Schedule task<br>安排任务 | **Repeat every, in seconds** (重复间隔（秒）) |
 | Compose email | **To** (收件人), **Subject** (主题) |
 | Show message<br>显示消息 | **Message** (消息), **Kind of message** (消息类型) |
-| 步骤之间的链接 | **Followed when** (何时沿此链接), **Condition** (条件), **Priority** (优先级), **Wait in milliseconds** (等待（毫秒）), **Values to pass, one per line** (要传递的值，每行一个), **Active** (有效) |
-| 文件 | **Back up** (备份), **Copies to keep** (保留的副本数), **Separator** (分隔符), **Read only** (只读), **Create the tables** (创建表), **First rows to add** (要添加的首批行) |
-| 数据库服务器 | **Port** (端口), **Schema** (架构), **User name** (用户名), **Environment variable of the password** (密码的环境变量), **Encrypted connection** (加密连接), **Maximum number of connections** (最大连接数), **Time limit in seconds** (时间限制（秒）), **Read only** (只读), **Create the tables** (创建表), **First rows to add** (要添加的首批行) |
+| 步骤之间的链接 | **Followed when** (何时沿此链接), **Condition** (条件), **Priority** (优先级), **Wait in milliseconds** (等待（毫秒）), **Values to pass, one per line** (要传递的值，每行一个), **Active** (有效), **Remarks for the developer** (给开发者的备注) |
+| 文件 | **Back up** (备份), **Copies to keep** (保留的副本数), **Separator** (分隔符), **Read only** (只读), **Create the tables** (创建表), **First rows to add** (要添加的首批行), **Text encoding** (文本编码), **Encrypted file** (加密文件), **Write in the log** (写入日志), **Remarks for the developer** (给开发者的备注) |
+| 数据库服务器 | **Port** (端口), **Schema** (架构), **User name** (用户名), **Environment variable of the password** (密码的环境变量), **Encrypted connection** (加密连接), **Maximum number of connections** (最大连接数), **Time limit in seconds** (时间限制（秒）), **Read only** (只读), **Create the tables** (创建表), **First rows to add** (要添加的首批行), **Text encoding** (文本编码), **Encrypted file** (加密文件), **Write in the log** (写入日志), **Remarks for the developer** (给开发者的备注) |

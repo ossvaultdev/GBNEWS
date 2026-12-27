@@ -14,6 +14,8 @@ Cómo instalar MCPSoftMaker y después crear, ejecutar, compartir y usar sus pro
 
 MCPSoftMaker crea programas sin que usted escriba su código. Usted dibuja las pantallas, los enlaces y las funciones con una pantalla visual. Claude Code escribe después el código fuente en un proyecto real en su disco, que usted puede ejecutar, probar, modificar y publicar.
 
+Escriba lo que gestiona el programa, vea sus pantallas mientras escribe, pruébelas y haga clic en RUN. MCPSoftMaker escribe por sí mismo el código fuente para los frameworks de C#; Claude Code, o usted, pueden escribir el resto o ir más lejos.
+
 | Usted quiere | Lea |
 | --- | --- |
 | Instalar el programa | Capítulo 2 |
@@ -73,6 +75,10 @@ Una vez instalado MCPSoftMaker, inícielo con su icono:
 Abra la lista de arriba a la derecha de la ventana: inglés, francés, alemán, italiano, español, portugués, chino, japonés, árabe, ruso o hindi. Toda la interfaz cambia al instante, y su elección se conserva para la próxima vez.
 
 Lo que usted escribe, los ejemplos y los diseños quedan como están. Los documentos dan las palabras de la interfaz en inglés, como en sus imágenes; el apéndice E de cada [guía de referencia](Guide.md) traducida las da en su idioma.
+
+El botón con la luna o el sol, junto a SIMPLE y EXPERT, pasa al modo oscuro o al claro. Esta elección también se guarda.
+
+![DESIGN](../images/design-dark.png)
 
 ### 2.5 Conectarlo a Claude Code
 
@@ -154,18 +160,29 @@ La [lista de los ejemplos](../../Examples/README.md) los describe todos (en ingl
 
 El proyecto es un pequeño programa que ya arranca. Puede comprobarlo enseguida: haga clic en **RUN**.
 
-### SIMPLY o EXPERT
+### SIMPLE o EXPERT
 
-![La vista SIMPLY](../images/new-project-simply.png)
+![La vista SIMPLE](../images/new-project-simple.png)
 
-*NEW PROJECT en la vista SIMPLY.*
+*NEW PROJECT en la vista SIMPLE.*
 
 Dos botones arriba a la derecha de la ventana eligen la vista:
 
-- **SIMPLY**: La primera vista. Solo pide el nombre, la descripción, la carpeta, el lenguaje, el tipo y el almacenamiento, y tiene cinco páginas: DESIGN, LINKS, DATA, CLAUDE CODE y RUN. MCPSoftMaker elige el resto.
+- **SIMPLE**: La primera vista. Solo pide el nombre, la descripción, la carpeta, el lenguaje, el tipo y el almacenamiento, y tiene cinco páginas: DESIGN, LINKS, DATA, CLAUDE CODE y RUN. MCPSoftMaker elige el resto.
 - **EXPERT**: Todas las opciones y todas las páginas. Esta guía describe esta vista.
 
 Puede cambiar en cualquier momento: no se pierde nada, y la elección se guarda para la próxima vez. Deje el puntero dos segundos sobre un framework o un componente para leer para qué sirve. Las opciones de GitHub no están marcadas al principio: márquelas cuando el proyecto esté en GitHub.
+
+### Creación rápida
+
+En **What does the program manage?**, escriba una cosa por línea y después sus campos, o elija un ejemplo de la lista. Las pantallas aparecen al instante a la derecha:
+
+```
+Customers: Name, Email
+Orders: Date, Customer, Quantity, Paid
+```
+
+MCPSoftMaker adivina los tipos y los enlaces por los nombres: *Date* es una fecha, y *Customer* en *Orders* apunta a *Customers*. Un tipo puede seguir a un nombre, como `Grade real`. Crea las tablas, un menú, una lista y un formulario para cada tabla, y las funciones que buscan, guardan y eliminan; para una API web, las rutas. En un proyecto que ya existe, use **QUICK CREATION** en **DESIGN**.
 
 ### ¿Qué tipo y qué framework?
 
@@ -266,6 +283,19 @@ Orders: Id integer, CustomerId integer required references Customers.Id, State t
 
 No escriba nunca una contraseña aquí, ni en una petición: estos textos no están cifrados, y el diseño va a GitHub con el proyecto.
 
+Un proyecto puede tener varias bases de datos: haga clic en **NEW DATABASE**. Un campo puede apuntar a una tabla de otra base, y una línea que empieza por `index` acelera la búsqueda por esos campos:
+
+```
+Orders: Id integer key, CustomerId integer required references Clients.Customers.Id, State text
+index OrdersByState on Orders: State
+```
+
+La propia base de datos garantiza un enlace dentro de un archivo. En un enlace entre dos bases, lo comprueba el programa. **VIEWER** dibuja todas las bases, sus tablas, sus índices y sus enlaces. **CREATE ITS SCREENS** crea la lista, el formulario y las funciones de las tablas que aún no los tienen.
+
+![VIEWER](../images/viewer.png)
+
+*VIEWER: las tablas de las bases de datos y los enlaces entre ellas.*
+
 ### 5.5 Un modelo o un agente
 
 - **MODELS** le guía en cinco pasos: entrene un modelo pequeño con sus propios textos, o use un modelo de Ollama.
@@ -284,6 +314,22 @@ Las propiedades preparan el trabajo antes de que Claude Code escriba el código,
 | Enlace | **How it opens** (Cómo se abre), **Transition** (Transición), **Only when** (Solo cuando) | **REVERSE** (INVERTIR), **ADD THE LINK BACK** (AÑADIR EL ENLACE DE VUELTA), **ADD THE BUTTON THAT OPENS IT** (AÑADIR EL BOTÓN QUE LA ABRE) |
 | Función y paso | **When it runs** (Cuándo se ejecuta), **Keep the result as** (Guardar el resultado como), **If it fails** (Si falla), **Number of tries** (Número de intentos) | **DUPLICATE** (DUPLICAR), **ADD THE NEXT STEP** (AÑADIR EL PASO SIGUIENTE), **INSERT A STEP** (INSERTAR UN PASO), **ARRANGE THE STEPS** (ORDENAR LOS PASOS) |
 | Datos | **First rows to add** (Primeras filas que añadir), **Back up** (Copia de seguridad), **Encrypted connection** (Conexión cifrada) | **DUPLICATE** (DUPLICAR) |
+
+### 5.7 Probar y definir
+
+- **VIEW SCREEN**, **VIEW PAGE** o **VIEW PROCESS**, abajo a la derecha, abre la vista previa en vivo: los botones, las listas y las funciones trabajan con filas de ejemplo en memoria. Nada se escribe en el disco, y la vista previa sigue sus cambios.
+- **Start with**, abajo, elige la primera pantalla del programa. **RUN** la abre primero.
+- **VIEW**, encima del árbol, muestra la jerarquía del programa desde su primera pantalla: qué abre qué, y las funciones de cada parte.
+- **DEFINITION**, abajo a la derecha, o un doble clic o un clic derecho sobre un objeto, abre la ventana con todas sus propiedades, sus enlaces y sus acciones.
+- En **LINKS**, el panel enumera las acciones del programa: la pantalla, qué inicia la acción, la acción y la pantalla que se abre. Una pequeña etiqueta en cada enlace dice lo mismo.
+- Deje el puntero dos segundos sobre una acción para leer qué hace, y sobre un conjunto de pantallas listas para ver su imagen.
+- La línea de abajo propone el paso siguiente, con un botón que lo hace.
+
+![DEFINITION](../images/definition.png)
+
+![VIEW SCREEN](../images/preview.png)
+
+*La vista previa en vivo: el programa funciona antes de que se escriba su código.*
 
 ## 6. Hacer que Claude Code escriba el programa
 
@@ -305,6 +351,18 @@ Consejos:
 - Lea el código antes de publicarlo.
 
 Claude Code puede cambiar los archivos del proyecto y ejecutar sus comandos de compilación, pruebas y paquetes. Cualquier otro comando se rechaza. Usa su cuenta de Claude y sus límites.
+
+### Sin Claude Code
+
+En un proyecto C#, **RUN** escribe el programa a partir del diseño antes de iniciarlo, y **WRITE THE PROGRAM** lo hace en cualquier momento. No hace falta ninguna IA ni cuenta. Funciona con Avalonia (ordenador y móvil), WPF, Windows Forms, Razor Pages, MVC, Blazor Server, Minimal API, Controllers y FastEndpoints, y con SQLite, JSON y CSV.
+
+| Carpeta | Contenido |
+| --- | --- |
+| `src/<Name>/Designed` | Lo que escribe MCPSoftMaker: tablas, pantallas, enlaces, funciones, rutas. Se vuelve a escribir tras cada cambio del diseño. Un archivo que usted cambia aquí se conserva tal cual |
+| `src/<Name>/Custom` | Lo que es suyo: quién puede iniciar sesión, plugs especiales, pasos especiales. Se escribe una vez y después nunca se modifica |
+| `tests/<Name>.Tests/DesignTests.cs` | Las pruebas del diseño |
+
+La lista bajo los botones dice qué queda por completar, con el archivo. Una condición o un cálculo debe ser una fórmula, como `Stock > 0` o `Price * Quantity`: una frase se convierte en una pregunta al usuario. Todo lo que exige iniciar sesión o un rol sigue cerrado hasta que usted escriba quién tiene derecho en `AppRights.cs`. Para los demás lenguajes, para .NET MAUI y Blazor WebAssembly, y para los archivos XML y los servidores de bases de datos, use Claude Code o su editor.
 
 ## 7. Ejecutar, probar y finalizar
 
@@ -354,6 +412,7 @@ Haga clic en **PROJECTS** y elija un proyecto. El cuadro de búsqueda encuentra 
 | EXPORT | Escribe un solo archivo `.softmaker` con el diseño y el código fuente | Los secretos y los archivos que Git ignora quedan fuera |
 | EXPORT DESIGN ONLY | Escribe un archivo pequeño sin el código fuente |  |
 | REMOVE | Elimina el proyecto de la base de datos, con su programa finalizado | Los archivos del proyecto y GitHub no se tocan |
+| DELETE | Elimina para siempre el diseño, la carpeta del proyecto y su repositorio en GitHub, después de que usted haya escrito el nombre del proyecto | Nada puede recuperarlos. Para eliminar el repositorio, su sesión de GitHub necesita el derecho `delete_repo`; si no, se abre la página del repositorio |
 
 | Estado | Significado |
 | --- | --- |

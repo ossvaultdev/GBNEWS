@@ -14,6 +14,8 @@
 
 MCPSoftMaker — это две программы в одной:
 
+Напишите, чем управляет программа, смотрите на её экраны, пока пишете, попробуйте их и нажмите RUN. Для фреймворков C# MCPSoftMaker сам пишет исходный код; остальное или большее может написать Claude Code или вы.
+
 - **настольное приложение**, в котором вы рисуете программу с помощью визуального экрана;
 - **сервер MCP** для Claude Code, запускаемый с `--mcp`, с помощью которого Claude читает и изменяет те же дизайны.
 
@@ -58,7 +60,7 @@ MCPSoftMaker — это две программы в одной:
 | Список слева | Проекты, отфильтрованные по группе |
 | Чёрная панель | Вкладки |
 | Заголовок | Номер, группа, имя, фреймворк и папка, затем OPEN EDITOR, FOLDER, SYNCHRONIZE и LOCK |
-| SIMPLY, EXPERT | Вид: только нужное небольшой программе или всё. Справа вверху |
+| SIMPLE, EXPERT | Вид: только нужное небольшой программе или всё. Справа вверху |
 | Список языков | Язык интерфейса, справа вверху |
 | PROJECT | Дерево всего проекта. Щелчок открывает объект в нужной вкладке |
 | PALETTE | То, что можно перетащить в область рисования. Список вверху выбирает область |
@@ -96,6 +98,17 @@ MCPSoftMaker — это две программы в одной:
 | Optional components<br>Дополнительные компоненты | Библиотеки, которые Claude Code добавляет при написании программы. «Free only» скрывает платные. Задержите указатель на компоненте, чтобы прочитать, для чего он нужен |
 | Security<br>Безопасность | Собственная библиотека безопасности, а для C# — обфускация строк и защита от подмены |
 | Editor<br>Редактор | Visual Studio Code, Cursor, Visual Studio или Rider, найденный на компьютере. В первые два устанавливаются расширения языка |
+
+### Быстрое создание
+
+В поле **What does the program manage?** напишите по одной вещи в строке, затем её поля, или выберите пример из списка. Экраны сразу появляются справа:
+
+```
+Customers: Name, Email
+Orders: Date, Customer, Quantity, Paid
+```
+
+MCPSoftMaker угадывает типы и связи по именам: *Date* — это дата, а *Customer* в *Orders* указывает на *Customers*. После имени можно написать тип, например `Grade real`. Он создаёт таблицы, меню, список и форму для каждой таблицы и функции поиска, сохранения и удаления; для веб-API — маршруты. В уже существующем проекте используйте **QUICK CREATION** в разделе **DESIGN**.
 
 ### Что записывается
 
@@ -164,6 +177,20 @@ MCPSoftMaker — это две программы в одной:
 | Функция и шаг | **When it runs** (Когда выполняется), **Keep the result as** (Сохранить результат как), **If it fails** (При сбое), **Number of tries** (Число попыток) | **DUPLICATE** (КОПИЯ), **ADD THE NEXT STEP** (ДОБАВИТЬ СЛЕДУЮЩИЙ ШАГ), **INSERT A STEP** (ВСТАВИТЬ ШАГ), **ARRANGE THE STEPS** (УПОРЯДОЧИТЬ ШАГИ) |
 | Данные | **First rows to add** (Первые добавляемые строки), **Back up** (Резервная копия), **Encrypted connection** (Шифрованное подключение) | **DUPLICATE** (КОПИЯ) |
 
+### Попробовать и определить
+
+- **VIEW SCREEN**, **VIEW PAGE** или **VIEW PROCESS** внизу справа открывает живой просмотр: кнопки, списки и функции работают со строками примера в памяти. На диск ничего не пишется, и просмотр следует вашим изменениям.
+- **Start with** внизу выбирает первый экран программы. **RUN** открывает его первым.
+- **VIEW** над деревом показывает иерархию программы от первого экрана: что открывает что, и функции каждой части.
+- **DEFINITION** внизу справа либо двойной или правый щелчок по объекту открывает окно со всеми его свойствами, связями и действиями.
+- В разделе **LINKS** панель перечисляет действия программы: экран, что запускает действие, само действие и экран, который открывается. Маленькая подпись на каждой связи говорит то же самое.
+- Задержите указатель на две секунды на действии, чтобы прочитать, что оно делает, и на наборе готовых экранов, чтобы увидеть его изображение.
+- Строка внизу предлагает следующий шаг с кнопкой, которая его выполняет.
+
+![VIEW SCREEN](../images/preview.png)
+
+*Живой просмотр: программа работает до того, как написан её код.*
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -212,6 +239,19 @@ Orders: Id integer, CustomerId integer required references Customers.Id, State t
 | READ THE FILE | Переносит таблицы файла в макет. |
 | UPDATE THE FILE | Приводит базу данных к макету. Строки сохраняются, заранее делается копия. |
 | WIDE VIEW | Скрывает или показывает панели рядом с редактором. |
+
+В проекте может быть несколько баз данных: нажмите **NEW DATABASE**. Поле может указывать на таблицу другой базы, а строка, начинающаяся с `index`, ускоряет поиск по этим полям:
+
+```
+Orders: Id integer key, CustomerId integer required references Clients.Customers.Id, State text
+index OrdersByState on Orders: State
+```
+
+Связь внутри одного файла гарантирует сама база данных. Связь между двумя базами проверяет программа. **VIEWER** рисует все базы, их таблицы, индексы и связи. **CREATE ITS SCREENS** создаёт список, форму и функции таблиц, у которых их ещё нет.
+
+![VIEWER](../images/viewer.png)
+
+*VIEWER: таблицы баз данных и связи между ними.*
 
 ## 8. MODELS
 
@@ -304,6 +344,18 @@ Orders: Id integer, CustomerId integer required references Customers.Id, State t
 
 MCPSoftMaker находит Claude Code в PATH, в его обычной папке или в расширении Visual Studio Code или Cursor. Задайте `MCPSOFTMAKER_CLAUDE`, чтобы использовать другой.
 
+### Без Claude Code
+
+В проекте C# **RUN** пишет программу по макету перед запуском, а **WRITE THE PROGRAM** делает это в любой момент. Не нужны ни ИИ, ни учётная запись. Это работает с Avalonia (компьютер и телефон), WPF, Windows Forms, Razor Pages, MVC, Blazor Server, Minimal API, Controllers и FastEndpoints, а также с SQLite, JSON и CSV.
+
+| Папка | Содержание |
+| --- | --- |
+| `src/<Name>/Designed` | То, что пишет MCPSoftMaker: таблицы, экраны, связи, функции, маршруты. Пишется заново после каждого изменения макета. Файл, который вы здесь изменили, остаётся как есть |
+| `src/<Name>/Custom` | То, что принадлежит вам: кто может войти, особые плаги, особые шаги. Пишется один раз и больше не меняется |
+| `tests/<Name>.Tests/DesignTests.cs` | Тесты макета |
+
+Список под кнопками говорит, что осталось дополнить и в каком файле. Условие или вычисление должно быть формулой, например `Stock > 0` или `Price * Quantity`: фраза становится вопросом пользователю. Всё, что требует входа или роли, остаётся закрытым, пока вы не напишете в `AppRights.cs`, у кого есть право. Для других языков, для .NET MAUI и Blazor WebAssembly, а также для файлов XML и серверов баз данных используйте Claude Code или свой редактор.
+
 ## 12. RUN
 
 ![RUN](../images/run.png)
@@ -372,6 +424,10 @@ MCPSoftMaker не запускает импортированную програ
 ### Удаление
 
 REMOVE удаляет проект из базы данных вместе с его запросами и финализированной программой. Папка проекта и GitHub не затрагиваются.
+
+### DELETE
+
+Навсегда удаляет макет, папку проекта и его репозиторий на GitHub после того, как вы напишете имя проекта. Вернуть их невозможно. Чтобы удалить репозиторий, вашему входу в GitHub нужно право `delete_repo`; без него открывается страница репозитория.
 
 ## 14. EXAMPLES
 
@@ -444,6 +500,8 @@ REMOVE удаляет проект из базы данных вместе с е
 | `create_text_classifier` | Обучает по файлу CSV модель, распределяющую тексты по категориям, и добавляет её в проект как переносимый код C#. |
 | `add_ollama_model` | Добавляет клиент C# для существующей большой модели (LLM или мультимодальной), работающей в Ollama. Модель не загружается. |
 | `create_api_server` | Добавляет в проект сервер REST API на C# с маршрутом для каждой из его моделей ИИ или обновляет эти маршруты. |
+| `quick_create` | Создаёт сразу таблицы, экраны или маршруты, связи и функции программы по тому, чем она управляет. |
+| `write_program` | Пишет исходный код программы C# по её макету, без какой-либо модели, и возвращает то, что осталось дополнить. |
 | `add_ready_screens` | Рисует готовые экраны с их функциями, которые затем можно изменить: наука, администрирование, финансы, монтаж видео и аудио, видеоигра. |
 | `create_agent` | Добавляет в программу пользователя ИИ-агента в виде кода C#: простого или рекурсивного, который поручает работу другим агентам. То же имя изменяет его параметры. |
 | `add_skill` | Добавляет в проект навык Claude Code, в .claude/skills. Никогда не заменяет существующий. |
@@ -528,7 +586,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 - Дизайн не считывается обратно из кода: изменение, сделанное в коде вручную, не появляется в интерфейсе.
 - Репозиторий GitHub нужно сначала создать на GitHub.
-- Плаги и готовые экраны — это дизайн: их код пишет Claude Code.
+- Программы, которые MCPSoftMaker пишет сам, были собраны и испытаны с фреймворками C#, перечисленными в главе 11. Мобильная версия испытана только на компьютере.
 - GitHub Actions собирает, устанавливает и проверяет MCPSoftMaker в Windows, Linux (Ubuntu) и macOS. В macOS выполняются все тесты, кроме того, который проверяет, что расположение одинаково во всех языках, — он зависит от измерения текста системой. В Linux и macOS его окном ещё никто не пользовался вручную. Другой системе Unix, например FreeBSD, нужна своя версия .NET 11; такие системы не проверялись.
 - В Linux и macOS **STOP** сразу завершает финализированную программу с окном, не предлагая сохранить.
 - 18 готовых примеров собраны, и их тесты проходят. 47 дизайнов импортированы; программы, которые Claude Code пишет по ним, не проверялись.
@@ -788,12 +846,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CHECK | ПРОВЕРИТЬ |
 | CLAUDE CODE | CLAUDE CODE |
 | CLAUDE TOOLS | ИНСТР. CLAUDE |
+| CLOSE | ЗАКРЫТЬ |
 | CONTENT | СОДЕРЖИМОЕ |
+| CREATE ITS SCREENS | СОЗДАТЬ ЭКРАНЫ |
 | CREATE PROJECT | СОЗДАТЬ ПРОЕКТ |
 | CREATE REST API SERVER | СОЗДАТЬ REST-СЕРВЕР |
 | CREATE THE FILE | СОЗДАТЬ ФАЙЛ |
+| CREATE | СОЗДАТЬ |
 | DATA | ДАННЫЕ |
 | DECLINE AND QUIT | ОТКЛОНИТЬ И ВЫЙТИ |
+| DEFINITION | ОПИСАНИЕ |
 | DELETE THE TABLE | УДАЛИТЬ ТАБЛИЦУ |
 | DELETE | УДАЛИТЬ |
 | DESIGN | МАКЕТ |
@@ -820,11 +882,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LEAVE FOR CLAUDE CODE | ОСТАВИТЬ CLAUDE CODE |
 | LINKS | СВЯЗИ |
 | LIST INSTALLED | УСТАНОВЛЕННЫЕ |
+| LIVE PREVIEW | ЖИВОЙ ПРОСМОТР |
 | LOCK | БЛОК |
 | LOCKED | ЗАКРЫТ |
 | MODELS | МОДЕЛИ |
+| NEW DATABASE | НОВАЯ БАЗА |
 | NEW FIELD | НОВОЕ ПОЛЕ |
 | NEW FUNCTION | НОВАЯ ФУНКЦИЯ |
+| NEW INDEX | НОВЫЙ ИНДЕКС |
 | NEW PROJECT | НОВЫЙ ПРОЕКТ |
 | NEW TABLE | НОВАЯ ТАБЛИЦА |
 | NEW VERSION | НОВАЯ ВЕРСИЯ |
@@ -838,6 +903,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | PROJECT | ПРОЕКТ |
 | PROJECTS | ПРОЕКТЫ |
 | PROPERTIES | СВОЙСТВА |
+| QUICK CREATION | БЫСТРОЕ СОЗДАНИЕ |
 | READ THE FILE | ПРОЧИТАТЬ ФАЙЛ |
 | REFRESH | ОБНОВИТЬ |
 | REMOVE | УБРАТЬ |
@@ -845,20 +911,30 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | RUN | ЗАПУСК |
 | RUNNING | РАБОТАЕТ |
 | SAVE | ЗАПИСЬ |
-| SIMPLY | ПРОСТО |
+| SIMPLE | ПРОСТО |
 | SQL OF THE DESIGN | SQL МАКЕТА |
 | SQL | SQL |
+| START AGAIN | НАЧАТЬ ЗАНОВО |
 | START TRAINING | НАЧАТЬ ОБУЧЕНИЕ |
+| START WITH THIS SCREEN | НАЧАТЬ С ЭТОГО ЭКРАНА |
 | STOP | СТОП |
 | STRUCTURE | СТРУКТУРА |
 | SYNCHRONIZE | СИНХРОНИЗАЦИЯ |
 | TEST | ТЕСТ |
+| TRY THIS FUNCTION | ПОПРОБОВАТЬ ЭТУ ФУНКЦИЮ |
+| TRY THIS SCREEN | ПОПРОБОВАТЬ ЭТОТ ЭКРАН |
 | TRY | ПРОБА |
 | UNLOCK | СНЯТЬ |
 | UPDATE THE FILE | ОБНОВИТЬ ФАЙЛ |
+| VIEW PAGE | ПОКАЗАТЬ СТРАНИЦУ |
+| VIEW PROCESS | ПОКАЗАТЬ ПРОЦЕСС |
+| VIEW SCREEN | ПОКАЗАТЬ ЭКРАН |
+| VIEW | ДЕРЕВО |
+| VIEWER | ПРОСМОТР |
 | WHOLE DESIGN | ВЕСЬ МАКЕТ |
 | WIDE VIEW | ШИРОКО |
 | WORKING PROGRAM | ГОТОВАЯ ПРОГРАММА |
+| WRITE THE PROGRAM | НАПИСАТЬ ПРОГРАММУ |
 | WRITE WITH CLAUDE | НАПИСАТЬ С CLAUDE |
 | YES | ДА |
 | AiChat | Чат с ИИ |
@@ -977,9 +1053,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | Объект | PROPERTIES |
 | --- | --- |
-| Экран настольного приложения | **Title** (Заголовок), **Background color** (Цвет фона), **Color theme** (Цветовая тема), **First screen** (Первый экран), **Sign-in required** (Требуется вход), **Role allowed** (Разрешённая роль), **When it opens** (При открытии), **The user can resize it** (Пользователь может менять размер), **Place at the opening** (Место при открытии), **Maximized at the opening** (Развёрнут при открытии), **Close button** (Кнопка закрытия) |
-| Связь между экранами | **How it opens** (Как открывается), **Close the first screen** (Закрыть первый экран), **The user can go back** (Пользователь может вернуться), **Transition** (Переход), **Values to pass, one per line** (Передаваемые значения, по одному в строке), **Only when** (Только когда), **Question before the action** (Вопрос перед действием), **Keyboard shortcut** (Сочетание клавиш), **Role allowed** (Разрешённая роль) |
-| Любой плаг | **Font size** (Размер шрифта), **Bold** (Жирный), **Alignment** (Выравнивание), **Text color** (Цвет текста), **Background color** (Цвет фона), **When the window grows** (Когда окно растёт), **Visible** (Видимый), **Enabled** (Включён), **Tooltip** (Подсказка), **Tab order** (Порядок перехода) |
+| Экран настольного приложения | **Title** (Заголовок), **Background color** (Цвет фона), **Color theme** (Цветовая тема), **First screen** (Первый экран), **Sign-in required** (Требуется вход), **Role allowed** (Разрешённая роль), **When it opens** (При открытии), **The user can resize it** (Пользователь может менять размер), **Place at the opening** (Место при открытии), **Maximized at the opening** (Развёрнут при открытии), **Close button** (Кнопка закрытия), **Icon** (Значок), **Background image** (Фоновое изображение), **Smallest width** (Наименьшая ширина), **Smallest height** (Наименьшая высота), **Scroll bars when needed** (Полосы прокрутки при необходимости), **When it closes** (При закрытии), **Ask before losing changes** (Спросить перед потерей изменений), **Refresh every, in seconds** (Обновлять каждые, в секундах), **Write in the log** (Записать в журнал), **Remarks for the developer** (Замечания для разработчика) |
+| Связь между экранами | **How it opens** (Как открывается), **Close the first screen** (Закрыть первый экран), **The user can go back** (Пользователь может вернуться), **Transition** (Переход), **Values to pass, one per line** (Передаваемые значения, по одному в строке), **Only when** (Только когда), **Question before the action** (Вопрос перед действием), **Keyboard shortcut** (Сочетание клавиш), **Role allowed** (Разрешённая роль), **Duration of the transition in milliseconds** (Длительность перехода в миллисекундах), **Values to bring back, one per line** (Возвращаемые значения, по одному в строке), **Load the second screen in advance** (Загрузить второй экран заранее), **Message when it is refused** (Сообщение при отказе), **Write in the log** (Записать в журнал), **Remarks for the developer** (Замечания для разработчика) |
+| Любой плаг | **Font size** (Размер шрифта), **Bold** (Жирный), **Alignment** (Выравнивание), **Text color** (Цвет текста), **Background color** (Цвет фона), **When the window grows** (Когда окно растёт), **Visible** (Видимый), **Enabled** (Включён), **Tooltip** (Подсказка), **Tab order** (Порядок перехода), **Font** (Шрифт), **Italic** (Курсив), **Border color** (Цвет рамки), **Border thickness** (Толщина рамки), **Rounded corners** (Скруглённые углы), **Opacity in percent** (Непрозрачность в процентах), **Inner margin** (Внутренний отступ), **Pointer** (Указатель), **Visible only when** (Видно только если), **Enabled only when** (Включено только если), **Message when the value is refused** (Сообщение, когда значение отклонено), **Keep the value for the next start** (Сохранить значение до следующего запуска), **Name for screen readers** (Имя для программ чтения экрана), **Identifier for the tests** (Идентификатор для тестов), **Remarks for the developer** (Замечания для разработчика) |
 | Label<br>Надпись | **Data shown** (Показанные данные), **On several lines** (В несколько строк) |
 | Button<br>Кнопка | **Question before the action** (Вопрос перед действием), **Keyboard shortcut** (Сочетание клавиш), **Started by Enter** (Запуск по Enter), **Role allowed** (Разрешённая роль) |
 | TextBox<br>Поле ввода | **Data shown** (Показанные данные), **Hint in the empty field** (Подсказка в пустом поле), **Required** (Нужно), **Read only** (Только чтение), **Maximum length** (Наибольшая длина), **Format to check** (Проверяемый формат) |
@@ -1015,9 +1091,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Form<br>Форма | **Table** (Таблица), **Question before the action** (Вопрос перед действием) |
 | FileUpload<br>Загрузка файла | **File extensions allowed** (Допустимые расширения файлов), **Several files** (Несколько файлов), **Maximum size in MB** (Наибольший размер в МБ), **Required** (Нужно) |
 | Mobile<br>Мобильные | **Message when the permission is asked** (Сообщение при запросе разрешения) |
-| Запрос веб-API | **Sign-in required** (Требуется вход), **Role allowed** (Разрешённая роль), **Request body** (Тело запроса), **Response** (Ответ), **Success code** (Код успеха), **Requests per minute** (Запросов в минуту), **Keep the answer, in seconds** (Хранить ответ, в секундах), **Time limit in seconds** (Предел времени в секундах) |
-| Функция | **When it runs** (Когда выполняется), **Repeat every, in seconds** (Повторять каждые, в секундах), **In the background** (В фоне), **Parameters, one per line** (Параметры, по одному в строке), **Result** (Результат), **Message when it fails** (Сообщение при сбое), **Time limit in seconds** (Предел времени в секундах), **Role allowed** (Разрешённая роль) |
-| Любой шаг | **Keep the result as** (Сохранить результат как), **If it fails** (При сбое), **Number of tries** (Число попыток), **Active** (Активен) |
+| Запрос веб-API | **Sign-in required** (Требуется вход), **Role allowed** (Разрешённая роль), **Request body** (Тело запроса), **Response** (Ответ), **Success code** (Код успеха), **Requests per minute** (Запросов в минуту), **Keep the answer, in seconds** (Хранить ответ, в секундах), **Time limit in seconds** (Предел времени в секундах), **Format of the answer** (Формат ответа), **Error answers** (Ответы об ошибках), **Query parameters, one per line** (Параметры запроса, по одному в строке), **Maximum size in MB** (Наибольший размер в МБ), **Write in the log** (Записать в журнал), **Remarks for the developer** (Замечания для разработчика) |
+| Функция | **When it runs** (Когда выполняется), **Repeat every, in seconds** (Повторять каждые, в секундах), **In the background** (В фоне), **Parameters, one per line** (Параметры, по одному в строке), **Result** (Результат), **Message when it fails** (Сообщение при сбое), **Time limit in seconds** (Предел времени в секундах), **Role allowed** (Разрешённая роль), **Only one at a time** (Только одна за раз), **The user can stop it** (Пользователь может остановить её), **Undo everything when it fails** (Отменить всё при неудаче), **Example of a call and its result** (Пример вызова и его результат), **Write in the log** (Записать в журнал), **Remarks for the developer** (Замечания для разработчика) |
+| Любой шаг | **Keep the result as** (Сохранить результат как), **If it fails** (При сбое), **Number of tries** (Число попыток), **Active** (Активен), **Only when** (Только когда), **Wait before, in milliseconds** (Подождать перед этим, в миллисекундах), **Message when it fails** (Сообщение при сбое), **Write in the log** (Записать в журнал), **Remarks for the developer** (Замечания для разработчика) |
 | Read value<br>Прочитать значение | **Required** (Нужно) |
 | Set value<br>Задать значение | **Value** (Значение) |
 | Open screen<br>Открыть экран | **Values to pass, one per line** (Передаваемые значения, по одному в строке) |
@@ -1035,6 +1111,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Schedule task<br>Запланировать задачу | **Repeat every, in seconds** (Повторять каждые, в секундах) |
 | Compose email | **To** (Кому), **Subject** (Тема) |
 | Show message<br>Показать сообщение | **Message** (Сообщение), **Kind of message** (Вид сообщения) |
-| Связь между шагами | **Followed when** (Выполняется, когда), **Condition** (Условие), **Priority** (Приоритет), **Wait in milliseconds** (Ожидание в миллисекундах), **Values to pass, one per line** (Передаваемые значения, по одному в строке), **Active** (Активен) |
-| Файл | **Back up** (Резервная копия), **Copies to keep** (Сколько копий хранить), **Separator** (Разделитель), **Read only** (Только чтение), **Create the tables** (Создать таблицы), **First rows to add** (Первые добавляемые строки) |
-| Сервер базы данных | **Port** (Порт), **Schema** (Схема), **User name** (Имя пользователя), **Environment variable of the password** (Переменная окружения с паролем), **Encrypted connection** (Шифрованное подключение), **Maximum number of connections** (Наибольшее число подключений), **Time limit in seconds** (Предел времени в секундах), **Read only** (Только чтение), **Create the tables** (Создать таблицы), **First rows to add** (Первые добавляемые строки) |
+| Связь между шагами | **Followed when** (Выполняется, когда), **Condition** (Условие), **Priority** (Приоритет), **Wait in milliseconds** (Ожидание в миллисекундах), **Values to pass, one per line** (Передаваемые значения, по одному в строке), **Active** (Активен), **Remarks for the developer** (Замечания для разработчика) |
+| Файл | **Back up** (Резервная копия), **Copies to keep** (Сколько копий хранить), **Separator** (Разделитель), **Read only** (Только чтение), **Create the tables** (Создать таблицы), **First rows to add** (Первые добавляемые строки), **Text encoding** (Кодировка текста), **Encrypted file** (Зашифрованный файл), **Write in the log** (Записать в журнал), **Remarks for the developer** (Замечания для разработчика) |
+| Сервер базы данных | **Port** (Порт), **Schema** (Схема), **User name** (Имя пользователя), **Environment variable of the password** (Переменная окружения с паролем), **Encrypted connection** (Шифрованное подключение), **Maximum number of connections** (Наибольшее число подключений), **Time limit in seconds** (Предел времени в секундах), **Read only** (Только чтение), **Create the tables** (Создать таблицы), **First rows to add** (Первые добавляемые строки), **Text encoding** (Кодировка текста), **Encrypted file** (Зашифрованный файл), **Write in the log** (Записать в журнал), **Remarks for the developer** (Замечания для разработчика) |
