@@ -5,8 +5,8 @@
 **English** | [Français](Documents/fr/README.md) | [Deutsch](Documents/de/README.md) | [Italiano](Documents/it/README.md) | [Español](Documents/es/README.md) | [Português](Documents/pt/README.md) | [中文](Documents/zh/README.md) | [日本語](Documents/ja/README.md) | [العربية](Documents/ar/README.md) | [Русский](Documents/ru/README.md) | [हिन्दी](Documents/hi/README.md)
 
 MCPSoftMaker is a graphical program and an MCP server for Claude Code. You draw a
-program with a visual screen, and Claude Code writes its source code in a real
-project on your disk. It works on Windows, Linux and macOS.
+program with a visual screen, and MCPSoftMaker by itself, or Claude Code, writes its source
+code in a real project on your disk. It works on Windows, Linux and macOS.
 
 ![A shop drawn in MCPSoftMaker: the design, the palette and the properties](Documents/images/design.png)
 
@@ -17,6 +17,29 @@ project on your disk. It works on Windows, Linux and macOS.
 | [Reference guide](Documents/Guide.md) ([PDF](Documents/MCPSoftMaker_Guide_EN.pdf)) | Every page, option, format and limit |
 | [Examples](Examples/README.md) | 65 projects to import |
 | [All the languages](Documents/README.md) | The documents in eleven languages |
+
+## Create a program in minutes, with or without Claude Code
+
+Write what the program manages, look at its screens while you write, try them, then click RUN. MCPSoftMaker
+writes the source code by itself for the C# frameworks; Claude Code, or you, can write the rest or go further.
+
+- **QUICK CREATION**: one line for each thing to manage, such as `Customers: Name, Email`. The tables, their
+  links, the screens or the routes, and the functions are made at once.
+- **Preview**: VIEW SCREEN, VIEW PAGE or VIEW PROCESS, at the bottom right, runs the design with example rows
+  before any code exists.
+- **WRITE THE PROGRAM**: the design becomes real C# code, without any AI. Your own code is never changed.
+- **First screen**: choose the screen that opens first, also with RUN. VIEW redraws the tree of the project
+  from it.
+- **DEFINITION**: a double click or a right click on an object shows what it is, its links, all its properties
+  and its actions.
+- **Several databases**: links between their tables, indexes for a faster reading, and a VIEWER that draws
+  them all.
+- **Ready-made screens**: 25 sets in nine fields, among them finance, system, network, OS and communication.
+  The pointer shows an image of each one.
+- **Light or dark**: the button with the moon or the sun, at the top right.
+- **DELETE**: removes a project, its folder and its GitHub repository, after you have written its name.
+
+![VIEW SCREEN](Documents/images/preview.png)
 
 ## A tour in images
 
@@ -55,16 +78,16 @@ are designs to change and to have written.
   language and framework, checks that MCPSoftMaker can build it, shows a validation window,
   and on your confirmation copies it into a new project, starts a Git repository and can push
   to GitHub. Build output, caches and files that can hold secrets are left out.
-- **With or without Claude Code**: designing, scaffolding, editing in your own editor,
-  running, exporting and importing all work without Claude Code. It is needed only to have
-  MCPSoftMaker write a program for you from the CLAUDE CODE page.
+- **With or without Claude Code**: designing, trying, writing C# programs from the design, running, exporting
+  and importing all work without Claude Code. It writes the programs in the other languages, and what the
+  design does not say.
 - **Local first**: the project lives in a local folder with a Git repository. An
   existing GitHub repository can be connected and synchronized.
 - **Editor**: finds Visual Studio Code, Cursor, Visual Studio and Rider, and
   installs the extensions of the language in Visual Studio Code and Cursor.
 - **Workspaces**: one workspace per project, in groups. A tree shows the whole
   project. A workspace can be locked.
-- **SIMPLY and EXPERT**: two buttons at the top right choose the view. SIMPLY, the first one, shows only what
+- **SIMPLE and EXPERT**: two buttons at the top right choose the view. SIMPLE, the first one, shows only what
   a small program needs. EXPERT shows every page and option.
 - **DESIGN**: drag plugs (controls or endpoints) onto a screen, move and resize
   them, then drag from an orange point to another plug to link them.
@@ -144,8 +167,7 @@ SDK and Java; an iPhone needs a Mac with Xcode.
 
 The palettes of DESIGN and FUNCTIONS have plugs and steps for science,
 administration, finance, video and audio, games, email and mobile. **ADD READY-MADE
-SCREENS** draws the screens, links and functions of a whole field. They are a design:
-Claude Code then writes their code.
+SCREENS** draws the screens, links and functions of a whole field, which you change as you like.
 
 ### C# code added to the project
 
@@ -230,6 +252,8 @@ language. Other commands are refused. Review the code before you publish it.
 - On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
 - RUN and FINALIZE have been tested with C#, Python and Rust projects. The commands for Node.js and
   Java have not been tried from RUN. An application for a phone cannot be finalized.
+- The programs that MCPSoftMaker writes by itself have been built and tried with the C# frameworks. The mobile
+  version has been tried on a computer only.
 - The programs that Claude Code writes from the 47 design examples have not been tested.
 - An imported project holds code that somebody else may have written: run it only if you trust
   its author.

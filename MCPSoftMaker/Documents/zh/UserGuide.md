@@ -14,6 +14,8 @@
 
 MCPSoftMaker 无需您自己编写代码即可制作程序。您用可视化屏幕绘制屏幕、链接和函数。随后 Claude Code 在您磁盘上的真实项目中编写源代码，您可以运行、测试、修改和发布它。
 
+写出程序管理的内容，边写边看它的屏幕，试用它们，然后单击 RUN。对于 C# 框架，MCPSoftMaker 自行编写源代码；其余部分或更进一步的工作可由 Claude Code 或您完成。
+
 | 您想要 | 请阅读 |
 | --- | --- |
 | 安装程序 | 第 2 章 |
@@ -73,6 +75,10 @@ git config --global user.email "you@example.com"
 打开窗口右上角的列表：英语、法语、德语、意大利语、西班牙语、葡萄牙语、中文、日语、阿拉伯语、俄语或印地语。整个界面立即切换，您的选择会保留到下次使用。
 
 您编写的内容、示例和设计保持不变。文档中的界面词语为英文，与图片一致；每份译文[参考指南](Guide.md)的附录 E 给出对应语言的词语。
+
+SIMPLE 和 EXPERT 旁边带月亮或太阳的按钮可切换到深色或浅色模式。此选择也会保留。
+
+![DESIGN](../images/design-dark.png)
 
 ### 2.5 连接到 Claude Code
 
@@ -154,18 +160,29 @@ claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Content
 
 项目是一个已经可以启动的小程序。您可以立即检查：单击 **RUN**。
 
-### SIMPLY 或 EXPERT
+### SIMPLE 或 EXPERT
 
-![SIMPLY 视图](../images/new-project-simply.png)
+![SIMPLE 视图](../images/new-project-simple.png)
 
-*SIMPLY 视图中的 NEW PROJECT。*
+*SIMPLE 视图中的 NEW PROJECT。*
 
 窗口右上角的两个按钮用于选择视图：
 
-- **SIMPLY**：初始视图。只要求填写名称、说明、文件夹、语言、类型和存储，并有五个页面：DESIGN、LINKS、DATA、CLAUDE CODE 和 RUN。其余由 MCPSoftMaker 选择。
+- **SIMPLE**：初始视图。只要求填写名称、说明、文件夹、语言、类型和存储，并有五个页面：DESIGN、LINKS、DATA、CLAUDE CODE 和 RUN。其余由 MCPSoftMaker 选择。
 - **EXPERT**：所有选项和所有页面。本指南介绍的是此视图。
 
 您可以随时切换：不会丢失任何内容，您的选择也会保留到下次。将指针在框架或组件上停留两秒，即可阅读它的用途。GitHub 选项起初未勾选：项目在 GitHub 上时再勾选。
+
+### 快速创建
+
+在 **What does the program manage?** 中，每行写一项，然后写它的字段，或从列表中选择示例。屏幕会立即显示在右侧：
+
+```
+Customers: Name, Email
+Orders: Date, Customer, Quantity, Paid
+```
+
+MCPSoftMaker 根据名称推断类型和链接：*Date* 是日期，*Orders* 中的 *Customer* 指向 *Customers*。名称后可以跟类型，例如 `Grade real`。它会创建表、菜单、每个表的列表和表单，以及搜索、保存和删除的功能；对于 Web API，则创建路由。在已有的项目中，请使用 **DESIGN** 中的 **QUICK CREATION**。
 
 ### 选择哪种类型和框架？
 
@@ -266,6 +283,19 @@ Orders: Id integer, CustomerId integer required references Customers.Id, State t
 
 切勿在此处或请求中写入密码：这些文本未加密，而且设计会随项目发送到 GitHub。
 
+一个项目可以有多个数据库：单击 **NEW DATABASE**。字段可以指向另一个数据库的表，以 `index` 开头的行可加快按这些字段的搜索：
+
+```
+Orders: Id integer key, CustomerId integer required references Clients.Customers.Id, State text
+index OrdersByState on Orders: State
+```
+
+同一文件内的链接由数据库自身保证。两个数据库之间的链接由程序检查。**VIEWER** 绘制所有数据库及其表、索引和链接。**CREATE ITS SCREENS** 为尚无屏幕的表创建列表、表单和功能。
+
+![VIEWER](../images/viewer.png)
+
+*VIEWER：各数据库的表以及它们之间的链接。*
+
 ### 5.5 模型或代理
 
 - **MODELS** 分五步引导您：用自己的文本训练小模型，或使用 Ollama 模型。
@@ -284,6 +314,22 @@ Claude 代理按每次使用计费，密钥放在变量 `ANTHROPIC_API_KEY` 中�
 | 链接 | **How it opens** (打开方式), **Transition** (过渡), **Only when** (仅当) | **REVERSE** (反向), **ADD THE LINK BACK** (添加返回链接), **ADD THE BUTTON THAT OPENS IT** (添加打开它的按钮) |
 | 函数和步骤 | **When it runs** (何时运行), **Keep the result as** (将结果保存为), **If it fails** (如果失败), **Number of tries** (尝试次数) | **DUPLICATE** (复制), **ADD THE NEXT STEP** (添加下一步), **INSERT A STEP** (插入步骤), **ARRANGE THE STEPS** (整理步骤) |
 | 数据 | **First rows to add** (要添加的首批行), **Back up** (备份), **Encrypted connection** (加密连接) | **DUPLICATE** (复制) |
+
+### 5.7 试用与定义
+
+- 右下角的 **VIEW SCREEN**、**VIEW PAGE** 或 **VIEW PROCESS** 打开实时预览：按钮、列表和功能使用内存中的示例行工作。不会向磁盘写入任何内容，预览会跟随您的更改。
+- 底部的 **Start with** 选择程序的第一个屏幕。**RUN** 会首先打开它。
+- 树上方的 **VIEW** 从第一个屏幕开始显示程序的层级：谁打开谁，以及每个部分的功能。
+- 右下角的 **DEFINITION**，或双击、右键单击对象，会打开包含其全部属性、链接和操作的窗口。
+- 在 **LINKS** 中，面板列出程序的操作：屏幕、启动操作的对象、操作以及打开的屏幕。每个链接上的小标签显示相同内容。
+- 将指针在操作上停留两秒可阅读其作用，在一套现成屏幕上停留可查看其图片。
+- 底部的一行会建议下一步，并附有执行它的按钮。
+
+![DEFINITION](../images/definition.png)
+
+![VIEW SCREEN](../images/preview.png)
+
+*实时预览：程序在代码编写之前就能工作。*
 
 ## 6. 让 Claude Code 编写程序
 
@@ -305,6 +351,18 @@ Claude 代理按每次使用计费，密钥放在变量 `ANTHROPIC_API_KEY` 中�
 - 发布代码前请先阅读。
 
 Claude Code 可以修改项目文件，并运行其构建、测试和软件包命令。任何其他命令都会被拒绝。它使用您的 Claude 账户及其限额。
+
+### 不使用 Claude Code
+
+对于 C# 项目，**RUN** 会在启动前根据设计编写程序，**WRITE THE PROGRAM** 则可随时编写。不需要任何 AI，也不需要帐户。适用于 Avalonia（计算机和移动设备）、WPF、Windows Forms、Razor Pages、MVC、Blazor Server、Minimal API、Controllers 和 FastEndpoints，以及 SQLite、JSON 和 CSV。
+
+| 文件夹 | 内容 |
+| --- | --- |
+| `src/<Name>/Designed` | MCPSoftMaker 编写的内容：表、屏幕、链接、功能、路由。每次更改设计后都会重新编写。您在此更改的文件会保持原样 |
+| `src/<Name>/Custom` | 属于您的内容：谁可以登录、特殊插件、特殊步骤。只写一次，之后永不更改 |
+| `tests/<Name>.Tests/DesignTests.cs` | 设计的测试 |
+
+按钮下方的列表说明还需完成什么以及在哪个文件中。条件或计算必须是公式，例如 `Stock > 0` 或 `Price * Quantity`：如果是句子，则会向用户提问。在您于 `AppRights.cs` 中写明谁有权限之前，所有需要登录或角色的内容都保持关闭。对于其他语言、.NET MAUI 和 Blazor WebAssembly，以及 XML 文件和数据库服务器，请使用 Claude Code 或您的编辑器。
 
 ## 7. 运行、测试和定稿
 
@@ -354,6 +412,7 @@ Claude Code 可以修改项目文件，并运行其构建、测试和软件包�
 | EXPORT | 生成一个包含设计和源代码的 `.softmaker` 文件 | 不包含机密信息和 Git 忽略的文件 |
 | EXPORT DESIGN ONLY | 生成一个不含源代码的小文件 |  |
 | REMOVE | 从数据库中删除项目及其已定稿的程序 | 不会触及项目文件和 GitHub |
+| DELETE | 在您输入项目名称后，永久删除设计、项目文件夹及其 GitHub 仓库 | 无法恢复。要删除仓库，您的 GitHub 登录需要 `delete_repo` 权限；否则会打开仓库页面 |
 
 | 状态 | 含义 |
 | --- | --- |

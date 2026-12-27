@@ -14,6 +14,8 @@ MCPSoftMaker का विवरण: हर पेज और विकल्प,
 
 MCPSoftMaker एक में दो प्रोग्राम हैं:
 
+लिखें कि प्रोग्राम क्या संभालता है, लिखते समय उसकी स्क्रीन देखें, उन्हें आज़माएँ, फिर RUN पर क्लिक करें। C# फ़्रेमवर्क के लिए MCPSoftMaker सोर्स कोड खुद लिखता है; बाकी या उससे आगे का काम Claude Code या आप लिख सकते हैं।
+
 - एक **desktop application**, जहाँ आप एक दृश्य स्क्रीन से एक प्रोग्राम बनाते हैं;
 - Claude Code के लिए एक **MCP server**, `--mcp` से शुरू किया गया, जिससे Claude वही डिज़ाइन पढ़ता और बदलता है.
 
@@ -58,7 +60,7 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 | बाईं ओर की सूची | प्रोजेक्ट, समूह के अनुसार फ़िल्टर किए गए |
 | काली पट्टी | टैब |
 | हेडर | संख्या, समूह, नाम, फ़्रेमवर्क और फ़ोल्डर, फिर OPEN EDITOR, FOLDER, SYNCHRONIZE और LOCK |
-| SIMPLY, EXPERT | दृश्य: केवल वही जो छोटे प्रोग्राम को चाहिए, या सब कुछ. ऊपर दाईं ओर |
+| SIMPLE, EXPERT | दृश्य: केवल वही जो छोटे प्रोग्राम को चाहिए, या सब कुछ. ऊपर दाईं ओर |
 | भाषा सूची | इंटरफ़ेस की भाषा, ऊपर दाईं ओर |
 | PROJECT | पूरे प्रोजेक्ट का ट्री. एक क्लिक वस्तु को दाएँ टैब में खोलता है |
 | PALETTE | आप आरेखण क्षेत्र पर क्या खींच सकते हैं. ऊपर की सूची एक क्षेत्र चुनती है |
@@ -96,6 +98,17 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 | Optional components<br>वैकल्पिक घटक | वे लाइब्रेरी जो Claude Code प्रोग्राम लिखते समय जोड़ता है. "Free only" सशुल्क वाली छिपाता है. किसी घटक का उपयोग पढ़ने के लिए पॉइंटर उस पर रोकें |
 | Security<br>सुरक्षा | घरेलू सुरक्षा लाइब्रेरी, और C# के लिए स्ट्रिंग्स का ऑब्फ़स्केशन और एंटी-टैम्पर सुरक्षा |
 | Editor<br>संपादक | Visual Studio Code, Cursor, Visual Studio या Rider, कंप्यूटर पर पाया गया. भाषा के एक्सटेंशन पहले दो में इंस्टॉल किए जाते हैं |
+
+### त्वरित निर्माण
+
+**What does the program manage?** में हर पंक्ति में एक चीज़ और फिर उसके फ़ील्ड लिखें, या सूची से कोई उदाहरण चुनें। स्क्रीन तुरंत दाईं ओर दिखती हैं:
+
+```
+Customers: Name, Email
+Orders: Date, Customer, Quantity, Paid
+```
+
+MCPSoftMaker नामों से प्रकार और लिंक का अनुमान लगाता है: *Date* एक तारीख है, और *Orders* में *Customer*, *Customers* की ओर इशारा करता है। नाम के बाद प्रकार लिखा जा सकता है, जैसे `Grade real`। यह तालिकाएँ, एक मेनू, हर तालिका की सूची और फ़ॉर्म, और खोजने, सहेजने व हटाने वाले फ़ंक्शन बनाता है; वेब API के लिए रूट। पहले से मौजूद प्रोजेक्ट में **DESIGN** के **QUICK CREATION** का उपयोग करें।
 
 ### क्या लिखा जाता है
 
@@ -164,6 +177,20 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 | फ़ंक्शन और चरण | **When it runs** (कब चलता है), **Keep the result as** (परिणाम इस नाम से रखें), **If it fails** (विफल होने पर), **Number of tries** (प्रयासों की संख्या) | **DUPLICATE** (डुप्लिकेट करें), **ADD THE NEXT STEP** (अगला चरण जोड़ें), **INSERT A STEP** (चरण डालें), **ARRANGE THE STEPS** (चरण व्यवस्थित करें) |
 | डेटा | **First rows to add** (जोड़ने की पहली पंक्तियाँ), **Back up** (बैकअप), **Encrypted connection** (एन्क्रिप्टेड कनेक्शन) | **DUPLICATE** (डुप्लिकेट करें) |
 
+### आज़माएँ और परिभाषित करें
+
+- नीचे दाईं ओर **VIEW SCREEN**, **VIEW PAGE** या **VIEW PROCESS** लाइव पूर्वावलोकन खोलता है: बटन, सूचियाँ और फ़ंक्शन मेमोरी की उदाहरण पंक्तियों के साथ काम करते हैं। डिस्क पर कुछ नहीं लिखा जाता, और पूर्वावलोकन आपके बदलाव अपनाता है।
+- नीचे **Start with** प्रोग्राम की पहली स्क्रीन चुनता है। **RUN** उसे पहले खोलता है।
+- पेड़ के ऊपर **VIEW** पहली स्क्रीन से प्रोग्राम का पदानुक्रम दिखाता है: क्या किसे खोलता है, और हर भाग के फ़ंक्शन।
+- नीचे दाईं ओर **DEFINITION**, या वस्तु पर डबल क्लिक या राइट क्लिक, उसके सभी गुणों, लिंक और क्रियाओं वाली विंडो खोलता है।
+- **LINKS** में पैनल प्रोग्राम की क्रियाओं की सूची देता है: स्क्रीन, क्रिया को क्या शुरू करता है, क्रिया और खुलने वाली स्क्रीन। हर लिंक पर एक छोटा लेबल यही बताता है।
+- किसी क्रिया पर पॉइंटर दो सेकंड रखें तो उसका विवरण दिखता है, और तैयार स्क्रीन के सेट पर रखें तो उसका चित्र।
+- नीचे की पंक्ति अगला कदम सुझाती है, उसे करने वाले बटन के साथ।
+
+![VIEW SCREEN](../images/preview.png)
+
+*लाइव पूर्वावलोकन: कोड लिखे जाने से पहले ही प्रोग्राम काम करता है।*
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -212,6 +239,19 @@ Orders: Id integer, CustomerId integer required references Customers.Id, State t
 | READ THE FILE | फ़ाइल की तालिकाएँ डिज़ाइन में लाता है. |
 | UPDATE THE FILE | डेटाबेस को डिज़ाइन के अनुसार बनाता है. पंक्तियाँ बनी रहती हैं, और पहले एक प्रति बनती है. |
 | WIDE VIEW | संपादक के पास के पैनल छिपाता या दिखाता है. |
+
+एक प्रोजेक्ट में कई डेटाबेस हो सकते हैं: **NEW DATABASE** पर क्लिक करें। कोई फ़ील्ड दूसरे डेटाबेस की तालिका की ओर इशारा कर सकता है, और `index` से शुरू होने वाली पंक्ति इन फ़ील्ड से खोज को तेज़ करती है:
+
+```
+Orders: Id integer key, CustomerId integer required references Clients.Customers.Id, State text
+index OrdersByState on Orders: State
+```
+
+एक ही फ़ाइल के भीतर लिंक की गारंटी डेटाबेस खुद देता है। दो डेटाबेस के बीच के लिंक की जाँच प्रोग्राम करता है। **VIEWER** सभी डेटाबेस, उनकी तालिकाएँ, इंडेक्स और लिंक का चित्र बनाता है। **CREATE ITS SCREENS** उन तालिकाओं की सूची, फ़ॉर्म और फ़ंक्शन बनाता है जिनके पास अभी नहीं हैं।
+
+![VIEWER](../images/viewer.png)
+
+*VIEWER: डेटाबेस की तालिकाएँ और उनके बीच के लिंक।*
 
 ## 8. MODELS
 
@@ -304,6 +344,18 @@ Orders: Id integer, CustomerId integer required references Customers.Id, State t
 
 MCPSoftMaker Claude Code को PATH में, इसके सामान्य फ़ोल्डर में, या Visual Studio Code या Cursor के एक्सटेंशन में खोजता है. किसी अन्य का उपयोग करने के लिए `MCPSOFTMAKER_CLAUDE` सेट करें.
 
+### Claude Code के बिना
+
+C# प्रोजेक्ट में **RUN** शुरू करने से पहले डिज़ाइन से प्रोग्राम लिखता है, और **WRITE THE PROGRAM** यह किसी भी समय करता है। न AI चाहिए, न खाता। यह Avalonia (कंप्यूटर और मोबाइल), WPF, Windows Forms, Razor Pages, MVC, Blazor Server, Minimal API, Controllers और FastEndpoints के साथ, तथा SQLite, JSON और CSV के साथ काम करता है।
+
+| फ़ोल्डर | सामग्री |
+| --- | --- |
+| `src/<Name>/Designed` | जो MCPSoftMaker लिखता है: तालिकाएँ, स्क्रीन, लिंक, फ़ंक्शन, रूट। डिज़ाइन के हर बदलाव के बाद फिर से लिखा जाता है। यहाँ आपकी बदली फ़ाइल वैसी ही रहती है |
+| `src/<Name>/Custom` | जो आपका है: कौन साइन-इन कर सकता है, विशेष प्लग, विशेष चरण। एक बार लिखा जाता है, फिर कभी नहीं बदला जाता |
+| `tests/<Name>.Tests/DesignTests.cs` | डिज़ाइन के परीक्षण |
+
+बटनों के नीचे की सूची बताती है कि क्या पूरा करना बाकी है और किस फ़ाइल में। शर्त या गणना सूत्र होनी चाहिए, जैसे `Stock > 0` या `Price * Quantity`: वाक्य उपयोगकर्ता से पूछा जाने वाला प्रश्न बन जाता है। साइन-इन या भूमिका माँगने वाली हर चीज़ तब तक बंद रहती है जब तक आप `AppRights.cs` में न लिखें कि किसे अधिकार है। अन्य भाषाओं, .NET MAUI और Blazor WebAssembly, तथा XML फ़ाइलों और डेटाबेस सर्वर के लिए Claude Code या अपने एडिटर का उपयोग करें।
+
 ## 12. RUN
 
 ![RUN](../images/run.png)
@@ -372,6 +424,10 @@ MCPSoftMaker किसी आयातित प्रोग्राम को 
 ### निकालें
 
 REMOVE प्रोजेक्ट को डेटाबेस से हटाता है, इसके अनुरोधों और इसके अंतिम रूप दिए गए प्रोग्राम के साथ. प्रोजेक्ट का फ़ोल्डर और GitHub नहीं छुए जाते.
+
+### DELETE
+
+प्रोजेक्ट का नाम लिखने के बाद डिज़ाइन, प्रोजेक्ट का फ़ोल्डर और GitHub पर उसकी रिपॉज़िटरी हमेशा के लिए हटाता है. इन्हें वापस नहीं लाया जा सकता। रिपॉज़िटरी हटाने के लिए आपके GitHub साइन-इन को `delete_repo` अधिकार चाहिए; उसके बिना रिपॉज़िटरी का पेज खुलता है.
 
 ## 14. EXAMPLES
 
@@ -444,6 +500,8 @@ REMOVE प्रोजेक्ट को डेटाबेस से हटा
 | `create_text_classifier` | एक CSV फ़ाइल से, पाठों को श्रेणियों में छाँटने वाला एक मॉडल प्रशिक्षित करता है, और इसे पोर्टेबल C# कोड के रूप में प्रोजेक्ट में जोड़ता है. |
 | `add_ollama_model` | Ollama द्वारा चलाए गए किसी मौजूदा बड़े मॉडल (LLM, या मल्टीमॉडल) का C# क्लाइंट जोड़ता है. यह मॉडल डाउनलोड नहीं करता. |
 | `create_api_server` | प्रोजेक्ट में एक C# REST API सर्वर जोड़ता है, इसके हर AI मॉडल के लिए एक रूट के साथ, या इन रूट को अपडेट करता है. |
+| `quick_create` | प्रोग्राम जो संभालता है उससे उसकी तालिकाएँ, स्क्रीन या रूट, लिंक और फ़ंक्शन एक साथ बनाता है। |
+| `write_program` | किसी मॉडल के बिना, डिज़ाइन से C# प्रोग्राम का सोर्स कोड लिखता है और जो पूरा करना बाकी है वह लौटाता है। |
 | `add_ready_screens` | तैयार स्क्रीन उनके फ़ंक्शन के साथ बनाता है, बाद में बदलने के लिए: विज्ञान, प्रशासन, वित्त, वीडियो और ऑडियो संपादन, वीडियो गेम. |
 | `create_agent` | उपयोगकर्ता के प्रोग्राम में एक AI एजेंट, C# कोड के रूप में जोड़ता है: एक सरल, या एक पुनरावर्ती जो अन्य एजेंट को काम देता है. वही नाम इसके पैरामीटर बदलता है. |
 | `add_skill` | किसी प्रोजेक्ट में एक Claude Code स्किल जोड़ता है, .claude/skills में. किसी मौजूदा को कभी नहीं बदलता. |
@@ -528,7 +586,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 - डिज़ाइन को कोड से वापस नहीं पढ़ा जाता: कोड में हाथ से किया गया कोई परिवर्तन इंटरफ़ेस में नहीं दिखता.
 - एक GitHub रिपॉज़िटरी पहले GitHub पर बनाई जानी चाहिए.
-- प्लग और तैयार स्क्रीन एक डिज़ाइन हैं: Claude Code उनका कोड लिखता है.
+- MCPSoftMaker द्वारा खुद लिखे प्रोग्राम अध्याय 11 में बताए C# फ़्रेमवर्क के साथ बनाए और आज़माए गए हैं। मोबाइल संस्करण केवल कंप्यूटर पर आज़माया गया है।
 - MCPSoftMaker को GitHub Actions द्वारा Windows, Linux (Ubuntu) और macOS पर बिल्ड, इंस्टॉल और परीक्षण किया जाता है. macOS पर, हर परीक्षण चलता है सिवाय उसके जो जाँचता है कि लेआउट हर भाषा में एक समान है, जो सिस्टम के पाठ-मापन पर निर्भर करता है. Linux और macOS पर, अभी तक किसी ने इसकी विंडो को हाथ से उपयोग नहीं किया है. कोई अन्य Unix सिस्टम, जैसे FreeBSD, को इसके लिए .NET 11 के एक संस्करण की आवश्यकता है, और इसे आज़माया नहीं गया है.
 - Linux और macOS पर, **STOP** एक विंडो वाले अंतिम रूप दिए गए प्रोग्राम को तुरंत समाप्त करता है, सहेजने के लिए पूछे बिना.
 - 18 कार्यशील उदाहरण बिल्ड किए गए हैं, और उनके परीक्षण पास होते हैं. 47 डिज़ाइन आयात किए गए हैं; Claude Code जो प्रोग्राम उनसे लिखता है उनका परीक्षण नहीं किया गया है.
@@ -788,12 +846,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CHECK | जाँचें |
 | CLAUDE CODE | CLAUDE CODE |
 | CLAUDE TOOLS | CLAUDE उपकरण |
+| CLOSE | बंद करें |
 | CONTENT | सामग्री |
+| CREATE ITS SCREENS | इसकी स्क्रीन बनाएँ |
 | CREATE PROJECT | प्रोजेक्ट बनाएँ |
 | CREATE REST API SERVER | REST API सर्वर बनाएँ |
 | CREATE THE FILE | फ़ाइल बनाएँ |
+| CREATE | बनाएँ |
 | DATA | डेटा |
 | DECLINE AND QUIT | अस्वीकार करें और बाहर निकलें |
+| DEFINITION | परिभाषा |
 | DELETE THE TABLE | तालिका हटाएँ |
 | DELETE | हटाएँ |
 | DESIGN | डिज़ाइन |
@@ -820,11 +882,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LEAVE FOR CLAUDE CODE | Claude Code के लिए छोड़ें |
 | LINKS | लिंक |
 | LIST INSTALLED | इंस्टॉल की गई सूची |
+| LIVE PREVIEW | लाइव पूर्वावलोकन |
 | LOCK | लॉक करें |
 | LOCKED | लॉक किया गया |
 | MODELS | मॉडल |
+| NEW DATABASE | नया डेटाबेस |
 | NEW FIELD | नया फ़ील्ड |
 | NEW FUNCTION | नया फ़ंक्शन |
+| NEW INDEX | नया इंडेक्स |
 | NEW PROJECT | नया प्रोजेक्ट |
 | NEW TABLE | नई तालिका |
 | NEW VERSION | नया संस्करण |
@@ -838,6 +903,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | PROJECT | प्रोजेक्ट |
 | PROJECTS | प्रोजेक्ट |
 | PROPERTIES | गुण |
+| QUICK CREATION | त्वरित निर्माण |
 | READ THE FILE | फ़ाइल पढ़ें |
 | REFRESH | ताज़ा करें |
 | REMOVE | निकालें |
@@ -845,20 +911,30 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | RUN | चलाएँ |
 | RUNNING | चल रहा है |
 | SAVE | सहेजें |
-| SIMPLY | सरल |
+| SIMPLE | सरल |
 | SQL OF THE DESIGN | डिज़ाइन का SQL |
 | SQL | SQL |
+| START AGAIN | फिर से शुरू करें |
 | START TRAINING | प्रशिक्षण शुरू करें |
+| START WITH THIS SCREEN | इस स्क्रीन से शुरू करें |
 | STOP | रोकें |
 | STRUCTURE | संरचना |
 | SYNCHRONIZE | सिंक्रनाइज़ करें |
 | TEST | परीक्षण |
+| TRY THIS FUNCTION | यह फ़ंक्शन आज़माएँ |
+| TRY THIS SCREEN | यह स्क्रीन आज़माएँ |
 | TRY | आज़माएँ |
 | UNLOCK | अनलॉक करें |
 | UPDATE THE FILE | फ़ाइल अपडेट करें |
+| VIEW PAGE | पेज देखें |
+| VIEW PROCESS | प्रक्रिया देखें |
+| VIEW SCREEN | स्क्रीन देखें |
+| VIEW | क्रम |
+| VIEWER | दर्शक |
 | WHOLE DESIGN | संपूर्ण डिज़ाइन |
 | WIDE VIEW | चौड़ा दृश्य |
 | WORKING PROGRAM | कार्यशील प्रोग्राम |
+| WRITE THE PROGRAM | प्रोग्राम लिखें |
 | WRITE WITH CLAUDE | Claude के साथ लिखें |
 | YES | हाँ |
 | AiChat | AI चैट |
@@ -977,9 +1053,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | वस्तु | PROPERTIES |
 | --- | --- |
-| डेस्कटॉप एप्लिकेशन की स्क्रीन | **Title** (शीर्षक), **Background color** (पृष्ठभूमि का रंग), **Color theme** (रंग थीम), **First screen** (पहली स्क्रीन), **Sign-in required** (साइन-इन आवश्यक), **Role allowed** (अनुमत भूमिका), **When it opens** (खुलने पर), **The user can resize it** (उपयोगकर्ता आकार बदल सकता है), **Place at the opening** (खुलने पर स्थान), **Maximized at the opening** (खुलने पर बड़ी), **Close button** (बंद करने का बटन) |
-| स्क्रीन के बीच लिंक | **How it opens** (कैसे खुलती है), **Close the first screen** (पहली स्क्रीन बंद करें), **The user can go back** (उपयोगकर्ता वापस जा सकता है), **Transition** (बदलाव प्रभाव), **Values to pass, one per line** (भेजे जाने वाले मान, हर पंक्ति में एक), **Only when** (केवल जब), **Question before the action** (क्रिया से पहले प्रश्न), **Keyboard shortcut** (कीबोर्ड शॉर्टकट), **Role allowed** (अनुमत भूमिका) |
-| हर प्लग | **Font size** (अक्षरों का आकार), **Bold** (मोटा), **Alignment** (संरेखण), **Text color** (पाठ का रंग), **Background color** (पृष्ठभूमि का रंग), **When the window grows** (जब विंडो बड़ी हो), **Visible** (दृश्यमान), **Enabled** (सक्षम), **Tooltip** (संकेत), **Tab order** (टैब क्रम) |
+| डेस्कटॉप एप्लिकेशन की स्क्रीन | **Title** (शीर्षक), **Background color** (पृष्ठभूमि का रंग), **Color theme** (रंग थीम), **First screen** (पहली स्क्रीन), **Sign-in required** (साइन-इन आवश्यक), **Role allowed** (अनुमत भूमिका), **When it opens** (खुलने पर), **The user can resize it** (उपयोगकर्ता आकार बदल सकता है), **Place at the opening** (खुलने पर स्थान), **Maximized at the opening** (खुलने पर बड़ी), **Close button** (बंद करने का बटन), **Icon** (आइकन), **Background image** (पृष्ठभूमि चित्र), **Smallest width** (न्यूनतम चौड़ाई), **Smallest height** (न्यूनतम ऊँचाई), **Scroll bars when needed** (ज़रूरत पर स्क्रॉल बार), **When it closes** (बंद होने पर), **Ask before losing changes** (बदलाव खोने से पहले पूछें), **Refresh every, in seconds** (ताज़ा करने का अंतराल, सेकंड में), **Write in the log** (लॉग में लिखें), **Remarks for the developer** (डेवलपर के लिए टिप्पणियाँ) |
+| स्क्रीन के बीच लिंक | **How it opens** (कैसे खुलती है), **Close the first screen** (पहली स्क्रीन बंद करें), **The user can go back** (उपयोगकर्ता वापस जा सकता है), **Transition** (बदलाव प्रभाव), **Values to pass, one per line** (भेजे जाने वाले मान, हर पंक्ति में एक), **Only when** (केवल जब), **Question before the action** (क्रिया से पहले प्रश्न), **Keyboard shortcut** (कीबोर्ड शॉर्टकट), **Role allowed** (अनुमत भूमिका), **Duration of the transition in milliseconds** (संक्रमण की अवधि मिलीसेकंड में), **Values to bring back, one per line** (वापस लाने वाले मान, हर पंक्ति में एक), **Load the second screen in advance** (दूसरी स्क्रीन पहले से लोड करें), **Message when it is refused** (अस्वीकार होने पर संदेश), **Write in the log** (लॉग में लिखें), **Remarks for the developer** (डेवलपर के लिए टिप्पणियाँ) |
+| हर प्लग | **Font size** (अक्षरों का आकार), **Bold** (मोटा), **Alignment** (संरेखण), **Text color** (पाठ का रंग), **Background color** (पृष्ठभूमि का रंग), **When the window grows** (जब विंडो बड़ी हो), **Visible** (दृश्यमान), **Enabled** (सक्षम), **Tooltip** (संकेत), **Tab order** (टैब क्रम), **Font** (फ़ॉन्ट), **Italic** (इटैलिक), **Border color** (बॉर्डर का रंग), **Border thickness** (बॉर्डर की मोटाई), **Rounded corners** (गोल कोने), **Opacity in percent** (अपारदर्शिता प्रतिशत में), **Inner margin** (भीतरी हाशिया), **Pointer** (पॉइंटर), **Visible only when** (केवल तब दिखे जब), **Enabled only when** (केवल तब सक्षम जब), **Message when the value is refused** (मान अस्वीकार होने पर संदेश), **Keep the value for the next start** (अगली शुरुआत के लिए मान रखें), **Name for screen readers** (स्क्रीन रीडर के लिए नाम), **Identifier for the tests** (परीक्षणों के लिए पहचानकर्ता), **Remarks for the developer** (डेवलपर के लिए टिप्पणियाँ) |
 | Label<br>लेबल | **Data shown** (दिखाया गया डेटा), **On several lines** (कई पंक्तियों में) |
 | Button<br>बटन | **Question before the action** (क्रिया से पहले प्रश्न), **Keyboard shortcut** (कीबोर्ड शॉर्टकट), **Started by Enter** (Enter से शुरू), **Role allowed** (अनुमत भूमिका) |
 | TextBox<br>टेक्स्ट बॉक्स | **Data shown** (दिखाया गया डेटा), **Hint in the empty field** (खाली फ़ील्ड में संकेत), **Required** (अनिवार्य), **Read only** (केवल पढ़ने योग्य), **Maximum length** (अधिकतम लंबाई), **Format to check** (जाँचने का प्रारूप) |
@@ -1015,9 +1091,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Form<br>फ़ॉर्म | **Table** (तालिका), **Question before the action** (क्रिया से पहले प्रश्न) |
 | FileUpload<br>फ़ाइल अपलोड | **File extensions allowed** (अनुमत फ़ाइल एक्सटेंशन), **Several files** (कई फ़ाइलें), **Maximum size in MB** (अधिकतम आकार MB में), **Required** (अनिवार्य) |
 | Mobile<br>मोबाइल | **Message when the permission is asked** (अनुमति माँगते समय संदेश) |
-| वेब API का अनुरोध | **Sign-in required** (साइन-इन आवश्यक), **Role allowed** (अनुमत भूमिका), **Request body** (अनुरोध का मुख्य भाग), **Response** (उत्तर), **Success code** (सफलता कोड), **Requests per minute** (प्रति मिनट अनुरोध), **Keep the answer, in seconds** (उत्तर रखें, सेकंड में), **Time limit in seconds** (समय सीमा सेकंड में) |
-| फ़ंक्शन | **When it runs** (कब चलता है), **Repeat every, in seconds** (दोहराने का अंतराल, सेकंड में), **In the background** (पृष्ठभूमि में), **Parameters, one per line** (पैरामीटर, हर पंक्ति में एक), **Result** (परिणाम), **Message when it fails** (विफल होने पर संदेश), **Time limit in seconds** (समय सीमा सेकंड में), **Role allowed** (अनुमत भूमिका) |
-| हर चरण | **Keep the result as** (परिणाम इस नाम से रखें), **If it fails** (विफल होने पर), **Number of tries** (प्रयासों की संख्या), **Active** (सक्रिय) |
+| वेब API का अनुरोध | **Sign-in required** (साइन-इन आवश्यक), **Role allowed** (अनुमत भूमिका), **Request body** (अनुरोध का मुख्य भाग), **Response** (उत्तर), **Success code** (सफलता कोड), **Requests per minute** (प्रति मिनट अनुरोध), **Keep the answer, in seconds** (उत्तर रखें, सेकंड में), **Time limit in seconds** (समय सीमा सेकंड में), **Format of the answer** (उत्तर का प्रारूप), **Error answers** (त्रुटि उत्तर), **Query parameters, one per line** (क्वेरी पैरामीटर, हर पंक्ति में एक), **Maximum size in MB** (अधिकतम आकार MB में), **Write in the log** (लॉग में लिखें), **Remarks for the developer** (डेवलपर के लिए टिप्पणियाँ) |
+| फ़ंक्शन | **When it runs** (कब चलता है), **Repeat every, in seconds** (दोहराने का अंतराल, सेकंड में), **In the background** (पृष्ठभूमि में), **Parameters, one per line** (पैरामीटर, हर पंक्ति में एक), **Result** (परिणाम), **Message when it fails** (विफल होने पर संदेश), **Time limit in seconds** (समय सीमा सेकंड में), **Role allowed** (अनुमत भूमिका), **Only one at a time** (एक समय में केवल एक), **The user can stop it** (उपयोगकर्ता इसे रोक सकता है), **Undo everything when it fails** (विफल होने पर सब पूर्ववत करें), **Example of a call and its result** (कॉल का उदाहरण और उसका परिणाम), **Write in the log** (लॉग में लिखें), **Remarks for the developer** (डेवलपर के लिए टिप्पणियाँ) |
+| हर चरण | **Keep the result as** (परिणाम इस नाम से रखें), **If it fails** (विफल होने पर), **Number of tries** (प्रयासों की संख्या), **Active** (सक्रिय), **Only when** (केवल जब), **Wait before, in milliseconds** (पहले प्रतीक्षा करें, मिलीसेकंड में), **Message when it fails** (विफल होने पर संदेश), **Write in the log** (लॉग में लिखें), **Remarks for the developer** (डेवलपर के लिए टिप्पणियाँ) |
 | Read value<br>मान पढ़ें | **Required** (अनिवार्य) |
 | Set value<br>मान सेट करें | **Value** (मान) |
 | Open screen<br>स्क्रीन खोलें | **Values to pass, one per line** (भेजे जाने वाले मान, हर पंक्ति में एक) |
@@ -1035,6 +1111,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Schedule task<br>कार्य शेड्यूल करें | **Repeat every, in seconds** (दोहराने का अंतराल, सेकंड में) |
 | Compose email | **To** (प्रति), **Subject** (विषय) |
 | Show message<br>संदेश दिखाएँ | **Message** (संदेश), **Kind of message** (संदेश का प्रकार) |
-| चरणों के बीच लिंक | **Followed when** (कब अनुसरण हो), **Condition** (शर्त), **Priority** (प्राथमिकता), **Wait in milliseconds** (प्रतीक्षा मिलीसेकंड में), **Values to pass, one per line** (भेजे जाने वाले मान, हर पंक्ति में एक), **Active** (सक्रिय) |
-| फ़ाइल | **Back up** (बैकअप), **Copies to keep** (रखने की प्रतियाँ), **Separator** (विभाजक), **Read only** (केवल पढ़ने योग्य), **Create the tables** (तालिकाएँ बनाएँ), **First rows to add** (जोड़ने की पहली पंक्तियाँ) |
-| डेटाबेस सर्वर | **Port** (पोर्ट), **Schema** (स्कीमा), **User name** (उपयोगकर्ता नाम), **Environment variable of the password** (पासवर्ड का एनवायरनमेंट वेरिएबल), **Encrypted connection** (एन्क्रिप्टेड कनेक्शन), **Maximum number of connections** (कनेक्शनों की अधिकतम संख्या), **Time limit in seconds** (समय सीमा सेकंड में), **Read only** (केवल पढ़ने योग्य), **Create the tables** (तालिकाएँ बनाएँ), **First rows to add** (जोड़ने की पहली पंक्तियाँ) |
+| चरणों के बीच लिंक | **Followed when** (कब अनुसरण हो), **Condition** (शर्त), **Priority** (प्राथमिकता), **Wait in milliseconds** (प्रतीक्षा मिलीसेकंड में), **Values to pass, one per line** (भेजे जाने वाले मान, हर पंक्ति में एक), **Active** (सक्रिय), **Remarks for the developer** (डेवलपर के लिए टिप्पणियाँ) |
+| फ़ाइल | **Back up** (बैकअप), **Copies to keep** (रखने की प्रतियाँ), **Separator** (विभाजक), **Read only** (केवल पढ़ने योग्य), **Create the tables** (तालिकाएँ बनाएँ), **First rows to add** (जोड़ने की पहली पंक्तियाँ), **Text encoding** (टेक्स्ट एन्कोडिंग), **Encrypted file** (एन्क्रिप्टेड फ़ाइल), **Write in the log** (लॉग में लिखें), **Remarks for the developer** (डेवलपर के लिए टिप्पणियाँ) |
+| डेटाबेस सर्वर | **Port** (पोर्ट), **Schema** (स्कीमा), **User name** (उपयोगकर्ता नाम), **Environment variable of the password** (पासवर्ड का एनवायरनमेंट वेरिएबल), **Encrypted connection** (एन्क्रिप्टेड कनेक्शन), **Maximum number of connections** (कनेक्शनों की अधिकतम संख्या), **Time limit in seconds** (समय सीमा सेकंड में), **Read only** (केवल पढ़ने योग्य), **Create the tables** (तालिकाएँ बनाएँ), **First rows to add** (जोड़ने की पहली पंक्तियाँ), **Text encoding** (टेक्स्ट एन्कोडिंग), **Encrypted file** (एन्क्रिप्टेड फ़ाइल), **Write in the log** (लॉग में लिखें), **Remarks for the developer** (डेवलपर के लिए टिप्पणियाँ) |

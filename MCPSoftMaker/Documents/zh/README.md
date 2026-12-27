@@ -16,6 +16,22 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 | [示例](../../Examples/README.md) | 65 个可导入的项目（英文） |
 | [所有语言](../README.md) | 十一种语言的文档 |
 
+## 几分钟内创建程序，有没有 Claude Code 都可以
+
+写出程序管理的内容，边写边看它的屏幕，试用它们，然后单击 RUN。对于 C# 框架，MCPSoftMaker 自行编写源代码；其余部分或更进一步的工作可由 Claude Code 或您完成。
+
+- **QUICK CREATION**：每个要管理的内容写一行，例如 `Customers: Name, Email`。表、表之间的链接、屏幕或路由以及功能会立即创建。
+- **预览**：右下角的 VIEW SCREEN、VIEW PAGE 或 VIEW PROCESS 在代码存在之前用示例行运行设计。
+- **WRITE THE PROGRAM**：设计变成真正的 C# 代码，无需任何 AI。您自己的代码永远不会被更改。
+- **第一个屏幕**：选择首先打开的屏幕，RUN 时也是如此。VIEW 从该屏幕开始重新绘制项目树。
+- **DEFINITION**：双击或右键单击对象，可查看它是什么、它的链接、全部属性和操作。
+- **多个数据库**：表之间的链接、加快读取的索引，以及绘制所有数据库的查看器 VIEWER。
+- **现成屏幕**：九个领域的 25 套屏幕，包括金融、系统、网络、操作系统和通信。指针会显示每一套的图片。
+- **浅色或深色**：右上角带月亮或太阳的按钮。
+- **DELETE**：在您输入项目名称后，删除项目、其文件夹及其 GitHub 仓库。
+
+![VIEW SCREEN](../images/preview.png)
+
 ## 图片导览
 
 **1. 从示例开始，或从新项目开始。** 其中 18 个示例是带测试的完整程序，47 个是可供修改并交由其编写的设计。
@@ -50,7 +66,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **本地优先**：项目位于带有 Git 仓库的本地文件夹中。可以连接并同步已有的 GitHub 仓库。
 - **编辑器**：查找 Visual Studio Code、Cursor、Visual Studio 和 Rider，并在 Visual Studio Code 和 Cursor 中安装该语言的扩展。
 - **工作区**：每个项目一个工作区，按组排列。树形图显示整个项目。工作区可以锁定。
-- **SIMPLY 和 EXPERT**：右上角的两个按钮用于选择视图。SIMPLY 是初始视图，只显示小程序所需的内容。EXPERT 显示所有页面和选项。
+- **SIMPLE 和 EXPERT**：右上角的两个按钮用于选择视图。SIMPLE 是初始视图，只显示小程序所需的内容。EXPERT 显示所有页面和选项。
 - **DESIGN**：把插件（控件或端点）拖到屏幕上，移动并调整大小，然后从橙色圆点拖到另一个插件以建立链接。
 - **LINKS**：窗口、MDI 子窗口、工作区、对话框、页面或资源及其相互链接的地图。
 - **FUNCTIONS**：彼此相连并与项目对象相连的步骤。
@@ -170,6 +186,7 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 - GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
 - RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令尚未从 RUN 中试过。手机应用无法定稿。
+- MCPSoftMaker 自行编写的程序已用 C# 框架构建并试用。移动版本仅在计算机上试用过。
 - Claude Code 从 47 个设计示例编写的程序尚未经过测试。
 - 导入的项目包含可能由他人编写的代码：只有在您信任作者时才运行它。
 - GitHub 仓库必须已经存在：MCPSoftMaker 不会创建它。

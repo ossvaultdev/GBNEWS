@@ -16,6 +16,22 @@ MCPSoftMaker è un programma grafico e un server MCP per Claude Code. Disegni un
 | [Esempi](../../Examples/README.md) | 65 progetti da importare (in inglese) |
 | [Tutte le lingue](../README.md) | I documenti in undici lingue |
 
+## Creare un programma in pochi minuti, con o senza Claude Code
+
+Scrivi ciò che il programma gestisce, guarda le sue schermate mentre scrivi, provale, poi fai clic su RUN. MCPSoftMaker scrive da solo il codice sorgente per i framework C#; Claude Code, o tu, potete scrivere il resto o andare oltre.
+
+- **QUICK CREATION**: una riga per ogni cosa da gestire, come `Customers: Name, Email`. Le tabelle, i loro legami, le schermate o le route, e le funzioni sono create subito.
+- **Anteprima**: VIEW SCREEN, VIEW PAGE o VIEW PROCESS, in basso a destra, esegue il disegno con righe di esempio prima che esista il codice.
+- **WRITE THE PROGRAM**: il disegno diventa vero codice C#, senza alcuna IA. Il tuo codice non viene mai modificato.
+- **Prima schermata**: scegli la schermata che si apre per prima, anche con RUN. VIEW ridisegna l'albero del progetto a partire da essa.
+- **DEFINITION**: un doppio clic o un clic destro su un oggetto mostra che cos'è, i suoi legami, tutte le sue proprietà e azioni.
+- **Più database**: legami tra le loro tabelle, indici per una lettura più veloce, e un visore, VIEWER, che li disegna tutti.
+- **Schermate pronte**: 25 insiemi in nove campi, tra cui finanza, sistema, rete, OS e comunicazione. Il puntatore mostra un'immagine di ognuno.
+- **Chiaro o scuro**: il pulsante con la luna o il sole, in alto a destra.
+- **DELETE**: elimina un progetto, la sua cartella e il suo repository GitHub, dopo che hai scritto il suo nome.
+
+![VIEW SCREEN](../images/preview.png)
+
 ## Visita in immagini
 
 **1. Parti da un esempio o da un nuovo progetto.** 18 esempi sono programmi completi con i loro test e 47 sono bozze da modificare e da far scrivere.
@@ -50,7 +66,7 @@ MCPSoftMaker è un programma grafico e un server MCP per Claude Code. Disegni un
 - **Prima in locale**: il progetto vive in una cartella locale con un repository Git. Un repository GitHub esistente può essere collegato e sincronizzato.
 - **Editor**: trova Visual Studio Code, Cursor, Visual Studio e Rider, e installa le estensioni del linguaggio in Visual Studio Code e Cursor.
 - **Spazi di lavoro**: uno spazio di lavoro per progetto, in gruppi. Un albero mostra tutto il progetto. Uno spazio di lavoro può essere bloccato.
-- **SIMPLY ed EXPERT**: due pulsanti in alto a destra scelgono la vista. SIMPLY, la prima, mostra solo ciò che serve a un piccolo programma. EXPERT mostra tutte le pagine e le opzioni.
+- **SIMPLE ed EXPERT**: due pulsanti in alto a destra scelgono la vista. SIMPLE, la prima, mostra solo ciò che serve a un piccolo programma. EXPERT mostra tutte le pagine e le opzioni.
 - **DESIGN**: trascina i plug (controlli o endpoint) su una schermata, spostali e ridimensionali, poi trascina da un punto arancione a un altro plug per collegarli.
 - **LINKS**: mappa delle finestre, delle finestre figlie MDI, degli spazi di lavoro, delle finestre di dialogo, delle pagine o delle risorse, e dei collegamenti tra loro.
 - **FUNCTIONS**: passi collegati tra loro e agli oggetti del progetto.
@@ -170,6 +186,7 @@ Claude può aprire l'interfaccia, importare un esempio, creare, duplicare ed esp
 - MCPSoftMaker è compilato, installato e provato su Windows, Linux (Ubuntu) e macOS da GitHub Actions. Su macOS vengono eseguiti tutti i test tranne quello che verifica che la disposizione sia la stessa in tutte le lingue, che dipende dalla misura del testo del sistema. Su Linux e macOS nessuno ha ancora usato la sua finestra a mano. Un altro sistema Unix, come FreeBSD, richiede una versione di .NET 11 apposita, e non è stato provato.
 - Su Linux e macOS, **STOP** chiude subito un programma finalizzato con una finestra, senza chiedere di salvare.
 - RUN e FINALIZE sono stati provati con progetti C#, Python e Rust. I comandi per Node.js e Java non sono stati provati da RUN. Un'applicazione per telefono non può essere finalizzata.
+- I programmi che MCPSoftMaker scrive da solo sono stati costruiti e provati con i framework C#. La versione mobile è stata provata solo su un computer.
 - I programmi che Claude Code scrive a partire dai 47 esempi di progettazione non sono stati testati.
 - Un progetto importato contiene codice che può essere stato scritto da qualcun altro: eseguilo solo se ti fidi del suo autore.
 - Il repository GitHub deve già esistere: MCPSoftMaker non lo crea.

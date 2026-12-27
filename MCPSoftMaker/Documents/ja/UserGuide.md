@@ -14,6 +14,8 @@ MCPSoftMaker をインストールし、プログラムを作成、実行、共�
 
 MCPSoftMaker は、自分でコードを書かずにプログラムを作るためのものです。画面、リンク、関数をビジュアル画面で描きます。その後、Claude Code がディスク上の実際のプロジェクトにソースコードを書きます。このプロジェクトは、実行、テスト、変更、公開ができます。
 
+プログラムが管理するものを書き、書きながら画面を見て、試し、RUN をクリックします。C# のフレームワークでは MCPSoftMaker が自分でソースコードを書きます。残りやさらに先は、Claude Code またはあなたが書けます。
+
 | したいこと | 読む章 |
 | --- | --- |
 | プログラムをインストールする | 第 2 章 |
@@ -73,6 +75,10 @@ MCPSoftMaker をインストールしたら、アイコンから起動します�
 ウィンドウ右上のリストを開きます：英語、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語、中国語、日本語、アラビア語、ロシア語、ヒンディー語。インターフェース全体がすぐに切り替わり、選択は次回も保持されます。
 
 あなたが書いた内容、サンプル、設計は変わりません。ドキュメントでは、画像と同じくインターフェースの用語を英語で示します。翻訳された各[リファレンスガイド](Guide.md)の付録 E に、その言語の用語があります。
+
+SIMPLE と EXPERT の横にある月または太陽のボタンで、ダークモードとライトモードを切り替えます。この選択も保存されます。
+
+![DESIGN](../images/design-dark.png)
 
 ### 2.5 Claude Code に接続する
 
@@ -154,18 +160,29 @@ MCPSoftMaker と、それを使用中の Claude Code セッションを閉じて
 
 プロジェクトは、すでに起動できる小さなプログラムです。すぐに確認できます：**RUN** をクリックしてください。
 
-### SIMPLY または EXPERT
+### SIMPLE または EXPERT
 
-![SIMPLY 表示](../images/new-project-simply.png)
+![SIMPLE 表示](../images/new-project-simple.png)
 
-*SIMPLY 表示の NEW PROJECT。*
+*SIMPLE 表示の NEW PROJECT。*
 
 ウィンドウ右上の 2 つのボタンで表示を選びます：
 
-- **SIMPLY**：最初の表示。名前、説明、フォルダー、言語、種類、保存先だけを尋ね、DESIGN、LINKS、DATA、CLAUDE CODE、RUN の 5 ページがあります。残りは MCPSoftMaker が選びます。
+- **SIMPLE**：最初の表示。名前、説明、フォルダー、言語、種類、保存先だけを尋ね、DESIGN、LINKS、DATA、CLAUDE CODE、RUN の 5 ページがあります。残りは MCPSoftMaker が選びます。
 - **EXPERT**：すべての選択肢とすべてのページ。このガイドはこの表示を説明します。
 
 いつでも切り替えられます。何も失われず、選択は次回も保持されます。フレームワークやコンポーネントの上にポインターを 2 秒置くと、その用途が読めます。GitHub の選択肢は最初はオフです。プロジェクトが GitHub にあるときにオンにしてください。
+
+### クイック作成
+
+**What does the program manage?** に、1 行に 1 つずつ、続けてそのフィールドを書くか、一覧から例を選びます。右側にすぐ画面が表示されます：
+
+```
+Customers: Name, Email
+Orders: Date, Customer, Quantity, Paid
+```
+
+MCPSoftMaker は名前から型とリンクを推測します：*Date* は日付、*Orders* の *Customer* は *Customers* を指します。`Grade real` のように、名前の後に型を書けます。テーブル、メニュー、各テーブルの一覧とフォーム、検索・保存・削除の機能を作成し、Web API ではルートを作成します。既存のプロジェクトでは **DESIGN** の **QUICK CREATION** を使います。
 
 ### どの種類とフレームワークを選ぶか
 
@@ -266,6 +283,19 @@ Orders: Id integer, CustomerId integer required references Customers.Id, State t
 
 ここにも依頼にもパスワードを書かないでください。これらのテキストは暗号化されず、デザインはプロジェクトとともに GitHub に送られます。
 
+プロジェクトは複数のデータベースを持てます：**NEW DATABASE** をクリックします。フィールドは別のデータベースのテーブルを指すことができ、`index` で始まる行はそのフィールドでの検索を速くします：
+
+```
+Orders: Id integer key, CustomerId integer required references Clients.Customers.Id, State text
+index OrdersByState on Orders: State
+```
+
+1 つのファイル内のリンクはデータベース自身が保証します。2 つのデータベース間のリンクはプログラムが確認します。**VIEWER** は、すべてのデータベース、テーブル、インデックス、リンクを描きます。**CREATE ITS SCREENS** は、まだ画面のないテーブルの一覧、フォーム、機能を作成します。
+
+![VIEWER](../images/viewer.png)
+
+*VIEWER：データベースのテーブルと、その間のリンク。*
+
 ### 5.5 モデルまたはエージェント
 
 - **MODELS** は 5 つのステップで案内します。自分の文章で小さなモデルを訓練するか、Ollama モデルを使います。
@@ -284,6 +314,22 @@ Claude エージェントは使用するたびに課金され、キーは変数 
 | リンク | **How it opens** (開き方), **Transition** (切り替え効果), **Only when** (次の場合のみ) | **REVERSE** (逆にする), **ADD THE LINK BACK** (戻りのリンクを追加), **ADD THE BUTTON THAT OPENS IT** (これを開くボタンを追加) |
 | 関数とステップ | **When it runs** (実行のタイミング), **Keep the result as** (結果の保存名), **If it fails** (失敗した場合), **Number of tries** (試行回数) | **DUPLICATE** (複製), **ADD THE NEXT STEP** (次のステップを追加), **INSERT A STEP** (ステップを挿入), **ARRANGE THE STEPS** (ステップを整理) |
 | データ | **First rows to add** (最初に追加する行), **Back up** (バックアップ), **Encrypted connection** (暗号化接続) | **DUPLICATE** (複製) |
+
+### 5.7 試して定義する
+
+- 右下の **VIEW SCREEN**、**VIEW PAGE**、**VIEW PROCESS** でライブプレビューが開きます：ボタン、一覧、機能がメモリ内のサンプル行で動きます。ディスクには何も書かれず、プレビューは変更に従います。
+- 下の **Start with** で、プログラムの最初の画面を選びます。**RUN** はそれを最初に開きます。
+- ツリーの上の **VIEW** は、最初の画面からの階層を表示します：何が何を開くか、各部分の機能。
+- 右下の **DEFINITION**、またはオブジェクトのダブルクリックや右クリックで、すべてのプロパティ、リンク、操作のウィンドウが開きます。
+- **LINKS** のパネルは、プログラムの操作の一覧です：画面、操作を開始するもの、操作、開く画面。各リンクの小さなラベルにも同じ内容が出ます。
+- 操作の上にポインターを 2 秒置くと説明が、既製の画面のセットの上では画像が見えます。
+- 下の行は次のステップを提案し、それを行うボタンが付いています。
+
+![DEFINITION](../images/definition.png)
+
+![VIEW SCREEN](../images/preview.png)
+
+*ライブプレビュー：コードを書く前にプログラムが動きます。*
 
 ## 6. Claude Code にプログラムを書かせる
 
@@ -305,6 +351,18 @@ Claude エージェントは使用するたびに課金され、キーは変数 
 - 公開する前にコードを読んでください。
 
 Claude Code はプロジェクトのファイルを変更し、ビルド、テスト、パッケージのコマンドを実行できます。その他のコマンドは拒否されます。お使いの Claude アカウントとその制限が適用されます。
+
+### Claude Code を使わない場合
+
+C# のプロジェクトでは、**RUN** が起動前に設計からプログラムを書き、**WRITE THE PROGRAM** はいつでも書きます。AI もアカウントも不要です。Avalonia（コンピューターとモバイル）、WPF、Windows Forms、Razor Pages、MVC、Blazor Server、Minimal API、Controllers、FastEndpoints と、SQLite、JSON、CSV で使えます。
+
+| フォルダー | 内容 |
+| --- | --- |
+| `src/<Name>/Designed` | MCPSoftMaker が書くもの：テーブル、画面、リンク、機能、ルート。設計を変更するたびに書き直します。ここであなたが変更したファイルはそのまま残ります |
+| `src/<Name>/Custom` | あなたのもの：誰がサインインできるか、特別なプラグ、特別なステップ。一度だけ書かれ、その後は変更されません |
+| `tests/<Name>.Tests/DesignTests.cs` | 設計のテスト |
+
+ボタンの下の一覧は、仕上げる残りとそのファイルを示します。条件や計算は `Stock > 0` や `Price * Quantity` のような式でなければなりません：文章の場合はユーザーへの質問になります。サインインや役割が必要なものは、`AppRights.cs` に誰に権限があるかを書くまで閉じたままです。他の言語、.NET MAUI と Blazor WebAssembly、XML ファイルとデータベースサーバーには、Claude Code またはエディターを使ってください。
 
 ## 7. 実行、テスト、ファイナライズ
 
@@ -354,6 +412,7 @@ Claude Code はプロジェクトのファイルを変更し、ビルド、テ�
 | EXPORT | デザインとソースコードを含む 1 つの `.softmaker` ファイルを作成します | 機密情報と Git が無視するファイルは含まれません |
 | EXPORT DESIGN ONLY | ソースコードを含まない小さなファイルを作成します |  |
 | REMOVE | ファイナライズしたプログラムとともに、プロジェクトをデータベースから削除します | プロジェクトのファイルと GitHub には影響しません |
+| DELETE | プロジェクトの名前を書いて確認すると、設計、プロジェクトのフォルダー、GitHub のリポジトリを完全に削除します | 元には戻せません。リポジトリの削除には、GitHub のサインインに `delete_repo` の権限が必要です。ない場合はリポジトリのページが開きます |
 
 | 状態 | 意味 |
 | --- | --- |

@@ -12,6 +12,8 @@ The description of MCPSoftMaker: every page and option, how it works inside, its
 
 MCPSoftMaker is two programs in one:
 
+Write what the program manages, look at its screens while you write, try them, then click RUN. MCPSoftMaker writes the source code by itself for the C# frameworks; Claude Code, or you, can write the rest or go further.
+
 - a **desktop application**, where you draw a program with a visual screen;
 - an **MCP server** for Claude Code, started with `--mcp`, with which Claude reads and changes the same designs.
 
@@ -56,7 +58,7 @@ A page that is working keeps its place: MCPSoftMaker asks you to stop the work, 
 | List on the left | The projects, filtered by group |
 | Black bar | The tabs |
 | Header | Number, group, name, framework and folder, then OPEN EDITOR, FOLDER, SYNCHRONIZE and LOCK |
-| SIMPLY, EXPERT | The view: only what a small program needs, or everything. At the top right |
+| SIMPLE, EXPERT | The view: only what a small program needs, or everything. At the top right |
 | Language list | The language of the interface, at the top right |
 | PROJECT | The tree of the whole project. A click opens the object in the right tab |
 | PALETTE | What you can drag onto the drawing area. The list at the top chooses a field |
@@ -94,6 +96,17 @@ What you write, the content of the examples, the designs in the database, the an
 | Optional components | Libraries that Claude Code adds when it writes the program. "Free only" hides the paid ones. Keep the pointer on a component to read what it is for |
 | Security | The homemade security library, and for C# the obfuscation of the strings and the anti-tamper protection |
 | Editor | Visual Studio Code, Cursor, Visual Studio or Rider, found on the computer. The extensions of the language are installed in the first two |
+
+### Quick creation
+
+In **What does the program manage?**, write one thing on each line, then its fields, or choose an example in the list. The screens appear at once on the right:
+
+```
+Customers: Name, Email
+Orders: Date, Customer, Quantity, Paid
+```
+
+MCPSoftMaker guesses the types and the links from the names: *Date* is a date, and *Customer* in *Orders* points to *Customers*. A type can follow a name, such as `Grade real`. It makes the tables, a menu, a list and a form for each table, and the functions that search, save and delete; for a web API, the routes. In a project that already exists, use **QUICK CREATION** in **DESIGN**.
 
 ### What is written
 
@@ -162,6 +175,20 @@ The properties prepare the work before Claude Code writes the code, which respec
 | Function and step | **When it runs**, **Keep the result as**, **If it fails**, **Number of tries** | **DUPLICATE**, **ADD THE NEXT STEP**, **INSERT A STEP**, **ARRANGE THE STEPS** |
 | Data | **First rows to add**, **Back up**, **Encrypted connection** | **DUPLICATE** |
 
+### Try and define
+
+- **VIEW SCREEN**, **VIEW PAGE** or **VIEW PROCESS**, at the bottom right, opens the live preview: the buttons, the lists and the functions work with example rows in memory. Nothing is written on the disk, and the preview follows your changes.
+- **Start with**, at the bottom, chooses the first screen of the program. **RUN** opens it first.
+- **VIEW**, above the tree, shows the hierarchy of the program from its first screen: what opens what, and the functions of each part.
+- **DEFINITION**, at the bottom right, or a double click or a right click on an object, opens the window with all its properties, its links and its actions.
+- In **LINKS**, the panel lists the actions of the program: the screen, what starts the action, the action and the screen that opens. A small label on each link says the same.
+- Leave the pointer for two seconds on an action to read what it does, and on a set of ready-made screens to see its image.
+- The line at the bottom proposes the next step, with a button that does it.
+
+![VIEW SCREEN](images/preview.png)
+
+*The live preview: the program works before its code is written.*
+
 ## 5. LINKS
 
 ![LINKS](images/links.png)
@@ -210,6 +237,19 @@ The editor of the tables is in the middle of the page:
 | READ THE FILE | Brings the tables of the file into the design. |
 | UPDATE THE FILE | Makes the database follow the design. Its rows are kept, and a copy is made before. |
 | WIDE VIEW | Hides or shows the panels beside the editor. |
+
+A project can have several databases: click **NEW DATABASE**. A field can point to a table of another one, and a line that begins with `index` makes the search by these fields faster:
+
+```
+Orders: Id integer key, CustomerId integer required references Clients.Customers.Id, State text
+index OrdersByState on Orders: State
+```
+
+The database itself guarantees a link inside one file. For a link between two databases, the program does the check. **VIEWER** draws all the databases, their tables, their indexes and their links. **CREATE ITS SCREENS** makes the list, the form and the functions of the tables that have none yet.
+
+![VIEWER](images/viewer.png)
+
+*VIEWER: the tables of the databases, and the links between them.*
 
 ## 8. MODELS
 
@@ -302,6 +342,18 @@ The conversation continues from one request to the next. Claude Code may edit th
 
 MCPSoftMaker finds Claude Code in the PATH, in its usual folder, or in the extension of Visual Studio Code or Cursor. Set `MCPSOFTMAKER_CLAUDE` to use another one.
 
+### Without Claude Code
+
+For a C# project, **RUN** writes the program from the design before it starts it, and **WRITE THE PROGRAM** does it at any moment. No AI and no account are needed. This works with Avalonia (computer and mobile), WPF, Windows Forms, Razor Pages, MVC, Blazor Server, Minimal API, Controllers and FastEndpoints, and with SQLite, JSON and CSV.
+
+| Folder | Content |
+| --- | --- |
+| `src/<Name>/Designed` | What MCPSoftMaker writes: tables, screens, links, functions, routes. It is written again after each change of the design. A file that you change here is kept as you leave it |
+| `src/<Name>/Custom` | What is yours: who may sign in, special plugs, special steps. It is written once, then never changed |
+| `tests/<Name>.Tests/DesignTests.cs` | The tests of the design |
+
+The list under the buttons says what is left to complete, with the file. A condition or a calculation must be a formula, such as `Stock > 0` or `Price * Quantity`: a sentence is asked to the user. Everything that needs a sign-in or a role stays closed until you have written who has the right in `AppRights.cs`. For the other languages, for .NET MAUI and Blazor WebAssembly, and for XML files and database servers, use Claude Code or your editor.
+
 ## 12. RUN
 
 ![RUN](images/run.png)
@@ -370,6 +422,10 @@ MCPSoftMaker does not run an imported program by itself. It warns you when the p
 ### Remove
 
 REMOVE deletes the project from the database, with its requests and its finalized program. The folder of the project and GitHub are not touched.
+
+### DELETE
+
+Deletes for good the design, the folder of the project and its repository on GitHub, after you have written the name of the project. Nothing can bring them back. To delete the repository, your sign-in to GitHub needs the right `delete_repo`; without it, the page of the repository opens.
 
 ## 14. EXAMPLES
 
@@ -442,6 +498,8 @@ It listens to `http://127.0.0.1:5080`, for this computer only. With the variable
 | `create_text_classifier` | Trains a model that sorts texts into categories, from a CSV file, and adds it to the project as portable C# code. |
 | `add_ollama_model` | Adds the C# client of an existing large model (LLM, or multimodal) run by Ollama. It does not download the model. |
 | `create_api_server` | Adds a C# REST API server to the project, with one route for each of its AI models, or updates these routes. |
+| `quick_create` | Makes at once the tables, the screens or the routes, the links and the functions of a program, from what it manages. |
+| `write_program` | Writes the source code of a C# program from its design, without any model, and returns what is left to complete. |
 | `add_ready_screens` | Draws ready-made screens with their functions, to change afterwards: Science, Administration, Finance, Video and audio editing, Video game. |
 | `create_agent` | Adds an AI agent to the user's program, as C# code: a simple one, or a recursive one that gives work to other agents. The same name changes its parameters. |
 | `add_skill` | Adds a Claude Code skill to a project, in .claude/skills. Never replaces an existing one. |
@@ -526,7 +584,7 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 
 - The design is not read back from the code: a change made by hand in the code does not appear in the interface.
 - A GitHub repository must be created on GitHub first.
-- The plugs and the ready-made screens are a design: Claude Code writes their code.
+- The programs that MCPSoftMaker writes by itself have been built and tried with the C# frameworks listed in chapter 11. The mobile version has been tried on a computer only.
 - MCPSoftMaker is built, installed and tested on Windows, Linux (Ubuntu) and macOS by GitHub Actions. On macOS, every test runs except the one that checks the layout is the same in every language, which depends on the text measurement of the system. On Linux and macOS, nobody has used its window by hand yet. Another Unix system, such as FreeBSD, needs a version of .NET 11 for it, and has not been tried.
 - On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
 - The 18 working examples have been built, and their tests pass. The 47 designs have been imported; the programs that Claude Code writes from them have not been tested.
@@ -769,9 +827,9 @@ The properties of each object, besides its name, its text and its size. An empty
 
 | Object | PROPERTIES |
 | --- | --- |
-| Screen of a desktop application | **Title**, **Background color**, **Color theme**, **First screen**, **Sign-in required**, **Role allowed**, **When it opens**, **The user can resize it**, **Place at the opening**, **Maximized at the opening**, **Close button** |
-| Link between screens | **How it opens**, **Close the first screen**, **The user can go back**, **Transition**, **Values to pass, one per line**, **Only when**, **Question before the action**, **Keyboard shortcut**, **Role allowed** |
-| Every plug | **Font size**, **Bold**, **Alignment**, **Text color**, **Background color**, **When the window grows**, **Visible**, **Enabled**, **Tooltip**, **Tab order** |
+| Screen of a desktop application | **Title**, **Background color**, **Color theme**, **First screen**, **Sign-in required**, **Role allowed**, **When it opens**, **The user can resize it**, **Place at the opening**, **Maximized at the opening**, **Close button**, **Icon**, **Background image**, **Smallest width**, **Smallest height**, **Scroll bars when needed**, **When it closes**, **Ask before losing changes**, **Refresh every, in seconds**, **Write in the log**, **Remarks for the developer** |
+| Link between screens | **How it opens**, **Close the first screen**, **The user can go back**, **Transition**, **Values to pass, one per line**, **Only when**, **Question before the action**, **Keyboard shortcut**, **Role allowed**, **Duration of the transition in milliseconds**, **Values to bring back, one per line**, **Load the second screen in advance**, **Message when it is refused**, **Write in the log**, **Remarks for the developer** |
+| Every plug | **Font size**, **Bold**, **Alignment**, **Text color**, **Background color**, **When the window grows**, **Visible**, **Enabled**, **Tooltip**, **Tab order**, **Font**, **Italic**, **Border color**, **Border thickness**, **Rounded corners**, **Opacity in percent**, **Inner margin**, **Pointer**, **Visible only when**, **Enabled only when**, **Message when the value is refused**, **Keep the value for the next start**, **Name for screen readers**, **Identifier for the tests**, **Remarks for the developer** |
 | Label | **Data shown**, **On several lines** |
 | Button | **Question before the action**, **Keyboard shortcut**, **Started by Enter**, **Role allowed** |
 | TextBox | **Data shown**, **Hint in the empty field**, **Required**, **Read only**, **Maximum length**, **Format to check** |
@@ -807,9 +865,9 @@ The properties of each object, besides its name, its text and its size. An empty
 | Form | **Table**, **Question before the action** |
 | FileUpload | **File extensions allowed**, **Several files**, **Maximum size in MB**, **Required** |
 | Mobile | **Message when the permission is asked** |
-| Request of a web API | **Sign-in required**, **Role allowed**, **Request body**, **Response**, **Success code**, **Requests per minute**, **Keep the answer, in seconds**, **Time limit in seconds** |
-| Function | **When it runs**, **Repeat every, in seconds**, **In the background**, **Parameters, one per line**, **Result**, **Message when it fails**, **Time limit in seconds**, **Role allowed** |
-| Every step | **Keep the result as**, **If it fails**, **Number of tries**, **Active** |
+| Request of a web API | **Sign-in required**, **Role allowed**, **Request body**, **Response**, **Success code**, **Requests per minute**, **Keep the answer, in seconds**, **Time limit in seconds**, **Format of the answer**, **Error answers**, **Query parameters, one per line**, **Maximum size in MB**, **Write in the log**, **Remarks for the developer** |
+| Function | **When it runs**, **Repeat every, in seconds**, **In the background**, **Parameters, one per line**, **Result**, **Message when it fails**, **Time limit in seconds**, **Role allowed**, **Only one at a time**, **The user can stop it**, **Undo everything when it fails**, **Example of a call and its result**, **Write in the log**, **Remarks for the developer** |
+| Every step | **Keep the result as**, **If it fails**, **Number of tries**, **Active**, **Only when**, **Wait before, in milliseconds**, **Message when it fails**, **Write in the log**, **Remarks for the developer** |
 | Read value | **Required** |
 | Set value | **Value** |
 | Open screen | **Values to pass, one per line** |
@@ -827,6 +885,6 @@ The properties of each object, besides its name, its text and its size. An empty
 | Schedule task | **Repeat every, in seconds** |
 | Compose email | **To**, **Subject** |
 | Show message | **Message**, **Kind of message** |
-| Link between steps | **Followed when**, **Condition**, **Priority**, **Wait in milliseconds**, **Values to pass, one per line**, **Active** |
-| File | **Back up**, **Copies to keep**, **Separator**, **Read only**, **Create the tables**, **First rows to add** |
-| Database server | **Port**, **Schema**, **User name**, **Environment variable of the password**, **Encrypted connection**, **Maximum number of connections**, **Time limit in seconds**, **Read only**, **Create the tables**, **First rows to add** |
+| Link between steps | **Followed when**, **Condition**, **Priority**, **Wait in milliseconds**, **Values to pass, one per line**, **Active**, **Remarks for the developer** |
+| File | **Back up**, **Copies to keep**, **Separator**, **Read only**, **Create the tables**, **First rows to add**, **Text encoding**, **Encrypted file**, **Write in the log**, **Remarks for the developer** |
+| Database server | **Port**, **Schema**, **User name**, **Environment variable of the password**, **Encrypted connection**, **Maximum number of connections**, **Time limit in seconds**, **Read only**, **Create the tables**, **First rows to add**, **Text encoding**, **Encrypted file**, **Write in the log**, **Remarks for the developer** |

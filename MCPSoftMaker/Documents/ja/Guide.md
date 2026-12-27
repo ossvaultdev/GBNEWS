@@ -14,6 +14,8 @@ MCPSoftMaker の説明：すべてのページとオプション、内部の仕�
 
 MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 
+プログラムが管理するものを書き、書きながら画面を見て、試し、RUN をクリックします。C# のフレームワークでは MCPSoftMaker が自分でソースコードを書きます。残りやさらに先は、Claude Code またはあなたが書けます。
+
 - ビジュアル画面でプログラムを描く**デスクトップアプリ**；
 - `--mcp` で起動する Claude Code 用の **MCP サーバー**。Claude はこれを使って同じデザインを読み取り、変更します。
 
@@ -58,7 +60,7 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | 左側のリスト | グループで絞り込んだプロジェクト |
 | 黒いバー | タブ |
 | ヘッダー | 番号、グループ、名前、フレームワーク、フォルダー、続いて OPEN EDITOR、FOLDER、SYNCHRONIZE、LOCK |
-| SIMPLY、EXPERT | 表示：小さなプログラムに必要なものだけ、またはすべて。右上にあります |
+| SIMPLE、EXPERT | 表示：小さなプログラムに必要なものだけ、またはすべて。右上にあります |
 | 言語リスト | インターフェースの言語（右上） |
 | PROJECT | プロジェクト全体のツリー。クリックすると、該当するタブでオブジェクトが開きます |
 | PALETTE | 描画領域にドラッグできるもの。上部のリストで分野を選びます |
@@ -96,6 +98,17 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | Optional components<br>オプションのコンポーネント | Claude Code がプログラムを書くときに追加するライブラリ。「Free only」は有料のものを隠します。コンポーネントにポインターを置くと、その用途が読めます |
 | Security<br>セキュリティ | 自前のセキュリティライブラリ。C# では文字列の難読化と改ざん防止も |
 | Editor<br>エディター | コンピューターで見つかった Visual Studio Code、Cursor、Visual Studio、Rider。最初の 2 つには言語の拡張機能がインストールされます |
+
+### クイック作成
+
+**What does the program manage?** に、1 行に 1 つずつ、続けてそのフィールドを書くか、一覧から例を選びます。右側にすぐ画面が表示されます：
+
+```
+Customers: Name, Email
+Orders: Date, Customer, Quantity, Paid
+```
+
+MCPSoftMaker は名前から型とリンクを推測します：*Date* は日付、*Orders* の *Customer* は *Customers* を指します。`Grade real` のように、名前の後に型を書けます。テーブル、メニュー、各テーブルの一覧とフォーム、検索・保存・削除の機能を作成し、Web API ではルートを作成します。既存のプロジェクトでは **DESIGN** の **QUICK CREATION** を使います。
 
 ### 書き出されるもの
 
@@ -164,6 +177,20 @@ C# プログラムはそれらを直接使います。Python、TypeScript、Java
 | 関数とステップ | **When it runs** (実行のタイミング), **Keep the result as** (結果の保存名), **If it fails** (失敗した場合), **Number of tries** (試行回数) | **DUPLICATE** (複製), **ADD THE NEXT STEP** (次のステップを追加), **INSERT A STEP** (ステップを挿入), **ARRANGE THE STEPS** (ステップを整理) |
 | データ | **First rows to add** (最初に追加する行), **Back up** (バックアップ), **Encrypted connection** (暗号化接続) | **DUPLICATE** (複製) |
 
+### 試して定義する
+
+- 右下の **VIEW SCREEN**、**VIEW PAGE**、**VIEW PROCESS** でライブプレビューが開きます：ボタン、一覧、機能がメモリ内のサンプル行で動きます。ディスクには何も書かれず、プレビューは変更に従います。
+- 下の **Start with** で、プログラムの最初の画面を選びます。**RUN** はそれを最初に開きます。
+- ツリーの上の **VIEW** は、最初の画面からの階層を表示します：何が何を開くか、各部分の機能。
+- 右下の **DEFINITION**、またはオブジェクトのダブルクリックや右クリックで、すべてのプロパティ、リンク、操作のウィンドウが開きます。
+- **LINKS** のパネルは、プログラムの操作の一覧です：画面、操作を開始するもの、操作、開く画面。各リンクの小さなラベルにも同じ内容が出ます。
+- 操作の上にポインターを 2 秒置くと説明が、既製の画面のセットの上では画像が見えます。
+- 下の行は次のステップを提案し、それを行うボタンが付いています。
+
+![VIEW SCREEN](../images/preview.png)
+
+*ライブプレビュー：コードを書く前にプログラムが動きます。*
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -212,6 +239,19 @@ Orders: Id integer, CustomerId integer required references Customers.Id, State t
 | READ THE FILE | ファイルのテーブルを設計に取り込みます。 |
 | UPDATE THE FILE | データベースを設計に合わせます。行は残り、先にコピーが作られます。 |
 | WIDE VIEW | エディターの横のパネルを隠す、または表示します。 |
+
+プロジェクトは複数のデータベースを持てます：**NEW DATABASE** をクリックします。フィールドは別のデータベースのテーブルを指すことができ、`index` で始まる行はそのフィールドでの検索を速くします：
+
+```
+Orders: Id integer key, CustomerId integer required references Clients.Customers.Id, State text
+index OrdersByState on Orders: State
+```
+
+1 つのファイル内のリンクはデータベース自身が保証します。2 つのデータベース間のリンクはプログラムが確認します。**VIEWER** は、すべてのデータベース、テーブル、インデックス、リンクを描きます。**CREATE ITS SCREENS** は、まだ画面のないテーブルの一覧、フォーム、機能を作成します。
+
+![VIEWER](../images/viewer.png)
+
+*VIEWER：データベースのテーブルと、その間のリンク。*
 
 ## 8. MODELS
 
@@ -304,6 +344,18 @@ Claude エージェントには `ANTHROPIC_API_KEY` が必要です。Claude Cod
 
 MCPSoftMaker は、PATH、通常のフォルダー、または Visual Studio Code や Cursor の拡張機能から Claude Code を見つけます。別のものを使うには `MCPSOFTMAKER_CLAUDE` を設定します。
 
+### Claude Code を使わない場合
+
+C# のプロジェクトでは、**RUN** が起動前に設計からプログラムを書き、**WRITE THE PROGRAM** はいつでも書きます。AI もアカウントも不要です。Avalonia（コンピューターとモバイル）、WPF、Windows Forms、Razor Pages、MVC、Blazor Server、Minimal API、Controllers、FastEndpoints と、SQLite、JSON、CSV で使えます。
+
+| フォルダー | 内容 |
+| --- | --- |
+| `src/<Name>/Designed` | MCPSoftMaker が書くもの：テーブル、画面、リンク、機能、ルート。設計を変更するたびに書き直します。ここであなたが変更したファイルはそのまま残ります |
+| `src/<Name>/Custom` | あなたのもの：誰がサインインできるか、特別なプラグ、特別なステップ。一度だけ書かれ、その後は変更されません |
+| `tests/<Name>.Tests/DesignTests.cs` | 設計のテスト |
+
+ボタンの下の一覧は、仕上げる残りとそのファイルを示します。条件や計算は `Stock > 0` や `Price * Quantity` のような式でなければなりません：文章の場合はユーザーへの質問になります。サインインや役割が必要なものは、`AppRights.cs` に誰に権限があるかを書くまで閉じたままです。他の言語、.NET MAUI と Blazor WebAssembly、XML ファイルとデータベースサーバーには、Claude Code またはエディターを使ってください。
+
 ## 12. RUN
 
 ![RUN](../images/run.png)
@@ -372,6 +424,10 @@ MCPSoftMaker は、インポートしたプログラムを自動的に実行し�
 ### 削除
 
 REMOVE は、依頼とファイナライズしたプログラムとともに、プロジェクトをデータベースから削除します。プロジェクトのフォルダーと GitHub には影響しません。
+
+### DELETE
+
+プロジェクトの名前を書いて確認すると、設計、プロジェクトのフォルダー、GitHub のリポジトリを完全に削除します。元には戻せません。リポジトリの削除には、GitHub のサインインに `delete_repo` の権限が必要です。ない場合はリポジトリのページが開きます。
 
 ## 14. EXAMPLES
 
@@ -444,6 +500,8 @@ C# Web プログラムは、通常のポートが使用中の場合、空いて�
 | `create_text_classifier` | CSV ファイルからテキストをカテゴリーに分けるモデルを訓練し、移植可能な C# コードとしてプロジェクトに追加します。 |
 | `add_ollama_model` | Ollama で動作する既存の大きなモデル（LLM またはマルチモーダル）の C# クライアントを追加します。モデルはダウンロードしません。 |
 | `create_api_server` | AI モデルごとに 1 つのルートを持つ C# の REST API サーバーをプロジェクトに追加するか、これらのルートを更新します。 |
+| `quick_create` | プログラムが管理するものから、テーブル、画面またはルート、リンク、機能を一度に作成します。 |
+| `write_program` | モデルを使わずに設計から C# プログラムのソースコードを書き、仕上げる残りを返します。 |
 | `add_ready_screens` | 関数付きの既製の画面を描きます。後から変更できます：科学、管理業務、金融、動画と音声の編集、ビデオゲーム。 |
 | `create_agent` | ユーザーのプログラムに AI エージェントを C# コードとして追加します。単純なもの、または他のエージェントに作業を任せる再帰的なものです。同じ名前を指定すると、そのパラメーターを変更します。 |
 | `add_skill` | プロジェクトの .claude/skills に Claude Code のスキルを追加します。既存のものを置き換えることはありません。 |
@@ -528,7 +586,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 - デザインがコードから読み戻されることはありません。コードに手作業で加えた変更はインターフェースに表示されません。
 - GitHub リポジトリは、先に GitHub で作成する必要があります。
-- プラグと既製の画面はデザインであり、コードは Claude Code が書きます。
+- MCPSoftMaker が自分で書くプログラムは、第 11 章に挙げた C# のフレームワークでビルドして試しました。モバイル版はコンピューターでのみ試しました。
 - MCPSoftMaker は GitHub Actions により Windows、Linux（Ubuntu）、macOS でビルド、インストール、テストされています。macOS では、各言語でレイアウトが同じかを確認するテスト（システムの文字計測に依存します）以外は、すべてのテストが実行されます。Linux と macOS では、ウィンドウを実際に手で操作した人はまだいません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
 - Linux と macOS では、**STOP** はウィンドウを持つファイナライズ済みプログラムを、保存の確認なしにすぐ終了します。
 - 完成済みの 18 個のサンプルはビルドし、テストに合格しています。47 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
@@ -788,12 +846,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CHECK | 確認 |
 | CLAUDE CODE | CLAUDE CODE |
 | CLAUDE TOOLS | CLAUDE ツール |
+| CLOSE | 閉じる |
 | CONTENT | 内容 |
+| CREATE ITS SCREENS | 画面を作成 |
 | CREATE PROJECT | プロジェクトを作成 |
 | CREATE REST API SERVER | REST API サーバーを作成 |
 | CREATE THE FILE | ファイルを作成 |
+| CREATE | 作成 |
 | DATA | データ |
 | DECLINE AND QUIT | 拒否して終了 |
+| DEFINITION | 定義 |
 | DELETE THE TABLE | テーブルを削除 |
 | DELETE | 削除 |
 | DESIGN | 設計 |
@@ -820,11 +882,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | LEAVE FOR CLAUDE CODE | CLAUDE CODE に残す |
 | LINKS | リンク |
 | LIST INSTALLED | 一覧を表示 |
+| LIVE PREVIEW | ライブプレビュー |
 | LOCK | ロック |
 | LOCKED | ロック中 |
 | MODELS | モデル |
+| NEW DATABASE | 新しいデータベース |
 | NEW FIELD | 新しいフィールド |
 | NEW FUNCTION | 新しい関数 |
+| NEW INDEX | 新しいインデックス |
 | NEW PROJECT | 新しいプロジェクト |
 | NEW TABLE | 新しいテーブル |
 | NEW VERSION | 新しい版 |
@@ -838,6 +903,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | PROJECT | プロジェクト |
 | PROJECTS | プロジェクト |
 | PROPERTIES | プロパティ |
+| QUICK CREATION | クイック作成 |
 | READ THE FILE | ファイルを読む |
 | REFRESH | 再読み込み |
 | REMOVE | 取り除く |
@@ -845,20 +911,30 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | RUN | 実行 |
 | RUNNING | 実行中 |
 | SAVE | 保存 |
-| SIMPLY | シンプル |
+| SIMPLE | シンプル |
 | SQL OF THE DESIGN | 設計の SQL |
 | SQL | SQL |
+| START AGAIN | 最初からやり直す |
 | START TRAINING | 学習を開始 |
+| START WITH THIS SCREEN | この画面から始める |
 | STOP | 停止 |
 | STRUCTURE | 構造 |
 | SYNCHRONIZE | 同期 |
 | TEST | テスト |
+| TRY THIS FUNCTION | この機能を試す |
+| TRY THIS SCREEN | この画面を試す |
 | TRY | 試す |
 | UNLOCK | 解除 |
 | UPDATE THE FILE | ファイルを更新 |
+| VIEW PAGE | ページを見る |
+| VIEW PROCESS | プロセスを見る |
+| VIEW SCREEN | 画面を見る |
+| VIEW | 階層 |
+| VIEWER | ビューアー |
 | WHOLE DESIGN | 設計全体 |
 | WIDE VIEW | 広い表示 |
 | WORKING PROGRAM | 動作するプログラム |
+| WRITE THE PROGRAM | プログラムを書く |
 | WRITE WITH CLAUDE | CLAUDE で書く |
 | YES | はい |
 | AiChat | AI チャット |
@@ -977,9 +1053,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | オブジェクト | PROPERTIES |
 | --- | --- |
-| デスクトップアプリの画面 | **Title** (タイトル), **Background color** (背景の色), **Color theme** (配色テーマ), **First screen** (最初の画面), **Sign-in required** (サインインが必要), **Role allowed** (許可する役割), **When it opens** (開くとき), **The user can resize it** (ユーザーが大きさを変更できる), **Place at the opening** (開くときの位置), **Maximized at the opening** (開くとき最大化), **Close button** (閉じるボタン) |
-| 画面間のリンク | **How it opens** (開き方), **Close the first screen** (最初の画面を閉じる), **The user can go back** (ユーザーが戻れる), **Transition** (切り替え効果), **Values to pass, one per line** (渡す値、1 行に 1 つ), **Only when** (次の場合のみ), **Question before the action** (操作の前の質問), **Keyboard shortcut** (ショートカットキー), **Role allowed** (許可する役割) |
-| すべてのプラグ | **Font size** (文字の大きさ), **Bold** (太字), **Alignment** (配置), **Text color** (文字の色), **Background color** (背景の色), **When the window grows** (ウィンドウが大きくなるとき), **Visible** (表示), **Enabled** (有効), **Tooltip** (ツールチップ), **Tab order** (タブの順番) |
+| デスクトップアプリの画面 | **Title** (タイトル), **Background color** (背景の色), **Color theme** (配色テーマ), **First screen** (最初の画面), **Sign-in required** (サインインが必要), **Role allowed** (許可する役割), **When it opens** (開くとき), **The user can resize it** (ユーザーが大きさを変更できる), **Place at the opening** (開くときの位置), **Maximized at the opening** (開くとき最大化), **Close button** (閉じるボタン), **Icon** (アイコン), **Background image** (背景画像), **Smallest width** (最小の幅), **Smallest height** (最小の高さ), **Scroll bars when needed** (必要なときのスクロールバー), **When it closes** (閉じるとき), **Ask before losing changes** (変更を失う前に確認), **Refresh every, in seconds** (更新の間隔（秒）), **Write in the log** (ログに書く), **Remarks for the developer** (開発者へのメモ) |
+| 画面間のリンク | **How it opens** (開き方), **Close the first screen** (最初の画面を閉じる), **The user can go back** (ユーザーが戻れる), **Transition** (切り替え効果), **Values to pass, one per line** (渡す値、1 行に 1 つ), **Only when** (次の場合のみ), **Question before the action** (操作の前の質問), **Keyboard shortcut** (ショートカットキー), **Role allowed** (許可する役割), **Duration of the transition in milliseconds** (切り替えの長さ（ミリ秒）), **Values to bring back, one per line** (持ち帰る値（1 行に 1 つ）), **Load the second screen in advance** (2 番目の画面を先に読み込む), **Message when it is refused** (拒否されたときのメッセージ), **Write in the log** (ログに書く), **Remarks for the developer** (開発者へのメモ) |
+| すべてのプラグ | **Font size** (文字の大きさ), **Bold** (太字), **Alignment** (配置), **Text color** (文字の色), **Background color** (背景の色), **When the window grows** (ウィンドウが大きくなるとき), **Visible** (表示), **Enabled** (有効), **Tooltip** (ツールチップ), **Tab order** (タブの順番), **Font** (フォント), **Italic** (斜体), **Border color** (枠線の色), **Border thickness** (枠線の太さ), **Rounded corners** (角の丸み), **Opacity in percent** (不透明度（パーセント）), **Inner margin** (内側の余白), **Pointer** (ポインター), **Visible only when** (次の場合のみ表示), **Enabled only when** (次の場合のみ有効), **Message when the value is refused** (値が拒否されたときのメッセージ), **Keep the value for the next start** (次回の起動まで値を保持), **Name for screen readers** (スクリーンリーダー用の名前), **Identifier for the tests** (テスト用の識別子), **Remarks for the developer** (開発者へのメモ) |
 | Label<br>ラベル | **Data shown** (表示するデータ), **On several lines** (複数行に表示) |
 | Button<br>ボタン | **Question before the action** (操作の前の質問), **Keyboard shortcut** (ショートカットキー), **Started by Enter** (Enter で実行), **Role allowed** (許可する役割) |
 | TextBox<br>テキスト入力 | **Data shown** (表示するデータ), **Hint in the empty field** (空欄のヒント), **Required** (必須), **Read only** (読み取り専用), **Maximum length** (最大の長さ), **Format to check** (確認する形式) |
@@ -1015,9 +1091,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Form<br>フォーム | **Table** (テーブル), **Question before the action** (操作の前の質問) |
 | FileUpload<br>ファイル送信 | **File extensions allowed** (許可するファイル拡張子), **Several files** (複数のファイル), **Maximum size in MB** (最大サイズ（MB）), **Required** (必須) |
 | Mobile<br>モバイル | **Message when the permission is asked** (許可を求めるときのメッセージ) |
-| Web API のリクエスト | **Sign-in required** (サインインが必要), **Role allowed** (許可する役割), **Request body** (リクエストの本文), **Response** (応答), **Success code** (成功コード), **Requests per minute** (1 分あたりのリクエスト数), **Keep the answer, in seconds** (応答を保持（秒）), **Time limit in seconds** (制限時間（秒）) |
-| 関数 | **When it runs** (実行のタイミング), **Repeat every, in seconds** (繰り返しの間隔（秒）), **In the background** (バックグラウンドで), **Parameters, one per line** (パラメーター、1 行に 1 つ), **Result** (結果), **Message when it fails** (失敗時のメッセージ), **Time limit in seconds** (制限時間（秒）), **Role allowed** (許可する役割) |
-| すべてのステップ | **Keep the result as** (結果の保存名), **If it fails** (失敗した場合), **Number of tries** (試行回数), **Active** (有効にする) |
+| Web API のリクエスト | **Sign-in required** (サインインが必要), **Role allowed** (許可する役割), **Request body** (リクエストの本文), **Response** (応答), **Success code** (成功コード), **Requests per minute** (1 分あたりのリクエスト数), **Keep the answer, in seconds** (応答を保持（秒）), **Time limit in seconds** (制限時間（秒）), **Format of the answer** (応答の形式), **Error answers** (エラー応答), **Query parameters, one per line** (クエリパラメーター（1 行に 1 つ）), **Maximum size in MB** (最大サイズ（MB）), **Write in the log** (ログに書く), **Remarks for the developer** (開発者へのメモ) |
+| 関数 | **When it runs** (実行のタイミング), **Repeat every, in seconds** (繰り返しの間隔（秒）), **In the background** (バックグラウンドで), **Parameters, one per line** (パラメーター、1 行に 1 つ), **Result** (結果), **Message when it fails** (失敗時のメッセージ), **Time limit in seconds** (制限時間（秒）), **Role allowed** (許可する役割), **Only one at a time** (一度に 1 つだけ), **The user can stop it** (ユーザーが停止できる), **Undo everything when it fails** (失敗したらすべて元に戻す), **Example of a call and its result** (呼び出しの例とその結果), **Write in the log** (ログに書く), **Remarks for the developer** (開発者へのメモ) |
+| すべてのステップ | **Keep the result as** (結果の保存名), **If it fails** (失敗した場合), **Number of tries** (試行回数), **Active** (有効にする), **Only when** (次の場合のみ), **Wait before, in milliseconds** (先に待つ時間（ミリ秒）), **Message when it fails** (失敗時のメッセージ), **Write in the log** (ログに書く), **Remarks for the developer** (開発者へのメモ) |
 | Read value<br>値を読む | **Required** (必須) |
 | Set value<br>値を設定 | **Value** (値) |
 | Open screen<br>画面を開く | **Values to pass, one per line** (渡す値、1 行に 1 つ) |
@@ -1035,6 +1111,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Schedule task<br>タスクを予約 | **Repeat every, in seconds** (繰り返しの間隔（秒）) |
 | Compose email | **To** (宛先), **Subject** (件名) |
 | Show message<br>メッセージを表示 | **Message** (メッセージ), **Kind of message** (メッセージの種類) |
-| ステップ間のリンク | **Followed when** (進む条件), **Condition** (条件), **Priority** (優先度), **Wait in milliseconds** (待ち時間（ミリ秒）), **Values to pass, one per line** (渡す値、1 行に 1 つ), **Active** (有効にする) |
-| ファイル | **Back up** (バックアップ), **Copies to keep** (残すコピーの数), **Separator** (区切り文字), **Read only** (読み取り専用), **Create the tables** (テーブルの作成), **First rows to add** (最初に追加する行) |
-| データベースサーバー | **Port** (ポート), **Schema** (スキーマ), **User name** (ユーザー名), **Environment variable of the password** (パスワードの環境変数), **Encrypted connection** (暗号化接続), **Maximum number of connections** (最大接続数), **Time limit in seconds** (制限時間（秒）), **Read only** (読み取り専用), **Create the tables** (テーブルの作成), **First rows to add** (最初に追加する行) |
+| ステップ間のリンク | **Followed when** (進む条件), **Condition** (条件), **Priority** (優先度), **Wait in milliseconds** (待ち時間（ミリ秒）), **Values to pass, one per line** (渡す値、1 行に 1 つ), **Active** (有効にする), **Remarks for the developer** (開発者へのメモ) |
+| ファイル | **Back up** (バックアップ), **Copies to keep** (残すコピーの数), **Separator** (区切り文字), **Read only** (読み取り専用), **Create the tables** (テーブルの作成), **First rows to add** (最初に追加する行), **Text encoding** (テキストの文字コード), **Encrypted file** (暗号化されたファイル), **Write in the log** (ログに書く), **Remarks for the developer** (開発者へのメモ) |
+| データベースサーバー | **Port** (ポート), **Schema** (スキーマ), **User name** (ユーザー名), **Environment variable of the password** (パスワードの環境変数), **Encrypted connection** (暗号化接続), **Maximum number of connections** (最大接続数), **Time limit in seconds** (制限時間（秒）), **Read only** (読み取り専用), **Create the tables** (テーブルの作成), **First rows to add** (最初に追加する行), **Text encoding** (テキストの文字コード), **Encrypted file** (暗号化されたファイル), **Write in the log** (ログに書く), **Remarks for the developer** (開発者へのメモ) |
