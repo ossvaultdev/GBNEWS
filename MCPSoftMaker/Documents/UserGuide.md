@@ -122,10 +122,12 @@ Your projects are kept. The database of an earlier version is updated by itself 
 5. The first build takes a little longer. When the server is ready, **OPEN IN BROWSER** appears: click it.
 6. Click **STOP** when you have finished.
 
-There are 65 examples:
+There are 75 examples:
 
-- **WORKING PROGRAM** (18): the code and its tests are included. They need no Claude account.
+- **WORKING PROGRAM** (28): the code and its tests are included. They need no Claude account.
 - **DESIGN** (47): the screens, links, functions and data are drawn, and the project starts with an empty first screen. Change the design as you like, then let Claude Code write the program (chapter 6).
+
+A **DESIGN** example is a structure, not a finished program. After the import, open **CODE AGENT**, click **WHOLE DESIGN**, then **GENERATE**, to get the finished program. MCPSoftMaker reminds you of it.
 
 ![Two examples in the browser](images/example-sites.png)
 
@@ -221,7 +223,7 @@ Everything is saved while you work: there is no save button.
 2. Drag a plug, such as a button or a table, from the **PALETTE** onto the screen. A double-click adds it too. The list above the palette chooses a field.
 3. Move it with the mouse or the arrow keys. Pull the square at its bottom right corner to change its size. **Delete** removes it.
 4. On the right, give it a clear **name** (`SaveButton`, not `Button7`) and write **what it does** in one sentence. This sentence is what Claude Code follows.
-5. **ADD READY-MADE SCREENS** draws the screens of a whole field, which you then change.
+5. **ADD READY-MADE SCREENS** draws the screens of a whole field, which you then change. Each of the twelve fields has at least ten sets.
 
 ### 5.2 From one screen to another: LINKS
 
@@ -298,8 +300,17 @@ The database itself guarantees a link inside one file. For a link between two da
 
 ### 5.5 A model or an agent
 
-- **MODELS** guides you in five steps: train a small model on your own texts, or use an Ollama model.
+- **MODELS**: a wizard (Scenario, Data, Train, Evaluate, Use) that trains a small model on your computer: text generation, text classification, questions and answers, number prediction or groups of texts. It also uses the models of Ollama and 24 micro models of Microsoft and other companies, trains a model again, and combines several models into one.
+- **Micro models**: a list gives 24 small models of Microsoft, Google, Meta, IBM and others, which an ordinary computer runs with Ollama. **OPEN ITS PAGE** and **OPEN IT IN OLLAMA** open their links. A role and a few examples make a specialist of it.
+- **TRAIN AGAIN OR CHANGE**: a model learns new data and keeps what it knows. The result compares the two versions on the same data.
+- **CARD**: each model has its labels, its versions, its measured quality and how to use it.
+- **PLUG IT IN A SCREEN** and **TOOL OF THE AGENTS**: the model becomes a plug with its own screen, or a tool that the agents of the program call.
+- **Combined model**: put the models in a drawing area and link their boxes. The answer of one goes to the next, a word on a link chooses the way, and **VOTE** keeps the most frequent answer. The result is one model.
 - **AGENTS** adds an AI agent. Choose **Assistant** or **Researcher** in **Start from**, change its instructions and its limits, then add it.
+
+![MODELS](images/combine.png)
+
+*MODELS: several models combined into one.*
 
 A Claude agent is billed for each use, with a key in the variable `ANTHROPIC_API_KEY`. An Ollama agent runs on your computer without any cost.
 
@@ -392,6 +403,8 @@ The list under the buttons says what is left to complete, with the file. A condi
 
 **Python too.** The same works with Tkinter, Flask, Bottle and FastAPI (pages or routes), with the Python of the computer (3.10 or later). The folders are then `app/designed` and `app/custom`, and the tests are in `tests/test_designed.py`.
 
+The program follows these properties too: **First rows to add**, **Value at the start**, **Started by Enter** and **Keyboard shortcut**.
+
 ## 7. Run, test and finalize
 
 ![The RUN page](images/run.png)
@@ -445,7 +458,7 @@ MCPSoftMaker writes the whole program in C# and in Python, with the frameworks l
 
 1. Choose **WINDOWS**, **LINUX**, **MACOS** or all of them.
 2. Check the name, the version, the publisher, the notice to accept and the icon.
-3. Choose a signature if you have a certificate, then click **CREATE**. The tests run first.
+3. Choose a signature if you have a certificate, then click **CREATE**. The tests do not run, unless you tick **Run the tests of the program first**. No console window appears during the installation, nor when the program starts.
 
 | Program | Systems | What its user needs |
 | --- | --- | --- |
@@ -474,7 +487,7 @@ Click **PROJECTS**, then choose a project. The search box finds a name, a group,
 | EXPORT | Writes one `.softmaker` file with the design and the source code | Secrets and files that Git ignores are left out |
 | EXPORT DESIGN ONLY | Writes a small file without the source code | |
 | REMOVE | Deletes the project from the database, with its finalized program | The files of the project and GitHub are not touched |
-| DELETE | Deletes for good the design, the folder of the project and its repository on GitHub, after you have written the name of the project | Nothing can bring them back. To delete the repository, your sign-in to GitHub needs the right `delete_repo`; without it, the page of the repository opens |
+| DELETE | Deletes for good the design, the folder of the project and its repository on GitHub, after a confirmation | Nothing can bring them back. To delete the repository, your sign-in to GitHub needs the right `delete_repo`; without it, the page of the repository opens |
 
 | State | Meaning |
 | --- | --- |
@@ -490,6 +503,15 @@ Click **PROJECTS**, then choose a project. The search box finds a name, a group,
 3. The other person clicks **PROJECTS**, **IMPORT A PROJECT**, chooses the file, then a name.
 
 A project holds code that runs on your computer. Import and run only the projects of people you trust, and read **CLAUDE TOOLS** when the bottom bar tells you that the project holds hooks or MCP servers.
+
+### Import a program made outside MCPSoftMaker
+
+1. In **PROJECTS**, click **IMPORT A PROGRAM** and choose its folder.
+2. MCPSoftMaker recognizes the language and the framework, and says whether the program is compatible. Check the framework, then confirm.
+3. The program is copied into a new project. Its code is read, never run, and the design is filled in: the screens in **DESIGN**, the links in **LINKS**, the functions in **FUNCTIONS**, the tables in **DATA** and the models in **MODELS**.
+4. Check the design and change it. **WHOLE DESIGN**, in **CODE AGENT**, then sends it to the agent.
+
+A part that is not recognized stays in the code: draw it in **DESIGN**, or ask the agent.
 
 ### Make a backup
 

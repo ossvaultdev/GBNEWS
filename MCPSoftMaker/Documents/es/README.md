@@ -13,7 +13,7 @@ MCPSoftMaker es un programa gráfico y un servidor MCP para Claude Code. Usted d
 | [Guía de instalación](Installation.md) ([PDF](Installation.pdf)) | Cómo descargar e instalar el programa, y conectarlo a Claude |
 | [Guía de usuario](UserGuide.md) ([PDF](UserGuide.pdf)) | Cómo instalar y usar el programa, paso a paso |
 | [Guía de referencia](Guide.md) ([PDF](Guide.pdf)) | Cada página, opción, formato y límite |
-| [Ejemplos](../../Examples/README.md) | 65 proyectos para importar (en inglés) |
+| [Ejemplos](../../Examples/README.md) | 75 proyectos para importar (en inglés) |
 | [Todos los idiomas](../README.md) | Los documentos en once idiomas |
 
 **Versión de demostración.** Estos instaladores contienen la versión de demostración de MCPSoftMaker: todas las funciones, durante 10 minutos. Después hay que esperar 10 minutos para volver a iniciarla. Los 10 minutos siguen contando con la ventana cerrada, y el servidor MCP los comparte. Sus proyectos quedan guardados, y los programas que usted crea no tienen límite de tiempo.
@@ -30,16 +30,16 @@ Escriba lo que gestiona el programa, vea sus pantallas mientras escribe, pruébe
 - **Primera pantalla**: elija la pantalla que se abre primero, también con RUN. VIEW redibuja el árbol del proyecto a partir de ella.
 - **DEFINITION**: un doble clic o un clic derecho sobre un objeto muestra qué es, sus enlaces, todas sus propiedades y sus acciones.
 - **Varias bases de datos**: enlaces entre sus tablas, índices para una lectura más rápida, y un visor, VIEWER, que las dibuja todas.
-- **Pantallas listas**: 34 conjuntos en doce campos, entre ellos finanzas, sistema, red, OS y comunicación. El puntero muestra una imagen de cada uno.
+- **Pantallas listas**: 122 conjuntos en doce campos, entre ellos finanzas, sistema, red, OS y comunicación. El puntero muestra una imagen de cada uno. Cada uno de los doce campos tiene al menos diez conjuntos.
 - **Ciencias y mensajes**: plugs, pasos y pantallas listas para matemáticas, física, biología y comunicación, con fórmulas que calculan de verdad.
 - **Claro u oscuro**: el botón con la luna o el sol, arriba a la derecha.
-- **DELETE**: elimina un proyecto, su carpeta y su repositorio de GitHub, después de que usted haya escrito su nombre.
+- **DELETE**: elimina un proyecto, su carpeta y su repositorio de GitHub, después de una confirmación.
 
 ![VIEW SCREEN](../images/preview.png)
 
 ## Un recorrido en imágenes
 
-**1. Empieza con un ejemplo o con un proyecto nuevo.** 18 ejemplos son programas completos con sus pruebas y 47 son diseños para modificar y mandar a escribir.
+**1. Empieza con un ejemplo o con un proyecto nuevo.** 28 ejemplos son programas completos con sus pruebas y 47 son diseños para modificar y mandar a escribir.
 
 ![La página EXAMPLES](../images/examples.png)
 
@@ -70,7 +70,7 @@ Escriba lo que gestiona el programa, vea sus pantallas mientras escribe, pruébe
 ## Funcionalidades
 
 - **Nuevo proyecto**: aplicación de escritorio, servidor web, API web o aplicación móvil en C#, Python, TypeScript, JavaScript, Java, Rust o C++. Cada framework muestra su licencia y los componentes de pago están marcados. Las pruebas, GitHub Actions, Dockerfile, la licencia y el README son opcionales o están incluidos.
-- **Importar un programa**: incorpora un programa escrito fuera de MCPSoftMaker. Reconoce el lenguaje y el framework, comprueba que MCPSoftMaker puede compilarlo, muestra una ventana de validación y, tras tu confirmación, lo copia en un proyecto nuevo, inicia un repositorio Git y puede enviarlo a GitHub. Las salidas de compilación, las cachés y los archivos que pueden contener secretos quedan excluidos.
+- **Importar un programa**: incorpora un programa escrito fuera de MCPSoftMaker. Reconoce el lenguaje y el framework, comprueba que MCPSoftMaker puede compilarlo, muestra una ventana de validación y, tras tu confirmación, lo copia en un proyecto nuevo, inicia un repositorio Git y puede enviarlo a GitHub. Las salidas de compilación, las cachés y los archivos que pueden contener secretos quedan excluidos. Sus pantallas, enlaces, funciones, datos y modelos se leen de su código y se dibujan en MCPSoftMaker.
 - **Con o sin Claude Code**: el diseño, la generación del andamiaje, la edición en tu propio editor, la ejecución, la exportación y la importación funcionan todas sin Claude Code. Solo es necesario para que MCPSoftMaker te escriba un programa desde la página CODE AGENT.
 - **Primero en local**: el proyecto está en una carpeta local con un repositorio Git. Se puede conectar y sincronizar un repositorio de GitHub existente.
 - **Editor**: encuentra Visual Studio Code, Cursor, Visual Studio y Rider, e instala las extensiones del lenguaje en Visual Studio Code y Cursor.
@@ -81,7 +81,7 @@ Escriba lo que gestiona el programa, vea sus pantallas mientras escribe, pruébe
 - **FUNCTIONS**: pasos enlazados entre sí y con los objetos del proyecto.
 - **Propiedades y acciones**: pantallas, plugs, enlaces, funciones, pasos y datos tienen sus propias propiedades, que se ajustan antes de que Claude Code escriba el código. El menú ACTIONS hace enseguida los trabajos habituales: duplicar, alinear, invertir un enlace, insertar un paso, ordenar.
 - **DATA**: SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV o XML, con tablas. SQLite y el almacenamiento en archivos se pueden crear en la carpeta del proyecto. Un editor construye las tablas, muestra y cambia las filas del archivo, y ejecuta comandos SQL.
-- **MODELS**: un asistente (Scenario, Data, Train, Evaluate, Use) que entrena un pequeño generador o clasificador de texto en su ordenador, o añade un modelo Ollama existente (LLM o multimodal).
+- **MODELS**: un asistente (Scenario, Data, Train, Evaluate, Use) que entrena un modelo pequeño en su ordenador: generación de texto, clasificación de textos, preguntas y respuestas, predicción de un número o grupos de textos. También usa los modelos de Ollama y 24 micromodelos de Microsoft y otras empresas, vuelve a entrenar un modelo y combina varios modelos en uno solo.
 - **AGENTS**: agentes de IA simples o recursivos para su programa, con Claude u Ollama.
 - **CLAUDE TOOLS**: skills, subagentes, hooks y servidores MCP para Claude Code.
 - **CODE AGENT**: una petición que envía el diseño y su texto a Claude Code.
@@ -91,7 +91,7 @@ Escriba lo que gestiona el programa, vea sus pantallas mientras escribe, pruébe
 - **APPLICATIONS**: los programas finalizados, con su versión y sus notas, para iniciar, detener, actualizar o quitar.
 - **PROJECTS**: duplique, cambie el nombre, exporte, importe o quite los proyectos de la base de datos. Un proyecto exportado es un solo archivo `.softmaker`, con o sin su código fuente. Los secretos y los archivos ignorados por Git quedan fuera.
 - **Once idiomas**: la interfaz empieza en inglés. La lista de arriba a la derecha la cambia a francés, alemán, italiano, español, portugués, chino, japonés, árabe, ruso o hindi, y cada página conserva la misma disposición.
-- **EXAMPLES**: 65 proyectos para todos los frameworks, en la carpeta [Examples](../../Examples/README.md).
+- **EXAMPLES**: 75 proyectos para todos los frameworks, en la carpeta [Examples](../../Examples/README.md).
 
 ### Aplicaciones de escritorio
 
@@ -206,7 +206,7 @@ Claude puede abrir la interfaz, importar un ejemplo, crear, duplicar y exportar 
 - Un proyecto importado contiene código que puede haber escrito otra persona: ejecútelo solo si confía en su autor.
 - El repositorio de GitHub debe existir ya: MCPSoftMaker no lo crea.
 - Un conflicto de sincronización nunca se fuerza: el intercambio se cancela y el conflicto debe resolverse en un editor.
-- El diseño no se vuelve a leer desde el código fuente. Los cambios hechos en el código no aparecen en la interfaz.
+- El diseño se lee del código cuando se importa un programa. Los cambios hechos después en el código no aparecen en la interfaz.
 - Los proyectos C#, Django, Flask, FastAPI, React, Express, Swing y Spring Boot, Tkinter, PySide6, Electron, la versión de escritorio de Avalonia móvil, la PWA, Expo y los proyectos Rust se han compilado o probado. La ventana de Kivy y el proyecto Android Java todavía no se han ejecutado.
 - Los Dockerfiles y los flujos de GitHub Actions todavía no se han ejecutado.
 - Todavía no se ha instalado ninguna aplicación en un teléfono. El código para Android, iPhone y MAUI móvil compila, pero no se han creado los paquetes para instalar.

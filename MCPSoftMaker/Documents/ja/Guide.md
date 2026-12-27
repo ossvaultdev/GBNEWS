@@ -152,7 +152,7 @@ C# プログラムはそれらを直接使います。Python、TypeScript、Java
 | サイズの変更 | 右下の四角をドラッグします |
 | 削除 | Delete キー、または DELETE |
 | 2 つのプラグのリンク | 最初のプラグのオレンジ色の点を 2 つ目までドラッグします。両方を含む関数が作成されます |
-| 分野全体の追加 | ADD READY-MADE SCREENS：画面とそのリンク、関数 |
+| 分野全体の追加 | ADD READY-MADE SCREENS：画面とそのリンク、関数。12 の分野それぞれに、少なくとも 10 組あります。 |
 
 | プロジェクトの種類 | 画面の種類 |
 | --- | --- |
@@ -278,6 +278,10 @@ index OrdersByState on Orders: State
 | Text generation<br>テキスト生成 | 自分の文章の文体で書く小さなモデル | テキストファイル |
 | Text classification<br>テキスト分類 | テキストをカテゴリーに分けるモデル | テキストとラベルを含む CSV ファイル |
 | Ollama model<br>Ollama モデル | 画像も読み取れる大きなモデルのクライアント | プログラムが動作する場所にある Ollama |
+| Questions and answers（質問と回答） | ファイルの中から最も近い回答を見つけるモデル | 質問と回答のある CSV ファイル |
+| Number prediction（数値の予測） | 価格などの数値を見積もるモデル | 値の列がある CSV ファイル |
+| Text groups（テキストのグループ） | 似たテキストをまとめるモデル | テキスト。ラベルは不要 |
+| Combined model（結合モデル） | 複数のモデルから作る 1 つのモデル | プロジェクトのモデルが 1 つ以上 |
 
 | 生成モデルのサイズ | 値の数 | 時間 |
 | --- | --- | --- |
@@ -287,7 +291,17 @@ index OrdersByState on Orders: State
 
 訓練はお使いのコンピューターで行われます。取り分けたテキストに対する誤差が表示され、STOP を押すと最良の結果が残ります。モデルは、パッケージ不要の C# クラスになります。
 
-小さなモデルはまねるだけで、事実を知らず、質問にも答えません。MCPSoftMaker はマルチモーダルモデルを作成せず、Ollama のものを使います。
+テキスト生成モデルはまねるだけで、事実を知らず、質問にも答えません。質問には **Questions and answers**、マイクロモデル、または大きなモデルを選びます。MCPSoftMaker はマルチモーダルモデルを作成せず、Ollama のものを使います。
+
+- **Micro models**：Microsoft、Google、Meta、IBM などの小さなモデル 24 個の一覧です。普通のコンピューターで Ollama を使って動きます。**OPEN ITS PAGE** と **OPEN IT IN OLLAMA** でリンクが開きます。役割といくつかの例を与えると専門家になります。
+- **TRAIN AGAIN OR CHANGE**：モデルは覚えたことを保ったまま新しいデータを学びます。結果では、同じデータで 2 つの版を比べます。
+- **CARD**：各モデルには、ラベル、版、測定した品質、使い方があります。
+- **PLUG IT IN A SCREEN** と **TOOL OF THE AGENTS**：モデルは、専用の画面を持つプラグ、またはプログラムのエージェントが呼び出すツールになります。
+- **Combined model**：モデルを描画領域に置き、箱をつなぎます。回答は次のモデルに渡り、リンクの言葉が道を選び、**VOTE** は最も多い回答を残します。結果は 1 つのモデルです。
+
+![MODELS](../images/combine.png)
+
+*MODELS：複数のモデルを 1 つにまとめる。*
 
 ## 9. AGENTS
 
@@ -413,6 +427,8 @@ C# のプロジェクトでは、**RUN** が起動前に設計からプログラ
 
 **Python でも。** Tkinter、Flask、Bottle、FastAPI（ページまたはルート）でも同じことができます。コンピューターの Python（3.10 以降）を使います。フォルダーは `app/designed` と `app/custom`、テストは `tests/test_designed.py` です。
 
+プログラムは次のプロパティにも従います：**First rows to add**、**Value at the start**、**Started by Enter**、**Keyboard shortcut**。
+
 ## 12. RUN
 
 ![RUN](../images/run.png)
@@ -458,7 +474,7 @@ MCPSoftMaker は、第 11 章のフレームワークを使い、C# と Python �
 
 1. **WINDOWS**、**LINUX**、**MACOS**、またはすべてを選びます。
 2. 名前、バージョン、発行者、同意が必要な告知、アイコンを確認します。
-3. 証明書があれば署名を選び、**CREATE** をクリックします。先にテストが実行されます。
+3. 証明書があれば署名を選び、**CREATE** をクリックします。**Run the tests of the program first** にチェックを入れない限り、テストは実行されません。インストール中もプログラムの起動時も、コンソールウィンドウは表示されません。
 
 | プログラム | システム | 利用者に必要なもの |
 | --- | --- | --- |
@@ -511,13 +527,22 @@ MCPSoftMaker は、第 11 章のフレームワークを使い、C# と Python �
 
 MCPSoftMaker は、インポートしたプログラムを自動的に実行しません。Claude Code が起動する可能性のあるフックや MCP サーバーがプロジェクトに含まれている場合は警告します。
 
+### MCPSoftMaker の外で作ったプログラムを取り込む
+
+1. **PROJECTS** で **IMPORT A PROGRAM** をクリックし、そのフォルダーを選びます。
+2. MCPSoftMaker が言語とフレームワークを認識し、互換性があるかどうかを示します。フレームワークを確かめて確定します。
+3. プログラムは新しいプロジェクトにコピーされます。コードは読み取られるだけで、実行されません。設計が埋まります。画面は **DESIGN**、リンクは **LINKS**、関数は **FUNCTIONS**、テーブルは **DATA**、モデルは **MODELS** に入ります。
+4. 設計を確かめて変更します。その後、**CODE AGENT** の **WHOLE DESIGN** でエージェントに送ります。
+
+認識されなかった部分はコードに残ります。**DESIGN** で描くか、エージェントに頼んでください。
+
 ### 削除
 
 REMOVE は、依頼とファイナライズしたプログラムとともに、プロジェクトをデータベースから削除します。プロジェクトのフォルダーと GitHub には影響しません。
 
 ### DELETE
 
-プロジェクトの名前を書いて確認すると、設計、プロジェクトのフォルダー、GitHub のリポジトリを完全に削除します。元には戻せません。リポジトリの削除には、GitHub のサインインに `delete_repo` の権限が必要です。ない場合はリポジトリのページが開きます。
+確認のあと、設計、プロジェクトのフォルダー、GitHub のリポジトリを完全に削除します。元には戻せません。リポジトリの削除には、GitHub のサインインに `delete_repo` の権限が必要です。ない場合はリポジトリのページが開きます。
 
 ## 14. EXAMPLES
 
@@ -525,7 +550,7 @@ REMOVE は、依頼とファイナライズしたプログラムとともに、�
 
 *EXAMPLES.*
 
-65 個のサンプルは、すべてのフレームワークと次の分野をカバーします：入門、人工知能、ビジネス、金融、ゲーム、メディア、モバイルアプリ、科学と教育、セキュリティ、Web API、Web サイト。18 個はテスト付きの完成したプログラムで、47 個はデザインです。完全な一覧は `MCPSoftMaker/Examples/README.md` にあります。
+75 個のサンプルは、すべてのフレームワークと次の分野をカバーします：入門、人工知能、ビジネス、金融、ゲーム、メディア、モバイルアプリ、科学と教育、セキュリティ、Web API、Web サイト。28 個はテスト付きの完成したプログラムで、47 個はデザインです。完全な一覧は `MCPSoftMaker/Examples/README.md` にあります。
 
 サンプルは、エクスポートしたプロジェクトと同じ内容のフォルダーです。自分のサンプルを追加するには：
 
@@ -575,6 +600,8 @@ C# Web プログラムは、通常のポートが使用中の場合、空いて�
 | `list_applications` | ユーザーが APPLICATIONS ページから起動する、ファイナライズ済みのプログラムを一覧表示します。 |
 | `list_examples` | import_project で取り込めるサンプルを、フレームワークと内容とともに一覧表示します。 |
 | `import_project` | list_examples のサンプル、または MCPSoftMaker がエクスポートした .softmaker ファイルからプロジェクトを作成します。既存のフォルダーを上書きすることはありません。ファイルのコードは誰が書いたかわからないため、実行する前に読んでください。 |
+| `inspect_external_project` | MCPSoftMaker の外で書かれたコードのフォルダーを調べ、取り込めるかどうかを示します。そのコードは実行しません。 |
+| `import_external_project` | そのプログラムを新しいプロジェクトに取り込み、コードから設計を埋めます。 |
 | `export_project` | 保存したり他の人に渡したりするために、プロジェクトを 1 つの .softmaker ファイルに書き出します。Git が無視するファイルと、機密情報を含むファイルは除外されます。 |
 | `duplicate_project` | デザインとソースコードを含めて、プロジェクトを元のプロジェクトの隣の新しいフォルダーにコピーします。 |
 | `list_options` | 言語、フレームワークとそのライセンス、保存先の種類、コントロール、関数のステップを一覧表示します。 |
@@ -590,6 +617,13 @@ C# Web プログラムは、通常のポートが使用中の場合、空いて�
 | `create_text_generator` | このコンピューターでユーザー自身の文章を使って小さな言語モデルを訓練し、移植可能な C# コードとしてプロジェクトに追加します。指定した分数がかかります。文体をまねるもので、事実を知らず、質問にも答えません。 |
 | `create_text_classifier` | CSV ファイルからテキストをカテゴリーに分けるモデルを訓練し、移植可能な C# コードとしてプロジェクトに追加します。 |
 | `add_ollama_model` | Ollama で動作する既存の大きなモデル（LLM またはマルチモーダル）の C# クライアントを追加します。モデルはダウンロードしません。 |
+| `train_model` | CSV ファイルから、質問と回答、数値の予測、テキストのグループのモデルを訓練します。 |
+| `retrain_model` | プロジェクトのモデルを新しいデータで再訓練し、2 つの版を比べます。 |
+| `list_micro_models` | Microsoft、Google、Meta、IBM などのマイクロモデルを、大きさ、ライセンス、リンクとともに一覧にします。 |
+| `combine_models` | プロジェクトの複数のモデルから 1 つのモデルを作ります。 |
+| `use_model` | モデルを既製の画面、またはエージェントのツールに入れます。 |
+| `ask_model` | プロジェクトのモデルに質問して試します。 |
+| `describe_model` | モデルのカード（ラベル、版、品質、使い方）を読むか変更します。 |
 | `create_api_server` | AI モデルごとに 1 つのルートを持つ C# の REST API サーバーをプロジェクトに追加するか、これらのルートを更新します。 |
 | `quick_create` | プログラムが管理するものから、テーブル、画面またはルート、リンク、機能を一度に作成します。 |
 | `write_program` | モデルを使わずに設計から C# または Python のプログラムのソースコードを書き、仕上げる残りを返します。 |
@@ -675,12 +709,12 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 ## 21. 制限
 
-- デザインがコードから読み戻されることはありません。コードに手作業で加えた変更はインターフェースに表示されません。
+- 設計は、プログラムの取り込み時にコードから読み取られます。その後のコードの変更は画面に表示されません。
 - GitHub リポジトリは、先に GitHub で作成する必要があります。
 - MCPSoftMaker が自分で書くプログラムは、第 11 章に挙げた C# のフレームワークでビルドして試しました。モバイル版はコンピューターでのみ試しました。
 - MCPSoftMaker は GitHub Actions により Windows、Linux（Ubuntu）、macOS でビルド、インストール、テストされています。macOS では、各言語でレイアウトが同じかを確認するテスト（システムの文字計測に依存します）以外は、すべてのテストが実行されます。Linux と macOS では、ウィンドウを実際に手で操作した人はまだいません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
 - Linux と macOS では、**STOP** はウィンドウを持つファイナライズ済みプログラムを、保存の確認なしにすぐ終了します。
-- 完成済みの 18 個のサンプルはビルドし、テストに合格しています。47 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
+- 完成済みの 28 個のサンプルはビルドし、テストに合格しています。47 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
 - RUN と FINALIZE は C#、Python、Rust のプロジェクトでテスト済みです。Node.js と Java のコマンドは各 README のものと同じですが、RUN からは試していません。
 - Kivy のウィンドウと Android Java プロジェクトは実行していません。スマートフォンにインストールしたアプリはありません。コンピューター用の .NET MAUI は Windows で起動しましたが、Mac では試していません。
 - Dockerfile と GitHub Actions のワークフローは実行していません。
@@ -998,6 +1032,15 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | GraphCanvas | グラフ図 |
 | I ACCEPT | 同意する |
 | IMPORT A PROGRAM | プログラムを取り込む |
+| NEW MODEL | 新しいモデル |
+| CARD | カード |
+| TRAIN AGAIN OR CHANGE | 再学習または変更 |
+| PLUG IT IN A SCREEN | 画面に入れる |
+| TOOL OF THE AGENTS | エージェントのツール |
+| OPEN ITS PAGE | ページを開く |
+| OPEN IT IN OLLAMA | OLLAMA で開く |
+| VOTE | 投票 |
+| Run the tests of the program first | 先にプログラムのテストを実行する |
 | IMPORT A PROJECT | プロジェクトを取り込む |
 | IMPORT THIS EXAMPLE | この例を取り込む |
 | IMPORT | 取り込む |
@@ -1204,12 +1247,12 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | すべてのプラグ | **Font size** (文字の大きさ), **Bold** (太字), **Alignment** (配置), **Text color** (文字の色), **Background color** (背景の色), **When the window grows** (ウィンドウが大きくなるとき), **Visible** (表示), **Enabled** (有効), **Tooltip** (ツールチップ), **Tab order** (タブの順番), **Font** (フォント), **Italic** (斜体), **Border color** (枠線の色), **Border thickness** (枠線の太さ), **Rounded corners** (角の丸み), **Opacity in percent** (不透明度（パーセント）), **Inner margin** (内側の余白), **Pointer** (ポインター), **Visible only when** (次の場合のみ表示), **Enabled only when** (次の場合のみ有効), **Message when the value is refused** (値が拒否されたときのメッセージ), **Keep the value for the next start** (次回の起動まで値を保持), **Name for screen readers** (スクリーンリーダー用の名前), **Identifier for the tests** (テスト用の識別子), **Remarks for the developer** (開発者へのメモ) |
 | Label<br>ラベル | **Data shown** (表示するデータ), **On several lines** (複数行に表示) |
 | Button<br>ボタン | **Question before the action** (操作の前の質問), **Keyboard shortcut** (ショートカットキー), **Started by Enter** (Enter で実行), **Role allowed** (許可する役割) |
-| TextBox<br>テキスト入力 | **Data shown** (表示するデータ), **Hint in the empty field** (空欄のヒント), **Required** (必須), **Read only** (読み取り専用), **Maximum length** (最大の長さ), **Format to check** (確認する形式) |
+| TextBox<br>テキスト入力 | **Data shown** (表示するデータ), **Value at the start** (最初の値), **Hint in the empty field** (空欄のヒント), **Required** (必須), **Read only** (読み取り専用), **Maximum length** (最大の長さ), **Format to check** (確認する形式) |
 | PasswordBox<br>パスワード入力 | **Hint in the empty field** (空欄のヒント), **Required** (必須), **Minimum length** (最小の長さ) |
-| TextArea<br>複数行テキスト | **Data shown** (表示するデータ), **Hint in the empty field** (空欄のヒント), **Required** (必須), **Read only** (読み取り専用), **Maximum length** (最大の長さ) |
+| TextArea<br>複数行テキスト | **Data shown** (表示するデータ), **Value at the start** (最初の値), **Hint in the empty field** (空欄のヒント), **Required** (必須), **Read only** (読み取り専用), **Maximum length** (最大の長さ) |
 | CheckBox<br>チェックボックス | **Data shown** (表示するデータ), **Checked at the start** (最初から選択) |
 | RadioButton<br>ラジオボタン | **Data shown** (表示するデータ), **Checked at the start** (最初から選択), **Group** (グループ) |
-| ComboBox<br>ドロップダウン | **Data shown** (表示するデータ), **Table** (テーブル), **Items, one per line** (項目、1 行に 1 つ), **Required** (必須), **Other values allowed** (他の値も可能) |
+| ComboBox<br>ドロップダウン | **Data shown** (表示するデータ), **Table** (テーブル), **Items, one per line** (項目、1 行に 1 つ), **Value at the start** (最初の値), **Required** (必須), **Other values allowed** (他の値も可能) |
 | ListBox<br>リスト | **Table** (テーブル), **Items, one per line** (項目、1 行に 1 つ), **Several choices** (複数選択) |
 | DataGrid<br>表 | **Table** (テーブル), **Columns, one per line** (列、1 行に 1 つ), **Sort by column** (列で並べ替え), **Filter** (フィルター), **Read only** (読み取り専用), **Several choices** (複数選択), **Rows per page** (1 ページの行数) |
 | TreeView<br>ツリー | **Table** (テーブル), **Items, one per line** (項目、1 行に 1 つ), **Several choices** (複数選択) |

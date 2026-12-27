@@ -124,10 +124,12 @@ claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/
 5. 第一次构建时间稍长。服务器就绪后会出现 **OPEN IN BROWSER**：单击它。
 6. 完成后单击 **STOP**。
 
-共有 65 个示例：
+共有 75 个示例：
 
-- **WORKING PROGRAM**（18 个）：包含代码及其测试。不需要 Claude 账户。
+- **WORKING PROGRAM**（28 个）：包含代码及其测试。不需要 Claude 账户。
 - **DESIGN**（47 个）：屏幕、链接、函数和数据都已绘制，项目从一个空白的首屏开始。按您的意愿修改设计，然后让 Claude Code 编写程序（第 6 章）。
+
+**DESIGN** 示例是一个结构，而不是完成的程序。导入后，打开 **CODE AGENT**，单击 **WHOLE DESIGN**，再单击 **GENERATE**，即可得到完成的程序。MCPSoftMaker 会提醒您。
 
 ![浏览器中的两个示例](../images/example-sites.png)
 
@@ -223,7 +225,7 @@ MCPSoftMaker 根据名称推断类型和链接：*Date* 是日期，*Orders* 中
 2. 把插件（例如按钮或表格）从 **PALETTE** 拖到屏幕上。双击也可以添加。工具板上方的列表用于选择领域。
 3. 用鼠标或方向键移动它。拖动右下角的方块可调整大小。**Delete** 可将其移除。
 4. 在右侧给它一个清楚的名称（**name**）（用 `SaveButton`，不要用 `Button7`），并用一句话写出它的作用（**what it does**）。Claude Code 会按照这句话来编写。
-5. **ADD READY-MADE SCREENS** 会绘制整个领域的屏幕，之后您可以修改。
+5. **ADD READY-MADE SCREENS** 会绘制整个领域的屏幕，之后您可以修改。十二个领域中，每个领域至少有十套。
 
 ### 5.2 从一个屏幕到另一个屏幕：LINKS
 
@@ -300,8 +302,17 @@ index OrdersByState on Orders: State
 
 ### 5.5 模型或代理
 
-- **MODELS** 分五步引导您：用自己的文本训练小模型，或使用 Ollama 模型。
+- **MODELS**：一个向导（Scenario、Data、Train、Evaluate、Use），在您的电脑上训练小模型：文本生成、文本分类、问答、数字预测或文本分组。它还可以使用 Ollama 的模型以及微软和其他公司的 24 个微型模型，重新训练模型，并把多个模型合并为一个。
+- **Micro models**：列表提供微软、谷歌、Meta、IBM 等公司的 24 个小模型，普通电脑即可用 Ollama 运行。**OPEN ITS PAGE** 和 **OPEN IT IN OLLAMA** 会打开它们的链接。给它一个角色和几个示例，它就成为专家。
+- **TRAIN AGAIN OR CHANGE**：模型学习新数据，并保留已经学会的内容。结果会用相同的数据比较两个版本。
+- **CARD**：每个模型都有标签、版本、测得的质量和使用说明。
+- **PLUG IT IN A SCREEN** 和 **TOOL OF THE AGENTS**：模型成为带有自己屏幕的插件，或成为程序中代理可以调用的工具。
+- **Combined model**：把模型放入绘图区并连接它们的方框。一个模型的回答传给下一个，链接上的词决定走哪条路，**VOTE** 保留出现最多的回答。结果是一个模型。
 - **AGENTS** 用于添加 AI 代理。在 **Start from** 中选择 **Assistant** 或 **Researcher**，修改其指令和限制，然后添加。
+
+![MODELS](../images/combine.png)
+
+*MODELS：多个模型合并为一个。*
 
 Claude 代理按每次使用计费，密钥放在变量 `ANTHROPIC_API_KEY` 中。Ollama 代理在您的电脑上运行，不产生任何费用。
 
@@ -394,6 +405,8 @@ ChatGPT、Le Chat、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity、Q
 
 **Python 也可以。** Tkinter、Flask、Bottle 和 FastAPI（页面或路由）同样适用，使用计算机上的 Python（3.10 或更高版本）。此时文件夹是 `app/designed` 和 `app/custom`，测试在 `tests/test_designed.py` 中。
 
+程序也遵循这些属性：**First rows to add**、**Value at the start**、**Started by Enter** 和 **Keyboard shortcut**。
+
 ## 7. 运行、测试和定稿
 
 ![RUN 页面](../images/run.png)
@@ -447,7 +460,7 @@ MCPSoftMaker 用 C# 和 Python 编写整个程序，框架见第 6 章。对于�
 
 1. 选择 **WINDOWS**、**LINUX**、**MACOS** 或全部。
 2. 检查名称、版本、发布者、需接受的声明和图标。
-3. 如果您有证书，请选择签名，然后单击 **CREATE**。会先运行测试。
+3. 如果您有证书，请选择签名，然后单击 **CREATE**。除非勾选 **Run the tests of the program first**，否则不会运行测试。安装过程中和程序启动时都不会出现控制台窗口。
 
 | 程序 | 系统 | 其用户需要什么 |
 | --- | --- | --- |
@@ -476,7 +489,7 @@ MCPSoftMaker 用 C# 和 Python 编写整个程序，框架见第 6 章。对于�
 | EXPORT | 生成一个包含设计和源代码的 `.softmaker` 文件 | 不包含机密信息和 Git 忽略的文件 |
 | EXPORT DESIGN ONLY | 生成一个不含源代码的小文件 |  |
 | REMOVE | 从数据库中删除项目及其已定稿的程序 | 不会触及项目文件和 GitHub |
-| DELETE | 在您输入项目名称后，永久删除设计、项目文件夹及其 GitHub 仓库 | 无法恢复。要删除仓库，您的 GitHub 登录需要 `delete_repo` 权限；否则会打开仓库页面 |
+| DELETE | 确认后，永久删除设计、项目文件夹及其 GitHub 仓库 | 无法恢复。要删除仓库，您的 GitHub 登录需要 `delete_repo` 权限；否则会打开仓库页面 |
 
 | 状态 | 含义 |
 | --- | --- |
@@ -492,6 +505,15 @@ MCPSoftMaker 用 C# 和 Python 编写整个程序，框架见第 6 章。对于�
 3. 对方单击 **PROJECTS**、**IMPORT A PROJECT**，选择文件，然后选择名称。
 
 项目包含会在您的电脑上运行的代码。只导入和运行您信任的人的项目；当底部栏提示项目包含钩子或 MCP 服务器时，请查看 **CLAUDE TOOLS**。
+
+### 导入在 MCPSoftMaker 之外编写的程序
+
+1. 在 **PROJECTS** 中，单击 **IMPORT A PROGRAM** 并选择其文件夹。
+2. MCPSoftMaker 识别语言和框架，并说明该程序是否兼容。检查框架，然后确认。
+3. 程序被复制到一个新项目中。它的代码只被读取，绝不运行，设计会自动填好：屏幕在 **DESIGN** 中，链接在 **LINKS** 中，函数在 **FUNCTIONS** 中，表在 **DATA** 中，模型在 **MODELS** 中。
+4. 检查并修改设计。然后用 **CODE AGENT** 中的 **WHOLE DESIGN** 把它发送给代理。
+
+未能识别的部分仍保留在代码中：请在 **DESIGN** 中绘制它，或询问代理。
 
 ### 进行备份
 

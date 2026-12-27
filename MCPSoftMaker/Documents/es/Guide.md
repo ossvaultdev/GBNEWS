@@ -152,7 +152,7 @@ En la paleta, cada plug, paso y tipo lleva un pequeño icono que recuerda lo que
 | Cambiar su tamaño | Tire del cuadrado de abajo a la derecha |
 | Eliminar | Tecla Supr, o DELETE |
 | Enlazar dos plugs | Tire del punto naranja del primero hasta el segundo. Se crea una función con ambos |
-| Añadir todo un campo | ADD READY-MADE SCREENS: las pantallas, sus enlaces y sus funciones |
+| Añadir todo un campo | ADD READY-MADE SCREENS: las pantallas, sus enlaces y sus funciones. Cada uno de los doce campos tiene al menos diez conjuntos. |
 
 | Tipo de proyecto | Tipos de pantallas |
 | --- | --- |
@@ -278,6 +278,10 @@ La propia base de datos garantiza un enlace dentro de un archivo. En un enlace e
 | Text generation<br>Generación de texto | Un modelo pequeño que escribe con el estilo de sus textos | Archivos de texto |
 | Text classification<br>Clasificación de texto | Un modelo que ordena textos en categorías | Un archivo CSV con un texto y una etiqueta |
 | Ollama model<br>Modelo de Ollama | El cliente de un modelo grande, que también puede leer imágenes | Ollama, donde funciona el programa |
+| Questions and answers (preguntas y respuestas) | Un modelo que encuentra la respuesta más cercana en su archivo | Un archivo CSV con una pregunta y una respuesta |
+| Number prediction (predicción de un número) | Un modelo que estima un número, como un precio | Un archivo CSV con columnas de valores |
+| Text groups (grupos de textos) | Un modelo que reúne los textos parecidos | Textos, sin etiqueta |
+| Combined model (modelo combinado) | Un solo modelo hecho de varios otros | Al menos un modelo del proyecto |
 
 | Tamaño de un generador | Valores | Tiempo |
 | --- | --- | --- |
@@ -287,7 +291,17 @@ La propia base de datos garantiza un enlace dentro de un archivo. En un enlace e
 
 El entrenamiento se hace en su ordenador. Muestra el error con textos reservados, y STOP conserva el mejor resultado. El modelo se convierte en una clase C# sin ningún paquete.
 
-Un modelo pequeño imita: no conoce hechos ni responde preguntas. MCPSoftMaker no crea modelos multimodales: usa los de Ollama.
+Un generador de texto imita: no conoce hechos ni responde preguntas. Para eso, elija **Questions and answers**, un micromodelo o un modelo grande. MCPSoftMaker no crea modelos multimodales: usa los de Ollama.
+
+- **Micro models**: una lista ofrece 24 modelos pequeños de Microsoft, Google, Meta, IBM y otros, que un ordenador corriente ejecuta con Ollama. **OPEN ITS PAGE** y **OPEN IT IN OLLAMA** abren sus enlaces. Un papel y algunos ejemplos lo convierten en especialista.
+- **TRAIN AGAIN OR CHANGE**: un modelo aprende datos nuevos y conserva lo que sabe. El resultado compara las dos versiones con los mismos datos.
+- **CARD**: cada modelo tiene sus etiquetas, sus versiones, su calidad medida y su modo de empleo.
+- **PLUG IT IN A SCREEN** y **TOOL OF THE AGENTS**: el modelo se convierte en un plug con su propia pantalla, o en una herramienta que llaman los agentes del programa.
+- **Combined model**: ponga los modelos en una zona de dibujo y enlace sus cajas. La respuesta de uno va al siguiente, una palabra en un enlace elige el camino, y **VOTE** conserva la respuesta más frecuente. El resultado es un solo modelo.
+
+![MODELS](../images/combine.png)
+
+*MODELS: varios modelos combinados en uno solo.*
 
 ## 9. AGENTS
 
@@ -413,6 +427,8 @@ La lista bajo los botones dice qué queda por completar, con el archivo. Una con
 
 **También Python.** Lo mismo funciona con Tkinter, Flask, Bottle y FastAPI (páginas o rutas), con el Python del equipo (3.10 o posterior). Las carpetas son entonces `app/designed` y `app/custom`, y las pruebas están en `tests/test_designed.py`.
 
+El programa sigue también estas propiedades: **First rows to add**, **Value at the start**, **Started by Enter** y **Keyboard shortcut**.
+
 ## 12. RUN
 
 ![RUN](../images/run.png)
@@ -458,7 +474,7 @@ MCPSoftMaker escribe todo el programa en C# y en Python, con los frameworks cita
 
 1. Elija **WINDOWS**, **LINUX**, **MACOS** o los tres a la vez.
 2. Compruebe el nombre, la versión, el editor, el aviso que aceptar y el icono.
-3. Elija una firma si tiene un certificado y haga clic en **CREATE**. Primero se ejecutan las pruebas.
+3. Elija una firma si tiene un certificado y haga clic en **CREATE**. Las pruebas no se ejecutan, salvo si marca **Run the tests of the program first**. No aparece ninguna ventana de consola durante la instalación ni al iniciar el programa.
 
 | Programa | Sistemas | Lo que necesita su usuario |
 | --- | --- | --- |
@@ -511,13 +527,22 @@ La carpeta debe ser nueva o estar vacía. Una importación fallida no deja nada,
 
 MCPSoftMaker no ejecuta por sí mismo un programa importado. Le avisa cuando el proyecto contiene hooks o servidores MCP, que Claude Code iniciaría.
 
+### Importar un programa hecho fuera de MCPSoftMaker
+
+1. En **PROJECTS**, haga clic en **IMPORT A PROGRAM** y elija su carpeta.
+2. MCPSoftMaker reconoce el lenguaje y el framework, y dice si el programa es compatible. Compruebe el framework y confirme.
+3. El programa se copia en un proyecto nuevo. Su código se lee, nunca se ejecuta, y el diseño se rellena: las pantallas en **DESIGN**, los enlaces en **LINKS**, las funciones en **FUNCTIONS**, las tablas en **DATA** y los modelos en **MODELS**.
+4. Compruebe el diseño y cámbielo. **WHOLE DESIGN**, en **CODE AGENT**, lo envía después al agente.
+
+Una parte que no se reconoce se queda en el código: dibújela en **DESIGN**, o pregunte al agente.
+
 ### Quitar
 
 REMOVE elimina el proyecto de la base de datos, con sus peticiones y su programa finalizado. La carpeta del proyecto y GitHub no se tocan.
 
 ### DELETE
 
-Elimina para siempre el diseño, la carpeta del proyecto y su repositorio en GitHub, después de que usted haya escrito el nombre del proyecto. Nada puede recuperarlos. Para eliminar el repositorio, su sesión de GitHub necesita el derecho `delete_repo`; si no, se abre la página del repositorio.
+Elimina para siempre el diseño, la carpeta del proyecto y su repositorio en GitHub, después de una confirmación. Nada puede recuperarlos. Para eliminar el repositorio, su sesión de GitHub necesita el derecho `delete_repo`; si no, se abre la página del repositorio.
 
 ## 14. EXAMPLES
 
@@ -525,7 +550,7 @@ Elimina para siempre el diseño, la carpeta del proyecto y su repositorio en Git
 
 *EXAMPLES.*
 
-65 ejemplos cubren todos los frameworks y estos campos: primeros pasos, inteligencia artificial, empresa, finanzas, juegos, medios, aplicaciones móviles, ciencia y educación, seguridad, API web y sitios web. 18 son programas completos con sus pruebas; 47 son diseños. La lista completa está en `MCPSoftMaker/Examples/README.md`.
+75 ejemplos cubren todos los frameworks y estos campos: primeros pasos, inteligencia artificial, empresa, finanzas, juegos, medios, aplicaciones móviles, ciencia y educación, seguridad, API web y sitios web. 28 son programas completos con sus pruebas; 47 son diseños. La lista completa está en `MCPSoftMaker/Examples/README.md`.
 
 Un ejemplo es una carpeta con el mismo contenido que un proyecto exportado. Para añadir el suyo:
 
@@ -575,6 +600,8 @@ Escucha en `http://127.0.0.1:5080`, solo para este ordenador. Con la variable `A
 | `list_applications` | Enumera los programas finalizados que el usuario inicia desde la página APPLICATIONS. |
 | `list_examples` | Enumera los ejemplos que import_project puede traer, con su framework y su contenido. |
 | `import_project` | Crea un proyecto a partir de un ejemplo de list_examples, o de un archivo .softmaker exportado por MCPSoftMaker. Nunca sobrescribe una carpeta existente. El código de un archivo puede venir de cualquiera: léalo antes de ejecutarlo. |
+| `inspect_external_project` | Examina una carpeta de código escrito fuera de MCPSoftMaker y dice si se puede importar. Nunca ejecuta ese código. |
+| `import_external_project` | Importa ese programa en un proyecto nuevo y rellena su diseño a partir del código. |
 | `export_project` | Escribe un proyecto en un solo archivo .softmaker, para guardarlo o dárselo a alguien. Los archivos ignorados por Git y los que contienen secretos quedan fuera. |
 | `duplicate_project` | Copia un proyecto, con su diseño y su código fuente, en una carpeta nueva junto al original. |
 | `list_options` | Enumera los lenguajes, los frameworks con sus licencias, los tipos de almacenamiento, los controles y los pasos de función. |
@@ -590,6 +617,13 @@ Escucha en `http://127.0.0.1:5080`, solo para este ordenador. Con la variable `A
 | `create_text_generator` | Entrena un modelo de lenguaje pequeño con los textos del usuario, en este ordenador, y lo añade al proyecto como código C# portable. Tarda el número de minutos dado. Imita un estilo: no conoce hechos ni responde preguntas. |
 | `create_text_classifier` | Entrena un modelo que ordena textos en categorías, a partir de un archivo CSV, y lo añade al proyecto como código C# portable. |
 | `add_ollama_model` | Añade el cliente C# de un modelo grande existente (LLM o multimodal) ejecutado por Ollama. No descarga el modelo. |
+| `train_model` | Entrena con un archivo CSV un modelo de preguntas y respuestas, de predicción de un número o de grupos de textos. |
+| `retrain_model` | Vuelve a entrenar un modelo del proyecto con datos nuevos y compara las dos versiones. |
+| `list_micro_models` | Lista los micromodelos de Microsoft, Google, Meta, IBM y otros, con su tamaño, licencia y enlaces. |
+| `combine_models` | Hace un solo modelo a partir de varios modelos del proyecto. |
+| `use_model` | Pone un modelo en una pantalla lista, o entre las herramientas de los agentes. |
+| `ask_model` | Pregunta a un modelo del proyecto, para probarlo. |
+| `describe_model` | Lee o cambia la ficha de un modelo: etiquetas, versiones, calidad y uso. |
 | `create_api_server` | Añade al proyecto un servidor de API REST en C#, con una ruta para cada uno de sus modelos de IA, o actualiza esas rutas. |
 | `quick_create` | Crea de una vez las tablas, las pantallas o las rutas, los enlaces y las funciones de un programa, a partir de lo que gestiona. |
 | `write_program` | Escribe el código fuente de un programa C# o Python a partir de su diseño, sin ningún modelo, y devuelve lo que queda por completar. |
@@ -675,12 +709,12 @@ Para las pruebas rápidas solamente, añada `--filter "FullyQualifiedName!~Gener
 
 ## 21. Límites
 
-- El diseño no se vuelve a leer desde el código: un cambio hecho a mano en el código no aparece en la interfaz.
+- El diseño se lee del código cuando se importa un programa. Los cambios hechos después en el código no aparecen en la interfaz.
 - Un repositorio de GitHub debe crearse primero en GitHub.
 - Los programas que MCPSoftMaker escribe por sí mismo se han construido y probado con los frameworks de C# citados en el capítulo 11. La versión móvil solo se ha probado en un ordenador.
 - GitHub Actions compila, instala y prueba MCPSoftMaker en Windows, Linux (Ubuntu) y macOS. En macOS se ejecutan todas las pruebas salvo la que comprueba que la disposición es la misma en todos los idiomas, que depende de la medición del texto del sistema. En Linux y macOS, nadie ha usado todavía su ventana a mano. Otro sistema Unix, como FreeBSD, necesita una versión de .NET 11 para él, y no se ha probado.
 - En Linux y macOS, **STOP** cierra enseguida un programa finalizado que tiene una ventana, sin preguntar si se guarda.
-- Los 18 ejemplos completos se han compilado, y sus pruebas pasan. Los 47 diseños se han importado; los programas que Claude Code escribe a partir de ellos no se han probado.
+- Los 28 ejemplos completos se han compilado, y sus pruebas pasan. Los 47 diseños se han importado; los programas que Claude Code escribe a partir de ellos no se han probado.
 - RUN y FINALIZE se han probado con proyectos C#, Python y Rust. Los comandos para Node.js y Java son los de su README, pero no se han probado desde RUN.
 - La ventana de Kivy y el proyecto Android Java no se han ejecutado. No se ha instalado ninguna aplicación en un teléfono. .NET MAUI para ordenador se ha iniciado en Windows, no en un Mac.
 - Los Dockerfiles y los flujos de GitHub Actions no se han ejecutado.
@@ -998,6 +1032,15 @@ Las palabras de la interfaz en inglés, como en las imágenes, y en español, cu
 | GraphCanvas | Grafo |
 | I ACCEPT | ACEPTO |
 | IMPORT A PROGRAM | IMPORTAR UN PROGRAMA |
+| NEW MODEL | NUEVO MODELO |
+| CARD | FICHA |
+| TRAIN AGAIN OR CHANGE | REENTRENAR O CAMBIAR |
+| PLUG IT IN A SCREEN | PONER EN UNA PANTALLA |
+| TOOL OF THE AGENTS | DAR A LOS AGENTES |
+| OPEN ITS PAGE | ABRIR SU PÁGINA |
+| OPEN IT IN OLLAMA | VER EN OLLAMA |
+| VOTE | VOTO |
+| Run the tests of the program first | Ejecutar antes las pruebas del programa |
 | IMPORT A PROJECT | IMPORTAR UN PROYECTO |
 | IMPORT THIS EXAMPLE | IMPORTAR ESTE EJEMPLO |
 | IMPORT | IMPORTAR |
@@ -1204,12 +1247,12 @@ Las propiedades de cada objeto, además de su nombre, su texto y su tamaño. Una
 | Todos los plugs | **Font size** (Tamaño del texto), **Bold** (Negrita), **Alignment** (Alineación), **Text color** (Color del texto), **Background color** (Color del fondo), **When the window grows** (Cuando la ventana crece), **Visible**, **Enabled** (Activado), **Tooltip** (Ayuda emergente), **Tab order** (Orden de tabulación), **Font** (Fuente), **Italic** (Cursiva), **Border color** (Color del borde), **Border thickness** (Grosor del borde), **Rounded corners** (Esquinas redondeadas), **Opacity in percent** (Opacidad en porcentaje), **Inner margin** (Margen interior), **Pointer** (Puntero), **Visible only when** (Visible solo si), **Enabled only when** (Activado solo si), **Message when the value is refused** (Mensaje cuando se rechaza el valor), **Keep the value for the next start** (Conservar el valor para el próximo inicio), **Name for screen readers** (Nombre para lectores de pantalla), **Identifier for the tests** (Identificador para las pruebas), **Remarks for the developer** (Observaciones para el desarrollador) |
 | Label<br>Etiqueta | **Data shown** (Dato mostrado), **On several lines** (En varias líneas) |
 | Button<br>Botón | **Question before the action** (Pregunta antes de la acción), **Keyboard shortcut** (Atajo de teclado), **Started by Enter** (Se inicia con Intro), **Role allowed** (Rol permitido) |
-| TextBox<br>Cuadro de texto | **Data shown** (Dato mostrado), **Hint in the empty field** (Ayuda en el campo vacío), **Required** (Obligatorio), **Read only** (Solo lectura), **Maximum length** (Longitud máxima), **Format to check** (Formato que comprobar) |
+| TextBox<br>Cuadro de texto | **Data shown** (Dato mostrado), **Value at the start** (Valor inicial), **Hint in the empty field** (Ayuda en el campo vacío), **Required** (Obligatorio), **Read only** (Solo lectura), **Maximum length** (Longitud máxima), **Format to check** (Formato que comprobar) |
 | PasswordBox<br>Contraseña | **Hint in the empty field** (Ayuda en el campo vacío), **Required** (Obligatorio), **Minimum length** (Longitud mínima) |
-| TextArea<br>Texto largo | **Data shown** (Dato mostrado), **Hint in the empty field** (Ayuda en el campo vacío), **Required** (Obligatorio), **Read only** (Solo lectura), **Maximum length** (Longitud máxima) |
+| TextArea<br>Texto largo | **Data shown** (Dato mostrado), **Value at the start** (Valor inicial), **Hint in the empty field** (Ayuda en el campo vacío), **Required** (Obligatorio), **Read only** (Solo lectura), **Maximum length** (Longitud máxima) |
 | CheckBox<br>Casilla | **Data shown** (Dato mostrado), **Checked at the start** (Marcado al inicio) |
 | RadioButton<br>Botón de opción | **Data shown** (Dato mostrado), **Checked at the start** (Marcado al inicio), **Group** (Grupo) |
-| ComboBox<br>Lista desplegable | **Data shown** (Dato mostrado), **Table** (Tabla), **Items, one per line** (Elementos, uno por línea), **Required** (Obligatorio), **Other values allowed** (Se permiten otros valores) |
+| ComboBox<br>Lista desplegable | **Data shown** (Dato mostrado), **Table** (Tabla), **Items, one per line** (Elementos, uno por línea), **Value at the start** (Valor inicial), **Required** (Obligatorio), **Other values allowed** (Se permiten otros valores) |
 | ListBox<br>Lista | **Table** (Tabla), **Items, one per line** (Elementos, uno por línea), **Several choices** (Varias opciones) |
 | DataGrid<br>Tabla | **Table** (Tabla), **Columns, one per line** (Columnas, una por línea), **Sort by column** (Ordenar por columna), **Filter** (Filtro), **Read only** (Solo lectura), **Several choices** (Varias opciones), **Rows per page** (Filas por página) |
 | TreeView<br>Vista de árbol | **Table** (Tabla), **Items, one per line** (Elementos, uno por línea), **Several choices** (Varias opciones) |

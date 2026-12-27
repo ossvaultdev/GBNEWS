@@ -152,7 +152,7 @@ C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 R
 | 调整大小 | 拖动右下角的方块 |
 | 删除 | Delete 键，或 DELETE |
 | 链接两个插件 | 把第一个插件的橙色圆点拖到第二个上。会创建包含两者的函数 |
-| 添加整个领域 | ADD READY-MADE SCREENS：屏幕及其链接和函数 |
+| 添加整个领域 | ADD READY-MADE SCREENS：屏幕及其链接和函数。十二个领域中，每个领域至少有十套。 |
 
 | 项目类型 | 屏幕种类 |
 | --- | --- |
@@ -278,6 +278,10 @@ index OrdersByState on Orders: State
 | Text generation<br>文本生成 | 按您文本的风格写作的小模型 | 文本文件 |
 | Text classification<br>文本分类 | 把文本分到各类别的模型 | 包含文本和标签的 CSV 文件 |
 | Ollama model<br>Ollama 模型 | 大型模型的客户端，该模型还可以读取图片 | Ollama，位于程序运行的地方 |
+| Questions and answers（问答） | 在您的文件中找到最接近的回答的模型 | 含有问题和回答的 CSV 文件 |
+| Number prediction（数字预测） | 估算数字（例如价格）的模型 | 含有数值列的 CSV 文件 |
+| Text groups（文本分组） | 把相似的文本放在一起的模型 | 文本，不需要标签 |
+| Combined model（合并模型） | 由多个模型组成的一个模型 | 项目中至少有一个模型 |
 
 | 生成器的大小 | 参数数量 | 时间 |
 | --- | --- | --- |
@@ -287,7 +291,17 @@ index OrdersByState on Orders: State
 
 训练在您的电脑上进行。它会显示在预留文本上的误差，STOP 会保留最佳结果。模型会成为一个不需要任何软件包的 C# 类。
 
-小模型只会模仿：它不了解事实，也不回答问题。MCPSoftMaker 不创建多模态模型：它使用 Ollama 的模型。
+文本生成器只会模仿：它不了解事实，也不回答问题。如需回答问题，请选择 **Questions and answers**、微型模型或大模型。MCPSoftMaker 不创建多模态模型：它使用 Ollama 的模型。
+
+- **Micro models**：列表提供微软、谷歌、Meta、IBM 等公司的 24 个小模型，普通电脑即可用 Ollama 运行。**OPEN ITS PAGE** 和 **OPEN IT IN OLLAMA** 会打开它们的链接。给它一个角色和几个示例，它就成为专家。
+- **TRAIN AGAIN OR CHANGE**：模型学习新数据，并保留已经学会的内容。结果会用相同的数据比较两个版本。
+- **CARD**：每个模型都有标签、版本、测得的质量和使用说明。
+- **PLUG IT IN A SCREEN** 和 **TOOL OF THE AGENTS**：模型成为带有自己屏幕的插件，或成为程序中代理可以调用的工具。
+- **Combined model**：把模型放入绘图区并连接它们的方框。一个模型的回答传给下一个，链接上的词决定走哪条路，**VOTE** 保留出现最多的回答。结果是一个模型。
+
+![MODELS](../images/combine.png)
+
+*MODELS：多个模型合并为一个。*
 
 ## 9. AGENTS
 
@@ -413,6 +427,8 @@ ChatGPT、Le Chat、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity、Q
 
 **Python 也可以。** Tkinter、Flask、Bottle 和 FastAPI（页面或路由）同样适用，使用计算机上的 Python（3.10 或更高版本）。此时文件夹是 `app/designed` 和 `app/custom`，测试在 `tests/test_designed.py` 中。
 
+程序也遵循这些属性：**First rows to add**、**Value at the start**、**Started by Enter** 和 **Keyboard shortcut**。
+
 ## 12. RUN
 
 ![RUN](../images/run.png)
@@ -458,7 +474,7 @@ MCPSoftMaker 用 C# 和 Python 编写整个程序，框架见第 11 章。对于
 
 1. 选择 **WINDOWS**、**LINUX**、**MACOS** 或全部。
 2. 检查名称、版本、发布者、需接受的声明和图标。
-3. 如果您有证书，请选择签名，然后单击 **CREATE**。会先运行测试。
+3. 如果您有证书，请选择签名，然后单击 **CREATE**。除非勾选 **Run the tests of the program first**，否则不会运行测试。安装过程中和程序启动时都不会出现控制台窗口。
 
 | 程序 | 系统 | 其用户需要什么 |
 | --- | --- | --- |
@@ -511,13 +527,22 @@ MCPSoftMaker 用 C# 和 Python 编写整个程序，框架见第 11 章。对于
 
 MCPSoftMaker 不会自动运行导入的程序。当项目包含 Claude Code 会启动的钩子或 MCP 服务器时，它会提醒您。
 
+### 导入在 MCPSoftMaker 之外编写的程序
+
+1. 在 **PROJECTS** 中，单击 **IMPORT A PROGRAM** 并选择其文件夹。
+2. MCPSoftMaker 识别语言和框架，并说明该程序是否兼容。检查框架，然后确认。
+3. 程序被复制到一个新项目中。它的代码只被读取，绝不运行，设计会自动填好：屏幕在 **DESIGN** 中，链接在 **LINKS** 中，函数在 **FUNCTIONS** 中，表在 **DATA** 中，模型在 **MODELS** 中。
+4. 检查并修改设计。然后用 **CODE AGENT** 中的 **WHOLE DESIGN** 把它发送给代理。
+
+未能识别的部分仍保留在代码中：请在 **DESIGN** 中绘制它，或询问代理。
+
 ### 移除
 
 REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触及项目文件夹和 GitHub。
 
 ### DELETE
 
-在您输入项目名称后，永久删除设计、项目文件夹及其 GitHub 仓库。无法恢复。要删除仓库，您的 GitHub 登录需要 `delete_repo` 权限；否则会打开仓库页面。
+确认后，永久删除设计、项目文件夹及其 GitHub 仓库。无法恢复。要删除仓库，您的 GitHub 登录需要 `delete_repo` 权限；否则会打开仓库页面。
 
 ## 14. EXAMPLES
 
@@ -525,7 +550,7 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 
 *EXAMPLES.*
 
-65 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、安全、Web API 和网站。18 个是带测试的完整程序；47 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
+75 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、安全、Web API 和网站。28 个是带测试的完整程序；47 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
 
 示例是一个文件夹，其内容与导出的项目相同。要添加您自己的示例：
 
@@ -575,6 +600,8 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 | `list_applications` | 列出用户从 APPLICATIONS 页面启动的已定稿程序。 |
 | `list_examples` | 列出 import_project 可以导入的现成示例及其框架和内容。 |
 | `import_project` | 从 list_examples 的示例或由 MCPSoftMaker 导出的 .softmaker 文件创建项目。绝不会覆盖已有文件夹。文件中的代码可能来自任何人：运行前请先阅读。 |
+| `inspect_external_project` | 查看在 MCPSoftMaker 之外编写的代码文件夹，并说明能否导入。它绝不运行这些代码。 |
+| `import_external_project` | 把该程序导入新项目，并根据代码填好其设计。 |
 | `export_project` | 把项目写入一个 .softmaker 文件，以便保存或交给他人。不包含 Git 忽略的文件和含有机密信息的文件。 |
 | `duplicate_project` | 把项目连同其设计和源代码复制到原项目旁边的新文件夹中。 |
 | `list_options` | 列出语言、框架及其许可证、存储种类、控件和函数步骤。 |
@@ -590,6 +617,13 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 | `create_text_generator` | 在本机上用用户自己的文本训练小型语言模型，并以可移植的 C# 代码添加到项目中。所需时间为给定的分钟数。它模仿风格：不了解事实，也不回答问题。 |
 | `create_text_classifier` | 根据 CSV 文件训练把文本分到各类别的模型，并以可移植的 C# 代码添加到项目中。 |
 | `add_ollama_model` | 添加由 Ollama 运行的已有大型模型（LLM 或多模态）的 C# 客户端。不会下载模型。 |
+| `train_model` | 用 CSV 文件训练问答、数字预测或文本分组模型。 |
+| `retrain_model` | 用新数据重新训练项目中的模型，并比较两个版本。 |
+| `list_micro_models` | 列出微软、谷歌、Meta、IBM 等公司的微型模型及其大小、许可证和链接。 |
+| `combine_models` | 把项目中的多个模型合并为一个。 |
+| `use_model` | 把模型放入现成屏幕，或放入代理的工具中。 |
+| `ask_model` | 向项目中的模型提问，以便试用。 |
+| `describe_model` | 读取或更改模型的卡片：标签、版本、质量和用法。 |
 | `create_api_server` | 向项目添加 C# REST API 服务器，每个 AI 模型一个路由，或更新这些路由。 |
 | `quick_create` | 根据程序管理的内容，一次创建其表、屏幕或路由、链接和功能。 |
 | `write_program` | 根据设计编写 C# 或 Python 程序的源代码，不使用任何模型，并返回还需完成的内容。 |
@@ -675,12 +709,12 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 ## 21. 限制
 
-- 不会从代码反向读取设计：在代码中手动所做的更改不会出现在界面中。
+- 导入程序时会从代码中读取设计。之后在代码中所做的更改不会显示在界面中。
 - 必须先在 GitHub 上创建 GitHub 仓库。
 - MCPSoftMaker 自行编写的程序已用第 11 章列出的 C# 框架构建并试用。移动版本仅在计算机上试用过。
 - GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
-- 18 个完整示例已构建，测试通过。47 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
+- 28 个完整示例已构建，测试通过。47 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
 - RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令与其 README 中的相同，但尚未从 RUN 中试过。
 - Kivy 窗口和 Android Java 项目尚未运行过。尚未在手机上安装过任何应用。用于电脑的 .NET MAUI 已在 Windows 上启动，未在 Mac 上测试。
 - Dockerfile 和 GitHub Actions 工作流尚未运行过。
@@ -998,6 +1032,15 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | GraphCanvas | 图论画板 |
 | I ACCEPT | 我接受 |
 | IMPORT A PROGRAM | 导入程序 |
+| NEW MODEL | 新建模型 |
+| CARD | 卡片 |
+| TRAIN AGAIN OR CHANGE | 再训练或修改 |
+| PLUG IT IN A SCREEN | 放入屏幕 |
+| TOOL OF THE AGENTS | 智能体的工具 |
+| OPEN ITS PAGE | 打开其页面 |
+| OPEN IT IN OLLAMA | 在 OLLAMA 打开 |
+| VOTE | 投票 |
+| Run the tests of the program first | 先运行程序的测试 |
 | IMPORT A PROJECT | 导入项目 |
 | IMPORT THIS EXAMPLE | 导入此示例 |
 | IMPORT | 导入 |
@@ -1204,12 +1247,12 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | 所有插件 | **Font size** (字号), **Bold** (粗体), **Alignment** (对齐), **Text color** (文字颜色), **Background color** (背景颜色), **When the window grows** (窗口变大时), **Visible** (可见), **Enabled** (启用), **Tooltip** (工具提示), **Tab order** (Tab 顺序), **Font** (字体), **Italic** (斜体), **Border color** (边框颜色), **Border thickness** (边框粗细), **Rounded corners** (圆角), **Opacity in percent** (不透明度（百分比）), **Inner margin** (内边距), **Pointer** (指针), **Visible only when** (仅在以下情况可见), **Enabled only when** (仅在以下情况启用), **Message when the value is refused** (值被拒绝时的消息), **Keep the value for the next start** (保留该值供下次启动使用), **Name for screen readers** (供屏幕阅读器使用的名称), **Identifier for the tests** (供测试使用的标识符), **Remarks for the developer** (给开发者的备注) |
 | Label<br>标签 | **Data shown** (显示的数据), **On several lines** (多行显示) |
 | Button<br>按钮 | **Question before the action** (操作前的提问), **Keyboard shortcut** (键盘快捷键), **Started by Enter** (按回车启动), **Role allowed** (允许的角色) |
-| TextBox<br>文本框 | **Data shown** (显示的数据), **Hint in the empty field** (空字段中的提示), **Required** (必填), **Read only** (只读), **Maximum length** (最大长度), **Format to check** (要检查的格式) |
+| TextBox<br>文本框 | **Data shown** (显示的数据), **Value at the start** (初始值), **Hint in the empty field** (空字段中的提示), **Required** (必填), **Read only** (只读), **Maximum length** (最大长度), **Format to check** (要检查的格式) |
 | PasswordBox<br>密码框 | **Hint in the empty field** (空字段中的提示), **Required** (必填), **Minimum length** (最小长度) |
-| TextArea<br>多行文本 | **Data shown** (显示的数据), **Hint in the empty field** (空字段中的提示), **Required** (必填), **Read only** (只读), **Maximum length** (最大长度) |
+| TextArea<br>多行文本 | **Data shown** (显示的数据), **Value at the start** (初始值), **Hint in the empty field** (空字段中的提示), **Required** (必填), **Read only** (只读), **Maximum length** (最大长度) |
 | CheckBox<br>复选框 | **Data shown** (显示的数据), **Checked at the start** (初始为选中) |
 | RadioButton<br>单选按钮 | **Data shown** (显示的数据), **Checked at the start** (初始为选中), **Group** (组) |
-| ComboBox<br>下拉列表 | **Data shown** (显示的数据), **Table** (表), **Items, one per line** (项目，每行一个), **Required** (必填), **Other values allowed** (允许其他值) |
+| ComboBox<br>下拉列表 | **Data shown** (显示的数据), **Table** (表), **Items, one per line** (项目，每行一个), **Value at the start** (初始值), **Required** (必填), **Other values allowed** (允许其他值) |
 | ListBox<br>列表 | **Table** (表), **Items, one per line** (项目，每行一个), **Several choices** (可多选) |
 | DataGrid<br>表格 | **Table** (表), **Columns, one per line** (列，每行一个), **Sort by column** (按列排序), **Filter** (筛选), **Read only** (只读), **Several choices** (可多选), **Rows per page** (每页行数) |
 | TreeView<br>树形视图 | **Table** (表), **Items, one per line** (项目，每行一个), **Several choices** (可多选) |
