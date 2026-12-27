@@ -48,7 +48,7 @@ Il progetto non dipende mai da MCPSoftMaker: è un progetto normale, con il prop
 | Spazio di lavoro | MODELS | Crea un piccolo modello linguistico o ne usa uno grande |
 | Spazio di lavoro | AGENTS | Aggiunge agenti IA al programma |
 | Spazio di lavoro | CLAUDE TOOLS | Dà strumenti a Claude Code per questo progetto |
-| Spazio di lavoro | CLAUDE CODE | Fa scrivere il programma |
+| Spazio di lavoro | CODE AGENT | Fa scrivere il programma |
 | Spazio di lavoro | RUN | Avvia, prova e finalizza il programma |
 
 Una pagina che lavora resta al suo posto: MCPSoftMaker ti chiede di fermare il lavoro, o di aspettare, prima di aprire un'altra pagina.
@@ -59,7 +59,7 @@ Una pagina che lavora resta al suo posto: MCPSoftMaker ti chiede di fermare il l
 | --- | --- |
 | Elenco a sinistra | I progetti, filtrati per gruppo |
 | Barra nera | Le schede |
-| Intestazione | Numero, gruppo, nome, framework e cartella, poi OPEN EDITOR, FOLDER, SYNCHRONIZE e LOCK |
+| Intestazione | Numero, gruppo, nome, framework e cartella, poi OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE e LOCK |
 | SIMPLE, EXPERT | La vista: solo ciò che serve a un piccolo programma, o tutto. In alto a destra |
 | Elenco delle lingue | La lingua dell'interfaccia, in alto a destra |
 | PROJECT | L'albero di tutto il progetto. Un clic apre l'oggetto nella scheda giusta |
@@ -171,7 +171,7 @@ Le proprietà preparano il lavoro prima che Claude Code scriva il codice, e lui 
 
 | Oggetto | PROPERTIES | ACTIONS |
 | --- | --- | --- |
-| Schermata | **Title** (Titolo), **Color theme** (Tema dei colori), **First screen** (Prima schermata), **Sign-in required** (Accesso obbligatorio) | **DUPLICATE** (DUPLICA), **ADD A SCREEN OPENED BY THIS ONE** (AGGIUNGI UNA SCHERMATA APERTA DA QUESTA), **WRITE THIS SCREEN WITH CLAUDE** (SCRIVI QUESTA SCHERMATA CON CLAUDE) |
+| Schermata | **Title** (Titolo), **Color theme** (Tema dei colori), **First screen** (Prima schermata), **Sign-in required** (Accesso obbligatorio) | **DUPLICATE** (DUPLICA), **ADD A SCREEN OPENED BY THIS ONE** (AGGIUNGI UNA SCHERMATA APERTA DA QUESTA), **WRITE THIS SCREEN WITH AI** (SCRIVI QUESTA SCHERMATA CON L'IA) |
 | Plug | **Data shown** (Dato mostrato), **Required** (Richiesto), **Format to check** (Formato da controllare), **Text color** (Colore del testo), **Keyboard shortcut** (Scorciatoia da tastiera) | **DUPLICATE** (DUPLICA), **CENTER** (CENTRA), **FULL WIDTH** (TUTTA LA LARGHEZZA), **ADD ITS FUNCTION** (AGGIUNGI LA SUA FUNZIONE) |
 | Collegamento | **How it opens** (Come si apre), **Transition** (Transizione), **Only when** (Solo quando) | **REVERSE** (INVERTI), **ADD THE LINK BACK** (AGGIUNGI IL COLLEGAMENTO DI RITORNO), **ADD THE BUTTON THAT OPENS IT** (AGGIUNGI IL PULSANTE CHE LA APRE) |
 | Funzione e passo | **When it runs** (Quando si esegue), **Keep the result as** (Conserva il risultato come), **If it fails** (Se fallisce), **Number of tries** (Numero di tentativi) | **DUPLICATE** (DUPLICA), **ADD THE NEXT STEP** (AGGIUNGI IL PASSO SUCCESSIVO), **INSERT A STEP** (INSERISCI UN PASSO), **ARRANGE THE STEPS** (ORDINA I PASSI) |
@@ -191,6 +191,20 @@ Le proprietà preparano il lavoro prima che Claude Code scriva il codice, e lui 
 
 *L'anteprima dal vivo: il programma funziona prima che il suo codice sia scritto.*
 
+### Colori
+
+Il pulsante **COLORS** (COLORI) di DESIGN cambia i colori delle schermate e delle pagine web, in SIMPLE e in EXPERT:
+
+- Scegli un tema: chiaro, notte, oceano, foresta, tramonto, rosa, viola, sabbia, ardesia o alto contrasto.
+- Oppure scegli tu il colore dello sfondo, dei testi e dei pulsanti. **On every screen** (su ogni schermata) cambia tutto il programma in una volta.
+- Un plug ha il proprio colore del testo (**Text color**) e dello sfondo (**Background color**) nelle sue proprietà. **USE THESE COLORS EVERYWHERE** li dà agli altri dello stesso tipo.
+
+![DESIGN](../images/colors.png)
+
+*DESIGN con i colori Oceano.*
+
+Un testo senza un colore proprio resta leggibile: MCPSoftMaker ne sceglie uno scuro o chiaro secondo lo sfondo. L'anteprima e il programma scritto da MCPSoftMaker usano gli stessi colori.
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -207,7 +221,7 @@ Ogni riquadro è una schermata, con il suo numero di plug. Un collegamento signi
 
 Una funzione comincia con un **Event** e prosegue lungo i suoi collegamenti. Ogni passo ha un **tipo**, un **oggetto** del progetto e un **dettaglio**. Il campo **Objects of the project** della tavolozza contiene le tue schermate, i plug, i dati, i modelli e gli agenti.
 
-Una **Condition** ha due collegamenti, chiamati "yes" e "no". Un **Loop** ripete i passi che seguono. **Instruction** accetta qualsiasi frase. **WRITE WITH CLAUDE** prepara la richiesta per la funzione sullo schermo. Tutti i passi sono nell'appendice C.
+Una **Condition** ha due collegamenti, chiamati "yes" e "no". Un **Loop** ripete i passi che seguono. **Instruction** accetta qualsiasi frase. **WRITE WITH AI** prepara la richiesta per la funzione sullo schermo. Tutti i passi sono nell'appendice C.
 
 ## 7. DATA
 
@@ -318,18 +332,18 @@ Questi strumenti aiutano Claude Code mentre scrive il programma. Gli agenti del 
 
 Un hook si esegue senza chiedere: aggiungi solo comandi che capisci. Scrivi un segreto come `${NAME}`, in modo che sia letto da una variabile d'ambiente.
 
-## 11. CLAUDE CODE
+## 11. CODE AGENT
 
-![CLAUDE CODE](../images/claude-code.png)
+![CODE AGENT](../images/claude-code.png)
 
-*CLAUDE CODE.*
+*CODE AGENT.*
 
 | Pulsante | Che cosa fa |
 | --- | --- |
 | GENERATE | Avvia Claude Code nella cartella del progetto, con il disegno e la tua richiesta |
 | STOP | Lo termina. I file già scritti sono conservati |
 | WHOLE DESIGN | Prepara una richiesta per tutto il programma |
-| LEAVE FOR CLAUDE CODE | Conserva la richiesta per una sessione, che la prende con `/softmaker work` |
+| LEAVE FOR THE AGENT | Conserva la richiesta per una sessione, che la prende con `/softmaker work` |
 | Richieste precedenti | La cronologia, con ogni risultato |
 
 La conversazione continua da una richiesta alla successiva. Claude Code può modificare i file ed eseguire solo questi comandi:
@@ -344,6 +358,47 @@ La conversazione continua da una richiesta alla successiva. Claude Code può mod
 
 MCPSoftMaker trova Claude Code nel PATH, nella sua cartella abituale, o nell'estensione di Visual Studio Code o Cursor. Imposta `MCPSOFTMAKER_CLAUDE` per usarne un altro.
 
+### Scegliere l'agente
+
+L'elenco **Agent that writes the code** (Agente che scrive il codice), a sinistra di ogni pagina, sceglie l'agente. Puoi cambiarlo in ogni momento: il design e il codice restano, e l'agente successivo continua da lì.
+
+Ogni agente è un programma del suo produttore, con il proprio account, prezzo e limiti. Se non è installato, la pagina CODE AGENT mostra come installarlo:
+
+| Agente | Produttore | Installazione |
+| --- | --- | --- |
+| [Claude Code](https://claude.com/product/claude-code) | Anthropic | Windows: `irm https://claude.ai/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://claude.ai/install.sh \| bash` |
+| [Codex (ChatGPT)](https://developers.openai.com/codex/cli) | OpenAI | `npm install -g @openai/codex` |
+| [Mistral Vibe](https://docs.mistral.ai/mistral-vibe/introduction) | Mistral AI | `uv tool install mistral-vibe` |
+| [GitHub Copilot](https://github.com/features/copilot/cli) | GitHub | `npm install -g @github/copilot` |
+| [Cursor](https://cursor.com/cli) | Anysphere | Windows: `irm 'https://cursor.com/install?win32=true' \| iex`; Linux, macOS: `curl https://cursor.com/install -fsS \| bash` |
+| [Antigravity (Gemini)](https://antigravity.google) | Google | Linux, macOS: `curl -fsSL https://antigravity.google/cli/install.sh \| bash`; Windows: Vedi il suo sito web |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Google | `npm install -g @google/gemini-cli` |
+| [Qwen Code](https://github.com/QwenLM/qwen-code) | Alibaba | `npm install -g @qwen-code/qwen-code` |
+| [Grok Build](https://x.ai/cli) | xAI | Windows: `irm https://x.ai/cli/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://x.ai/cli/install.sh \| bash` |
+| [OpenCode](https://opencode.ai) | Anomaly | `npm install -g opencode-ai` |
+| [Aider](https://aider.chat) | Aider | `python -m pip install aider-install; aider-install` |
+| [Goose](https://goose-docs.ai) | Agentic AI Foundation | Linux, macOS: `curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh \| bash`; Windows: Vedi il suo sito web |
+| [Cline](https://cline.bot) | Cline | `npm install -g cline` |
+| [Kilo Code](https://kilo.ai) | Kilo | `npm install -g @kilocode/cli` |
+| [Kimi Code](https://www.kimi.com/code) | Moonshot AI | Vedi il suo sito web |
+| [Factory Droid](https://factory.ai) | Factory | `npm install -g droid` |
+| [Crush](https://github.com/charmbracelet/crush) | Charm | `npm install -g @charmland/crush` |
+| [Kiro](https://kiro.dev/cli) | Amazon | Linux, macOS: `curl -fsSL https://cli.kiro.dev/install \| bash`; Windows: Vedi il suo sito web |
+| [Auggie](https://www.augmentcode.com) | Augment Code | `npm install -g @augmentcode/auggie` |
+| [Continue](https://www.continue.dev) | Continue | `npm install -g @continuedev/cli` |
+| [OpenHands](https://openhands.dev) | OpenHands | `uv tool install openhands` |
+| [Junie](https://www.jetbrains.com/junie) | JetBrains | Linux, macOS: `curl -fsSL https://junie.jetbrains.com/install.sh \| bash`; Windows: Vedi il suo sito web |
+
+**Another agent** (Altro agente) avvia un tuo comando: `{file}` è sostituito dal file della richiesta, e `{prompt}` da una frase che rimanda ad esso.
+
+ChatGPT, Le Chat, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity, Qwen e Kimi si usano anche come pagine web. Non possono leggere la tua cartella: MCPSoftMaker copia la richiesta e il design, tu li incolli nella pagina, poi metti i file della risposta nella cartella del codice sorgente.
+
+Alcuni agenti possono lavorare solo se hanno il permesso di eseguire qualsiasi comando senza chiedere. MCPSoftMaker non li avvia finché non spunti la casella che lo permette. Fallo solo in un progetto che puoi recuperare con Git.
+
+Solo Claude Code è stato provato con MCPSoftMaker. Gli altri agenti sono avviati come indicava la documentazione dei loro produttori nel dicembre 2026, e possono cambiare.
+
+Un agente che accetta i server MCP può usare anche gli strumenti di MCPSoftMaker: dagli il comando `MCPSoftMaker --mcp`, con il percorso completo del programma.
+
 ### Senza Claude Code
 
 Per un progetto C#, **RUN** scrive il programma dal disegno prima di avviarlo, e **WRITE THE PROGRAM** lo fa in qualsiasi momento. Non servono né IA né account. Funziona con Avalonia (computer e mobile), WPF, Windows Forms, Razor Pages, MVC, Blazor Server, Minimal API, Controllers e FastEndpoints, e con SQLite, JSON e CSV.
@@ -355,6 +410,8 @@ Per un progetto C#, **RUN** scrive il programma dal disegno prima di avviarlo, e
 | `tests/<Name>.Tests/DesignTests.cs` | I test del disegno |
 
 L'elenco sotto i pulsanti dice che cosa resta da completare, con il file. Una condizione o un calcolo deve essere una formula, come `Stock > 0` o `Price * Quantity`: una frase diventa una domanda all'utente. Tutto ciò che richiede un accesso o un ruolo resta chiuso finché non hai scritto chi ha il diritto in `AppRights.cs`. Per gli altri linguaggi, per .NET MAUI e Blazor WebAssembly, e per i file XML e i server di database, usa Claude Code o il tuo editor.
+
+**Anche Python.** Lo stesso funziona con Tkinter, Flask, Bottle e FastAPI (pagine o rotte), con il Python del computer (3.10 o successivo). Le cartelle sono allora `app/designed` e `app/custom`, e i test sono in `tests/test_designed.py`.
 
 ## 12. RUN
 
@@ -380,6 +437,39 @@ I comandi sono nell'appendice A. `<Name>.Api` può essere avviato allo stesso mo
 4. La versione, le note e la data sono registrate.
 
 Se la compilazione fallisce, la versione precedente resta com'era. .NET MAUI per telefoni, Expo e le viste Android non possono essere finalizzati.
+
+### Lo stesso programma in un altro linguaggio
+
+Il primo elenco di **RUN** contiene tutti i framework che fanno lo stesso tipo di programma, quello del progetto per primo. Per una finestra C#, scegli per esempio **Python - Tkinter**, poi fai clic su **RUN**: il programma viene scritto, compilato e avviato in `versions/<framework>`. Il disegno e i dati sono gli stessi, e il primo programma non cambia.
+
+![RUN](../images/run-language.png)
+
+*RUN: lo stesso disegno, pronto a partire in Python.*
+
+MCPSoftMaker scrive tutto il programma in C# e in Python, con i framework elencati nel capitolo 11. Per gli altri scrive i primi file, e **WRITE WITH AI** prepara la richiesta. **FINALIZE** agisce solo sul linguaggio del progetto.
+
+### Dare il programma ad altre persone: PACKAGE
+
+**PACKAGE**, a destra di **STOP**, crea gli installatori. Hanno le stesse pagine dell'installatore di MCPSoftMaker, in undici lingue: installare, riparare e disinstallare.
+
+![PACKAGE](../images/package.png)
+
+*PACKAGE: i sistemi, i testi dell'installatore e la firma.*
+
+1. Scegli **WINDOWS**, **LINUX**, **MACOS** o tutti e tre.
+2. Controlla il nome, la versione, l'editore, l'avviso da accettare e l'icona.
+3. Scegli una firma se hai un certificato, poi fai clic su **CREATE**. Prima si eseguono i test.
+
+| Programma | Sistemi | Che cosa serve al suo utente |
+| --- | --- | --- |
+| C# | Windows, Linux, macOS (WPF e Windows Forms: solo Windows) | Niente |
+| Python | Windows, Linux, macOS | Python 3.10 o successivo, e Internet al primo avvio per i pacchetti |
+| Rust | Il sistema del tuo computer | Niente |
+| Altri linguaggi, telefoni | Nessuno | Scegli C# o Python in RUN: il disegno è lo stesso |
+
+Gli installatori e il loro `SHA256SUMS` sono in `dist/installers` del progetto, o nella cartella che scegli. I tuoi dati, i tuoi file `.env` e i test non vi sono inclusi. Un programma installato tiene i dati nella cartella del suo utente, e la disinstallazione non li elimina. Per creare un installatore serve l'SDK .NET, anche per un programma Python.
+
+**Firma.** Su Windows, un certificato del computer (anche di una carta o di un servizio online come SimplySign) o un file PFX firma il programma e il suo installatore, con una marca temporale. La password non viene mai salvata. Per Linux, GnuPG scrive una firma accanto all'installatore. Per macOS, la firma si fa solo su un Mac.
 
 ## 13. PROJECTS
 
@@ -474,9 +564,9 @@ Ascolta su `http://127.0.0.1:5080`, solo per questo computer. Con la variabile `
 
 | Installazione | Comando |
 | --- | --- |
-| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
-| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp` |
-| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/MCPSoftMaker --mcp` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp` |
 
 | Strumento | Che cosa fa |
 | --- | --- |
@@ -496,12 +586,13 @@ Ascolta su `http://127.0.0.1:5080`, solo per questo computer. Con la variabile `
 | `add_data_source` | Aggiunge un database o un file a un disegno. Non crea il file. |
 | `add_function` | Aggiunge una funzione fatta di passi che si eseguono uno dopo l'altro. |
 | `set_properties` | Imposta le proprietà di una schermata, di un plug, di un collegamento, di una funzione, di un passo o di una fonte di dati. Senza valori, elenca quelle che questo oggetto può avere. |
+| `set_colors` | Dà un tema di colori a tutte le schermate o a una di esse, e ai loro pulsanti. |
 | `create_text_generator` | Addestra un piccolo modello linguistico sui testi dell'utente, su questo computer, e lo aggiunge al progetto come codice C# portabile. Richiede il numero di minuti dato. Imita uno stile: non conosce fatti e non risponde a domande. |
 | `create_text_classifier` | Addestra un modello che smista i testi in categorie, da un file CSV, e lo aggiunge al progetto come codice C# portabile. |
 | `add_ollama_model` | Aggiunge il client C# di un grande modello esistente (LLM, o multimodale) eseguito da Ollama. Non scarica il modello. |
 | `create_api_server` | Aggiunge al progetto un server API REST in C#, con una route per ognuno dei suoi modelli IA, o aggiorna queste route. |
 | `quick_create` | Crea in una volta le tabelle, le schermate o le route, i legami e le funzioni di un programma, da ciò che gestisce. |
-| `write_program` | Scrive il codice sorgente di un programma C# dal suo disegno, senza alcun modello, e restituisce ciò che resta da completare. |
+| `write_program` | Scrive il codice sorgente di un programma C# o Python dal suo disegno, senza alcun modello, e restituisce ciò che resta da completare. |
 | `add_ready_screens` | Disegna schermate pronte con le loro funzioni, da modificare in seguito: scienza, amministrazione, finanza, montaggio video e audio, videogioco. |
 | `create_agent` | Aggiunge un agente IA al programma dell'utente, come codice C#: uno semplice, o uno ricorsivo che affida lavoro ad altri agenti. Lo stesso nome cambia i suoi parametri. |
 | `add_skill` | Aggiunge una skill di Claude Code a un progetto, in .claude/skills. Non sostituisce mai una skill esistente. |
@@ -528,7 +619,7 @@ SYNCHRONIZE registra le modifiche, riceve quelle di GitHub, poi invia le tue. Un
 | Programmi C# e Rust finalizzati | `apps`, accanto al database |
 | Lingua dell'interfaccia | `language.txt`, accanto al database |
 | Vista dell'interfaccia | `view.txt`, accanto al database |
-| Programma installato ed esempi | `%LOCALAPPDATA%\Programs\MCPSoftMaker` su Windows, `~/.local/opt/mcpsoftmaker` su Linux, `~/Applications/MCPSoftMaker.app` su macOS |
+| Programma installato ed esempi | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` su Windows, `~/.local/opt/mcpsoftmaker-demo` su Linux, `~/Applications/MCPSoftMaker Demo.app` su macOS |
 | Disegno letto da Claude Code | `.softmaker/DESIGN.md`, in ogni progetto |
 | Parametri degli agenti | `.softmaker/agents`, nel progetto |
 | Strumenti di Claude Code | `.claude` e `.mcp.json`, nel progetto |
@@ -595,6 +686,9 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 - I Dockerfile e i workflow GitHub Actions non sono stati eseguiti.
 - Gli agenti sono stati provati con server Claude e Ollama simulati.
 - L'interfaccia e i documenti inglesi sono il riferimento: le traduzioni sono state scritte da Claude e non sono state verificate da persone madrelingua.
+- I programmi Python che MCPSoftMaker scrive sono stati provati su Windows, con Python 3.13.
+- Gli installatori di PACKAGE sono stati creati su Windows per i tre sistemi. Quelli di Windows sono stati provati: installazione e disinstallazione. Quelli di Linux e macOS non sono stati avviati, quelli dei programmi Rust non sono stati creati, e la firma di Apple non è stata provata.
+- Solo Claude Code è stato provato con MCPSoftMaker. Gli altri agenti sono avviati come indicava la documentazione dei loro produttori nel dicembre 2026, e possono cambiare.
 - Rileggi e prova sempre il codice generato prima di pubblicarlo.
 
 ## Appendice A. Framework e i loro comandi
@@ -655,6 +749,10 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Administration | **LoginForm** (Nome e password, con gli errori e l'accesso in corso), **UserTable** (Utenti del programma: cercare, aggiungere, disattivare), **RoleMatrix** (Permessi di ogni ruolo), **AuditLog** (Chi ha fatto che cosa e quando. Si legge soltanto, non si modifica mai), **CalendarView** (Calendario con eventi: giorno, settimana o mese), **ApprovalList** (Richieste da approvare o rifiutare, con un commento), **DocumentList** (Documenti con le loro versioni e la ricerca), **InvoiceEditor** (Fattura o preventivo: righe, imposte e totale), **EmployeeTable** (Dipendenti e le loro schede), **StockTable** (Scorte con un avviso sotto il minimo), **SignatureBox** (Firma tracciata con il puntatore o il dito), **KpiTile** (Un dato importante con la sua variazione), **PrintPreview** (Pagine come saranno stampate o salvate in PDF), **SettingsForm** (Impostazioni del programma, controllate prima di essere salvate) |
 | Video and audio | **VideoPlayer** (Video con riproduzione, pausa, fotogramma per fotogramma e tempo), **Timeline** (Tracce video e audio: spostare, tagliare e rifilare le clip, con la testina), **MediaBin** (File importati con miniatura e durata, da trascinare sulla timeline), **WaveformView** (Forma di un suono, per sceglierne una parte), **AudioMixer** (Livello, bilanciamento, muto e assolo per ogni traccia), **Equalizer** (Livello di ogni banda di frequenze), **LevelMeter** (Livello del suono, con un segnale quando è troppo forte), **EffectsPanel** (Effetti per la clip scelta e le loro impostazioni), **TransitionsPanel** (Transizioni tra due clip), **ColorPanel** (Colori dell'immagine, con una vista prima e dopo), **SubtitleEditor** (Sottotitoli, letti e salvati in SRT o VTT), **RecorderPanel** (Registra una sorgente che l'utente ha scelto e vede), **ExportPanel** (Scrive il risultato, con l'avanzamento e un modo per fermarsi) |
 | Games | **GameCanvas** (Area in cui il gioco è disegnato, con un passo di tempo fisso), **SpriteView** (Immagine che si muove, con le sue animazioni e i suoi limiti), **TileMap** (Mappa fatta di tessere, con quelle che fermano il giocatore), **Hud** (Informazioni disegnate sopra il gioco), **HealthBar** (Salute o energia di un personaggio), **Inventory** (Oggetti del giocatore: usare, spostare, lasciare), **Minimap** (Piccola mappa con la posizione del giocatore), **DialogueBox** (Discorso di un personaggio e risposte del giocatore), **VirtualJoystick** (Joystick su uno schermo tattile), **GameMenu** (Primo menu e menu di pausa), **LevelSelector** (Livelli, con quelli ancora bloccati), **ScoreBoard** (Migliori punteggi) |
+| Mathematics | **NumberInput** (Numero scritto dall'utente, controllato durante la digitazione), **ResultBox** (Risultato di un calcolo, in sola lettura), **EquationEditor** (Equazione scritta dall'utente e mostrata come in un libro), **GeometryCanvas** (Punti, rette, cerchi e angoli che l'utente sposta), **VectorGrid** (Vettori che l'utente compila), **GraphCanvas** (Grafo di punti e linee, con il percorso più breve) |
+| Physics | **QuantityInput** (Grandezza fisica: un numero con la sua unità nel suggerimento), **CircuitEditor** (Circuito elettrico: componenti, fili, tensione e corrente), **OscilloscopeView** (Segnale nel tempo, con periodo e ampiezza), **TrajectoryView** (Percorso di un corpo in moto, con velocità e forze), **OpticsBench** (Raggi di luce attraverso lenti e specchi), **InstrumentDial** (Quadrante di uno strumento, con limiti e allarme) |
+| Biology | **SequenceEditor** (Sequenza di DNA, RNA o proteina scritta o incollata dall'utente), **SequenceAlignment** (Sequenze allineate, con le differenze a colori), **SpeciesTree** (Albero di parentela tra specie o sequenze), **MicroscopeView** (Immagine al microscopio con la scala, per misurare e contare le cellule), **PlateGrid** (Piastra a pozzetti, con il campione e il valore di ognuno), **PopulationPlot** (Crescita di una o più popolazioni nel tempo) |
+| Communication | **ConversationList** (Conversazioni dell'utente, dalla più recente), **MessageList** (Messaggi di una conversazione, in ordine di tempo), **MessageBox** (Messaggio scritto dall'utente, su più righe), **ContactPicker** (Persona da scegliere tra i contatti), **CallPanel** (Chiamata vocale o video, con la durata), **PresenceLight** (Dice chi è in linea, occupato o assente) |
 
 ### Di un'applicazione mobile, in più
 
@@ -743,6 +841,24 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Email | Filter email | Ordina i messaggi in arrivo con regole |
 | Email | Start email server | Riceve messaggi con SMTP su IPv4 e IPv6 |
 | Email | Receive email | Prende il messaggio successivo ricevuto dal server |
+| Mathematics | Evaluate formula | Calcola la formula scritta dall'utente nel passo precedente |
+| Mathematics | Derive or integrate | Pendenza di una funzione, o area sotto la curva |
+| Mathematics | Compute matrices | Prodotto, inversa e determinante, dopo il controllo delle dimensioni |
+| Mathematics | Find shortest way | Percorso più breve tra due punti di un grafo |
+| Mathematics | Draw random numbers | Numeri estratti tra due limiti, per una prova o un gioco |
+| Physics | Compute motion | Posizione e velocità successive di un corpo dalle sue forze |
+| Physics | Compute circuit | Tensione e corrente in ogni parte di un circuito |
+| Physics | Trace light | Percorso della luce attraverso lenti e specchi |
+| Physics | Compute wave | Altezza di un'onda in ogni luogo e istante |
+| Biology | Read sequence | Legge una sequenza di DNA, RNA o proteina, come un file FASTA |
+| Biology | Align sequences | Trova ciò che due sequenze hanno in comune |
+| Biology | Translate sequence | Trasforma il DNA in RNA e in una proteina |
+| Biology | Count cells | Conta e misura le cellule di un'immagine |
+| Biology | Compute growth | Dimensione successiva di una popolazione da crescita e limite |
+| Communication | Send message | Invia un messaggio a una persona o a un gruppo, con una connessione cifrata |
+| Communication | Receive messages | Legge i nuovi messaggi di una conversazione |
+| Communication | Start call | Chiama una persona, dopo il permesso dell'utente per microfono e fotocamera |
+| Communication | Send file | Invia un file scelto dall'utente, con l'avanzamento |
 | General | Show message | Informa l'utente |
 | General | Instruction | Qualsiasi altro passo, descritto con parole tue |
 
@@ -839,15 +955,22 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | AI | IA |
 | ALL GROUPS | TUTTI I GRUPPI |
 | APPLICATIONS | APPLICAZIONI |
-| ASK CLAUDE TO FIX | FAI CORREGGERE |
+| ASK AI TO FIX | CORREGGI CON IA |
 | BACK | INDIETRO |
+| Biology | Biologia |
 | BROWSE | SFOGLIA |
+| CallPanel | Pannello chiamata |
 | CANCEL | ANNULLA |
 | CHECK | VERIFICA |
-| CLAUDE CODE | CLAUDE CODE |
+| CircuitEditor | Editor di circuiti |
+| CODE AGENT | AGENTE CODICE |
+| COLORS | COLORI |
 | CLAUDE TOOLS | TOOL CLAUDE |
 | CLOSE | CHIUDI |
+| Communication | Comunicazione |
+| ContactPicker | Scelta contatto |
 | CONTENT | CONTENUTO |
+| ConversationList | Conversazioni |
 | CREATE ITS SCREENS | CREA LE SUE SCHERMATE |
 | CREATE PROJECT | CREA IL PROGETTO |
 | CREATE REST API SERVER | CREA SERVER REST API |
@@ -860,6 +983,7 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | DELETE | ELIMINA |
 | DESIGN | DISEGNO |
 | DUPLICATE | DUPLICA |
+| EquationEditor | Editor di equazioni |
 | EXAMPLES | ESEMPI |
 | EXECUTE | ESEGUI |
 | EXPERT | ESPERTO |
@@ -868,9 +992,10 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | FILE | FILE |
 | FINALIZE | FINALIZZA |
 | FOLDER MISSING | CARTELLA ASSENTE |
-| FOLDER | CARTELLA |
 | FUNCTIONS | FUNZIONI |
 | GENERATE | GENERA |
+| GeometryCanvas | Figura geometrica |
+| GraphCanvas | Grafo |
 | I ACCEPT | ACCETTO |
 | IMPORT A PROGRAM | IMPORTA UN PROGRAMMA |
 | IMPORT A PROJECT | IMPORTA UN PROGETTO |
@@ -878,13 +1003,18 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | IMPORT | IMPORTA |
 | IN PROGRESS | IN CORSO |
 | INSTALL | INSTALLA |
+| InstrumentDial | Quadrante |
 | LAUNCH | AVVIA |
-| LEAVE FOR CLAUDE CODE | LASCIA A CLAUDE CODE |
+| LEAVE FOR THE AGENT | LASCIA ALL'AGENTE |
 | LINKS | LEGAMI |
 | LIST INSTALLED | ELENCA INSTALLATI |
 | LIVE PREVIEW | ANTEPRIMA DAL VIVO |
 | LOCK | BLOCCA |
 | LOCKED | BLOCCATO |
+| Mathematics | Matematica |
+| MessageBox | Casella messaggio |
+| MessageList | Elenco messaggi |
+| MicroscopeView | Vista al microscopio |
 | MODELS | MODELLI |
 | NEW DATABASE | NUOVO DATABASE |
 | NEW FIELD | NUOVO CAMPO |
@@ -895,23 +1025,37 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | NEW VERSION | NUOVA VERSIONE |
 | NEXT | AVANTI |
 | NO | NO |
+| NumberInput | Campo numerico |
 | OPEN EDITOR | APRI EDITOR |
 | OPEN IN BROWSER | APRI NEL BROWSER |
 | OPEN WORKSPACE | APRI IL PROGETTO |
 | OPEN | APRI |
+| OpticsBench | Banco ottico |
+| OscilloscopeView | Oscilloscopio |
+| PACKAGE | PACCHETTO |
 | PALETTE | TAVOLOZZA |
+| Physics | Fisica |
+| PlateGrid | Piastra a pozzetti |
+| PopulationPlot | Curva di popolazione |
+| PresenceLight | Spia di presenza |
 | PROJECT | PROGETTO |
 | PROJECTS | PROGETTI |
 | PROPERTIES | PROPRIETÀ |
+| QuantityInput | Campo di grandezza |
 | QUICK CREATION | CREAZIONE RAPIDA |
 | READ THE FILE | LEGGI IL FILE |
 | REFRESH | AGGIORNA |
 | REMOVE | RIMUOVI |
 | RENAME | RINOMINA |
+| ResultBox | Risultato |
 | RUN | ESEGUI |
 | RUNNING | IN CORSO |
 | SAVE | SALVA |
+| SequenceAlignment | Allineamento |
+| SequenceEditor | Editor di sequenze |
 | SIMPLE | SEMPLICE |
+| SOURCE FOLDER | CARTELLA SORGENTE |
+| SpeciesTree | Albero delle specie |
 | SQL OF THE DESIGN | SQL DEL DISEGNO |
 | SQL | SQL |
 | START AGAIN | RICOMINCIA |
@@ -921,11 +1065,13 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | STRUCTURE | STRUTTURA |
 | SYNCHRONIZE | SINCRONIZZA |
 | TEST | PROVA |
+| TrajectoryView | Traiettoria |
 | TRY THIS FUNCTION | PROVA QUESTA FUNZIONE |
 | TRY THIS SCREEN | PROVA QUESTA SCHERMATA |
 | TRY | PROVA |
 | UNLOCK | SBLOCCA |
 | UPDATE THE FILE | ADEGUA IL FILE |
+| VectorGrid | Griglia di vettori |
 | VIEW PAGE | VEDI LA PAGINA |
 | VIEW PROCESS | VEDI IL PROCESSO |
 | VIEW SCREEN | VEDI LA SCHERMATA |
@@ -935,7 +1081,7 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | WIDE VIEW | LARGA |
 | WORKING PROGRAM | PROGRAMMA PRONTO |
 | WRITE THE PROGRAM | SCRIVI IL PROGRAMMA |
-| WRITE WITH CLAUDE | SCRIVI CON CLAUDE |
+| WRITE WITH AI | SCRIVI CON L'IA |
 | YES | SÌ |
 | AiChat | Chat IA |
 | AiModel | Modello IA |

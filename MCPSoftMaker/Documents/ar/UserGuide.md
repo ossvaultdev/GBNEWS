@@ -66,15 +66,17 @@ git config --global user.email "you@example.com"
 
 نزّل برنامج التثبيت الخاص بنظامك من مجلد [Installation](../../Installation)، ثم اتبع [دليل التثبيت](Installation.md). يوجد الكود المصدري في مستودع خاص.
 
+**نسخة تجريبية.** تحتوي برامج التثبيت هذه على النسخة التجريبية من MCPSoftMaker: كل الوظائف لمدة 10 دقائق. ثم تنتظر 10 دقائق قبل تشغيلها من جديد. تستمر الدقائق العشر عند إغلاق النافذة، ويشاركها خادم MCP. مشاريعك محفوظة، والبرامج التي تصنعها ليس لها حد زمني.
+
 ### 2.3 تثبيته مع أيقونة
 
 بعد تثبيت MCPSoftMaker، شغّله من أيقونته:
 
 | النظام | الأيقونة | مجلد البرنامج |
 | --- | --- | --- |
-| Windows | على سطح المكتب | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
-| Linux وأنظمة Unix الأخرى | في قائمة التطبيقات. وفي الطرفية: `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
-| macOS | في مجلد التطبيقات داخل مجلدك الشخصي | `~/Applications/MCPSoftMaker.app` |
+| Windows | على سطح المكتب | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` |
+| Linux وأنظمة Unix الأخرى | في قائمة التطبيقات. وفي الطرفية: `~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker-demo` |
+| macOS | في مجلد التطبيقات داخل مجلدك الشخصي | `~/Applications/MCPSoftMaker Demo.app` |
 
 ### 2.4 اختيار لغتك
 
@@ -97,11 +99,11 @@ git config --global user.email "you@example.com"
 ```
 
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
 # Linux
 claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 </div>
@@ -178,7 +180,7 @@ claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Content
 
 زران في أعلى يمين النافذة يحددان العرض:
 
-- **SIMPLE**: العرض الأول. يطلب الاسم والوصف والمجلد واللغة والنوع والتخزين فقط، وله خمس صفحات: DESIGN وLINKS وDATA وCLAUDE CODE وRUN. ويختار MCPSoftMaker الباقي.
+- **SIMPLE**: العرض الأول. يطلب الاسم والوصف والمجلد واللغة والنوع والتخزين فقط، وله خمس صفحات: DESIGN وLINKS وDATA وCODE AGENT وRUN. ويختار MCPSoftMaker الباقي.
 - **EXPERT**: كل الخيارات وكل الصفحات. يصف هذا الدليل هذا العرض.
 
 يمكنك التغيير في أي وقت: لا يضيع شيء، ويُحفظ اختيارك للمرة التالية. أبق المؤشر ثانيتين على إطار عمل أو مكوّن لتقرأ فائدته. خيارات GitHub غير محددة في البداية: حددها عندما يكون المشروع على GitHub.
@@ -323,7 +325,7 @@ index OrdersByState on Orders: State
 
 | الكائن | PROPERTIES | ACTIONS |
 | --- | --- | --- |
-| الشاشة | **Title** (العنوان), **Color theme** (سمة الألوان), **First screen** (الشاشة الأولى), **Sign-in required** (تسجيل الدخول إلزامي) | **DUPLICATE** (تكرار), **ADD A SCREEN OPENED BY THIS ONE** (إضافة شاشة تفتحها هذه), **WRITE THIS SCREEN WITH CLAUDE** (كتابة هذه الشاشة مع CLAUDE) |
+| الشاشة | **Title** (العنوان), **Color theme** (سمة الألوان), **First screen** (الشاشة الأولى), **Sign-in required** (تسجيل الدخول إلزامي) | **DUPLICATE** (تكرار), **ADD A SCREEN OPENED BY THIS ONE** (إضافة شاشة تفتحها هذه), **WRITE THIS SCREEN WITH AI** (كتابة هذه الشاشة بالذكاء) |
 | العنصر | **Data shown** (البيانات المعروضة), **Required** (إلزامي), **Format to check** (الصيغة المطلوب فحصها), **Text color** (لون النص), **Keyboard shortcut** (اختصار لوحة المفاتيح) | **DUPLICATE** (تكرار), **CENTER** (توسيط), **FULL WIDTH** (العرض الكامل), **ADD ITS FUNCTION** (إضافة دالته) |
 | الرابط | **How it opens** (طريقة الفتح), **Transition** (الانتقال), **Only when** (فقط عندما) | **REVERSE** (عكس), **ADD THE LINK BACK** (إضافة رابط العودة), **ADD THE BUTTON THAT OPENS IT** (إضافة الزر الذي يفتحها) |
 | الدالة والخطوة | **When it runs** (وقت التنفيذ), **Keep the result as** (حفظ النتيجة باسم), **If it fails** (عند الفشل), **Number of tries** (عدد المحاولات) | **DUPLICATE** (تكرار), **ADD THE NEXT STEP** (إضافة الخطوة التالية), **INSERT A STEP** (إدراج خطوة), **ARRANGE THE STEPS** (ترتيب الخطوات) |
@@ -345,13 +347,27 @@ index OrdersByState on Orders: State
 
 *المعاينة المباشرة: يعمل البرنامج قبل كتابة شفرته.*
 
+### 5.8 الألوان
+
+يغيّر زر **COLORS** (الألوان) في DESIGN ألوان الشاشات وصفحات الويب، في SIMPLE وفي EXPERT:
+
+- اختر سمة: فاتح، ليل، محيط، غابة، غروب، وردي، بنفسجي، رمل، أردواز أو تباين عالٍ.
+- أو اختر بنفسك لون الخلفية والنصوص والأزرار. يغيّر **On every screen** (في كل الشاشات) البرنامج كله دفعة واحدة.
+- لكل عنصر لون نص (**Text color**) ولون خلفية (**Background color**) خاصان به في خصائصه. يعطيهما **USE THESE COLORS EVERYWHERE** للعناصر الأخرى من النوع نفسه.
+
+![DESIGN](../images/colors.png)
+
+*صفحة DESIGN بألوان المحيط.*
+
+يبقى النص الذي ليس له لون خاص مقروءا: يختار MCPSoftMaker لونا داكنا أو فاتحا حسب الخلفية. تستخدم المعاينة والبرنامج الذي يكتبه MCPSoftMaker الألوان نفسها.
+
 ## 6. جعل Claude Code يكتب البرنامج
 
-![صفحة CLAUDE CODE](../images/claude-code.png)
+![صفحة CODE AGENT](../images/claude-code.png)
 
-*CLAUDE CODE: طلبك، ثم الإجابة.*
+*CODE AGENT: طلبك، ثم الإجابة.*
 
-1. افتح **CLAUDE CODE**.
+1. افتح **CODE AGENT**.
 2. انقر على **WHOLE DESIGN** لطلب البرنامج كله، أو اكتب طلبًا أصغر مثل: «اكتب الدالة Checkout واختباراتها».
 3. انقر على **GENERATE**. يقرأ Claude Code التصميم ويكتب الملفات ثم يبني ويختبر.
 4. اقرأ إجابته: تذكر ما يعمل وما تبقّى.
@@ -366,6 +382,18 @@ index OrdersByState on Orders: State
 
 يمكن لـ Claude Code تغيير ملفات المشروع وتشغيل أوامر البناء والاختبار والحزم الخاصة به. ويُرفض أي أمر آخر. ويستخدم حسابك في Claude وحدوده.
 
+### اختيار الوكيل
+
+تختار القائمة **Agent that writes the code** (الوكيل الذي يكتب الشيفرة)، في جانب كل صفحة، الوكيل. يمكنك تغييره في أي وقت: يبقى التصميم والشيفرة، ويواصل الوكيل التالي العمل منهما.
+
+لا يستطيع بعض الوكلاء العمل إلا إذا سُمح لهم بتشغيل أي أمر دون سؤال. لا يشغّلهم MCPSoftMaker حتى تضع علامة في المربع الذي يسمح بذلك. افعل ذلك فقط في مشروع يمكنك استرجاعه باستخدام Git.
+
+يمكن أيضا استخدام ChatGPT وLe Chat وClaude وGemini وCopilot وDeepSeek وGrok وPerplexity وQwen وKimi كصفحات ويب. لا يمكنها قراءة مجلدك: ينسخ MCPSoftMaker الطلب والتصميم، وتلصقهما في الصفحة، ثم تضع ملفات الإجابة في مجلد الشيفرة المصدرية.
+
+لم يُجرَّب مع MCPSoftMaker إلا Claude Code. تُشغَّل الوكلاء الآخرون كما ورد في وثائق منتجيها في ديسمبر 2026، وقد تتغير.
+
+جدول الوكلاء وطريقة تثبيتهم في الفصل 11 من [الدليل المرجعي](Guide.md).
+
 ### بدون Claude Code
 
 في مشروع C# يكتب **RUN** البرنامج من التصميم قبل تشغيله، ويفعل **WRITE THE PROGRAM** ذلك في أي وقت. لا حاجة إلى ذكاء اصطناعي ولا إلى حساب. يعمل هذا مع Avalonia (الحاسوب والهاتف) وWPF وWindows Forms وRazor Pages وMVC وBlazor Server وMinimal API وControllers وFastEndpoints، ومع SQLite وJSON وCSV.
@@ -377,6 +405,8 @@ index OrdersByState on Orders: State
 | `tests/<Name>.Tests/DesignTests.cs` | اختبارات التصميم |
 
 تقول القائمة تحت الأزرار ما بقي إكماله، مع الملف. يجب أن يكون الشرط أو الحساب صيغة، مثل `Stock > 0` أو `Price * Quantity`: وتصبح الجملة سؤالا للمستخدم. يبقى كل ما يتطلب تسجيل الدخول أو دورا مغلقا حتى تكتب من له الحق في `AppRights.cs`. للغات الأخرى، ولـ .NET MAUI وBlazor WebAssembly، ولملفات XML وخوادم قواعد البيانات، استخدم Claude Code أو محررك.
+
+**وPython أيضا.** يعمل الأمر نفسه مع Tkinter وFlask وBottle وFastAPI (صفحات أو مسارات)، باستخدام Python الموجود على الحاسوب (3.10 أو أحدث). عندئذ يكون المجلدان `app/designed` و`app/custom`، والاختبارات في `tests/test_designed.py`.
 
 ## 7. التشغيل والاختبار والاعتماد النهائي
 
@@ -391,8 +421,9 @@ index OrdersByState on Orders: State
 | RUN | يبني البرنامج ويبدؤه. في المرة الأولى يثبّت أيضًا حزم مشروع Python أو Node.js داخل مجلده |
 | TEST | يشغّل الاختبارات الآلية |
 | STOP | ينهي البرنامج. وإغلاق نافذته يفعل الشيء نفسه |
+| PACKAGE | ينشئ برامج تثبيت البرنامج لأنظمة Windows وLinux وmacOS |
 | OPEN IN BROWSER | يظهر عندما يكون برنامج الويب جاهزًا |
-| ASK CLAUDE TO FIX | يظهر بعد الفشل. يُعدّ طلبًا يتضمن نهاية المخرجات: اقرأه ثم انقر على GENERATE |
+| ASK AI TO FIX | يظهر بعد الفشل. يُعدّ طلبًا يتضمن نهاية المخرجات: اقرأه ثم انقر على GENERATE |
 
 إذا كان للمشروع خادم REST API، فإن القائمة على يسار **RUN** تحدد ما يُشغَّل.
 
@@ -409,6 +440,39 @@ index OrdersByState on Orders: State
 إذا طلبت التعمية أو الحماية من العبث، يُقوَّى برنامج C#‎ هنا: تُخفى سلاسله على نسخة، فلا يُغيَّر مصدرك أبدًا، ويرفض البرنامج النهائي العمل تحت منقّح ويُختم بتجزئته الخاصة.
 
 لا يمكن اعتماد تطبيق الهاتف لأنه يعمل على هاتف. أما PWA ونسخة الحاسوب من تطبيق Avalonia للجوال فيمكن اعتمادهما.
+
+### البرنامج نفسه بلغة أخرى
+
+تحتوي القائمة الأولى في **RUN** على كل أطر العمل التي تنشئ النوع نفسه من البرامج، وإطار المشروع أولها. لنافذة C# اختر مثلا **Python - Tkinter** ثم انقر **RUN**: يُكتب البرنامج ويُبنى ويبدأ في `versions/<framework>`. التصميم والبيانات هي نفسها، ولا يتغير البرنامج الأول.
+
+![RUN](../images/run-language.png)
+
+*RUN: التصميم نفسه جاهز للبدء بلغة Python.*
+
+يكتب MCPSoftMaker البرنامج كله بلغة C# وبلغة Python، مع أطر العمل المذكورة في الفصل 6. وللأطر الأخرى يكتب الملفات الأولى، ويُعدّ **WRITE WITH AI** الطلب. يعمل **FINALIZE** على لغة المشروع فقط.
+
+### إعطاء البرنامج لأشخاص آخرين: PACKAGE
+
+ينشئ **PACKAGE**، إلى يمين **STOP**، برامج تثبيت. لها صفحات برنامج تثبيت MCPSoftMaker نفسها، بإحدى عشرة لغة: التثبيت والإصلاح وإلغاء التثبيت.
+
+![PACKAGE](../images/package.png)
+
+*PACKAGE: الأنظمة ونصوص برنامج التثبيت والتوقيع.*
+
+1. اختر **WINDOWS** أو **LINUX** أو **MACOS** أو كلها معا.
+2. راجع الاسم والإصدار والناشر والإشعار الذي يجب قبوله والأيقونة.
+3. اختر توقيعا إن كانت لديك شهادة، ثم انقر **CREATE**. تُجرى الاختبارات أولا.
+
+| البرنامج | الأنظمة | ما يحتاجه مستخدمه |
+| --- | --- | --- |
+| C# | Windows وLinux وmacOS (WPF وWindows Forms: على Windows فقط) | لا شيء |
+| Python | Windows وLinux وmacOS | Python 3.10 أو أحدث، والإنترنت عند أول تشغيل لتنزيل الحزم |
+| Rust | نظام حاسوبك | لا شيء |
+| اللغات الأخرى والهواتف | لا يوجد | اختر C# أو Python في RUN: التصميم هو نفسه |
+
+توجد برامج التثبيت وملف `SHA256SUMS` في `dist/installers` داخل المشروع، أو في المجلد الذي تختاره. لا توضع فيها بياناتك ولا ملفات `.env` ولا الاختبارات. يحفظ البرنامج المثبَّت بياناته في مجلد مستخدمه، ولا يحذفها إلغاء التثبيت. يلزم .NET SDK لإنشاء برنامج تثبيت، حتى لبرنامج Python.
+
+**التوقيع.** على Windows، توقّع شهادة من الحاسوب (أو من بطاقة أو من خدمة على الإنترنت مثل SimplySign) أو ملف PFX البرنامج وبرنامج تثبيته مع طابع زمني. لا تُحفظ كلمة المرور أبدا. لنظام Linux يكتب GnuPG توقيعا بجانب برنامج التثبيت. ولنظام macOS لا يتم التوقيع إلا على جهاز Mac.
 
 ## 8. إدارة مشاريعك
 
@@ -481,7 +545,7 @@ index OrdersByState on Orders: State
 | «أنشئ مشروع WPF باسم Shop مع مساحة عمل للمبيعات» | يُنشأ المشروع وشاشاته |
 | «أضف قاعدة بيانات SQLite فيها العملاء والطلبات» | تظهر البيانات في DATA |
 | «انسخ Shop باسم ShopTest»، «صدّر Shop إلى D:\Backup\shop.softmaker» | يُنسخ المشروع أو يُصدَّر |
-| «/softmaker work»، في مستودع GBNEWS | ينفّذ Claude الطلبات التي تركتها بواسطة LEAVE FOR CLAUDE CODE |
+| «/softmaker work»، في مستودع GBNEWS | ينفّذ Claude الطلبات التي تركتها بواسطة LEAVE FOR THE AGENT |
 
 ## 11. إرسال مشروعك إلى GitHub
 
@@ -503,7 +567,7 @@ index OrdersByState on Orders: State
 | A project is already named...<br>يوجد مشروع بالاسم نفسه بالفعل... | اختر اسمًا آخر، أو أعد تسمية المشروع الأول في PROJECTS |
 | The workspace is locked<br>مساحة العمل مقفلة | انقر على UNLOCK في رأسها |
 | RUN: a port or an address is already in use<br>RUN: منفذ أو عنوان مستخدم بالفعل | يستخدمه برنامج آخر. أوقفه في APPLICATIONS أو في نافذته الخاصة |
-| RUN: the build fails<br>RUN: يفشل البناء | انقر على ASK CLAUDE TO FIX، أو افتح المحرر |
+| RUN: the build fails<br>RUN: يفشل البناء | انقر على ASK AI TO FIX، أو افتح المحرر |
 | A test fails, the application was not finalized<br>فشل اختبار ولم يُعتمد التطبيق | صحّح البرنامج ثم اعتمده من جديد |
 | The previous version is still running<br>الإصدار السابق ما زال يعمل | أغلق البرنامج ثم اعتمده من جديد |
 | The package is damaged, or was not exported by MCPSoftMaker<br>الحزمة تالفة، أو لم يصدّرها MCPSoftMaker | صدّر المشروع من جديد: ربما انقطع الملف أثناء نقله |

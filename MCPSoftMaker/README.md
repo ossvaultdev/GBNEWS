@@ -18,24 +18,30 @@ code in a real project on your disk. It works on Windows, Linux and macOS.
 | [Examples](Examples/README.md) | 65 projects to import |
 | [All the languages](Documents/README.md) | The documents in eleven languages |
 
+**Demo version.** These installers hold the demo version of MCPSoftMaker: every function, for 10 minutes. Then you wait 10 minutes before you start it again. The 10 minutes go on when the window is closed, and the MCP server shares them. Your projects are saved, and the programs that you make have no time limit.
+
 ## Create a program in minutes, with or without Claude Code
 
 Write what the program manages, look at its screens while you write, try them, then click RUN. MCPSoftMaker
-writes the source code by itself for the C# frameworks; Claude Code, or you, can write the rest or go further.
+writes the source code by itself for the C# frameworks and for Python (Tkinter, Flask, Bottle, FastAPI);
+Claude Code, or you, can write the rest or go further.
 
 - **QUICK CREATION**: one line for each thing to manage, such as `Customers: Name, Email`. The tables, their
   links, the screens or the routes, and the functions are made at once.
 - **Preview**: VIEW SCREEN, VIEW PAGE or VIEW PROCESS, at the bottom right, runs the design with example rows
   before any code exists.
-- **WRITE THE PROGRAM**: the design becomes real C# code, without any AI. Your own code is never changed.
+- **WRITE THE PROGRAM**: the design becomes real C# or Python code, without any AI. Your own code is never changed.
+- **Another language**: in RUN, the same design also starts in the other languages of its type of program, such as Python for a C# window.
+- **PACKAGE**: makes installers for Windows, Linux and macOS, signed if you want, with the same pages as the one of MCPSoftMaker.
 - **First screen**: choose the screen that opens first, also with RUN. VIEW redraws the tree of the project
   from it.
 - **DEFINITION**: a double click or a right click on an object shows what it is, its links, all its properties
   and its actions.
 - **Several databases**: links between their tables, indexes for a faster reading, and a VIEWER that draws
   them all.
-- **Ready-made screens**: 25 sets in nine fields, among them finance, system, network, OS and communication.
+- **Ready-made screens**: 34 sets in twelve fields, among them finance, system, network, OS and communication.
   The pointer shows an image of each one.
+- **Science and messages**: plugs, steps and ready-made screens for mathematics, physics, biology and communication, with formulas that really compute.
 - **Light or dark**: the button with the moon or the sun, at the top right.
 - **DELETE**: removes a project, its folder and its GitHub repository, after you have written its name.
 
@@ -54,17 +60,21 @@ are designs to change and to have written.
 
 **3. Ask Claude Code to write the program.** It reads the design, writes the code, builds it and tests it.
 
-![The CLAUDE CODE page](Documents/images/claude-code.png)
+![The CODE AGENT page](Documents/images/claude-code.png)
 
 **4. Run it, test it and finalize it.** At any moment, from the first minute of the project.
 
 ![The RUN page](Documents/images/run.png)
 
-**5. Use the finished programs.** One click starts them, and web programs show their output.
+**5. Give it to other people.** PACKAGE makes the installers, with a signature if you want one.
+
+![PACKAGE](Documents/images/package.png)
+
+**6. Use the finished programs.** One click starts them, and web programs show their output.
 
 ![The APPLICATIONS page](Documents/images/applications.png)
 
-**6. Manage all the projects.** Duplicate, rename, export to one file, import and remove.
+**7. Manage all the projects.** Duplicate, rename, export to one file, import and remove.
 
 ![The PROJECTS page](Documents/images/projects.png)
 
@@ -78,7 +88,7 @@ are designs to change and to have written.
   language and framework, checks that MCPSoftMaker can build it, shows a validation window,
   and on your confirmation copies it into a new project, starts a Git repository and can push
   to GitHub. Build output, caches and files that can hold secrets are left out.
-- **With or without Claude Code**: designing, trying, writing C# programs from the design, running, exporting
+- **With or without Claude Code**: designing, trying, writing C# and Python programs from the design, running, exporting
   and importing all work without Claude Code. It writes the programs in the other languages, and what the
   design does not say.
 - **Local first**: the project lives in a local folder with a Git repository. An
@@ -105,10 +115,13 @@ are designs to change and to have written.
   model (LLM or multimodal).
 - **AGENTS**: simple or recursive AI agents for your program, with Claude or Ollama.
 - **CLAUDE TOOLS**: skills, sub-agents, hooks and MCP servers for Claude Code.
-- **CLAUDE CODE**: a prompt that sends the design and your request to Claude Code.
+- **CODE AGENT**: a prompt that sends the design and your request to Claude Code.
+- **Choice of the agent**: at any moment, the list on the left chooses who writes the code: Claude Code, Codex (ChatGPT), Mistral Vibe, GitHub Copilot, Gemini CLI, Cursor and 16 others, your own command, or a web page such as ChatGPT or Le Chat.
+- **COLORS**: ready-made themes, or your own colors for the background, the texts and the buttons, for one plug, one screen or the whole program, in windows and web pages.
 - **RUN**: starts and tests the program at any moment, installs the packages of Python and
   Node.js projects, and opens a web program in the browser. After a failure, one click
-  prepares the request that asks Claude Code to correct it.
+  prepares the request that asks Claude Code to correct it. A list starts the same design in another
+  language, and PACKAGE makes the installers of the program.
 - **APPLICATIONS**: the finalized programs, with their version and notes, to launch, stop,
   update or remove.
 - **PROJECTS**: duplicate, rename, export, import or remove the projects of the database.
@@ -166,8 +179,12 @@ SDK and Java; an iPhone needs a Mac with Xcode.
 ### Plugs by field and ready-made screens
 
 The palettes of DESIGN and FUNCTIONS have plugs and steps for science,
-administration, finance, video and audio, games, email and mobile. **ADD READY-MADE
+mathematics, physics, biology, communication, administration, finance, video and audio, games, email and mobile. **ADD READY-MADE
 SCREENS** draws the screens, links and functions of a whole field, which you change as you like.
+
+![DESIGN: Physics](Documents/images/science.png)
+
+![DESIGN: Colors](Documents/images/colors.png)
 
 ### C# code added to the project
 
@@ -237,7 +254,7 @@ Download the installer of your system from the [Installation](Installation) fold
 
 Claude can open the interface, import an example, create, duplicate and export projects, add screens, controls, links, data
 sources, functions, ready-made screens, models, agents, a REST server and Claude Code
-tools, read a design, and process the requests saved with **LEAVE FOR CLAUDE CODE**. The open interface shows its changes within two seconds.
+tools, read a design, and process the requests saved with **LEAVE FOR THE AGENT**. The open interface shows its changes within two seconds.
 
 ## What Claude Code may do
 
@@ -276,6 +293,8 @@ language. Other commands are refused. Review the code before you publish it.
 - The REST server answers only the local computer and has no sign-in. Add one, with
   HTTPS, before you publish it.
 - Server databases are described in the design; Claude Code writes the connection.
+- The Python programs that MCPSoftMaker writes have been tried on Windows, with Python 3.13.
+- The installers of PACKAGE have been made on Windows for the three systems. Those of Windows have been tried: install and uninstall. Those of Linux and macOS have not been started, those of Rust programs have not been made, and the signature of Apple has not been tried.
 
 ## Storage and security
 

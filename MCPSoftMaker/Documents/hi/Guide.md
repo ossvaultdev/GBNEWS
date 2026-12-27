@@ -48,7 +48,7 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 | वर्कस्पेस | MODELS | एक छोटा भाषा मॉडल बनाता है या एक बड़े का उपयोग करता है |
 | वर्कस्पेस | AGENTS | प्रोग्राम में AI एजेंट जोड़ता है |
 | वर्कस्पेस | CLAUDE TOOLS | इस प्रोजेक्ट के लिए Claude Code को उपकरण देता है |
-| वर्कस्पेस | CLAUDE CODE | प्रोग्राम लिखवाता है |
+| वर्कस्पेस | CODE AGENT | प्रोग्राम लिखवाता है |
 | वर्कस्पेस | RUN | प्रोग्राम को शुरू, परीक्षण और अंतिम रूप देता है |
 
 कोई पेज जो काम कर रहा है अपनी जगह रखता है: MCPSoftMaker आपसे काम रोकने के लिए, या प्रतीक्षा करने के लिए कहता है, इससे पहले कि वह कोई अन्य पेज खोले.
@@ -59,7 +59,7 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 | --- | --- |
 | बाईं ओर की सूची | प्रोजेक्ट, समूह के अनुसार फ़िल्टर किए गए |
 | काली पट्टी | टैब |
-| हेडर | संख्या, समूह, नाम, फ़्रेमवर्क और फ़ोल्डर, फिर OPEN EDITOR, FOLDER, SYNCHRONIZE और LOCK |
+| हेडर | संख्या, समूह, नाम, फ़्रेमवर्क और फ़ोल्डर, फिर OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE और LOCK |
 | SIMPLE, EXPERT | दृश्य: केवल वही जो छोटे प्रोग्राम को चाहिए, या सब कुछ. ऊपर दाईं ओर |
 | भाषा सूची | इंटरफ़ेस की भाषा, ऊपर दाईं ओर |
 | PROJECT | पूरे प्रोजेक्ट का ट्री. एक क्लिक वस्तु को दाएँ टैब में खोलता है |
@@ -171,7 +171,7 @@ MCPSoftMaker नामों से प्रकार और लिंक क�
 
 | वस्तु | PROPERTIES | ACTIONS |
 | --- | --- | --- |
-| स्क्रीन | **Title** (शीर्षक), **Color theme** (रंग थीम), **First screen** (पहली स्क्रीन), **Sign-in required** (साइन-इन आवश्यक) | **DUPLICATE** (डुप्लिकेट करें), **ADD A SCREEN OPENED BY THIS ONE** (इससे खुलने वाली स्क्रीन जोड़ें), **WRITE THIS SCREEN WITH CLAUDE** (CLAUDE से यह स्क्रीन लिखवाएँ) |
+| स्क्रीन | **Title** (शीर्षक), **Color theme** (रंग थीम), **First screen** (पहली स्क्रीन), **Sign-in required** (साइन-इन आवश्यक) | **DUPLICATE** (डुप्लिकेट करें), **ADD A SCREEN OPENED BY THIS ONE** (इससे खुलने वाली स्क्रीन जोड़ें), **WRITE THIS SCREEN WITH AI** (AI से यह स्क्रीन लिखवाएँ) |
 | प्लग | **Data shown** (दिखाया गया डेटा), **Required** (अनिवार्य), **Format to check** (जाँचने का प्रारूप), **Text color** (पाठ का रंग), **Keyboard shortcut** (कीबोर्ड शॉर्टकट) | **DUPLICATE** (डुप्लिकेट करें), **CENTER** (बीच में रखें), **FULL WIDTH** (पूरी चौड़ाई), **ADD ITS FUNCTION** (इसका फ़ंक्शन जोड़ें) |
 | लिंक | **How it opens** (कैसे खुलती है), **Transition** (बदलाव प्रभाव), **Only when** (केवल जब) | **REVERSE** (उलटें), **ADD THE LINK BACK** (वापसी का लिंक जोड़ें), **ADD THE BUTTON THAT OPENS IT** (इसे खोलने वाला बटन जोड़ें) |
 | फ़ंक्शन और चरण | **When it runs** (कब चलता है), **Keep the result as** (परिणाम इस नाम से रखें), **If it fails** (विफल होने पर), **Number of tries** (प्रयासों की संख्या) | **DUPLICATE** (डुप्लिकेट करें), **ADD THE NEXT STEP** (अगला चरण जोड़ें), **INSERT A STEP** (चरण डालें), **ARRANGE THE STEPS** (चरण व्यवस्थित करें) |
@@ -191,6 +191,20 @@ MCPSoftMaker नामों से प्रकार और लिंक क�
 
 *लाइव पूर्वावलोकन: कोड लिखे जाने से पहले ही प्रोग्राम काम करता है।*
 
+### रंग
+
+DESIGN का **COLORS** (रंग) बटन स्क्रीन और वेब पेजों के रंग बदलता है, SIMPLE और EXPERT दोनों में:
+
+- कोई थीम चुनें: हल्का, रात, सागर, वन, सूर्यास्त, गुलाबी, बैंगनी, रेत, स्लेट या उच्च कंट्रास्ट।
+- या पृष्ठभूमि, पाठ और बटनों का रंग स्वयं चुनें। **On every screen** (हर स्क्रीन पर) पूरे प्रोग्राम को एक साथ बदलता है।
+- हर प्लग के गुणों में उसका अपना पाठ का रंग (**Text color**) और पृष्ठभूमि का रंग (**Background color**) होता है। **USE THESE COLORS EVERYWHERE** उन्हें उसी प्रकार के बाकी प्लग को देता है।
+
+![DESIGN](../images/colors.png)
+
+*सागर रंगों के साथ DESIGN।*
+
+जिस पाठ का अपना रंग नहीं है वह भी पढ़ने योग्य रहता है: MCPSoftMaker पृष्ठभूमि के अनुसार गहरा या हल्का रंग चुनता है। पूर्वावलोकन और MCPSoftMaker का लिखा प्रोग्राम वही रंग उपयोग करते हैं।
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -207,7 +221,7 @@ MCPSoftMaker नामों से प्रकार और लिंक क�
 
 एक फ़ंक्शन एक **Event** से शुरू होता है और अपने लिंक के साथ जारी रहता है. हर चरण में एक **kind**, प्रोजेक्ट की एक **object** और एक **detail** होता है. पैलेट का **Objects of the project** फ़ील्ड आपकी स्क्रीन, प्लग, डेटा, मॉडल और एजेंट रखता है.
 
-एक **Condition** के दो लिंक होते हैं, जिनके नाम "yes" और "no" हैं. एक **Loop** बाद के चरण दोहराता है. **Instruction** कोई भी वाक्य स्वीकार करता है. **WRITE WITH CLAUDE** स्क्रीन पर फ़ंक्शन के लिए अनुरोध तैयार करता है. सभी चरण परिशिष्ट C में हैं.
+एक **Condition** के दो लिंक होते हैं, जिनके नाम "yes" और "no" हैं. एक **Loop** बाद के चरण दोहराता है. **Instruction** कोई भी वाक्य स्वीकार करता है. **WRITE WITH AI** स्क्रीन पर फ़ंक्शन के लिए अनुरोध तैयार करता है. सभी चरण परिशिष्ट C में हैं.
 
 ## 7. DATA
 
@@ -318,18 +332,18 @@ index OrdersByState on Orders: State
 
 एक हुक बिना पूछे चलता है: केवल वही कमांड जोड़ें जिन्हें आप समझते हैं. किसी गुप्त मान को `${NAME}` के रूप में लिखें, ताकि यह किसी एनवायरनमेंट वेरिएबल से पढ़ा जाए.
 
-## 11. CLAUDE CODE
+## 11. CODE AGENT
 
-![CLAUDE CODE](../images/claude-code.png)
+![CODE AGENT](../images/claude-code.png)
 
-*CLAUDE CODE.*
+*CODE AGENT.*
 
 | बटन | यह क्या करता है |
 | --- | --- |
 | GENERATE | प्रोजेक्ट के फ़ोल्डर में Claude Code चलाता है, डिज़ाइन और आपके अनुरोध के साथ |
 | STOP | इसे समाप्त करता है. पहले से लिखी गई फ़ाइलें रखी जाती हैं |
 | WHOLE DESIGN | पूरे प्रोग्राम के लिए एक अनुरोध तैयार करता है |
-| LEAVE FOR CLAUDE CODE | किसी सत्र के लिए अनुरोध रखता है, जो इसे `/softmaker work` के साथ लेता है |
+| LEAVE FOR THE AGENT | किसी सत्र के लिए अनुरोध रखता है, जो इसे `/softmaker work` के साथ लेता है |
 | पिछले अनुरोध | इतिहास, हर परिणाम के साथ |
 
 बातचीत एक अनुरोध से अगले तक जारी रहती है. Claude Code फ़ाइलें संपादित कर सकता है और केवल ये कमांड चला सकता है:
@@ -344,6 +358,47 @@ index OrdersByState on Orders: State
 
 MCPSoftMaker Claude Code को PATH में, इसके सामान्य फ़ोल्डर में, या Visual Studio Code या Cursor के एक्सटेंशन में खोजता है. किसी अन्य का उपयोग करने के लिए `MCPSOFTMAKER_CLAUDE` सेट करें.
 
+### एजेंट चुनें
+
+हर पेज के बाईं ओर की सूची **Agent that writes the code** (कोड लिखने वाला एजेंट) से एजेंट चुना जाता है। आप इसे कभी भी बदल सकते हैं: डिज़ाइन और कोड बने रहते हैं, और अगला एजेंट वहीं से आगे बढ़ता है।
+
+हर एजेंट अपने निर्माता का प्रोग्राम है, जिसका अपना खाता, मूल्य और सीमाएँ हैं। यदि वह इंस्टॉल नहीं है, तो CODE AGENT पेज बताता है कि उसे कैसे इंस्टॉल करें:
+
+| एजेंट | निर्माता | इंस्टॉलेशन |
+| --- | --- | --- |
+| [Claude Code](https://claude.com/product/claude-code) | Anthropic | Windows: `irm https://claude.ai/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://claude.ai/install.sh \| bash` |
+| [Codex (ChatGPT)](https://developers.openai.com/codex/cli) | OpenAI | `npm install -g @openai/codex` |
+| [Mistral Vibe](https://docs.mistral.ai/mistral-vibe/introduction) | Mistral AI | `uv tool install mistral-vibe` |
+| [GitHub Copilot](https://github.com/features/copilot/cli) | GitHub | `npm install -g @github/copilot` |
+| [Cursor](https://cursor.com/cli) | Anysphere | Windows: `irm 'https://cursor.com/install?win32=true' \| iex`; Linux, macOS: `curl https://cursor.com/install -fsS \| bash` |
+| [Antigravity (Gemini)](https://antigravity.google) | Google | Linux, macOS: `curl -fsSL https://antigravity.google/cli/install.sh \| bash`; Windows: उसकी वेबसाइट देखें |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Google | `npm install -g @google/gemini-cli` |
+| [Qwen Code](https://github.com/QwenLM/qwen-code) | Alibaba | `npm install -g @qwen-code/qwen-code` |
+| [Grok Build](https://x.ai/cli) | xAI | Windows: `irm https://x.ai/cli/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://x.ai/cli/install.sh \| bash` |
+| [OpenCode](https://opencode.ai) | Anomaly | `npm install -g opencode-ai` |
+| [Aider](https://aider.chat) | Aider | `python -m pip install aider-install; aider-install` |
+| [Goose](https://goose-docs.ai) | Agentic AI Foundation | Linux, macOS: `curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh \| bash`; Windows: उसकी वेबसाइट देखें |
+| [Cline](https://cline.bot) | Cline | `npm install -g cline` |
+| [Kilo Code](https://kilo.ai) | Kilo | `npm install -g @kilocode/cli` |
+| [Kimi Code](https://www.kimi.com/code) | Moonshot AI | उसकी वेबसाइट देखें |
+| [Factory Droid](https://factory.ai) | Factory | `npm install -g droid` |
+| [Crush](https://github.com/charmbracelet/crush) | Charm | `npm install -g @charmland/crush` |
+| [Kiro](https://kiro.dev/cli) | Amazon | Linux, macOS: `curl -fsSL https://cli.kiro.dev/install \| bash`; Windows: उसकी वेबसाइट देखें |
+| [Auggie](https://www.augmentcode.com) | Augment Code | `npm install -g @augmentcode/auggie` |
+| [Continue](https://www.continue.dev) | Continue | `npm install -g @continuedev/cli` |
+| [OpenHands](https://openhands.dev) | OpenHands | `uv tool install openhands` |
+| [Junie](https://www.jetbrains.com/junie) | JetBrains | Linux, macOS: `curl -fsSL https://junie.jetbrains.com/install.sh \| bash`; Windows: उसकी वेबसाइट देखें |
+
+**Another agent** (दूसरा एजेंट) आपका अपना कमांड चलाता है: `{file}` की जगह अनुरोध की फ़ाइल आती है, और `{prompt}` की जगह उसकी ओर संकेत करने वाला वाक्य।
+
+ChatGPT, Le Chat, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity, Qwen और Kimi वेब पेज के रूप में भी उपयोग किए जा सकते हैं। वे आपका फ़ोल्डर नहीं पढ़ सकते: MCPSoftMaker अनुरोध और डिज़ाइन कॉपी करता है, आप उन्हें पेज में पेस्ट करते हैं, फिर उत्तर की फ़ाइलें सोर्स फ़ोल्डर में रखते हैं।
+
+कुछ एजेंट तभी काम कर सकते हैं जब उन्हें बिना पूछे कोई भी कमांड चलाने की अनुमति हो। जब तक आप अनुमति वाले बॉक्स पर निशान नहीं लगाते, MCPSoftMaker उन्हें नहीं चलाता। ऐसा केवल उसी प्रोजेक्ट में करें जिसे आप Git से वापस ला सकें।
+
+MCPSoftMaker के साथ केवल Claude Code को आज़माया गया है। बाकी एजेंट दिसंबर 2026 में उनके निर्माताओं के दस्तावेज़ों के अनुसार चलाए जाते हैं, और बदल सकते हैं।
+
+जो एजेंट MCP सर्वर स्वीकार करता है वह MCPSoftMaker के टूल भी उपयोग कर सकता है: उसे प्रोग्राम के पूरे पथ के साथ `MCPSoftMaker --mcp` कमांड दें।
+
 ### Claude Code के बिना
 
 C# प्रोजेक्ट में **RUN** शुरू करने से पहले डिज़ाइन से प्रोग्राम लिखता है, और **WRITE THE PROGRAM** यह किसी भी समय करता है। न AI चाहिए, न खाता। यह Avalonia (कंप्यूटर और मोबाइल), WPF, Windows Forms, Razor Pages, MVC, Blazor Server, Minimal API, Controllers और FastEndpoints के साथ, तथा SQLite, JSON और CSV के साथ काम करता है।
@@ -355,6 +410,8 @@ C# प्रोजेक्ट में **RUN** शुरू करने स�
 | `tests/<Name>.Tests/DesignTests.cs` | डिज़ाइन के परीक्षण |
 
 बटनों के नीचे की सूची बताती है कि क्या पूरा करना बाकी है और किस फ़ाइल में। शर्त या गणना सूत्र होनी चाहिए, जैसे `Stock > 0` या `Price * Quantity`: वाक्य उपयोगकर्ता से पूछा जाने वाला प्रश्न बन जाता है। साइन-इन या भूमिका माँगने वाली हर चीज़ तब तक बंद रहती है जब तक आप `AppRights.cs` में न लिखें कि किसे अधिकार है। अन्य भाषाओं, .NET MAUI और Blazor WebAssembly, तथा XML फ़ाइलों और डेटाबेस सर्वर के लिए Claude Code या अपने एडिटर का उपयोग करें।
+
+**Python भी।** यही काम Tkinter, Flask, Bottle और FastAPI (पृष्ठ या रूट) के साथ, कंप्यूटर के Python (3.10 या नया) से भी होता है। तब फ़ोल्डर `app/designed` और `app/custom` हैं, और परीक्षण `tests/test_designed.py` में हैं।
 
 ## 12. RUN
 
@@ -380,6 +437,39 @@ C# प्रोजेक्ट में **RUN** शुरू करने स�
 4. संस्करण, नोट्स और तिथि रिकॉर्ड की जाती हैं.
 
 यदि बिल्ड विफल होता है, तो पिछला संस्करण जैसा था वैसा ही रहता है. फ़ोन के लिए .NET MAUI, Expo और Android व्यू को अंतिम रूप नहीं दिया जा सकता.
+
+### वही प्रोग्राम दूसरी भाषा में
+
+**RUN** की पहली सूची में उसी प्रकार का प्रोग्राम बनाने वाले सभी फ़्रेमवर्क हैं, प्रोजेक्ट वाला सबसे पहले। C# विंडो के लिए जैसे **Python - Tkinter** चुनें, फिर **RUN** पर क्लिक करें: प्रोग्राम `versions/<framework>` में लिखा, बिल्ड और शुरू किया जाता है। डिज़ाइन और डेटा वही हैं, और पहला प्रोग्राम नहीं बदलता।
+
+![RUN](../images/run-language.png)
+
+*RUN: वही डिज़ाइन, Python में शुरू होने को तैयार।*
+
+MCPSoftMaker पूरा प्रोग्राम C# और Python में लिखता है, अध्याय 11 में दिए फ़्रेमवर्क के साथ। बाकी के लिए वह पहली फ़ाइलें लिखता है, और **WRITE WITH AI** अनुरोध तैयार करता है। **FINALIZE** केवल प्रोजेक्ट की भाषा पर काम करता है।
+
+### प्रोग्राम दूसरों को दें: PACKAGE
+
+**STOP** के दाईं ओर **PACKAGE** इंस्टॉलर बनाता है। इनमें MCPSoftMaker के इंस्टॉलर वाले ही पृष्ठ हैं, ग्यारह भाषाओं में: इंस्टॉल, मरम्मत और अनइंस्टॉल।
+
+![PACKAGE](../images/package.png)
+
+*PACKAGE: सिस्टम, इंस्टॉलर के पाठ और हस्ताक्षर।*
+
+1. **WINDOWS**, **LINUX**, **MACOS** या तीनों चुनें।
+2. नाम, संस्करण, प्रकाशक, स्वीकार करने की सूचना और आइकन जाँचें।
+3. प्रमाणपत्र हो तो हस्ताक्षर चुनें, फिर **CREATE** पर क्लिक करें। पहले परीक्षण चलते हैं।
+
+| प्रोग्राम | सिस्टम | उसके उपयोगकर्ता को क्या चाहिए |
+| --- | --- | --- |
+| C# | Windows, Linux, macOS (WPF और Windows Forms: केवल Windows) | कुछ नहीं |
+| Python | Windows, Linux, macOS | Python 3.10 या नया, और पहली शुरुआत पर पैकेज के लिए इंटरनेट |
+| Rust | आपके कंप्यूटर का सिस्टम | कुछ नहीं |
+| दूसरी भाषाएँ, फ़ोन | कोई नहीं | RUN में C# या Python चुनें: डिज़ाइन वही है |
+
+इंस्टॉलर और उनका `SHA256SUMS` प्रोजेक्ट के `dist/installers` में या आपके चुने फ़ोल्डर में होते हैं। आपका डेटा, आपकी `.env` फ़ाइलें और परीक्षण उनमें नहीं रखे जाते। इंस्टॉल किया प्रोग्राम अपना डेटा अपने उपयोगकर्ता के फ़ोल्डर में रखता है, और अनइंस्टॉल उसे नहीं मिटाता। इंस्टॉलर बनाने के लिए .NET SDK चाहिए, Python प्रोग्राम के लिए भी।
+
+**हस्ताक्षर।** Windows पर कंप्यूटर का प्रमाणपत्र (कार्ड या SimplySign जैसी ऑनलाइन सेवा का भी) या PFX फ़ाइल प्रोग्राम और उसके इंस्टॉलर पर टाइमस्टैम्प के साथ हस्ताक्षर करती है। पासवर्ड कभी सहेजा नहीं जाता। Linux के लिए GnuPG इंस्टॉलर के पास हस्ताक्षर लिखता है। macOS के लिए हस्ताक्षर केवल Mac पर होता है।
 
 ## 13. PROJECTS
 
@@ -474,9 +564,9 @@ REMOVE प्रोजेक्ट को डेटाबेस से हटा
 
 | इंस्टॉलेशन | कमांड |
 | --- | --- |
-| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
-| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp` |
-| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/MCPSoftMaker --mcp` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp` |
 
 | उपकरण | यह क्या करता है |
 | --- | --- |
@@ -496,12 +586,13 @@ REMOVE प्रोजेक्ट को डेटाबेस से हटा
 | `add_data_source` | किसी डिज़ाइन में एक डेटाबेस या एक फ़ाइल जोड़ता है. यह फ़ाइल नहीं बनाता. |
 | `add_function` | एक-दूसरे के बाद चलने वाले चरणों से बना एक फ़ंक्शन जोड़ता है. |
 | `set_properties` | किसी स्क्रीन, प्लग, लिंक, फ़ंक्शन, चरण या डेटा स्रोत के गुण सेट करता है. मान न देने पर वे गुण बताता है जो इस वस्तु के हो सकते हैं. |
+| `set_colors` | सभी स्क्रीन या किसी एक स्क्रीन को, और उनके बटनों को, रंगों की थीम देता है। |
 | `create_text_generator` | उपयोगकर्ता के अपने पाठों पर, इस कंप्यूटर पर एक छोटा भाषा मॉडल प्रशिक्षित करता है, और इसे पोर्टेबल C# कोड के रूप में प्रोजेक्ट में जोड़ता है. दी गई मिनटों की संख्या लेता है. यह एक शैली की नकल करता है: यह तथ्य नहीं जानता या प्रश्नों का उत्तर नहीं देता. |
 | `create_text_classifier` | एक CSV फ़ाइल से, पाठों को श्रेणियों में छाँटने वाला एक मॉडल प्रशिक्षित करता है, और इसे पोर्टेबल C# कोड के रूप में प्रोजेक्ट में जोड़ता है. |
 | `add_ollama_model` | Ollama द्वारा चलाए गए किसी मौजूदा बड़े मॉडल (LLM, या मल्टीमॉडल) का C# क्लाइंट जोड़ता है. यह मॉडल डाउनलोड नहीं करता. |
 | `create_api_server` | प्रोजेक्ट में एक C# REST API सर्वर जोड़ता है, इसके हर AI मॉडल के लिए एक रूट के साथ, या इन रूट को अपडेट करता है. |
 | `quick_create` | प्रोग्राम जो संभालता है उससे उसकी तालिकाएँ, स्क्रीन या रूट, लिंक और फ़ंक्शन एक साथ बनाता है। |
-| `write_program` | किसी मॉडल के बिना, डिज़ाइन से C# प्रोग्राम का सोर्स कोड लिखता है और जो पूरा करना बाकी है वह लौटाता है। |
+| `write_program` | किसी मॉडल के बिना, डिज़ाइन से C# या Python प्रोग्राम का सोर्स कोड लिखता है और जो पूरा करना बाकी है वह लौटाता है। |
 | `add_ready_screens` | तैयार स्क्रीन उनके फ़ंक्शन के साथ बनाता है, बाद में बदलने के लिए: विज्ञान, प्रशासन, वित्त, वीडियो और ऑडियो संपादन, वीडियो गेम. |
 | `create_agent` | उपयोगकर्ता के प्रोग्राम में एक AI एजेंट, C# कोड के रूप में जोड़ता है: एक सरल, या एक पुनरावर्ती जो अन्य एजेंट को काम देता है. वही नाम इसके पैरामीटर बदलता है. |
 | `add_skill` | किसी प्रोजेक्ट में एक Claude Code स्किल जोड़ता है, .claude/skills में. किसी मौजूदा को कभी नहीं बदलता. |
@@ -528,7 +619,7 @@ SYNCHRONIZE परिवर्तन रिकॉर्ड करता है, 
 | अंतिम रूप दिए गए C# और Rust प्रोग्राम | `apps`, डेटाबेस के बगल में |
 | इंटरफ़ेस की भाषा | `language.txt`, डेटाबेस के बगल में |
 | इंटरफ़ेस का दृश्य | `view.txt`, डेटाबेस के बगल में |
-| इंस्टॉल किया गया प्रोग्राम और उदाहरण | Windows पर `%LOCALAPPDATA%\Programs\MCPSoftMaker`, Linux पर `~/.local/opt/mcpsoftmaker`, macOS पर `~/Applications/MCPSoftMaker.app` |
+| इंस्टॉल किया गया प्रोग्राम और उदाहरण | Windows पर `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo`, Linux पर `~/.local/opt/mcpsoftmaker-demo`, macOS पर `~/Applications/MCPSoftMaker Demo.app` |
 | Claude Code द्वारा पढ़ा गया डिज़ाइन | `.softmaker/DESIGN.md`, हर प्रोजेक्ट में |
 | एजेंट के पैरामीटर | `.softmaker/agents`, प्रोजेक्ट में |
 | Claude Code के उपकरण | `.claude` और `.mcp.json`, प्रोजेक्ट में |
@@ -595,6 +686,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - Dockerfile और GitHub Actions वर्कफ़्लो नहीं चलाए गए हैं.
 - एजेंट को नकली Claude और Ollama सर्वर के साथ परीक्षण किया गया है.
 - अंग्रेज़ी इंटरफ़ेस और अंग्रेज़ी दस्तावेज़ संदर्भ हैं: अनुवाद Claude द्वारा लिखे गए थे और मूल-भाषियों द्वारा जाँचे नहीं गए हैं.
+- MCPSoftMaker के लिखे Python प्रोग्राम Windows पर Python 3.13 के साथ आज़माए गए हैं।
+- PACKAGE के इंस्टॉलर Windows पर तीनों सिस्टम के लिए बनाए गए हैं। Windows वाले आज़माए गए हैं: इंस्टॉल और अनइंस्टॉल। Linux और macOS वाले शुरू नहीं किए गए, Rust प्रोग्रामों के नहीं बनाए गए, और Apple का हस्ताक्षर नहीं आज़माया गया।
+- MCPSoftMaker के साथ केवल Claude Code को आज़माया गया है। बाकी एजेंट दिसंबर 2026 में उनके निर्माताओं के दस्तावेज़ों के अनुसार चलाए जाते हैं, और बदल सकते हैं।
 - इसे प्रकाशित करने से पहले हमेशा जेनरेट किए गए कोड की समीक्षा और परीक्षण करें.
 
 ## परिशिष्ट A. फ़्रेमवर्क और उनके कमांड
@@ -655,6 +749,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration | **LoginForm** (नाम और पासवर्ड, त्रुटियों और प्रगति में साइन-इन के साथ), **UserTable** (प्रोग्राम के उपयोगकर्ता: खोजें, जोड़ें, अक्षम करें), **RoleMatrix** (हर भूमिका की अनुमतियाँ), **AuditLog** (किसने क्या और कब किया. इसे केवल पढ़ा जाता है, कभी बदला नहीं जाता), **CalendarView** (इवेंट वाला कैलेंडर: दिन, सप्ताह या महीना), **ApprovalList** (स्वीकृत या अस्वीकार करने के अनुरोध, एक टिप्पणी के साथ), **DocumentList** (दस्तावेज़, उनके संस्करणों और खोज के साथ), **InvoiceEditor** (चालान या कोटेशन: पंक्तियाँ, कर और कुल), **EmployeeTable** (कर्मचारी और उनके रिकॉर्ड), **StockTable** (न्यूनतम से कम पर एक चेतावनी के साथ स्टॉक), **SignatureBox** (पॉइंटर या उंगली से बनाया गया हस्ताक्षर), **KpiTile** (एक महत्वपूर्ण आँकड़ा अपने परिवर्तन के साथ), **PrintPreview** (पेज जैसे वे प्रिंट होंगे या PDF के रूप में सहेजे जाएँगे), **SettingsForm** (प्रोग्राम की सेटिंग्स, सहेजे जाने से पहले जाँची गईं) |
 | Video and audio | **VideoPlayer** (वीडियो, चलाने, विराम, फ़्रेम-दर-फ़्रेम और समय के साथ), **Timeline** (वीडियो और ऑडियो ट्रैक: क्लिप को हिलाएँ, काटें और छाँटें, प्ले हेड के साथ), **MediaBin** (थंबनेल और अवधि वाली आयातित फ़ाइलें, टाइमलाइन पर खींचने के लिए), **WaveformView** (किसी ध्वनि का आकार, इसका कोई भाग चुनने के लिए), **AudioMixer** (हर ट्रैक के लिए स्तर, संतुलन, म्यूट और सोलो), **Equalizer** (आवृत्तियों के हर बैंड का स्तर), **LevelMeter** (ध्वनि का स्तर, बहुत तेज़ होने पर एक संकेत के साथ), **EffectsPanel** (चुनी गई क्लिप के लिए इफ़ेक्ट और उनकी सेटिंग्स), **TransitionsPanel** (दो क्लिप के बीच ट्रांज़िशन), **ColorPanel** (छवि के रंग, पहले और बाद के दृश्य के साथ), **SubtitleEditor** (उपशीर्षक, SRT या VTT के रूप में पढ़े और सहेजे गए), **RecorderPanel** (उपयोगकर्ता द्वारा चुने और देखे गए किसी स्रोत को रिकॉर्ड करता है), **ExportPanel** (परिणाम लिखता है, इसकी प्रगति और रोकने के एक तरीके के साथ) |
 | Games | **GameCanvas** (वह क्षेत्र जहाँ गेम बनाया जाता है, एक निश्चित समय-चरण के साथ), **SpriteView** (चलती छवि, इसके एनिमेशन और इसकी सीमाओं के साथ), **TileMap** (टाइलों से बना मानचित्र, उनके साथ जो खिलाड़ी को रोकती हैं), **Hud** (गेम के ऊपर बनाई गई जानकारी), **HealthBar** (किसी पात्र का स्वास्थ्य या ऊर्जा), **Inventory** (खिलाड़ी की वस्तुएँ: उपयोग करें, हिलाएँ, छोड़ें), **Minimap** (खिलाड़ी के स्थान वाला छोटा मानचित्र), **DialogueBox** (किसी पात्र का संवाद और खिलाड़ी के उत्तर), **VirtualJoystick** (टच स्क्रीन पर जॉयस्टिक), **GameMenu** (पहला मेनू और विराम मेनू), **LevelSelector** (स्तर, उनके साथ जो अभी भी लॉक हैं), **ScoreBoard** (सर्वश्रेष्ठ स्कोर) |
+| Mathematics | **NumberInput** (उपयोगकर्ता की लिखी संख्या, लिखते समय जाँची जाती है), **ResultBox** (गणना का परिणाम, केवल पढ़ने के लिए), **EquationEditor** (उपयोगकर्ता का लिखा समीकरण, किताब की तरह दिखता है), **GeometryCanvas** (बिंदु, रेखाएँ, वृत्त और कोण जिन्हें उपयोगकर्ता हिलाता है), **VectorGrid** (सदिश जिन्हें उपयोगकर्ता भरता है), **GraphCanvas** (बिंदुओं और रेखाओं का ग्राफ़, सबसे छोटे रास्ते के साथ) |
+| Physics | **QuantityInput** (भौतिक राशि: संख्या और संकेत में उसकी इकाई), **CircuitEditor** (विद्युत परिपथ: पुर्ज़े, तार, वोल्टेज और धारा), **OscilloscopeView** (समय के साथ संकेत, उसकी अवधि और आयाम सहित), **TrajectoryView** (चलती वस्तु का पथ, उसकी गति और बलों सहित), **OpticsBench** (लेंस और दर्पणों से गुज़रती प्रकाश किरणें), **InstrumentDial** (यंत्र का डायल, सीमाओं और चेतावनी सहित) |
+| Biology | **SequenceEditor** (उपयोगकर्ता का लिखा या चिपकाया DNA, RNA या प्रोटीन अनुक्रम), **SequenceAlignment** (संरेखित अनुक्रम, अंतर रंग में), **SpeciesTree** (प्रजातियों या अनुक्रमों के संबंध का वृक्ष), **MicroscopeView** (पैमाने वाली सूक्ष्मदर्शी तस्वीर, कोशिकाएँ मापने और गिनने के लिए), **PlateGrid** (वेल प्लेट, हर वेल के नमूने और मान सहित), **PopulationPlot** (समय के साथ एक या अधिक आबादियों की वृद्धि) |
+| Communication | **ConversationList** (उपयोगकर्ता के वार्तालाप, नवीनतम पहले), **MessageList** (एक वार्तालाप के संदेश, समय के क्रम में), **MessageBox** (उपयोगकर्ता का संदेश, कई पंक्तियों में), **ContactPicker** (संपर्कों में से चुना जाने वाला व्यक्ति), **CallPanel** (आवाज़ या वीडियो कॉल, अवधि सहित), **PresenceLight** (बताता है कौन ऑनलाइन, व्यस्त या दूर है) |
 
 ### किसी मोबाइल एप्लिकेशन का, इसके अतिरिक्त
 
@@ -743,6 +841,24 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Email | Filter email | आने वाले संदेशों को नियमों से छाँटता है |
 | Email | Start email server | IPv4 और IPv6 पर SMTP से संदेश प्राप्त करता है |
 | Email | Receive email | सर्वर द्वारा प्राप्त अगला संदेश लेता है |
+| Mathematics | Evaluate formula | पिछले चरण में उपयोगकर्ता के लिखे सूत्र की गणना करता है |
+| Mathematics | Derive or integrate | फलन की ढाल, या उसके वक्र के नीचे का क्षेत्रफल |
+| Mathematics | Compute matrices | आकार जाँचकर गुणनफल, व्युत्क्रम और सारणिक |
+| Mathematics | Find shortest way | ग्राफ़ के दो बिंदुओं के बीच सबसे निकट पथ |
+| Mathematics | Draw random numbers | दो सीमाओं के बीच संख्याएँ, प्रयोग या खेल के लिए |
+| Physics | Compute motion | बलों से वस्तु का अगला स्थान और वेग |
+| Physics | Compute circuit | परिपथ के हर भाग में वोल्टेज और धारा |
+| Physics | Trace light | लेंस और दर्पणों से प्रकाश का रास्ता |
+| Physics | Compute wave | हर स्थान और समय पर तरंग की ऊँचाई |
+| Biology | Read sequence | DNA, RNA या प्रोटीन अनुक्रम पढ़ता है, जैसे FASTA फ़ाइल |
+| Biology | Align sequences | दो अनुक्रमों में समान भाग खोजता है |
+| Biology | Translate sequence | DNA को RNA और फिर प्रोटीन में बदलता है |
+| Biology | Count cells | तस्वीर की कोशिकाएँ गिनता और मापता है |
+| Biology | Compute growth | वृद्धि और सीमा से आबादी का अगला आकार |
+| Communication | Send message | एन्क्रिप्टेड कनेक्शन से व्यक्ति या समूह को संदेश भेजता है |
+| Communication | Receive messages | वार्तालाप के नए संदेश पढ़ता है |
+| Communication | Start call | माइक्रोफ़ोन और कैमरे की अनुमति के बाद व्यक्ति को कॉल करता है |
+| Communication | Send file | उपयोगकर्ता की चुनी फ़ाइल प्रगति दिखाते हुए भेजता है |
 | General | Show message | उपयोगकर्ता को सूचित करता है |
 | General | Instruction | कोई अन्य चरण, आपके अपने शब्दों में वर्णित |
 
@@ -839,15 +955,22 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | AI | AI |
 | ALL GROUPS | सभी समूह |
 | APPLICATIONS | एप्लिकेशन |
-| ASK CLAUDE TO FIX | Claude से ठीक करने को कहें |
+| ASK AI TO FIX | AI से ठीक कराएँ |
 | BACK | वापस |
+| Biology | जीव विज्ञान |
 | BROWSE | ब्राउज़ करें |
+| CallPanel | कॉल पैनल |
 | CANCEL | रद्द करें |
 | CHECK | जाँचें |
-| CLAUDE CODE | CLAUDE CODE |
+| CircuitEditor | परिपथ एडिटर |
+| CODE AGENT | कोड एजेंट |
+| COLORS | रंग |
 | CLAUDE TOOLS | CLAUDE उपकरण |
 | CLOSE | बंद करें |
+| Communication | संचार |
+| ContactPicker | संपर्क चयन |
 | CONTENT | सामग्री |
+| ConversationList | वार्तालाप सूची |
 | CREATE ITS SCREENS | इसकी स्क्रीन बनाएँ |
 | CREATE PROJECT | प्रोजेक्ट बनाएँ |
 | CREATE REST API SERVER | REST API सर्वर बनाएँ |
@@ -860,6 +983,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DELETE | हटाएँ |
 | DESIGN | डिज़ाइन |
 | DUPLICATE | डुप्लिकेट करें |
+| EquationEditor | समीकरण एडिटर |
 | EXAMPLES | उदाहरण |
 | EXECUTE | चलाएँ |
 | EXPERT | विशेषज्ञ |
@@ -868,9 +992,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FILE | फ़ाइल |
 | FINALIZE | अंतिम रूप दें |
 | FOLDER MISSING | फ़ोल्डर गायब |
-| FOLDER | फ़ोल्डर |
 | FUNCTIONS | फ़ंक्शन |
 | GENERATE | जेनरेट करें |
+| GeometryCanvas | ज्यामिति पटल |
+| GraphCanvas | ग्राफ़ पटल |
 | I ACCEPT | मैं स्वीकार करता हूँ |
 | IMPORT A PROGRAM | एक प्रोग्राम आयात करें |
 | IMPORT A PROJECT | एक प्रोजेक्ट आयात करें |
@@ -878,13 +1003,18 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | IMPORT | आयात करें |
 | IN PROGRESS | प्रगति में |
 | INSTALL | इंस्टॉल करें |
+| InstrumentDial | यंत्र डायल |
 | LAUNCH | लॉन्च करें |
-| LEAVE FOR CLAUDE CODE | Claude Code के लिए छोड़ें |
+| LEAVE FOR THE AGENT | एजेंट के लिए छोड़ें |
 | LINKS | लिंक |
 | LIST INSTALLED | इंस्टॉल की गई सूची |
 | LIVE PREVIEW | लाइव पूर्वावलोकन |
 | LOCK | लॉक करें |
 | LOCKED | लॉक किया गया |
+| Mathematics | गणित |
+| MessageBox | संदेश बॉक्स |
+| MessageList | संदेश सूची |
+| MicroscopeView | सूक्ष्मदर्शी दृश्य |
 | MODELS | मॉडल |
 | NEW DATABASE | नया डेटाबेस |
 | NEW FIELD | नया फ़ील्ड |
@@ -895,23 +1025,37 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | NEW VERSION | नया संस्करण |
 | NEXT | अगला |
 | NO | नहीं |
+| NumberInput | संख्या बॉक्स |
 | OPEN EDITOR | संपादक खोलें |
 | OPEN IN BROWSER | ब्राउज़र में खोलें |
 | OPEN WORKSPACE | वर्कस्पेस खोलें |
 | OPEN | खोलें |
+| OpticsBench | प्रकाशिकी मेज़ |
+| OscilloscopeView | ऑसिलोस्कोप |
+| PACKAGE | पैकेज |
 | PALETTE | पैलेट |
+| Physics | भौतिकी |
+| PlateGrid | वेल प्लेट |
+| PopulationPlot | आबादी वक्र |
+| PresenceLight | उपस्थिति बत्ती |
 | PROJECT | प्रोजेक्ट |
 | PROJECTS | प्रोजेक्ट |
 | PROPERTIES | गुण |
+| QuantityInput | राशि बॉक्स |
 | QUICK CREATION | त्वरित निर्माण |
 | READ THE FILE | फ़ाइल पढ़ें |
 | REFRESH | ताज़ा करें |
 | REMOVE | निकालें |
 | RENAME | नाम बदलें |
+| ResultBox | परिणाम |
 | RUN | चलाएँ |
 | RUNNING | चल रहा है |
 | SAVE | सहेजें |
+| SequenceAlignment | अनुक्रम संरेखण |
+| SequenceEditor | अनुक्रम एडिटर |
 | SIMPLE | सरल |
+| SOURCE FOLDER | सोर्स फ़ोल्डर |
+| SpeciesTree | प्रजाति वृक्ष |
 | SQL OF THE DESIGN | डिज़ाइन का SQL |
 | SQL | SQL |
 | START AGAIN | फिर से शुरू करें |
@@ -921,11 +1065,13 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | STRUCTURE | संरचना |
 | SYNCHRONIZE | सिंक्रनाइज़ करें |
 | TEST | परीक्षण |
+| TrajectoryView | प्रक्षेप पथ |
 | TRY THIS FUNCTION | यह फ़ंक्शन आज़माएँ |
 | TRY THIS SCREEN | यह स्क्रीन आज़माएँ |
 | TRY | आज़माएँ |
 | UNLOCK | अनलॉक करें |
 | UPDATE THE FILE | फ़ाइल अपडेट करें |
+| VectorGrid | सदिश तालिका |
 | VIEW PAGE | पेज देखें |
 | VIEW PROCESS | प्रक्रिया देखें |
 | VIEW SCREEN | स्क्रीन देखें |
@@ -935,7 +1081,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | WIDE VIEW | चौड़ा दृश्य |
 | WORKING PROGRAM | कार्यशील प्रोग्राम |
 | WRITE THE PROGRAM | प्रोग्राम लिखें |
-| WRITE WITH CLAUDE | Claude के साथ लिखें |
+| WRITE WITH AI | AI से लिखें |
 | YES | हाँ |
 | AiChat | AI चैट |
 | AiModel | AI मॉडल |

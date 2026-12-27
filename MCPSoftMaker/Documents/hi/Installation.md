@@ -6,14 +6,16 @@
 
 MCPSoftMaker विंडो वाला एक प्रोग्राम और Claude के लिए एक MCP सर्वर है. इंस्टॉल होने के बाद, Claude Code इसके टूल से आपके डिज़ाइन बना और बदल सकता है. एक ही प्रोग्राम सब कुछ इंस्टॉल करता है: न .NET की आवश्यकता है, न प्रशासक अधिकारों की.
 
+**डेमो संस्करण।** इन इंस्टॉलर में MCPSoftMaker का डेमो संस्करण है: 10 मिनट के लिए सभी सुविधाएँ। फिर दोबारा चलाने से पहले 10 मिनट रुकना होता है। विंडो बंद होने पर भी 10 मिनट चलते रहते हैं, और MCP सर्वर भी यही समय साझा करता है। आपके प्रोजेक्ट सहेजे जाते हैं, और आपके बनाए प्रोग्रामों पर कोई समय सीमा नहीं है।
+
 ## 1. इंस्टॉलर डाउनलोड करें
 
 | सिस्टम | इंस्टॉलर |
 | --- | --- |
-| Windows 10 या 11, 64-बिट | [WINDOWS/MCPSoftMakerSetup.exe](../../Installation/WINDOWS/MCPSoftMakerSetup.exe) |
-| ग्राफ़िकल डेस्कटॉप वाला Linux, 64-बिट (x64) | [LINUX/MCPSoftMakerSetup](../../Installation/LINUX/MCPSoftMakerSetup) |
-| macOS, Apple चिप (M1 या नई) | [MACOS/MCPSoftMakerSetup-AppleSilicon](../../Installation/MACOS/MCPSoftMakerSetup-AppleSilicon) |
-| macOS, Intel प्रोसेसर | [MACOS/MCPSoftMakerSetup-Intel](../../Installation/MACOS/MCPSoftMakerSetup-Intel) |
+| Windows 10 या 11, 64-बिट | [WINDOWS/MCPSoftMakerDemoSetup.exe](../../Installation/WINDOWS/MCPSoftMakerDemoSetup.exe) |
+| ग्राफ़िकल डेस्कटॉप वाला Linux, 64-बिट (x64) | [LINUX/MCPSoftMakerDemoSetup](../../Installation/LINUX/MCPSoftMakerDemoSetup) |
+| macOS, Apple चिप (M1 या नई) | [MACOS/MCPSoftMakerDemoSetup-AppleSilicon](../../Installation/MACOS/MCPSoftMakerDemoSetup-AppleSilicon) |
+| macOS, Intel प्रोसेसर | [MACOS/MCPSoftMakerDemoSetup-Intel](../../Installation/MACOS/MCPSoftMakerDemoSetup-Intel) |
 
 फ़ाइल के पेज पर **Download raw file** पर क्लिक करें.
 
@@ -23,15 +25,15 @@ MCPSoftMaker विंडो वाला एक प्रोग्राम औ
 
 ### Windows
 
-`MCPSoftMakerSetup.exe` पर डबल-क्लिक करें. इंस्टॉलर हस्ताक्षरित नहीं है: यदि Windows नीली चेतावनी दिखाए, तो **More info**, फिर **Run anyway** पर क्लिक करें.
+`MCPSoftMakerDemoSetup.exe` पर डबल-क्लिक करें. इंस्टॉलर हस्ताक्षरित नहीं है: यदि Windows नीली चेतावनी दिखाए, तो **More info**, फिर **Run anyway** पर क्लिक करें.
 
 ### Linux
 
 किसी टर्मिनल में, डाउनलोड के फ़ोल्डर में:
 
 ```
-chmod +x MCPSoftMakerSetup
-./MCPSoftMakerSetup
+chmod +x MCPSoftMakerDemoSetup
+./MCPSoftMakerDemoSetup
 ```
 
 यदि Debian या Ubuntu पर विंडो न खुले, तो इसकी लाइब्रेरी इंस्टॉल करें:
@@ -45,9 +47,9 @@ sudo apt install libx11-6 libice6 libsm6 libfontconfig1 libicu-dev
 किसी टर्मिनल में, डाउनलोड के फ़ोल्डर में. दूसरा कमांड आवश्यक है क्योंकि Apple ने इंस्टॉलर की जाँच नहीं की है. Intel Mac पर, `AppleSilicon` की जगह `Intel` लिखें.
 
 ```
-chmod +x MCPSoftMakerSetup-AppleSilicon
-xattr -d com.apple.quarantine MCPSoftMakerSetup-AppleSilicon
-./MCPSoftMakerSetup-AppleSilicon
+chmod +x MCPSoftMakerDemoSetup-AppleSilicon
+xattr -d com.apple.quarantine MCPSoftMakerDemoSetup-AppleSilicon
+./MCPSoftMakerDemoSetup-AppleSilicon
 ```
 
 ## 3. चरणों का पालन करें
@@ -69,11 +71,11 @@ xattr -d com.apple.quarantine MCPSoftMakerSetup-AppleSilicon
 
 ```
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
 # Linux
-claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 ## 5. अपडेट करें, मरम्मत करें या हटाएँ

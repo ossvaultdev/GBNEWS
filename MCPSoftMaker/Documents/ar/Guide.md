@@ -50,7 +50,7 @@ MCPSoftMaker برنامجان في واحد:
 | مساحة العمل | MODELS | تنشئ نموذج لغة صغيرًا أو تستخدم نموذجًا كبيرًا |
 | مساحة العمل | AGENTS | تضيف وكلاء ذكاء اصطناعي إلى البرنامج |
 | مساحة العمل | CLAUDE TOOLS | تعطي Claude Code أدوات لهذا المشروع |
-| مساحة العمل | CLAUDE CODE | تطلب كتابة البرنامج |
+| مساحة العمل | CODE AGENT | تطلب كتابة البرنامج |
 | مساحة العمل | RUN | تبدأ البرنامج وتختبره وتعتمده |
 
 تحتفظ الصفحة التي تعمل بمكانها: يطلب منك MCPSoftMaker إيقاف العمل أو الانتظار قبل فتح صفحة أخرى.
@@ -61,7 +61,7 @@ MCPSoftMaker برنامجان في واحد:
 | --- | --- |
 | القائمة في اليسار | المشاريع، مصفّاة حسب المجموعة |
 | الشريط الأسود | علامات التبويب |
-| الرأس | الرقم والمجموعة والاسم وإطار العمل والمجلد، ثم OPEN EDITOR وFOLDER وSYNCHRONIZE وLOCK |
+| الرأس | الرقم والمجموعة والاسم وإطار العمل والمجلد، ثم OPEN EDITOR وSOURCE FOLDER وSYNCHRONIZE وLOCK |
 | SIMPLE, EXPERT | العرض: ما يحتاجه برنامج صغير فقط، أو كل شيء. في أعلى اليمين |
 | قائمة اللغات | لغة الواجهة، في أعلى اليمين |
 | PROJECT | شجرة المشروع كله. تفتح النقرة الكائن في علامة التبويب المناسبة |
@@ -173,7 +173,7 @@ Orders: Date, Customer, Quantity, Paid
 
 | الكائن | PROPERTIES | ACTIONS |
 | --- | --- | --- |
-| الشاشة | **Title** (العنوان), **Color theme** (سمة الألوان), **First screen** (الشاشة الأولى), **Sign-in required** (تسجيل الدخول إلزامي) | **DUPLICATE** (تكرار), **ADD A SCREEN OPENED BY THIS ONE** (إضافة شاشة تفتحها هذه), **WRITE THIS SCREEN WITH CLAUDE** (كتابة هذه الشاشة مع CLAUDE) |
+| الشاشة | **Title** (العنوان), **Color theme** (سمة الألوان), **First screen** (الشاشة الأولى), **Sign-in required** (تسجيل الدخول إلزامي) | **DUPLICATE** (تكرار), **ADD A SCREEN OPENED BY THIS ONE** (إضافة شاشة تفتحها هذه), **WRITE THIS SCREEN WITH AI** (كتابة هذه الشاشة بالذكاء) |
 | العنصر | **Data shown** (البيانات المعروضة), **Required** (إلزامي), **Format to check** (الصيغة المطلوب فحصها), **Text color** (لون النص), **Keyboard shortcut** (اختصار لوحة المفاتيح) | **DUPLICATE** (تكرار), **CENTER** (توسيط), **FULL WIDTH** (العرض الكامل), **ADD ITS FUNCTION** (إضافة دالته) |
 | الرابط | **How it opens** (طريقة الفتح), **Transition** (الانتقال), **Only when** (فقط عندما) | **REVERSE** (عكس), **ADD THE LINK BACK** (إضافة رابط العودة), **ADD THE BUTTON THAT OPENS IT** (إضافة الزر الذي يفتحها) |
 | الدالة والخطوة | **When it runs** (وقت التنفيذ), **Keep the result as** (حفظ النتيجة باسم), **If it fails** (عند الفشل), **Number of tries** (عدد المحاولات) | **DUPLICATE** (تكرار), **ADD THE NEXT STEP** (إضافة الخطوة التالية), **INSERT A STEP** (إدراج خطوة), **ARRANGE THE STEPS** (ترتيب الخطوات) |
@@ -193,6 +193,20 @@ Orders: Date, Customer, Quantity, Paid
 
 *المعاينة المباشرة: يعمل البرنامج قبل كتابة شفرته.*
 
+### الألوان
+
+يغيّر زر **COLORS** (الألوان) في DESIGN ألوان الشاشات وصفحات الويب، في SIMPLE وفي EXPERT:
+
+- اختر سمة: فاتح، ليل، محيط، غابة، غروب، وردي، بنفسجي، رمل، أردواز أو تباين عالٍ.
+- أو اختر بنفسك لون الخلفية والنصوص والأزرار. يغيّر **On every screen** (في كل الشاشات) البرنامج كله دفعة واحدة.
+- لكل عنصر لون نص (**Text color**) ولون خلفية (**Background color**) خاصان به في خصائصه. يعطيهما **USE THESE COLORS EVERYWHERE** للعناصر الأخرى من النوع نفسه.
+
+![DESIGN](../images/colors.png)
+
+*صفحة DESIGN بألوان المحيط.*
+
+يبقى النص الذي ليس له لون خاص مقروءا: يختار MCPSoftMaker لونا داكنا أو فاتحا حسب الخلفية. تستخدم المعاينة والبرنامج الذي يكتبه MCPSoftMaker الألوان نفسها.
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -209,7 +223,7 @@ Orders: Date, Customer, Quantity, Paid
 
 تبدأ الدالة بـ **Event** وتستمر على طول روابطها. لكل خطوة نوع (**kind**) وكائن (**object**) من المشروع وتفاصيل (**detail**). يحتوي المجال **Objects of the project** في اللوحة على شاشاتك وعناصرك وبياناتك ونماذجك ووكلائك.
 
-لـ **Condition** رابطان باسم «yes» و«no». وتكرر الحلقة (**Loop**) الخطوات التالية. ويقبل **Instruction** أي جملة. ويُعدّ **WRITE WITH CLAUDE** الطلب الخاص بالدالة المعروضة. كل الخطوات موجودة في الملحق C.
+لـ **Condition** رابطان باسم «yes» و«no». وتكرر الحلقة (**Loop**) الخطوات التالية. ويقبل **Instruction** أي جملة. ويُعدّ **WRITE WITH AI** الطلب الخاص بالدالة المعروضة. كل الخطوات موجودة في الملحق C.
 
 ## 7. DATA
 
@@ -320,18 +334,18 @@ index OrdersByState on Orders: State
 
 يعمل الخطاف دون أن يسأل: لا تضف إلا الأوامر التي تفهمها. اكتب السر بالشكل `${NAME}` ليُقرأ من متغير بيئة.
 
-## 11. CLAUDE CODE
+## 11. CODE AGENT
 
-![CLAUDE CODE](../images/claude-code.png)
+![CODE AGENT](../images/claude-code.png)
 
-*CLAUDE CODE.*
+*CODE AGENT.*
 
 | الزر | ما يفعله |
 | --- | --- |
 | GENERATE | يشغّل Claude Code في مجلد المشروع، مع التصميم وطلبك |
 | STOP | ينهيه. وتبقى الملفات المكتوبة بالفعل |
 | WHOLE DESIGN | يُعدّ طلبًا للبرنامج كله |
-| LEAVE FOR CLAUDE CODE | يحفظ الطلب لجلسة تأخذه بواسطة `/softmaker work` |
+| LEAVE FOR THE AGENT | يحفظ الطلب لجلسة تأخذه بواسطة `/softmaker work` |
 | الطلبات السابقة | السجل مع كل نتيجة |
 
 تستمر المحادثة من طلب إلى التالي. يمكن لـ Claude Code تعديل الملفات وتشغيل هذه الأوامر فقط:
@@ -346,6 +360,47 @@ index OrdersByState on Orders: State
 
 يعثر MCPSoftMaker على Claude Code في PATH أو في مجلده المعتاد أو في إضافة Visual Studio Code أو Cursor. عيّن `MCPSOFTMAKER_CLAUDE` لاستخدام نسخة أخرى.
 
+### اختيار الوكيل
+
+تختار القائمة **Agent that writes the code** (الوكيل الذي يكتب الشيفرة)، في جانب كل صفحة، الوكيل. يمكنك تغييره في أي وقت: يبقى التصميم والشيفرة، ويواصل الوكيل التالي العمل منهما.
+
+كل وكيل هو برنامج من الشركة التي تنتجه، له حسابه وسعره وحدوده. إذا لم يكن مثبتا، تعرض صفحة CODE AGENT طريقة تثبيته:
+
+| الوكيل | المنتج | التثبيت |
+| --- | --- | --- |
+| [Claude Code](https://claude.com/product/claude-code) | Anthropic | Windows: `irm https://claude.ai/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://claude.ai/install.sh \| bash` |
+| [Codex (ChatGPT)](https://developers.openai.com/codex/cli) | OpenAI | `npm install -g @openai/codex` |
+| [Mistral Vibe](https://docs.mistral.ai/mistral-vibe/introduction) | Mistral AI | `uv tool install mistral-vibe` |
+| [GitHub Copilot](https://github.com/features/copilot/cli) | GitHub | `npm install -g @github/copilot` |
+| [Cursor](https://cursor.com/cli) | Anysphere | Windows: `irm 'https://cursor.com/install?win32=true' \| iex`; Linux, macOS: `curl https://cursor.com/install -fsS \| bash` |
+| [Antigravity (Gemini)](https://antigravity.google) | Google | Linux, macOS: `curl -fsSL https://antigravity.google/cli/install.sh \| bash`; Windows: انظر موقعه |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Google | `npm install -g @google/gemini-cli` |
+| [Qwen Code](https://github.com/QwenLM/qwen-code) | Alibaba | `npm install -g @qwen-code/qwen-code` |
+| [Grok Build](https://x.ai/cli) | xAI | Windows: `irm https://x.ai/cli/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://x.ai/cli/install.sh \| bash` |
+| [OpenCode](https://opencode.ai) | Anomaly | `npm install -g opencode-ai` |
+| [Aider](https://aider.chat) | Aider | `python -m pip install aider-install; aider-install` |
+| [Goose](https://goose-docs.ai) | Agentic AI Foundation | Linux, macOS: `curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh \| bash`; Windows: انظر موقعه |
+| [Cline](https://cline.bot) | Cline | `npm install -g cline` |
+| [Kilo Code](https://kilo.ai) | Kilo | `npm install -g @kilocode/cli` |
+| [Kimi Code](https://www.kimi.com/code) | Moonshot AI | انظر موقعه |
+| [Factory Droid](https://factory.ai) | Factory | `npm install -g droid` |
+| [Crush](https://github.com/charmbracelet/crush) | Charm | `npm install -g @charmland/crush` |
+| [Kiro](https://kiro.dev/cli) | Amazon | Linux, macOS: `curl -fsSL https://cli.kiro.dev/install \| bash`; Windows: انظر موقعه |
+| [Auggie](https://www.augmentcode.com) | Augment Code | `npm install -g @augmentcode/auggie` |
+| [Continue](https://www.continue.dev) | Continue | `npm install -g @continuedev/cli` |
+| [OpenHands](https://openhands.dev) | OpenHands | `uv tool install openhands` |
+| [Junie](https://www.jetbrains.com/junie) | JetBrains | Linux, macOS: `curl -fsSL https://junie.jetbrains.com/install.sh \| bash`; Windows: انظر موقعه |
+
+يشغّل **Another agent** (وكيل آخر) أمرك الخاص: يُستبدل `{file}` بملف الطلب، و`{prompt}` بجملة تشير إليه.
+
+يمكن أيضا استخدام ChatGPT وLe Chat وClaude وGemini وCopilot وDeepSeek وGrok وPerplexity وQwen وKimi كصفحات ويب. لا يمكنها قراءة مجلدك: ينسخ MCPSoftMaker الطلب والتصميم، وتلصقهما في الصفحة، ثم تضع ملفات الإجابة في مجلد الشيفرة المصدرية.
+
+لا يستطيع بعض الوكلاء العمل إلا إذا سُمح لهم بتشغيل أي أمر دون سؤال. لا يشغّلهم MCPSoftMaker حتى تضع علامة في المربع الذي يسمح بذلك. افعل ذلك فقط في مشروع يمكنك استرجاعه باستخدام Git.
+
+لم يُجرَّب مع MCPSoftMaker إلا Claude Code. تُشغَّل الوكلاء الآخرون كما ورد في وثائق منتجيها في ديسمبر 2026، وقد تتغير.
+
+يمكن للوكيل الذي يقبل خوادم MCP أن يستخدم أيضا أدوات MCPSoftMaker: أعطه الأمر `MCPSoftMaker --mcp` مع المسار الكامل للبرنامج.
+
 ### بدون Claude Code
 
 في مشروع C# يكتب **RUN** البرنامج من التصميم قبل تشغيله، ويفعل **WRITE THE PROGRAM** ذلك في أي وقت. لا حاجة إلى ذكاء اصطناعي ولا إلى حساب. يعمل هذا مع Avalonia (الحاسوب والهاتف) وWPF وWindows Forms وRazor Pages وMVC وBlazor Server وMinimal API وControllers وFastEndpoints، ومع SQLite وJSON وCSV.
@@ -357,6 +412,8 @@ index OrdersByState on Orders: State
 | `tests/<Name>.Tests/DesignTests.cs` | اختبارات التصميم |
 
 تقول القائمة تحت الأزرار ما بقي إكماله، مع الملف. يجب أن يكون الشرط أو الحساب صيغة، مثل `Stock > 0` أو `Price * Quantity`: وتصبح الجملة سؤالا للمستخدم. يبقى كل ما يتطلب تسجيل الدخول أو دورا مغلقا حتى تكتب من له الحق في `AppRights.cs`. للغات الأخرى، ولـ .NET MAUI وBlazor WebAssembly، ولملفات XML وخوادم قواعد البيانات، استخدم Claude Code أو محررك.
+
+**وPython أيضا.** يعمل الأمر نفسه مع Tkinter وFlask وBottle وFastAPI (صفحات أو مسارات)، باستخدام Python الموجود على الحاسوب (3.10 أو أحدث). عندئذ يكون المجلدان `app/designed` و`app/custom`، والاختبارات في `tests/test_designed.py`.
 
 ## 12. RUN
 
@@ -382,6 +439,39 @@ index OrdersByState on Orders: State
 4. يُسجَّل الإصدار والملاحظات والتاريخ.
 
 إذا فشل البناء، يبقى الإصدار السابق كما كان. ولا يمكن اعتماد ‎.NET MAUI للهواتف ولا Expo ولا Android views.
+
+### البرنامج نفسه بلغة أخرى
+
+تحتوي القائمة الأولى في **RUN** على كل أطر العمل التي تنشئ النوع نفسه من البرامج، وإطار المشروع أولها. لنافذة C# اختر مثلا **Python - Tkinter** ثم انقر **RUN**: يُكتب البرنامج ويُبنى ويبدأ في `versions/<framework>`. التصميم والبيانات هي نفسها، ولا يتغير البرنامج الأول.
+
+![RUN](../images/run-language.png)
+
+*RUN: التصميم نفسه جاهز للبدء بلغة Python.*
+
+يكتب MCPSoftMaker البرنامج كله بلغة C# وبلغة Python، مع أطر العمل المذكورة في الفصل 11. وللأطر الأخرى يكتب الملفات الأولى، ويُعدّ **WRITE WITH AI** الطلب. يعمل **FINALIZE** على لغة المشروع فقط.
+
+### إعطاء البرنامج لأشخاص آخرين: PACKAGE
+
+ينشئ **PACKAGE**، إلى يمين **STOP**، برامج تثبيت. لها صفحات برنامج تثبيت MCPSoftMaker نفسها، بإحدى عشرة لغة: التثبيت والإصلاح وإلغاء التثبيت.
+
+![PACKAGE](../images/package.png)
+
+*PACKAGE: الأنظمة ونصوص برنامج التثبيت والتوقيع.*
+
+1. اختر **WINDOWS** أو **LINUX** أو **MACOS** أو كلها معا.
+2. راجع الاسم والإصدار والناشر والإشعار الذي يجب قبوله والأيقونة.
+3. اختر توقيعا إن كانت لديك شهادة، ثم انقر **CREATE**. تُجرى الاختبارات أولا.
+
+| البرنامج | الأنظمة | ما يحتاجه مستخدمه |
+| --- | --- | --- |
+| C# | Windows وLinux وmacOS (WPF وWindows Forms: على Windows فقط) | لا شيء |
+| Python | Windows وLinux وmacOS | Python 3.10 أو أحدث، والإنترنت عند أول تشغيل لتنزيل الحزم |
+| Rust | نظام حاسوبك | لا شيء |
+| اللغات الأخرى والهواتف | لا يوجد | اختر C# أو Python في RUN: التصميم هو نفسه |
+
+توجد برامج التثبيت وملف `SHA256SUMS` في `dist/installers` داخل المشروع، أو في المجلد الذي تختاره. لا توضع فيها بياناتك ولا ملفات `.env` ولا الاختبارات. يحفظ البرنامج المثبَّت بياناته في مجلد مستخدمه، ولا يحذفها إلغاء التثبيت. يلزم .NET SDK لإنشاء برنامج تثبيت، حتى لبرنامج Python.
+
+**التوقيع.** على Windows، توقّع شهادة من الحاسوب (أو من بطاقة أو من خدمة على الإنترنت مثل SimplySign) أو ملف PFX البرنامج وبرنامج تثبيته مع طابع زمني. لا تُحفظ كلمة المرور أبدا. لنظام Linux يكتب GnuPG توقيعا بجانب برنامج التثبيت. ولنظام macOS لا يتم التوقيع إلا على جهاز Mac.
 
 ## 13. PROJECTS
 
@@ -476,9 +566,9 @@ index OrdersByState on Orders: State
 
 | التثبيت | الأمر |
 | --- | --- |
-| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
-| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp` |
-| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/MCPSoftMaker --mcp` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp` |
 
 | الأداة | ما يفعله |
 | --- | --- |
@@ -498,12 +588,13 @@ index OrdersByState on Orders: State
 | `add_data_source` | تضيف قاعدة بيانات أو ملفًا إلى تصميم. ولا تنشئ الملف. |
 | `add_function` | تضيف دالة مكوّنة من خطوات تعمل واحدة بعد الأخرى. |
 | `set_properties` | تضبط خصائص شاشة أو عنصر أو رابط أو دالة أو خطوة أو مصدر بيانات. بدون قيم، تسرد الخصائص الممكنة لهذا الكائن. |
+| `set_colors` | تعطي سمة ألوان لكل الشاشات أو لواحدة منها، ولأزرارها. |
 | `create_text_generator` | تدرّب نموذج لغة صغيرًا على نصوص المستخدم، على هذا الحاسوب، وتضيفه إلى المشروع كشيفرة C#‎ قابلة للنقل. وتستغرق عدد الدقائق المحدد. يقلّد النموذج أسلوبًا: لا يعرف حقائق ولا يجيب عن الأسئلة. |
 | `create_text_classifier` | تدرّب نموذجًا يصنّف النصوص إلى فئات، من ملف CSV، وتضيفه إلى المشروع كشيفرة C#‎ قابلة للنقل. |
 | `add_ollama_model` | تضيف عميل C#‎ لنموذج كبير موجود (LLM أو متعدد الوسائط) يشغّله Ollama. ولا تنزّل النموذج. |
 | `create_api_server` | تضيف إلى المشروع خادم REST API بلغة C#‎، مع مسار لكل نموذج ذكاء اصطناعي فيه، أو تحدّث هذه المسارات. |
 | `quick_create` | ينشئ دفعة واحدة جداول البرنامج وشاشاته أو مساراته وروابطه ووظائفه، انطلاقا مما يديره. |
-| `write_program` | يكتب الشفرة المصدرية لبرنامج C# من تصميمه، دون أي نموذج، ويعيد ما بقي إكماله. |
+| `write_program` | يكتب الشفرة المصدرية لبرنامج C# أو Python من تصميمه، دون أي نموذج، ويعيد ما بقي إكماله. |
 | `add_ready_screens` | ترسم شاشات جاهزة مع دوالها، لتعديلها بعد ذلك: العلوم والإدارة والمالية وتحرير الفيديو والصوت وألعاب الفيديو. |
 | `create_agent` | تضيف وكيل ذكاء اصطناعي إلى برنامج المستخدم كشيفرة C#‎: وكيلًا بسيطًا، أو تكراريًا يسند العمل إلى وكلاء آخرين. واستخدام الاسم نفسه يغيّر معاملاته. |
 | `add_skill` | تضيف مهارة Claude Code إلى مشروع، في ‎.claude/skills. لا تستبدل أبدًا مهارة موجودة. |
@@ -530,7 +621,7 @@ index OrdersByState on Orders: State
 | برامج C#‎ وRust المعتمدة | `apps`، بجانب قاعدة البيانات |
 | لغة الواجهة | `language.txt`، بجانب قاعدة البيانات |
 | عرض الواجهة | `view.txt`، بجانب قاعدة البيانات |
-| البرنامج المثبّت والأمثلة | `%LOCALAPPDATA%\Programs\MCPSoftMaker` على Windows، و`~/.local/opt/mcpsoftmaker` على Linux، و`~/Applications/MCPSoftMaker.app` على macOS |
+| البرنامج المثبّت والأمثلة | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` على Windows، و`~/.local/opt/mcpsoftmaker-demo` على Linux، و`~/Applications/MCPSoftMaker Demo.app` على macOS |
 | التصميم الذي يقرؤه Claude Code | `.softmaker/DESIGN.md`، في كل مشروع |
 | معاملات الوكلاء | `.softmaker/agents`، في المشروع |
 | أدوات Claude Code | `.claude` و`.mcp.json`، في المشروع |
@@ -601,6 +692,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - لم تُشغَّل ملفات Dockerfile ولا مسارات عمل GitHub Actions.
 - اختُبر الوكلاء مع خوادم Claude وOllama مُحاكاة.
 - الواجهة الإنجليزية والمستندات الإنجليزية هي المرجع: كتب Claude الترجمات ولم يراجعها متحدثون أصليون.
+- جُرّبت برامج Python التي يكتبها MCPSoftMaker على Windows مع Python 3.13.
+- أُنشئت برامج تثبيت PACKAGE على Windows للأنظمة الثلاثة. جُرّبت برامج Windows: التثبيت وإلغاء التثبيت. لم تُشغَّل برامج Linux وmacOS، ولم تُنشأ برامج تثبيت لبرامج Rust، ولم يُجرَّب توقيع Apple.
+- لم يُجرَّب مع MCPSoftMaker إلا Claude Code. تُشغَّل الوكلاء الآخرون كما ورد في وثائق منتجيها في ديسمبر 2026، وقد تتغير.
 - راجع الشيفرة المولّدة واختبرها دائمًا قبل نشرها.
 
 ## الملحق A. أطر العمل وأوامرها
@@ -661,6 +755,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration | **LoginForm** (الاسم وكلمة المرور، مع الأخطاء وتقدّم تسجيل الدخول), **UserTable** (مستخدمو البرنامج: بحث وإضافة وتعطيل), **RoleMatrix** (أذونات كل دور), **AuditLog** (من فعل ماذا ومتى. للقراءة فقط ولا يُغيَّر أبدًا), **CalendarView** (تقويم مع أحداث: يوم أو أسبوع أو شهر), **ApprovalList** (طلبات للموافقة أو الرفض مع تعليق), **DocumentList** (مستندات مع إصداراتها وبحث), **InvoiceEditor** (فاتورة أو عرض سعر: البنود والضرائب والمجموع), **EmployeeTable** (الموظفون وسجلاتهم), **StockTable** (المخزون مع تنبيه عند النزول تحت الحد الأدنى), **SignatureBox** (توقيع مرسوم بالمؤشر أو بالإصبع), **KpiTile** (رقم مهم واحد مع تغيّره), **PrintPreview** (الصفحات كما ستُطبع أو تُحفظ بصيغة PDF), **SettingsForm** (إعدادات البرنامج، تُفحص قبل حفظها) |
 | Video and audio | **VideoPlayer** (فيديو مع تشغيل وإيقاف مؤقت وعرض إطار بإطار والوقت), **Timeline** (مسارات فيديو وصوت: تحريك المقاطع وقصّها وتشذيبها، مع رأس التشغيل), **MediaBin** (ملفات مستوردة مع صورة مصغّرة ومدة، لسحبها إلى الخط الزمني), **WaveformView** (شكل الصوت، لاختيار جزء منه), **AudioMixer** (المستوى والتوازن والكتم والعزف المنفرد لكل مسار), **Equalizer** (مستوى كل نطاق ترددات), **LevelMeter** (مستوى الصوت، مع إشارة عندما يكون مرتفعًا جدًا), **EffectsPanel** (مؤثرات المقطع المختار وإعداداتها), **TransitionsPanel** (انتقالات بين مقطعين), **ColorPanel** (ألوان الصورة، مع عرض قبل وبعد), **SubtitleEditor** (ترجمات نصية تُقرأ وتُحفظ بصيغة SRT أو VTT), **RecorderPanel** (يسجّل مصدرًا اختاره المستخدم ويراه), **ExportPanel** (يكتب النتيجة، مع تقدّمها وطريقة لإيقافها) |
 | Games | **GameCanvas** (المنطقة التي تُرسم فيها اللعبة، بخطوة زمنية ثابتة), **SpriteView** (صورة تتحرك، مع حركاتها وحدودها), **TileMap** (خريطة من مربعات، منها ما يوقف اللاعب), **Hud** (معلومات مرسومة فوق اللعبة), **HealthBar** (صحة الشخصية أو طاقتها), **Inventory** (أغراض اللاعب: استخدام وتحريك وإسقاط), **Minimap** (خريطة صغيرة فيها مكان اللاعب), **DialogueBox** (كلام شخصية وإجابات اللاعب), **VirtualJoystick** (عصا تحكم على شاشة لمس), **GameMenu** (القائمة الأولى وقائمة الإيقاف المؤقت), **LevelSelector** (المستويات، ومنها ما زال مقفلًا), **ScoreBoard** (أفضل النتائج) |
+| Mathematics | **NumberInput** (رقم يكتبه المستخدم ويفحص أثناء الكتابة), **ResultBox** (نتيجة حساب للقراءة فقط), **EquationEditor** (معادلة يكتبها المستخدم وتظهر كما في الكتاب), **GeometryCanvas** (نقاط ومستقيمات ودوائر وزوايا يحركها المستخدم), **VectorGrid** (متجهات يملؤها المستخدم), **GraphCanvas** (بيان من نقاط وخطوط بينها مع أقصر طريق) |
+| Physics | **QuantityInput** (كمية فيزيائية: رقم مع وحدته في التلميح), **CircuitEditor** (دائرة كهربائية: قطع وأسلاك وجهد وتيار), **OscilloscopeView** (إشارة مرسومة مع الزمن بدورها وسعتها), **TrajectoryView** (مسار جسم متحرك مع سرعته وقواه), **OpticsBench** (أشعة ضوء عبر العدسات والمرايا), **InstrumentDial** (قرص جهاز بحدوده وتنبيه) |
+| Biology | **SequenceEditor** (متتالية DNA أو RNA أو بروتين يكتبها المستخدم أو يلصقها), **SequenceAlignment** (متتاليات متحاذية تظهر فروقها بالألوان), **SpeciesTree** (شجرة القرابة بين الأنواع أو المتتاليات), **MicroscopeView** (صورة مجهر بمقياسها لقياس الخلايا وعدها), **PlateGrid** (لوحة آبار مع عينة كل بئر وقيمتها), **PopulationPlot** (نمو مجموعة أو أكثر مع الزمن) |
+| Communication | **ConversationList** (محادثات المستخدم، الأحدث أولا), **MessageList** (رسائل محادثة بترتيب الزمن), **MessageBox** (رسالة يكتبها المستخدم على عدة أسطر), **ContactPicker** (شخص يختار من جهات الاتصال), **CallPanel** (مكالمة صوتية أو مرئية مع مدتها), **PresenceLight** (يخبر من هو متصل أو مشغول أو غائب) |
 
 ### عناصر إضافية لتطبيق جوال
 
@@ -749,6 +847,24 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Email | Filter email | يصنّف الرسائل الواردة وفق قواعد |
 | Email | Start email server | يستقبل الرسائل عبر SMTP على IPv4 وIPv6 |
 | Email | Receive email | يأخذ الرسالة التالية التي استقبلها الخادم |
+| Mathematics | Evaluate formula | يحسب الصيغة التي كتبها المستخدم في الخطوة السابقة |
+| Mathematics | Derive or integrate | ميل دالة أو المساحة تحت منحناها |
+| Mathematics | Compute matrices | الضرب والمعكوس والمحدد بعد فحص الأحجام |
+| Mathematics | Find shortest way | أقرب طريق بين نقطتين في بيان |
+| Mathematics | Draw random numbers | أرقام تسحب بين حدين لتجربة أو لعبة |
+| Physics | Compute motion | الموضع والسرعة التاليان لجسم من قواه |
+| Physics | Compute circuit | الجهد والتيار في كل جزء من الدائرة |
+| Physics | Trace light | طريق الضوء عبر العدسات والمرايا |
+| Physics | Compute wave | ارتفاع موجة في كل مكان وزمان |
+| Biology | Read sequence | يقرأ متتالية DNA أو RNA أو بروتين، مثل ملف FASTA |
+| Biology | Align sequences | يجد ما هو مشترك بين متتاليتين |
+| Biology | Translate sequence | يحول DNA إلى RNA ثم إلى بروتين |
+| Biology | Count cells | يعد خلايا صورة ويقيسها |
+| Biology | Compute growth | الحجم التالي لمجموعة من نموها وحدها |
+| Communication | Send message | يرسل رسالة إلى شخص أو مجموعة عبر اتصال مشفر |
+| Communication | Receive messages | يقرأ الرسائل الجديدة في محادثة |
+| Communication | Start call | يتصل بشخص بعد أن يسمح المستخدم بالميكروفون والكاميرا |
+| Communication | Send file | يرسل ملفا اختاره المستخدم مع إظهار التقدم |
 | General | Show message | تُعلم المستخدم |
 | General | Instruction | أي خطوة أخرى، موصوفة بكلماتك |
 
@@ -845,15 +961,22 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | AI | ذكاء اصطناعي |
 | ALL GROUPS | كل المجموعات |
 | APPLICATIONS | التطبيقات |
-| ASK CLAUDE TO FIX | اطلب من CLAUDE الإصلاح |
+| ASK AI TO FIX | الإصلاح بالذكاء |
 | BACK | رجوع |
+| Biology | الأحياء |
 | BROWSE | استعراض |
+| CallPanel | لوحة المكالمة |
 | CANCEL | إلغاء |
 | CHECK | فحص |
-| CLAUDE CODE | CLAUDE CODE |
+| CircuitEditor | محرر الدوائر |
+| CODE AGENT | وكيل البرمجة |
+| COLORS | الألوان |
 | CLAUDE TOOLS | أدوات CLAUDE |
 | CLOSE | إغلاق |
+| Communication | الاتصالات |
+| ContactPicker | اختيار جهة اتصال |
 | CONTENT | المحتوى |
+| ConversationList | قائمة المحادثات |
 | CREATE ITS SCREENS | إنشاء شاشاته |
 | CREATE PROJECT | إنشاء المشروع |
 | CREATE REST API SERVER | إنشاء خادم REST API |
@@ -866,6 +989,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DELETE | حذف |
 | DESIGN | التصميم |
 | DUPLICATE | تكرار |
+| EquationEditor | محرر المعادلات |
 | EXAMPLES | الأمثلة |
 | EXECUTE | تنفيذ |
 | EXPERT | خبير |
@@ -874,9 +998,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FILE | ملف |
 | FINALIZE | إنهاء |
 | FOLDER MISSING | المجلد مفقود |
-| FOLDER | المجلد |
 | FUNCTIONS | الدوال |
 | GENERATE | توليد |
+| GeometryCanvas | لوحة هندسية |
+| GraphCanvas | لوحة البيان |
 | I ACCEPT | أوافق |
 | IMPORT A PROGRAM | استيراد برنامج |
 | IMPORT A PROJECT | استيراد مشروع |
@@ -884,13 +1009,18 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | IMPORT | استيراد |
 | IN PROGRESS | قيد العمل |
 | INSTALL | تثبيت |
+| InstrumentDial | قرص الجهاز |
 | LAUNCH | تشغيل |
-| LEAVE FOR CLAUDE CODE | اتركه لـ CLAUDE CODE |
+| LEAVE FOR THE AGENT | اتركه للوكيل |
 | LINKS | الروابط |
 | LIST INSTALLED | عرض المثبتة |
 | LIVE PREVIEW | معاينة مباشرة |
 | LOCK | قفل |
 | LOCKED | مقفل |
+| Mathematics | الرياضيات |
+| MessageBox | مربع الرسالة |
+| MessageList | قائمة الرسائل |
+| MicroscopeView | عرض المجهر |
 | MODELS | النماذج |
 | NEW DATABASE | قاعدة جديدة |
 | NEW FIELD | حقل جديد |
@@ -901,23 +1031,37 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | NEW VERSION | إصدار جديد |
 | NEXT | التالي |
 | NO | لا |
+| NumberInput | حقل رقم |
 | OPEN EDITOR | فتح المحرر |
 | OPEN IN BROWSER | فتح في المتصفح |
 | OPEN WORKSPACE | فتح مساحة العمل |
 | OPEN | فتح |
+| OpticsBench | منضدة بصرية |
+| OscilloscopeView | راسم الإشارة |
+| PACKAGE | حزمة |
 | PALETTE | اللوحة |
+| Physics | الفيزياء |
+| PlateGrid | لوحة الآبار |
+| PopulationPlot | منحنى المجموعة |
+| PresenceLight | ضوء الحضور |
 | PROJECT | المشروع |
 | PROJECTS | المشاريع |
 | PROPERTIES | الخصائص |
+| QuantityInput | حقل كمية |
 | QUICK CREATION | إنشاء سريع |
 | READ THE FILE | قراءة الملف |
 | REFRESH | تحديث |
 | REMOVE | إزالة |
 | RENAME | إعادة تسمية |
+| ResultBox | النتيجة |
 | RUN | التشغيل |
 | RUNNING | يعمل |
 | SAVE | حفظ |
+| SequenceAlignment | المحاذاة |
+| SequenceEditor | محرر المتتاليات |
 | SIMPLE | بسيط |
+| SOURCE FOLDER | مجلد المصدر |
+| SpeciesTree | شجرة الأنواع |
 | SQL OF THE DESIGN | SQL التصميم |
 | SQL | SQL |
 | START AGAIN | البدء من جديد |
@@ -927,11 +1071,13 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | STRUCTURE | البنية |
 | SYNCHRONIZE | مزامنة |
 | TEST | اختبار |
+| TrajectoryView | المسار |
 | TRY THIS FUNCTION | تجربة هذه الوظيفة |
 | TRY THIS SCREEN | تجربة هذه الشاشة |
 | TRY | جرّب |
 | UNLOCK | فتح القفل |
 | UPDATE THE FILE | تحديث الملف |
+| VectorGrid | جدول المتجهات |
 | VIEW PAGE | عرض الصفحة |
 | VIEW PROCESS | عرض العملية |
 | VIEW SCREEN | عرض الشاشة |
@@ -941,7 +1087,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | WIDE VIEW | عرض واسع |
 | WORKING PROGRAM | برنامج جاهز |
 | WRITE THE PROGRAM | كتابة البرنامج |
-| WRITE WITH CLAUDE | الكتابة مع CLAUDE |
+| WRITE WITH AI | الكتابة بالذكاء |
 | YES | نعم |
 | AiChat | محادثة ذكاء اصطناعي |
 | AiModel | نموذج ذكاء اصطناعي |

@@ -16,17 +16,22 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 | [示例](../../Examples/README.md) | 65 个可导入的项目（英文） |
 | [所有语言](../README.md) | 十一种语言的文档 |
 
+**演示版。** 这些安装程序包含 MCPSoftMaker 的演示版：所有功能，可用 10 分钟。之后需等待 10 分钟才能再次启动。关闭窗口后 10 分钟继续计时，MCP 服务器也共用这段时间。您的项目会被保存，您制作的程序没有时间限制。
+
 ## 几分钟内创建程序，有没有 Claude Code 都可以
 
-写出程序管理的内容，边写边看它的屏幕，试用它们，然后单击 RUN。对于 C# 框架，MCPSoftMaker 自行编写源代码；其余部分或更进一步的工作可由 Claude Code 或您完成。
+写出程序管理的内容，边写边看它的屏幕，试用它们，然后单击 RUN。对于 C# 框架和 Python（Tkinter, Flask, Bottle, FastAPI），MCPSoftMaker 自行编写源代码；其余部分或更进一步的工作可由 Claude Code 或您完成。
 
 - **QUICK CREATION**：每个要管理的内容写一行，例如 `Customers: Name, Email`。表、表之间的链接、屏幕或路由以及功能会立即创建。
 - **预览**：右下角的 VIEW SCREEN、VIEW PAGE 或 VIEW PROCESS 在代码存在之前用示例行运行设计。
-- **WRITE THE PROGRAM**：设计变成真正的 C# 代码，无需任何 AI。您自己的代码永远不会被更改。
+- **WRITE THE PROGRAM**：设计变成真正的 C# 或 Python 代码，无需任何 AI。您自己的代码永远不会被更改。
+- **另一种语言**：在 RUN 中，同一个设计也能用同类程序的其他语言启动，例如 C# 窗口可用 Python。
+- **PACKAGE**：为 Windows、Linux 和 macOS 制作安装程序，可按需签名，页面与 MCPSoftMaker 的相同。
 - **第一个屏幕**：选择首先打开的屏幕，RUN 时也是如此。VIEW 从该屏幕开始重新绘制项目树。
 - **DEFINITION**：双击或右键单击对象，可查看它是什么、它的链接、全部属性和操作。
 - **多个数据库**：表之间的链接、加快读取的索引，以及绘制所有数据库的查看器 VIEWER。
-- **现成屏幕**：九个领域的 25 套屏幕，包括金融、系统、网络、操作系统和通信。指针会显示每一套的图片。
+- **现成屏幕**：十二个领域的 34 套屏幕，包括金融、系统、网络、操作系统和通信。指针会显示每一套的图片。
+- **科学和消息**：用于数学、物理、生物和通信的插件、步骤和现成屏幕，公式会真正计算。
 - **浅色或深色**：右上角带月亮或太阳的按钮。
 - **DELETE**：在您输入项目名称后，删除项目、其文件夹及其 GitHub 仓库。
 
@@ -44,17 +49,21 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 
 **3. 让 Claude Code 编写程序。** 它读取设计、编写代码、进行构建和测试。
 
-![CLAUDE CODE 页面](../images/claude-code.png)
+![CODE AGENT 页面](../images/claude-code.png)
 
 **4. 运行、测试并定稿。** 从项目的第一分钟起，随时都可以。
 
 ![RUN 页面](../images/run.png)
 
-**5. 使用完成的程序。** 单击即可启动，网页程序会显示其输出。
+**5. 交给其他人。** PACKAGE 制作安装程序，可按需签名。
+
+![PACKAGE](../images/package.png)
+
+**6. 使用完成的程序。** 单击即可启动，网页程序会显示其输出。
 
 ![APPLICATIONS 页面](../images/applications.png)
 
-**6. 管理所有项目。** 复制、重命名、导出为一个文件、导入和移除。
+**7. 管理所有项目。** 复制、重命名、导出为一个文件、导入和移除。
 
 ![PROJECTS 页面](../images/projects.png)
 
@@ -62,7 +71,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 
 - **新建项目**：使用 C#、Python、TypeScript、JavaScript、Java、Rust 或 C++ 的桌面应用、Web 服务器、Web API 或移动应用。每个框架都会显示其许可证，付费组件会被标记。测试、GitHub Actions、Dockerfile、许可证和 README 为可选项或已包含在内。
 - **导入程序**：引入在 MCPSoftMaker 之外编写的程序。它会识别语言和框架，检查 MCPSoftMaker 是否能够构建它，显示一个验证窗口，并在你确认后将其复制到新项目中，创建一个 Git 仓库，并可推送到 GitHub。构建输出、缓存以及可能包含机密的文件会被排除在外。
-- **有无 Claude Code 皆可**：设计、生成脚手架、在你自己的编辑器中编辑、运行、导出和导入全部无需 Claude Code 即可工作。只有在从 CLAUDE CODE 页面让 MCPSoftMaker 为你编写程序时才需要它。
+- **有无 Claude Code 皆可**：设计、生成脚手架、在你自己的编辑器中编辑、运行、导出和导入全部无需 Claude Code 即可工作。只有在从 CODE AGENT 页面让 MCPSoftMaker 为你编写程序时才需要它。
 - **本地优先**：项目位于带有 Git 仓库的本地文件夹中。可以连接并同步已有的 GitHub 仓库。
 - **编辑器**：查找 Visual Studio Code、Cursor、Visual Studio 和 Rider，并在 Visual Studio Code 和 Cursor 中安装该语言的扩展。
 - **工作区**：每个项目一个工作区，按组排列。树形图显示整个项目。工作区可以锁定。
@@ -75,7 +84,9 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **MODELS**：一个向导（Scenario、Data、Train、Evaluate、Use），在您的电脑上训练小型文本生成器或文本分类器，或添加已有的 Ollama 模型（LLM 或多模态）。
 - **AGENTS**：供您的程序使用的简单或递归 AI 代理，使用 Claude 或 Ollama。
 - **CLAUDE TOOLS**：供 Claude Code 使用的技能、子代理、钩子和 MCP 服务器。
-- **CLAUDE CODE**：把设计和您的请求发送给 Claude Code。
+- **CODE AGENT**：把设计和您的请求发送给 Claude Code。
+- **选择智能体**：随时可以在左侧列表中选择由谁编写代码：Claude Code、Codex (ChatGPT)、Mistral Vibe、GitHub Copilot、Gemini CLI、Cursor 以及另外 16 个，您自己的命令，或 ChatGPT、Le Chat 等网页。
+- **COLORS**（颜色）：现成的主题，或由您自选背景、文字和按钮的颜色，可用于一个插件、一个屏幕或整个程序，适用于窗口和网页。
 - **RUN**：随时启动和测试程序，安装 Python 和 Node.js 项目的软件包，并在浏览器中打开网页程序。失败后，单击一下即可准备请 Claude Code 修正的请求。
 - **APPLICATIONS**：已定稿的程序及其版本和说明，可以启动、停止、更新或移除。
 - **PROJECTS**：复制、重命名、导出、导入或移除数据库中的项目。导出的项目是一个 `.softmaker` 文件，可包含或不包含源代码。机密信息和 Git 忽略的文件不会放入其中。
@@ -127,6 +138,10 @@ WPF 和 Windows Forms 程序只能在 Windows 上启动，但 Linux 和 macOS �
 
 DESIGN 和 FUNCTIONS 的工具板提供用于科学、行政、金融、视频和音频、游戏、电子邮件以及移动设备的插件和步骤。**ADD READY-MADE SCREENS** 会绘制整个领域的屏幕、链接和函数。它们只是设计：代码随后由 Claude Code 编写。
 
+![DESIGN: Physics](../images/science.png)
+
+![DESIGN: 颜色](../images/colors.png)
+
 ### 添加到项目中的 C# 代码
 
 这些代码既不需要 MCPSoftMaker，也不需要 Windows。用其他语言编写的程序通过 REST 服务器调用它。
@@ -175,7 +190,7 @@ FUNCTIONS 工具板有一个 **Email** 组，让程序能够以客户端、服�
 
 ## 从 Claude Code 中使用
 
-Claude 可以打开界面、导入示例、创建、复制和导出项目，添加屏幕、控件、链接、数据源、函数、现成屏幕、模型、代理、REST 服务器和 Claude Code 工具，读取设计，并处理用 **LEAVE FOR CLAUDE CODE** 保存的请求。打开的界面会在两秒内显示其更改。
+Claude 可以打开界面、导入示例、创建、复制和导出项目，添加屏幕、控件、链接、数据源、函数、现成屏幕、模型、代理、REST 服务器和 Claude Code 工具，读取设计，并处理用 **LEAVE FOR THE AGENT** 保存的请求。打开的界面会在两秒内显示其更改。
 
 ## Claude Code 可以做什么
 
@@ -200,6 +215,8 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 - 训练出的小模型会模仿您文本的风格：它不了解任何事实。多模态模型通过 Ollama 使用，而不是创建。
 - REST 服务器只响应本机，并且没有登录功能。发布之前，请添加登录功能并使用 HTTPS。
 - 服务器数据库在设计中描述；连接由 Claude Code 编写。
+- MCPSoftMaker 编写的 Python 程序已在 Windows 上用 Python 3.13 试用。
+- PACKAGE 的安装程序已在 Windows 上为三种系统制作。Windows 的安装程序已试用：安装和卸载。Linux 和 macOS 的尚未启动过，Rust 程序的尚未制作过，Apple 的签名尚未试用。
 
 ## 存储和安全
 

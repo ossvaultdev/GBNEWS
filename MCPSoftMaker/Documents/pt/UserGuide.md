@@ -60,15 +60,17 @@ git config --global user.email "you@example.com"
 
 Transfira o instalador do seu sistema da pasta [Installation](../../Installation) e siga o [guia de instalação](Installation.md). O código-fonte está num repositório privado.
 
+**Versão de demonstração.** Estes instaladores contêm a versão de demonstração do MCPSoftMaker: todas as funções, durante 10 minutos. Depois espera 10 minutos antes de a iniciar de novo. Os 10 minutos continuam a contar com a janela fechada, e o servidor MCP partilha-os. Os seus projetos ficam guardados, e os programas que cria não têm limite de tempo.
+
 ### 2.3 Instalá-lo com um ícone
 
 Depois de instalar o MCPSoftMaker, inicie-o pelo seu ícone:
 
 | Sistema | Ícone | Pasta do programa |
 | --- | --- | --- |
-| Windows | No ambiente de trabalho | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
-| Linux e outros Unix | No menu das aplicações. Num terminal: `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
-| macOS | Na pasta Aplicações da sua pasta pessoal | `~/Applications/MCPSoftMaker.app` |
+| Windows | No ambiente de trabalho | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` |
+| Linux e outros Unix | No menu das aplicações. Num terminal: `~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker-demo` |
+| macOS | Na pasta Aplicações da sua pasta pessoal | `~/Applications/MCPSoftMaker Demo.app` |
 
 ### 2.4 Escolher a sua língua
 
@@ -89,11 +91,11 @@ O instalador fá-lo quando **Claude Code** está marcado. Para o fazer manualmen
 ```
 
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
 # Linux
 claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 Reinicie o Claude Code e peça: «abre o MCPSoftMaker».
@@ -168,7 +170,7 @@ O projeto é um pequeno programa que já arranca. Pode verificá-lo logo: clique
 
 Dois botões em cima à direita na janela escolhem a vista:
 
-- **SIMPLE**: A primeira vista. Só pede o nome, a descrição, a pasta, a linguagem, o tipo e o armazenamento, e tem cinco páginas: DESIGN, LINKS, DATA, CLAUDE CODE e RUN. O MCPSoftMaker escolhe o resto.
+- **SIMPLE**: A primeira vista. Só pede o nome, a descrição, a pasta, a linguagem, o tipo e o armazenamento, e tem cinco páginas: DESIGN, LINKS, DATA, CODE AGENT e RUN. O MCPSoftMaker escolhe o resto.
 - **EXPERT**: Todas as opções e todas as páginas. Este guia descreve esta vista.
 
 Pode mudar em qualquer momento: nada se perde, e a escolha é mantida para a próxima vez. Deixe o ponteiro dois segundos sobre um framework ou um componente para ler para que serve. As opções do GitHub não estão marcadas no início: marque-as quando o projeto estiver no GitHub.
@@ -309,7 +311,7 @@ As propriedades preparam o trabalho antes de o Claude Code escrever o código, e
 
 | Objeto | PROPERTIES | ACTIONS |
 | --- | --- | --- |
-| Ecrã | **Title** (Título), **Color theme** (Tema de cores), **First screen** (Primeiro ecrã), **Sign-in required** (Início de sessão obrigatório) | **DUPLICATE** (DUPLICAR), **ADD A SCREEN OPENED BY THIS ONE** (ADICIONAR UM ECRÃ ABERTO POR ESTE), **WRITE THIS SCREEN WITH CLAUDE** (ESCREVER ESTE ECRÃ COM O CLAUDE) |
+| Ecrã | **Title** (Título), **Color theme** (Tema de cores), **First screen** (Primeiro ecrã), **Sign-in required** (Início de sessão obrigatório) | **DUPLICATE** (DUPLICAR), **ADD A SCREEN OPENED BY THIS ONE** (ADICIONAR UM ECRÃ ABERTO POR ESTE), **WRITE THIS SCREEN WITH AI** (ESCREVER ESTE ECRÃ COM IA) |
 | Plug | **Data shown** (Dado mostrado), **Required** (Obrigatório), **Format to check** (Formato a verificar), **Text color** (Cor do texto), **Keyboard shortcut** (Atalho de teclado) | **DUPLICATE** (DUPLICAR), **CENTER** (CENTRAR), **FULL WIDTH** (TODA A LARGURA), **ADD ITS FUNCTION** (ADICIONAR A SUA FUNÇÃO) |
 | Ligação | **How it opens** (Como se abre), **Transition** (Transição), **Only when** (Só quando) | **REVERSE** (INVERTER), **ADD THE LINK BACK** (ADICIONAR A LIGAÇÃO DE VOLTA), **ADD THE BUTTON THAT OPENS IT** (ADICIONAR O BOTÃO QUE O ABRE) |
 | Função e passo | **When it runs** (Quando é executada), **Keep the result as** (Guardar o resultado como), **If it fails** (Se falhar), **Number of tries** (Número de tentativas) | **DUPLICATE** (DUPLICAR), **ADD THE NEXT STEP** (ADICIONAR O PASSO SEGUINTE), **INSERT A STEP** (INSERIR UM PASSO), **ARRANGE THE STEPS** (ORDENAR OS PASSOS) |
@@ -331,13 +333,27 @@ As propriedades preparam o trabalho antes de o Claude Code escrever o código, e
 
 *A pré-visualização ao vivo: o programa funciona antes de o seu código ser escrito.*
 
+### 5.8 Cores
+
+O botão **COLORS** (CORES) de DESIGN muda as cores dos ecrãs e das páginas web, em SIMPLE e em EXPERT:
+
+- Escolha um tema: claro, noite, oceano, floresta, pôr do sol, rosa, violeta, areia, ardósia ou alto contraste.
+- Ou escolha a cor do fundo, dos textos e dos botões. **On every screen** (em todos os ecrãs) muda todo o programa de uma vez.
+- Um plug tem a sua própria cor do texto (**Text color**) e do fundo (**Background color**) nas suas propriedades. **USE THESE COLORS EVERYWHERE** dá-as aos outros do mesmo tipo.
+
+![DESIGN](../images/colors.png)
+
+*DESIGN com as cores Oceano.*
+
+Um texto sem cor própria continua legível: o MCPSoftMaker escolhe uma escura ou clara conforme o fundo. A pré-visualização e o programa que o MCPSoftMaker escreve usam as mesmas cores.
+
 ## 6. Mandar o Claude Code escrever o programa
 
-![A página CLAUDE CODE](../images/claude-code.png)
+![A página CODE AGENT](../images/claude-code.png)
 
-*CLAUDE CODE: o seu pedido e depois a resposta.*
+*CODE AGENT: o seu pedido e depois a resposta.*
 
-1. Abra **CLAUDE CODE**.
+1. Abra **CODE AGENT**.
 2. Clique em **WHOLE DESIGN** para pedir todo o programa, ou escreva um pedido mais pequeno, como: «Escreve a função Checkout e os seus testes».
 3. Clique em **GENERATE**. O Claude Code lê o design, escreve os ficheiros, compila e testa.
 4. Leia a resposta: diz o que funciona e o que falta.
@@ -352,6 +368,18 @@ Conselhos:
 
 O Claude Code pode alterar os ficheiros do projeto e executar os seus comandos de compilação, de teste e de pacotes. Qualquer outro comando é recusado. Usa a sua conta Claude e os seus limites.
 
+### Escolher o agente
+
+A lista **Agent that writes the code** (Agente que escreve o código), à esquerda de cada página, escolhe o agente. Pode mudá-lo a qualquer momento: o design e o código ficam, e o agente seguinte continua a partir deles.
+
+Alguns agentes só podem trabalhar se tiverem permissão para executar qualquer comando sem perguntar. O MCPSoftMaker não os inicia enquanto não marcar a caixa que o permite. Faça-o apenas num projeto que possa recuperar com o Git.
+
+ChatGPT, Le Chat, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity, Qwen e Kimi também podem ser usados como páginas web. Não conseguem ler a sua pasta: o MCPSoftMaker copia o pedido e o design, cola-os na página e depois põe os ficheiros da resposta na pasta do código-fonte.
+
+Só o Claude Code foi experimentado com o MCPSoftMaker. Os outros agentes são iniciados como indicava a documentação dos seus fabricantes em dezembro de 2026, e podem mudar.
+
+A tabela dos agentes, com a sua instalação, está no capítulo 11 do [guia de referência](Guide.md).
+
 ### Sem o Claude Code
 
 Num projeto C#, **RUN** escreve o programa a partir do desenho antes de o iniciar, e **WRITE THE PROGRAM** fá-lo a qualquer momento. Não é precisa nenhuma IA nem conta. Funciona com Avalonia (computador e móvel), WPF, Windows Forms, Razor Pages, MVC, Blazor Server, Minimal API, Controllers e FastEndpoints, e com SQLite, JSON e CSV.
@@ -363,6 +391,8 @@ Num projeto C#, **RUN** escreve o programa a partir do desenho antes de o inicia
 | `tests/<Name>.Tests/DesignTests.cs` | Os testes do desenho |
 
 A lista por baixo dos botões diz o que falta completar, com o ficheiro. Uma condição ou um cálculo tem de ser uma fórmula, como `Stock > 0` ou `Price * Quantity`: uma frase torna-se uma pergunta ao utilizador. Tudo o que exige início de sessão ou uma função fica fechado até você escrever quem tem o direito em `AppRights.cs`. Para as outras linguagens, para .NET MAUI e Blazor WebAssembly, e para ficheiros XML e servidores de bases de dados, use o Claude Code ou o seu editor.
+
+**Também Python.** O mesmo funciona com Tkinter, Flask, Bottle e FastAPI (páginas ou rotas), com o Python do computador (3.10 ou posterior). As pastas são então `app/designed` e `app/custom`, e os testes estão em `tests/test_designed.py`.
 
 ## 7. Executar, testar e finalizar
 
@@ -377,8 +407,9 @@ Pode abrir **RUN** em qualquer momento, desde o primeiro minuto do projeto.
 | RUN | Compila e inicia o programa. Da primeira vez, também instala os pacotes de um projeto Python ou Node.js, dentro da sua pasta |
 | TEST | Executa os testes automáticos |
 | STOP | Termina o programa. Fechar a sua janela faz o mesmo |
+| PACKAGE | Cria os instaladores do programa para Windows, Linux e macOS |
 | OPEN IN BROWSER | Aparece quando um programa web está pronto |
-| ASK CLAUDE TO FIX | Aparece depois de uma falha. Prepara um pedido com o fim da saída: leia-o e clique em GENERATE |
+| ASK AI TO FIX | Aparece depois de uma falha. Prepara um pedido com o fim da saída: leia-o e clique em GENERATE |
 
 Se o projeto tem um servidor de API REST, a lista à esquerda de **RUN** escolhe o que iniciar.
 
@@ -395,6 +426,39 @@ Quando o programa está pronto:
 Se pediu a ofuscação ou a anti-adulteração, um programa C# é reforçado aqui: as suas cadeias são escondidas numa cópia, por isso o seu próprio código-fonte nunca é alterado, e o programa acabado recusa ser executado sob um depurador e é selado com o seu próprio hash.
 
 Uma aplicação para telefone não pode ser finalizada, porque funciona num telefone. A PWA e a versão de computador de uma aplicação móvel Avalonia podem.
+
+### O mesmo programa noutra linguagem
+
+A primeira lista de **RUN** contém todos os frameworks que fazem o mesmo tipo de programa, o do projeto em primeiro. Para uma janela C#, escolha por exemplo **Python - Tkinter** e clique em **RUN**: o programa é escrito, compilado e iniciado em `versions/<framework>`. O desenho e os dados são os mesmos, e o primeiro programa não muda.
+
+![RUN](../images/run-language.png)
+
+*RUN: o mesmo desenho, pronto a arrancar em Python.*
+
+O MCPSoftMaker escreve todo o programa em C# e em Python, com os frameworks indicados no capítulo 6. Para os outros, escreve os primeiros ficheiros, e **WRITE WITH AI** prepara o pedido. **FINALIZE** atua só na linguagem do projeto.
+
+### Dar o programa a outras pessoas: PACKAGE
+
+**PACKAGE**, à direita de **STOP**, cria instaladores. Têm as mesmas páginas que o instalador do MCPSoftMaker, em onze línguas: instalar, reparar e desinstalar.
+
+![PACKAGE](../images/package.png)
+
+*PACKAGE: os sistemas, os textos do instalador e a assinatura.*
+
+1. Escolha **WINDOWS**, **LINUX**, **MACOS** ou os três ao mesmo tempo.
+2. Verifique o nome, a versão, o editor, o aviso a aceitar e o ícone.
+3. Escolha uma assinatura se tiver um certificado e clique em **CREATE**. Os testes correm primeiro.
+
+| Programa | Sistemas | O que o seu utilizador precisa |
+| --- | --- | --- |
+| C# | Windows, Linux, macOS (WPF e Windows Forms: só Windows) | Nada |
+| Python | Windows, Linux, macOS | Python 3.10 ou posterior, e Internet no primeiro arranque para os pacotes |
+| Rust | O sistema do seu computador | Nada |
+| Outras linguagens, telemóveis | Nenhum | Escolha C# ou Python em RUN: o desenho é o mesmo |
+
+Os instaladores e o seu `SHA256SUMS` ficam em `dist/installers` do projeto, ou na pasta que escolher. Os seus dados, os seus ficheiros `.env` e os testes não são incluídos. Um programa instalado guarda os dados na pasta do seu utilizador, e desinstalar não os apaga. Para criar um instalador é preciso o SDK .NET, também para um programa Python.
+
+**Assinatura.** No Windows, um certificado do computador (também o de um cartão ou de um serviço em linha como o SimplySign) ou um ficheiro PFX assina o programa e o seu instalador, com um carimbo temporal. A palavra-passe nunca é guardada. Para Linux, o GnuPG escreve uma assinatura ao lado do instalador. Para macOS, a assinatura só se faz num Mac.
 
 ## 8. Gerir os seus projetos
 
@@ -467,7 +531,7 @@ Quando o MCPSoftMaker está ligado ao Claude Code (capítulo 2.5), peça por pal
 | «Cria um projeto WPF chamado Shop com um espaço de trabalho para as vendas» | O projeto e os seus ecrãs são criados |
 | «Adiciona uma base de dados SQLite com clientes e encomendas» | Os dados aparecem em DATA |
 | «Duplica Shop como ShopTest», «Exporta Shop para D:\Backup\shop.softmaker» | O projeto é copiado ou exportado |
-| «/softmaker work», no repositório GBNEWS | O Claude trata os pedidos que deixou com LEAVE FOR CLAUDE CODE |
+| «/softmaker work», no repositório GBNEWS | O Claude trata os pedidos que deixou com LEAVE FOR THE AGENT |
 
 ## 11. Enviar o seu projeto para o GitHub
 
@@ -489,7 +553,7 @@ Se as mesmas linhas mudaram dos dois lados, a troca é cancelada e nada se perde
 | A project is already named...<br>Já há um projeto chamado... | Escolha outro nome, ou mude o do primeiro em PROJECTS |
 | The workspace is locked<br>O espaço de trabalho está bloqueado | Clique em UNLOCK no seu cabeçalho |
 | RUN: a port or an address is already in use<br>RUN: uma porta ou um endereço já está a ser usado | Outro programa usa-o. Pare-o, em APPLICATIONS ou na sua própria janela |
-| RUN: the build fails<br>RUN: a compilação falha | Clique em ASK CLAUDE TO FIX, ou abra o editor |
+| RUN: the build fails<br>RUN: a compilação falha | Clique em ASK AI TO FIX, ou abra o editor |
 | A test fails, the application was not finalized<br>Um teste falha, a aplicação não foi finalizada | Corrija o programa e finalize de novo |
 | The previous version is still running<br>A versão anterior ainda está a funcionar | Feche o programa e finalize de novo |
 | The package is damaged, or was not exported by MCPSoftMaker<br>O pacote está danificado, ou não foi exportado pelo MCPSoftMaker | Exporte o projeto de novo: o ficheiro pode ter sido cortado durante a transferência |

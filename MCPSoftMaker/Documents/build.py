@@ -62,7 +62,7 @@ def rich(text):
     parts = re.split(r"(`[^`]+`)", text)
     for i, part in enumerate(parts):
         if part.startswith("`") and len(part) > 2:
-            parts[i] = f"<code>{escape(part[1:-1])}</code>"
+            parts[i] = f"<code>{escape(part[1:-1]).replace("\\|", "|")}</code>"
             continue
         part = escape(part, quote=False).replace("&lt;br&gt;", "<br>").replace("\\|", "|")
         part = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", part)

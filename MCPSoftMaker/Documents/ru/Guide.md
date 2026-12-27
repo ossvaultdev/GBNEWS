@@ -48,7 +48,7 @@ MCPSoftMaker — это две программы в одной:
 | Рабочее пространство | MODELS | Создаёт небольшую языковую модель или использует большую |
 | Рабочее пространство | AGENTS | Добавляет в программу ИИ-агентов |
 | Рабочее пространство | CLAUDE TOOLS | Даёт Claude Code инструменты для этого проекта |
-| Рабочее пространство | CLAUDE CODE | Поручает написать программу |
+| Рабочее пространство | CODE AGENT | Поручает написать программу |
 | Рабочее пространство | RUN | Запускает, тестирует и финализирует программу |
 
 Работающая страница сохраняет своё место: MCPSoftMaker просит остановить работу или подождать, прежде чем открыть другую страницу.
@@ -59,7 +59,7 @@ MCPSoftMaker — это две программы в одной:
 | --- | --- |
 | Список слева | Проекты, отфильтрованные по группе |
 | Чёрная панель | Вкладки |
-| Заголовок | Номер, группа, имя, фреймворк и папка, затем OPEN EDITOR, FOLDER, SYNCHRONIZE и LOCK |
+| Заголовок | Номер, группа, имя, фреймворк и папка, затем OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE и LOCK |
 | SIMPLE, EXPERT | Вид: только нужное небольшой программе или всё. Справа вверху |
 | Список языков | Язык интерфейса, справа вверху |
 | PROJECT | Дерево всего проекта. Щелчок открывает объект в нужной вкладке |
@@ -171,7 +171,7 @@ MCPSoftMaker угадывает типы и связи по именам: *Date*
 
 | Объект | PROPERTIES | ACTIONS |
 | --- | --- | --- |
-| Экран | **Title** (Заголовок), **Color theme** (Цветовая тема), **First screen** (Первый экран), **Sign-in required** (Требуется вход) | **DUPLICATE** (КОПИЯ), **ADD A SCREEN OPENED BY THIS ONE** (ДОБАВИТЬ ЭКРАН, ОТКРЫВАЕМЫЙ ЭТИМ), **WRITE THIS SCREEN WITH CLAUDE** (НАПИСАТЬ ЭТОТ ЭКРАН С CLAUDE) |
+| Экран | **Title** (Заголовок), **Color theme** (Цветовая тема), **First screen** (Первый экран), **Sign-in required** (Требуется вход) | **DUPLICATE** (КОПИЯ), **ADD A SCREEN OPENED BY THIS ONE** (ДОБАВИТЬ ЭКРАН, ОТКРЫВАЕМЫЙ ЭТИМ), **WRITE THIS SCREEN WITH AI** (НАПИСАТЬ ЭТОТ ЭКРАН С ИИ) |
 | Плаг | **Data shown** (Показанные данные), **Required** (Нужно), **Format to check** (Проверяемый формат), **Text color** (Цвет текста), **Keyboard shortcut** (Сочетание клавиш) | **DUPLICATE** (КОПИЯ), **CENTER** (ПО ЦЕНТРУ), **FULL WIDTH** (ВО ВСЮ ШИРИНУ), **ADD ITS FUNCTION** (ДОБАВИТЬ ЕГО ФУНКЦИЮ) |
 | Связь | **How it opens** (Как открывается), **Transition** (Переход), **Only when** (Только когда) | **REVERSE** (ОБРАТИТЬ), **ADD THE LINK BACK** (ДОБАВИТЬ ОБРАТНУЮ СВЯЗЬ), **ADD THE BUTTON THAT OPENS IT** (ДОБАВИТЬ КНОПКУ, КОТОРАЯ ЕГО ОТКРЫВАЕТ) |
 | Функция и шаг | **When it runs** (Когда выполняется), **Keep the result as** (Сохранить результат как), **If it fails** (При сбое), **Number of tries** (Число попыток) | **DUPLICATE** (КОПИЯ), **ADD THE NEXT STEP** (ДОБАВИТЬ СЛЕДУЮЩИЙ ШАГ), **INSERT A STEP** (ВСТАВИТЬ ШАГ), **ARRANGE THE STEPS** (УПОРЯДОЧИТЬ ШАГИ) |
@@ -191,6 +191,20 @@ MCPSoftMaker угадывает типы и связи по именам: *Date*
 
 *Живой просмотр: программа работает до того, как написан её код.*
 
+### Цвета
+
+Кнопка **COLORS** (ЦВЕТА) в DESIGN меняет цвета экранов и веб-страниц, в SIMPLE и в EXPERT:
+
+- Выберите тему: светлая, ночь, океан, лес, закат, розовая, фиолетовая, песок, сланец или высокий контраст.
+- Или сами выберите цвет фона, текста и кнопок. **On every screen** (на всех экранах) меняет сразу всю программу.
+- У плага в свойствах есть свой цвет текста (**Text color**) и фона (**Background color**). **USE THESE COLORS EVERYWHERE** передаёт их остальным плагам того же вида.
+
+![DESIGN](../images/colors.png)
+
+*DESIGN с цветами «Океан».*
+
+Текст без собственного цвета остаётся читаемым: MCPSoftMaker выбирает тёмный или светлый цвет в зависимости от фона. Предпросмотр и программа, которую пишет MCPSoftMaker, используют одни и те же цвета.
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -207,7 +221,7 @@ MCPSoftMaker угадывает типы и связи по именам: *Date*
 
 Функция начинается с **Event** и продолжается по своим связям. У каждого шага есть вид (**kind**), объект (**object**) проекта и подробности (**detail**). Область **Objects of the project** палитры содержит ваши экраны, плаги, данные, модели и агентов.
 
-У **Condition** две связи с именами «yes» и «no». Цикл (**Loop**) повторяет следующие шаги. **Instruction** принимает любое предложение. **WRITE WITH CLAUDE** готовит запрос для функции на экране. Все шаги приведены в приложении C.
+У **Condition** две связи с именами «yes» и «no». Цикл (**Loop**) повторяет следующие шаги. **Instruction** принимает любое предложение. **WRITE WITH AI** готовит запрос для функции на экране. Все шаги приведены в приложении C.
 
 ## 7. DATA
 
@@ -318,18 +332,18 @@ index OrdersByState on Orders: State
 
 Хук выполняется без запроса: добавляйте только те команды, которые понимаете. Записывайте секрет как `${NAME}`, чтобы он читался из переменной среды.
 
-## 11. CLAUDE CODE
+## 11. CODE AGENT
 
-![CLAUDE CODE](../images/claude-code.png)
+![CODE AGENT](../images/claude-code.png)
 
-*CLAUDE CODE.*
+*CODE AGENT.*
 
 | Кнопка | Что она делает |
 | --- | --- |
 | GENERATE | Запускает Claude Code в папке проекта с дизайном и вашим запросом |
 | STOP | Завершает его. Уже написанные файлы сохраняются |
 | WHOLE DESIGN | Готовит запрос на всю программу |
-| LEAVE FOR CLAUDE CODE | Сохраняет запрос для сеанса, который берёт его командой `/softmaker work` |
+| LEAVE FOR THE AGENT | Сохраняет запрос для сеанса, который берёт его командой `/softmaker work` |
 | Предыдущие запросы | История с каждым результатом |
 
 Беседа продолжается от одного запроса к другому. Claude Code может изменять файлы и выполнять только эти команды:
@@ -344,6 +358,47 @@ index OrdersByState on Orders: State
 
 MCPSoftMaker находит Claude Code в PATH, в его обычной папке или в расширении Visual Studio Code или Cursor. Задайте `MCPSOFTMAKER_CLAUDE`, чтобы использовать другой.
 
+### Выбор агента
+
+Список **Agent that writes the code** (Агент, который пишет код) слева на каждой странице выбирает агента. Его можно сменить в любой момент: проект и код остаются, и следующий агент продолжает работу с ними.
+
+Каждый агент — это программа своего разработчика, со своей учётной записью, ценой и ограничениями. Если он не установлен, страница CODE AGENT показывает, как его установить:
+
+| Агент | Разработчик | Установка |
+| --- | --- | --- |
+| [Claude Code](https://claude.com/product/claude-code) | Anthropic | Windows: `irm https://claude.ai/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://claude.ai/install.sh \| bash` |
+| [Codex (ChatGPT)](https://developers.openai.com/codex/cli) | OpenAI | `npm install -g @openai/codex` |
+| [Mistral Vibe](https://docs.mistral.ai/mistral-vibe/introduction) | Mistral AI | `uv tool install mistral-vibe` |
+| [GitHub Copilot](https://github.com/features/copilot/cli) | GitHub | `npm install -g @github/copilot` |
+| [Cursor](https://cursor.com/cli) | Anysphere | Windows: `irm 'https://cursor.com/install?win32=true' \| iex`; Linux, macOS: `curl https://cursor.com/install -fsS \| bash` |
+| [Antigravity (Gemini)](https://antigravity.google) | Google | Linux, macOS: `curl -fsSL https://antigravity.google/cli/install.sh \| bash`; Windows: См. его сайт |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Google | `npm install -g @google/gemini-cli` |
+| [Qwen Code](https://github.com/QwenLM/qwen-code) | Alibaba | `npm install -g @qwen-code/qwen-code` |
+| [Grok Build](https://x.ai/cli) | xAI | Windows: `irm https://x.ai/cli/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://x.ai/cli/install.sh \| bash` |
+| [OpenCode](https://opencode.ai) | Anomaly | `npm install -g opencode-ai` |
+| [Aider](https://aider.chat) | Aider | `python -m pip install aider-install; aider-install` |
+| [Goose](https://goose-docs.ai) | Agentic AI Foundation | Linux, macOS: `curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh \| bash`; Windows: См. его сайт |
+| [Cline](https://cline.bot) | Cline | `npm install -g cline` |
+| [Kilo Code](https://kilo.ai) | Kilo | `npm install -g @kilocode/cli` |
+| [Kimi Code](https://www.kimi.com/code) | Moonshot AI | См. его сайт |
+| [Factory Droid](https://factory.ai) | Factory | `npm install -g droid` |
+| [Crush](https://github.com/charmbracelet/crush) | Charm | `npm install -g @charmland/crush` |
+| [Kiro](https://kiro.dev/cli) | Amazon | Linux, macOS: `curl -fsSL https://cli.kiro.dev/install \| bash`; Windows: См. его сайт |
+| [Auggie](https://www.augmentcode.com) | Augment Code | `npm install -g @augmentcode/auggie` |
+| [Continue](https://www.continue.dev) | Continue | `npm install -g @continuedev/cli` |
+| [OpenHands](https://openhands.dev) | OpenHands | `uv tool install openhands` |
+| [Junie](https://www.jetbrains.com/junie) | JetBrains | Linux, macOS: `curl -fsSL https://junie.jetbrains.com/install.sh \| bash`; Windows: См. его сайт |
+
+**Another agent** (Другой агент) запускает вашу собственную команду: `{file}` заменяется файлом запроса, а `{prompt}` — фразой, которая на него указывает.
+
+ChatGPT, Le Chat, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity, Qwen и Kimi можно использовать и как веб-страницы. Они не могут читать вашу папку: MCPSoftMaker копирует запрос и проект, вы вставляете их на страницу, а затем помещаете файлы из ответа в папку исходного кода.
+
+Некоторые агенты могут работать, только если им разрешено выполнять любые команды без вопросов. MCPSoftMaker не запускает их, пока вы не отметите разрешающий флажок. Делайте это только в проекте, который можно восстановить с помощью Git.
+
+С MCPSoftMaker опробован только Claude Code. Остальные агенты запускаются так, как указывала документация их разработчиков в декабре 2026 года, и могут измениться.
+
+Агент, который поддерживает серверы MCP, может использовать и инструменты MCPSoftMaker: дайте ему команду `MCPSoftMaker --mcp` с полным путём к программе.
+
 ### Без Claude Code
 
 В проекте C# **RUN** пишет программу по макету перед запуском, а **WRITE THE PROGRAM** делает это в любой момент. Не нужны ни ИИ, ни учётная запись. Это работает с Avalonia (компьютер и телефон), WPF, Windows Forms, Razor Pages, MVC, Blazor Server, Minimal API, Controllers и FastEndpoints, а также с SQLite, JSON и CSV.
@@ -355,6 +410,8 @@ MCPSoftMaker находит Claude Code в PATH, в его обычной пап
 | `tests/<Name>.Tests/DesignTests.cs` | Тесты макета |
 
 Список под кнопками говорит, что осталось дополнить и в каком файле. Условие или вычисление должно быть формулой, например `Stock > 0` или `Price * Quantity`: фраза становится вопросом пользователю. Всё, что требует входа или роли, остаётся закрытым, пока вы не напишете в `AppRights.cs`, у кого есть право. Для других языков, для .NET MAUI и Blazor WebAssembly, а также для файлов XML и серверов баз данных используйте Claude Code или свой редактор.
+
+**Python тоже.** То же самое работает с Tkinter, Flask, Bottle и FastAPI (страницы или маршруты), с Python на компьютере (3.10 или новее). Тогда папки называются `app/designed` и `app/custom`, а тесты лежат в `tests/test_designed.py`.
 
 ## 12. RUN
 
@@ -380,6 +437,39 @@ MCPSoftMaker находит Claude Code в PATH, в его обычной пап
 4. Записываются версия, заметки и дата.
 
 Если сборка не удалась, предыдущая версия остаётся прежней. .NET MAUI для телефонов, Expo и Android views финализировать нельзя.
+
+### Та же программа на другом языке
+
+Первый список в **RUN** содержит все фреймворки для того же типа программы, фреймворк проекта стоит первым. Для окна на C# выберите, например, **Python - Tkinter** и нажмите **RUN**: программа пишется, собирается и запускается в `versions/<framework>`. Макет и данные те же, первая программа не меняется.
+
+![RUN](../images/run-language.png)
+
+*RUN: тот же макет, готовый к запуску на Python.*
+
+MCPSoftMaker пишет всю программу на C# и на Python, с фреймворками из главы 11. Для остальных он пишет первые файлы, а **WRITE WITH AI** готовит запрос. **FINALIZE** работает только с языком проекта.
+
+### Передать программу другим людям: PACKAGE
+
+**PACKAGE**, справа от **STOP**, создаёт установщики. У них те же страницы, что у установщика MCPSoftMaker, на одиннадцати языках: установка, восстановление и удаление.
+
+![PACKAGE](../images/package.png)
+
+*PACKAGE: системы, тексты установщика и подпись.*
+
+1. Выберите **WINDOWS**, **LINUX**, **MACOS** или все сразу.
+2. Проверьте название, версию, издателя, уведомление для принятия и значок.
+3. Выберите подпись, если у вас есть сертификат, и нажмите **CREATE**. Сначала выполняются тесты.
+
+| Программа | Системы | Что нужно её пользователю |
+| --- | --- | --- |
+| C# | Windows, Linux, macOS (WPF и Windows Forms: только Windows) | Ничего |
+| Python | Windows, Linux, macOS | Python 3.10 или новее и Интернет при первом запуске для пакетов |
+| Rust | Система вашего компьютера | Ничего |
+| Другие языки, телефоны | Нет | Выберите C# или Python в RUN: макет тот же |
+
+Установщики и их `SHA256SUMS` лежат в `dist/installers` проекта или в выбранной папке. Ваши данные, файлы `.env` и тесты в них не входят. Установленная программа хранит данные в папке своего пользователя, и удаление программы их не стирает. Чтобы создать установщик, нужен .NET SDK, даже для программы на Python.
+
+**Подпись.** В Windows программу и её установщик подписывает сертификат компьютера (также с карты или из онлайн-службы, такой как SimplySign) или файл PFX, с меткой времени. Пароль никогда не сохраняется. Для Linux GnuPG пишет подпись рядом с установщиком. Для macOS подпись делается только на Mac.
 
 ## 13. PROJECTS
 
@@ -474,9 +564,9 @@ REMOVE удаляет проект из базы данных вместе с е
 
 | Установка | Команда |
 | --- | --- |
-| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
-| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp` |
-| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/MCPSoftMaker --mcp` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp` |
 
 | Инструмент | Что она делает |
 | --- | --- |
@@ -496,12 +586,13 @@ REMOVE удаляет проект из базы данных вместе с е
 | `add_data_source` | Добавляет в дизайн базу данных или файл. Сам файл не создаётся. |
 | `add_function` | Добавляет функцию из шагов, выполняемых один за другим. |
 | `set_properties` | Задаёт свойства экрана, плага, связи, функции, шага или источника данных. Без значений перечисляет возможные свойства этого объекта. |
+| `set_colors` | Задаёт цветовую тему всем экранам или одному из них, а также их кнопкам. |
 | `create_text_generator` | Обучает небольшую языковую модель на текстах пользователя, на этом компьютере, и добавляет её в проект как переносимый код C#. Занимает заданное число минут. Она подражает стилю: не знает фактов и не отвечает на вопросы. |
 | `create_text_classifier` | Обучает по файлу CSV модель, распределяющую тексты по категориям, и добавляет её в проект как переносимый код C#. |
 | `add_ollama_model` | Добавляет клиент C# для существующей большой модели (LLM или мультимодальной), работающей в Ollama. Модель не загружается. |
 | `create_api_server` | Добавляет в проект сервер REST API на C# с маршрутом для каждой из его моделей ИИ или обновляет эти маршруты. |
 | `quick_create` | Создаёт сразу таблицы, экраны или маршруты, связи и функции программы по тому, чем она управляет. |
-| `write_program` | Пишет исходный код программы C# по её макету, без какой-либо модели, и возвращает то, что осталось дополнить. |
+| `write_program` | Пишет исходный код программы C# или Python по её макету, без какой-либо модели, и возвращает то, что осталось дополнить. |
 | `add_ready_screens` | Рисует готовые экраны с их функциями, которые затем можно изменить: наука, администрирование, финансы, монтаж видео и аудио, видеоигра. |
 | `create_agent` | Добавляет в программу пользователя ИИ-агента в виде кода C#: простого или рекурсивного, который поручает работу другим агентам. То же имя изменяет его параметры. |
 | `add_skill` | Добавляет в проект навык Claude Code, в .claude/skills. Никогда не заменяет существующий. |
@@ -528,7 +619,7 @@ SYNCHRONIZE записывает изменения, получает измен
 | Финализированные программы на C# и Rust | `apps`, рядом с базой данных |
 | Язык интерфейса | `language.txt`, рядом с базой данных |
 | Вид интерфейса | `view.txt`, рядом с базой данных |
-| Установленная программа и примеры | `%LOCALAPPDATA%\Programs\MCPSoftMaker` в Windows, `~/.local/opt/mcpsoftmaker` в Linux, `~/Applications/MCPSoftMaker.app` в macOS |
+| Установленная программа и примеры | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` в Windows, `~/.local/opt/mcpsoftmaker-demo` в Linux, `~/Applications/MCPSoftMaker Demo.app` в macOS |
 | Дизайн, который читает Claude Code | `.softmaker/DESIGN.md`, в каждом проекте |
 | Параметры агентов | `.softmaker/agents`, в проекте |
 | Инструменты Claude Code | `.claude` и `.mcp.json`, в проекте |
@@ -595,6 +686,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - Файлы Dockerfile и процессы GitHub Actions не запускались.
 - Агенты проверены с имитацией серверов Claude и Ollama.
 - Основными являются английский интерфейс и английские документы: переводы написаны Claude и не проверялись носителями языка.
+- Программы на Python, которые пишет MCPSoftMaker, проверены в Windows с Python 3.13.
+- Установщики PACKAGE были созданы в Windows для трёх систем. Установщики для Windows проверены: установка и удаление. Установщики для Linux и macOS не запускались, для программ на Rust не создавались, подпись Apple не проверялась.
+- С MCPSoftMaker опробован только Claude Code. Остальные агенты запускаются так, как указывала документация их разработчиков в декабре 2026 года, и могут измениться.
 - Всегда проверяйте и тестируйте созданный код, прежде чем публиковать его.
 
 ## Приложение A. Фреймворки и их команды
@@ -655,6 +749,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration | **LoginForm** (Имя и пароль, с ошибками и ходом входа), **UserTable** (Пользователи программы: поиск, добавление, отключение), **RoleMatrix** (Права каждой роли), **AuditLog** (Кто, что и когда сделал. Только чтение, без изменений), **CalendarView** (Календарь с событиями: день, неделя или месяц), **ApprovalList** (Запросы на одобрение или отказ, с комментарием), **DocumentList** (Документы с их версиями и поиском), **InvoiceEditor** (Счёт или коммерческое предложение: строки, налоги и итог), **EmployeeTable** (Сотрудники и их данные), **StockTable** (Запасы с предупреждением ниже минимума), **SignatureBox** (Подпись, нарисованная указателем или пальцем), **KpiTile** (Один важный показатель с его изменением), **PrintPreview** (Страницы в том виде, в каком они будут напечатаны или сохранены в PDF), **SettingsForm** (Настройки программы, проверяемые перед сохранением) |
 | Video and audio | **VideoPlayer** (Видео с воспроизведением, паузой, покадровым просмотром и временем), **Timeline** (Видео- и аудиодорожки: перемещение, разрезание и обрезка клипов, с указателем воспроизведения), **MediaBin** (Импортированные файлы с миниатюрой и длительностью, для перетаскивания на шкалу времени), **WaveformView** (Форма звука, чтобы выбрать его часть), **AudioMixer** (Уровень, баланс, отключение и соло для каждой дорожки), **Equalizer** (Уровень каждой полосы частот), **LevelMeter** (Уровень звука со знаком, когда он слишком громкий), **EffectsPanel** (Эффекты выбранного клипа и их настройки), **TransitionsPanel** (Переходы между двумя клипами), **ColorPanel** (Цвета изображения с видом до и после), **SubtitleEditor** (Субтитры, читаемые и сохраняемые в SRT или VTT), **RecorderPanel** (Записывает источник, который пользователь выбрал и видит), **ExportPanel** (Записывает результат, показывая ход, с возможностью остановки) |
 | Games | **GameCanvas** (Область, где рисуется игра, с фиксированным шагом времени), **SpriteView** (Движущееся изображение с его анимациями и границами), **TileMap** (Карта из плиток, включая те, что останавливают игрока), **Hud** (Информация, нарисованная поверх игры), **HealthBar** (Здоровье или энергия персонажа), **Inventory** (Предметы игрока: использовать, переместить, бросить), **Minimap** (Маленькая карта с местом игрока), **DialogueBox** (Речь персонажа и ответы игрока), **VirtualJoystick** (Джойстик на сенсорном экране), **GameMenu** (Первое меню и меню паузы), **LevelSelector** (Уровни, включая ещё закрытые), **ScoreBoard** (Лучшие результаты) |
+| Mathematics | **NumberInput** (Число, которое проверяется при вводе), **ResultBox** (Результат вычисления, только для чтения), **EquationEditor** (Уравнение пользователя, показанное как в книге), **GeometryCanvas** (Точки, прямые, круги и углы, которые можно двигать), **VectorGrid** (Векторы, которые заполняет пользователь), **GraphCanvas** (Граф из точек и линий с кратчайшим путём) |
+| Physics | **QuantityInput** (Физическая величина: число с единицей в подсказке), **CircuitEditor** (Электрическая цепь: детали, провода, напряжение и ток), **OscilloscopeView** (Сигнал во времени, с периодом и амплитудой), **TrajectoryView** (Путь движущегося тела, с его скоростью и силами), **OpticsBench** (Лучи света через линзы и зеркала), **InstrumentDial** (Шкала прибора с пределами и предупреждением) |
+| Biology | **SequenceEditor** (Последовательность ДНК, РНК или белка, введённая или вставленная), **SequenceAlignment** (Выровненные последовательности, различия выделены цветом), **SpeciesTree** (Древо родства видов или последовательностей), **MicroscopeView** (Снимок микроскопа с масштабом, чтобы измерять и считать клетки), **PlateGrid** (Планшет с лунками, с образцом и значением каждой), **PopulationPlot** (Рост одной или нескольких популяций во времени) |
+| Communication | **ConversationList** (Беседы пользователя, последняя сверху), **MessageList** (Сообщения беседы по порядку времени), **MessageBox** (Сообщение пользователя в несколько строк), **ContactPicker** (Человек, которого выбирают среди контактов), **CallPanel** (Голосовой или видеозвонок с его длительностью), **PresenceLight** (Показывает, кто в сети, занят или отсутствует) |
 
 ### Мобильного приложения, дополнительно
 
@@ -743,6 +841,24 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Email | Filter email | Сортирует входящие сообщения по правилам |
 | Email | Start email server | Принимает сообщения по SMTP на IPv4 и IPv6 |
 | Email | Receive email | Берёт следующее сообщение, полученное сервером |
+| Mathematics | Evaluate formula | Вычисляет формулу, введённую пользователем на предыдущем шаге |
+| Mathematics | Derive or integrate | Наклон функции или площадь под её кривой |
+| Mathematics | Compute matrices | Произведение, обратная матрица и определитель после проверки размеров |
+| Mathematics | Find shortest way | Кратчайший путь между двумя точками графа |
+| Mathematics | Draw random numbers | Числа между двумя пределами, для опыта или игры |
+| Physics | Compute motion | Следующие место и скорость тела по его силам |
+| Physics | Compute circuit | Напряжение и ток в каждой части цепи |
+| Physics | Trace light | Путь света через линзы и зеркала |
+| Physics | Compute wave | Высота волны в каждом месте и в каждый момент |
+| Biology | Read sequence | Читает последовательность ДНК, РНК или белка, например файл FASTA |
+| Biology | Align sequences | Находит общее в двух последовательностях |
+| Biology | Translate sequence | Превращает ДНК в РНК и в белок |
+| Biology | Count cells | Считает и измеряет клетки на снимке |
+| Biology | Compute growth | Следующий размер популяции по её росту и пределу |
+| Communication | Send message | Отправляет сообщение человеку или группе по зашифрованному соединению |
+| Communication | Receive messages | Читает новые сообщения беседы |
+| Communication | Start call | Звонит человеку, когда пользователь разрешил микрофон и камеру |
+| Communication | Send file | Отправляет выбранный пользователем файл и показывает ход |
 | General | Show message | Сообщает пользователю |
 | General | Instruction | Любой другой шаг, описанный своими словами |
 
@@ -839,15 +955,22 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | AI | ИИ |
 | ALL GROUPS | ВСЕ ГРУППЫ |
 | APPLICATIONS | ПРИЛОЖЕНИЯ |
-| ASK CLAUDE TO FIX | ИСПРАВИТЬ С CLAUDE |
+| ASK AI TO FIX | ИСПРАВИТЬ С ИИ |
 | BACK | НАЗАД |
+| Biology | Биология |
 | BROWSE | ОБЗОР |
+| CallPanel | Панель звонка |
 | CANCEL | ОТМЕНА |
 | CHECK | ПРОВЕРИТЬ |
-| CLAUDE CODE | CLAUDE CODE |
+| CircuitEditor | Редактор схем |
+| CODE AGENT | АГЕНТ КОДА |
+| COLORS | ЦВЕТА |
 | CLAUDE TOOLS | ИНСТР. CLAUDE |
 | CLOSE | ЗАКРЫТЬ |
+| Communication | Связь |
+| ContactPicker | Выбор контакта |
 | CONTENT | СОДЕРЖИМОЕ |
+| ConversationList | Список бесед |
 | CREATE ITS SCREENS | СОЗДАТЬ ЭКРАНЫ |
 | CREATE PROJECT | СОЗДАТЬ ПРОЕКТ |
 | CREATE REST API SERVER | СОЗДАТЬ REST-СЕРВЕР |
@@ -860,6 +983,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DELETE | УДАЛИТЬ |
 | DESIGN | МАКЕТ |
 | DUPLICATE | КОПИЯ |
+| EquationEditor | Редактор уравнений |
 | EXAMPLES | ПРИМЕРЫ |
 | EXECUTE | ВЫПОЛНИТЬ |
 | EXPERT | ЭКСПЕРТ |
@@ -868,9 +992,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FILE | ФАЙЛ |
 | FINALIZE | ЗАВЕРШИТЬ |
 | FOLDER MISSING | НЕТ ПАПКИ |
-| FOLDER | ПАПКА |
 | FUNCTIONS | ФУНКЦИИ |
 | GENERATE | СОЗДАТЬ |
+| GeometryCanvas | Геометрия |
+| GraphCanvas | Граф |
 | I ACCEPT | Я ПРИНИМАЮ |
 | IMPORT A PROGRAM | ИМПОРТИРОВАТЬ ПРОГРАММУ |
 | IMPORT A PROJECT | ИМПОРТ ПРОЕКТА |
@@ -878,13 +1003,18 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | IMPORT | ИМПОРТ |
 | IN PROGRESS | В РАБОТЕ |
 | INSTALL | СКАЧАТЬ |
+| InstrumentDial | Шкала прибора |
 | LAUNCH | ЗАПУСТИТЬ |
-| LEAVE FOR CLAUDE CODE | ОСТАВИТЬ CLAUDE CODE |
+| LEAVE FOR THE AGENT | ОСТАВИТЬ АГЕНТУ |
 | LINKS | СВЯЗИ |
 | LIST INSTALLED | УСТАНОВЛЕННЫЕ |
 | LIVE PREVIEW | ЖИВОЙ ПРОСМОТР |
 | LOCK | БЛОК |
 | LOCKED | ЗАКРЫТ |
+| Mathematics | Математика |
+| MessageBox | Поле сообщения |
+| MessageList | Список сообщений |
+| MicroscopeView | Вид в микроскоп |
 | MODELS | МОДЕЛИ |
 | NEW DATABASE | НОВАЯ БАЗА |
 | NEW FIELD | НОВОЕ ПОЛЕ |
@@ -895,23 +1025,37 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | NEW VERSION | НОВАЯ ВЕРСИЯ |
 | NEXT | ДАЛЕЕ |
 | NO | НЕТ |
+| NumberInput | Поле числа |
 | OPEN EDITOR | РЕДАКТОР |
 | OPEN IN BROWSER | В БРАУЗЕРЕ |
 | OPEN WORKSPACE | ОТКРЫТЬ ПРОЕКТ |
 | OPEN | ОТКРЫТЬ |
+| OpticsBench | Оптический стенд |
+| OscilloscopeView | Осциллограф |
+| PACKAGE | ПАКЕТ |
 | PALETTE | ПАЛИТРА |
+| Physics | Физика |
+| PlateGrid | Планшет с лунками |
+| PopulationPlot | График популяции |
+| PresenceLight | Индикатор связи |
 | PROJECT | ПРОЕКТ |
 | PROJECTS | ПРОЕКТЫ |
 | PROPERTIES | СВОЙСТВА |
+| QuantityInput | Поле величины |
 | QUICK CREATION | БЫСТРОЕ СОЗДАНИЕ |
 | READ THE FILE | ПРОЧИТАТЬ ФАЙЛ |
 | REFRESH | ОБНОВИТЬ |
 | REMOVE | УБРАТЬ |
 | RENAME | НОВОЕ ИМЯ |
+| ResultBox | Результат |
 | RUN | ЗАПУСК |
 | RUNNING | РАБОТАЕТ |
 | SAVE | ЗАПИСЬ |
+| SequenceAlignment | Выравнивание |
+| SequenceEditor | Редактор цепочек |
 | SIMPLE | ПРОСТО |
+| SOURCE FOLDER | ПАПКА КОДА |
+| SpeciesTree | Древо видов |
 | SQL OF THE DESIGN | SQL МАКЕТА |
 | SQL | SQL |
 | START AGAIN | НАЧАТЬ ЗАНОВО |
@@ -921,11 +1065,13 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | STRUCTURE | СТРУКТУРА |
 | SYNCHRONIZE | СИНХРОНИЗАЦИЯ |
 | TEST | ТЕСТ |
+| TrajectoryView | Траектория |
 | TRY THIS FUNCTION | ПОПРОБОВАТЬ ЭТУ ФУНКЦИЮ |
 | TRY THIS SCREEN | ПОПРОБОВАТЬ ЭТОТ ЭКРАН |
 | TRY | ПРОБА |
 | UNLOCK | СНЯТЬ |
 | UPDATE THE FILE | ОБНОВИТЬ ФАЙЛ |
+| VectorGrid | Таблица векторов |
 | VIEW PAGE | ПОКАЗАТЬ СТРАНИЦУ |
 | VIEW PROCESS | ПОКАЗАТЬ ПРОЦЕСС |
 | VIEW SCREEN | ПОКАЗАТЬ ЭКРАН |
@@ -935,7 +1081,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | WIDE VIEW | ШИРОКО |
 | WORKING PROGRAM | ГОТОВАЯ ПРОГРАММА |
 | WRITE THE PROGRAM | НАПИСАТЬ ПРОГРАММУ |
-| WRITE WITH CLAUDE | НАПИСАТЬ С CLAUDE |
+| WRITE WITH AI | НАПИСАТЬ С ИИ |
 | YES | ДА |
 | AiChat | Чат с ИИ |
 | AiModel | Модель ИИ |

@@ -16,17 +16,22 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 | [Exemples](../../Examples/README.md) | 65 projets à importer (en anglais) |
 | [Toutes les langues](../README.md) | Les documents en onze langues |
 
+**Version de démonstration.** Ces installateurs contiennent la version de démonstration de MCPSoftMaker : toutes les fonctions, pendant 10 minutes. Il faut ensuite attendre 10 minutes avant de la relancer. Les 10 minutes continuent quand la fenêtre est fermée, et le serveur MCP les partage. Vos projets sont enregistrés, et les programmes que vous créez n'ont aucune limite de temps.
+
 ## Créer un programme en quelques minutes, avec ou sans Claude Code
 
-Écrivez ce que le programme gère, regardez ses écrans pendant que vous écrivez, essayez-les, puis cliquez sur RUN. MCPSoftMaker écrit lui-même le code source pour les frameworks C# ; Claude Code, ou vous, pouvez écrire le reste ou aller plus loin.
+Écrivez ce que le programme gère, regardez ses écrans pendant que vous écrivez, essayez-les, puis cliquez sur RUN. MCPSoftMaker écrit lui-même le code source pour les frameworks C# et pour Python (Tkinter, Flask, Bottle, FastAPI) ; Claude Code, ou vous, pouvez écrire le reste ou aller plus loin.
 
 - **QUICK CREATION** : une ligne par chose à gérer, comme `Customers: Name, Email`. Les tables, leurs liens, les écrans ou les routes, et les fonctions sont créés aussitôt.
 - **Aperçu** : VIEW SCREEN, VIEW PAGE ou VIEW PROCESS, en bas à droite, exécute le dessin avec des lignes d'exemple avant que le code existe.
-- **WRITE THE PROGRAM** : le dessin devient du vrai code C#, sans aucune IA. Votre propre code n'est jamais modifié.
+- **WRITE THE PROGRAM** : le dessin devient du vrai code C# ou Python, sans aucune IA. Votre propre code n'est jamais modifié.
+- **Un autre langage** : dans RUN, le même dessin démarre aussi dans les autres langages de son type de programme, comme Python pour une fenêtre C#.
+- **PACKAGE** : crée des installateurs pour Windows, Linux et macOS, signés si vous le voulez, avec les mêmes pages que celui de MCPSoftMaker.
 - **Premier écran** : choisissez l'écran qui s'ouvre d'abord, aussi avec RUN. VIEW redessine l'arbre du projet à partir de lui.
 - **DEFINITION** : un double clic ou un clic droit sur un objet montre ce qu'il est, ses liens, toutes ses propriétés et ses actions.
 - **Plusieurs bases de données** : des liens entre leurs tables, des index pour une lecture plus rapide, et une visionneuse, VIEWER, qui les dessine toutes.
-- **Écrans prêts** : 25 ensembles dans neuf domaines, dont la finance, le système, le réseau, l'OS et la communication. Le pointeur montre une image de chacun.
+- **Écrans prêts** : 34 ensembles dans douze domaines, dont la finance, le système, le réseau, l'OS et la communication. Le pointeur montre une image de chacun.
+- **Sciences et messages** : plugs, étapes et écrans prêts pour les mathématiques, la physique, la biologie et la communication, avec des formules qui calculent vraiment.
 - **Clair ou sombre** : le bouton avec la lune ou le soleil, en haut à droite.
 - **DELETE** : supprime un projet, son dossier et son dépôt GitHub, après que vous avez écrit son nom.
 
@@ -44,17 +49,21 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 
 **3. Demandez à Claude Code d'écrire le programme.** Il lit le design, écrit le code, le compile et le teste.
 
-![La page CLAUDE CODE](../images/claude-code.png)
+![La page CODE AGENT](../images/claude-code.png)
 
 **4. Lancez-le, testez-le et finalisez-le.** À tout moment, dès la première minute du projet.
 
 ![La page RUN](../images/run.png)
 
-**5. Utilisez les programmes terminés.** Un clic les démarre, et les programmes web montrent leur sortie.
+**5. Le donner à d'autres personnes.** PACKAGE crée les installateurs, avec une signature si vous le voulez.
+
+![PACKAGE](../images/package.png)
+
+**6. Utilisez les programmes terminés.** Un clic les démarre, et les programmes web montrent leur sortie.
 
 ![La page APPLICATIONS](../images/applications.png)
 
-**6. Gérez tous les projets.** Dupliquez, renommez, exportez dans un seul fichier, importez et retirez.
+**7. Gérez tous les projets.** Dupliquez, renommez, exportez dans un seul fichier, importez et retirez.
 
 ![La page PROJECTS](../images/projects.png)
 
@@ -62,7 +71,7 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 
 - **Nouveau projet** : application de bureau, serveur web, API web ou application mobile en C#, Python, TypeScript, JavaScript, Java, Rust ou C++. Chaque framework affiche sa licence, et les composants payants sont signalés. Tests, GitHub Actions, Dockerfile, licence et README sont facultatifs ou inclus.
 - **Importer un programme** : intégrez un programme écrit en dehors de MCPSoftMaker. Il reconnaît le langage et le framework, vérifie que MCPSoftMaker peut le compiler, affiche une fenêtre de validation et, après votre confirmation, le copie dans un nouveau projet, démarre un dépôt Git et peut le pousser vers GitHub. Les sorties de compilation, les caches et les fichiers pouvant contenir des secrets sont exclus.
-- **Avec ou sans Claude Code** : la conception, la génération, l'édition dans votre propre éditeur, l'exécution, l'exportation et l'importation fonctionnent toutes sans Claude Code. Il n'est nécessaire que pour faire écrire un programme par MCPSoftMaker depuis la page CLAUDE CODE.
+- **Avec ou sans Claude Code** : la conception, la génération, l'édition dans votre propre éditeur, l'exécution, l'exportation et l'importation fonctionnent toutes sans Claude Code. Il n'est nécessaire que pour faire écrire un programme par MCPSoftMaker depuis la page CODE AGENT.
 - **Local d'abord** : le projet se trouve dans un dossier local avec un dépôt Git. Un dépôt GitHub existant peut être relié et synchronisé.
 - **Éditeur** : trouve Visual Studio Code, Cursor, Visual Studio et Rider, et installe les extensions du langage dans Visual Studio Code et Cursor.
 - **Espaces de travail** : un par projet, rangés par groupes. Un arbre montre tout le projet. Un espace de travail peut être verrouillé.
@@ -75,7 +84,9 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 - **MODELS** : un assistant (Scenario, Data, Train, Evaluate, Use) qui entraîne un petit générateur ou classificateur de texte sur votre ordinateur, ou ajoute un modèle Ollama existant (LLM ou multimodal).
 - **AGENTS** : des agents IA simples ou récursifs pour votre programme, avec Claude ou Ollama.
 - **CLAUDE TOOLS** : skills, sous-agents, hooks et serveurs MCP pour Claude Code.
-- **CLAUDE CODE** : une demande qui envoie le design et votre texte à Claude Code.
+- **CODE AGENT** : une demande qui envoie le design et votre texte à Claude Code.
+- **Choix de l'agent** : à tout moment, la liste de gauche choisit qui écrit le code : Claude Code, Codex (ChatGPT), Mistral Vibe, GitHub Copilot, Gemini CLI, Cursor et 16 autres, votre propre commande, ou une page web comme ChatGPT ou Le Chat.
+- **COLORS** (COULEURS) : des thèmes tout prêts, ou vos propres couleurs pour le fond, les textes et les boutons, pour un plug, un écran ou tout le programme, dans les fenêtres et les pages web.
 - **RUN** : démarre et teste le programme à tout moment, installe les paquets des projets Python et Node.js, et ouvre un programme web dans le navigateur. Après un échec, un clic prépare la demande de correction pour Claude Code.
 - **APPLICATIONS** : les programmes finalisés, avec leur version et leurs notes, à lancer, arrêter, mettre à jour ou retirer.
 - **PROJECTS** : dupliquez, renommez, exportez, importez ou retirez les projets de la base de données. Un projet exporté est un seul fichier `.softmaker`, avec ou sans son code source. Les secrets et les fichiers ignorés par Git n'y sont pas.
@@ -127,6 +138,10 @@ Le README de chaque projet donne les commandes pour un téléphone. Android dema
 
 Les palettes de DESIGN et FUNCTIONS ont des plugs et des étapes pour la science, l'administration, la finance, la vidéo et l'audio, les jeux, l'e-mail et le mobile. **ADD READY-MADE SCREENS** dessine les écrans, liens et fonctions de tout un domaine. C'est un design : Claude Code écrit ensuite le code.
 
+![DESIGN: Physics](../images/science.png)
+
+![DESIGN: Couleurs](../images/colors.png)
+
 ### Code C# ajouté au projet
 
 Ce code n'a besoin ni de MCPSoftMaker ni de Windows. Un programme dans un autre langage l'appelle par le serveur REST.
@@ -175,7 +190,7 @@ Téléchargez l'installateur de votre système dans le dossier [Installation](..
 
 ## Utiliser depuis Claude Code
 
-Claude peut ouvrir l'interface, importer un exemple, créer, dupliquer et exporter des projets, ajouter des écrans, contrôles, liens, sources de données, fonctions, écrans prêts à l'emploi, modèles, agents, un serveur REST et des outils Claude Code, lire un design, et traiter les demandes enregistrées avec **LEAVE FOR CLAUDE CODE**. L'interface ouverte montre ses changements en moins de deux secondes.
+Claude peut ouvrir l'interface, importer un exemple, créer, dupliquer et exporter des projets, ajouter des écrans, contrôles, liens, sources de données, fonctions, écrans prêts à l'emploi, modèles, agents, un serveur REST et des outils Claude Code, lire un design, et traiter les demandes enregistrées avec **LEAVE FOR THE AGENT**. L'interface ouverte montre ses changements en moins de deux secondes.
 
 ## Ce que Claude Code peut faire
 
@@ -200,6 +215,8 @@ Claude peut ouvrir l'interface, importer un exemple, créer, dupliquer et export
 - Un petit modèle entraîné imite le style de vos textes : il ne connaît aucun fait. Les modèles multimodaux sont utilisés par Ollama, pas créés.
 - Le serveur REST ne répond qu'à l'ordinateur local et n'a pas de connexion par compte. Ajoutez-en une, avec HTTPS, avant de le publier.
 - Les bases de données sur serveur sont décrites dans le design ; Claude Code écrit la connexion.
+- Les programmes Python que MCPSoftMaker écrit ont été essayés sous Windows, avec Python 3.13.
+- Les installateurs de PACKAGE ont été créés sous Windows pour les trois systèmes. Ceux de Windows ont été essayés : installation et désinstallation. Ceux de Linux et de macOS n'ont pas été démarrés, ceux des programmes Rust n'ont pas été créés, et la signature d'Apple n'a pas été essayée.
 
 ## Stockage et sécurité
 
