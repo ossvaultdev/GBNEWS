@@ -30,7 +30,7 @@ Escriba lo que gestiona el programa, vea sus pantallas mientras escribe, pruébe
 - **Primera pantalla**: elija la pantalla que se abre primero, también con RUN. VIEW redibuja el árbol del proyecto a partir de ella.
 - **DEFINITION**: un doble clic o un clic derecho sobre un objeto muestra qué es, sus enlaces, todas sus propiedades y sus acciones.
 - **Varias bases de datos**: enlaces entre sus tablas, índices para una lectura más rápida, y un visor, VIEWER, que las dibuja todas.
-- **Pantallas listas**: 122 conjuntos en doce campos, entre ellos finanzas, sistema, red, OS y comunicación. El puntero muestra una imagen de cada uno. Cada uno de los doce campos tiene al menos diez conjuntos.
+- **Pantallas listas**: 124 conjuntos en doce campos, entre ellos finanzas, sistema, red, OS y comunicación. El puntero muestra una imagen de cada uno. Cada uno de los doce campos tiene al menos diez conjuntos.
 - **Ciencias y mensajes**: plugs, pasos y pantallas listas para matemáticas, física, biología y comunicación, con fórmulas que calculan de verdad.
 - **Claro u oscuro**: el botón con la luna o el sol, arriba a la derecha.
 - **DELETE**: elimina un proyecto, su carpeta y su repositorio de GitHub, después de una confirmación.

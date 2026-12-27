@@ -30,7 +30,7 @@ Schreiben Sie, was das Programm verwaltet, sehen Sie dabei seine Bildschirme, pr
 - **Erster Bildschirm**: Wählen Sie den Bildschirm, der zuerst öffnet, auch mit RUN. VIEW zeichnet den Projektbaum von ihm aus neu.
 - **DEFINITION**: Ein Doppelklick oder Rechtsklick auf ein Objekt zeigt, was es ist, seine Verbindungen, alle Eigenschaften und Aktionen.
 - **Mehrere Datenbanken**: Verbindungen zwischen ihren Tabellen, Indizes für schnelleres Lesen und eine Ansicht, VIEWER, die alle zeichnet.
-- **Fertige Bildschirme**: 122 Sätze aus zwölf Gebieten, darunter Finanzen, System, Netzwerk, OS und Kommunikation. Der Zeiger zeigt ein Bild von jedem. Jedes der zwölf Gebiete hat mindestens zehn Sätze.
+- **Fertige Bildschirme**: 124 Sätze aus zwölf Gebieten, darunter Finanzen, System, Netzwerk, OS und Kommunikation. Der Zeiger zeigt ein Bild von jedem. Jedes der zwölf Gebiete hat mindestens zehn Sätze.
 - **Wissenschaft und Nachrichten**: Plugs, Schritte und fertige Bildschirme für Mathematik, Physik, Biologie und Kommunikation, mit Formeln, die wirklich rechnen.
 - **Hell oder dunkel**: die Schaltfläche mit dem Mond oder der Sonne oben rechts.
 - **DELETE**: löscht nach einer Bestätigung ein Projekt, seinen Ordner und sein GitHub-Repository.

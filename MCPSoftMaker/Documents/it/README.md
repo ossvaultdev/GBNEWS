@@ -30,7 +30,7 @@ Scrivi ciò che il programma gestisce, guarda le sue schermate mentre scrivi, pr
 - **Prima schermata**: scegli la schermata che si apre per prima, anche con RUN. VIEW ridisegna l'albero del progetto a partire da essa.
 - **DEFINITION**: un doppio clic o un clic destro su un oggetto mostra che cos'è, i suoi legami, tutte le sue proprietà e azioni.
 - **Più database**: legami tra le loro tabelle, indici per una lettura più veloce, e un visore, VIEWER, che li disegna tutti.
-- **Schermate pronte**: 122 insiemi in dodici campi, tra cui finanza, sistema, rete, OS e comunicazione. Il puntatore mostra un'immagine di ognuno. Ognuno dei dodici settori ha almeno dieci serie.
+- **Schermate pronte**: 124 insiemi in dodici campi, tra cui finanza, sistema, rete, OS e comunicazione. Il puntatore mostra un'immagine di ognuno. Ognuno dei dodici settori ha almeno dieci serie.
 - **Scienze e messaggi**: plug, passi e schermate pronte per matematica, fisica, biologia e comunicazione, con formule che calcolano davvero.
 - **Chiaro o scuro**: il pulsante con la luna o il sole, in alto a destra.
 - **DELETE**: elimina un progetto, la sua cartella e il suo repository GitHub, dopo una conferma.

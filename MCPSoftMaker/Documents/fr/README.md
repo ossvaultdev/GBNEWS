@@ -30,7 +30,7 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 - **Premier écran** : choisissez l'écran qui s'ouvre d'abord, aussi avec RUN. VIEW redessine l'arbre du projet à partir de lui.
 - **DEFINITION** : un double clic ou un clic droit sur un objet montre ce qu'il est, ses liens, toutes ses propriétés et ses actions.
 - **Plusieurs bases de données** : des liens entre leurs tables, des index pour une lecture plus rapide, et une visionneuse, VIEWER, qui les dessine toutes.
-- **Écrans prêts** : 122 ensembles dans douze domaines, dont la finance, le système, le réseau, l'OS et la communication. Le pointeur montre une image de chacun. Chacun des douze domaines a au moins dix ensembles.
+- **Écrans prêts** : 124 ensembles dans douze domaines, dont la finance, le système, le réseau, l'OS et la communication. Le pointeur montre une image de chacun. Chacun des douze domaines a au moins dix ensembles.
 - **Sciences et messages** : plugs, étapes et écrans prêts pour les mathématiques, la physique, la biologie et la communication, avec des formules qui calculent vraiment.
 - **Clair ou sombre** : le bouton avec la lune ou le soleil, en haut à droite.
 - **DELETE** : supprime un projet, son dossier et son dépôt GitHub, après une confirmation.

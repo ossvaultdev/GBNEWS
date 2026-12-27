@@ -30,7 +30,7 @@ Escreva o que o programa gere, veja os seus ecrãs enquanto escreve, experimente
 - **Primeiro ecrã**: escolha o ecrã que abre primeiro, também com RUN. VIEW redesenha a árvore do projeto a partir dele.
 - **DEFINITION**: um duplo clique ou um clique direito num objeto mostra o que é, as suas ligações, todas as propriedades e ações.
 - **Várias bases de dados**: ligações entre as suas tabelas, índices para uma leitura mais rápida, e um visualizador, VIEWER, que as desenha todas.
-- **Ecrãs prontos**: 122 conjuntos em doze áreas, entre elas finanças, sistema, rede, OS e comunicação. O ponteiro mostra uma imagem de cada um. Cada uma das doze áreas tem pelo menos dez conjuntos.
+- **Ecrãs prontos**: 124 conjuntos em doze áreas, entre elas finanças, sistema, rede, OS e comunicação. O ponteiro mostra uma imagem de cada um. Cada uma das doze áreas tem pelo menos dez conjuntos.
 - **Ciências e mensagens**: plugs, passos e ecrãs prontos para matemática, física, biologia e comunicação, com fórmulas que calculam mesmo.
 - **Claro ou escuro**: o botão com a lua ou o sol, em cima à direita.
 - **DELETE**: elimina um projeto, a sua pasta e o seu repositório do GitHub, depois de uma confirmação.

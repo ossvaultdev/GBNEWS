@@ -39,7 +39,7 @@ Claude Code, or you, can write the rest or go further.
   and its actions.
 - **Several databases**: links between their tables, indexes for a faster reading, and a VIEWER that draws
   them all.
-- **Ready-made screens**: 122 sets in twelve fields, among them finance, system, network, OS and communication.
+- **Ready-made screens**: 124 sets in twelve fields, among them finance, system, network, OS and communication.
   The pointer shows an image of each one. Each of the twelve fields has at least ten sets.
 - **Science and messages**: plugs, steps and ready-made screens for mathematics, physics, biology and communication, with formulas that really compute.
 - **Light or dark**: the button with the moon or the sun, at the top right.
