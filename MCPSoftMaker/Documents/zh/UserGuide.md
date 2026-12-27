@@ -60,15 +60,17 @@ git config --global user.email "you@example.com"
 
 从 [Installation](../../Installation) 文件夹下载适合您系统的安装程序，然后按照[安装指南](Installation.md)操作。源代码位于私有仓库中。
 
+**演示版。** 这些安装程序包含 MCPSoftMaker 的演示版：所有功能，可用 10 分钟。之后需等待 10 分钟才能再次启动。关闭窗口后 10 分钟继续计时，MCP 服务器也共用这段时间。您的项目会被保存，您制作的程序没有时间限制。
+
 ### 2.3 安装并创建图标
 
 安装 MCPSoftMaker 后，通过图标启动它：
 
 | 系统 | 图标 | 程序文件夹 |
 | --- | --- | --- |
-| Windows | 在桌面上 | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
-| Linux 和其他 Unix | 在应用程序菜单中。在终端中：`~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
-| macOS | 在个人文件夹的“应用程序”文件夹中 | `~/Applications/MCPSoftMaker.app` |
+| Windows | 在桌面上 | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` |
+| Linux 和其他 Unix | 在应用程序菜单中。在终端中：`~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker-demo` |
+| macOS | 在个人文件夹的“应用程序”文件夹中 | `~/Applications/MCPSoftMaker Demo.app` |
 
 ### 2.4 选择语言
 
@@ -89,11 +91,11 @@ SIMPLE 和 EXPERT 旁边带月亮或太阳的按钮可切换到深色或浅色�
 ```
 
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
 # Linux
 claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 重新启动 Claude Code，然后说：“打开 MCPSoftMaker”。
@@ -168,7 +170,7 @@ claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Content
 
 窗口右上角的两个按钮用于选择视图：
 
-- **SIMPLE**：初始视图。只要求填写名称、说明、文件夹、语言、类型和存储，并有五个页面：DESIGN、LINKS、DATA、CLAUDE CODE 和 RUN。其余由 MCPSoftMaker 选择。
+- **SIMPLE**：初始视图。只要求填写名称、说明、文件夹、语言、类型和存储，并有五个页面：DESIGN、LINKS、DATA、CODE AGENT 和 RUN。其余由 MCPSoftMaker 选择。
 - **EXPERT**：所有选项和所有页面。本指南介绍的是此视图。
 
 您可以随时切换：不会丢失任何内容，您的选择也会保留到下次。将指针在框架或组件上停留两秒，即可阅读它的用途。GitHub 选项起初未勾选：项目在 GitHub 上时再勾选。
@@ -309,7 +311,7 @@ Claude 代理按每次使用计费，密钥放在变量 `ANTHROPIC_API_KEY` 中�
 
 | 对象 | PROPERTIES | ACTIONS |
 | --- | --- | --- |
-| 屏幕 | **Title** (标题), **Color theme** (颜色主题), **First screen** (第一个屏幕), **Sign-in required** (需要登录) | **DUPLICATE** (复制), **ADD A SCREEN OPENED BY THIS ONE** (添加由此屏幕打开的屏幕), **WRITE THIS SCREEN WITH CLAUDE** (让 CLAUDE 编写此屏幕) |
+| 屏幕 | **Title** (标题), **Color theme** (颜色主题), **First screen** (第一个屏幕), **Sign-in required** (需要登录) | **DUPLICATE** (复制), **ADD A SCREEN OPENED BY THIS ONE** (添加由此屏幕打开的屏幕), **WRITE THIS SCREEN WITH AI** (让 AI 编写此屏幕) |
 | 插件 | **Data shown** (显示的数据), **Required** (必填), **Format to check** (要检查的格式), **Text color** (文字颜色), **Keyboard shortcut** (键盘快捷键) | **DUPLICATE** (复制), **CENTER** (居中), **FULL WIDTH** (全宽), **ADD ITS FUNCTION** (添加它的函数) |
 | 链接 | **How it opens** (打开方式), **Transition** (过渡), **Only when** (仅当) | **REVERSE** (反向), **ADD THE LINK BACK** (添加返回链接), **ADD THE BUTTON THAT OPENS IT** (添加打开它的按钮) |
 | 函数和步骤 | **When it runs** (何时运行), **Keep the result as** (将结果保存为), **If it fails** (如果失败), **Number of tries** (尝试次数) | **DUPLICATE** (复制), **ADD THE NEXT STEP** (添加下一步), **INSERT A STEP** (插入步骤), **ARRANGE THE STEPS** (整理步骤) |
@@ -331,13 +333,27 @@ Claude 代理按每次使用计费，密钥放在变量 `ANTHROPIC_API_KEY` 中�
 
 *实时预览：程序在代码编写之前就能工作。*
 
+### 5.8 颜色
+
+DESIGN 中的 **COLORS**（颜色）按钮可更改屏幕和网页的颜色，SIMPLE 和 EXPERT 视图中都有：
+
+- 选择一个主题：浅色、夜晚、海洋、森林、日落、玫瑰、紫罗兰、沙色、石板或高对比度。
+- 或者自己选择背景、文字和按钮的颜色。**On every screen**（所有屏幕）一次更改整个程序。
+- 插件的属性中有自己的文字颜色（**Text color**）和背景颜色（**Background color**）。**USE THESE COLORS EVERYWHERE** 把它们用于同类的其他插件。
+
+![DESIGN](../images/colors.png)
+
+*使用“海洋”颜色的 DESIGN。*
+
+没有单独设置颜色的文字始终清晰可读：MCPSoftMaker 根据背景选择深色或浅色。预览和 MCPSoftMaker 编写的程序使用相同的颜色。
+
 ## 6. 让 Claude Code 编写程序
 
-![CLAUDE CODE 页面](../images/claude-code.png)
+![CODE AGENT 页面](../images/claude-code.png)
 
-*CLAUDE CODE：先是您的请求，然后是回答。*
+*CODE AGENT：先是您的请求，然后是回答。*
 
-1. 打开 **CLAUDE CODE**。
+1. 打开 **CODE AGENT**。
 2. 单击 **WHOLE DESIGN** 请求整个程序，或写一个较小的请求，例如：“编写函数 Checkout 及其测试”。
 3. 单击 **GENERATE**。Claude Code 会读取设计、编写文件、构建并测试。
 4. 阅读它的回答：其中说明了哪些已经可用，哪些还没完成。
@@ -352,6 +368,18 @@ Claude 代理按每次使用计费，密钥放在变量 `ANTHROPIC_API_KEY` 中�
 
 Claude Code 可以修改项目文件，并运行其构建、测试和软件包命令。任何其他命令都会被拒绝。它使用您的 Claude 账户及其限额。
 
+### 选择智能体
+
+每个页面左侧的列表 **Agent that writes the code**（编写代码的智能体）用于选择智能体。您可以随时更换：设计和代码保持不变，下一个智能体在此基础上继续。
+
+有些智能体只有在可以不经询问运行任何命令时才能工作。在您勾选允许的复选框之前，MCPSoftMaker 不会启动它们。请只在可以用 Git 恢复的项目中这样做。
+
+ChatGPT、Le Chat、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity、Qwen 和 Kimi 也可以作为网页使用。它们无法读取您的文件夹：MCPSoftMaker 复制请求和设计，您把它们粘贴到网页中，然后把回答中的文件放入源代码文件夹。
+
+只有 Claude Code 与 MCPSoftMaker 一起试用过。其他智能体按其开发商 2026 年 12 月的文档启动，今后可能有变化。
+
+智能体列表及其安装方法见[参考指南](Guide.md)第 11 章。
+
 ### 不使用 Claude Code
 
 对于 C# 项目，**RUN** 会在启动前根据设计编写程序，**WRITE THE PROGRAM** 则可随时编写。不需要任何 AI，也不需要帐户。适用于 Avalonia（计算机和移动设备）、WPF、Windows Forms、Razor Pages、MVC、Blazor Server、Minimal API、Controllers 和 FastEndpoints，以及 SQLite、JSON 和 CSV。
@@ -363,6 +391,8 @@ Claude Code 可以修改项目文件，并运行其构建、测试和软件包�
 | `tests/<Name>.Tests/DesignTests.cs` | 设计的测试 |
 
 按钮下方的列表说明还需完成什么以及在哪个文件中。条件或计算必须是公式，例如 `Stock > 0` 或 `Price * Quantity`：如果是句子，则会向用户提问。在您于 `AppRights.cs` 中写明谁有权限之前，所有需要登录或角色的内容都保持关闭。对于其他语言、.NET MAUI 和 Blazor WebAssembly，以及 XML 文件和数据库服务器，请使用 Claude Code 或您的编辑器。
+
+**Python 也可以。** Tkinter、Flask、Bottle 和 FastAPI（页面或路由）同样适用，使用计算机上的 Python（3.10 或更高版本）。此时文件夹是 `app/designed` 和 `app/custom`，测试在 `tests/test_designed.py` 中。
 
 ## 7. 运行、测试和定稿
 
@@ -377,8 +407,9 @@ Claude Code 可以修改项目文件，并运行其构建、测试和软件包�
 | RUN | 构建并启动程序。第一次运行时，还会在项目文件夹内安装 Python 或 Node.js 项目的软件包 |
 | TEST | 运行自动化测试 |
 | STOP | 结束程序。关闭其窗口效果相同 |
+| PACKAGE | 为 Windows、Linux 和 macOS 制作程序的安装程序 |
 | OPEN IN BROWSER | 网页程序就绪时出现 |
-| ASK CLAUDE TO FIX | 失败后出现。它会用输出的末尾部分准备一个请求：阅读后单击 GENERATE |
+| ASK AI TO FIX | 失败后出现。它会用输出的末尾部分准备一个请求：阅读后单击 GENERATE |
 
 如果项目有 REST API 服务器，**RUN** 左侧的列表用于选择要启动什么。
 
@@ -395,6 +426,39 @@ Claude Code 可以修改项目文件，并运行其构建、测试和软件包�
 如果你请求了混淆或防篡改，C# 程序会在此处被加固：它的字符串在一份副本上被隐藏，因此你自己的源代码绝不会被改动，而完成的程序会拒绝在调试器下运行，并用它自己的哈希封印。
 
 手机应用无法定稿，因为它在手机上运行。PWA 和 Avalonia 移动应用的电脑版本可以定稿。
+
+### 用另一种语言运行同一个程序
+
+**RUN** 的第一个列表包含制作同类程序的所有框架，项目自己的框架排在最前。例如，对于 C# 窗口，选择 **Python - Tkinter**，然后单击 **RUN**：程序会在 `versions/<framework>` 中编写、构建并启动。设计和数据相同，第一个程序不会改变。
+
+![RUN](../images/run-language.png)
+
+*RUN：同一个设计，准备用 Python 启动。*
+
+MCPSoftMaker 用 C# 和 Python 编写整个程序，框架见第 6 章。对于其他框架，它编写首批文件，并由 **WRITE WITH AI** 准备请求。**FINALIZE** 只作用于项目自己的语言。
+
+### 把程序交给其他人：PACKAGE
+
+**STOP** 右侧的 **PACKAGE** 用于制作安装程序。它们与 MCPSoftMaker 的安装程序有相同的页面，支持十一种语言：安装、修复和卸载。
+
+![PACKAGE](../images/package.png)
+
+*PACKAGE：系统、安装程序的文字和签名。*
+
+1. 选择 **WINDOWS**、**LINUX**、**MACOS** 或全部。
+2. 检查名称、版本、发布者、需接受的声明和图标。
+3. 如果您有证书，请选择签名，然后单击 **CREATE**。会先运行测试。
+
+| 程序 | 系统 | 其用户需要什么 |
+| --- | --- | --- |
+| C# | Windows、Linux、macOS（WPF 和 Windows Forms：仅 Windows） | 无 |
+| Python | Windows、Linux、macOS | Python 3.10 或更高版本，首次启动时需要互联网下载软件包 |
+| Rust | 您计算机的系统 | 无 |
+| 其他语言、手机 | 无 | 在 RUN 中选择 C# 或 Python：设计相同 |
+
+安装程序及其 `SHA256SUMS` 位于项目的 `dist/installers` 中，或您选择的文件夹中。您的数据、`.env` 文件和测试不会放入其中。已安装的程序把数据保存在其用户的文件夹中，卸载不会删除这些数据。制作安装程序需要 .NET SDK，Python 程序也一样。
+
+**签名。** 在 Windows 上，计算机的证书（包括智能卡或 SimplySign 等在线服务的证书）或 PFX 文件会对程序及其安装程序签名，并加上时间戳。密码从不保存。对于 Linux，GnuPG 会在安装程序旁写入签名。对于 macOS，只能在 Mac 上签名。
 
 ## 8. 管理您的项目
 
@@ -467,7 +531,7 @@ MCPSoftMaker 连接到 Claude Code 后（第 2.5 章），用您自己的话提�
 | “创建一个名为 Shop 的 WPF 项目，带一个销售工作区” | 项目及其屏幕创建完成 |
 | “添加一个包含客户和订单的 SQLite 数据库” | 数据出现在 DATA 中 |
 | “把 Shop 复制为 ShopTest”、“把 Shop 导出到 D:\Backup\shop.softmaker” | 项目被复制或导出 |
-| “/softmaker work”，在 GBNEWS 仓库中 | Claude 处理您用 LEAVE FOR CLAUDE CODE 留下的请求 |
+| “/softmaker work”，在 GBNEWS 仓库中 | Claude 处理您用 LEAVE FOR THE AGENT 留下的请求 |
 
 ## 11. 把项目发送到 GitHub
 
@@ -489,7 +553,7 @@ MCPSoftMaker 连接到 Claude Code 后（第 2.5 章），用您自己的话提�
 | A project is already named...<br>已有同名项目... | 选择其他名称，或在 PROJECTS 中重命名第一个项目 |
 | The workspace is locked<br>工作区已锁定 | 单击其标题栏中的 UNLOCK |
 | RUN: a port or an address is already in use<br>RUN：端口或地址已被占用 | 另一个程序正在使用它。请在 APPLICATIONS 或该程序自己的窗口中停止它 |
-| RUN: the build fails<br>RUN：构建失败 | 单击 ASK CLAUDE TO FIX，或打开编辑器 |
+| RUN: the build fails<br>RUN：构建失败 | 单击 ASK AI TO FIX，或打开编辑器 |
 | A test fails, the application was not finalized<br>测试失败，应用未定稿 | 修正程序，然后重新定稿 |
 | The previous version is still running<br>上一个版本仍在运行 | 关闭程序，然后重新定稿 |
 | The package is damaged, or was not exported by MCPSoftMaker<br>软件包已损坏，或不是由 MCPSoftMaker 导出的 | 重新导出项目：文件可能在传输过程中被截断 |

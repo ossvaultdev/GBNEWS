@@ -6,14 +6,16 @@
 
 MCPSoftMaker — это программа с окном и MCP-сервер для Claude. После установки Claude Code сможет создавать и изменять ваши дизайны своими инструментами. Одна программа устанавливает всё: не нужны ни .NET, ни права администратора.
 
+**Демоверсия.** Эти установщики содержат демоверсию MCPSoftMaker: все функции в течение 10 минут. Затем нужно подождать 10 минут до следующего запуска. Отсчёт 10 минут продолжается и при закрытом окне, сервер MCP расходует то же время. Ваши проекты сохраняются, а созданные вами программы не ограничены по времени.
+
 ## 1. Скачать установщик
 
 | Система | Установщик |
 | --- | --- |
-| Windows 10 или 11, 64-разрядная | [WINDOWS/MCPSoftMakerSetup.exe](../../Installation/WINDOWS/MCPSoftMakerSetup.exe) |
-| Linux с графическим рабочим столом, 64-разрядный (x64) | [LINUX/MCPSoftMakerSetup](../../Installation/LINUX/MCPSoftMakerSetup) |
-| macOS, процессор Apple (M1 или новее) | [MACOS/MCPSoftMakerSetup-AppleSilicon](../../Installation/MACOS/MCPSoftMakerSetup-AppleSilicon) |
-| macOS, процессор Intel | [MACOS/MCPSoftMakerSetup-Intel](../../Installation/MACOS/MCPSoftMakerSetup-Intel) |
+| Windows 10 или 11, 64-разрядная | [WINDOWS/MCPSoftMakerDemoSetup.exe](../../Installation/WINDOWS/MCPSoftMakerDemoSetup.exe) |
+| Linux с графическим рабочим столом, 64-разрядный (x64) | [LINUX/MCPSoftMakerDemoSetup](../../Installation/LINUX/MCPSoftMakerDemoSetup) |
+| macOS, процессор Apple (M1 или новее) | [MACOS/MCPSoftMakerDemoSetup-AppleSilicon](../../Installation/MACOS/MCPSoftMakerDemoSetup-AppleSilicon) |
+| macOS, процессор Intel | [MACOS/MCPSoftMakerDemoSetup-Intel](../../Installation/MACOS/MCPSoftMakerDemoSetup-Intel) |
 
 На странице файла нажмите **Download raw file**.
 
@@ -23,15 +25,15 @@ MCPSoftMaker — это программа с окном и MCP-сервер д�
 
 ### Windows
 
-Дважды щёлкните `MCPSoftMakerSetup.exe`. Установщик не подписан: если Windows покажет синее предупреждение, нажмите **Подробнее**, затем **Выполнить в любом случае**.
+Дважды щёлкните `MCPSoftMakerDemoSetup.exe`. Установщик не подписан: если Windows покажет синее предупреждение, нажмите **Подробнее**, затем **Выполнить в любом случае**.
 
 ### Linux
 
 В терминале, в папке загрузки:
 
 ```
-chmod +x MCPSoftMakerSetup
-./MCPSoftMakerSetup
+chmod +x MCPSoftMakerDemoSetup
+./MCPSoftMakerDemoSetup
 ```
 
 Если в Debian или Ubuntu окно не открывается, установите его библиотеки:
@@ -45,9 +47,9 @@ sudo apt install libx11-6 libice6 libsm6 libfontconfig1 libicu-dev
 В терминале, в папке загрузки. Вторая команда нужна, потому что Apple не проверяла установщик. На Mac с Intel замените `AppleSilicon` на `Intel`.
 
 ```
-chmod +x MCPSoftMakerSetup-AppleSilicon
-xattr -d com.apple.quarantine MCPSoftMakerSetup-AppleSilicon
-./MCPSoftMakerSetup-AppleSilicon
+chmod +x MCPSoftMakerDemoSetup-AppleSilicon
+xattr -d com.apple.quarantine MCPSoftMakerDemoSetup-AppleSilicon
+./MCPSoftMakerDemoSetup-AppleSilicon
 ```
 
 ## 3. Следовать шагам
@@ -69,11 +71,11 @@ xattr -d com.apple.quarantine MCPSoftMakerSetup-AppleSilicon
 
 ```
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
 # Linux
-claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 ## 5. Обновить, восстановить или удалить

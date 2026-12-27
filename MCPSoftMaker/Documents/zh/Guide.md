@@ -48,7 +48,7 @@ MCPSoftMaker 是二合一的程序：
 | 工作区 | MODELS | 创建小型语言模型或使用大型模型 |
 | 工作区 | AGENTS | 向程序添加 AI 代理 |
 | 工作区 | CLAUDE TOOLS | 为此项目向 Claude Code 提供工具 |
-| 工作区 | CLAUDE CODE | 让 Claude Code 编写程序 |
+| 工作区 | CODE AGENT | 让 Claude Code 编写程序 |
 | 工作区 | RUN | 启动、测试和定稿程序 |
 
 正在工作的页面会保持原位：MCPSoftMaker 会要求您停止工作或等待，然后才打开其他页面。
@@ -59,7 +59,7 @@ MCPSoftMaker 是二合一的程序：
 | --- | --- |
 | 左侧列表 | 按组筛选的项目 |
 | 黑色栏 | 选项卡 |
-| 标题栏 | 编号、组、名称、框架和文件夹，然后是 OPEN EDITOR、FOLDER、SYNCHRONIZE 和 LOCK |
+| 标题栏 | 编号、组、名称、框架和文件夹，然后是 OPEN EDITOR、SOURCE FOLDER、SYNCHRONIZE 和 LOCK |
 | SIMPLE、EXPERT | 视图：只显示小程序所需的内容，或显示全部。位于右上角 |
 | 语言列表 | 界面语言，位于右上角 |
 | PROJECT | 整个项目的树形图。单击会在相应的选项卡中打开对象 |
@@ -171,7 +171,7 @@ C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 R
 
 | 对象 | PROPERTIES | ACTIONS |
 | --- | --- | --- |
-| 屏幕 | **Title** (标题), **Color theme** (颜色主题), **First screen** (第一个屏幕), **Sign-in required** (需要登录) | **DUPLICATE** (复制), **ADD A SCREEN OPENED BY THIS ONE** (添加由此屏幕打开的屏幕), **WRITE THIS SCREEN WITH CLAUDE** (让 CLAUDE 编写此屏幕) |
+| 屏幕 | **Title** (标题), **Color theme** (颜色主题), **First screen** (第一个屏幕), **Sign-in required** (需要登录) | **DUPLICATE** (复制), **ADD A SCREEN OPENED BY THIS ONE** (添加由此屏幕打开的屏幕), **WRITE THIS SCREEN WITH AI** (让 AI 编写此屏幕) |
 | 插件 | **Data shown** (显示的数据), **Required** (必填), **Format to check** (要检查的格式), **Text color** (文字颜色), **Keyboard shortcut** (键盘快捷键) | **DUPLICATE** (复制), **CENTER** (居中), **FULL WIDTH** (全宽), **ADD ITS FUNCTION** (添加它的函数) |
 | 链接 | **How it opens** (打开方式), **Transition** (过渡), **Only when** (仅当) | **REVERSE** (反向), **ADD THE LINK BACK** (添加返回链接), **ADD THE BUTTON THAT OPENS IT** (添加打开它的按钮) |
 | 函数和步骤 | **When it runs** (何时运行), **Keep the result as** (将结果保存为), **If it fails** (如果失败), **Number of tries** (尝试次数) | **DUPLICATE** (复制), **ADD THE NEXT STEP** (添加下一步), **INSERT A STEP** (插入步骤), **ARRANGE THE STEPS** (整理步骤) |
@@ -191,6 +191,20 @@ C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 R
 
 *实时预览：程序在代码编写之前就能工作。*
 
+### 颜色
+
+DESIGN 中的 **COLORS**（颜色）按钮可更改屏幕和网页的颜色，SIMPLE 和 EXPERT 视图中都有：
+
+- 选择一个主题：浅色、夜晚、海洋、森林、日落、玫瑰、紫罗兰、沙色、石板或高对比度。
+- 或者自己选择背景、文字和按钮的颜色。**On every screen**（所有屏幕）一次更改整个程序。
+- 插件的属性中有自己的文字颜色（**Text color**）和背景颜色（**Background color**）。**USE THESE COLORS EVERYWHERE** 把它们用于同类的其他插件。
+
+![DESIGN](../images/colors.png)
+
+*使用“海洋”颜色的 DESIGN。*
+
+没有单独设置颜色的文字始终清晰可读：MCPSoftMaker 根据背景选择深色或浅色。预览和 MCPSoftMaker 编写的程序使用相同的颜色。
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -207,7 +221,7 @@ C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 R
 
 函数从 **Event** 开始，沿着链接继续。每个步骤都有种类（**kind**）、项目中的对象（**object**）和详细内容（**detail**）。工具板的 **Objects of the project** 领域包含您的屏幕、插件、数据、模型和代理。
 
-**Condition** 有两个链接，名为“yes”和“no”。循环（**Loop**）会重复后面的步骤。**Instruction** 接受任何句子。**WRITE WITH CLAUDE** 为当前显示的函数准备请求。所有步骤见附录 C。
+**Condition** 有两个链接，名为“yes”和“no”。循环（**Loop**）会重复后面的步骤。**Instruction** 接受任何句子。**WRITE WITH AI** 为当前显示的函数准备请求。所有步骤见附录 C。
 
 ## 7. DATA
 
@@ -318,18 +332,18 @@ Claude 代理需要 `ANTHROPIC_API_KEY`。不使用 Claude Code 订阅。
 
 钩子运行时不会询问：只添加您理解的命令。把机密信息写成 `${NAME}`，以便从环境变量中读取。
 
-## 11. CLAUDE CODE
+## 11. CODE AGENT
 
-![CLAUDE CODE](../images/claude-code.png)
+![CODE AGENT](../images/claude-code.png)
 
-*CLAUDE CODE.*
+*CODE AGENT.*
 
 | 按钮 | 作用 |
 | --- | --- |
 | GENERATE | 在项目文件夹中运行 Claude Code，附带设计和您的请求 |
 | STOP | 结束它。已写好的文件会保留 |
 | WHOLE DESIGN | 为整个程序准备请求 |
-| LEAVE FOR CLAUDE CODE | 为会话保留请求，会话用 `/softmaker work` 领取 |
+| LEAVE FOR THE AGENT | 为会话保留请求，会话用 `/softmaker work` 领取 |
 | 以前的请求 | 历史记录，附每次结果 |
 
 对话会从一个请求延续到下一个。Claude Code 可以编辑文件，并且只能运行以下命令：
@@ -344,6 +358,47 @@ Claude 代理需要 `ANTHROPIC_API_KEY`。不使用 Claude Code 订阅。
 
 MCPSoftMaker 会在 PATH、其常用文件夹，或 Visual Studio Code 或 Cursor 的扩展中查找 Claude Code。设置 `MCPSOFTMAKER_CLAUDE` 可使用其他版本。
 
+### 选择智能体
+
+每个页面左侧的列表 **Agent that writes the code**（编写代码的智能体）用于选择智能体。您可以随时更换：设计和代码保持不变，下一个智能体在此基础上继续。
+
+每个智能体都是其开发商的程序，有自己的账户、价格和限制。如果尚未安装，CODE AGENT 页面会显示安装方法：
+
+| 智能体 | 开发商 | 安装 |
+| --- | --- | --- |
+| [Claude Code](https://claude.com/product/claude-code) | Anthropic | Windows: `irm https://claude.ai/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://claude.ai/install.sh \| bash` |
+| [Codex (ChatGPT)](https://developers.openai.com/codex/cli) | OpenAI | `npm install -g @openai/codex` |
+| [Mistral Vibe](https://docs.mistral.ai/mistral-vibe/introduction) | Mistral AI | `uv tool install mistral-vibe` |
+| [GitHub Copilot](https://github.com/features/copilot/cli) | GitHub | `npm install -g @github/copilot` |
+| [Cursor](https://cursor.com/cli) | Anysphere | Windows: `irm 'https://cursor.com/install?win32=true' \| iex`; Linux, macOS: `curl https://cursor.com/install -fsS \| bash` |
+| [Antigravity (Gemini)](https://antigravity.google) | Google | Linux, macOS: `curl -fsSL https://antigravity.google/cli/install.sh \| bash`; Windows: 请见其网站 |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Google | `npm install -g @google/gemini-cli` |
+| [Qwen Code](https://github.com/QwenLM/qwen-code) | Alibaba | `npm install -g @qwen-code/qwen-code` |
+| [Grok Build](https://x.ai/cli) | xAI | Windows: `irm https://x.ai/cli/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://x.ai/cli/install.sh \| bash` |
+| [OpenCode](https://opencode.ai) | Anomaly | `npm install -g opencode-ai` |
+| [Aider](https://aider.chat) | Aider | `python -m pip install aider-install; aider-install` |
+| [Goose](https://goose-docs.ai) | Agentic AI Foundation | Linux, macOS: `curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh \| bash`; Windows: 请见其网站 |
+| [Cline](https://cline.bot) | Cline | `npm install -g cline` |
+| [Kilo Code](https://kilo.ai) | Kilo | `npm install -g @kilocode/cli` |
+| [Kimi Code](https://www.kimi.com/code) | Moonshot AI | 请见其网站 |
+| [Factory Droid](https://factory.ai) | Factory | `npm install -g droid` |
+| [Crush](https://github.com/charmbracelet/crush) | Charm | `npm install -g @charmland/crush` |
+| [Kiro](https://kiro.dev/cli) | Amazon | Linux, macOS: `curl -fsSL https://cli.kiro.dev/install \| bash`; Windows: 请见其网站 |
+| [Auggie](https://www.augmentcode.com) | Augment Code | `npm install -g @augmentcode/auggie` |
+| [Continue](https://www.continue.dev) | Continue | `npm install -g @continuedev/cli` |
+| [OpenHands](https://openhands.dev) | OpenHands | `uv tool install openhands` |
+| [Junie](https://www.jetbrains.com/junie) | JetBrains | Linux, macOS: `curl -fsSL https://junie.jetbrains.com/install.sh \| bash`; Windows: 请见其网站 |
+
+**Another agent**（其他智能体）启动您自己的命令：`{file}` 会被替换为请求文件，`{prompt}` 会被替换为指向该文件的一句话。
+
+ChatGPT、Le Chat、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity、Qwen 和 Kimi 也可以作为网页使用。它们无法读取您的文件夹：MCPSoftMaker 复制请求和设计，您把它们粘贴到网页中，然后把回答中的文件放入源代码文件夹。
+
+有些智能体只有在可以不经询问运行任何命令时才能工作。在您勾选允许的复选框之前，MCPSoftMaker 不会启动它们。请只在可以用 Git 恢复的项目中这样做。
+
+只有 Claude Code 与 MCPSoftMaker 一起试用过。其他智能体按其开发商 2026 年 12 月的文档启动，今后可能有变化。
+
+支持 MCP 服务器的智能体也可以使用 MCPSoftMaker 的工具：给它命令 `MCPSoftMaker --mcp`，并写出程序的完整路径。
+
 ### 不使用 Claude Code
 
 对于 C# 项目，**RUN** 会在启动前根据设计编写程序，**WRITE THE PROGRAM** 则可随时编写。不需要任何 AI，也不需要帐户。适用于 Avalonia（计算机和移动设备）、WPF、Windows Forms、Razor Pages、MVC、Blazor Server、Minimal API、Controllers 和 FastEndpoints，以及 SQLite、JSON 和 CSV。
@@ -355,6 +410,8 @@ MCPSoftMaker 会在 PATH、其常用文件夹，或 Visual Studio Code 或 Curso
 | `tests/<Name>.Tests/DesignTests.cs` | 设计的测试 |
 
 按钮下方的列表说明还需完成什么以及在哪个文件中。条件或计算必须是公式，例如 `Stock > 0` 或 `Price * Quantity`：如果是句子，则会向用户提问。在您于 `AppRights.cs` 中写明谁有权限之前，所有需要登录或角色的内容都保持关闭。对于其他语言、.NET MAUI 和 Blazor WebAssembly，以及 XML 文件和数据库服务器，请使用 Claude Code 或您的编辑器。
+
+**Python 也可以。** Tkinter、Flask、Bottle 和 FastAPI（页面或路由）同样适用，使用计算机上的 Python（3.10 或更高版本）。此时文件夹是 `app/designed` 和 `app/custom`，测试在 `tests/test_designed.py` 中。
 
 ## 12. RUN
 
@@ -380,6 +437,39 @@ MCPSoftMaker 会在 PATH、其常用文件夹，或 Visual Studio Code 或 Curso
 4. 记录版本、说明和日期。
 
 如果构建失败，上一个版本保持原样。用于手机的 .NET MAUI、Expo 和 Android views 无法定稿。
+
+### 用另一种语言运行同一个程序
+
+**RUN** 的第一个列表包含制作同类程序的所有框架，项目自己的框架排在最前。例如，对于 C# 窗口，选择 **Python - Tkinter**，然后单击 **RUN**：程序会在 `versions/<framework>` 中编写、构建并启动。设计和数据相同，第一个程序不会改变。
+
+![RUN](../images/run-language.png)
+
+*RUN：同一个设计，准备用 Python 启动。*
+
+MCPSoftMaker 用 C# 和 Python 编写整个程序，框架见第 11 章。对于其他框架，它编写首批文件，并由 **WRITE WITH AI** 准备请求。**FINALIZE** 只作用于项目自己的语言。
+
+### 把程序交给其他人：PACKAGE
+
+**STOP** 右侧的 **PACKAGE** 用于制作安装程序。它们与 MCPSoftMaker 的安装程序有相同的页面，支持十一种语言：安装、修复和卸载。
+
+![PACKAGE](../images/package.png)
+
+*PACKAGE：系统、安装程序的文字和签名。*
+
+1. 选择 **WINDOWS**、**LINUX**、**MACOS** 或全部。
+2. 检查名称、版本、发布者、需接受的声明和图标。
+3. 如果您有证书，请选择签名，然后单击 **CREATE**。会先运行测试。
+
+| 程序 | 系统 | 其用户需要什么 |
+| --- | --- | --- |
+| C# | Windows、Linux、macOS（WPF 和 Windows Forms：仅 Windows） | 无 |
+| Python | Windows、Linux、macOS | Python 3.10 或更高版本，首次启动时需要互联网下载软件包 |
+| Rust | 您计算机的系统 | 无 |
+| 其他语言、手机 | 无 | 在 RUN 中选择 C# 或 Python：设计相同 |
+
+安装程序及其 `SHA256SUMS` 位于项目的 `dist/installers` 中，或您选择的文件夹中。您的数据、`.env` 文件和测试不会放入其中。已安装的程序把数据保存在其用户的文件夹中，卸载不会删除这些数据。制作安装程序需要 .NET SDK，Python 程序也一样。
+
+**签名。** 在 Windows 上，计算机的证书（包括智能卡或 SimplySign 等在线服务的证书）或 PFX 文件会对程序及其安装程序签名，并加上时间戳。密码从不保存。对于 Linux，GnuPG 会在安装程序旁写入签名。对于 macOS，只能在 Mac 上签名。
 
 ## 13. PROJECTS
 
@@ -474,9 +564,9 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 
 | 安装 | 命令 |
 | --- | --- |
-| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
-| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp` |
-| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/MCPSoftMaker --mcp` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp` |
 
 | 工具 | 作用 |
 | --- | --- |
@@ -496,12 +586,13 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 | `add_data_source` | 向设计中添加数据库或文件。不会创建该文件。 |
 | `add_function` | 添加由依次运行的步骤组成的函数。 |
 | `set_properties` | 设置屏幕、插件、链接、函数、步骤或数据源的属性。不提供值时，列出该对象可以具有的属性。 |
+| `set_colors` | 为所有屏幕或其中一个屏幕及其按钮设置颜色主题。 |
 | `create_text_generator` | 在本机上用用户自己的文本训练小型语言模型，并以可移植的 C# 代码添加到项目中。所需时间为给定的分钟数。它模仿风格：不了解事实，也不回答问题。 |
 | `create_text_classifier` | 根据 CSV 文件训练把文本分到各类别的模型，并以可移植的 C# 代码添加到项目中。 |
 | `add_ollama_model` | 添加由 Ollama 运行的已有大型模型（LLM 或多模态）的 C# 客户端。不会下载模型。 |
 | `create_api_server` | 向项目添加 C# REST API 服务器，每个 AI 模型一个路由，或更新这些路由。 |
 | `quick_create` | 根据程序管理的内容，一次创建其表、屏幕或路由、链接和功能。 |
-| `write_program` | 根据设计编写 C# 程序的源代码，不使用任何模型，并返回还需完成的内容。 |
+| `write_program` | 根据设计编写 C# 或 Python 程序的源代码，不使用任何模型，并返回还需完成的内容。 |
 | `add_ready_screens` | 绘制带有函数的现成屏幕，之后可以修改：科学、行政、金融、视频和音频编辑、电子游戏。 |
 | `create_agent` | 以 C# 代码向用户的程序添加 AI 代理：简单代理，或把工作交给其他代理的递归代理。使用相同名称会更改其参数。 |
 | `add_skill` | 向项目的 .claude/skills 添加 Claude Code 技能。绝不会替换已有技能。 |
@@ -528,7 +619,7 @@ SYNCHRONIZE 会记录更改，获取 GitHub 上的更改，然后发送您的更
 | 已定稿的 C# 和 Rust 程序 | `apps`，位于数据库旁边 |
 | 界面语言 | `language.txt`，位于数据库旁边 |
 | 界面视图 | `view.txt`，位于数据库旁边 |
-| 已安装的程序和示例 | Windows 上为 `%LOCALAPPDATA%\Programs\MCPSoftMaker`，Linux 上为 `~/.local/opt/mcpsoftmaker`，macOS 上为 `~/Applications/MCPSoftMaker.app` |
+| 已安装的程序和示例 | Windows 上为 `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo`，Linux 上为 `~/.local/opt/mcpsoftmaker-demo`，macOS 上为 `~/Applications/MCPSoftMaker Demo.app` |
 | Claude Code 读取的设计 | `.softmaker/DESIGN.md`，位于每个项目中 |
 | 代理的参数 | `.softmaker/agents`，位于项目中 |
 | Claude Code 的工具 | `.claude` 和 `.mcp.json`，位于项目中 |
@@ -595,6 +686,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - Dockerfile 和 GitHub Actions 工作流尚未运行过。
 - 代理是用模拟的 Claude 和 Ollama 服务器测试的。
 - 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
+- MCPSoftMaker 编写的 Python 程序已在 Windows 上用 Python 3.13 试用。
+- PACKAGE 的安装程序已在 Windows 上为三种系统制作。Windows 的安装程序已试用：安装和卸载。Linux 和 macOS 的尚未启动过，Rust 程序的尚未制作过，Apple 的签名尚未试用。
+- 只有 Claude Code 与 MCPSoftMaker 一起试用过。其他智能体按其开发商 2026 年 12 月的文档启动，今后可能有变化。
 - 发布之前，请务必检查和测试生成的代码。
 
 ## 附录 A. 框架及其命令
@@ -655,6 +749,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration | **LoginForm** (姓名和密码，显示错误和登录进度), **UserTable** (程序的用户：搜索、添加、停用), **RoleMatrix** (每个角色的权限), **AuditLog** (谁在何时做了什么。只读，绝不更改), **CalendarView** (带事件的日历：日、周或月), **ApprovalList** (待批准或拒绝的请求，可附评论), **DocumentList** (文档及其版本和搜索), **InvoiceEditor** (发票或报价单：明细、税费和总计), **EmployeeTable** (员工及其档案), **StockTable** (库存，低于最小值时提醒), **SignatureBox** (用指针或手指绘制的签名), **KpiTile** (一个重要数字及其变化), **PrintPreview** (打印或保存为 PDF 时的页面效果), **SettingsForm** (程序设置，保存前会检查) |
 | Video and audio | **VideoPlayer** (视频，带播放、暂停、逐帧和时间), **Timeline** (视频和音频轨道：移动、剪切和修剪片段，带播放头), **MediaBin** (导入的文件，带缩略图和时长，可拖到时间线上), **WaveformView** (声音的波形，用于选择其中一部分), **AudioMixer** (每条轨道的音量、平衡、静音和独奏), **Equalizer** (每个频段的电平), **LevelMeter** (声音的电平，过大时有提示), **EffectsPanel** (所选片段的效果及其设置), **TransitionsPanel** (两个片段之间的过渡), **ColorPanel** (图像的颜色，带前后对比视图), **SubtitleEditor** (字幕，以 SRT 或 VTT 格式读取和保存), **RecorderPanel** (录制用户已选择并能看到的来源), **ExportPanel** (写出结果，显示进度并可停止) |
 | Games | **GameCanvas** (绘制游戏的区域，使用固定时间步长), **SpriteView** (会移动的图像，带动画和边界), **TileMap** (由图块组成的地图，其中一些会阻挡玩家), **Hud** (绘制在游戏上方的信息), **HealthBar** (角色的生命值或能量), **Inventory** (玩家的物品：使用、移动、丢弃), **Minimap** (显示玩家位置的小地图), **DialogueBox** (角色的话语和玩家的回答), **VirtualJoystick** (触摸屏上的摇杆), **GameMenu** (开始菜单和暂停菜单), **LevelSelector** (关卡，包括仍被锁定的关卡), **ScoreBoard** (最高得分) |
+| Mathematics | **NumberInput** (用户输入的数字，输入时检查), **ResultBox** (计算的结果，只读), **EquationEditor** (用户书写、像书中一样显示的方程), **GeometryCanvas** (用户可以移动的点、直线、圆和角), **VectorGrid** (由用户填写的向量), **GraphCanvas** (由点和连线组成的图，带最短路径) |
+| Physics | **QuantityInput** (物理量：数字及提示中的单位), **CircuitEditor** (电路：元件、导线、电压和电流), **OscilloscopeView** (随时间绘制的信号，带周期和幅度), **TrajectoryView** (运动物体的路径，带速度和受力), **OpticsBench** (穿过透镜和反射镜的光线), **InstrumentDial** (仪器的表盘，带界限和警报) |
+| Biology | **SequenceEditor** (用户输入或粘贴的 DNA、RNA 或蛋白质序列), **SequenceAlignment** (已比对的序列，用颜色显示差异), **SpeciesTree** (物种或序列之间的亲缘树), **MicroscopeView** (带比例尺的显微图像，用于测量和计数细胞), **PlateGrid** (孔板，带每个孔的样品和数值), **PopulationPlot** (一个或多个种群随时间的增长) |
+| Communication | **ConversationList** (用户的对话，最近的在前), **MessageList** (一个对话的消息，按时间排列), **MessageBox** (用户书写的多行消息), **ContactPicker** (从联系人中选择的人), **CallPanel** (语音或视频通话，带时长), **PresenceLight** (显示谁在线、忙碌或离开) |
 
 ### 移动应用另有的插件
 
@@ -743,6 +841,24 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Email | Filter email | 按规则对收到的邮件进行分类 |
 | Email | Start email server | 在 IPv4 和 IPv6 上通过 SMTP 接收消息 |
 | Email | Receive email | 取服务器收到的下一条消息 |
+| Mathematics | Evaluate formula | 计算用户在上一步输入的公式 |
+| Mathematics | Derive or integrate | 函数的斜率，或曲线下的面积 |
+| Mathematics | Compute matrices | 检查尺寸后计算乘积、逆和行列式 |
+| Mathematics | Find shortest way | 图中两点之间最近的路径 |
+| Mathematics | Draw random numbers | 在两个界限之间抽取数字，用于试验或游戏 |
+| Physics | Compute motion | 根据受力计算物体的下一个位置和速度 |
+| Physics | Compute circuit | 电路每个部分的电压和电流 |
+| Physics | Trace light | 光穿过透镜和反射镜的路径 |
+| Physics | Compute wave | 波在每个位置和时刻的高度 |
+| Biology | Read sequence | 读取 DNA、RNA 或蛋白质序列，例如 FASTA 文件 |
+| Biology | Align sequences | 找出两个序列的共同之处 |
+| Biology | Translate sequence | 把 DNA 变成 RNA，再变成蛋白质 |
+| Biology | Count cells | 计数并测量图像中的细胞 |
+| Biology | Compute growth | 根据增长和上限计算种群的下一个大小 |
+| Communication | Send message | 通过加密连接向个人或群组发送消息 |
+| Communication | Receive messages | 读取对话中的新消息 |
+| Communication | Start call | 在用户允许麦克风和摄像头后呼叫某人 |
+| Communication | Send file | 发送用户选择的文件，并显示进度 |
 | General | Show message | 通知用户 |
 | General | Instruction | 任何其他步骤，用您自己的话描述 |
 
@@ -839,15 +955,22 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | AI | AI |
 | ALL GROUPS | 所有组 |
 | APPLICATIONS | 应用程序 |
-| ASK CLAUDE TO FIX | 让 CLAUDE 修复 |
+| ASK AI TO FIX | 让 AI 修复 |
 | BACK | 上一步 |
+| Biology | 生物 |
 | BROWSE | 浏览 |
+| CallPanel | 通话面板 |
 | CANCEL | 取消 |
 | CHECK | 检查 |
-| CLAUDE CODE | CLAUDE CODE |
+| CircuitEditor | 电路编辑器 |
+| CODE AGENT | 代码智能体 |
+| COLORS | 颜色 |
 | CLAUDE TOOLS | CLAUDE 工具 |
 | CLOSE | 关闭 |
+| Communication | 通信 |
+| ContactPicker | 联系人选择 |
 | CONTENT | 内容 |
+| ConversationList | 对话列表 |
 | CREATE ITS SCREENS | 创建其屏幕 |
 | CREATE PROJECT | 创建项目 |
 | CREATE REST API SERVER | 创建 REST API 服务器 |
@@ -860,6 +983,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DELETE | 删除 |
 | DESIGN | 设计 |
 | DUPLICATE | 复制 |
+| EquationEditor | 方程编辑器 |
 | EXAMPLES | 示例 |
 | EXECUTE | 执行 |
 | EXPERT | 专家 |
@@ -868,9 +992,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FILE | 文件 |
 | FINALIZE | 定稿 |
 | FOLDER MISSING | 缺少文件夹 |
-| FOLDER | 文件夹 |
 | FUNCTIONS | 函数 |
 | GENERATE | 生成 |
+| GeometryCanvas | 几何画板 |
+| GraphCanvas | 图论画板 |
 | I ACCEPT | 我接受 |
 | IMPORT A PROGRAM | 导入程序 |
 | IMPORT A PROJECT | 导入项目 |
@@ -878,13 +1003,18 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | IMPORT | 导入 |
 | IN PROGRESS | 进行中 |
 | INSTALL | 安装 |
+| InstrumentDial | 仪表盘 |
 | LAUNCH | 启动 |
-| LEAVE FOR CLAUDE CODE | 留给 CLAUDE CODE |
+| LEAVE FOR THE AGENT | 留给智能体 |
 | LINKS | 链接 |
 | LIST INSTALLED | 列出已安装 |
 | LIVE PREVIEW | 实时预览 |
 | LOCK | 锁定 |
 | LOCKED | 已锁定 |
+| Mathematics | 数学 |
+| MessageBox | 消息框 |
+| MessageList | 消息列表 |
+| MicroscopeView | 显微镜视图 |
 | MODELS | 模型 |
 | NEW DATABASE | 新建数据库 |
 | NEW FIELD | 新建字段 |
@@ -895,23 +1025,37 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | NEW VERSION | 新版本 |
 | NEXT | 下一步 |
 | NO | 否 |
+| NumberInput | 数字输入框 |
 | OPEN EDITOR | 打开编辑器 |
 | OPEN IN BROWSER | 在浏览器中打开 |
 | OPEN WORKSPACE | 打开工作区 |
 | OPEN | 打开 |
+| OpticsBench | 光学台 |
+| OscilloscopeView | 示波器 |
+| PACKAGE | 安装包 |
 | PALETTE | 工具板 |
+| Physics | 物理 |
+| PlateGrid | 孔板 |
+| PopulationPlot | 种群曲线 |
+| PresenceLight | 在线状态灯 |
 | PROJECT | 项目 |
 | PROJECTS | 项目 |
 | PROPERTIES | 属性 |
+| QuantityInput | 物理量输入框 |
 | QUICK CREATION | 快速创建 |
 | READ THE FILE | 读取文件 |
 | REFRESH | 刷新 |
 | REMOVE | 移除 |
 | RENAME | 重命名 |
+| ResultBox | 计算结果 |
 | RUN | 运行 |
 | RUNNING | 运行中 |
 | SAVE | 保存 |
+| SequenceAlignment | 序列比对 |
+| SequenceEditor | 序列编辑器 |
 | SIMPLE | 简单 |
+| SOURCE FOLDER | 源文件夹 |
+| SpeciesTree | 物种树 |
 | SQL OF THE DESIGN | 设计的 SQL |
 | SQL | SQL |
 | START AGAIN | 重新开始 |
@@ -921,11 +1065,13 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | STRUCTURE | 结构 |
 | SYNCHRONIZE | 同步 |
 | TEST | 测试 |
+| TrajectoryView | 轨迹图 |
 | TRY THIS FUNCTION | 试用此功能 |
 | TRY THIS SCREEN | 试用此屏幕 |
 | TRY | 试用 |
 | UNLOCK | 解锁 |
 | UPDATE THE FILE | 更新文件 |
+| VectorGrid | 向量表 |
 | VIEW PAGE | 查看页面 |
 | VIEW PROCESS | 查看流程 |
 | VIEW SCREEN | 查看屏幕 |
@@ -935,7 +1081,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | WIDE VIEW | 宽视图 |
 | WORKING PROGRAM | 可运行程序 |
 | WRITE THE PROGRAM | 编写程序 |
-| WRITE WITH CLAUDE | 用 CLAUDE 编写 |
+| WRITE WITH AI | 用 AI 编写 |
 | YES | 是 |
 | AiChat | AI 聊天 |
 | AiModel | AI 模型 |

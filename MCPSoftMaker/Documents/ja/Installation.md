@@ -6,14 +6,16 @@
 
 MCPSoftMaker は、ウィンドウを持つプログラムであり、Claude 用の MCP サーバーでもあります。インストールすると、Claude Code がそのツールでデザインを作成、変更できます。1 つのプログラムですべてがインストールされます。.NET も管理者権限も不要です。
 
+**デモ版。** これらのインストーラーには MCPSoftMaker のデモ版が入っています。全機能を 10 分間使えます。その後、再び起動するまで 10 分待ちます。ウィンドウを閉じても 10 分は進み続け、MCP サーバーも同じ時間を共有します。プロジェクトは保存され、作成したプログラムに時間制限はありません。
+
 ## 1. インストーラーをダウンロードする
 
 | システム | インストーラー |
 | --- | --- |
-| Windows 10 または 11、64 ビット | [WINDOWS/MCPSoftMakerSetup.exe](../../Installation/WINDOWS/MCPSoftMakerSetup.exe) |
-| グラフィカルデスクトップのある Linux、64 ビット (x64) | [LINUX/MCPSoftMakerSetup](../../Installation/LINUX/MCPSoftMakerSetup) |
-| macOS、Apple シリコン（M1 以降） | [MACOS/MCPSoftMakerSetup-AppleSilicon](../../Installation/MACOS/MCPSoftMakerSetup-AppleSilicon) |
-| macOS、Intel プロセッサ | [MACOS/MCPSoftMakerSetup-Intel](../../Installation/MACOS/MCPSoftMakerSetup-Intel) |
+| Windows 10 または 11、64 ビット | [WINDOWS/MCPSoftMakerDemoSetup.exe](../../Installation/WINDOWS/MCPSoftMakerDemoSetup.exe) |
+| グラフィカルデスクトップのある Linux、64 ビット (x64) | [LINUX/MCPSoftMakerDemoSetup](../../Installation/LINUX/MCPSoftMakerDemoSetup) |
+| macOS、Apple シリコン（M1 以降） | [MACOS/MCPSoftMakerDemoSetup-AppleSilicon](../../Installation/MACOS/MCPSoftMakerDemoSetup-AppleSilicon) |
+| macOS、Intel プロセッサ | [MACOS/MCPSoftMakerDemoSetup-Intel](../../Installation/MACOS/MCPSoftMakerDemoSetup-Intel) |
 
 ファイルのページで **Download raw file** をクリックします。
 
@@ -23,15 +25,15 @@ MCPSoftMaker は、ウィンドウを持つプログラムであり、Claude 用
 
 ### Windows
 
-`MCPSoftMakerSetup.exe` をダブルクリックします。インストーラーは署名されていません。Windows が青い警告を表示したら、**詳細情報**、**実行** の順にクリックします。
+`MCPSoftMakerDemoSetup.exe` をダブルクリックします。インストーラーは署名されていません。Windows が青い警告を表示したら、**詳細情報**、**実行** の順にクリックします。
 
 ### Linux
 
 ターミナルで、ダウンロードしたフォルダーに移動して実行します：
 
 ```
-chmod +x MCPSoftMakerSetup
-./MCPSoftMakerSetup
+chmod +x MCPSoftMakerDemoSetup
+./MCPSoftMakerDemoSetup
 ```
 
 Debian や Ubuntu でウィンドウが開かない場合は、必要なライブラリをインストールします：
@@ -45,9 +47,9 @@ sudo apt install libx11-6 libice6 libsm6 libfontconfig1 libicu-dev
 ターミナルで、ダウンロードしたフォルダーに移動して実行します。Apple がこのインストーラーを確認していないため、2 つ目のコマンドが必要です。Intel Mac では `AppleSilicon` を `Intel` に置き換えます。
 
 ```
-chmod +x MCPSoftMakerSetup-AppleSilicon
-xattr -d com.apple.quarantine MCPSoftMakerSetup-AppleSilicon
-./MCPSoftMakerSetup-AppleSilicon
+chmod +x MCPSoftMakerDemoSetup-AppleSilicon
+xattr -d com.apple.quarantine MCPSoftMakerDemoSetup-AppleSilicon
+./MCPSoftMakerDemoSetup-AppleSilicon
 ```
 
 ## 3. 手順に従う
@@ -69,11 +71,11 @@ xattr -d com.apple.quarantine MCPSoftMakerSetup-AppleSilicon
 
 ```
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
 # Linux
-claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 ## 5. 更新、修復、削除

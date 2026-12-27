@@ -8,14 +8,16 @@
 
 MCPSoftMaker برنامج بنافذة وخادم MCP لأداة Claude. بعد تثبيته، يستطيع Claude Code إنشاء تصاميمك وتعديلها بأدواته. برنامج واحد يثبّت كل شيء: لا حاجة إلى .NET ولا إلى صلاحيات المسؤول.
 
+**نسخة تجريبية.** تحتوي برامج التثبيت هذه على النسخة التجريبية من MCPSoftMaker: كل الوظائف لمدة 10 دقائق. ثم تنتظر 10 دقائق قبل تشغيلها من جديد. تستمر الدقائق العشر عند إغلاق النافذة، ويشاركها خادم MCP. مشاريعك محفوظة، والبرامج التي تصنعها ليس لها حد زمني.
+
 ## 1. تنزيل برنامج التثبيت
 
 | النظام | برنامج التثبيت |
 | --- | --- |
-| Windows 10 أو 11، ‏64 بت | [WINDOWS/MCPSoftMakerSetup.exe](../../Installation/WINDOWS/MCPSoftMakerSetup.exe) |
-| Linux مع سطح مكتب رسومي، 64 بت (x64) | [LINUX/MCPSoftMakerSetup](../../Installation/LINUX/MCPSoftMakerSetup) |
-| macOS، شريحة Apple ‏(M1 أو أحدث) | [MACOS/MCPSoftMakerSetup-AppleSilicon](../../Installation/MACOS/MCPSoftMakerSetup-AppleSilicon) |
-| macOS، معالج Intel | [MACOS/MCPSoftMakerSetup-Intel](../../Installation/MACOS/MCPSoftMakerSetup-Intel) |
+| Windows 10 أو 11، ‏64 بت | [WINDOWS/MCPSoftMakerDemoSetup.exe](../../Installation/WINDOWS/MCPSoftMakerDemoSetup.exe) |
+| Linux مع سطح مكتب رسومي، 64 بت (x64) | [LINUX/MCPSoftMakerDemoSetup](../../Installation/LINUX/MCPSoftMakerDemoSetup) |
+| macOS، شريحة Apple ‏(M1 أو أحدث) | [MACOS/MCPSoftMakerDemoSetup-AppleSilicon](../../Installation/MACOS/MCPSoftMakerDemoSetup-AppleSilicon) |
+| macOS، معالج Intel | [MACOS/MCPSoftMakerDemoSetup-Intel](../../Installation/MACOS/MCPSoftMakerDemoSetup-Intel) |
 
 في صفحة الملف، انقر على **Download raw file**.
 
@@ -25,7 +27,7 @@ MCPSoftMaker برنامج بنافذة وخادم MCP لأداة Claude. بعد 
 
 ### Windows
 
-انقر نقرًا مزدوجًا على `MCPSoftMakerSetup.exe`. برنامج التثبيت غير موقّع: إذا أظهر Windows تحذيرًا أزرق، فانقر على **مزيد من المعلومات** ثم على **التشغيل على أي حال**.
+انقر نقرًا مزدوجًا على `MCPSoftMakerDemoSetup.exe`. برنامج التثبيت غير موقّع: إذا أظهر Windows تحذيرًا أزرق، فانقر على **مزيد من المعلومات** ثم على **التشغيل على أي حال**.
 
 ### Linux
 
@@ -34,8 +36,8 @@ MCPSoftMaker برنامج بنافذة وخادم MCP لأداة Claude. بعد 
 <div dir="ltr">
 
 ```
-chmod +x MCPSoftMakerSetup
-./MCPSoftMakerSetup
+chmod +x MCPSoftMakerDemoSetup
+./MCPSoftMakerDemoSetup
 ```
 
 </div>
@@ -57,9 +59,9 @@ sudo apt install libx11-6 libice6 libsm6 libfontconfig1 libicu-dev
 <div dir="ltr">
 
 ```
-chmod +x MCPSoftMakerSetup-AppleSilicon
-xattr -d com.apple.quarantine MCPSoftMakerSetup-AppleSilicon
-./MCPSoftMakerSetup-AppleSilicon
+chmod +x MCPSoftMakerDemoSetup-AppleSilicon
+xattr -d com.apple.quarantine MCPSoftMakerDemoSetup-AppleSilicon
+./MCPSoftMakerDemoSetup-AppleSilicon
 ```
 
 </div>
@@ -85,11 +87,11 @@ xattr -d com.apple.quarantine MCPSoftMakerSetup-AppleSilicon
 
 ```
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
 # Linux
-claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 </div>

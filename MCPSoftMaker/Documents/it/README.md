@@ -16,17 +16,22 @@ MCPSoftMaker è un programma grafico e un server MCP per Claude Code. Disegni un
 | [Esempi](../../Examples/README.md) | 65 progetti da importare (in inglese) |
 | [Tutte le lingue](../README.md) | I documenti in undici lingue |
 
+**Versione demo.** Questi programmi di installazione contengono la versione demo di MCPSoftMaker: tutte le funzioni, per 10 minuti. Poi si aspettano 10 minuti prima di riavviarla. I 10 minuti continuano quando la finestra è chiusa, e il server MCP li condivide. I progetti sono salvati, e i programmi che crei non hanno limiti di tempo.
+
 ## Creare un programma in pochi minuti, con o senza Claude Code
 
-Scrivi ciò che il programma gestisce, guarda le sue schermate mentre scrivi, provale, poi fai clic su RUN. MCPSoftMaker scrive da solo il codice sorgente per i framework C#; Claude Code, o tu, potete scrivere il resto o andare oltre.
+Scrivi ciò che il programma gestisce, guarda le sue schermate mentre scrivi, provale, poi fai clic su RUN. MCPSoftMaker scrive da solo il codice sorgente per i framework C# e per Python (Tkinter, Flask, Bottle, FastAPI); Claude Code, o tu, potete scrivere il resto o andare oltre.
 
 - **QUICK CREATION**: una riga per ogni cosa da gestire, come `Customers: Name, Email`. Le tabelle, i loro legami, le schermate o le route, e le funzioni sono create subito.
 - **Anteprima**: VIEW SCREEN, VIEW PAGE o VIEW PROCESS, in basso a destra, esegue il disegno con righe di esempio prima che esista il codice.
-- **WRITE THE PROGRAM**: il disegno diventa vero codice C#, senza alcuna IA. Il tuo codice non viene mai modificato.
+- **WRITE THE PROGRAM**: il disegno diventa vero codice C# o Python, senza alcuna IA. Il tuo codice non viene mai modificato.
+- **Un altro linguaggio**: in RUN, lo stesso disegno parte anche negli altri linguaggi del suo tipo di programma, come Python per una finestra C#.
+- **PACKAGE**: crea installatori per Windows, Linux e macOS, firmati se vuoi, con le stesse pagine di quello di MCPSoftMaker.
 - **Prima schermata**: scegli la schermata che si apre per prima, anche con RUN. VIEW ridisegna l'albero del progetto a partire da essa.
 - **DEFINITION**: un doppio clic o un clic destro su un oggetto mostra che cos'è, i suoi legami, tutte le sue proprietà e azioni.
 - **Più database**: legami tra le loro tabelle, indici per una lettura più veloce, e un visore, VIEWER, che li disegna tutti.
-- **Schermate pronte**: 25 insiemi in nove campi, tra cui finanza, sistema, rete, OS e comunicazione. Il puntatore mostra un'immagine di ognuno.
+- **Schermate pronte**: 34 insiemi in dodici campi, tra cui finanza, sistema, rete, OS e comunicazione. Il puntatore mostra un'immagine di ognuno.
+- **Scienze e messaggi**: plug, passi e schermate pronte per matematica, fisica, biologia e comunicazione, con formule che calcolano davvero.
 - **Chiaro o scuro**: il pulsante con la luna o il sole, in alto a destra.
 - **DELETE**: elimina un progetto, la sua cartella e il suo repository GitHub, dopo che hai scritto il suo nome.
 
@@ -44,17 +49,21 @@ Scrivi ciò che il programma gestisce, guarda le sue schermate mentre scrivi, pr
 
 **3. Chiedi a Claude Code di scrivere il programma.** Legge il disegno, scrive il codice, lo compila e lo prova.
 
-![La pagina CLAUDE CODE](../images/claude-code.png)
+![La pagina CODE AGENT](../images/claude-code.png)
 
 **4. Avvialo, provalo e finalizzalo.** In qualsiasi momento, dal primo minuto del progetto.
 
 ![La pagina RUN](../images/run.png)
 
-**5. Usa i programmi finiti.** Un clic li avvia, e i programmi web mostrano il loro output.
+**5. Darlo ad altre persone.** PACKAGE crea gli installatori, con una firma se la vuoi.
+
+![PACKAGE](../images/package.png)
+
+**6. Usa i programmi finiti.** Un clic li avvia, e i programmi web mostrano il loro output.
 
 ![La pagina APPLICATIONS](../images/applications.png)
 
-**6. Gestisci tutti i progetti.** Duplica, rinomina, esporta in un solo file, importa e rimuovi.
+**7. Gestisci tutti i progetti.** Duplica, rinomina, esporta in un solo file, importa e rimuovi.
 
 ![La pagina PROJECTS](../images/projects.png)
 
@@ -62,7 +71,7 @@ Scrivi ciò che il programma gestisce, guarda le sue schermate mentre scrivi, pr
 
 - **Nuovo progetto**: applicazione desktop, server web, API web o applicazione mobile in C#, Python, TypeScript, JavaScript, Java, Rust o C++. Ogni framework mostra la sua licenza e i componenti a pagamento sono segnalati. Test, GitHub Actions, Dockerfile, licenza e README sono facoltativi o inclusi.
 - **Importa un programma**: porta un programma scritto al di fuori di MCPSoftMaker. Riconosce il linguaggio e il framework, verifica che MCPSoftMaker possa compilarlo, mostra una finestra di convalida e, dopo la tua conferma, lo copia in un nuovo progetto, avvia un repository Git e può inviarlo a GitHub. Gli output di compilazione, le cache e i file che possono contenere segreti vengono esclusi.
-- **Con o senza Claude Code**: progettazione, generazione dell'impalcatura, modifica nel tuo editor, esecuzione, esportazione e importazione funzionano tutte senza Claude Code. Serve solo per far scrivere un programma da MCPSoftMaker dalla pagina CLAUDE CODE.
+- **Con o senza Claude Code**: progettazione, generazione dell'impalcatura, modifica nel tuo editor, esecuzione, esportazione e importazione funzionano tutte senza Claude Code. Serve solo per far scrivere un programma da MCPSoftMaker dalla pagina CODE AGENT.
 - **Prima in locale**: il progetto vive in una cartella locale con un repository Git. Un repository GitHub esistente può essere collegato e sincronizzato.
 - **Editor**: trova Visual Studio Code, Cursor, Visual Studio e Rider, e installa le estensioni del linguaggio in Visual Studio Code e Cursor.
 - **Spazi di lavoro**: uno spazio di lavoro per progetto, in gruppi. Un albero mostra tutto il progetto. Uno spazio di lavoro può essere bloccato.
@@ -75,7 +84,9 @@ Scrivi ciò che il programma gestisce, guarda le sue schermate mentre scrivi, pr
 - **MODELS**: una procedura guidata (Scenario, Data, Train, Evaluate, Use) che addestra sul tuo computer un piccolo generatore di testi o un classificatore di testi, oppure aggiunge un modello Ollama esistente (LLM o multimodale).
 - **AGENTS**: agenti IA semplici o ricorsivi per il tuo programma, con Claude o Ollama.
 - **CLAUDE TOOLS**: skill, subagenti, hook e server MCP per Claude Code.
-- **CLAUDE CODE**: un prompt che invia il disegno e la tua richiesta a Claude Code.
+- **CODE AGENT**: un prompt che invia il disegno e la tua richiesta a Claude Code.
+- **Scelta dell'agente**: in ogni momento, l'elenco a sinistra sceglie chi scrive il codice: Claude Code, Codex (ChatGPT), Mistral Vibe, GitHub Copilot, Gemini CLI, Cursor e altri 16, un tuo comando, o una pagina web come ChatGPT o Le Chat.
+- **COLORS** (COLORI): temi già pronti, o i tuoi colori per lo sfondo, i testi e i pulsanti, per un plug, una schermata o tutto il programma, nelle finestre e nelle pagine web.
 - **RUN**: avvia e prova il programma in qualsiasi momento, installa i pacchetti dei progetti Python e Node.js, e apre un programma web nel browser. Dopo un errore, un clic prepara la richiesta che chiede a Claude Code di correggerlo.
 - **APPLICATIONS**: i programmi finalizzati, con versione e note, da avviare, fermare, aggiornare o rimuovere.
 - **PROJECTS**: duplica, rinomina, esporta, importa o rimuovi i progetti del database. Un progetto esportato è un solo file `.softmaker`, con o senza il codice sorgente. I segreti e i file ignorati da Git ne restano fuori.
@@ -127,6 +138,10 @@ Il README di ogni progetto dà i comandi per un telefono. Android richiede l'And
 
 Le tavolozze di DESIGN e FUNCTIONS hanno plug e passi per scienza, amministrazione, finanza, video e audio, giochi, e-mail e mobile. **ADD READY-MADE SCREENS** disegna le schermate, i collegamenti e le funzioni di un intero settore. Sono un disegno: Claude Code scrive poi il loro codice.
 
+![DESIGN: Physics](../images/science.png)
+
+![DESIGN: Colori](../images/colors.png)
+
 ### Codice C# aggiunto al progetto
 
 Questo codice non ha bisogno né di MCPSoftMaker né di Windows. Un programma in un altro linguaggio lo chiama attraverso il server REST.
@@ -175,7 +190,7 @@ Scarica il programma di installazione del tuo sistema dalla cartella [Installati
 
 ## Uso da Claude Code
 
-Claude può aprire l'interfaccia, importare un esempio, creare, duplicare ed esportare progetti, aggiungere schermate, controlli, collegamenti, fonti di dati, funzioni, schermate pronte, modelli, agenti, un server REST e strumenti di Claude Code, leggere un disegno, ed eseguire le richieste salvate con **LEAVE FOR CLAUDE CODE**. L'interfaccia aperta mostra le sue modifiche entro due secondi.
+Claude può aprire l'interfaccia, importare un esempio, creare, duplicare ed esportare progetti, aggiungere schermate, controlli, collegamenti, fonti di dati, funzioni, schermate pronte, modelli, agenti, un server REST e strumenti di Claude Code, leggere un disegno, ed eseguire le richieste salvate con **LEAVE FOR THE AGENT**. L'interfaccia aperta mostra le sue modifiche entro due secondi.
 
 ## Che cosa può fare Claude Code
 
@@ -200,6 +215,8 @@ Claude può aprire l'interfaccia, importare un esempio, creare, duplicare ed esp
 - Un piccolo modello addestrato imita lo stile dei tuoi testi: non conosce fatti. I modelli multimodali sono usati tramite Ollama, non creati.
 - Il server REST risponde solo al computer locale e non ha accesso con password. Aggiungine uno, con HTTPS, prima di pubblicarlo.
 - I database su server sono descritti nel disegno; Claude Code scrive la connessione.
+- I programmi Python che MCPSoftMaker scrive sono stati provati su Windows, con Python 3.13.
+- Gli installatori di PACKAGE sono stati creati su Windows per i tre sistemi. Quelli di Windows sono stati provati: installazione e disinstallazione. Quelli di Linux e macOS non sono stati avviati, quelli dei programmi Rust non sono stati creati, e la firma di Apple non è stata provata.
 
 ## Archiviazione e sicurezza
 

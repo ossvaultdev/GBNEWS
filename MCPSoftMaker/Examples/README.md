@@ -31,7 +31,7 @@ Their source code and their tests are included: import one, open **RUN**, then c
 ## Designs
 
 Their screens, links, functions and data are drawn. The imported project already starts, with an empty first
-screen. Change the design, then click **WHOLE DESIGN** and **GENERATE** in **CLAUDE CODE**: Claude Code writes
+screen. Change the design, then click **WHOLE DESIGN** and **GENERATE** in **CODE AGENT**: the agent that you chose writes
 the program.
 
 ### Getting started

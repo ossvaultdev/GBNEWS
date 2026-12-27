@@ -60,15 +60,17 @@ git config --global user.email "you@example.com"
 
 [Installation](../../Installation) フォルダーからお使いのシステムのインストーラーをダウンロードし、[インストールガイド](Installation.md)に従います。ソースコードは非公開のリポジトリにあります。
 
+**デモ版。** これらのインストーラーには MCPSoftMaker のデモ版が入っています。全機能を 10 分間使えます。その後、再び起動するまで 10 分待ちます。ウィンドウを閉じても 10 分は進み続け、MCP サーバーも同じ時間を共有します。プロジェクトは保存され、作成したプログラムに時間制限はありません。
+
 ### 2.3 アイコン付きでインストールする
 
 MCPSoftMaker をインストールしたら、アイコンから起動します：
 
 | システム | アイコン | プログラムのフォルダー |
 | --- | --- | --- |
-| Windows | デスクトップ | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
-| Linux とその他の Unix | アプリケーションのメニュー。ターミナルでは `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
-| macOS | ホームフォルダーの「アプリケーション」フォルダー | `~/Applications/MCPSoftMaker.app` |
+| Windows | デスクトップ | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` |
+| Linux とその他の Unix | アプリケーションのメニュー。ターミナルでは `~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker-demo` |
+| macOS | ホームフォルダーの「アプリケーション」フォルダー | `~/Applications/MCPSoftMaker Demo.app` |
 
 ### 2.4 言語を選ぶ
 
@@ -89,11 +91,11 @@ SIMPLE と EXPERT の横にある月または太陽のボタンで、ダーク�
 ```
 
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
 # Linux
 claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 Claude Code を再起動し、「MCPSoftMaker を開いて」と頼みます。
@@ -168,7 +170,7 @@ MCPSoftMaker と、それを使用中の Claude Code セッションを閉じて
 
 ウィンドウ右上の 2 つのボタンで表示を選びます：
 
-- **SIMPLE**：最初の表示。名前、説明、フォルダー、言語、種類、保存先だけを尋ね、DESIGN、LINKS、DATA、CLAUDE CODE、RUN の 5 ページがあります。残りは MCPSoftMaker が選びます。
+- **SIMPLE**：最初の表示。名前、説明、フォルダー、言語、種類、保存先だけを尋ね、DESIGN、LINKS、DATA、CODE AGENT、RUN の 5 ページがあります。残りは MCPSoftMaker が選びます。
 - **EXPERT**：すべての選択肢とすべてのページ。このガイドはこの表示を説明します。
 
 いつでも切り替えられます。何も失われず、選択は次回も保持されます。フレームワークやコンポーネントの上にポインターを 2 秒置くと、その用途が読めます。GitHub の選択肢は最初はオフです。プロジェクトが GitHub にあるときにオンにしてください。
@@ -309,7 +311,7 @@ Claude エージェントは使用するたびに課金され、キーは変数 
 
 | オブジェクト | PROPERTIES | ACTIONS |
 | --- | --- | --- |
-| 画面 | **Title** (タイトル), **Color theme** (配色テーマ), **First screen** (最初の画面), **Sign-in required** (サインインが必要) | **DUPLICATE** (複製), **ADD A SCREEN OPENED BY THIS ONE** (この画面が開く画面を追加), **WRITE THIS SCREEN WITH CLAUDE** (この画面を CLAUDE に書かせる) |
+| 画面 | **Title** (タイトル), **Color theme** (配色テーマ), **First screen** (最初の画面), **Sign-in required** (サインインが必要) | **DUPLICATE** (複製), **ADD A SCREEN OPENED BY THIS ONE** (この画面が開く画面を追加), **WRITE THIS SCREEN WITH AI** (この画面を AI に書かせる) |
 | プラグ | **Data shown** (表示するデータ), **Required** (必須), **Format to check** (確認する形式), **Text color** (文字の色), **Keyboard shortcut** (ショートカットキー) | **DUPLICATE** (複製), **CENTER** (中央に置く), **FULL WIDTH** (幅いっぱい), **ADD ITS FUNCTION** (関数を追加) |
 | リンク | **How it opens** (開き方), **Transition** (切り替え効果), **Only when** (次の場合のみ) | **REVERSE** (逆にする), **ADD THE LINK BACK** (戻りのリンクを追加), **ADD THE BUTTON THAT OPENS IT** (これを開くボタンを追加) |
 | 関数とステップ | **When it runs** (実行のタイミング), **Keep the result as** (結果の保存名), **If it fails** (失敗した場合), **Number of tries** (試行回数) | **DUPLICATE** (複製), **ADD THE NEXT STEP** (次のステップを追加), **INSERT A STEP** (ステップを挿入), **ARRANGE THE STEPS** (ステップを整理) |
@@ -331,13 +333,27 @@ Claude エージェントは使用するたびに課金され、キーは変数 
 
 *ライブプレビュー：コードを書く前にプログラムが動きます。*
 
+### 5.8 色
+
+DESIGN の **COLORS**（色）ボタンで、画面とウェブページの色を変えられます。SIMPLE でも EXPERT でも使えます。
+
+- テーマを選びます：明るい、夜、海、森、夕焼け、ローズ、すみれ、砂、スレート、高コントラスト。
+- または、背景、文字、ボタンの色を自分で選びます。**On every screen**（すべての画面）で、プログラム全体を一度に変えられます。
+- プラグのプロパティには、そのプラグの文字の色（**Text color**）と背景の色（**Background color**）があります。**USE THESE COLORS EVERYWHERE** で、同じ種類のほかのプラグにも使えます。
+
+![DESIGN](../images/colors.png)
+
+*海の色を使った DESIGN。*
+
+色を指定していない文字も読みやすいままです。MCPSoftMaker が背景に合わせて濃い色か明るい色を選びます。プレビューと、MCPSoftMaker が書くプログラムは同じ色を使います。
+
 ## 6. Claude Code にプログラムを書かせる
 
-![CLAUDE CODE ページ](../images/claude-code.png)
+![CODE AGENT ページ](../images/claude-code.png)
 
-*CLAUDE CODE：依頼、続いて回答。*
+*CODE AGENT：依頼、続いて回答。*
 
-1. **CLAUDE CODE** を開きます。
+1. **CODE AGENT** を開きます。
 2. プログラム全体を依頼するには **WHOLE DESIGN** をクリックします。または、「関数 Checkout とそのテストを書いて」のような、より小さな依頼を書きます。
 3. **GENERATE** をクリックします。Claude Code がデザインを読み、ファイルを書き、ビルドしてテストします。
 4. 回答を読みます。動作しているものと残っているものが書かれています。
@@ -352,6 +368,18 @@ Claude エージェントは使用するたびに課金され、キーは変数 
 
 Claude Code はプロジェクトのファイルを変更し、ビルド、テスト、パッケージのコマンドを実行できます。その他のコマンドは拒否されます。お使いの Claude アカウントとその制限が適用されます。
 
+### エージェントを選ぶ
+
+各ページの左にあるリスト **Agent that writes the code**（コードを書くエージェント）で選びます。いつでも変えられます。設計とコードはそのまま残り、次のエージェントが続きを書きます。
+
+確認なしでどのコマンドも実行できる場合にしか動かないエージェントがあります。許可のチェックを入れるまで、MCPSoftMaker は起動しません。Git で元に戻せるプロジェクトでのみ許可してください。
+
+ChatGPT、Le Chat、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity、Qwen、Kimi はウェブページとしても使えます。フォルダーは読めないため、MCPSoftMaker が依頼と設計をコピーします。それをページに貼り付け、回答のファイルをソースフォルダーに入れてください。
+
+MCPSoftMaker と一緒に試したのは Claude Code だけです。ほかのエージェントは、2026 年 12 月時点の開発元のドキュメントに従って起動します。今後変わる可能性があります。
+
+エージェントの一覧とインストール方法は、[リファレンスガイド](Guide.md)の第 11 章にあります。
+
 ### Claude Code を使わない場合
 
 C# のプロジェクトでは、**RUN** が起動前に設計からプログラムを書き、**WRITE THE PROGRAM** はいつでも書きます。AI もアカウントも不要です。Avalonia（コンピューターとモバイル）、WPF、Windows Forms、Razor Pages、MVC、Blazor Server、Minimal API、Controllers、FastEndpoints と、SQLite、JSON、CSV で使えます。
@@ -363,6 +391,8 @@ C# のプロジェクトでは、**RUN** が起動前に設計からプログラ
 | `tests/<Name>.Tests/DesignTests.cs` | 設計のテスト |
 
 ボタンの下の一覧は、仕上げる残りとそのファイルを示します。条件や計算は `Stock > 0` や `Price * Quantity` のような式でなければなりません：文章の場合はユーザーへの質問になります。サインインや役割が必要なものは、`AppRights.cs` に誰に権限があるかを書くまで閉じたままです。他の言語、.NET MAUI と Blazor WebAssembly、XML ファイルとデータベースサーバーには、Claude Code またはエディターを使ってください。
+
+**Python でも。** Tkinter、Flask、Bottle、FastAPI（ページまたはルート）でも同じことができます。コンピューターの Python（3.10 以降）を使います。フォルダーは `app/designed` と `app/custom`、テストは `tests/test_designed.py` です。
 
 ## 7. 実行、テスト、ファイナライズ
 
@@ -377,8 +407,9 @@ C# のプロジェクトでは、**RUN** が起動前に設計からプログラ
 | RUN | プログラムをビルドして起動します。初回は、Python または Node.js のプロジェクトのパッケージもプロジェクトフォルダー内にインストールします |
 | TEST | 自動テストを実行します |
 | STOP | プログラムを終了します。ウィンドウを閉じても同じです |
+| PACKAGE | Windows、Linux、macOS 用のインストーラーを作ります |
 | OPEN IN BROWSER | Web プログラムの準備ができると表示されます |
-| ASK CLAUDE TO FIX | 失敗すると表示されます。出力の末尾を含む依頼を準備します。読んでから GENERATE をクリックしてください |
+| ASK AI TO FIX | 失敗すると表示されます。出力の末尾を含む依頼を準備します。読んでから GENERATE をクリックしてください |
 
 プロジェクトに REST API サーバーがある場合、**RUN** の左側のリストで起動するものを選びます。
 
@@ -395,6 +426,39 @@ C# のプロジェクトでは、**RUN** が起動前に設計からプログラ
 難読化や改ざん防止を要求した場合、C# プログラムはここで堅牢化されます。文字列はコピー上で隠されるので、あなた自身のソースは決して変更されず、完成したプログラムはデバッガーの下での実行を拒み、自身のハッシュで封印されます。
 
 スマートフォン用アプリはスマートフォンで動作するため、ファイナライズできません。PWA と、Avalonia モバイルアプリのコンピューター版は可能です。
+
+### 同じプログラムを別の言語で
+
+**RUN** の最初のリストには、同じ種類のプログラムを作るすべてのフレームワークがあり、プロジェクトのものが先頭です。たとえば C# のウィンドウなら **Python - Tkinter** を選び、**RUN** をクリックします。プログラムは `versions/<framework>` で書かれ、ビルドされ、起動します。設計とデータは同じで、最初のプログラムは変わりません。
+
+![RUN](../images/run-language.png)
+
+*RUN：同じ設計を Python で起動する準備ができたところ。*
+
+MCPSoftMaker は、第 6 章のフレームワークを使い、C# と Python でプログラム全体を書きます。ほかのフレームワークでは最初のファイルを書き、**WRITE WITH AI** が依頼を準備します。**FINALIZE** はプロジェクトの言語だけが対象です。
+
+### プログラムをほかの人に渡す：PACKAGE
+
+**STOP** の右にある **PACKAGE** は、インストーラーを作ります。MCPSoftMaker のインストーラーと同じページを 11 の言語で表示します：インストール、修復、アンインストール。
+
+![PACKAGE](../images/package.png)
+
+*PACKAGE：システム、インストーラーの文章、署名。*
+
+1. **WINDOWS**、**LINUX**、**MACOS**、またはすべてを選びます。
+2. 名前、バージョン、発行者、同意が必要な告知、アイコンを確認します。
+3. 証明書があれば署名を選び、**CREATE** をクリックします。先にテストが実行されます。
+
+| プログラム | システム | 利用者に必要なもの |
+| --- | --- | --- |
+| C# | Windows、Linux、macOS（WPF と Windows Forms は Windows のみ） | なし |
+| Python | Windows、Linux、macOS | Python 3.10 以降。最初の起動時にパッケージ用のインターネット |
+| Rust | お使いのコンピューターのシステム | なし |
+| ほかの言語、電話 | なし | RUN で C# か Python を選びます。設計は同じです |
+
+インストーラーとその `SHA256SUMS` は、プロジェクトの `dist/installers` か、選んだフォルダーにあります。あなたのデータ、`.env` ファイル、テストは含まれません。インストールしたプログラムはデータを利用者のフォルダーに保存し、アンインストールしても削除しません。インストーラーを作るには、Python のプログラムでも .NET SDK が必要です。
+
+**署名。** Windows では、コンピューターの証明書（カードや SimplySign のようなオンラインサービスのものも可）または PFX ファイルで、プログラムとインストーラーにタイムスタンプ付きで署名します。パスワードは保存されません。Linux では、GnuPG がインストーラーの隣に署名を書きます。macOS の署名は Mac でのみ行えます。
 
 ## 8. プロジェクトを管理する
 
@@ -467,7 +531,7 @@ MCPSoftMaker を Claude Code に接続すると（第 2.5 章）、自分の言�
 | 「販売用のワークスペースを持つ Shop という WPF プロジェクトを作成して」 | プロジェクトとその画面が作成されます |
 | 「顧客と注文の SQLite データベースを追加して」 | データが DATA に表示されます |
 | 「Shop を ShopTest として複製して」、「Shop を D:\Backup\shop.softmaker にエクスポートして」 | プロジェクトがコピーまたはエクスポートされます |
-| 「/softmaker work」（GBNEWS リポジトリ内） | LEAVE FOR CLAUDE CODE で残した依頼を Claude が処理します |
+| 「/softmaker work」（GBNEWS リポジトリ内） | LEAVE FOR THE AGENT で残した依頼を Claude が処理します |
 
 ## 11. プロジェクトを GitHub に送る
 
@@ -489,7 +553,7 @@ MCPSoftMaker を Claude Code に接続すると（第 2.5 章）、自分の言�
 | A project is already named...<br>同じ名前のプロジェクトがすでにある... | 別の名前を選ぶか、PROJECTS で最初のプロジェクトの名前を変更します |
 | The workspace is locked<br>ワークスペースがロックされている | ヘッダーの UNLOCK をクリックします |
 | RUN: a port or an address is already in use<br>RUN：ポートまたはアドレスがすでに使われている | 別のプログラムが使っています。APPLICATIONS またはそのプログラムのウィンドウで停止します |
-| RUN: the build fails<br>RUN：ビルドが失敗する | ASK CLAUDE TO FIX をクリックするか、エディターを開きます |
+| RUN: the build fails<br>RUN：ビルドが失敗する | ASK AI TO FIX をクリックするか、エディターを開きます |
 | A test fails, the application was not finalized<br>テストが失敗し、アプリがファイナライズされなかった | プログラムを修正してから、もう一度ファイナライズします |
 | The previous version is still running<br>前のバージョンがまだ動作している | プログラムを閉じてから、もう一度ファイナライズします |
 | The package is damaged, or was not exported by MCPSoftMaker<br>パッケージが壊れているか、MCPSoftMaker でエクスポートされたものではない | プロジェクトをもう一度エクスポートします。転送中にファイルが途切れた可能性があります |

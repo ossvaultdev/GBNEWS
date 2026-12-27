@@ -48,7 +48,7 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | ワークスペース | MODELS | 小さな言語モデルを作成するか、大きなモデルを使います |
 | ワークスペース | AGENTS | プログラムに AI エージェントを追加します |
 | ワークスペース | CLAUDE TOOLS | このプロジェクト用のツールを Claude Code に与えます |
-| ワークスペース | CLAUDE CODE | プログラムを書かせます |
+| ワークスペース | CODE AGENT | プログラムを書かせます |
 | ワークスペース | RUN | プログラムを起動、テスト、ファイナライズします |
 
 作業中のページはそのまま保持されます。別のページを開く前に、MCPSoftMaker は作業を停止するか待つよう求めます。
@@ -59,7 +59,7 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | --- | --- |
 | 左側のリスト | グループで絞り込んだプロジェクト |
 | 黒いバー | タブ |
-| ヘッダー | 番号、グループ、名前、フレームワーク、フォルダー、続いて OPEN EDITOR、FOLDER、SYNCHRONIZE、LOCK |
+| ヘッダー | 番号、グループ、名前、フレームワーク、フォルダー、続いて OPEN EDITOR、SOURCE FOLDER、SYNCHRONIZE、LOCK |
 | SIMPLE、EXPERT | 表示：小さなプログラムに必要なものだけ、またはすべて。右上にあります |
 | 言語リスト | インターフェースの言語（右上） |
 | PROJECT | プロジェクト全体のツリー。クリックすると、該当するタブでオブジェクトが開きます |
@@ -171,7 +171,7 @@ C# プログラムはそれらを直接使います。Python、TypeScript、Java
 
 | オブジェクト | PROPERTIES | ACTIONS |
 | --- | --- | --- |
-| 画面 | **Title** (タイトル), **Color theme** (配色テーマ), **First screen** (最初の画面), **Sign-in required** (サインインが必要) | **DUPLICATE** (複製), **ADD A SCREEN OPENED BY THIS ONE** (この画面が開く画面を追加), **WRITE THIS SCREEN WITH CLAUDE** (この画面を CLAUDE に書かせる) |
+| 画面 | **Title** (タイトル), **Color theme** (配色テーマ), **First screen** (最初の画面), **Sign-in required** (サインインが必要) | **DUPLICATE** (複製), **ADD A SCREEN OPENED BY THIS ONE** (この画面が開く画面を追加), **WRITE THIS SCREEN WITH AI** (この画面を AI に書かせる) |
 | プラグ | **Data shown** (表示するデータ), **Required** (必須), **Format to check** (確認する形式), **Text color** (文字の色), **Keyboard shortcut** (ショートカットキー) | **DUPLICATE** (複製), **CENTER** (中央に置く), **FULL WIDTH** (幅いっぱい), **ADD ITS FUNCTION** (関数を追加) |
 | リンク | **How it opens** (開き方), **Transition** (切り替え効果), **Only when** (次の場合のみ) | **REVERSE** (逆にする), **ADD THE LINK BACK** (戻りのリンクを追加), **ADD THE BUTTON THAT OPENS IT** (これを開くボタンを追加) |
 | 関数とステップ | **When it runs** (実行のタイミング), **Keep the result as** (結果の保存名), **If it fails** (失敗した場合), **Number of tries** (試行回数) | **DUPLICATE** (複製), **ADD THE NEXT STEP** (次のステップを追加), **INSERT A STEP** (ステップを挿入), **ARRANGE THE STEPS** (ステップを整理) |
@@ -191,6 +191,20 @@ C# プログラムはそれらを直接使います。Python、TypeScript、Java
 
 *ライブプレビュー：コードを書く前にプログラムが動きます。*
 
+### 色
+
+DESIGN の **COLORS**（色）ボタンで、画面とウェブページの色を変えられます。SIMPLE でも EXPERT でも使えます。
+
+- テーマを選びます：明るい、夜、海、森、夕焼け、ローズ、すみれ、砂、スレート、高コントラスト。
+- または、背景、文字、ボタンの色を自分で選びます。**On every screen**（すべての画面）で、プログラム全体を一度に変えられます。
+- プラグのプロパティには、そのプラグの文字の色（**Text color**）と背景の色（**Background color**）があります。**USE THESE COLORS EVERYWHERE** で、同じ種類のほかのプラグにも使えます。
+
+![DESIGN](../images/colors.png)
+
+*海の色を使った DESIGN。*
+
+色を指定していない文字も読みやすいままです。MCPSoftMaker が背景に合わせて濃い色か明るい色を選びます。プレビューと、MCPSoftMaker が書くプログラムは同じ色を使います。
+
 ## 5. LINKS
 
 ![LINKS](../images/links.png)
@@ -207,7 +221,7 @@ C# プログラムはそれらを直接使います。Python、TypeScript、Java
 
 関数は **Event** から始まり、リンクに沿って進みます。各ステップには、種類（**kind**）、プロジェクトのオブジェクト（**object**）、詳細（**detail**）があります。パレットの **Objects of the project** には、画面、プラグ、データ、モデル、エージェントが入っています。
 
-**Condition** には「yes」と「no」という名前の 2 つのリンクがあります。ループ（**Loop**）は後続のステップを繰り返します。**Instruction** にはどんな文でも書けます。**WRITE WITH CLAUDE** は、表示中の関数の依頼を準備します。すべてのステップは付録 C にあります。
+**Condition** には「yes」と「no」という名前の 2 つのリンクがあります。ループ（**Loop**）は後続のステップを繰り返します。**Instruction** にはどんな文でも書けます。**WRITE WITH AI** は、表示中の関数の依頼を準備します。すべてのステップは付録 C にあります。
 
 ## 7. DATA
 
@@ -318,18 +332,18 @@ Claude エージェントには `ANTHROPIC_API_KEY` が必要です。Claude Cod
 
 フックは確認なしで実行されます。理解できるコマンドだけを追加してください。機密情報は `${NAME}` と書くと、環境変数から読み取られます。
 
-## 11. CLAUDE CODE
+## 11. CODE AGENT
 
-![CLAUDE CODE](../images/claude-code.png)
+![CODE AGENT](../images/claude-code.png)
 
-*CLAUDE CODE.*
+*CODE AGENT.*
 
 | ボタン | 動作 |
 | --- | --- |
 | GENERATE | デザインと依頼を渡して、プロジェクトのフォルダーで Claude Code を実行します |
 | STOP | 終了します。すでに書かれたファイルは残ります |
 | WHOLE DESIGN | プログラム全体の依頼を準備します |
-| LEAVE FOR CLAUDE CODE | 依頼をセッション用に残します。セッションは `/softmaker work` で受け取ります |
+| LEAVE FOR THE AGENT | 依頼をセッション用に残します。セッションは `/softmaker work` で受け取ります |
 | 以前の依頼 | それぞれの結果を含む履歴 |
 
 会話は依頼から次の依頼へと続きます。Claude Code はファイルを編集でき、実行できるのは次のコマンドだけです：
@@ -344,6 +358,47 @@ Claude エージェントには `ANTHROPIC_API_KEY` が必要です。Claude Cod
 
 MCPSoftMaker は、PATH、通常のフォルダー、または Visual Studio Code や Cursor の拡張機能から Claude Code を見つけます。別のものを使うには `MCPSOFTMAKER_CLAUDE` を設定します。
 
+### エージェントを選ぶ
+
+各ページの左にあるリスト **Agent that writes the code**（コードを書くエージェント）で選びます。いつでも変えられます。設計とコードはそのまま残り、次のエージェントが続きを書きます。
+
+どのエージェントも開発元のプログラムで、アカウント、料金、制限はそれぞれ異なります。インストールされていないときは、CODE AGENT ページに方法が表示されます。
+
+| エージェント | 開発元 | インストール |
+| --- | --- | --- |
+| [Claude Code](https://claude.com/product/claude-code) | Anthropic | Windows: `irm https://claude.ai/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://claude.ai/install.sh \| bash` |
+| [Codex (ChatGPT)](https://developers.openai.com/codex/cli) | OpenAI | `npm install -g @openai/codex` |
+| [Mistral Vibe](https://docs.mistral.ai/mistral-vibe/introduction) | Mistral AI | `uv tool install mistral-vibe` |
+| [GitHub Copilot](https://github.com/features/copilot/cli) | GitHub | `npm install -g @github/copilot` |
+| [Cursor](https://cursor.com/cli) | Anysphere | Windows: `irm 'https://cursor.com/install?win32=true' \| iex`; Linux, macOS: `curl https://cursor.com/install -fsS \| bash` |
+| [Antigravity (Gemini)](https://antigravity.google) | Google | Linux, macOS: `curl -fsSL https://antigravity.google/cli/install.sh \| bash`; Windows: ウェブサイトを参照 |
+| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Google | `npm install -g @google/gemini-cli` |
+| [Qwen Code](https://github.com/QwenLM/qwen-code) | Alibaba | `npm install -g @qwen-code/qwen-code` |
+| [Grok Build](https://x.ai/cli) | xAI | Windows: `irm https://x.ai/cli/install.ps1 \| iex`; Linux, macOS: `curl -fsSL https://x.ai/cli/install.sh \| bash` |
+| [OpenCode](https://opencode.ai) | Anomaly | `npm install -g opencode-ai` |
+| [Aider](https://aider.chat) | Aider | `python -m pip install aider-install; aider-install` |
+| [Goose](https://goose-docs.ai) | Agentic AI Foundation | Linux, macOS: `curl -fsSL https://github.com/aaif-goose/goose/releases/download/stable/download_cli.sh \| bash`; Windows: ウェブサイトを参照 |
+| [Cline](https://cline.bot) | Cline | `npm install -g cline` |
+| [Kilo Code](https://kilo.ai) | Kilo | `npm install -g @kilocode/cli` |
+| [Kimi Code](https://www.kimi.com/code) | Moonshot AI | ウェブサイトを参照 |
+| [Factory Droid](https://factory.ai) | Factory | `npm install -g droid` |
+| [Crush](https://github.com/charmbracelet/crush) | Charm | `npm install -g @charmland/crush` |
+| [Kiro](https://kiro.dev/cli) | Amazon | Linux, macOS: `curl -fsSL https://cli.kiro.dev/install \| bash`; Windows: ウェブサイトを参照 |
+| [Auggie](https://www.augmentcode.com) | Augment Code | `npm install -g @augmentcode/auggie` |
+| [Continue](https://www.continue.dev) | Continue | `npm install -g @continuedev/cli` |
+| [OpenHands](https://openhands.dev) | OpenHands | `uv tool install openhands` |
+| [Junie](https://www.jetbrains.com/junie) | JetBrains | Linux, macOS: `curl -fsSL https://junie.jetbrains.com/install.sh \| bash`; Windows: ウェブサイトを参照 |
+
+**Another agent**（別のエージェント）は自分のコマンドを起動します。`{file}` は依頼のファイルに、`{prompt}` はそのファイルを示す文に置き換わります。
+
+ChatGPT、Le Chat、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity、Qwen、Kimi はウェブページとしても使えます。フォルダーは読めないため、MCPSoftMaker が依頼と設計をコピーします。それをページに貼り付け、回答のファイルをソースフォルダーに入れてください。
+
+確認なしでどのコマンドも実行できる場合にしか動かないエージェントがあります。許可のチェックを入れるまで、MCPSoftMaker は起動しません。Git で元に戻せるプロジェクトでのみ許可してください。
+
+MCPSoftMaker と一緒に試したのは Claude Code だけです。ほかのエージェントは、2026 年 12 月時点の開発元のドキュメントに従って起動します。今後変わる可能性があります。
+
+MCP サーバーに対応するエージェントは、MCPSoftMaker のツールも使えます。プログラムの完全なパスを付けて、コマンド `MCPSoftMaker --mcp` を指定してください。
+
 ### Claude Code を使わない場合
 
 C# のプロジェクトでは、**RUN** が起動前に設計からプログラムを書き、**WRITE THE PROGRAM** はいつでも書きます。AI もアカウントも不要です。Avalonia（コンピューターとモバイル）、WPF、Windows Forms、Razor Pages、MVC、Blazor Server、Minimal API、Controllers、FastEndpoints と、SQLite、JSON、CSV で使えます。
@@ -355,6 +410,8 @@ C# のプロジェクトでは、**RUN** が起動前に設計からプログラ
 | `tests/<Name>.Tests/DesignTests.cs` | 設計のテスト |
 
 ボタンの下の一覧は、仕上げる残りとそのファイルを示します。条件や計算は `Stock > 0` や `Price * Quantity` のような式でなければなりません：文章の場合はユーザーへの質問になります。サインインや役割が必要なものは、`AppRights.cs` に誰に権限があるかを書くまで閉じたままです。他の言語、.NET MAUI と Blazor WebAssembly、XML ファイルとデータベースサーバーには、Claude Code またはエディターを使ってください。
+
+**Python でも。** Tkinter、Flask、Bottle、FastAPI（ページまたはルート）でも同じことができます。コンピューターの Python（3.10 以降）を使います。フォルダーは `app/designed` と `app/custom`、テストは `tests/test_designed.py` です。
 
 ## 12. RUN
 
@@ -380,6 +437,39 @@ C# のプロジェクトでは、**RUN** が起動前に設計からプログラ
 4. バージョン、メモ、日付が記録されます。
 
 ビルドが失敗した場合、前のバージョンはそのまま残ります。スマートフォン用の .NET MAUI、Expo、Android views はファイナライズできません。
+
+### 同じプログラムを別の言語で
+
+**RUN** の最初のリストには、同じ種類のプログラムを作るすべてのフレームワークがあり、プロジェクトのものが先頭です。たとえば C# のウィンドウなら **Python - Tkinter** を選び、**RUN** をクリックします。プログラムは `versions/<framework>` で書かれ、ビルドされ、起動します。設計とデータは同じで、最初のプログラムは変わりません。
+
+![RUN](../images/run-language.png)
+
+*RUN：同じ設計を Python で起動する準備ができたところ。*
+
+MCPSoftMaker は、第 11 章のフレームワークを使い、C# と Python でプログラム全体を書きます。ほかのフレームワークでは最初のファイルを書き、**WRITE WITH AI** が依頼を準備します。**FINALIZE** はプロジェクトの言語だけが対象です。
+
+### プログラムをほかの人に渡す：PACKAGE
+
+**STOP** の右にある **PACKAGE** は、インストーラーを作ります。MCPSoftMaker のインストーラーと同じページを 11 の言語で表示します：インストール、修復、アンインストール。
+
+![PACKAGE](../images/package.png)
+
+*PACKAGE：システム、インストーラーの文章、署名。*
+
+1. **WINDOWS**、**LINUX**、**MACOS**、またはすべてを選びます。
+2. 名前、バージョン、発行者、同意が必要な告知、アイコンを確認します。
+3. 証明書があれば署名を選び、**CREATE** をクリックします。先にテストが実行されます。
+
+| プログラム | システム | 利用者に必要なもの |
+| --- | --- | --- |
+| C# | Windows、Linux、macOS（WPF と Windows Forms は Windows のみ） | なし |
+| Python | Windows、Linux、macOS | Python 3.10 以降。最初の起動時にパッケージ用のインターネット |
+| Rust | お使いのコンピューターのシステム | なし |
+| ほかの言語、電話 | なし | RUN で C# か Python を選びます。設計は同じです |
+
+インストーラーとその `SHA256SUMS` は、プロジェクトの `dist/installers` か、選んだフォルダーにあります。あなたのデータ、`.env` ファイル、テストは含まれません。インストールしたプログラムはデータを利用者のフォルダーに保存し、アンインストールしても削除しません。インストーラーを作るには、Python のプログラムでも .NET SDK が必要です。
+
+**署名。** Windows では、コンピューターの証明書（カードや SimplySign のようなオンラインサービスのものも可）または PFX ファイルで、プログラムとインストーラーにタイムスタンプ付きで署名します。パスワードは保存されません。Linux では、GnuPG がインストーラーの隣に署名を書きます。macOS の署名は Mac でのみ行えます。
 
 ## 13. PROJECTS
 
@@ -474,9 +564,9 @@ C# Web プログラムは、通常のポートが使用中の場合、空いて�
 
 | インストール | コマンド |
 | --- | --- |
-| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
-| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp` |
-| macOS | `claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/MCPSoftMaker --mcp` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp` |
 
 | ツール | 動作 |
 | --- | --- |
@@ -496,12 +586,13 @@ C# Web プログラムは、通常のポートが使用中の場合、空いて�
 | `add_data_source` | データベースまたはファイルをデザインに追加します。ファイル自体は作成しません。 |
 | `add_function` | 順番に実行されるステップからなる関数を追加します。 |
 | `set_properties` | 画面、プラグ、リンク、関数、ステップ、データソースのプロパティを設定します。値がなければ、そのオブジェクトが持てるプロパティを一覧にします。 |
+| `set_colors` | すべての画面、または 1 つの画面とそのボタンに、色のテーマを設定します。 |
 | `create_text_generator` | このコンピューターでユーザー自身の文章を使って小さな言語モデルを訓練し、移植可能な C# コードとしてプロジェクトに追加します。指定した分数がかかります。文体をまねるもので、事実を知らず、質問にも答えません。 |
 | `create_text_classifier` | CSV ファイルからテキストをカテゴリーに分けるモデルを訓練し、移植可能な C# コードとしてプロジェクトに追加します。 |
 | `add_ollama_model` | Ollama で動作する既存の大きなモデル（LLM またはマルチモーダル）の C# クライアントを追加します。モデルはダウンロードしません。 |
 | `create_api_server` | AI モデルごとに 1 つのルートを持つ C# の REST API サーバーをプロジェクトに追加するか、これらのルートを更新します。 |
 | `quick_create` | プログラムが管理するものから、テーブル、画面またはルート、リンク、機能を一度に作成します。 |
-| `write_program` | モデルを使わずに設計から C# プログラムのソースコードを書き、仕上げる残りを返します。 |
+| `write_program` | モデルを使わずに設計から C# または Python のプログラムのソースコードを書き、仕上げる残りを返します。 |
 | `add_ready_screens` | 関数付きの既製の画面を描きます。後から変更できます：科学、管理業務、金融、動画と音声の編集、ビデオゲーム。 |
 | `create_agent` | ユーザーのプログラムに AI エージェントを C# コードとして追加します。単純なもの、または他のエージェントに作業を任せる再帰的なものです。同じ名前を指定すると、そのパラメーターを変更します。 |
 | `add_skill` | プロジェクトの .claude/skills に Claude Code のスキルを追加します。既存のものを置き換えることはありません。 |
@@ -528,7 +619,7 @@ SYNCHRONIZE は変更を記録し、GitHub の変更を取得してから、自�
 | ファイナライズした C# と Rust のプログラム | データベースの隣の `apps` |
 | インターフェースの言語 | `language.txt`（データベースと同じ場所） |
 | インターフェースの表示 | `view.txt`（データベースと同じ場所） |
-| インストールされたプログラムとサンプル | Windows では `%LOCALAPPDATA%\Programs\MCPSoftMaker`、Linux では `~/.local/opt/mcpsoftmaker`、macOS では `~/Applications/MCPSoftMaker.app` |
+| インストールされたプログラムとサンプル | Windows では `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo`、Linux では `~/.local/opt/mcpsoftmaker-demo`、macOS では `~/Applications/MCPSoftMaker Demo.app` |
 | Claude Code が読むデザイン | 各プロジェクト内の `.softmaker/DESIGN.md` |
 | エージェントのパラメーター | プロジェクト内の `.softmaker/agents` |
 | Claude Code のツール | プロジェクト内の `.claude` と `.mcp.json` |
@@ -595,6 +686,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - Dockerfile と GitHub Actions のワークフローは実行していません。
 - エージェントは模擬の Claude サーバーと Ollama サーバーでテストしました。
 - 英語のインターフェースと英語のドキュメントが正式版です。翻訳は Claude が作成したもので、母語話者による確認は受けていません。
+- MCPSoftMaker が書く Python のプログラムは、Windows と Python 3.13 で試しました。
+- PACKAGE のインストーラーは、3 つのシステム用を Windows で作成しました。Windows 用はインストールとアンインストールを試しました。Linux 用と macOS 用は起動していません。Rust のプログラム用は作成しておらず、Apple の署名は試していません。
+- MCPSoftMaker と一緒に試したのは Claude Code だけです。ほかのエージェントは、2026 年 12 月時点の開発元のドキュメントに従って起動します。今後変わる可能性があります。
 - 公開する前に、生成されたコードを必ず確認してテストしてください。
 
 ## 付録 A. フレームワークとそのコマンド
@@ -655,6 +749,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration | **LoginForm** (名前とパスワード。エラーとサインインの進行状況を表示), **UserTable** (プログラムのユーザー：検索、追加、無効化), **RoleMatrix** (役割ごとの権限), **AuditLog** (誰が、何を、いつ行ったか。読み取り専用で、変更はできません), **CalendarView** (予定の入ったカレンダー：日、週、月), **ApprovalList** (承認または却下する申請。コメント付き), **DocumentList** (ドキュメントとそのバージョン、検索), **InvoiceEditor** (請求書または見積書：明細、税、合計), **EmployeeTable** (従業員とその記録), **StockTable** (在庫。最小値を下回ると警告), **SignatureBox** (ポインターまたは指で描く署名), **KpiTile** (重要な数値 1 つとその変化), **PrintPreview** (印刷または PDF 保存時のページ表示), **SettingsForm** (プログラムの設定。保存前に確認) |
 | Video and audio | **VideoPlayer** (再生、一時停止、コマ送り、時間表示のある動画), **Timeline** (動画と音声のトラック：クリップの移動、カット、トリミング。再生ヘッド付き), **MediaBin** (サムネイルと長さが表示される、タイムラインにドラッグできるインポート済みファイル), **WaveformView** (音の波形。一部を選択するためのもの), **AudioMixer** (トラックごとの音量、バランス、ミュート、ソロ), **Equalizer** (各周波数帯のレベル), **LevelMeter** (音のレベル。大きすぎるときは表示で知らせます), **EffectsPanel** (選択したクリップのエフェクトとその設定), **TransitionsPanel** (2 つのクリップ間のトランジション), **ColorPanel** (画像の色。変更前と変更後の表示付き), **SubtitleEditor** (SRT または VTT で読み込み、保存する字幕), **RecorderPanel** (ユーザーが選び、見えている音源や映像を録画、録音します), **ExportPanel** (結果を書き出します。進行状況を表示し、停止できます) |
 | Games | **GameCanvas** (ゲームを描画する領域。固定の時間間隔), **SpriteView** (アニメーションと移動範囲を持つ、動く画像), **TileMap** (タイルで作られたマップ。プレイヤーを止めるタイルを含みます), **Hud** (ゲームの上に描かれる情報), **HealthBar** (キャラクターの体力またはエネルギー), **Inventory** (プレイヤーの持ち物：使う、移動する、捨てる), **Minimap** (プレイヤーの位置を示す小さなマップ), **DialogueBox** (キャラクターのせりふとプレイヤーの返答), **VirtualJoystick** (タッチスクリーン上のジョイスティック), **GameMenu** (最初のメニューと一時停止メニュー), **LevelSelector** (レベル。まだロックされているものを含みます), **ScoreBoard** (ハイスコア) |
+| Mathematics | **NumberInput** (利用者が入力する数値。入力中に確認します), **ResultBox** (計算の結果。読み取り専用です), **EquationEditor** (利用者が書き、本のように表示される方程式), **GeometryCanvas** (利用者が動かす点、直線、円、角), **VectorGrid** (利用者が記入するベクトル), **GraphCanvas** (点と線のグラフと最短経路) |
+| Physics | **QuantityInput** (物理量：数値と、ヒントに示す単位), **CircuitEditor** (電気回路：部品、配線、電圧、電流), **OscilloscopeView** (時間に対する信号。周期と振幅付き), **TrajectoryView** (動く物体の経路。速度と力付き), **OpticsBench** (レンズと鏡を通る光線), **InstrumentDial** (計器の目盛り。限界と警告付き) |
+| Biology | **SequenceEditor** (利用者が入力または貼り付けた DNA、RNA、タンパク質の配列), **SequenceAlignment** (整列した配列。違いを色で示します), **SpeciesTree** (種や配列の間の系統樹), **MicroscopeView** (縮尺付きの顕微鏡画像。細胞を測り、数えます), **PlateGrid** (ウェルプレート。各ウェルの試料と値付き), **PopulationPlot** (1 つ以上の個体群の時間に対する増殖) |
+| Communication | **ConversationList** (利用者の会話。新しいものが先です), **MessageList** (会話のメッセージ。時間順です), **MessageBox** (利用者が書く複数行のメッセージ), **ContactPicker** (連絡先から選ぶ相手), **CallPanel** (音声またはビデオ通話。通話時間付き), **PresenceLight** (オンライン、取り込み中、離席中を示します) |
 
 ### モバイルアプリの追加プラグ
 
@@ -743,6 +841,24 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Email | Filter email | 受信メッセージをルールで振り分け |
 | Email | Start email server | IPv4 と IPv6 で SMTP のメッセージを受信 |
 | Email | Receive email | サーバーが受信した次のメッセージを取得 |
+| Mathematics | Evaluate formula | 前のステップで利用者が入力した数式を計算します |
+| Mathematics | Derive or integrate | 関数の傾き、または曲線の下の面積 |
+| Mathematics | Compute matrices | 大きさを確認してから、積、逆行列、行列式を求めます |
+| Mathematics | Find shortest way | グラフの 2 点間の最も近い経路 |
+| Mathematics | Draw random numbers | 2 つの限界の間の数。試行やゲームに使います |
+| Physics | Compute motion | 力から求める物体の次の位置と速度 |
+| Physics | Compute circuit | 回路の各部分の電圧と電流 |
+| Physics | Trace light | レンズと鏡を通る光の道筋 |
+| Physics | Compute wave | 各場所、各時刻での波の高さ |
+| Biology | Read sequence | FASTA ファイルなど、DNA、RNA、タンパク質の配列を読みます |
+| Biology | Align sequences | 2 つの配列に共通する部分を見つけます |
+| Biology | Translate sequence | DNA を RNA に、そしてタンパク質に変えます |
+| Biology | Count cells | 画像の細胞を数え、測ります |
+| Biology | Compute growth | 増殖と限界から求める個体群の次の大きさ |
+| Communication | Send message | 暗号化された接続で、人やグループにメッセージを送ります |
+| Communication | Receive messages | 会話の新しいメッセージを読みます |
+| Communication | Start call | 利用者がマイクとカメラを許可した後、相手を呼び出します |
+| Communication | Send file | 利用者が選んだファイルを、進み具合を示しながら送ります |
 | General | Show message | ユーザーに知らせます |
 | General | Instruction | その他のステップ。自分の言葉で記述します |
 
@@ -839,15 +955,22 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | AI | AI |
 | ALL GROUPS | すべてのグループ |
 | APPLICATIONS | アプリケーション |
-| ASK CLAUDE TO FIX | CLAUDE に修正を依頼 |
+| ASK AI TO FIX | AI に修正を依頼 |
 | BACK | 戻る |
+| Biology | 生物 |
 | BROWSE | 参照 |
+| CallPanel | 通話パネル |
 | CANCEL | キャンセル |
 | CHECK | 確認 |
-| CLAUDE CODE | CLAUDE CODE |
+| CircuitEditor | 回路エディター |
+| CODE AGENT | コードAI |
+| COLORS | 色 |
 | CLAUDE TOOLS | CLAUDE ツール |
 | CLOSE | 閉じる |
+| Communication | 通信 |
+| ContactPicker | 連絡先の選択 |
 | CONTENT | 内容 |
+| ConversationList | 会話の一覧 |
 | CREATE ITS SCREENS | 画面を作成 |
 | CREATE PROJECT | プロジェクトを作成 |
 | CREATE REST API SERVER | REST API サーバーを作成 |
@@ -860,6 +983,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DELETE | 削除 |
 | DESIGN | 設計 |
 | DUPLICATE | 複製 |
+| EquationEditor | 方程式エディター |
 | EXAMPLES | 例 |
 | EXECUTE | 実行 |
 | EXPERT | 上級 |
@@ -868,9 +992,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FILE | ファイル |
 | FINALIZE | 仕上げ |
 | FOLDER MISSING | フォルダーなし |
-| FOLDER | フォルダー |
 | FUNCTIONS | 関数 |
 | GENERATE | 生成 |
+| GeometryCanvas | 幾何の図 |
+| GraphCanvas | グラフ図 |
 | I ACCEPT | 同意する |
 | IMPORT A PROGRAM | プログラムを取り込む |
 | IMPORT A PROJECT | プロジェクトを取り込む |
@@ -878,13 +1003,18 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | IMPORT | 取り込む |
 | IN PROGRESS | 作業中 |
 | INSTALL | インストール |
+| InstrumentDial | 計器の目盛り |
 | LAUNCH | 起動 |
-| LEAVE FOR CLAUDE CODE | CLAUDE CODE に残す |
+| LEAVE FOR THE AGENT | エージェントに残す |
 | LINKS | リンク |
 | LIST INSTALLED | 一覧を表示 |
 | LIVE PREVIEW | ライブプレビュー |
 | LOCK | ロック |
 | LOCKED | ロック中 |
+| Mathematics | 数学 |
+| MessageBox | メッセージ欄 |
+| MessageList | メッセージ一覧 |
+| MicroscopeView | 顕微鏡ビュー |
 | MODELS | モデル |
 | NEW DATABASE | 新しいデータベース |
 | NEW FIELD | 新しいフィールド |
@@ -895,23 +1025,37 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | NEW VERSION | 新しい版 |
 | NEXT | 次へ |
 | NO | いいえ |
+| NumberInput | 数値入力欄 |
 | OPEN EDITOR | エディターを開く |
 | OPEN IN BROWSER | ブラウザーで開く |
 | OPEN WORKSPACE | ワークスペースを開く |
 | OPEN | 開く |
+| OpticsBench | 光学台 |
+| OscilloscopeView | オシロスコープ |
+| PACKAGE | パッケージ |
 | PALETTE | パレット |
+| Physics | 物理 |
+| PlateGrid | ウェルプレート |
+| PopulationPlot | 個体群の曲線 |
+| PresenceLight | 在席ランプ |
 | PROJECT | プロジェクト |
 | PROJECTS | プロジェクト |
 | PROPERTIES | プロパティ |
+| QuantityInput | 物理量入力欄 |
 | QUICK CREATION | クイック作成 |
 | READ THE FILE | ファイルを読む |
 | REFRESH | 再読み込み |
 | REMOVE | 取り除く |
 | RENAME | 名前の変更 |
+| ResultBox | 計算結果 |
 | RUN | 実行 |
 | RUNNING | 実行中 |
 | SAVE | 保存 |
+| SequenceAlignment | 配列の整列 |
+| SequenceEditor | 配列エディター |
 | SIMPLE | シンプル |
+| SOURCE FOLDER | ソースフォルダー |
+| SpeciesTree | 種の系統樹 |
 | SQL OF THE DESIGN | 設計の SQL |
 | SQL | SQL |
 | START AGAIN | 最初からやり直す |
@@ -921,11 +1065,13 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | STRUCTURE | 構造 |
 | SYNCHRONIZE | 同期 |
 | TEST | テスト |
+| TrajectoryView | 軌道 |
 | TRY THIS FUNCTION | この機能を試す |
 | TRY THIS SCREEN | この画面を試す |
 | TRY | 試す |
 | UNLOCK | 解除 |
 | UPDATE THE FILE | ファイルを更新 |
+| VectorGrid | ベクトル表 |
 | VIEW PAGE | ページを見る |
 | VIEW PROCESS | プロセスを見る |
 | VIEW SCREEN | 画面を見る |
@@ -935,7 +1081,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | WIDE VIEW | 広い表示 |
 | WORKING PROGRAM | 動作するプログラム |
 | WRITE THE PROGRAM | プログラムを書く |
-| WRITE WITH CLAUDE | CLAUDE で書く |
+| WRITE WITH AI | AI で書く |
 | YES | はい |
 | AiChat | AI チャット |
 | AiModel | AI モデル |

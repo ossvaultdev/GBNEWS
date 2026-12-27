@@ -4,14 +4,16 @@
 
 MCPSoftMaker is a program with a window and an MCP server for Claude. Once it is installed, Claude Code can create and change your designs with its tools. One program installs everything: .NET is not needed, nor are administrator rights.
 
+**Demo version.** These installers hold the demo version of MCPSoftMaker: every function, for 10 minutes. Then you wait 10 minutes before you start it again. The 10 minutes go on when the window is closed, and the MCP server shares them. Your projects are saved, and the programs that you make have no time limit.
+
 ## 1. Download the installer
 
 | System | Installer |
 | --- | --- |
-| Windows 10 or 11, 64-bit | [WINDOWS/MCPSoftMakerSetup.exe](../Installation/WINDOWS/MCPSoftMakerSetup.exe) |
-| Linux with a graphical desktop, 64-bit (x64) | [LINUX/MCPSoftMakerSetup](../Installation/LINUX/MCPSoftMakerSetup) |
-| macOS, Apple silicon (M1 or later) | [MACOS/MCPSoftMakerSetup-AppleSilicon](../Installation/MACOS/MCPSoftMakerSetup-AppleSilicon) |
-| macOS, Intel processor | [MACOS/MCPSoftMakerSetup-Intel](../Installation/MACOS/MCPSoftMakerSetup-Intel) |
+| Windows 10 or 11, 64-bit | [WINDOWS/MCPSoftMakerDemoSetup.exe](../Installation/WINDOWS/MCPSoftMakerDemoSetup.exe) |
+| Linux with a graphical desktop, 64-bit (x64) | [LINUX/MCPSoftMakerDemoSetup](../Installation/LINUX/MCPSoftMakerDemoSetup) |
+| macOS, Apple silicon (M1 or later) | [MACOS/MCPSoftMakerDemoSetup-AppleSilicon](../Installation/MACOS/MCPSoftMakerDemoSetup-AppleSilicon) |
+| macOS, Intel processor | [MACOS/MCPSoftMakerDemoSetup-Intel](../Installation/MACOS/MCPSoftMakerDemoSetup-Intel) |
 
 On the page of the file, click **Download raw file**.
 
@@ -21,15 +23,15 @@ To check the file, compare its SHA-256 with the one in [SHA256SUMS](../Installat
 
 ### Windows
 
-Double-click `MCPSoftMakerSetup.exe`. The installer is not signed: if Windows shows a blue warning, click **More info**, then **Run anyway**.
+Double-click `MCPSoftMakerDemoSetup.exe`. The installer is not signed: if Windows shows a blue warning, click **More info**, then **Run anyway**.
 
 ### Linux
 
 In a terminal, in the folder of the download:
 
 ```
-chmod +x MCPSoftMakerSetup
-./MCPSoftMakerSetup
+chmod +x MCPSoftMakerDemoSetup
+./MCPSoftMakerDemoSetup
 ```
 
 If the window does not open on Debian or Ubuntu, install its libraries:
@@ -43,9 +45,9 @@ sudo apt install libx11-6 libice6 libsm6 libfontconfig1 libicu-dev
 In a terminal, in the folder of the download. The second command is needed because Apple has not checked the installer. On an Intel Mac, replace `AppleSilicon` with `Intel`.
 
 ```
-chmod +x MCPSoftMakerSetup-AppleSilicon
-xattr -d com.apple.quarantine MCPSoftMakerSetup-AppleSilicon
-./MCPSoftMakerSetup-AppleSilicon
+chmod +x MCPSoftMakerDemoSetup-AppleSilicon
+xattr -d com.apple.quarantine MCPSoftMakerDemoSetup-AppleSilicon
+./MCPSoftMakerDemoSetup-AppleSilicon
 ```
 
 ## 3. Follow the steps
@@ -67,11 +69,11 @@ To add the MCP server to Claude Code later, without the installer:
 
 ```
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
 # Linux
-claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 ## 5. Update, repair or remove

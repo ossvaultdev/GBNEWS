@@ -91,8 +91,8 @@ dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
 
 MCPSoftMaker is a desktop application (Avalonia) and an MCP server for Claude Code. You
 draw a program with a visual screen, try it at once in a live preview, and get its source
-code in a real project on your disk. For most C# frameworks, MCPSoftMaker writes the program
-by itself; Claude Code writes it for every other framework, and adds what a design cannot say.
+code in a real project on your disk. For most C# frameworks and for Python, MCPSoftMaker writes
+the program by itself; Claude Code writes it for every other framework, and adds what a design cannot say.
 It works on Windows, Linux and macOS. You can also import a program written outside
 MCPSoftMaker, after it checks that it is compatible.
 
@@ -104,7 +104,7 @@ MCPSoftMaker, after it checks that it is compatible.
    one of the 65 [examples](./MCPSoftMaker/Examples/README.md), or bring in a program written
    outside MCPSoftMaker. MCPSoftMaker writes a small program that already starts, with a Git repository.
 2. **Draw** the screens, the links between them, the functions and the data.
-3. **Write** the program with **WRITE THE PROGRAM** (most C# frameworks, without Claude Code), or ask Claude
+3. **Write** the program with **WRITE THE PROGRAM** (most C# frameworks and Python, without Claude Code), or ask Claude
    Code, from the interface or from its own session. It reads the design in `.softmaker/DESIGN.md`.
 4. **Run** and test the program from the interface, then finalize it: it joins the list of your
    applications, where one click starts it.
@@ -135,14 +135,17 @@ GitHub Actions and a Dockerfile (for web projects) can be added at creation.
 | **AGENTS** | Adds simple or recursive AI agents, with Claude or Ollama, limits and approvals |
 | **CLAUDE TOOLS** | Creates skills, sub-agents, hooks and MCP servers for Claude Code |
 | **Preview** | Runs the design with example rows before the program is written |
-| **WRITE THE PROGRAM** | Writes the C# code of the program from the design, without Claude Code |
-| **CLAUDE CODE** | Sends the design and your request to Claude Code |
-| **RUN** | Starts, tests and finalizes the program |
+| **WRITE THE PROGRAM** | Writes the C# or Python code of the program from the design, without Claude Code |
+| **CODE AGENT** | Sends the design and your request to Claude Code |
+| **RUN** | Starts, tests and finalizes the program, also in another language of the same type of program |
+| **PACKAGE** | Makes the installers of the program for Windows, Linux and macOS, signed if you want |
+| **COLORS** | Changes the colors of the background, the texts and the buttons, with ready-made themes or your own |
+| **AGENT** | Chooses who writes the code, at any moment: Claude Code, Codex (ChatGPT), Mistral Vibe, GitHub Copilot, Gemini CLI, Cursor, 16 others, or your own command |
 | **PROJECTS** | Duplicates, renames, exports, imports (including a program made outside MCPSoftMaker), removes and deletes the projects |
 | **EXAMPLES** | Imports a ready example, with its description |
 | **APPLICATIONS** | Starts and manages the finalized programs |
 
-Ready-made screens and plugs exist for science, administration, finance, video and audio
+Ready-made screens and plugs exist for science, mathematics, physics, biology, administration, finance, video and audio
 editing, video games, system, network, OS and communication. A REST server can be added to a project as C# code.
 
 Two buttons at the top right choose the view: **SIMPLE**, the first one, shows only what a small
@@ -151,7 +154,7 @@ before the code is written: in EXPERT with its properties, in both with the **AC
 menu. **DATA** has an editor for the tables and the rows of the database.
 
 With **QUICK CREATION**, you write what the program manages, one thing on each line, and the
-tables, the screens and the functions are made at once. For most C# frameworks, MCPSoftMaker then
+tables, the screens and the functions are made at once. For most C# frameworks and for Python, MCPSoftMaker then
 writes the whole program by itself: Claude Code is optional.
 
 ### Start
@@ -161,9 +164,11 @@ Claude Code. .NET is not needed, nor are administrator rights.
 
 | System | Installer |
 | --- | --- |
-| Windows | [MCPSoftMakerSetup.exe](./MCPSoftMaker/Installation/WINDOWS/MCPSoftMakerSetup.exe) |
-| Linux (x64) | [MCPSoftMakerSetup](./MCPSoftMaker/Installation/LINUX/MCPSoftMakerSetup) |
-| macOS | [Apple silicon](./MCPSoftMaker/Installation/MACOS/MCPSoftMakerSetup-AppleSilicon) or [Intel](./MCPSoftMaker/Installation/MACOS/MCPSoftMakerSetup-Intel) |
+| Windows | [MCPSoftMakerDemoSetup.exe](./MCPSoftMaker/Installation/WINDOWS/MCPSoftMakerDemoSetup.exe) |
+| Linux (x64) | [MCPSoftMakerDemoSetup](./MCPSoftMaker/Installation/LINUX/MCPSoftMakerDemoSetup) |
+| macOS | [Apple silicon](./MCPSoftMaker/Installation/MACOS/MCPSoftMakerDemoSetup-AppleSilicon) or [Intel](./MCPSoftMaker/Installation/MACOS/MCPSoftMakerDemoSetup-Intel) |
+
+**Demo version.** These installers hold the demo version of MCPSoftMaker: every function, for 10 minutes. Then you wait 10 minutes before you start it again. The 10 minutes go on when the window is closed, and the MCP server shares them. Your projects are saved, and the programs that you make have no time limit.
 
 Then follow the [installation guide](./MCPSoftMaker/Documents/Installation.md). The source code
 of MCPSoftMaker is in a private repository.

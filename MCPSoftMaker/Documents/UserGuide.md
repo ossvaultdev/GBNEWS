@@ -58,15 +58,17 @@ git config --global user.email "you@example.com"
 
 Download the installer of your system from the [Installation](../Installation) folder, then follow the [installation guide](Installation.md). The source code is in a private repository.
 
+**Demo version.** These installers hold the demo version of MCPSoftMaker: every function, for 10 minutes. Then you wait 10 minutes before you start it again. The 10 minutes go on when the window is closed, and the MCP server shares them. Your projects are saved, and the programs that you make have no time limit.
+
 ### 2.3 Install it with an icon
 
 Once MCPSoftMaker is installed, start it from its icon:
 
 | System | Icon | Folder of the program |
 | --- | --- | --- |
-| Windows | On the desktop | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
-| Linux and other Unix | In the menu of the applications. In a terminal: `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
-| macOS | In the Applications folder of your home | `~/Applications/MCPSoftMaker.app` |
+| Windows | On the desktop | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` |
+| Linux and other Unix | In the menu of the applications. In a terminal: `~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker-demo` |
+| macOS | In the Applications folder of your home | `~/Applications/MCPSoftMaker Demo.app` |
 
 ### 2.4 Choose your language
 
@@ -87,11 +89,11 @@ The installer does it when **Claude Code** is checked. To do it yourself:
 ```
 
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
 # Linux
 claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/Applications/MCPSoftMaker.app/Contents/MacOS/start --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 Restart Claude Code, then ask: "open MCPSoftMaker".
@@ -166,7 +168,7 @@ The project is a small program that already starts. You can check it at once: cl
 
 Two buttons at the top right of the window choose the view:
 
-- **SIMPLE**: The first view. It asks only for the name, the description, the folder, the language, the type and the storage, and has five pages: DESIGN, LINKS, DATA, CLAUDE CODE and RUN. MCPSoftMaker chooses the rest.
+- **SIMPLE**: The first view. It asks only for the name, the description, the folder, the language, the type and the storage, and has five pages: DESIGN, LINKS, DATA, CODE AGENT and RUN. MCPSoftMaker chooses the rest.
 - **EXPERT**: Every option and every page. This guide describes this view.
 
 You can change at any moment: nothing is lost, and the choice is kept for the next time. Leave the pointer for two seconds on a framework or on a component to read what it is for. The options for GitHub are not ticked at first: tick them when the project is on GitHub.
@@ -307,7 +309,7 @@ The properties prepare the work before Claude Code writes the code, which respec
 
 | Object | PROPERTIES | ACTIONS |
 | --- | --- | --- |
-| Screen | **Title**, **Color theme**, **First screen**, **Sign-in required** | **DUPLICATE**, **ADD A SCREEN OPENED BY THIS ONE**, **WRITE THIS SCREEN WITH CLAUDE** |
+| Screen | **Title**, **Color theme**, **First screen**, **Sign-in required** | **DUPLICATE**, **ADD A SCREEN OPENED BY THIS ONE**, **WRITE THIS SCREEN WITH AI** |
 | Plug | **Data shown**, **Required**, **Format to check**, **Text color**, **Keyboard shortcut** | **DUPLICATE**, **CENTER**, **FULL WIDTH**, **ADD ITS FUNCTION** |
 | Link | **How it opens**, **Transition**, **Only when** | **REVERSE**, **ADD THE LINK BACK**, **ADD THE BUTTON THAT OPENS IT** |
 | Function and step | **When it runs**, **Keep the result as**, **If it fails**, **Number of tries** | **DUPLICATE**, **ADD THE NEXT STEP**, **INSERT A STEP**, **ARRANGE THE STEPS** |
@@ -329,13 +331,27 @@ The properties prepare the work before Claude Code writes the code, which respec
 
 *The live preview: the program works before its code is written.*
 
+### 5.8 Colors
+
+The **COLORS** button of DESIGN changes the colors of the screens and the web pages, in SIMPLE and in EXPERT:
+
+- Choose a theme: Light, Night, Ocean, Forest, Sunset, Rose, Violet, Sand, Slate or High contrast.
+- Or choose the color of the background, of the texts and of the buttons yourself. **On every screen** changes the whole program at once.
+- A plug has its own **Text color** and **Background color** in its properties. **USE THESE COLORS EVERYWHERE** gives them to the others of its kind.
+
+![DESIGN](images/colors.png)
+
+*DESIGN with the Ocean colors.*
+
+A text without a color of its own stays readable: MCPSoftMaker chooses a dark or a light one for its background. The preview and the program that MCPSoftMaker writes use the same colors.
+
 ## 6. Have Claude Code write the program
 
-![The CLAUDE CODE page](images/claude-code.png)
+![The CODE AGENT page](images/claude-code.png)
 
-*CLAUDE CODE: your request, then the answer.*
+*CODE AGENT: your request, then the answer.*
 
-1. Open **CLAUDE CODE**.
+1. Open **CODE AGENT**.
 2. Click **WHOLE DESIGN** to ask for the whole program, or write a smaller request, such as: "Write the function Checkout and its tests".
 3. Click **GENERATE**. Claude Code reads the design, writes the files, builds and tests.
 4. Read its answer: it says what works and what remains.
@@ -350,6 +366,18 @@ Advice:
 
 Claude Code may change the files of the project and run its build, test and package commands. Any other command is refused. It uses your Claude account and its limits.
 
+### Choose the agent
+
+The list **Agent that writes the code**, on the left of every page, chooses the agent. You can change it at any moment: the design and the code stay, and the next agent goes on from them.
+
+Some agents can only work when they may run any command without asking. MCPSoftMaker does not start them until you tick the box that allows it. Do so only in a project that you can get back with Git.
+
+ChatGPT, Le Chat, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity, Qwen and Kimi can also be used as web pages. They cannot read your folder: MCPSoftMaker copies the request and the design, you paste them in the page, then you put the files of the answer in the source folder.
+
+Only Claude Code has been tried with MCPSoftMaker. The other agents are started as the documentation of their makers said in December 2026, and may change.
+
+The table of the agents, with their installation, is in chapter 11 of the [reference guide](Guide.md).
+
 ### Without Claude Code
 
 For a C# project, **RUN** writes the program from the design before it starts it, and **WRITE THE PROGRAM** does it at any moment. No AI and no account are needed. This works with Avalonia (computer and mobile), WPF, Windows Forms, Razor Pages, MVC, Blazor Server, Minimal API, Controllers and FastEndpoints, and with SQLite, JSON and CSV.
@@ -361,6 +389,8 @@ For a C# project, **RUN** writes the program from the design before it starts it
 | `tests/<Name>.Tests/DesignTests.cs` | The tests of the design |
 
 The list under the buttons says what is left to complete, with the file. A condition or a calculation must be a formula, such as `Stock > 0` or `Price * Quantity`: a sentence is asked to the user. Everything that needs a sign-in or a role stays closed until you have written who has the right in `AppRights.cs`. For the other languages, for .NET MAUI and Blazor WebAssembly, and for XML files and database servers, use Claude Code or your editor.
+
+**Python too.** The same works with Tkinter, Flask, Bottle and FastAPI (pages or routes), with the Python of the computer (3.10 or later). The folders are then `app/designed` and `app/custom`, and the tests are in `tests/test_designed.py`.
 
 ## 7. Run, test and finalize
 
@@ -375,8 +405,9 @@ You can open **RUN** at any moment, from the first minute of the project.
 | RUN | Builds and starts the program. The first time, it also installs the packages of a Python or Node.js project, inside its folder |
 | TEST | Runs the automated tests |
 | STOP | Ends the program. Closing its window does the same |
+| PACKAGE | Makes the installers of the program for Windows, Linux and macOS |
 | OPEN IN BROWSER | Appears when a web program is ready |
-| ASK CLAUDE TO FIX | Appears after a failure. It prepares a request with the end of the output: read it, then click GENERATE |
+| ASK AI TO FIX | Appears after a failure. It prepares a request with the end of the output: read it, then click GENERATE |
 
 If the project has a REST API server, the list on the left of **RUN** chooses what to start.
 
@@ -393,6 +424,39 @@ When the program is ready:
 If you asked for obfuscation or anti-tamper, a C# program is hardened here: its strings are hidden on a copy, so your own source is never changed, and the finished program refuses to run under a debugger and is sealed with its own hash.
 
 A phone application cannot be finalized, because it runs on a phone. The PWA and the computer version of an Avalonia mobile application can.
+
+### The same program in another language
+
+The first list of **RUN** holds every framework that makes the same type of program, the one of the project first. For a C# window, choose for example **Python - Tkinter**, then click **RUN**: the program is written, built and started in `versions/<framework>`. The design and the data are the same, and the first program is not changed.
+
+![RUN](images/run-language.png)
+
+*RUN: the same design, ready to start in Python.*
+
+MCPSoftMaker writes the whole program in C# and in Python, with the frameworks listed in chapter 6. For the others, it writes the first files, and **WRITE WITH AI** prepares the request. **FINALIZE** works on the language of the project only.
+
+### Give the program to other people: PACKAGE
+
+**PACKAGE**, at the right of **STOP**, makes installers. They have the same pages as the installer of MCPSoftMaker, in eleven languages: install, repair and uninstall.
+
+![PACKAGE](images/package.png)
+
+*PACKAGE: the systems, the texts of the installer and the signature.*
+
+1. Choose **WINDOWS**, **LINUX**, **MACOS** or all of them.
+2. Check the name, the version, the publisher, the notice to accept and the icon.
+3. Choose a signature if you have a certificate, then click **CREATE**. The tests run first.
+
+| Program | Systems | What its user needs |
+| --- | --- | --- |
+| C# | Windows, Linux, macOS (WPF and Windows Forms: Windows only) | Nothing |
+| Python | Windows, Linux, macOS | Python 3.10 or later, and Internet at the first start for its packages |
+| Rust | The system of your computer | Nothing |
+| Other languages, phones | None | Choose C# or Python in RUN: the design is the same |
+
+The installers and their `SHA256SUMS` are in `dist/installers` of the project, or in the folder that you choose. Your data, your `.env` files and the tests are not put in them. An installed program keeps its data in the folder of its user, and uninstalling does not delete it. The .NET SDK is needed to make an installer, also for a Python program.
+
+**Signature.** On Windows, a certificate of the computer (also one of a card or of a cloud service such as SimplySign) or a PFX file signs the program and its installer, with a timestamp. The password is never saved. For Linux, GnuPG writes a signature beside the installer. For macOS, the signature is made on a Mac only.
 
 ## 8. Manage your projects
 
@@ -465,7 +529,7 @@ When MCPSoftMaker is connected to Claude Code (chapter 2.5), ask in your own wor
 | "Create a WPF project named Shop with a workspace for the sales" | The project and its screens are created |
 | "Add a SQLite database with customers and orders" | The data appears in DATA |
 | "Duplicate Shop as ShopTest", "Export Shop to D:\Backup\shop.softmaker" | The project is copied or exported |
-| "/softmaker work", in the GBNEWS repository | Claude does the requests that you left with LEAVE FOR CLAUDE CODE |
+| "/softmaker work", in the GBNEWS repository | Claude does the requests that you left with LEAVE FOR THE AGENT |
 
 ## 11. Send your project to GitHub
 
@@ -487,7 +551,7 @@ If the same lines changed on both sides, the exchange is cancelled and nothing i
 | A project is already named... | Choose another name, or rename the first one in PROJECTS |
 | The workspace is locked | Click UNLOCK in its header |
 | RUN: a port or an address is already in use | Another program uses it. Stop it, in APPLICATIONS or in its own window |
-| RUN: the build fails | Click ASK CLAUDE TO FIX, or open the editor |
+| RUN: the build fails | Click ASK AI TO FIX, or open the editor |
 | A test fails, the application was not finalized | Correct the program, then finalize again |
 | The previous version is still running | Close the program, then finalize again |
 | The package is damaged, or was not exported by MCPSoftMaker | Export the project again: the file may have been cut during its transfer |
