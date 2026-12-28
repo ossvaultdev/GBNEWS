@@ -32,7 +32,7 @@ Scrivi ciò che il programma gestisce, guarda le sue schermate mentre scrivi, pr
 - **Più database**: legami tra le loro tabelle, indici per una lettura più veloce, e un visore, VIEWER, che li disegna tutti.
 - **Schermate pronte**: 127 insiemi in dodici campi, tra cui finanza, sistema, rete, OS e comunicazione. Il puntatore mostra un'immagine di ognuno. Ognuno dei dodici settori ha almeno dieci serie.
 - **Scienze e messaggi**: plug, passi e schermate pronte per matematica, fisica, biologia e comunicazione, con formule che calcolano davvero.
-- **Chiaro o scuro**: il pulsante con la luna o il sole, in alto a destra.
+- **Quattro temi**: chiaro, scuro, azzurro e blu scuro, con il piccolo disegno in alto a destra.
 - **Dispositivi e mappe**: leggi un sensore o comanda una scheda via USB, porta seriale o MQTT, con un dispositivo simulato per iniziare; mostra punti GPS su una mappa e misura le distanze.
 - **DELETE**: elimina un progetto, la sua cartella e il suo repository GitHub, dopo una conferma.
 

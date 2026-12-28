@@ -17,7 +17,7 @@ written from their drawing, with no artificial intelligence: change a screen or 
 | [ContactsApi](ContactsApi) | Web APIs | C#, ASP.NET Core Minimal API | A REST API that adds, finds, changes and deletes contacts, with checked values. |
 | [EngineerToolbox](EngineerToolbox) | Science and education | C#, WPF | Physics for the workshop: forces, heat, fluids, springs, waves, lenses, gases and measurement errors, each with its formulas. |
 | [FleetManager](FleetManager) | Business | C#, ASP.NET Core Razor Pages | The vehicles of a company on the web: bookings, fuel, repairs, visitors, and the chart of the costs. |
-| [FocusTimer](FocusTimer) | Getting started | Rust, egui | A timer that alternates work and breaks, with the time that is left and the periods done. |
+| [FocusTimer](FocusTimer) | Getting started | C#, Avalonia | A focus timer with its breaks, a stopwatch with laps, a goal for the day and the statistics of the week. |
 | [GamesBox](GamesBox) | Games | C#, Avalonia | Five small games in one program: tic-tac-toe, guess the number, dice, rock paper scissors and mental arithmetic, with their scores. |
 | [Guestbook](Guestbook) | Web sites | Python, Flask with Jinja2 pages | A guest book whose messages are saved in SQLite. |
 | [InventoryAdmin](InventoryAdmin) | Business | Python, Django | The stock of a small company, with the administration site of Django. |

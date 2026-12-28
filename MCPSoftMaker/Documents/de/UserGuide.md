@@ -78,9 +78,15 @@ Sobald MCPSoftMaker installiert ist, starten Sie es über sein Symbol:
 
 Was Sie schreiben, die Beispiele und die Entwürfe bleiben unverändert. Die Dokumente nennen die Wörter der Oberfläche auf Englisch, wie in ihren Bildern; Anhang E jeder übersetzten [Referenz](Guide.md) nennt sie in ihrer Sprache.
 
-Die Schaltfläche mit dem Mond oder der Sonne neben SIMPLE und EXPERT wechselt in den dunklen oder hellen Modus. Auch diese Wahl bleibt erhalten.
+Die Schaltfläche mit einer kleinen Zeichnung (Sonne, Mond, Wolke oder Stern) neben der Sprachliste öffnet die vier Farbschemas des Fensters: **Light mode** (hell), **Dark mode** (dunkel), **Light blue** (hellblau) und **Dark blue** (dunkelblau). Auch diese Wahl bleibt erhalten.
 
-![DESIGN](../images/design-dark.png)
+![DESIGN](../images/design-sky.png)
+
+*Das Farbschema Light blue.*
+
+![DESIGN](../images/design-night.png)
+
+*Das Farbschema Dark blue.*
 
 ### 2.5 Mit Claude Code verbinden
 
@@ -180,7 +186,7 @@ Sie können jederzeit wechseln: Nichts geht verloren, und die Wahl bleibt für d
 
 ### EASY ASSISTANCE
 
-Die Schaltfläche **EASY ASSISTANCE** (LEICHTE HILFE) öffnet einen Assistenten, der auf der geöffneten Seite mit Ihnen etwas erstellt, eine Frage nach der anderen. Es gibt ihn auf den neun Seiten: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT und RUN. In den Ansichten SIMPLE und EXPERT steht die Schaltfläche oben neben dem Namen des Projekts.
+Die Schaltfläche **EASY ASSISTANCE** (LEICHTE HILFE) öffnet einen Assistenten, der auf der geöffneten Seite mit Ihnen etwas erstellt, eine Frage nach der anderen. Es gibt ihn auf den neun Seiten: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT und RUN. Die Schaltfläche erscheint nur in der Ansicht EASY.
 
 ![EASY](../images/easy.png)
 
@@ -268,6 +274,8 @@ Alles wird während der Arbeit gespeichert: Es gibt keine Schaltfläche zum Spei
 3. Wählen Sie rechts für jeden Schritt das Objekt, das er verwendet, und schreiben Sie das Detail.
 4. Nennen Sie nach einer **Condition** die Verbindungen `yes` und `no`.
 5. Wenn kein Schritt passt, verwenden Sie **Instruction** und beschreiben Sie ihn in eigenen Worten.
+
+Die Liste über der Zeichnung enthält alle Funktionen des Projekts, und **DELETE FUNCTION** löscht die gewählte. DESIGN und LINKS haben die gleiche Liste für die Bildschirme und die Verknüpfungen.
 
 ### 5.4 Daten: DATA
 

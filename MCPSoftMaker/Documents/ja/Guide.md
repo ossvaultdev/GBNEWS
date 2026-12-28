@@ -61,11 +61,14 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | 黒いバー | タブ |
 | ヘッダー | 番号、グループ、名前、フレームワーク、フォルダー、続いて OPEN EDITOR、SOURCE FOLDER、SYNCHRONIZE、LOCK |
 | EASY、SIMPLE、EXPERT | 表示：初心者向けの案内付き、小さなプログラムに必要なものだけ、またはすべて。右上にあります |
-| EASY ASSISTANCE | ページのアシスタントを開きます：質問は 1 つずつ、例と AI の助けがあります |
+| EASY ASSISTANCE | ページのアシスタントを開きます：質問は 1 つずつ、例と AI の助けがあります(EASY の表示だけ) |
 | 言語リスト | インターフェースの言語（右上） |
 | PROJECT | プロジェクト全体のツリー。クリックすると、該当するタブでオブジェクトが開きます |
-| PALETTE | 描画領域にドラッグできるもの。上部のリストで分野を選びます |
+| PALETTE | 描画領域にドラッグできるもの。上部のリストで分野を選びます。右端をドラッグすると幅が広がり、長い名前も読めます。どの分野にも 8 つ以上のプラグまたはステップがあります |
+| 描画の上のリスト | DESIGN では画面、LINKS ではリンク、FUNCTIONS では関数を選びます。横の DELETE SCREEN、DELETE LINK、DELETE FUNCTION で選んだものを削除します |
+| Show the links<br>リンクを表示 | DESIGN でプラグの間の線を表示または非表示にします |
 | PROPERTIES | 選択したオブジェクトの設定。フィールドを離れるか Enter キーを押すと値が保存されます。上のリストで画面のプラグを選び、ACTIONS でよくある作業を行います |
+| プロパティの上のリスト | 開いているページのオブジェクト：画面のプラグ、リンクのオブジェクト、関数のステップ、データ、モデル。プロパティと操作は選択に従います。DESIGN、LINKS、FUNCTIONS、DATA、MODELS にあります |
 | 下部のバー | 最後の操作の結果、または拒否された理由 |
 
 ツリーの一番上にあるプロジェクト名を選ぶと、グループと説明の変更、グリッドの表示、削除前の確認、生成後の同期を設定できます。
@@ -793,24 +796,24 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | フィールド | プラグ |
 | --- | --- |
-| Display | **Label**, **ProgressBar**, **Image**, **TextViewer** |
-| Action | **Button**, **FileDialog** |
+| Display | **Label**, **ProgressBar**, **Image**, **TextViewer**, **Heading** (ページまたはその一部の見出し), **Badge** (状態を示す短い言葉), **Avatar** (人または会社の小さな画像), **Note** (読むだけの助言や説明) |
+| Action | **Button**, **FileDialog**, **AddButton** (追加する関数を開始), **SaveButton** (フォームを保存する関数を開始), **DeleteButton** (選んだ行を削除する関数を開始), **SearchButton** (行を探す関数を開始), **RefreshButton** (データを読み直す), **PrintButton** (印刷する関数を開始), **ExportButton** (ファイルを書く関数を開始) |
 | Input | **TextBox**, **PasswordBox**, **TextArea**, **CheckBox**, **RadioButton**, **ComboBox**, **DatePicker**, **Slider** |
-| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer** |
-| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
-| Service | **Scheduler**, **WebRequest** |
-| AI | **AiModel**, **AiChat** |
-| Finance | **PortfolioTable** (保有銘柄とその取得額、評価額、損益), **BudgetTable** (月ごとの予算と差額), **LedgerTable** (会計仕訳：借方は常に貸方と等しい), **LoanCalculator** (ローンの返済額と返済計画), **CurrencyConverter** (指定した日付のレートで換算した金額) |
+| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer**, **SummaryTable** (合計のある短い表), **RecentList** (表の最新の行), **FavoriteList** (利用者が残すと決めた行) |
+| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar**, **CardPanel** (関連するものを囲む枠), **GroupBox** (同じ話題の欄と見出し), **Sidebar** (画面の横の領域), **Header** (画面の上の領域), **Toolbar** (よく使うボタンの領域), **DetailPane** (選んだ行を示す領域) |
+| Service | **Scheduler**, **WebRequest**, **ServiceSwitch** (プログラムのサービスを切り替える), **ConnectionState** (サービスが応答するかを示す), **ServerAddress** (利用者が入力するサービスのアドレス), **SyncButton** (サービスに最新データを求める), **ServiceLog** (サービスの応答), **ServiceTable** (プログラムが使うサービスの表) |
+| AI | **AiModel**, **AiChat**, **PromptBox** (AIへの質問や指示), **AnswerBox** (AIの答え), **AskButton** (質問をAIに送る), **ModelPicker** (回答するモデル), **AnswerHistory** (以前の質問と回答), **CreativitySlider** (回答の自由さ) |
+| Finance | **PortfolioTable** (保有銘柄とその取得額、評価額、損益), **BudgetTable** (月ごとの予算と差額), **LedgerTable** (会計仕訳：借方は常に貸方と等しい), **LoanCalculator** (ローンの返済額と返済計画), **CurrencyConverter** (指定した日付のレートで換算した金額), **AmountInput** (入力中に確認される金額), **TransactionTable** (入出金), **ExpenseTable** (日付と種類のある支出) |
 | Science | **FunctionPlot** (1 つ以上の関数の曲線。拡大縮小と、ポインター位置の値の表示), **ScatterPlot** (誤差範囲と近似曲線を伴う測定点), **Histogram** (データ系列の分布。階級数を指定), **Heatmap** (色で表した値の表。目盛り付き), **SurfacePlot** (ポインターで回転する 3 次元の曲面), **SpectrumPlot** (信号の各周波数の振幅), **FormulaEditor** (ユーザーが書き、入力中に確認される数式。解析されるだけで、コードとして実行されることはありません), **MatrixGrid** (ユーザーが入力する行列), **UnitConverter** (単位付きの値を正確に換算), **StatisticsPanel** (データ系列の要約：個数、平均、中央値、偏差、四分位数), **SimulationView** (時間とともに変化するモデルの描画：開始、一時停止、ステップ、速度), **SensorInput** (機器から読み取った測定値。時刻と単位付き), **MoleculeViewer** (MOL または PDB ファイルから読み取った 3 次元の分子) |
 | Administration | **LoginForm** (名前とパスワード。エラーとサインインの進行状況を表示), **UserTable** (プログラムのユーザー：検索、追加、無効化), **RoleMatrix** (役割ごとの権限), **AuditLog** (誰が、何を、いつ行ったか。読み取り専用で、変更はできません), **CalendarView** (予定の入ったカレンダー：日、週、月), **ApprovalList** (承認または却下する申請。コメント付き), **DocumentList** (ドキュメントとそのバージョン、検索), **InvoiceEditor** (請求書または見積書：明細、税、合計), **EmployeeTable** (従業員とその記録), **StockTable** (在庫。最小値を下回ると警告), **SignatureBox** (ポインターまたは指で描く署名), **KpiTile** (重要な数値 1 つとその変化), **PrintPreview** (印刷または PDF 保存時のページ表示), **SettingsForm** (プログラムの設定。保存前に確認) |
 | Video and audio | **VideoPlayer** (再生、一時停止、コマ送り、時間表示のある動画), **Timeline** (動画と音声のトラック：クリップの移動、カット、トリミング。再生ヘッド付き), **MediaBin** (サムネイルと長さが表示される、タイムラインにドラッグできるインポート済みファイル), **WaveformView** (音の波形。一部を選択するためのもの), **AudioMixer** (トラックごとの音量、バランス、ミュート、ソロ), **Equalizer** (各周波数帯のレベル), **LevelMeter** (音のレベル。大きすぎるときは表示で知らせます), **EffectsPanel** (選択したクリップのエフェクトとその設定), **TransitionsPanel** (2 つのクリップ間のトランジション), **ColorPanel** (画像の色。変更前と変更後の表示付き), **SubtitleEditor** (SRT または VTT で読み込み、保存する字幕), **RecorderPanel** (ユーザーが選び、見えている音源や映像を録画、録音します), **ExportPanel** (結果を書き出します。進行状況を表示し、停止できます) |
 | Games | **GameCanvas** (ゲームを描画する領域。固定の時間間隔), **SpriteView** (アニメーションと移動範囲を持つ、動く画像), **TileMap** (タイルで作られたマップ。プレイヤーを止めるタイルを含みます), **Hud** (ゲームの上に描かれる情報), **HealthBar** (キャラクターの体力またはエネルギー), **Inventory** (プレイヤーの持ち物：使う、移動する、捨てる), **Minimap** (プレイヤーの位置を示す小さなマップ), **DialogueBox** (キャラクターのせりふとプレイヤーの返答), **VirtualJoystick** (タッチスクリーン上のジョイスティック), **GameMenu** (最初のメニューと一時停止メニュー), **LevelSelector** (レベル。まだロックされているものを含みます), **ScoreBoard** (ハイスコア) |
-| Mathematics | **NumberInput** (利用者が入力する数値。入力中に確認します), **ResultBox** (計算の結果。読み取り専用です), **EquationEditor** (利用者が書き、本のように表示される方程式), **GeometryCanvas** (利用者が動かす点、直線、円、角), **VectorGrid** (利用者が記入するベクトル), **GraphCanvas** (点と線のグラフと最短経路) |
-| Physics | **QuantityInput** (物理量：数値と、ヒントに示す単位), **CircuitEditor** (電気回路：部品、配線、電圧、電流), **OscilloscopeView** (時間に対する信号。周期と振幅付き), **TrajectoryView** (動く物体の経路。速度と力付き), **OpticsBench** (レンズと鏡を通る光線), **InstrumentDial** (計器の目盛り。限界と警告付き) |
-| Biology | **SequenceEditor** (利用者が入力または貼り付けた DNA、RNA、タンパク質の配列), **SequenceAlignment** (整列した配列。違いを色で示します), **SpeciesTree** (種や配列の間の系統樹), **MicroscopeView** (縮尺付きの顕微鏡画像。細胞を測り、数えます), **PlateGrid** (ウェルプレート。各ウェルの試料と値付き), **PopulationPlot** (1 つ以上の個体群の時間に対する増殖) |
-| Communication | **ConversationList** (利用者の会話。新しいものが先です), **MessageList** (会話のメッセージ。時間順です), **MessageBox** (利用者が書く複数行のメッセージ), **ContactPicker** (連絡先から選ぶ相手), **CallPanel** (音声またはビデオ通話。通話時間付き), **PresenceLight** (オンライン、取り込み中、離席中を示します) |
-| IoT | **SensorGauge** (最小値と最大値の間でのセンサーの値), **DeviceSwitch** (機器のランプ、モーター、リレーをオンまたはオフにします), **DeviceTable** (テーブルにある接続機器), **SerialConnection** (機器のシリアルまたは USB ポートを選んで接続します：Arduino、ESP32、GPS 受信機、計測器), **SerialMonitor** (機器が送る行。それぞれの行で関数を開始できます) |
-| Maps | **MapView** (テーブルの GPS 地点を示す地図。ユーザーは移動、拡大、地点の選択、場所の目印ができます), **GpsInput** (ユーザーが入力する GPS 位置：緯度と経度を確認します) |
+| Mathematics | **NumberInput** (利用者が入力する数値。入力中に確認します), **ResultBox** (計算の結果。読み取り専用です), **EquationEditor** (利用者が書き、本のように表示される方程式), **GeometryCanvas** (利用者が動かす点、直線、円、角), **VectorGrid** (利用者が記入するベクトル), **GraphCanvas** (点と線のグラフと最短経路), **PercentInput** (入力中に確認されるパーセント), **NumberSeries** (数の列、1行に1つ) |
+| Physics | **QuantityInput** (物理量：数値と、ヒントに示す単位), **CircuitEditor** (電気回路：部品、配線、電圧、電流), **OscilloscopeView** (時間に対する信号。周期と振幅付き), **TrajectoryView** (動く物体の経路。速度と力付き), **OpticsBench** (レンズと鏡を通る光線), **InstrumentDial** (計器の目盛り。限界と警告付き), **MeasurementTable** (時刻のある測定値), **QuantitySlider** (2つの限界の間でマウスで変える量) |
+| Biology | **SequenceEditor** (利用者が入力または貼り付けた DNA、RNA、タンパク質の配列), **SequenceAlignment** (整列した配列。違いを色で示します), **SpeciesTree** (種や配列の間の系統樹), **MicroscopeView** (縮尺付きの顕微鏡画像。細胞を測り、数えます), **PlateGrid** (ウェルプレート。各ウェルの試料と値付き), **PopulationPlot** (1 つ以上の個体群の時間に対する増殖), **SampleTable** (日付と由来のある試料), **SpeciesPicker** (表から選ぶ種) |
+| Communication | **ConversationList** (利用者の会話。新しいものが先です), **MessageList** (会話のメッセージ。時間順です), **MessageBox** (利用者が書く複数行のメッセージ), **ContactPicker** (連絡先から選ぶ相手), **CallPanel** (音声またはビデオ通話。通話時間付き), **PresenceLight** (オンライン、取り込み中、離席中を示します), **SubjectBox** (メッセージの件名), **AttachmentList** (メッセージに付くファイル) |
+| IoT | **SensorGauge** (最小値と最大値の間でのセンサーの値), **DeviceSwitch** (機器のランプ、モーター、リレーをオンまたはオフにします), **DeviceTable** (テーブルにある接続機器), **SerialConnection** (機器のシリアルまたは USB ポートを選んで接続します：Arduino、ESP32、GPS 受信機、計測器), **SerialMonitor** (機器が送る行。それぞれの行で関数を開始できます), **DevicePicker** (登録済みから選ぶ機器), **CommandBox** (機器に送る命令), **ThresholdSlider** (警報が始まる限界), **BatteryLevel** (機器に残る充電), **AlarmLight** (限界を超えたかを示す) |
+| Maps | **MapView** (テーブルの GPS 地点を示す地図。ユーザーは移動、拡大、地点の選択、場所の目印ができます), **GpsInput** (ユーザーが入力する GPS 位置：緯度と経度を確認します), **PlacePicker** (保存済みから選ぶ場所), **PlaceList** (表にある保存済みの場所), **RouteTable** (旅程の区間と距離), **AddressInput** (利用者が入力する住所), **DistanceBox** (キロメートルでの距離), **RadiusSlider** (場所の周りを探す範囲) |
 
 ### モバイルアプリの追加プラグ
 
@@ -822,7 +825,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | フィールド | プラグ |
 | --- | --- |
-| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE** |
+| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE**, **HEAD**, **SEARCH**, **OPTIONS** |
 
 ## 付録 C. 関数のステップ
 
@@ -849,6 +852,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Science | Simulate | モデルの次の状態を計算します |
 | Science | Convert units | 値の単位を変更します |
 | Science | Read measurements | 機器または測定ファイルを読み取ります |
+| Science | Compute average | 値の平均：(First + Second) / 2 |
 | Administration | Check permission | ユーザーに権限がない場合に停止します |
 | Administration | Approve or refuse | 決定と、それを行った人を記録します |
 | Administration | Write audit log | 誰が、何を、いつ行ったかを記録します |
@@ -856,10 +860,15 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration | Send email | ユーザーが確認した後にメッセージを送ります |
 | Administration | Schedule task | 次のステップを後で、または定期的に実行します |
 | Administration | Back up data | データをコピーし、コピーを確認します |
+| Administration | Create task | 日付付きの作業を表に加える |
 | Finance | Calculate loan | ローンの返済額と返済計画 |
 | Finance | Convert currency | 指定した日付のレートを使います |
 | Finance | Value portfolio | 保有銘柄の評価額、損益、リスク |
 | Finance | Post entry | 会計仕訳を記録します：借方と貸方は等しい |
+| Finance | Compute tax | 金額にかかる税：Amount * Rate / 100 |
+| Finance | Compute discount | 割引後の価格：Price * (1 - Discount / 100) |
+| Finance | Record payment | 支払いを表に加える |
+| Finance | Find invoices | 条件に合う請求書を探す |
 | Video and audio | Import media | 動画、音声、画像とそのプロパティを読み取ります |
 | Video and audio | Cut clip | 元のファイルを変更せずに、クリップの一部を残します |
 | Video and audio | Join clips | トランジションを付けてクリップを順番に並べます |
@@ -867,6 +876,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Video and audio | Mix audio | それぞれのレベルで音を合成します |
 | Video and audio | Add subtitles | 時間を指定してテキストを追加します |
 | Video and audio | Export media | 進行状況を表示しながら最終ファイルを書き出します |
+| Video and audio | Add to playlist | 再生リストの表にファイルを加える |
 | Games | Game loop | 時間間隔ごとに次のステップを繰り返します |
 | Games | Read player input | キーボード、マウス、ゲームパッド、タッチ |
 | Games | Move object | 速度に基づいて位置を変更します |
@@ -880,6 +890,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Mobile | Send notification | スマートフォンへのメッセージ。今すぐ、または後で |
 | Mobile | Vibrate | 手に伝わる短い合図 |
 | Mobile | Share | テキストまたはファイルを別のアプリに渡します |
+| Mobile | Load from server | ウェブサービスの最新データを読む |
+| Mobile | Save on the phone | ネットワークなしでも値を残す |
+| Mobile | Show alert | 画面の上で利用者に知らせる |
 | Security | Encrypt data | 古典暗号または後量子暗号で、テキストやバイト列を暗号化する |
 | Security | Decrypt data | 暗号化されたデータを読み戻す |
 | Security | Hash data | SHA-2 でデータのフィンガープリントを計算する |
@@ -904,19 +917,33 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Mathematics | Compute matrices | 大きさを確認してから、積、逆行列、行列式を求めます |
 | Mathematics | Find shortest way | グラフの 2 点間の最も近い経路 |
 | Mathematics | Draw random numbers | 2 つの限界の間の数。試行やゲームに使います |
+| Mathematics | Compute percentage | 全体の一部：Part / Total * 100 |
+| Mathematics | Round number | 桁を減らす：round(Price, 2) |
+| Mathematics | Compare numbers | 最大または最小：max(First, Second) |
 | Physics | Compute motion | 力から求める物体の次の位置と速度 |
 | Physics | Compute circuit | 回路の各部分の電圧と電流 |
 | Physics | Trace light | レンズと鏡を通る光の道筋 |
 | Physics | Compute wave | 各場所、各時刻での波の高さ |
+| Physics | Compute force | 質量×加速度：Mass * 9.81 |
+| Physics | Compute energy | 動く物体のエネルギー：0.5 * Mass * Speed ^ 2 |
+| Physics | Compute pressure | 面にかかる力：Force / Area |
+| Physics | Convert temperature | 摂氏から華氏へ：Celsius * 9 / 5 + 32 |
 | Biology | Read sequence | FASTA ファイルなど、DNA、RNA、タンパク質の配列を読みます |
 | Biology | Align sequences | 2 つの配列に共通する部分を見つけます |
 | Biology | Translate sequence | DNA を RNA に、そしてタンパク質に変えます |
 | Biology | Count cells | 画像の細胞を数え、測ります |
 | Biology | Compute growth | 増殖と限界から求める個体群の次の大きさ |
+| Biology | Record observation | 見たことを日付と共に表に残す |
+| Biology | Find sample | 条件に合う試料を探す |
+| Biology | Compute concentration | 体積中の量：Mass / Volume |
 | Communication | Send message | 暗号化された接続で、人やグループにメッセージを送ります |
 | Communication | Receive messages | 会話の新しいメッセージを読みます |
 | Communication | Start call | 利用者がマイクとカメラを許可した後、相手を呼び出します |
 | Communication | Send file | 利用者が選んだファイルを、進み具合を示しながら送ります |
+| Communication | Add contact | 連絡先の表に人を加える |
+| Communication | Find contact | 連絡先の表で人を探す |
+| Communication | Delete message | 選んだメッセージを消す |
+| Communication | Invite by email | 招待状を入れてメールソフトを開く |
 | IoT | List serial ports | コンピューターのシリアルと USB ポートの名前、1 行に 1 つ |
 | IoT | Open serial port | 機器を接続します：Arduino、ESP32、GPS 受信機、はかり、計測器 |
 | IoT | Close serial port | 機器を切断します |
@@ -925,9 +952,19 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | IoT | Read sensor value | 機器が送った内容から数値を取ります。例：temp=21.5 |
 | IoT | Send over MQTT | MQTT サーバーを通して接続機器にメッセージを送ります |
 | IoT | Read from MQTT | 接続機器の次のメッセージを待ちます |
+| IoT | Record measurement | センサーの値を表に残す |
+| IoT | Read last measurements | 残された値を読む |
+| IoT | Convert measurement | 生の値を単位へ：Raw * 3.3 / 4095 |
+| IoT | Call device | ウェブアドレスを持つ機器に尋ねる |
+| IoT | Switch device | MQTTサーバー経由で機器を切り替える |
 | Maps | Read GPS position | GPS 受信機、行、または入力された位置の緯度と経度 |
 | Maps | Distance between points | 地球の表面に沿った 2 つの GPS 位置の間のキロメートル |
 | Maps | Show on map | 地図に位置の目印を付けて表示します |
+| Maps | Save place | 位置を名前と共に表に残す |
+| Maps | Find places | 条件に合う保存済みの場所を読む |
+| Maps | Delete place | 選んだ場所を消す |
+| Maps | Compute travel time | 移動の時間数：Distance / Speed |
+| Maps | Convert distance | キロメートルからマイルへ：Kilometers * 0.621371 |
 | General | Show message | ユーザーに知らせます |
 | General | Instruction | その他のステップ。自分の言葉で記述します |
 
@@ -1071,9 +1108,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CREATE REST API SERVER | REST API サーバーを作成 |
 | CREATE THE FILE | ファイルを作成 |
 | CREATE | 作成 |
+| Dark blue | 暗い青 |
+| Dark mode | ダークモード |
 | DATA | データ |
 | DECLINE AND QUIT | 拒否して終了 |
 | DEFINITION | 定義 |
+| DELETE FUNCTION | 関数を削除 |
+| DELETE LINK | リンクを削除 |
+| DELETE SCREEN | 画面を削除 |
 | DELETE THE TABLE | テーブルを削除 |
 | DELETE | 削除 |
 | DESIGN | 設計 |
@@ -1099,6 +1141,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | GraphCanvas | グラフ図 |
 | I ACCEPT | 同意する |
 | IMPORT A PROGRAM | プログラムを取り込む |
+| Light blue | 明るい青 |
+| Light mode | ライトモード |
 | MAKE SOMETHING ELSE HERE | ここで別のものを作る |
 | Maps | 地図 |
 | NEW MODEL | 新しいモデル |
@@ -1107,6 +1151,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | SensorGauge | センサーゲージ |
 | SerialConnection | シリアル接続 |
 | SerialMonitor | シリアルモニター |
+| Show the links | リンクを表示 |
 | TRAIN AGAIN OR CHANGE | 再学習または変更 |
 | PLUG IT IN A SCREEN | 画面に入れる |
 | TOOL OF THE AGENTS | エージェントのツール |

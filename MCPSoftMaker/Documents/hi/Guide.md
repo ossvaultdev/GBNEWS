@@ -61,11 +61,14 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 | काली पट्टी | टैब |
 | हेडर | संख्या, समूह, नाम, फ़्रेमवर्क और फ़ोल्डर, फिर OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE और LOCK |
 | EASY, SIMPLE, EXPERT | दृश्य: शुरुआती के लिए मार्गदर्शन के साथ, केवल वही जो छोटे प्रोग्राम को चाहिए, या सब कुछ. ऊपर दाईं ओर |
-| EASY ASSISTANCE | पृष्ठ का सहायक खोलता है: एक बार में एक सवाल, उदाहरणों और AI की मदद के साथ |
+| EASY ASSISTANCE | पृष्ठ का सहायक खोलता है: एक बार में एक सवाल, उदाहरणों और AI की मदद के साथ (केवल EASY दृश्य में) |
 | भाषा सूची | इंटरफ़ेस की भाषा, ऊपर दाईं ओर |
 | PROJECT | पूरे प्रोजेक्ट का ट्री. एक क्लिक वस्तु को दाएँ टैब में खोलता है |
-| PALETTE | आप आरेखण क्षेत्र पर क्या खींच सकते हैं. ऊपर की सूची एक क्षेत्र चुनती है |
+| PALETTE | आप आरेखण क्षेत्र पर क्या खींच सकते हैं. ऊपर की सूची एक क्षेत्र चुनती है. इसे चौड़ा करने और लंबे नाम पढ़ने के लिए इसका दायाँ किनारा खींचें. हर क्षेत्र में कम से कम आठ प्लग या चरण हैं |
+| चित्र के ऊपर की सूची | DESIGN में स्क्रीन, LINKS में लिंक या FUNCTIONS में फ़ंक्शन चुनती है. इसके पास DELETE SCREEN, DELETE LINK या DELETE FUNCTION चुनी गई वस्तु को हटाता है |
+| Show the links<br>लिंक दिखाएँ | DESIGN में प्लग के बीच की रेखाएँ दिखाता या छिपाता है |
 | PROPERTIES | चुनी गई वस्तु की सेटिंग्स. जब आप फ़ील्ड छोड़ते हैं या Enter दबाते हैं तो एक मान सहेजा जाता है. ऊपर की सूची स्क्रीन का प्लग चुनती है, और ACTIONS आम काम करता है |
+| गुणों के ऊपर की सूची | खुले पृष्ठ की वस्तुएँ: स्क्रीन के प्लग, लिंक की वस्तुएँ, फ़ंक्शन के चरण, डेटा या मॉडल. गुण और क्रियाएँ आपके चुनाव के अनुसार बदलते हैं. यह DESIGN, LINKS, FUNCTIONS, DATA और MODELS में है |
 | नीचे की पट्टी | आख़िरी क्रिया का परिणाम, या किसी अस्वीकृति का कारण |
 
 प्रोजेक्ट का नाम चुनें, ट्री के शीर्ष पर, इसका समूह और विवरण बदलने, ग्रिड दिखाने, हर विलोपन से पहले पुष्टि माँगने, या हर जेनरेशन के बाद सिंक्रनाइज़ करने के लिए.
@@ -793,24 +796,24 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | फ़ील्ड | प्लग |
 | --- | --- |
-| Display | **Label**, **ProgressBar**, **Image**, **TextViewer** |
-| Action | **Button**, **FileDialog** |
+| Display | **Label**, **ProgressBar**, **Image**, **TextViewer**, **Heading** (पृष्ठ या उसके भाग का शीर्षक), **Badge** (स्थिति दिखाने वाला छोटा शब्द), **Avatar** (व्यक्ति या कंपनी का छोटा चित्र), **Note** (केवल पढ़ने की सलाह या व्याख्या) |
+| Action | **Button**, **FileDialog**, **AddButton** (कुछ जोड़ने वाला फ़ंक्शन चलाता है), **SaveButton** (फ़ॉर्म सहेजने वाला फ़ंक्शन चलाता है), **DeleteButton** (चुनी पंक्ति हटाने वाला फ़ंक्शन चलाता है), **SearchButton** (पंक्तियाँ खोजने वाला फ़ंक्शन चलाता है), **RefreshButton** (डेटा फिर से पढ़ता है), **PrintButton** (प्रिंट करने वाला फ़ंक्शन चलाता है), **ExportButton** (फ़ाइल लिखने वाला फ़ंक्शन चलाता है) |
 | Input | **TextBox**, **PasswordBox**, **TextArea**, **CheckBox**, **RadioButton**, **ComboBox**, **DatePicker**, **Slider** |
-| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer** |
-| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
-| Service | **Scheduler**, **WebRequest** |
-| AI | **AiModel**, **AiChat** |
-| Finance | **PortfolioTable** (स्थितियाँ, उनकी लागत, मूल्य और लाभ के साथ), **BudgetTable** (हर महीने का बजट, अंतर के साथ), **LedgerTable** (लेखांकन प्रविष्टियाँ: डेबिट हमेशा क्रेडिट के बराबर होते हैं), **LoanCalculator** (किसी ऋण के भुगतान और उसकी अनुसूची), **CurrencyConverter** (किसी दी गई तिथि की दर पर परिवर्तित राशि) |
+| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer**, **SummaryTable** (योग वाली छोटी तालिका), **RecentList** (तालिका की अंतिम पंक्तियाँ), **FavoriteList** (उपयोगकर्ता द्वारा रखी गई पंक्तियाँ) |
+| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar**, **CardPanel** (साथ की चीज़ों के चारों ओर फ़्रेम), **GroupBox** (एक विषय के फ़ील्ड, शीर्षक सहित), **Sidebar** (स्क्रीन के किनारे का क्षेत्र), **Header** (स्क्रीन के ऊपर का क्षेत्र), **Toolbar** (सबसे अधिक प्रयुक्त बटनों का क्षेत्र), **DetailPane** (चुनी पंक्ति दिखाने का क्षेत्र) |
+| Service | **Scheduler**, **WebRequest**, **ServiceSwitch** (प्रोग्राम की सेवा चालू या बंद करता है), **ConnectionState** (बताता है कि सेवा उत्तर देती है या नहीं), **ServerAddress** (उपयोगकर्ता द्वारा लिखा सेवा का पता), **SyncButton** (सेवा से नवीनतम डेटा माँगता है), **ServiceLog** (सेवा ने क्या उत्तर दिया), **ServiceTable** (प्रोग्राम की सेवाएँ, तालिका से) |
+| AI | **AiModel**, **AiChat**, **PromptBox** (एआई के लिए प्रश्न या आदेश), **AnswerBox** (AI का जवाब), **AskButton** (प्रश्न एआई को भेजता है), **ModelPicker** (उत्तर देने वाला मॉडल), **AnswerHistory** (पिछले प्रश्न और उत्तर), **CreativitySlider** (उत्तर कितने मुक्त हो सकते हैं) |
+| Finance | **PortfolioTable** (स्थितियाँ, उनकी लागत, मूल्य और लाभ के साथ), **BudgetTable** (हर महीने का बजट, अंतर के साथ), **LedgerTable** (लेखांकन प्रविष्टियाँ: डेबिट हमेशा क्रेडिट के बराबर होते हैं), **LoanCalculator** (किसी ऋण के भुगतान और उसकी अनुसूची), **CurrencyConverter** (किसी दी गई तिथि की दर पर परिवर्तित राशि), **AmountInput** (धन राशि, लिखते समय जाँची जाती है), **TransactionTable** (आए और गए भुगतान), **ExpenseTable** (तिथि और प्रकार सहित व्यय) |
 | Science | **FunctionPlot** (एक या अधिक फ़ंक्शन के वक्र, ज़ूम और पॉइंटर के नीचे के मान के साथ), **ScatterPlot** (मापे गए बिंदु, त्रुटि पट्टियों और एक फ़िट किए गए वक्र के साथ), **Histogram** (किसी शृंखला का वितरण, वर्गों की संख्या के साथ), **Heatmap** (रंगों के रूप में दिखाए गए मानों की तालिका, एक मापनी के साथ), **SurfacePlot** (तीन आयामों में सतह जो पॉइंटर के साथ घूमती है), **SpectrumPlot** (किसी सिग्नल की हर आवृत्ति के लिए आयाम), **FormulaEditor** (उपयोगकर्ता द्वारा लिखा गया सूत्र, टाइप करते समय जाँचा गया. इसे पार्स किया जाता है, कभी कोड के रूप में नहीं चलाया जाता), **MatrixGrid** (मैट्रिक्स जिसे उपयोगकर्ता भरता है), **UnitConverter** (मान अपनी इकाई के साथ, बिल्कुल सही परिवर्तित), **StatisticsPanel** (किसी शृंखला का सारांश: गणना, माध्य, माध्यिका, विचलन, चतुर्थक), **SimulationView** (समय के साथ बदलते किसी मॉडल का चित्रण: शुरू, विराम, चरण और गति), **SensorInput** (किसी उपकरण से पढ़े गए माप, उनके समय और इकाई के साथ), **MoleculeViewer** (तीन आयामों में अणु, किसी MOL या PDB फ़ाइल से पढ़ा गया) |
 | Administration | **LoginForm** (नाम और पासवर्ड, त्रुटियों और प्रगति में साइन-इन के साथ), **UserTable** (प्रोग्राम के उपयोगकर्ता: खोजें, जोड़ें, अक्षम करें), **RoleMatrix** (हर भूमिका की अनुमतियाँ), **AuditLog** (किसने क्या और कब किया. इसे केवल पढ़ा जाता है, कभी बदला नहीं जाता), **CalendarView** (इवेंट वाला कैलेंडर: दिन, सप्ताह या महीना), **ApprovalList** (स्वीकृत या अस्वीकार करने के अनुरोध, एक टिप्पणी के साथ), **DocumentList** (दस्तावेज़, उनके संस्करणों और खोज के साथ), **InvoiceEditor** (चालान या कोटेशन: पंक्तियाँ, कर और कुल), **EmployeeTable** (कर्मचारी और उनके रिकॉर्ड), **StockTable** (न्यूनतम से कम पर एक चेतावनी के साथ स्टॉक), **SignatureBox** (पॉइंटर या उंगली से बनाया गया हस्ताक्षर), **KpiTile** (एक महत्वपूर्ण आँकड़ा अपने परिवर्तन के साथ), **PrintPreview** (पेज जैसे वे प्रिंट होंगे या PDF के रूप में सहेजे जाएँगे), **SettingsForm** (प्रोग्राम की सेटिंग्स, सहेजे जाने से पहले जाँची गईं) |
 | Video and audio | **VideoPlayer** (वीडियो, चलाने, विराम, फ़्रेम-दर-फ़्रेम और समय के साथ), **Timeline** (वीडियो और ऑडियो ट्रैक: क्लिप को हिलाएँ, काटें और छाँटें, प्ले हेड के साथ), **MediaBin** (थंबनेल और अवधि वाली आयातित फ़ाइलें, टाइमलाइन पर खींचने के लिए), **WaveformView** (किसी ध्वनि का आकार, इसका कोई भाग चुनने के लिए), **AudioMixer** (हर ट्रैक के लिए स्तर, संतुलन, म्यूट और सोलो), **Equalizer** (आवृत्तियों के हर बैंड का स्तर), **LevelMeter** (ध्वनि का स्तर, बहुत तेज़ होने पर एक संकेत के साथ), **EffectsPanel** (चुनी गई क्लिप के लिए इफ़ेक्ट और उनकी सेटिंग्स), **TransitionsPanel** (दो क्लिप के बीच ट्रांज़िशन), **ColorPanel** (छवि के रंग, पहले और बाद के दृश्य के साथ), **SubtitleEditor** (उपशीर्षक, SRT या VTT के रूप में पढ़े और सहेजे गए), **RecorderPanel** (उपयोगकर्ता द्वारा चुने और देखे गए किसी स्रोत को रिकॉर्ड करता है), **ExportPanel** (परिणाम लिखता है, इसकी प्रगति और रोकने के एक तरीके के साथ) |
 | Games | **GameCanvas** (वह क्षेत्र जहाँ गेम बनाया जाता है, एक निश्चित समय-चरण के साथ), **SpriteView** (चलती छवि, इसके एनिमेशन और इसकी सीमाओं के साथ), **TileMap** (टाइलों से बना मानचित्र, उनके साथ जो खिलाड़ी को रोकती हैं), **Hud** (गेम के ऊपर बनाई गई जानकारी), **HealthBar** (किसी पात्र का स्वास्थ्य या ऊर्जा), **Inventory** (खिलाड़ी की वस्तुएँ: उपयोग करें, हिलाएँ, छोड़ें), **Minimap** (खिलाड़ी के स्थान वाला छोटा मानचित्र), **DialogueBox** (किसी पात्र का संवाद और खिलाड़ी के उत्तर), **VirtualJoystick** (टच स्क्रीन पर जॉयस्टिक), **GameMenu** (पहला मेनू और विराम मेनू), **LevelSelector** (स्तर, उनके साथ जो अभी भी लॉक हैं), **ScoreBoard** (सर्वश्रेष्ठ स्कोर) |
-| Mathematics | **NumberInput** (उपयोगकर्ता की लिखी संख्या, लिखते समय जाँची जाती है), **ResultBox** (गणना का परिणाम, केवल पढ़ने के लिए), **EquationEditor** (उपयोगकर्ता का लिखा समीकरण, किताब की तरह दिखता है), **GeometryCanvas** (बिंदु, रेखाएँ, वृत्त और कोण जिन्हें उपयोगकर्ता हिलाता है), **VectorGrid** (सदिश जिन्हें उपयोगकर्ता भरता है), **GraphCanvas** (बिंदुओं और रेखाओं का ग्राफ़, सबसे छोटे रास्ते के साथ) |
-| Physics | **QuantityInput** (भौतिक राशि: संख्या और संकेत में उसकी इकाई), **CircuitEditor** (विद्युत परिपथ: पुर्ज़े, तार, वोल्टेज और धारा), **OscilloscopeView** (समय के साथ संकेत, उसकी अवधि और आयाम सहित), **TrajectoryView** (चलती वस्तु का पथ, उसकी गति और बलों सहित), **OpticsBench** (लेंस और दर्पणों से गुज़रती प्रकाश किरणें), **InstrumentDial** (यंत्र का डायल, सीमाओं और चेतावनी सहित) |
-| Biology | **SequenceEditor** (उपयोगकर्ता का लिखा या चिपकाया DNA, RNA या प्रोटीन अनुक्रम), **SequenceAlignment** (संरेखित अनुक्रम, अंतर रंग में), **SpeciesTree** (प्रजातियों या अनुक्रमों के संबंध का वृक्ष), **MicroscopeView** (पैमाने वाली सूक्ष्मदर्शी तस्वीर, कोशिकाएँ मापने और गिनने के लिए), **PlateGrid** (वेल प्लेट, हर वेल के नमूने और मान सहित), **PopulationPlot** (समय के साथ एक या अधिक आबादियों की वृद्धि) |
-| Communication | **ConversationList** (उपयोगकर्ता के वार्तालाप, नवीनतम पहले), **MessageList** (एक वार्तालाप के संदेश, समय के क्रम में), **MessageBox** (उपयोगकर्ता का संदेश, कई पंक्तियों में), **ContactPicker** (संपर्कों में से चुना जाने वाला व्यक्ति), **CallPanel** (आवाज़ या वीडियो कॉल, अवधि सहित), **PresenceLight** (बताता है कौन ऑनलाइन, व्यस्त या दूर है) |
-| IoT | **SensorGauge** (न्यूनतम और अधिकतम के बीच सेंसर का स्तर), **DeviceSwitch** (डिवाइस की लाइट, मोटर या रिले को चालू या बंद करता है), **DeviceTable** (तालिका से जुड़ी हुई वस्तुएँ), **SerialConnection** (डिवाइस का सीरियल या USB पोर्ट चुनकर उसे जोड़ता है: Arduino, ESP32, GPS रिसीवर, उपकरण), **SerialMonitor** (डिवाइस द्वारा भेजी पंक्तियाँ। हर पंक्ति एक फ़ंक्शन शुरू कर सकती है) |
-| Maps | **MapView** (तालिका के GPS बिंदुओं वाला नक्शा। उपयोगकर्ता इसे खिसकाता, बड़ा करता, बिंदु चुनता या जगह चिह्नित करता है), **GpsInput** (उपयोगकर्ता द्वारा लिखी GPS स्थिति: अक्षांश और देशांतर, जाँचे हुए) |
+| Mathematics | **NumberInput** (उपयोगकर्ता की लिखी संख्या, लिखते समय जाँची जाती है), **ResultBox** (गणना का परिणाम, केवल पढ़ने के लिए), **EquationEditor** (उपयोगकर्ता का लिखा समीकरण, किताब की तरह दिखता है), **GeometryCanvas** (बिंदु, रेखाएँ, वृत्त और कोण जिन्हें उपयोगकर्ता हिलाता है), **VectorGrid** (सदिश जिन्हें उपयोगकर्ता भरता है), **GraphCanvas** (बिंदुओं और रेखाओं का ग्राफ़, सबसे छोटे रास्ते के साथ), **PercentInput** (प्रतिशत, लिखते समय जाँचा जाता है), **NumberSeries** (श्रृंखला की संख्याएँ, प्रति पंक्ति एक) |
+| Physics | **QuantityInput** (भौतिक राशि: संख्या और संकेत में उसकी इकाई), **CircuitEditor** (विद्युत परिपथ: पुर्ज़े, तार, वोल्टेज और धारा), **OscilloscopeView** (समय के साथ संकेत, उसकी अवधि और आयाम सहित), **TrajectoryView** (चलती वस्तु का पथ, उसकी गति और बलों सहित), **OpticsBench** (लेंस और दर्पणों से गुज़रती प्रकाश किरणें), **InstrumentDial** (यंत्र का डायल, सीमाओं और चेतावनी सहित), **MeasurementTable** (समय सहित मापे मान), **QuantitySlider** (दो सीमाओं के बीच माउस से बदलने वाली मात्रा) |
+| Biology | **SequenceEditor** (उपयोगकर्ता का लिखा या चिपकाया DNA, RNA या प्रोटीन अनुक्रम), **SequenceAlignment** (संरेखित अनुक्रम, अंतर रंग में), **SpeciesTree** (प्रजातियों या अनुक्रमों के संबंध का वृक्ष), **MicroscopeView** (पैमाने वाली सूक्ष्मदर्शी तस्वीर, कोशिकाएँ मापने और गिनने के लिए), **PlateGrid** (वेल प्लेट, हर वेल के नमूने और मान सहित), **PopulationPlot** (समय के साथ एक या अधिक आबादियों की वृद्धि), **SampleTable** (तिथि और मूल सहित नमूने), **SpeciesPicker** (तालिका से चुनी जाने वाली प्रजाति) |
+| Communication | **ConversationList** (उपयोगकर्ता के वार्तालाप, नवीनतम पहले), **MessageList** (एक वार्तालाप के संदेश, समय के क्रम में), **MessageBox** (उपयोगकर्ता का संदेश, कई पंक्तियों में), **ContactPicker** (संपर्कों में से चुना जाने वाला व्यक्ति), **CallPanel** (आवाज़ या वीडियो कॉल, अवधि सहित), **PresenceLight** (बताता है कौन ऑनलाइन, व्यस्त या दूर है), **SubjectBox** (संदेश का विषय), **AttachmentList** (संदेश के साथ की फ़ाइलें) |
+| IoT | **SensorGauge** (न्यूनतम और अधिकतम के बीच सेंसर का स्तर), **DeviceSwitch** (डिवाइस की लाइट, मोटर या रिले को चालू या बंद करता है), **DeviceTable** (तालिका से जुड़ी हुई वस्तुएँ), **SerialConnection** (डिवाइस का सीरियल या USB पोर्ट चुनकर उसे जोड़ता है: Arduino, ESP32, GPS रिसीवर, उपकरण), **SerialMonitor** (डिवाइस द्वारा भेजी पंक्तियाँ। हर पंक्ति एक फ़ंक्शन शुरू कर सकती है), **DevicePicker** (ज्ञात उपकरणों में से चुनें), **CommandBox** (उपकरण को भेजा जाने वाला आदेश), **ThresholdSlider** (सीमा जिससे चेतावनी शुरू होती है), **BatteryLevel** (उपकरण में बचा चार्ज), **AlarmLight** (बताता है कि सीमा पार हुई या नहीं) |
+| Maps | **MapView** (तालिका के GPS बिंदुओं वाला नक्शा। उपयोगकर्ता इसे खिसकाता, बड़ा करता, बिंदु चुनता या जगह चिह्नित करता है), **GpsInput** (उपयोगकर्ता द्वारा लिखी GPS स्थिति: अक्षांश और देशांतर, जाँचे हुए), **PlacePicker** (सहेजे स्थानों में से चुनें), **PlaceList** (तालिका से सहेजे स्थान), **RouteTable** (यात्रा के चरण, दूरी सहित), **AddressInput** (उपयोगकर्ता द्वारा लिखा डाक पता), **DistanceBox** (किलोमीटर में दूरी), **RadiusSlider** (स्थान के चारों ओर खोज की दूरी) |
 
 ### किसी मोबाइल एप्लिकेशन का, इसके अतिरिक्त
 
@@ -822,7 +825,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | फ़ील्ड | प्लग |
 | --- | --- |
-| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE** |
+| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE**, **HEAD**, **SEARCH**, **OPTIONS** |
 
 ## परिशिष्ट C. किसी फ़ंक्शन के चरण
 
@@ -849,6 +852,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Science | Simulate | किसी मॉडल की अगली स्थिति की गणना करता है |
 | Science | Convert units | किसी मान की इकाई बदलता है |
 | Science | Read measurements | किसी उपकरण या माप की किसी फ़ाइल को पढ़ता है |
+| Science | Compute average | मानों का औसत: (First + Second) / 2 |
 | Administration | Check permission | रुक जाता है जब उपयोगकर्ता के पास अधिकार नहीं होता |
 | Administration | Approve or refuse | निर्णय और इसे किसने लिया, रिकॉर्ड करता है |
 | Administration | Write audit log | रिकॉर्ड करता है कि किसने क्या और कब किया |
@@ -856,10 +860,15 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration | Send email | उपयोगकर्ता द्वारा पुष्टि करने के बाद कोई संदेश भेजता है |
 | Administration | Schedule task | अगले चरण बाद में या नियमित रूप से चलाता है |
 | Administration | Back up data | डेटा कॉपी करता है और प्रति जाँचता है |
+| Administration | Create task | तिथि सहित कार्य तालिका में जोड़ता है |
 | Finance | Calculate loan | किसी ऋण के भुगतान और अनुसूची |
 | Finance | Convert currency | किसी दी गई तिथि की दर उपयोग करता है |
 | Finance | Value portfolio | स्थितियों का मूल्य, लाभ और जोखिम |
 | Finance | Post entry | एक लेखांकन प्रविष्टि रिकॉर्ड करता है: डेबिट क्रेडिट के बराबर |
+| Finance | Compute tax | राशि पर कर: Amount * Rate / 100 |
+| Finance | Compute discount | छूट के बाद मूल्य: Price * (1 - Discount / 100) |
+| Finance | Record payment | भुगतान तालिका में जोड़ता है |
+| Finance | Find invoices | शर्त के अनुसार चालान खोजता है |
 | Video and audio | Import media | किसी वीडियो, ध्वनि या छवि, और इसके गुण पढ़ता है |
 | Video and audio | Cut clip | मूल फ़ाइल बदले बिना, किसी क्लिप का एक भाग रखता है |
 | Video and audio | Join clips | क्लिप को एक के बाद एक रखता है, एक ट्रांज़िशन के साथ |
@@ -867,6 +876,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Video and audio | Mix audio | ध्वनियों को उनके स्तरों के साथ मिलाता है |
 | Video and audio | Add subtitles | पाठों को उनके समय के साथ जोड़ता है |
 | Video and audio | Export media | अंतिम फ़ाइल लिखता है, इसकी प्रगति के साथ |
+| Video and audio | Add to playlist | प्लेलिस्ट की तालिका में फ़ाइल जोड़ता है |
 | Games | Game loop | अगले चरण हर समय-चरण पर दोहराता है |
 | Games | Read player input | कीबोर्ड, माउस, गेमपैड या टच |
 | Games | Move object | किसी गति से एक स्थान बदलता है |
@@ -880,6 +890,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Mobile | Send notification | फ़ोन पर संदेश, अभी या बाद में |
 | Mobile | Vibrate | हाथ में छोटा संकेत |
 | Mobile | Share | किसी अन्य एप्लिकेशन को कोई पाठ या फ़ाइल देता है |
+| Mobile | Load from server | वेब सेवा का नवीनतम डेटा पढ़ता है |
+| Mobile | Save on the phone | बिना नेटवर्क के भी मान रखता है |
+| Mobile | Show alert | स्क्रीन के ऊपर उपयोगकर्ता को सूचित करता है |
 | Security | Encrypt data | किसी पाठ या बाइट को एन्क्रिप्ट करता है, एक क्लासिक या एक पोस्ट-क्वांटम सिफर के साथ |
 | Security | Decrypt data | उस डेटा को वापस पढ़ता है जो एन्क्रिप्ट किया गया था |
 | Security | Hash data | SHA-2 के साथ डेटा का एक फ़िंगरप्रिंट गणना करता है |
@@ -904,19 +917,33 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Mathematics | Compute matrices | आकार जाँचकर गुणनफल, व्युत्क्रम और सारणिक |
 | Mathematics | Find shortest way | ग्राफ़ के दो बिंदुओं के बीच सबसे निकट पथ |
 | Mathematics | Draw random numbers | दो सीमाओं के बीच संख्याएँ, प्रयोग या खेल के लिए |
+| Mathematics | Compute percentage | पूरे का भाग: Part / Total * 100 |
+| Mathematics | Round number | कम अंक: round(Price, 2) |
+| Mathematics | Compare numbers | सबसे बड़ी या सबसे छोटी: max(First, Second) |
 | Physics | Compute motion | बलों से वस्तु का अगला स्थान और वेग |
 | Physics | Compute circuit | परिपथ के हर भाग में वोल्टेज और धारा |
 | Physics | Trace light | लेंस और दर्पणों से प्रकाश का रास्ता |
 | Physics | Compute wave | हर स्थान और समय पर तरंग की ऊँचाई |
+| Physics | Compute force | द्रव्यमान गुणा त्वरण: Mass * 9.81 |
+| Physics | Compute energy | गतिशील पिंड की ऊर्जा: 0.5 * Mass * Speed ^ 2 |
+| Physics | Compute pressure | सतह पर बल: Force / Area |
+| Physics | Convert temperature | सेल्सियस से फ़ारेनहाइट: Celsius * 9 / 5 + 32 |
 | Biology | Read sequence | DNA, RNA या प्रोटीन अनुक्रम पढ़ता है, जैसे FASTA फ़ाइल |
 | Biology | Align sequences | दो अनुक्रमों में समान भाग खोजता है |
 | Biology | Translate sequence | DNA को RNA और फिर प्रोटीन में बदलता है |
 | Biology | Count cells | तस्वीर की कोशिकाएँ गिनता और मापता है |
 | Biology | Compute growth | वृद्धि और सीमा से आबादी का अगला आकार |
+| Biology | Record observation | देखी बात तिथि सहित तालिका में रखता है |
+| Biology | Find sample | शर्त के अनुसार नमूने खोजता है |
+| Biology | Compute concentration | आयतन में मात्रा: Mass / Volume |
 | Communication | Send message | एन्क्रिप्टेड कनेक्शन से व्यक्ति या समूह को संदेश भेजता है |
 | Communication | Receive messages | वार्तालाप के नए संदेश पढ़ता है |
 | Communication | Start call | माइक्रोफ़ोन और कैमरे की अनुमति के बाद व्यक्ति को कॉल करता है |
 | Communication | Send file | उपयोगकर्ता की चुनी फ़ाइल प्रगति दिखाते हुए भेजता है |
+| Communication | Add contact | संपर्क तालिका में व्यक्ति जोड़ता है |
+| Communication | Find contact | संपर्क तालिका में व्यक्ति खोजता है |
+| Communication | Delete message | चुना संदेश हटाता है |
+| Communication | Invite by email | निमंत्रण के साथ मेल प्रोग्राम खोलता है |
 | IoT | List serial ports | कंप्यूटर के सीरियल और USB पोर्ट के नाम, हर पंक्ति में एक |
 | IoT | Open serial port | डिवाइस जोड़ता है: Arduino, ESP32, GPS रिसीवर, तराज़ू, उपकरण |
 | IoT | Close serial port | डिवाइस को अलग करता है |
@@ -925,9 +952,19 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | IoT | Read sensor value | डिवाइस ने जो भेजा उसमें से संख्या लेता है, जैसे temp=21.5 |
 | IoT | Send over MQTT | MQTT सर्वर से जुड़ी वस्तुओं को संदेश भेजता है |
 | IoT | Read from MQTT | जुड़ी हुई वस्तु के अगले संदेश की प्रतीक्षा करता है |
+| IoT | Record measurement | सेंसर का मान तालिका में रखता है |
+| IoT | Read last measurements | रखे गए मान पढ़ता है |
+| IoT | Convert measurement | कच्चे मान से इकाई: Raw * 3.3 / 4095 |
+| IoT | Call device | वेब पते वाले उपकरण से पूछता है |
+| IoT | Switch device | MQTT सर्वर से उपकरण चालू या बंद करता है |
 | Maps | Read GPS position | GPS रिसीवर, पंक्ति या लिखी स्थिति से अक्षांश और देशांतर |
 | Maps | Distance between points | पृथ्वी की सतह पर दो GPS स्थितियों के बीच किलोमीटर |
 | Maps | Show on map | नक्शे पर स्थिति चिह्नित करके दिखाता है |
+| Maps | Save place | नाम सहित स्थिति तालिका में रखता है |
+| Maps | Find places | शर्त के अनुसार सहेजे स्थान पढ़ता है |
+| Maps | Delete place | चुना स्थान हटाता है |
+| Maps | Compute travel time | यात्रा के घंटे: Distance / Speed |
+| Maps | Convert distance | किलोमीटर से मील: Kilometers * 0.621371 |
 | General | Show message | उपयोगकर्ता को सूचित करता है |
 | General | Instruction | कोई अन्य चरण, आपके अपने शब्दों में वर्णित |
 
@@ -1071,9 +1108,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CREATE REST API SERVER | REST API सर्वर बनाएँ |
 | CREATE THE FILE | फ़ाइल बनाएँ |
 | CREATE | बनाएँ |
+| Dark blue | गहरा नीला |
+| Dark mode | गहरा मोड |
 | DATA | डेटा |
 | DECLINE AND QUIT | अस्वीकार करें और बाहर निकलें |
 | DEFINITION | परिभाषा |
+| DELETE FUNCTION | फ़ंक्शन हटाएँ |
+| DELETE LINK | लिंक हटाएँ |
+| DELETE SCREEN | स्क्रीन हटाएँ |
 | DELETE THE TABLE | तालिका हटाएँ |
 | DELETE | हटाएँ |
 | DESIGN | डिज़ाइन |
@@ -1099,6 +1141,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | GraphCanvas | ग्राफ़ पटल |
 | I ACCEPT | मैं स्वीकार करता हूँ |
 | IMPORT A PROGRAM | एक प्रोग्राम आयात करें |
+| Light blue | हल्का नीला |
+| Light mode | हल्का मोड |
 | MAKE SOMETHING ELSE HERE | यहाँ कुछ और बनाएँ |
 | Maps | नक्शे |
 | NEW MODEL | नया मॉडल |
@@ -1107,6 +1151,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | SensorGauge | सेंसर गेज |
 | SerialConnection | सीरियल कनेक्शन |
 | SerialMonitor | सीरियल मॉनिटर |
+| Show the links | लिंक दिखाएँ |
 | TRAIN AGAIN OR CHANGE | फिर प्रशिक्षित करें या बदलें |
 | PLUG IT IN A SCREEN | स्क्रीन में लगाएँ |
 | TOOL OF THE AGENTS | एजेंटों का टूल |

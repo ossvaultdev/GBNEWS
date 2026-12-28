@@ -78,9 +78,15 @@ Ouvrez la liste en haut à droite de la fenêtre : anglais, français, allemand
 
 Ce que vous écrivez, les exemples et les designs restent tels quels. Les documents donnent les mots de l'interface en anglais, comme dans leurs images ; l'annexe E de chaque [guide de référence](Guide.md) traduit les donne dans sa langue.
 
-Le bouton avec la lune ou le soleil, à côté de SIMPLE et EXPERT, passe au mode sombre ou au mode clair. Ce choix est gardé aussi.
+Le bouton avec un petit dessin (soleil, lune, nuage ou étoile), à côté de la liste des langues, ouvre les quatre thèmes de la fenêtre : **Light mode** (clair), **Dark mode** (sombre), **Light blue** (bleu clair) et **Dark blue** (bleu nuit). Ce choix est gardé aussi.
 
-![DESIGN](../images/design-dark.png)
+![DESIGN](../images/design-sky.png)
+
+*Le thème Light blue.*
+
+![DESIGN](../images/design-night.png)
+
+*Le thème Dark blue.*
 
 ### 2.5 Le relier à Claude Code
 
@@ -180,7 +186,7 @@ Vous pouvez changer à tout moment : rien n'est perdu, et le choix est gardé po
 
 ### EASY ASSISTANCE
 
-Le bouton **EASY ASSISTANCE** (ASSISTANCE FACILE) ouvre un assistant qui crée avec vous dans la page ouverte, une question à la fois. Il est dans les neuf pages : DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT et RUN. Dans les vues SIMPLE et EXPERT, le bouton est en haut, à côté du nom du projet.
+Le bouton **EASY ASSISTANCE** (ASSISTANCE FACILE) ouvre un assistant qui crée avec vous dans la page ouverte, une question à la fois. Il est dans les neuf pages : DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT et RUN. Le bouton est visible seulement dans la vue EASY.
 
 ![EASY](../images/easy.png)
 
@@ -268,6 +274,8 @@ Tout est enregistré pendant que vous travaillez : il n'y a pas de bouton pour 
 3. Pour chaque étape, choisissez à droite l'objet qu'elle utilise, et écrivez le détail.
 4. Après une **Condition**, nommez les liens `yes` et `no`.
 5. Quand aucune étape ne convient, utilisez **Instruction** et décrivez-la avec vos mots.
+
+La liste au-dessus du dessin donne toutes les fonctions du projet, et **DELETE FUNCTION** supprime celle qui est choisie. DESIGN et LINKS ont la même liste pour les écrans et les liens.
 
 ### 5.4 Les données : DATA
 

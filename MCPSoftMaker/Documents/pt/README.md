@@ -32,7 +32,7 @@ Escreva o que o programa gere, veja os seus ecrãs enquanto escreve, experimente
 - **Várias bases de dados**: ligações entre as suas tabelas, índices para uma leitura mais rápida, e um visualizador, VIEWER, que as desenha todas.
 - **Ecrãs prontos**: 127 conjuntos em doze áreas, entre elas finanças, sistema, rede, OS e comunicação. O ponteiro mostra uma imagem de cada um. Cada uma das doze áreas tem pelo menos dez conjuntos.
 - **Ciências e mensagens**: plugs, passos e ecrãs prontos para matemática, física, biologia e comunicação, com fórmulas que calculam mesmo.
-- **Claro ou escuro**: o botão com a lua ou o sol, em cima à direita.
+- **Quatro temas**: claro, escuro, azul claro e azul escuro, com o pequeno desenho em cima à direita.
 - **Dispositivos e mapas**: leia um sensor ou comande uma placa por USB, porta série ou MQTT, com um dispositivo simulado para começar; mostre pontos GPS num mapa e meça distâncias.
 - **DELETE**: elimina um projeto, a sua pasta e o seu repositório do GitHub, depois de uma confirmação.
 

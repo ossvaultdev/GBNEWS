@@ -59,11 +59,14 @@ A page that is working keeps its place: MCPSoftMaker asks you to stop the work, 
 | Black bar | The tabs |
 | Header | Number, group, name, framework and folder, then OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE and LOCK |
 | EASY, SIMPLE, EXPERT | The view: a guided one for a beginner, only what a small program needs, or everything. At the top right |
-| EASY ASSISTANCE | Opens the assistant of the page: one question at a time, with examples and the help of an AI |
+| EASY ASSISTANCE | Opens the assistant of the page: one question at a time, with examples and the help of an AI (EASY view only) |
 | Language list | The language of the interface, at the top right |
 | PROJECT | The tree of the whole project. A click opens the object in the right tab |
-| PALETTE | What you can drag onto the drawing area. The list at the top chooses a field |
+| PALETTE | What you can drag onto the drawing area. The list at the top chooses a field. Pull its right edge to make it wider and read the long names. Each field has at least eight plugs or steps |
+| List above the drawing | Chooses a screen in DESIGN, a link in LINKS or a function in FUNCTIONS. DELETE SCREEN, DELETE LINK or DELETE FUNCTION, beside it, removes the chosen one |
+| Show the links | Shows or hides the lines between the plugs in DESIGN |
 | PROPERTIES | The settings of the chosen object. A value is saved when you leave the field or press Enter. The list above them chooses a plug of the screen, and ACTIONS does the common work |
+| List above the properties | The objects of the open page: the plugs of the screen, the objects of the link, the steps of the function, the data or the models. The properties and the actions follow your choice. It is in DESIGN, LINKS, FUNCTIONS, DATA and MODELS |
 | Bottom bar | The result of the last action, or the reason for a refusal |
 
 Choose the name of the project, at the top of the tree, to change its group and description, show the grid, ask for confirmation before each deletion, or synchronize after each generation.
@@ -791,24 +794,24 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 
 | Field | Plugs |
 | --- | --- |
-| Display | **Label**, **ProgressBar**, **Image**, **TextViewer** |
-| Action | **Button**, **FileDialog** |
+| Display | **Label**, **ProgressBar**, **Image**, **TextViewer**, **Heading** (Title of a page or of a part of it), **Badge** (Short word that shows a state), **Avatar** (Small picture of a person or of a company), **Note** (Advice or explanation that the user only reads) |
+| Action | **Button**, **FileDialog**, **AddButton** (Starts the function that adds something), **SaveButton** (Starts the function that saves the form), **DeleteButton** (Starts the function that removes the chosen row), **SearchButton** (Starts the function that finds rows), **RefreshButton** (Reads the data again), **PrintButton** (Starts the function that prints), **ExportButton** (Starts the function that writes a file) |
 | Input | **TextBox**, **PasswordBox**, **TextArea**, **CheckBox**, **RadioButton**, **ComboBox**, **DatePicker**, **Slider** |
-| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer** |
-| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
-| Service | **Scheduler**, **WebRequest** |
-| AI | **AiModel**, **AiChat** |
-| Finance | **PortfolioTable** (Positions with their cost, value and gain), **BudgetTable** (Budget for each month, with the difference), **LedgerTable** (Accounting entries: the debits always equal the credits), **LoanCalculator** (Payments of a loan and its schedule), **CurrencyConverter** (Amount converted at the rate of a given date) |
+| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer**, **SummaryTable** (Short table with the totals), **RecentList** (The last rows of a table), **FavoriteList** (The rows that the user has chosen to keep) |
+| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar**, **CardPanel** (Frame around things that go together), **GroupBox** (Fields of the same subject, with their title), **Sidebar** (Area at the side of the screen), **Header** (Area at the top of the screen), **Toolbar** (Area for the buttons that are used most), **DetailPane** (Area that shows the chosen row) |
+| Service | **Scheduler**, **WebRequest**, **ServiceSwitch** (Turns a service of the program on or off), **ConnectionState** (Tells whether the service answers), **ServerAddress** (Address of the service, typed by the user), **SyncButton** (Asks the service for the last data), **ServiceLog** (What the service has answered), **ServiceTable** (Services that the program uses, from a table) |
+| AI | **AiModel**, **AiChat**, **PromptBox** (Question or order for the AI), **AnswerBox** (Answer of the AI), **AskButton** (Sends the question to the AI), **ModelPicker** (Model that answers), **AnswerHistory** (Questions and answers of before), **CreativitySlider** (How free the answers may be) |
+| Finance | **PortfolioTable** (Positions with their cost, value and gain), **BudgetTable** (Budget for each month, with the difference), **LedgerTable** (Accounting entries: the debits always equal the credits), **LoanCalculator** (Payments of a loan and its schedule), **CurrencyConverter** (Amount converted at the rate of a given date), **AmountInput** (Amount of money, checked while typing), **TransactionTable** (Payments that came in and went out), **ExpenseTable** (Expenses with their date and their kind) |
 | Science | **FunctionPlot** (Curves of one or more functions, with zoom and the value under the pointer), **ScatterPlot** (Measured points, with error bars and a fitted curve), **Histogram** (Distribution of a series, with the number of classes), **Heatmap** (Table of values shown as colors, with a scale), **SurfacePlot** (Surface in three dimensions that turns with the pointer), **SpectrumPlot** (Amplitude for each frequency of a signal), **FormulaEditor** (Formula written by the user, checked while typing. It is parsed, never run as code), **MatrixGrid** (Matrix that the user fills in), **UnitConverter** (Value with its unit, converted exactly), **StatisticsPanel** (Summary of a series: count, mean, median, deviation, quartiles), **SimulationView** (Drawing of a model that changes with time: start, pause, step and speed), **SensorInput** (Measurements read from an instrument, with their time and unit), **MoleculeViewer** (Molecule in three dimensions, read from a MOL or PDB file) |
 | Administration | **LoginForm** (Name and password, with the errors and the sign-in in progress), **UserTable** (Users of the program: search, add, disable), **RoleMatrix** (Permissions of each role), **AuditLog** (Who did what and when. It is only read, never changed), **CalendarView** (Calendar with events: day, week or month), **ApprovalList** (Requests to approve or refuse, with a comment), **DocumentList** (Documents with their versions and search), **InvoiceEditor** (Invoice or quote: lines, taxes and total), **EmployeeTable** (Employees and their records), **StockTable** (Stock with an alert under the minimum), **SignatureBox** (Signature drawn with the pointer or the finger), **KpiTile** (One important figure with its change), **PrintPreview** (Pages as they will be printed or saved as PDF), **SettingsForm** (Settings of the program, checked before they are saved) |
 | Video and audio | **VideoPlayer** (Video with play, pause, frame by frame and time), **Timeline** (Video and audio tracks: move, cut and trim the clips, with the play head), **MediaBin** (Imported files with a thumbnail and a duration, to drag onto the timeline), **WaveformView** (Shape of a sound, to choose a part of it), **AudioMixer** (Level, balance, mute and solo for each track), **Equalizer** (Level of each band of frequencies), **LevelMeter** (Level of the sound, with a sign when it is too loud), **EffectsPanel** (Effects for the chosen clip and their settings), **TransitionsPanel** (Transitions between two clips), **ColorPanel** (Colors of the image, with a before and after view), **SubtitleEditor** (Subtitles, read and saved as SRT or VTT), **RecorderPanel** (Records a source that the user has chosen and sees), **ExportPanel** (Writes the result, with its progress and a way to stop) |
 | Games | **GameCanvas** (Area where the game is drawn, with a fixed time step), **SpriteView** (Image that moves, with its animations and its limits), **TileMap** (Map made of tiles, with the ones that stop the player), **Hud** (Information drawn over the game), **HealthBar** (Health or energy of a character), **Inventory** (Objects of the player: use, move, drop), **Minimap** (Small map with the place of the player), **DialogueBox** (Speech of a character and the answers of the player), **VirtualJoystick** (Joystick on a touch screen), **GameMenu** (First menu and pause menu), **LevelSelector** (Levels, with the ones that are still locked), **ScoreBoard** (Best scores) |
-| Mathematics | **NumberInput** (Number typed by the user, checked while typing), **ResultBox** (Result of a calculation, which is only read), **EquationEditor** (Equation written by the user and shown as in a book), **GeometryCanvas** (Points, lines, circles and angles that the user moves), **VectorGrid** (Vectors that the user fills in), **GraphCanvas** (Graph of points and lines between them, with the shortest way) |
-| Physics | **QuantityInput** (Physical quantity: a number with its unit in the hint), **CircuitEditor** (Electric circuit: parts, wires, voltage and current), **OscilloscopeView** (Signal drawn against time, with its period and its amplitude), **TrajectoryView** (Path of a moving body, with its speed and its forces), **OpticsBench** (Rays of light through lenses and mirrors), **InstrumentDial** (Dial of an instrument, with its limits and an alert) |
-| Biology | **SequenceEditor** (DNA, RNA or protein sequence typed or pasted by the user), **SequenceAlignment** (Aligned sequences, with their differences in color), **SpeciesTree** (Tree of the relationship between species or sequences), **MicroscopeView** (Microscope image with its scale, to measure and count the cells), **PlateGrid** (Plate of wells, with the sample and the value of each one), **PopulationPlot** (Growth of one or more populations against time) |
-| Communication | **ConversationList** (Conversations of the user, the last one first), **MessageList** (Messages of a conversation, in the order of time), **MessageBox** (Message that the user writes, on several lines), **ContactPicker** (Person to choose among the contacts), **CallPanel** (Voice or video call, with its duration), **PresenceLight** (Tells who is online, busy or away) |
-| IoT | **SensorGauge** (Level of a sensor between its minimum and its maximum), **DeviceSwitch** (Turns a lamp, a motor or a relay of the device on or off), **DeviceTable** (Connected objects, from a table), **SerialConnection** (Chooses the serial or USB port of a device and connects it: Arduino, ESP32, GPS receiver, instrument), **SerialMonitor** (Lines that the device sends. Each one can start a function) |
-| Maps | **MapView** (Map with the GPS points of a table. The user moves it, enlarges it, chooses a point or marks a place), **GpsInput** (GPS position typed by the user: latitude and longitude, checked) |
+| Mathematics | **NumberInput** (Number typed by the user, checked while typing), **ResultBox** (Result of a calculation, which is only read), **EquationEditor** (Equation written by the user and shown as in a book), **GeometryCanvas** (Points, lines, circles and angles that the user moves), **VectorGrid** (Vectors that the user fills in), **GraphCanvas** (Graph of points and lines between them, with the shortest way), **PercentInput** (Percentage, checked while typing), **NumberSeries** (Numbers of a series, one per line) |
+| Physics | **QuantityInput** (Physical quantity: a number with its unit in the hint), **CircuitEditor** (Electric circuit: parts, wires, voltage and current), **OscilloscopeView** (Signal drawn against time, with its period and its amplitude), **TrajectoryView** (Path of a moving body, with its speed and its forces), **OpticsBench** (Rays of light through lenses and mirrors), **InstrumentDial** (Dial of an instrument, with its limits and an alert), **MeasurementTable** (Measured values with their time), **QuantitySlider** (Quantity to change with the mouse, between two limits) |
+| Biology | **SequenceEditor** (DNA, RNA or protein sequence typed or pasted by the user), **SequenceAlignment** (Aligned sequences, with their differences in color), **SpeciesTree** (Tree of the relationship between species or sequences), **MicroscopeView** (Microscope image with its scale, to measure and count the cells), **PlateGrid** (Plate of wells, with the sample and the value of each one), **PopulationPlot** (Growth of one or more populations against time), **SampleTable** (Samples with their date and their origin), **SpeciesPicker** (Species to choose in a table) |
+| Communication | **ConversationList** (Conversations of the user, the last one first), **MessageList** (Messages of a conversation, in the order of time), **MessageBox** (Message that the user writes, on several lines), **ContactPicker** (Person to choose among the contacts), **CallPanel** (Voice or video call, with its duration), **PresenceLight** (Tells who is online, busy or away), **SubjectBox** (Subject of the message), **AttachmentList** (Files that go with the message) |
+| IoT | **SensorGauge** (Level of a sensor between its minimum and its maximum), **DeviceSwitch** (Turns a lamp, a motor or a relay of the device on or off), **DeviceTable** (Connected objects, from a table), **SerialConnection** (Chooses the serial or USB port of a device and connects it: Arduino, ESP32, GPS receiver, instrument), **SerialMonitor** (Lines that the device sends. Each one can start a function), **DevicePicker** (Device to choose among the known ones), **CommandBox** (Order to send to the device), **ThresholdSlider** (Limit from which an alert starts), **BatteryLevel** (Charge that is left in the device), **AlarmLight** (Tells whether a limit is passed) |
+| Maps | **MapView** (Map with the GPS points of a table. The user moves it, enlarges it, chooses a point or marks a place), **GpsInput** (GPS position typed by the user: latitude and longitude, checked), **PlacePicker** (Place to choose among the saved ones), **PlaceList** (Saved places, from a table), **RouteTable** (Steps of a journey, with their distance), **AddressInput** (Postal address typed by the user), **DistanceBox** (Distance in kilometers), **RadiusSlider** (How far around a place to search) |
 
 ### Of a mobile application, in addition
 
@@ -820,7 +823,7 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 
 | Field | Plugs |
 | --- | --- |
-| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE** |
+| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE**, **HEAD**, **SEARCH**, **OPTIONS** |
 
 ## Appendix C. Steps of a function
 
@@ -847,6 +850,7 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 | Science | Simulate | Computes the next state of a model |
 | Science | Convert units | Changes the unit of a value |
 | Science | Read measurements | Reads an instrument or a file of measurements |
+| Science | Compute average | Mean of values: (First + Second) / 2 |
 | Administration | Check permission | Stops when the user does not have the right |
 | Administration | Approve or refuse | Records the decision and who made it |
 | Administration | Write audit log | Records who did what and when |
@@ -854,10 +858,15 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 | Administration | Send email | Sends a message after the user has confirmed it |
 | Administration | Schedule task | Runs the next steps later or regularly |
 | Administration | Back up data | Copies the data and checks the copy |
+| Administration | Create task | Adds a task to a table, with its date |
 | Finance | Calculate loan | Payments and schedule of a loan |
 | Finance | Convert currency | Uses the rate of a given date |
 | Finance | Value portfolio | Value, gain and risk of the positions |
 | Finance | Post entry | Records an accounting entry: debits equal credits |
+| Finance | Compute tax | Tax on an amount: Amount * Rate / 100 |
+| Finance | Compute discount | Price after a discount: Price * (1 - Discount / 100) |
+| Finance | Record payment | Adds a payment to a table |
+| Finance | Find invoices | Finds the invoices that suit a condition |
 | Video and audio | Import media | Reads a video, a sound or an image, and its properties |
 | Video and audio | Cut clip | Keeps a part of a clip, without changing the original file |
 | Video and audio | Join clips | Puts clips one after another, with a transition |
@@ -865,6 +874,7 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 | Video and audio | Mix audio | Combines sounds with their levels |
 | Video and audio | Add subtitles | Adds texts with their times |
 | Video and audio | Export media | Writes the final file, with its progress |
+| Video and audio | Add to playlist | Adds a file to the table of the playlist |
 | Games | Game loop | Repeats the next steps at each time step |
 | Games | Read player input | Keyboard, mouse, gamepad or touch |
 | Games | Move object | Changes a place from a speed |
@@ -878,6 +888,9 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 | Mobile | Send notification | Message on the phone, now or later |
 | Mobile | Vibrate | Short signal in the hand |
 | Mobile | Share | Gives a text or a file to another application |
+| Mobile | Load from server | Reads the last data of a web service |
+| Mobile | Save on the phone | Keeps the values, also without a network |
+| Mobile | Show alert | Informs the user over the screen |
 | Security | Encrypt data | Encrypts a text or bytes, with a classic or a post-quantum cipher |
 | Security | Decrypt data | Reads back data that was encrypted |
 | Security | Hash data | Computes a fingerprint of the data with SHA-2 |
@@ -902,19 +915,33 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 | Mathematics | Compute matrices | Product, inverse and determinant, after a check of the sizes |
 | Mathematics | Find shortest way | Nearest path between two points of a graph |
 | Mathematics | Draw random numbers | Numbers drawn between two limits, for a trial or a game |
+| Mathematics | Compute percentage | Part of a whole: Part / Total * 100 |
+| Mathematics | Round number | Fewer digits: round(Price, 2) |
+| Mathematics | Compare numbers | The largest or the smallest: max(First, Second) |
 | Physics | Compute motion | Next place and speed of a body from its forces |
 | Physics | Compute circuit | Voltage and current in each part of a circuit |
 | Physics | Trace light | Way of the light through lenses and mirrors |
 | Physics | Compute wave | Height of a wave at each place and time |
+| Physics | Compute force | Mass multiplied by acceleration: Mass * 9.81 |
+| Physics | Compute energy | Energy of a moving body: 0.5 * Mass * Speed ^ 2 |
+| Physics | Compute pressure | Force on a surface: Force / Area |
+| Physics | Convert temperature | Celsius to Fahrenheit: Celsius * 9 / 5 + 32 |
 | Biology | Read sequence | Reads a DNA, RNA or protein sequence, such as a FASTA file |
 | Biology | Align sequences | Finds what two sequences have in common |
 | Biology | Translate sequence | Turns DNA into RNA and into a protein |
 | Biology | Count cells | Counts and measures the cells of an image |
 | Biology | Compute growth | Next size of a population from its growth and its limit |
+| Biology | Record observation | Keeps what was seen, with its date, in a table |
+| Biology | Find sample | Finds the samples that suit a condition |
+| Biology | Compute concentration | Quantity in a volume: Mass / Volume |
 | Communication | Send message | Sends a message to a person or a group, on an encrypted connection |
 | Communication | Receive messages | Reads the new messages of a conversation |
 | Communication | Start call | Calls a person, after the user has allowed the microphone and the camera |
 | Communication | Send file | Sends a file that the user has chosen, with its progress |
+| Communication | Add contact | Adds a person to the table of the contacts |
+| Communication | Find contact | Finds a person in the table of the contacts |
+| Communication | Delete message | Removes the chosen message |
+| Communication | Invite by email | Opens the mail program with an invitation |
 | IoT | List serial ports | Names of the serial and USB ports of the computer, one per line |
 | IoT | Open serial port | Connects a device: Arduino, ESP32, GPS receiver, scale, instrument |
 | IoT | Close serial port | Disconnects the device |
@@ -923,9 +950,19 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 | IoT | Read sensor value | Takes a number in what the device has sent, such as temp=21.5 |
 | IoT | Send over MQTT | Sends a message to connected objects through an MQTT server |
 | IoT | Read from MQTT | Waits for the next message of a connected object |
+| IoT | Record measurement | Keeps the value of a sensor in a table |
+| IoT | Read last measurements | Reads the values that were kept |
+| IoT | Convert measurement | Raw value to a unit: Raw * 3.3 / 4095 |
+| IoT | Call device | Asks a device that has a web address |
+| IoT | Switch device | Turns a device on or off through an MQTT server |
 | Maps | Read GPS position | Latitude and longitude from a GPS receiver, a line or a typed position |
 | Maps | Distance between points | Kilometers between two GPS positions, along the surface of the Earth |
 | Maps | Show on map | Marks a position on a map and shows it |
+| Maps | Save place | Keeps a position with its name in a table |
+| Maps | Find places | Reads the saved places that suit a condition |
+| Maps | Delete place | Removes the chosen place |
+| Maps | Compute travel time | Hours of a journey: Distance / Speed |
+| Maps | Convert distance | Kilometers to miles: Kilometers * 0.621371 |
 | General | Show message | Informs the user |
 | General | Instruction | Any other step, described in your own words |
 

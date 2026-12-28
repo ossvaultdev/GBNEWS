@@ -78,9 +78,15 @@ Apri l'elenco in alto a destra della finestra: inglese, francese, tedesco, itali
 
 Ciò che scrivi, gli esempi e i disegni restano come sono. I documenti danno le parole dell'interfaccia in inglese, come nelle loro immagini; l'appendice E di ogni [guida di riferimento](Guide.md) tradotta le dà nella sua lingua.
 
-Il pulsante con la luna o il sole, accanto a SIMPLE ed EXPERT, passa alla modalità scura o chiara. Anche questa scelta viene conservata.
+Il pulsante con un piccolo disegno (sole, luna, nuvola o stella), accanto all'elenco delle lingue, apre i quattro temi della finestra: **Light mode** (chiaro), **Dark mode** (scuro), **Light blue** (azzurro) e **Dark blue** (blu scuro). Anche questa scelta viene conservata.
 
-![DESIGN](../images/design-dark.png)
+![DESIGN](../images/design-sky.png)
+
+*Il tema Light blue.*
+
+![DESIGN](../images/design-night.png)
+
+*Il tema Dark blue.*
 
 ### 2.5 Collegarlo a Claude Code
 
@@ -180,7 +186,7 @@ Puoi cambiare in ogni momento: non si perde nulla, e la scelta resta per la volt
 
 ### EASY ASSISTANCE
 
-Il pulsante **EASY ASSISTANCE** (ASSISTENZA FACILE) apre un assistente che crea con te nella pagina aperta, una domanda alla volta. È nelle nove pagine: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT e RUN. Nelle viste SIMPLE ed EXPERT il pulsante è in alto, accanto al nome del progetto.
+Il pulsante **EASY ASSISTANCE** (ASSISTENZA FACILE) apre un assistente che crea con te nella pagina aperta, una domanda alla volta. È nelle nove pagine: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT e RUN. Il pulsante appare solo nella vista EASY.
 
 ![EASY](../images/easy.png)
 
@@ -268,6 +274,8 @@ Tutto è salvato mentre lavori: non c'è un pulsante per salvare.
 3. Per ogni passo, scegli a destra l'oggetto che usa e scrivi il dettaglio.
 4. Dopo una **Condition**, chiama i collegamenti `yes` e `no`.
 5. Quando nessun passo è adatto, usa **Instruction** e descrivilo con parole tue.
+
+L'elenco sopra il disegno contiene tutte le funzioni del progetto, e **DELETE FUNCTION** elimina quella scelta. DESIGN e LINKS hanno lo stesso elenco per le schermate e i collegamenti.
 
 ### 5.4 I dati: DATA
 

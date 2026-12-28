@@ -78,9 +78,15 @@ Abra a lista em cima à direita da janela: inglês, francês, alemão, italiano,
 
 O que escreve, os exemplos e os desenhos ficam como estão. Os documentos dão as palavras da interface em inglês, como nas suas imagens; o anexo E de cada [guia de referência](Guide.md) traduzido dá-as na sua língua.
 
-O botão com a lua ou o sol, ao lado de SIMPLE e EXPERT, passa para o modo escuro ou claro. Esta escolha também é guardada.
+O botão com um pequeno desenho (sol, lua, nuvem ou estrela), ao lado da lista de línguas, abre os quatro temas da janela: **Light mode** (claro), **Dark mode** (escuro), **Light blue** (azul claro) e **Dark blue** (azul escuro). Esta escolha também é guardada.
 
-![DESIGN](../images/design-dark.png)
+![DESIGN](../images/design-sky.png)
+
+*O tema Light blue.*
+
+![DESIGN](../images/design-night.png)
+
+*O tema Dark blue.*
 
 ### 2.5 Ligá-lo ao Claude Code
 
@@ -180,7 +186,7 @@ Pode mudar em qualquer momento: nada se perde, e a escolha é mantida para a pr�
 
 ### EASY ASSISTANCE
 
-O botão **EASY ASSISTANCE** (AJUDA FÁCIL) abre um assistente que cria consigo na página aberta, uma pergunta de cada vez. Está nas nove páginas: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT e RUN. Nas vistas SIMPLE e EXPERT, o botão está em cima, ao lado do nome do projeto.
+O botão **EASY ASSISTANCE** (AJUDA FÁCIL) abre um assistente que cria consigo na página aberta, uma pergunta de cada vez. Está nas nove páginas: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT e RUN. O botão só aparece na vista EASY.
 
 ![EASY](../images/easy.png)
 
@@ -268,6 +274,8 @@ Tudo é guardado enquanto trabalha: não há botão para guardar.
 3. Para cada passo, escolha à direita o objeto que usa e escreva o detalhe.
 4. Depois de uma **Condition**, chame às ligações `yes` e `no`.
 5. Quando nenhum passo servir, use **Instruction** e descreva-o por palavras suas.
+
+A lista por cima do desenho dá todas as funções do projeto, e **DELETE FUNCTION** elimina a escolhida. DESIGN e LINKS têm a mesma lista para os ecrãs e as ligações.
 
 ### 5.4 Dados: DATA
 

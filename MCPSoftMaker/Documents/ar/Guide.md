@@ -63,11 +63,14 @@ MCPSoftMaker برنامجان في واحد:
 | الشريط الأسود | علامات التبويب |
 | الرأس | الرقم والمجموعة والاسم وإطار العمل والمجلد، ثم OPEN EDITOR وSOURCE FOLDER وSYNCHRONIZE وLOCK |
 | EASY, SIMPLE, EXPERT | العرض: موجّه للمبتدئ، أو ما يحتاجه برنامج صغير فقط، أو كل شيء. في أعلى اليمين |
-| EASY ASSISTANCE | يفتح مساعد الصفحة: سؤالا بعد سؤال، مع أمثلة ومساعدة الذكاء الاصطناعي |
+| EASY ASSISTANCE | يفتح مساعد الصفحة: سؤالا بعد سؤال، مع أمثلة ومساعدة الذكاء الاصطناعي (في العرض EASY فقط) |
 | قائمة اللغات | لغة الواجهة، في أعلى اليمين |
 | PROJECT | شجرة المشروع كله. تفتح النقرة الكائن في علامة التبويب المناسبة |
-| PALETTE | ما يمكنك سحبه إلى منطقة الرسم. تحدد القائمة في الأعلى المجال |
+| PALETTE | ما يمكنك سحبه إلى منطقة الرسم. تحدد القائمة في الأعلى المجال. اسحب حافتها لتوسيعها وقراءة الأسماء الطويلة. في كل مجال ثمانية عناصر أو خطوات على الأقل |
+| القائمة فوق الرسم | تختار شاشة في DESIGN أو رابطا في LINKS أو دالة في FUNCTIONS. وبجانبها يحذف DELETE SCREEN أو DELETE LINK أو DELETE FUNCTION الكائن المختار |
+| Show the links<br>إظهار الروابط | يُظهر الخطوط بين العناصر في DESIGN أو يخفيها |
 | PROPERTIES | إعدادات الكائن المختار. تُحفظ القيمة عند مغادرة الحقل أو الضغط على Enter. تختار القائمة فوقها عنصرًا من الشاشة، وينجز ACTIONS الأعمال الشائعة |
+| القائمة فوق الخصائص | كائنات الصفحة المفتوحة: عناصر الشاشة أو كائنات الرابط أو خطوات الدالة أو البيانات أو النماذج. تتبع الخصائص والإجراءات اختيارك. وهي في DESIGN وLINKS وFUNCTIONS وDATA وMODELS |
 | الشريط السفلي | نتيجة آخر إجراء، أو سبب الرفض |
 
 اختر اسم المشروع في أعلى الشجرة لتغيير مجموعته ووصفه، أو إظهار الشبكة، أو طلب التأكيد قبل كل حذف، أو المزامنة بعد كل توليد.
@@ -799,24 +802,24 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | الحقل | العناصر |
 | --- | --- |
-| Display | **Label**, **ProgressBar**, **Image**, **TextViewer** |
-| Action | **Button**, **FileDialog** |
+| Display | **Label**, **ProgressBar**, **Image**, **TextViewer**, **Heading** (عنوان صفحة أو جزء منها), **Badge** (كلمة قصيرة تبيّن حالة), **Avatar** (صورة صغيرة لشخص أو شركة), **Note** (نصيحة أو شرح للقراءة فقط) |
+| Action | **Button**, **FileDialog**, **AddButton** (يشغّل الدالة التي تضيف شيئًا), **SaveButton** (يشغّل الدالة التي تحفظ النموذج), **DeleteButton** (يشغّل الدالة التي تزيل السطر المختار), **SearchButton** (يشغّل الدالة التي تجد الأسطر), **RefreshButton** (يقرأ البيانات من جديد), **PrintButton** (يشغّل دالة الطباعة), **ExportButton** (يشغّل الدالة التي تكتب ملفًا) |
 | Input | **TextBox**, **PasswordBox**, **TextArea**, **CheckBox**, **RadioButton**, **ComboBox**, **DatePicker**, **Slider** |
-| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer** |
-| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
-| Service | **Scheduler**, **WebRequest** |
-| AI | **AiModel**, **AiChat** |
-| Finance | **PortfolioTable** (المراكز مع تكلفتها وقيمتها وربحها), **BudgetTable** (ميزانية كل شهر مع الفرق), **LedgerTable** (قيود محاسبية: المدين يساوي الدائن دائمًا), **LoanCalculator** (أقساط قرض وجدول سداده), **CurrencyConverter** (مبلغ محوَّل بسعر الصرف في تاريخ معيّن) |
+| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer**, **SummaryTable** (جدول قصير بالمجاميع), **RecentList** (آخر أسطر جدول), **FavoriteList** (الأسطر التي اختار المستخدم حفظها) |
+| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar**, **CardPanel** (إطار حول أشياء مترابطة), **GroupBox** (حقول الموضوع نفسه مع عنوانها), **Sidebar** (منطقة بجانب الشاشة), **Header** (منطقة أعلى الشاشة), **Toolbar** (منطقة الأزرار الأكثر استعمالًا), **DetailPane** (منطقة تعرض السطر المختار) |
+| Service | **Scheduler**, **WebRequest**, **ServiceSwitch** (يشغّل خدمة من البرنامج أو يوقفها), **ConnectionState** (يبيّن هل تجيب الخدمة), **ServerAddress** (عنوان الخدمة يكتبه المستخدم), **SyncButton** (يطلب من الخدمة أحدث البيانات), **ServiceLog** (ما أجابت به الخدمة), **ServiceTable** (خدمات يستعملها البرنامج من جدول) |
+| AI | **AiModel**, **AiChat**, **PromptBox** (سؤال أو أمر للذكاء الاصطناعي), **AnswerBox** (إجابة الذكاء الاصطناعي), **AskButton** (يرسل السؤال إلى الذكاء الاصطناعي), **ModelPicker** (النموذج الذي يجيب), **AnswerHistory** (الأسئلة والإجابات السابقة), **CreativitySlider** (مقدار حرية الإجابات) |
+| Finance | **PortfolioTable** (المراكز مع تكلفتها وقيمتها وربحها), **BudgetTable** (ميزانية كل شهر مع الفرق), **LedgerTable** (قيود محاسبية: المدين يساوي الدائن دائمًا), **LoanCalculator** (أقساط قرض وجدول سداده), **CurrencyConverter** (مبلغ محوَّل بسعر الصرف في تاريخ معيّن), **AmountInput** (مبلغ يُتحقق منه أثناء الكتابة), **TransactionTable** (المدفوعات الواردة والصادرة), **ExpenseTable** (المصروفات بتاريخها ونوعها) |
 | Science | **FunctionPlot** (منحنيات دالة أو أكثر، مع تكبير والقيمة تحت المؤشر), **ScatterPlot** (نقاط مقيسة مع أشرطة الخطأ ومنحنى ملائم), **Histogram** (توزيع سلسلة مع عدد الفئات), **Heatmap** (جدول قيم معروضة بالألوان مع مقياس), **SurfacePlot** (سطح ثلاثي الأبعاد يدور مع المؤشر), **SpectrumPlot** (السعة لكل تردد في إشارة), **FormulaEditor** (صيغة يكتبها المستخدم وتُفحص أثناء الكتابة. تُحلَّل ولا تُنفَّذ أبدًا كشيفرة), **MatrixGrid** (مصفوفة يملؤها المستخدم), **UnitConverter** (قيمة مع وحدتها، محوَّلة بدقة), **StatisticsPanel** (ملخص سلسلة: العدد والمتوسط والوسيط والانحراف والربيعات), **SimulationView** (رسم نموذج يتغير مع الزمن: بدء وإيقاف مؤقت وخطوة وسرعة), **SensorInput** (قياسات مقروءة من جهاز، مع وقتها ووحدتها), **MoleculeViewer** (جزيء ثلاثي الأبعاد مقروء من ملف MOL أو PDB) |
 | Administration | **LoginForm** (الاسم وكلمة المرور، مع الأخطاء وتقدّم تسجيل الدخول), **UserTable** (مستخدمو البرنامج: بحث وإضافة وتعطيل), **RoleMatrix** (أذونات كل دور), **AuditLog** (من فعل ماذا ومتى. للقراءة فقط ولا يُغيَّر أبدًا), **CalendarView** (تقويم مع أحداث: يوم أو أسبوع أو شهر), **ApprovalList** (طلبات للموافقة أو الرفض مع تعليق), **DocumentList** (مستندات مع إصداراتها وبحث), **InvoiceEditor** (فاتورة أو عرض سعر: البنود والضرائب والمجموع), **EmployeeTable** (الموظفون وسجلاتهم), **StockTable** (المخزون مع تنبيه عند النزول تحت الحد الأدنى), **SignatureBox** (توقيع مرسوم بالمؤشر أو بالإصبع), **KpiTile** (رقم مهم واحد مع تغيّره), **PrintPreview** (الصفحات كما ستُطبع أو تُحفظ بصيغة PDF), **SettingsForm** (إعدادات البرنامج، تُفحص قبل حفظها) |
 | Video and audio | **VideoPlayer** (فيديو مع تشغيل وإيقاف مؤقت وعرض إطار بإطار والوقت), **Timeline** (مسارات فيديو وصوت: تحريك المقاطع وقصّها وتشذيبها، مع رأس التشغيل), **MediaBin** (ملفات مستوردة مع صورة مصغّرة ومدة، لسحبها إلى الخط الزمني), **WaveformView** (شكل الصوت، لاختيار جزء منه), **AudioMixer** (المستوى والتوازن والكتم والعزف المنفرد لكل مسار), **Equalizer** (مستوى كل نطاق ترددات), **LevelMeter** (مستوى الصوت، مع إشارة عندما يكون مرتفعًا جدًا), **EffectsPanel** (مؤثرات المقطع المختار وإعداداتها), **TransitionsPanel** (انتقالات بين مقطعين), **ColorPanel** (ألوان الصورة، مع عرض قبل وبعد), **SubtitleEditor** (ترجمات نصية تُقرأ وتُحفظ بصيغة SRT أو VTT), **RecorderPanel** (يسجّل مصدرًا اختاره المستخدم ويراه), **ExportPanel** (يكتب النتيجة، مع تقدّمها وطريقة لإيقافها) |
 | Games | **GameCanvas** (المنطقة التي تُرسم فيها اللعبة، بخطوة زمنية ثابتة), **SpriteView** (صورة تتحرك، مع حركاتها وحدودها), **TileMap** (خريطة من مربعات، منها ما يوقف اللاعب), **Hud** (معلومات مرسومة فوق اللعبة), **HealthBar** (صحة الشخصية أو طاقتها), **Inventory** (أغراض اللاعب: استخدام وتحريك وإسقاط), **Minimap** (خريطة صغيرة فيها مكان اللاعب), **DialogueBox** (كلام شخصية وإجابات اللاعب), **VirtualJoystick** (عصا تحكم على شاشة لمس), **GameMenu** (القائمة الأولى وقائمة الإيقاف المؤقت), **LevelSelector** (المستويات، ومنها ما زال مقفلًا), **ScoreBoard** (أفضل النتائج) |
-| Mathematics | **NumberInput** (رقم يكتبه المستخدم ويفحص أثناء الكتابة), **ResultBox** (نتيجة حساب للقراءة فقط), **EquationEditor** (معادلة يكتبها المستخدم وتظهر كما في الكتاب), **GeometryCanvas** (نقاط ومستقيمات ودوائر وزوايا يحركها المستخدم), **VectorGrid** (متجهات يملؤها المستخدم), **GraphCanvas** (بيان من نقاط وخطوط بينها مع أقصر طريق) |
-| Physics | **QuantityInput** (كمية فيزيائية: رقم مع وحدته في التلميح), **CircuitEditor** (دائرة كهربائية: قطع وأسلاك وجهد وتيار), **OscilloscopeView** (إشارة مرسومة مع الزمن بدورها وسعتها), **TrajectoryView** (مسار جسم متحرك مع سرعته وقواه), **OpticsBench** (أشعة ضوء عبر العدسات والمرايا), **InstrumentDial** (قرص جهاز بحدوده وتنبيه) |
-| Biology | **SequenceEditor** (متتالية DNA أو RNA أو بروتين يكتبها المستخدم أو يلصقها), **SequenceAlignment** (متتاليات متحاذية تظهر فروقها بالألوان), **SpeciesTree** (شجرة القرابة بين الأنواع أو المتتاليات), **MicroscopeView** (صورة مجهر بمقياسها لقياس الخلايا وعدها), **PlateGrid** (لوحة آبار مع عينة كل بئر وقيمتها), **PopulationPlot** (نمو مجموعة أو أكثر مع الزمن) |
-| Communication | **ConversationList** (محادثات المستخدم، الأحدث أولا), **MessageList** (رسائل محادثة بترتيب الزمن), **MessageBox** (رسالة يكتبها المستخدم على عدة أسطر), **ContactPicker** (شخص يختار من جهات الاتصال), **CallPanel** (مكالمة صوتية أو مرئية مع مدتها), **PresenceLight** (يخبر من هو متصل أو مشغول أو غائب) |
-| IoT | **SensorGauge** (مستوى المستشعر بين حده الأدنى وحده الأقصى), **DeviceSwitch** (يشغل أو يطفئ مصباحًا أو محركًا أو مرحلًا في الجهاز), **DeviceTable** (الأجهزة المتصلة من جدول), **SerialConnection** (يختار المنفذ التسلسلي أو USB للجهاز ويوصله: Arduino أو ESP32 أو مستقبل GPS أو أداة قياس), **SerialMonitor** (الأسطر التي يرسلها الجهاز. يمكن لكل سطر أن يبدأ دالة) |
-| Maps | **MapView** (خريطة بنقاط GPS من جدول. يحركها المستخدم ويكبرها ويختار نقطة أو يحدد مكانًا), **GpsInput** (موقع GPS يكتبه المستخدم: خط العرض وخط الطول، مع التحقق) |
+| Mathematics | **NumberInput** (رقم يكتبه المستخدم ويفحص أثناء الكتابة), **ResultBox** (نتيجة حساب للقراءة فقط), **EquationEditor** (معادلة يكتبها المستخدم وتظهر كما في الكتاب), **GeometryCanvas** (نقاط ومستقيمات ودوائر وزوايا يحركها المستخدم), **VectorGrid** (متجهات يملؤها المستخدم), **GraphCanvas** (بيان من نقاط وخطوط بينها مع أقصر طريق), **PercentInput** (نسبة مئوية يُتحقق منها أثناء الكتابة), **NumberSeries** (أعداد سلسلة، واحد في كل سطر) |
+| Physics | **QuantityInput** (كمية فيزيائية: رقم مع وحدته في التلميح), **CircuitEditor** (دائرة كهربائية: قطع وأسلاك وجهد وتيار), **OscilloscopeView** (إشارة مرسومة مع الزمن بدورها وسعتها), **TrajectoryView** (مسار جسم متحرك مع سرعته وقواه), **OpticsBench** (أشعة ضوء عبر العدسات والمرايا), **InstrumentDial** (قرص جهاز بحدوده وتنبيه), **MeasurementTable** (قيم مقاسة مع وقتها), **QuantitySlider** (كمية تتغير بالفأرة بين حدّين) |
+| Biology | **SequenceEditor** (متتالية DNA أو RNA أو بروتين يكتبها المستخدم أو يلصقها), **SequenceAlignment** (متتاليات متحاذية تظهر فروقها بالألوان), **SpeciesTree** (شجرة القرابة بين الأنواع أو المتتاليات), **MicroscopeView** (صورة مجهر بمقياسها لقياس الخلايا وعدها), **PlateGrid** (لوحة آبار مع عينة كل بئر وقيمتها), **PopulationPlot** (نمو مجموعة أو أكثر مع الزمن), **SampleTable** (عينات بتاريخها ومصدرها), **SpeciesPicker** (نوع يُختار من جدول) |
+| Communication | **ConversationList** (محادثات المستخدم، الأحدث أولا), **MessageList** (رسائل محادثة بترتيب الزمن), **MessageBox** (رسالة يكتبها المستخدم على عدة أسطر), **ContactPicker** (شخص يختار من جهات الاتصال), **CallPanel** (مكالمة صوتية أو مرئية مع مدتها), **PresenceLight** (يخبر من هو متصل أو مشغول أو غائب), **SubjectBox** (موضوع الرسالة), **AttachmentList** (ملفات ترافق الرسالة) |
+| IoT | **SensorGauge** (مستوى المستشعر بين حده الأدنى وحده الأقصى), **DeviceSwitch** (يشغل أو يطفئ مصباحًا أو محركًا أو مرحلًا في الجهاز), **DeviceTable** (الأجهزة المتصلة من جدول), **SerialConnection** (يختار المنفذ التسلسلي أو USB للجهاز ويوصله: Arduino أو ESP32 أو مستقبل GPS أو أداة قياس), **SerialMonitor** (الأسطر التي يرسلها الجهاز. يمكن لكل سطر أن يبدأ دالة), **DevicePicker** (جهاز يُختار من بين المعروفة), **CommandBox** (أمر يُرسل إلى الجهاز), **ThresholdSlider** (الحد الذي يبدأ عنده التنبيه), **BatteryLevel** (الشحن المتبقي في الجهاز), **AlarmLight** (يبيّن هل تم تجاوز حد) |
+| Maps | **MapView** (خريطة بنقاط GPS من جدول. يحركها المستخدم ويكبرها ويختار نقطة أو يحدد مكانًا), **GpsInput** (موقع GPS يكتبه المستخدم: خط العرض وخط الطول، مع التحقق), **PlacePicker** (مكان يُختار من بين المحفوظة), **PlaceList** (أماكن محفوظة من جدول), **RouteTable** (مراحل رحلة مع مسافاتها), **AddressInput** (عنوان بريدي يكتبه المستخدم), **DistanceBox** (المسافة بالكيلومترات), **RadiusSlider** (مدى البحث حول مكان) |
 
 ### عناصر إضافية لتطبيق جوال
 
@@ -828,7 +831,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | الحقل | العناصر |
 | --- | --- |
-| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE** |
+| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE**, **HEAD**, **SEARCH**, **OPTIONS** |
 
 ## الملحق C. خطوات الدالة
 
@@ -855,6 +858,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Science | Simulate | تحسب الحالة التالية لنموذج |
 | Science | Convert units | تغيّر وحدة قيمة |
 | Science | Read measurements | تقرأ جهازًا أو ملف قياسات |
+| Science | Compute average | متوسط القيم: (First + Second) / 2 |
 | Administration | Check permission | تتوقف عندما لا يملك المستخدم الحق |
 | Administration | Approve or refuse | تسجّل القرار ومن اتخذه |
 | Administration | Write audit log | تسجّل من فعل ماذا ومتى |
@@ -862,10 +866,15 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration | Send email | ترسل رسالة بعد أن يؤكدها المستخدم |
 | Administration | Schedule task | تشغّل الخطوات التالية لاحقًا أو بانتظام |
 | Administration | Back up data | تنسخ البيانات وتتحقق من النسخة |
+| Administration | Create task | يضيف مهمة بتاريخها إلى جدول |
 | Finance | Calculate loan | أقساط القرض وجدول سداده |
 | Finance | Convert currency | تستخدم سعر الصرف في تاريخ معيّن |
 | Finance | Value portfolio | قيمة المراكز وربحها ومخاطرها |
 | Finance | Post entry | تسجّل قيدًا محاسبيًا: المدين يساوي الدائن |
+| Finance | Compute tax | ضريبة على مبلغ: Amount * Rate / 100 |
+| Finance | Compute discount | السعر بعد الخصم: Price * (1 - Discount / 100) |
+| Finance | Record payment | يضيف دفعة إلى جدول |
+| Finance | Find invoices | يجد الفواتير التي توافق شرطًا |
 | Video and audio | Import media | تقرأ فيديو أو صوتًا أو صورة، مع خصائصها |
 | Video and audio | Cut clip | تحتفظ بجزء من مقطع دون تغيير الملف الأصلي |
 | Video and audio | Join clips | تضع المقاطع واحدًا بعد الآخر، مع انتقال |
@@ -873,6 +882,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Video and audio | Mix audio | تدمج الأصوات بمستوياتها |
 | Video and audio | Add subtitles | تضيف نصوصًا مع أوقاتها |
 | Video and audio | Export media | تكتب الملف النهائي مع تقدّمه |
+| Video and audio | Add to playlist | يضيف ملفًا إلى جدول قائمة التشغيل |
 | Games | Game loop | تكرر الخطوات التالية في كل خطوة زمنية |
 | Games | Read player input | لوحة المفاتيح أو الفأرة أو ذراع التحكم أو اللمس |
 | Games | Move object | تغيّر مكانًا انطلاقًا من سرعة |
@@ -886,6 +896,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Mobile | Send notification | رسالة على الهاتف، الآن أو لاحقًا |
 | Mobile | Vibrate | إشارة قصيرة في اليد |
 | Mobile | Share | تعطي نصًا أو ملفًا لتطبيق آخر |
+| Mobile | Load from server | يقرأ أحدث بيانات خدمة ويب |
+| Mobile | Save on the phone | يحفظ القيم حتى بلا شبكة |
+| Mobile | Show alert | يُعلم المستخدم فوق الشاشة |
 | Security | Encrypt data | يُشفِّر نصًّا أو بايتات، بشِفرة كلاسيكية أو ما بعد كمّية |
 | Security | Decrypt data | يقرأ من جديد بيانات سبق تشفيرها |
 | Security | Hash data | يحسب بصمة للبيانات باستخدام SHA-2 |
@@ -910,19 +923,33 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Mathematics | Compute matrices | الضرب والمعكوس والمحدد بعد فحص الأحجام |
 | Mathematics | Find shortest way | أقرب طريق بين نقطتين في بيان |
 | Mathematics | Draw random numbers | أرقام تسحب بين حدين لتجربة أو لعبة |
+| Mathematics | Compute percentage | جزء من كل: Part / Total * 100 |
+| Mathematics | Round number | أرقام أقل: round(Price, 2) |
+| Mathematics | Compare numbers | الأكبر أو الأصغر: max(First, Second) |
 | Physics | Compute motion | الموضع والسرعة التاليان لجسم من قواه |
 | Physics | Compute circuit | الجهد والتيار في كل جزء من الدائرة |
 | Physics | Trace light | طريق الضوء عبر العدسات والمرايا |
 | Physics | Compute wave | ارتفاع موجة في كل مكان وزمان |
+| Physics | Compute force | الكتلة في التسارع: Mass * 9.81 |
+| Physics | Compute energy | طاقة جسم متحرك: 0.5 * Mass * Speed ^ 2 |
+| Physics | Compute pressure | قوة على سطح: Force / Area |
+| Physics | Convert temperature | من مئوية إلى فهرنهايت: Celsius * 9 / 5 + 32 |
 | Biology | Read sequence | يقرأ متتالية DNA أو RNA أو بروتين، مثل ملف FASTA |
 | Biology | Align sequences | يجد ما هو مشترك بين متتاليتين |
 | Biology | Translate sequence | يحول DNA إلى RNA ثم إلى بروتين |
 | Biology | Count cells | يعد خلايا صورة ويقيسها |
 | Biology | Compute growth | الحجم التالي لمجموعة من نموها وحدها |
+| Biology | Record observation | يحفظ ما شوهد مع تاريخه في جدول |
+| Biology | Find sample | يجد العينات التي توافق شرطًا |
+| Biology | Compute concentration | الكمية في حجم: Mass / Volume |
 | Communication | Send message | يرسل رسالة إلى شخص أو مجموعة عبر اتصال مشفر |
 | Communication | Receive messages | يقرأ الرسائل الجديدة في محادثة |
 | Communication | Start call | يتصل بشخص بعد أن يسمح المستخدم بالميكروفون والكاميرا |
 | Communication | Send file | يرسل ملفا اختاره المستخدم مع إظهار التقدم |
+| Communication | Add contact | يضيف شخصًا إلى جدول جهات الاتصال |
+| Communication | Find contact | يجد شخصًا في جدول جهات الاتصال |
+| Communication | Delete message | يزيل الرسالة المختارة |
+| Communication | Invite by email | يفتح برنامج البريد مع دعوة |
 | IoT | List serial ports | أسماء المنافذ التسلسلية وUSB في الحاسوب، واحد في كل سطر |
 | IoT | Open serial port | يوصل جهازًا: Arduino أو ESP32 أو مستقبل GPS أو ميزان أو أداة قياس |
 | IoT | Close serial port | يفصل الجهاز |
@@ -931,9 +958,19 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | IoT | Read sensor value | يأخذ رقمًا مما أرسله الجهاز، مثل temp=21.5 |
 | IoT | Send over MQTT | يرسل رسالة إلى الأجهزة المتصلة عبر خادم MQTT |
 | IoT | Read from MQTT | ينتظر الرسالة التالية من جهاز متصل |
+| IoT | Record measurement | يحفظ قيمة مستشعر في جدول |
+| IoT | Read last measurements | يقرأ القيم المحفوظة |
+| IoT | Convert measurement | قيمة خام إلى وحدة: Raw * 3.3 / 4095 |
+| IoT | Call device | يسأل جهازًا له عنوان ويب |
+| IoT | Switch device | يشغّل جهازًا أو يطفئه عبر خادم MQTT |
 | Maps | Read GPS position | خط العرض وخط الطول من مستقبل GPS أو سطر أو موقع مكتوب |
 | Maps | Distance between points | الكيلومترات بين موقعي GPS على سطح الأرض |
 | Maps | Show on map | يحدد موقعًا على خريطة ويعرضه |
+| Maps | Save place | يحفظ موقعًا باسمه في جدول |
+| Maps | Find places | يقرأ الأماكن المحفوظة التي توافق شرطًا |
+| Maps | Delete place | يزيل المكان المختار |
+| Maps | Compute travel time | ساعات رحلة: Distance / Speed |
+| Maps | Convert distance | من كيلومترات إلى أميال: Kilometers * 0.621371 |
 | General | Show message | تُعلم المستخدم |
 | General | Instruction | أي خطوة أخرى، موصوفة بكلماتك |
 
@@ -1077,9 +1114,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CREATE REST API SERVER | إنشاء خادم REST API |
 | CREATE THE FILE | إنشاء الملف |
 | CREATE | إنشاء |
+| Dark blue | أزرق داكن |
+| Dark mode | الوضع الداكن |
 | DATA | البيانات |
 | DECLINE AND QUIT | رفض وخروج |
 | DEFINITION | التعريف |
+| DELETE FUNCTION | حذف الدالة |
+| DELETE LINK | حذف الرابط |
+| DELETE SCREEN | حذف الشاشة |
 | DELETE THE TABLE | حذف الجدول |
 | DELETE | حذف |
 | DESIGN | التصميم |
@@ -1105,6 +1147,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | GraphCanvas | لوحة البيان |
 | I ACCEPT | أوافق |
 | IMPORT A PROGRAM | استيراد برنامج |
+| Light blue | أزرق فاتح |
+| Light mode | الوضع الفاتح |
 | MAKE SOMETHING ELSE HERE | اصنع شيئا آخر هنا |
 | Maps | الخرائط |
 | NEW MODEL | نموذج جديد |
@@ -1113,6 +1157,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | SensorGauge | مقياس المستشعر |
 | SerialConnection | اتصال تسلسلي |
 | SerialMonitor | مراقب المنفذ |
+| Show the links | إظهار الروابط |
 | TRAIN AGAIN OR CHANGE | إعادة التدريب أو التغيير |
 | PLUG IT IN A SCREEN | وضعه في شاشة |
 | TOOL OF THE AGENTS | أداة للوكلاء |

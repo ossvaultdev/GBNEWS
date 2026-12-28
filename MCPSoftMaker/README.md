@@ -42,7 +42,7 @@ Claude Code, or you, can write the rest or go further.
 - **Ready-made screens**: 127 sets in twelve fields, among them finance, system, network, OS and communication.
   The pointer shows an image of each one. Each of the twelve fields has at least ten sets.
 - **Science and messages**: plugs, steps and ready-made screens for mathematics, physics, biology and communication, with formulas that really compute.
-- **Light or dark**: the button with the moon or the sun, at the top right.
+- **Four themes**: light, dark, light blue and dark blue, with the small drawing at the top right.
 - **Devices and maps**: read a sensor or drive a board over USB, a serial port or MQTT, with a simulated device to begin; show GPS points on a map and measure distances.
 - **DELETE**: removes a project, its folder and its GitHub repository, after a confirmation.
 

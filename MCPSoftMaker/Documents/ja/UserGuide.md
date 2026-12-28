@@ -78,9 +78,15 @@ MCPSoftMaker をインストールしたら、アイコンから起動します�
 
 あなたが書いた内容、サンプル、設計は変わりません。ドキュメントでは、画像と同じくインターフェースの用語を英語で示します。翻訳された各[リファレンスガイド](Guide.md)の付録 E に、その言語の用語があります。
 
-SIMPLE と EXPERT の横にある月または太陽のボタンで、ダークモードとライトモードを切り替えます。この選択も保存されます。
+言語リストの横にある小さな絵（太陽、月、雲、星）のボタンで、ウィンドウの 4 つのテーマを開きます：**Light mode**（ライト）、**Dark mode**（ダーク）、**Light blue**（水色）、**Dark blue**（紺色）。この選択も保存されます。
 
-![DESIGN](../images/design-dark.png)
+![DESIGN](../images/design-sky.png)
+
+*Light blue テーマ。*
+
+![DESIGN](../images/design-night.png)
+
+*Dark blue テーマ。*
 
 ### 2.5 Claude Code に接続する
 
@@ -180,7 +186,7 @@ MCPSoftMaker と、それを使用中の Claude Code セッションを閉じて
 
 ### EASY ASSISTANCE
 
-**EASY ASSISTANCE**（かんたんアシスト）ボタンは、開いているページで一緒に作るアシスタントを開きます。質問は 1 つずつです。DESIGN、LINKS、FUNCTIONS、DATA、MODELS、AGENTS、CLAUDE TOOLS、CODE AGENT、RUN の 9 ページにあります。SIMPLE と EXPERT の表示では、ボタンは上のプロジェクト名の横にあります。
+**EASY ASSISTANCE**（かんたんアシスト）ボタンは、開いているページで一緒に作るアシスタントを開きます。質問は 1 つずつです。DESIGN、LINKS、FUNCTIONS、DATA、MODELS、AGENTS、CLAUDE TOOLS、CODE AGENT、RUN の 9 ページにあります。ボタンは EASY の表示にだけ現れます。
 
 ![EASY](../images/easy.png)
 
@@ -268,6 +274,8 @@ MCPSoftMaker は名前から型とリンクを推測します：*Date* は日付
 3. 各ステップについて、右側で使用するオブジェクトを選び、詳細を書きます。
 4. **Condition** の後のリンクには `yes` と `no` という名前を付けます。
 5. 合うステップがない場合は、**Instruction** を使い、自分の言葉で説明します。
+
+描画の上のリストにはプロジェクトのすべての関数があり、**DELETE FUNCTION** で選んだ関数を削除します。DESIGN と LINKS にも、画面とリンクの同じリストがあります。
 
 ### 5.4 データ：DATA
 

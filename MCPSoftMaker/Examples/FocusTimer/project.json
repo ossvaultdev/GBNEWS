@@ -2,35 +2,54 @@
   "format": 1,
   "name": "FocusTimer",
   "category": "Getting started",
-  "description": "A timer that alternates work and breaks, with the time that is left and the periods done.",
-  "guide": "Run it, set the minutes and click Start. The clock is in src/lib.rs, apart from the window: ask Claude Code to add a sound at the end of a period.",
+  "description": "A focus timer with its breaks, a stopwatch with laps, a goal for the day and the statistics of the week.",
+  "guide": "Run it and click Start; Stopwatch and Statistics are the two other pages. FocusClock.cs and LapWatch.cs measure the time apart from the window, so the tests make hours pass at once.",
   "type": "Gui",
-  "navigation": "Windows",
-  "language": "rust",
-  "framework": "egui",
+  "navigation": "Workspace",
+  "language": "csharp",
+  "framework": "avalonia",
   "screens": [
     {
-      "name": "MainWindow",
-      "kind": "Window",
-      "notes": "One window, readable from afar.",
-      "width": 380,
-      "height": 440,
+      "name": "TimerWorkspace",
+      "kind": "Workspace",
+      "notes": "Work and breaks, readable from afar.",
+      "width": 560,
+      "height": 472,
       "mapX": 40,
       "mapY": 40,
       "controls": [
         {
+          "kind": "TextBox",
+          "name": "TaskBox",
+          "notes": "What the work is about; kept with each period",
+          "x": 24,
+          "y": 24,
+          "width": 512,
+          "height": 32
+        },
+        {
           "kind": "Label",
           "name": "PhaseText",
-          "text": "Work",
+          "text": "Focus",
+          "notes": "Focus, short break or long break",
           "x": 24,
-          "y": 16,
-          "width": 332,
+          "y": 72,
+          "width": 512,
           "height": 24,
           "properties": {
-            "Font size": "20",
+            "Font size": "18",
             "Alignment": "Center",
             "Bold": "Yes"
           }
+        },
+        {
+          "kind": "SensorGauge",
+          "name": "FocusRing",
+          "notes": "Fills as the period passes: red for work, green and blue for the breaks",
+          "x": 24,
+          "y": 232,
+          "width": 512,
+          "height": 24
         },
         {
           "kind": "Label",
@@ -38,57 +57,183 @@
           "text": "25:00",
           "notes": "Very large. Minutes and seconds that are left.",
           "x": 24,
-          "y": 48,
-          "width": 332,
+          "y": 136,
+          "width": 512,
           "height": 72,
           "properties": {
-            "Font size": "64",
+            "Font size": "56",
             "Alignment": "Center",
             "Bold": "Yes"
-          }
-        },
-        {
-          "kind": "ProgressBar",
-          "name": "PeriodBar",
-          "notes": "Red for work, green for a break.",
-          "x": 24,
-          "y": 128,
-          "width": 332,
-          "height": 16
-        },
-        {
-          "kind": "Button",
-          "name": "StartButton",
-          "text": "Start",
-          "notes": "Becomes Pause while the timer runs.",
-          "x": 120,
-          "y": 160,
-          "width": 140,
-          "height": 36,
-          "properties": {
-            "Font size": "16",
-            "Background color": "#2E7D4F"
           }
         },
         {
           "kind": "Button",
           "name": "ResetButton",
           "text": "Reset",
-          "x": 24,
-          "y": 208,
-          "width": 160,
-          "height": 32,
+          "x": 80,
+          "y": 296,
+          "width": 112,
+          "height": 40,
           "properties": {
             "Background color": "#5B6762"
           }
         },
         {
           "kind": "Button",
-          "name": "NextButton",
-          "text": "Next",
-          "notes": "A work period that is left early does not count.",
-          "x": 196,
-          "y": 208,
+          "name": "StartButton",
+          "text": "Start",
+          "notes": "Becomes Pause while the timer runs. Space on the keyboard.",
+          "x": 208,
+          "y": 296,
+          "width": 144,
+          "height": 40,
+          "properties": {
+            "Font size": "16",
+            "Background color": "#C2412D"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SkipButton",
+          "text": "Skip",
+          "notes": "Work that is left early does not count.",
+          "x": 368,
+          "y": 296,
+          "width": 112,
+          "height": 40,
+          "properties": {
+            "Background color": "#5B6762"
+          }
+        },
+        {
+          "kind": "ProgressBar",
+          "name": "GoalBar",
+          "notes": "Work periods of the day, with the goal",
+          "x": 24,
+          "y": 368,
+          "width": 512,
+          "height": 16
+        },
+        {
+          "kind": "NumberInput",
+          "name": "FocusBox",
+          "text": "25",
+          "notes": "Minutes of focus",
+          "x": 24,
+          "y": 416,
+          "width": 160,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "ShortBox",
+          "text": "5",
+          "notes": "Minutes of the short break",
+          "x": 200,
+          "y": 416,
+          "width": 160,
+          "height": 32
+        },
+        {
+          "kind": "NumberInput",
+          "name": "LongBox",
+          "text": "15",
+          "notes": "Minutes of the long break",
+          "x": 376,
+          "y": 416,
+          "width": 160,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "StopwatchWorkspace",
+      "kind": "Workspace",
+      "notes": "A stopwatch with laps.",
+      "width": 560,
+      "height": 576,
+      "mapX": 300,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "SensorGauge",
+          "name": "WatchRing",
+          "notes": "Turns once each minute",
+          "x": 24,
+          "y": 136,
+          "width": 512,
+          "height": 24
+        },
+        {
+          "kind": "Label",
+          "name": "WatchText",
+          "text": "00:00.00",
+          "notes": "Minutes, seconds and hundredths",
+          "x": 24,
+          "y": 56,
+          "width": 512,
+          "height": 56,
+          "properties": {
+            "Font size": "42",
+            "Alignment": "Center",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "LapButton",
+          "text": "Lap",
+          "notes": "Keeps an intermediate time. L on the keyboard.",
+          "x": 80,
+          "y": 200,
+          "width": 112,
+          "height": 40,
+          "properties": {
+            "Background color": "#5B6762"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "WatchButton",
+          "text": "Start",
+          "notes": "Becomes Stop while it runs",
+          "x": 208,
+          "y": 200,
+          "width": 144,
+          "height": 40,
+          "properties": {
+            "Font size": "16",
+            "Background color": "#C2412D"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "WatchResetButton",
+          "text": "Reset",
+          "x": 368,
+          "y": 200,
+          "width": 112,
+          "height": 40,
+          "properties": {
+            "Background color": "#5B6762"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "LapSummary",
+          "text": "3 laps, 00:10.25 on average",
+          "x": 24,
+          "y": 264,
+          "width": 320,
+          "height": 24
+        },
+        {
+          "kind": "Button",
+          "name": "ExportButton",
+          "text": "Save the laps",
+          "notes": "A CSV file for a spreadsheet",
+          "x": 376,
+          "y": 256,
           "width": 160,
           "height": 32,
           "properties": {
@@ -96,92 +241,279 @@
           }
         },
         {
-          "kind": "Slider",
-          "name": "WorkSlider",
-          "text": "25 minutes of work",
+          "kind": "ListBox",
+          "name": "LapList",
+          "text": "Laps",
+          "notes": "The last lap first, with the fastest and the slowest",
           "x": 24,
-          "y": 280,
-          "width": 332,
-          "height": 24
-        },
-        {
-          "kind": "Slider",
-          "name": "BreakSlider",
-          "text": "5 minutes of break",
-          "x": 24,
-          "y": 348,
-          "width": 332,
-          "height": 24
-        },
+          "y": 304,
+          "width": 512,
+          "height": 256
+        }
+      ]
+    },
+    {
+      "name": "StatisticsWorkspace",
+      "kind": "Workspace",
+      "notes": "The work that was done.",
+      "width": 560,
+      "height": 576,
+      "mapX": 560,
+      "mapY": 40,
+      "controls": [
         {
           "kind": "Label",
-          "name": "DoneText",
-          "text": "Work periods done: 0",
+          "name": "TodayText",
+          "text": "1 h 15",
+          "notes": "Today",
           "x": 24,
-          "y": 392,
-          "width": 332,
-          "height": 24,
+          "y": 24,
+          "width": 160,
+          "height": 40,
           "properties": {
-            "Alignment": "Center"
+            "Font size": "24",
+            "Bold": "Yes"
           }
         },
         {
           "kind": "Label",
-          "name": "WorkLabel",
-          "text": "Minutes of work",
-          "x": 24,
-          "y": 252,
-          "width": 332,
-          "height": 24
+          "name": "WeekText",
+          "text": "6 h 40",
+          "notes": "Seven days",
+          "x": 200,
+          "y": 24,
+          "width": 160,
+          "height": 40,
+          "properties": {
+            "Font size": "24",
+            "Bold": "Yes"
+          }
         },
         {
           "kind": "Label",
-          "name": "BreakLabel",
-          "text": "Minutes of break",
+          "name": "StreakText",
+          "text": "4",
+          "notes": "Days in a row with work",
+          "x": 376,
+          "y": 24,
+          "width": 160,
+          "height": 40,
+          "properties": {
+            "Font size": "24",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Chart",
+          "name": "WeekChart",
+          "text": "Minutes",
+          "notes": "Minutes of focus in the last seven days",
+          "x": 24,
+          "y": 80,
+          "width": 512,
+          "height": 224
+        },
+        {
+          "kind": "ListBox",
+          "name": "TaskList",
+          "text": "Tasks",
+          "notes": "Time for each task",
           "x": 24,
           "y": 320,
-          "width": 332,
-          "height": 24
+          "width": 512,
+          "height": 192
+        },
+        {
+          "kind": "Button",
+          "name": "ClearButton",
+          "text": "Clear the history",
+          "notes": "Asks once more before it clears",
+          "x": 360,
+          "y": 528,
+          "width": 176,
+          "height": 32,
+          "properties": {
+            "Background color": "#5B6762"
+          }
         }
       ]
     }
   ],
+  "links": [
+    {
+      "from": "TimerWorkspace",
+      "to": "StopwatchWorkspace",
+      "label": "Stopwatch"
+    },
+    {
+      "from": "TimerWorkspace",
+      "to": "StatisticsWorkspace",
+      "label": "Statistics"
+    }
+  ],
   "functions": [
     {
-      "name": "EndPeriod",
-      "notes": "",
+      "name": "StartOrPause",
+      "notes": "Space on the keyboard does the same.",
       "steps": [
         {
           "kind": "Event",
-          "target": "control:MainWindow.StartButton",
+          "target": "control:TimerWorkspace.StartButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Condition",
+          "detail": "Is the timer running?",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "detail": "Keep the time that is left",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "detail": "Time of the end = now + time that is left",
+          "x": 480,
+          "y": 160
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TimerWorkspace.TimeText",
+          "detail": "Time that is left",
+          "x": 700,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "yes"
+        },
+        {
+          "from": 1,
+          "to": 3,
+          "label": "no"
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        }
+      ]
+    },
+    {
+      "name": "EndPeriod",
+      "notes": "Called several times each second.",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TimerWorkspace.FocusRing",
+          "detail": "Tick of the clock",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Condition",
+          "detail": "Is the period over?",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:History",
+          "detail": "Date, minutes and task of the work period",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "detail": "Next period: a long break after the last one",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TimerWorkspace.GoalBar",
+          "detail": "One more period today",
+          "x": 920,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TimerWorkspace.TimeText",
+          "detail": "Time that is left",
+          "x": 480,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": "yes"
+        },
+        {
+          "from": 1,
+          "to": 5,
+          "label": "no"
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "to": 4
+        }
+      ]
+    },
+    {
+      "name": "AddLap",
+      "notes": "L on the keyboard does the same.",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:StopwatchWorkspace.LapButton",
           "detail": "Click",
           "x": 40,
           "y": 40
         },
         {
           "kind": "Calculate",
-          "detail": "Time that has passed",
+          "detail": "Time since the previous lap",
           "x": 260,
           "y": 40
         },
         {
-          "kind": "Condition",
-          "detail": "Is the period over?",
+          "kind": "Set value",
+          "target": "control:StopwatchWorkspace.LapList",
+          "detail": "New lap, the fastest and the slowest",
           "x": 480,
-          "y": 40
-        },
-        {
-          "kind": "Calculate",
-          "detail": "Next period, and one more work period done",
-          "x": 700,
           "y": 40
         },
         {
           "kind": "Set value",
-          "target": "control:MainWindow.TimeText",
-          "detail": "Time that is left",
-          "x": 480,
-          "y": 160
+          "target": "control:StopwatchWorkspace.LapSummary",
+          "detail": "Number of laps and average",
+          "x": 700,
+          "y": 40
         }
       ],
       "links": [
@@ -195,19 +527,76 @@
         },
         {
           "from": 2,
-          "to": 3,
-          "label": "yes"
+          "to": 3
+        }
+      ]
+    },
+    {
+      "name": "ShowStatistics",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:StatisticsWorkspace.WeekChart",
+          "detail": "The page opens",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:History",
+          "detail": "Periods of the last seven days",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Calculate",
+          "detail": "Totals, days in a row, time for each task",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StatisticsWorkspace.WeekChart",
+          "detail": "Seven bars",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StatisticsWorkspace.TaskList",
+          "detail": "Tasks, longest first",
+          "x": 920,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
         },
         {
           "from": 2,
-          "to": 4,
-          "label": "no"
+          "to": 3
         },
         {
           "from": 3,
           "to": 4
         }
       ]
+    }
+  ],
+  "data": [
+    {
+      "name": "History",
+      "kind": "JSON file",
+      "location": "data/history.json",
+      "tables": "Entries: End date, Minutes integer, Task text",
+      "notes": "Saved in the application data folder of the user, with settings.json beside it."
     }
   ]
 }

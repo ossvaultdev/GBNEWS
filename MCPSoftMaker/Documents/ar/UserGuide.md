@@ -84,9 +84,15 @@ git config --global user.email "you@example.com"
 
 ما تكتبه والأمثلة والتصاميم تبقى كما هي. تذكر المستندات كلمات الواجهة بالإنجليزية كما في صورها؛ ويعطيها الملحق E من كل [دليل مرجعي](Guide.md) مترجم بلغته.
 
-ينتقل الزر الذي عليه القمر أو الشمس، بجانب SIMPLE وEXPERT، إلى الوضع الداكن أو الفاتح. ويُحفظ هذا الاختيار أيضا.
+يفتح الزر الذي عليه رسم صغير (شمس أو قمر أو سحابة أو نجمة)، بجانب قائمة اللغات، ألوان النافذة الأربعة: **Light mode** (فاتح) و**Dark mode** (داكن) و**Light blue** (أزرق فاتح) و**Dark blue** (أزرق داكن). ويُحفظ هذا الاختيار أيضا.
 
-![DESIGN](../images/design-dark.png)
+![DESIGN](../images/design-sky.png)
+
+*ألوان Light blue.*
+
+![DESIGN](../images/design-night.png)
+
+*ألوان Dark blue.*
 
 ### 2.5 ربطه بأداة Claude Code
 
@@ -190,7 +196,7 @@ claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/
 
 ### EASY ASSISTANCE
 
-يفتح الزر **EASY ASSISTANCE** (مساعدة سهلة) مساعدا ينشئ معك في الصفحة المفتوحة، سؤالا بعد سؤال. وهو موجود في الصفحات التسع: DESIGN وLINKS وFUNCTIONS وDATA وMODELS وAGENTS وCLAUDE TOOLS وCODE AGENT وRUN. وفي العرضين SIMPLE وEXPERT يكون الزر في الأعلى بجانب اسم المشروع.
+يفتح الزر **EASY ASSISTANCE** (مساعدة سهلة) مساعدا ينشئ معك في الصفحة المفتوحة، سؤالا بعد سؤال. وهو موجود في الصفحات التسع: DESIGN وLINKS وFUNCTIONS وDATA وMODELS وAGENTS وCLAUDE TOOLS وCODE AGENT وRUN. يظهر الزر في العرض EASY فقط.
 
 ![EASY](../images/easy.png)
 
@@ -278,6 +284,8 @@ Orders: Date, Customer, Quantity, Paid
 3. لكل خطوة، اختر في اليمين الكائن الذي تستخدمه، واكتب التفاصيل.
 4. بعد **Condition**، سمّ الرابطين `yes` و`no`.
 5. عندما لا تناسبك أي خطوة، استخدم **Instruction** وصفها بكلماتك.
+
+تعرض القائمة فوق الرسم كل دوال المشروع، ويحذف **DELETE FUNCTION** الدالة المختارة. وفي DESIGN وLINKS القائمة نفسها للشاشات والروابط.
 
 ### 5.4 البيانات: DATA
 

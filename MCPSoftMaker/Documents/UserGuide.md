@@ -76,9 +76,15 @@ Open the list at the top right of the window: English, French, German, Italian, 
 
 What you write, the examples and the designs stay as they are. The documents give the words of the interface in English, as in their images; Appendix E of each translated [reference guide](Guide.md) gives them in its language.
 
-The button with the moon or the sun, beside SIMPLE and EXPERT, changes to the dark or to the light mode. This choice is kept too.
+The button with a small drawing (sun, moon, cloud or star), beside the language list, opens the four themes of the window: **Light mode**, **Dark mode**, **Light blue** and **Dark blue**. Your choice is kept too.
 
-![DESIGN](images/design-dark.png)
+![DESIGN](images/design-sky.png)
+
+*The Light blue theme.*
+
+![DESIGN](images/design-night.png)
+
+*The Dark blue theme.*
 
 ### 2.5 Connect it to Claude Code
 
@@ -178,7 +184,7 @@ You can change at any moment: nothing is lost, and the choice is kept for the ne
 
 ### EASY ASSISTANCE
 
-The **EASY ASSISTANCE** button opens an assistant that makes things with you in the open page, one question at a time. It is in the nine pages: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT and RUN. In the SIMPLE and EXPERT views, the button is at the top, beside the name of the project.
+The **EASY ASSISTANCE** button opens an assistant that makes things with you in the open page, one question at a time. It is in the nine pages: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT and RUN. The button is shown in the EASY view only.
 
 ![EASY](images/easy.png)
 
@@ -266,6 +272,8 @@ Everything is saved while you work: there is no save button.
 3. For each step, choose the object that it uses, on the right, and write the detail.
 4. After a **Condition**, name the links `yes` and `no`.
 5. When no step fits, use **Instruction** and describe it in your own words.
+
+The list above the drawing gives every function of the project, and **DELETE FUNCTION** removes the chosen one. DESIGN and LINKS have the same list for the screens and the links.
 
 ### 5.4 Data: DATA
 

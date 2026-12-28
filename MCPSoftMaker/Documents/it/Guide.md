@@ -61,11 +61,14 @@ Una pagina che lavora resta al suo posto: MCPSoftMaker ti chiede di fermare il l
 | Barra nera | Le schede |
 | Intestazione | Numero, gruppo, nome, framework e cartella, poi OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE e LOCK |
 | EASY, SIMPLE, EXPERT | La vista: guidata per un principiante, solo ciò che serve a un piccolo programma, o tutto. In alto a destra |
-| EASY ASSISTANCE | Apre l'assistente della pagina: una domanda alla volta, con esempi e l'aiuto di un'IA |
+| EASY ASSISTANCE | Apre l'assistente della pagina: una domanda alla volta, con esempi e l'aiuto di un'IA (solo nella vista EASY) |
 | Elenco delle lingue | La lingua dell'interfaccia, in alto a destra |
 | PROJECT | L'albero di tutto il progetto. Un clic apre l'oggetto nella scheda giusta |
-| PALETTE | Ciò che puoi trascinare nell'area di disegno. L'elenco in alto sceglie un settore |
+| PALETTE | Ciò che puoi trascinare nell'area di disegno. L'elenco in alto sceglie un settore. Trascina il suo bordo destro per allargarla e leggere i nomi lunghi. Ogni settore ha almeno otto plug o passi |
+| Elenco sopra il disegno | Sceglie una schermata in DESIGN, un collegamento in LINKS o una funzione in FUNCTIONS. Accanto, DELETE SCREEN, DELETE LINK o DELETE FUNCTION elimina l'oggetto scelto |
+| Show the links<br>Mostra i link | Mostra o nasconde le linee tra i plug in DESIGN |
 | PROPERTIES | Le impostazioni dell'oggetto scelto. Un valore è salvato quando lasci il campo o premi Invio. L'elenco sopra sceglie un plug della schermata, e ACTIONS fa i lavori comuni |
+| Elenco sopra le proprietà | Gli oggetti della pagina aperta: i plug della schermata, gli oggetti del collegamento, i passi della funzione, i dati o i modelli. Le proprietà e le azioni seguono la tua scelta. È in DESIGN, LINKS, FUNCTIONS, DATA e MODELS |
 | Barra in basso | Il risultato dell'ultima azione, o il motivo di un rifiuto |
 
 Scegli il nome del progetto, in cima all'albero, per cambiare il gruppo e la descrizione, mostrare la griglia, chiedere una conferma prima di ogni eliminazione, o sincronizzare dopo ogni generazione.
@@ -793,24 +796,24 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 
 | Campo | Plug |
 | --- | --- |
-| Display | **Label**, **ProgressBar**, **Image**, **TextViewer** |
-| Action | **Button**, **FileDialog** |
+| Display | **Label**, **ProgressBar**, **Image**, **TextViewer**, **Heading** (Titolo di una pagina o di una sua parte), **Badge** (Parola breve che mostra uno stato), **Avatar** (Piccola immagine di una persona o di un'azienda), **Note** (Consiglio o spiegazione solo da leggere) |
+| Action | **Button**, **FileDialog**, **AddButton** (Avvia la funzione che aggiunge qualcosa), **SaveButton** (Avvia la funzione che salva il modulo), **DeleteButton** (Avvia la funzione che rimuove la riga scelta), **SearchButton** (Avvia la funzione che trova le righe), **RefreshButton** (Rilegge i dati), **PrintButton** (Avvia la funzione che stampa), **ExportButton** (Avvia la funzione che scrive un file) |
 | Input | **TextBox**, **PasswordBox**, **TextArea**, **CheckBox**, **RadioButton**, **ComboBox**, **DatePicker**, **Slider** |
-| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer** |
-| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
-| Service | **Scheduler**, **WebRequest** |
-| AI | **AiModel**, **AiChat** |
-| Finance | **PortfolioTable** (Posizioni con costo, valore e guadagno), **BudgetTable** (Budget di ogni mese, con la differenza), **LedgerTable** (Scritture contabili: il dare è sempre uguale all'avere), **LoanCalculator** (Rate di un prestito e relativo piano), **CurrencyConverter** (Importo convertito al tasso di una data scelta) |
+| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer**, **SummaryTable** (Tabella breve con i totali), **RecentList** (Le ultime righe di una tabella), **FavoriteList** (Le righe che l'utente ha scelto di tenere) |
+| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar**, **CardPanel** (Riquadro attorno a cose collegate), **GroupBox** (Campi dello stesso argomento, con titolo), **Sidebar** (Area al lato dello schermo), **Header** (Area in alto nello schermo), **Toolbar** (Area per i pulsanti più usati), **DetailPane** (Area che mostra la riga scelta) |
+| Service | **Scheduler**, **WebRequest**, **ServiceSwitch** (Accende o spegne un servizio del programma), **ConnectionState** (Dice se il servizio risponde), **ServerAddress** (Indirizzo del servizio, scritto dall'utente), **SyncButton** (Chiede al servizio gli ultimi dati), **ServiceLog** (Ciò che il servizio ha risposto), **ServiceTable** (Servizi usati dal programma, da una tabella) |
+| AI | **AiModel**, **AiChat**, **PromptBox** (Domanda o ordine per l'IA), **AnswerBox** (Risposta dell'IA), **AskButton** (Invia la domanda all'IA), **ModelPicker** (Modello che risponde), **AnswerHistory** (Domande e risposte precedenti), **CreativitySlider** (Quanto possono essere libere le risposte) |
+| Finance | **PortfolioTable** (Posizioni con costo, valore e guadagno), **BudgetTable** (Budget di ogni mese, con la differenza), **LedgerTable** (Scritture contabili: il dare è sempre uguale all'avere), **LoanCalculator** (Rate di un prestito e relativo piano), **CurrencyConverter** (Importo convertito al tasso di una data scelta), **AmountInput** (Importo di denaro, controllato mentre si scrive), **TransactionTable** (Pagamenti entrati e usciti), **ExpenseTable** (Spese con data e tipo) |
 | Science | **FunctionPlot** (Curve di una o più funzioni, con zoom e il valore sotto il puntatore), **ScatterPlot** (Punti misurati, con barre di errore e una curva adattata), **Histogram** (Distribuzione di una serie, con il numero di classi), **Heatmap** (Tabella di valori mostrati come colori, con una scala), **SurfacePlot** (Superficie in tre dimensioni che ruota con il puntatore), **SpectrumPlot** (Ampiezza per ogni frequenza di un segnale), **FormulaEditor** (Formula scritta dall'utente, controllata durante la digitazione. È analizzata, mai eseguita come codice), **MatrixGrid** (Matrice che l'utente compila), **UnitConverter** (Valore con la sua unità, convertito esattamente), **StatisticsPanel** (Riepilogo di una serie: numero, media, mediana, deviazione, quartili), **SimulationView** (Disegno di un modello che cambia nel tempo: avvio, pausa, passo e velocità), **SensorInput** (Misure lette da uno strumento, con ora e unità), **MoleculeViewer** (Molecola in tre dimensioni, letta da un file MOL o PDB) |
 | Administration | **LoginForm** (Nome e password, con gli errori e l'accesso in corso), **UserTable** (Utenti del programma: cercare, aggiungere, disattivare), **RoleMatrix** (Permessi di ogni ruolo), **AuditLog** (Chi ha fatto che cosa e quando. Si legge soltanto, non si modifica mai), **CalendarView** (Calendario con eventi: giorno, settimana o mese), **ApprovalList** (Richieste da approvare o rifiutare, con un commento), **DocumentList** (Documenti con le loro versioni e la ricerca), **InvoiceEditor** (Fattura o preventivo: righe, imposte e totale), **EmployeeTable** (Dipendenti e le loro schede), **StockTable** (Scorte con un avviso sotto il minimo), **SignatureBox** (Firma tracciata con il puntatore o il dito), **KpiTile** (Un dato importante con la sua variazione), **PrintPreview** (Pagine come saranno stampate o salvate in PDF), **SettingsForm** (Impostazioni del programma, controllate prima di essere salvate) |
 | Video and audio | **VideoPlayer** (Video con riproduzione, pausa, fotogramma per fotogramma e tempo), **Timeline** (Tracce video e audio: spostare, tagliare e rifilare le clip, con la testina), **MediaBin** (File importati con miniatura e durata, da trascinare sulla timeline), **WaveformView** (Forma di un suono, per sceglierne una parte), **AudioMixer** (Livello, bilanciamento, muto e assolo per ogni traccia), **Equalizer** (Livello di ogni banda di frequenze), **LevelMeter** (Livello del suono, con un segnale quando è troppo forte), **EffectsPanel** (Effetti per la clip scelta e le loro impostazioni), **TransitionsPanel** (Transizioni tra due clip), **ColorPanel** (Colori dell'immagine, con una vista prima e dopo), **SubtitleEditor** (Sottotitoli, letti e salvati in SRT o VTT), **RecorderPanel** (Registra una sorgente che l'utente ha scelto e vede), **ExportPanel** (Scrive il risultato, con l'avanzamento e un modo per fermarsi) |
 | Games | **GameCanvas** (Area in cui il gioco è disegnato, con un passo di tempo fisso), **SpriteView** (Immagine che si muove, con le sue animazioni e i suoi limiti), **TileMap** (Mappa fatta di tessere, con quelle che fermano il giocatore), **Hud** (Informazioni disegnate sopra il gioco), **HealthBar** (Salute o energia di un personaggio), **Inventory** (Oggetti del giocatore: usare, spostare, lasciare), **Minimap** (Piccola mappa con la posizione del giocatore), **DialogueBox** (Discorso di un personaggio e risposte del giocatore), **VirtualJoystick** (Joystick su uno schermo tattile), **GameMenu** (Primo menu e menu di pausa), **LevelSelector** (Livelli, con quelli ancora bloccati), **ScoreBoard** (Migliori punteggi) |
-| Mathematics | **NumberInput** (Numero scritto dall'utente, controllato durante la digitazione), **ResultBox** (Risultato di un calcolo, in sola lettura), **EquationEditor** (Equazione scritta dall'utente e mostrata come in un libro), **GeometryCanvas** (Punti, rette, cerchi e angoli che l'utente sposta), **VectorGrid** (Vettori che l'utente compila), **GraphCanvas** (Grafo di punti e linee, con il percorso più breve) |
-| Physics | **QuantityInput** (Grandezza fisica: un numero con la sua unità nel suggerimento), **CircuitEditor** (Circuito elettrico: componenti, fili, tensione e corrente), **OscilloscopeView** (Segnale nel tempo, con periodo e ampiezza), **TrajectoryView** (Percorso di un corpo in moto, con velocità e forze), **OpticsBench** (Raggi di luce attraverso lenti e specchi), **InstrumentDial** (Quadrante di uno strumento, con limiti e allarme) |
-| Biology | **SequenceEditor** (Sequenza di DNA, RNA o proteina scritta o incollata dall'utente), **SequenceAlignment** (Sequenze allineate, con le differenze a colori), **SpeciesTree** (Albero di parentela tra specie o sequenze), **MicroscopeView** (Immagine al microscopio con la scala, per misurare e contare le cellule), **PlateGrid** (Piastra a pozzetti, con il campione e il valore di ognuno), **PopulationPlot** (Crescita di una o più popolazioni nel tempo) |
-| Communication | **ConversationList** (Conversazioni dell'utente, dalla più recente), **MessageList** (Messaggi di una conversazione, in ordine di tempo), **MessageBox** (Messaggio scritto dall'utente, su più righe), **ContactPicker** (Persona da scegliere tra i contatti), **CallPanel** (Chiamata vocale o video, con la durata), **PresenceLight** (Dice chi è in linea, occupato o assente) |
-| IoT | **SensorGauge** (Livello di un sensore tra il minimo e il massimo), **DeviceSwitch** (Accende o spegne una lampada, un motore o un relè del dispositivo), **DeviceTable** (Oggetti connessi, da una tabella), **SerialConnection** (Sceglie la porta seriale o USB di un dispositivo e lo connette: Arduino, ESP32, ricevitore GPS, strumento), **SerialMonitor** (Righe inviate dal dispositivo. Ognuna può avviare una funzione) |
-| Maps | **MapView** (Mappa con i punti GPS di una tabella. L'utente la sposta, la ingrandisce, sceglie un punto o segna un luogo), **GpsInput** (Posizione GPS scritta dall'utente: latitudine e longitudine, verificate) |
+| Mathematics | **NumberInput** (Numero scritto dall'utente, controllato durante la digitazione), **ResultBox** (Risultato di un calcolo, in sola lettura), **EquationEditor** (Equazione scritta dall'utente e mostrata come in un libro), **GeometryCanvas** (Punti, rette, cerchi e angoli che l'utente sposta), **VectorGrid** (Vettori che l'utente compila), **GraphCanvas** (Grafo di punti e linee, con il percorso più breve), **PercentInput** (Percentuale, controllata mentre si scrive), **NumberSeries** (Numeri di una serie, uno per riga) |
+| Physics | **QuantityInput** (Grandezza fisica: un numero con la sua unità nel suggerimento), **CircuitEditor** (Circuito elettrico: componenti, fili, tensione e corrente), **OscilloscopeView** (Segnale nel tempo, con periodo e ampiezza), **TrajectoryView** (Percorso di un corpo in moto, con velocità e forze), **OpticsBench** (Raggi di luce attraverso lenti e specchi), **InstrumentDial** (Quadrante di uno strumento, con limiti e allarme), **MeasurementTable** (Valori misurati con la loro ora), **QuantitySlider** (Grandezza da cambiare col mouse, fra due limiti) |
+| Biology | **SequenceEditor** (Sequenza di DNA, RNA o proteina scritta o incollata dall'utente), **SequenceAlignment** (Sequenze allineate, con le differenze a colori), **SpeciesTree** (Albero di parentela tra specie o sequenze), **MicroscopeView** (Immagine al microscopio con la scala, per misurare e contare le cellule), **PlateGrid** (Piastra a pozzetti, con il campione e il valore di ognuno), **PopulationPlot** (Crescita di una o più popolazioni nel tempo), **SampleTable** (Campioni con data e origine), **SpeciesPicker** (Specie da scegliere in una tabella) |
+| Communication | **ConversationList** (Conversazioni dell'utente, dalla più recente), **MessageList** (Messaggi di una conversazione, in ordine di tempo), **MessageBox** (Messaggio scritto dall'utente, su più righe), **ContactPicker** (Persona da scegliere tra i contatti), **CallPanel** (Chiamata vocale o video, con la durata), **PresenceLight** (Dice chi è in linea, occupato o assente), **SubjectBox** (Oggetto del messaggio), **AttachmentList** (File che accompagnano il messaggio) |
+| IoT | **SensorGauge** (Livello di un sensore tra il minimo e il massimo), **DeviceSwitch** (Accende o spegne una lampada, un motore o un relè del dispositivo), **DeviceTable** (Oggetti connessi, da una tabella), **SerialConnection** (Sceglie la porta seriale o USB di un dispositivo e lo connette: Arduino, ESP32, ricevitore GPS, strumento), **SerialMonitor** (Righe inviate dal dispositivo. Ognuna può avviare una funzione), **DevicePicker** (Dispositivo da scegliere fra quelli noti), **CommandBox** (Comando da inviare al dispositivo), **ThresholdSlider** (Limite da cui parte un avviso), **BatteryLevel** (Carica rimasta nel dispositivo), **AlarmLight** (Dice se un limite è superato) |
+| Maps | **MapView** (Mappa con i punti GPS di una tabella. L'utente la sposta, la ingrandisce, sceglie un punto o segna un luogo), **GpsInput** (Posizione GPS scritta dall'utente: latitudine e longitudine, verificate), **PlacePicker** (Luogo da scegliere fra quelli salvati), **PlaceList** (Luoghi salvati, da una tabella), **RouteTable** (Tappe di un viaggio, con la distanza), **AddressInput** (Indirizzo postale scritto dall'utente), **DistanceBox** (Distanza in chilometri), **RadiusSlider** (Quanto lontano cercare attorno a un luogo) |
 
 ### Di un'applicazione mobile, in più
 
@@ -822,7 +825,7 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 
 | Campo | Plug |
 | --- | --- |
-| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE** |
+| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE**, **HEAD**, **SEARCH**, **OPTIONS** |
 
 ## Appendice C. Passi di una funzione
 
@@ -849,6 +852,7 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Science | Simulate | Calcola lo stato successivo di un modello |
 | Science | Convert units | Cambia l'unità di un valore |
 | Science | Read measurements | Legge uno strumento o un file di misure |
+| Science | Compute average | Media di valori: (First + Second) / 2 |
 | Administration | Check permission | Si ferma quando l'utente non ha il diritto |
 | Administration | Approve or refuse | Registra la decisione e chi l'ha presa |
 | Administration | Write audit log | Registra chi ha fatto che cosa e quando |
@@ -856,10 +860,15 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Administration | Send email | Invia un messaggio dopo la conferma dell'utente |
 | Administration | Schedule task | Esegue i passi seguenti più tardi o regolarmente |
 | Administration | Back up data | Copia i dati e verifica la copia |
+| Administration | Create task | Aggiunge un'attività a una tabella, con la data |
 | Finance | Calculate loan | Rate e piano di un prestito |
 | Finance | Convert currency | Usa il tasso di una data scelta |
 | Finance | Value portfolio | Valore, guadagno e rischio delle posizioni |
 | Finance | Post entry | Registra una scrittura contabile: dare uguale ad avere |
+| Finance | Compute tax | Imposta su un importo: Amount * Rate / 100 |
+| Finance | Compute discount | Prezzo dopo uno sconto: Price * (1 - Discount / 100) |
+| Finance | Record payment | Aggiunge un pagamento a una tabella |
+| Finance | Find invoices | Trova le fatture che rispettano una condizione |
 | Video and audio | Import media | Legge un video, un suono o un'immagine, e le sue proprietà |
 | Video and audio | Cut clip | Conserva una parte di una clip, senza cambiare il file originale |
 | Video and audio | Join clips | Mette le clip una dopo l'altra, con una transizione |
@@ -867,6 +876,7 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Video and audio | Mix audio | Combina suoni con i loro livelli |
 | Video and audio | Add subtitles | Aggiunge testi con i loro tempi |
 | Video and audio | Export media | Scrive il file finale, con l'avanzamento |
+| Video and audio | Add to playlist | Aggiunge un file alla tabella della playlist |
 | Games | Game loop | Ripete i passi seguenti a ogni passo di tempo |
 | Games | Read player input | Tastiera, mouse, gamepad o tocco |
 | Games | Move object | Cambia una posizione a partire da una velocità |
@@ -880,6 +890,9 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Mobile | Send notification | Messaggio sul telefono, ora o più tardi |
 | Mobile | Vibrate | Breve segnale nella mano |
 | Mobile | Share | Dà un testo o un file a un'altra applicazione |
+| Mobile | Load from server | Legge gli ultimi dati di un servizio web |
+| Mobile | Save on the phone | Conserva i valori, anche senza rete |
+| Mobile | Show alert | Informa l'utente sopra lo schermo |
 | Security | Encrypt data | Cifra un testo o dei byte, con un cifrario classico o post-quantistico |
 | Security | Decrypt data | Rilegge dati che sono stati cifrati |
 | Security | Hash data | Calcola un'impronta dei dati con SHA-2 |
@@ -904,19 +917,33 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Mathematics | Compute matrices | Prodotto, inversa e determinante, dopo il controllo delle dimensioni |
 | Mathematics | Find shortest way | Percorso più breve tra due punti di un grafo |
 | Mathematics | Draw random numbers | Numeri estratti tra due limiti, per una prova o un gioco |
+| Mathematics | Compute percentage | Parte di un tutto: Part / Total * 100 |
+| Mathematics | Round number | Meno cifre: round(Price, 2) |
+| Mathematics | Compare numbers | Il più grande o il più piccolo: max(First, Second) |
 | Physics | Compute motion | Posizione e velocità successive di un corpo dalle sue forze |
 | Physics | Compute circuit | Tensione e corrente in ogni parte di un circuito |
 | Physics | Trace light | Percorso della luce attraverso lenti e specchi |
 | Physics | Compute wave | Altezza di un'onda in ogni luogo e istante |
+| Physics | Compute force | Massa per accelerazione: Mass * 9.81 |
+| Physics | Compute energy | Energia di un corpo in moto: 0.5 * Mass * Speed ^ 2 |
+| Physics | Compute pressure | Forza su una superficie: Force / Area |
+| Physics | Convert temperature | Da Celsius a Fahrenheit: Celsius * 9 / 5 + 32 |
 | Biology | Read sequence | Legge una sequenza di DNA, RNA o proteina, come un file FASTA |
 | Biology | Align sequences | Trova ciò che due sequenze hanno in comune |
 | Biology | Translate sequence | Trasforma il DNA in RNA e in una proteina |
 | Biology | Count cells | Conta e misura le cellule di un'immagine |
 | Biology | Compute growth | Dimensione successiva di una popolazione da crescita e limite |
+| Biology | Record observation | Conserva in una tabella ciò che si è visto, con la data |
+| Biology | Find sample | Trova i campioni che rispettano una condizione |
+| Biology | Compute concentration | Quantità in un volume: Mass / Volume |
 | Communication | Send message | Invia un messaggio a una persona o a un gruppo, con una connessione cifrata |
 | Communication | Receive messages | Legge i nuovi messaggi di una conversazione |
 | Communication | Start call | Chiama una persona, dopo il permesso dell'utente per microfono e fotocamera |
 | Communication | Send file | Invia un file scelto dall'utente, con l'avanzamento |
+| Communication | Add contact | Aggiunge una persona alla tabella dei contatti |
+| Communication | Find contact | Trova una persona nella tabella dei contatti |
+| Communication | Delete message | Rimuove il messaggio scelto |
+| Communication | Invite by email | Apre il programma di posta con un invito |
 | IoT | List serial ports | Nomi delle porte seriali e USB del computer, uno per riga |
 | IoT | Open serial port | Connette un dispositivo: Arduino, ESP32, ricevitore GPS, bilancia, strumento |
 | IoT | Close serial port | Disconnette il dispositivo |
@@ -925,9 +952,19 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | IoT | Read sensor value | Prende un numero in ciò che il dispositivo ha inviato, per esempio temp=21.5 |
 | IoT | Send over MQTT | Invia un messaggio agli oggetti connessi tramite un server MQTT |
 | IoT | Read from MQTT | Aspetta il prossimo messaggio di un oggetto connesso |
+| IoT | Record measurement | Conserva in una tabella il valore di un sensore |
+| IoT | Read last measurements | Legge i valori conservati |
+| IoT | Convert measurement | Valore grezzo in un'unità: Raw * 3.3 / 4095 |
+| IoT | Call device | Interroga un dispositivo che ha un indirizzo web |
+| IoT | Switch device | Accende o spegne un dispositivo con un server MQTT |
 | Maps | Read GPS position | Latitudine e longitudine da un ricevitore GPS, da una riga o da una posizione scritta |
 | Maps | Distance between points | Chilometri tra due posizioni GPS, sulla superficie della Terra |
 | Maps | Show on map | Segna una posizione su una mappa e la mostra |
+| Maps | Save place | Conserva una posizione col nome in una tabella |
+| Maps | Find places | Legge i luoghi salvati che rispettano una condizione |
+| Maps | Delete place | Rimuove il luogo scelto |
+| Maps | Compute travel time | Ore di un viaggio: Distance / Speed |
+| Maps | Convert distance | Da chilometri a miglia: Kilometers * 0.621371 |
 | General | Show message | Informa l'utente |
 | General | Instruction | Qualsiasi altro passo, descritto con parole tue |
 
@@ -1071,9 +1108,14 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | CREATE REST API SERVER | CREA SERVER REST API |
 | CREATE THE FILE | CREA IL FILE |
 | CREATE | CREA |
+| Dark blue | Blu scuro |
+| Dark mode | Modalità scura |
 | DATA | DATI |
 | DECLINE AND QUIT | RIFIUTA ED ESCI |
 | DEFINITION | DEFINIZIONE |
+| DELETE FUNCTION | ELIMINA FUNZIONE |
+| DELETE LINK | ELIMINA LINK |
+| DELETE SCREEN | ELIMINA SCHERMO |
 | DELETE THE TABLE | ELIMINA LA TABELLA |
 | DELETE | ELIMINA |
 | DESIGN | DISEGNO |
@@ -1099,6 +1141,8 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | GraphCanvas | Grafo |
 | I ACCEPT | ACCETTO |
 | IMPORT A PROGRAM | IMPORTA UN PROGRAMMA |
+| Light blue | Azzurro chiaro |
+| Light mode | Modalità chiara |
 | MAKE SOMETHING ELSE HERE | CREA ALTRO QUI |
 | Maps | Mappe |
 | NEW MODEL | NUOVO |
@@ -1107,6 +1151,7 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | SensorGauge | Indicatore del sensore |
 | SerialConnection | Connessione seriale |
 | SerialMonitor | Monitor seriale |
+| Show the links | Mostra i link |
 | TRAIN AGAIN OR CHANGE | RIADDESTRA O MODIFICA |
 | PLUG IT IN A SCREEN | METTI IN UNA SCHERMATA |
 | TOOL OF THE AGENTS | STRUMENTO DEGLI AGENTI |

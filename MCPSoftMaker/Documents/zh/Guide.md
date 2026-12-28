@@ -61,11 +61,14 @@ MCPSoftMaker 是二合一的程序：
 | 黑色栏 | 选项卡 |
 | 标题栏 | 编号、组、名称、框架和文件夹，然后是 OPEN EDITOR、SOURCE FOLDER、SYNCHRONIZE 和 LOCK |
 | EASY、SIMPLE、EXPERT | 视图：为初学者提供引导，只显示小程序所需的内容，或显示全部。位于右上角 |
-| EASY ASSISTANCE | 打开此页面的助手：每次一个问题，附有示例和 AI 的帮助 |
+| EASY ASSISTANCE | 打开此页面的助手：每次一个问题，附有示例和 AI 的帮助(仅在 EASY 视图中) |
 | 语言列表 | 界面语言，位于右上角 |
 | PROJECT | 整个项目的树形图。单击会在相应的选项卡中打开对象 |
-| PALETTE | 可以拖到绘图区的内容。顶部的列表用于选择领域 |
+| PALETTE | 可以拖到绘图区的内容。顶部的列表用于选择领域。拖动其右边缘可以加宽，以便看清较长的名称。每个领域至少有八个插件或步骤 |
+| 绘图上方的列表 | 在 DESIGN 中选择屏幕，在 LINKS 中选择链接，在 FUNCTIONS 中选择函数。旁边的 DELETE SCREEN、DELETE LINK 或 DELETE FUNCTION 会删除所选对象 |
+| Show the links<br>显示链接 | 在 DESIGN 中显示或隐藏插件之间的连线 |
 | PROPERTIES | 所选对象的设置。离开字段或按 Enter 键时会保存值。上方的列表用于选择屏幕的插件，ACTIONS 用于完成常见工作 |
+| 属性上方的列表 | 当前页面的对象：屏幕的插件、链接的对象、函数的步骤、数据或模型。属性和操作随您的选择而变化。它位于 DESIGN、LINKS、FUNCTIONS、DATA 和 MODELS 中 |
 | 底部栏 | 上次操作的结果，或被拒绝的原因 |
 
 选择树顶部的项目名称，可以更改其组和说明、显示网格、在每次删除前要求确认，或在每次生成后同步。
@@ -793,24 +796,24 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | 字段 | 插件 |
 | --- | --- |
-| Display | **Label**, **ProgressBar**, **Image**, **TextViewer** |
-| Action | **Button**, **FileDialog** |
+| Display | **Label**, **ProgressBar**, **Image**, **TextViewer**, **Heading** (页面或其一部分的标题), **Badge** (显示状态的短词), **Avatar** (个人或公司的小图片), **Note** (用户只能阅读的建议或解释) |
+| Action | **Button**, **FileDialog**, **AddButton** (启动添加内容的函数), **SaveButton** (启动保存表单的函数), **DeleteButton** (启动删除所选行的函数), **SearchButton** (启动查找行的函数), **RefreshButton** (重新读取数据), **PrintButton** (启动打印函数), **ExportButton** (启动写入文件的函数) |
 | Input | **TextBox**, **PasswordBox**, **TextArea**, **CheckBox**, **RadioButton**, **ComboBox**, **DatePicker**, **Slider** |
-| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer** |
-| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar** |
-| Service | **Scheduler**, **WebRequest** |
-| AI | **AiModel**, **AiChat** |
-| Finance | **PortfolioTable** (持仓及其成本、价值和收益), **BudgetTable** (每月预算及差额), **LedgerTable** (会计分录：借方始终等于贷方), **LoanCalculator** (贷款的还款额及其还款计划), **CurrencyConverter** (按指定日期的汇率换算的金额) |
+| Data | **ListBox**, **DataGrid**, **TreeView**, **Chart**, **FileViewer**, **SummaryTable** (带合计的小表), **RecentList** (表的最后几行), **FavoriteList** (用户选择保留的行) |
+| Structure | **Panel**, **Tabs**, **Menu**, **StatusBar**, **CardPanel** (把相关内容放在一起的框), **GroupBox** (同一主题的字段，带标题), **Sidebar** (屏幕侧面的区域), **Header** (屏幕顶部的区域), **Toolbar** (放置最常用按钮的区域), **DetailPane** (显示所选行的区域) |
+| Service | **Scheduler**, **WebRequest**, **ServiceSwitch** (打开或关闭程序的服务), **ConnectionState** (说明服务是否应答), **ServerAddress** (用户输入的服务地址), **SyncButton** (向服务请求最新数据), **ServiceLog** (服务的应答内容), **ServiceTable** (程序使用的服务，来自一个表) |
+| AI | **AiModel**, **AiChat**, **PromptBox** (给人工智能的问题或指令), **AnswerBox** (AI 的回答), **AskButton** (把问题发送给人工智能), **ModelPicker** (负责回答的模型), **AnswerHistory** (以前的问题和回答), **CreativitySlider** (回答的自由程度) |
+| Finance | **PortfolioTable** (持仓及其成本、价值和收益), **BudgetTable** (每月预算及差额), **LedgerTable** (会计分录：借方始终等于贷方), **LoanCalculator** (贷款的还款额及其还款计划), **CurrencyConverter** (按指定日期的汇率换算的金额), **AmountInput** (金额，输入时检查), **TransactionTable** (收入和支出的款项), **ExpenseTable** (带日期和类别的支出) |
 | Science | **FunctionPlot** (一个或多个函数的曲线，可缩放并显示指针处的值), **ScatterPlot** (测量点，带误差线和拟合曲线), **Histogram** (数据序列的分布，可设定组数), **Heatmap** (以颜色显示的数值表，带刻度), **SurfacePlot** (随指针旋转的三维曲面), **SpectrumPlot** (信号中各频率的振幅), **FormulaEditor** (由用户编写并在输入时检查的公式。只解析，绝不作为代码运行), **MatrixGrid** (由用户填写的矩阵), **UnitConverter** (带单位的数值，精确换算), **StatisticsPanel** (数据序列摘要：数量、平均值、中位数、偏差、四分位数), **SimulationView** (随时间变化的模型图：开始、暂停、单步和速度), **SensorInput** (从仪器读取的测量值，带时间和单位), **MoleculeViewer** (从 MOL 或 PDB 文件读取的三维分子) |
 | Administration | **LoginForm** (姓名和密码，显示错误和登录进度), **UserTable** (程序的用户：搜索、添加、停用), **RoleMatrix** (每个角色的权限), **AuditLog** (谁在何时做了什么。只读，绝不更改), **CalendarView** (带事件的日历：日、周或月), **ApprovalList** (待批准或拒绝的请求，可附评论), **DocumentList** (文档及其版本和搜索), **InvoiceEditor** (发票或报价单：明细、税费和总计), **EmployeeTable** (员工及其档案), **StockTable** (库存，低于最小值时提醒), **SignatureBox** (用指针或手指绘制的签名), **KpiTile** (一个重要数字及其变化), **PrintPreview** (打印或保存为 PDF 时的页面效果), **SettingsForm** (程序设置，保存前会检查) |
 | Video and audio | **VideoPlayer** (视频，带播放、暂停、逐帧和时间), **Timeline** (视频和音频轨道：移动、剪切和修剪片段，带播放头), **MediaBin** (导入的文件，带缩略图和时长，可拖到时间线上), **WaveformView** (声音的波形，用于选择其中一部分), **AudioMixer** (每条轨道的音量、平衡、静音和独奏), **Equalizer** (每个频段的电平), **LevelMeter** (声音的电平，过大时有提示), **EffectsPanel** (所选片段的效果及其设置), **TransitionsPanel** (两个片段之间的过渡), **ColorPanel** (图像的颜色，带前后对比视图), **SubtitleEditor** (字幕，以 SRT 或 VTT 格式读取和保存), **RecorderPanel** (录制用户已选择并能看到的来源), **ExportPanel** (写出结果，显示进度并可停止) |
 | Games | **GameCanvas** (绘制游戏的区域，使用固定时间步长), **SpriteView** (会移动的图像，带动画和边界), **TileMap** (由图块组成的地图，其中一些会阻挡玩家), **Hud** (绘制在游戏上方的信息), **HealthBar** (角色的生命值或能量), **Inventory** (玩家的物品：使用、移动、丢弃), **Minimap** (显示玩家位置的小地图), **DialogueBox** (角色的话语和玩家的回答), **VirtualJoystick** (触摸屏上的摇杆), **GameMenu** (开始菜单和暂停菜单), **LevelSelector** (关卡，包括仍被锁定的关卡), **ScoreBoard** (最高得分) |
-| Mathematics | **NumberInput** (用户输入的数字，输入时检查), **ResultBox** (计算的结果，只读), **EquationEditor** (用户书写、像书中一样显示的方程), **GeometryCanvas** (用户可以移动的点、直线、圆和角), **VectorGrid** (由用户填写的向量), **GraphCanvas** (由点和连线组成的图，带最短路径) |
-| Physics | **QuantityInput** (物理量：数字及提示中的单位), **CircuitEditor** (电路：元件、导线、电压和电流), **OscilloscopeView** (随时间绘制的信号，带周期和幅度), **TrajectoryView** (运动物体的路径，带速度和受力), **OpticsBench** (穿过透镜和反射镜的光线), **InstrumentDial** (仪器的表盘，带界限和警报) |
-| Biology | **SequenceEditor** (用户输入或粘贴的 DNA、RNA 或蛋白质序列), **SequenceAlignment** (已比对的序列，用颜色显示差异), **SpeciesTree** (物种或序列之间的亲缘树), **MicroscopeView** (带比例尺的显微图像，用于测量和计数细胞), **PlateGrid** (孔板，带每个孔的样品和数值), **PopulationPlot** (一个或多个种群随时间的增长) |
-| Communication | **ConversationList** (用户的对话，最近的在前), **MessageList** (一个对话的消息，按时间排列), **MessageBox** (用户书写的多行消息), **ContactPicker** (从联系人中选择的人), **CallPanel** (语音或视频通话，带时长), **PresenceLight** (显示谁在线、忙碌或离开) |
-| IoT | **SensorGauge** (传感器的数值在最小值与最大值之间的位置), **DeviceSwitch** (打开或关闭设备的灯、电机或继电器), **DeviceTable** (来自表的联网设备), **SerialConnection** (选择设备的串口或 USB 端口并连接：Arduino、ESP32、GPS 接收器、仪器), **SerialMonitor** (设备发送的各行。每一行都可以启动一个函数) |
-| Maps | **MapView** (显示表中 GPS 点的地图。用户可以移动、放大、选择一个点或标记一个地点), **GpsInput** (用户输入的 GPS 位置：纬度和经度，会被检查) |
+| Mathematics | **NumberInput** (用户输入的数字，输入时检查), **ResultBox** (计算的结果，只读), **EquationEditor** (用户书写、像书中一样显示的方程), **GeometryCanvas** (用户可以移动的点、直线、圆和角), **VectorGrid** (由用户填写的向量), **GraphCanvas** (由点和连线组成的图，带最短路径), **PercentInput** (百分比，输入时检查), **NumberSeries** (数列中的数，每行一个) |
+| Physics | **QuantityInput** (物理量：数字及提示中的单位), **CircuitEditor** (电路：元件、导线、电压和电流), **OscilloscopeView** (随时间绘制的信号，带周期和幅度), **TrajectoryView** (运动物体的路径，带速度和受力), **OpticsBench** (穿过透镜和反射镜的光线), **InstrumentDial** (仪器的表盘，带界限和警报), **MeasurementTable** (带时间的测量值), **QuantitySlider** (用鼠标在两个限值之间改变的量) |
+| Biology | **SequenceEditor** (用户输入或粘贴的 DNA、RNA 或蛋白质序列), **SequenceAlignment** (已比对的序列，用颜色显示差异), **SpeciesTree** (物种或序列之间的亲缘树), **MicroscopeView** (带比例尺的显微图像，用于测量和计数细胞), **PlateGrid** (孔板，带每个孔的样品和数值), **PopulationPlot** (一个或多个种群随时间的增长), **SampleTable** (带日期和来源的样本), **SpeciesPicker** (从表中选择的物种) |
+| Communication | **ConversationList** (用户的对话，最近的在前), **MessageList** (一个对话的消息，按时间排列), **MessageBox** (用户书写的多行消息), **ContactPicker** (从联系人中选择的人), **CallPanel** (语音或视频通话，带时长), **PresenceLight** (显示谁在线、忙碌或离开), **SubjectBox** (消息的主题), **AttachmentList** (随消息一起的文件) |
+| IoT | **SensorGauge** (传感器的数值在最小值与最大值之间的位置), **DeviceSwitch** (打开或关闭设备的灯、电机或继电器), **DeviceTable** (来自表的联网设备), **SerialConnection** (选择设备的串口或 USB 端口并连接：Arduino、ESP32、GPS 接收器、仪器), **SerialMonitor** (设备发送的各行。每一行都可以启动一个函数), **DevicePicker** (从已知设备中选择), **CommandBox** (要发送给设备的命令), **ThresholdSlider** (触发警报的界限), **BatteryLevel** (设备剩余的电量), **AlarmLight** (说明是否超过界限) |
+| Maps | **MapView** (显示表中 GPS 点的地图。用户可以移动、放大、选择一个点或标记一个地点), **GpsInput** (用户输入的 GPS 位置：纬度和经度，会被检查), **PlacePicker** (从已保存的地点中选择), **PlaceList** (已保存的地点，来自一个表), **RouteTable** (行程的各段及其距离), **AddressInput** (用户输入的邮寄地址), **DistanceBox** (以公里为单位的距离), **RadiusSlider** (围绕一个地点搜索的范围) |
 
 ### 移动应用另有的插件
 
@@ -822,7 +825,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 | 字段 | 插件 |
 | --- | --- |
-| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE** |
+| Endpoint | **GET**, **POST**, **PUT**, **PATCH**, **DELETE**, **HEAD**, **SEARCH**, **OPTIONS** |
 
 ## 附录 C. 函数的步骤
 
@@ -849,6 +852,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Science | Simulate | 计算模型的下一个状态 |
 | Science | Convert units | 更改数值的单位 |
 | Science | Read measurements | 读取仪器或测量文件 |
+| Science | Compute average | 数值的平均：(First + Second) / 2 |
 | Administration | Check permission | 用户没有权限时停止 |
 | Administration | Approve or refuse | 记录决定及做出决定的人 |
 | Administration | Write audit log | 记录谁在何时做了什么 |
@@ -856,10 +860,15 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration | Send email | 在用户确认后发送消息 |
 | Administration | Schedule task | 稍后或定期运行后面的步骤 |
 | Administration | Back up data | 复制数据并检查副本 |
+| Administration | Create task | 把任务及日期添加到表中 |
 | Finance | Calculate loan | 贷款的还款额和还款计划 |
 | Finance | Convert currency | 使用指定日期的汇率 |
 | Finance | Value portfolio | 持仓的价值、收益和风险 |
 | Finance | Post entry | 记录会计分录：借方等于贷方 |
+| Finance | Compute tax | 金额的税：Amount * Rate / 100 |
+| Finance | Compute discount | 折扣后的价格：Price * (1 - Discount / 100) |
+| Finance | Record payment | 把付款添加到表中 |
+| Finance | Find invoices | 查找符合条件的发票 |
 | Video and audio | Import media | 读取视频、声音或图像及其属性 |
 | Video and audio | Cut clip | 保留片段的一部分，不更改原始文件 |
 | Video and audio | Join clips | 把片段依次排列，并加入过渡 |
@@ -867,6 +876,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Video and audio | Mix audio | 按电平合并声音 |
 | Video and audio | Add subtitles | 添加带时间的文本 |
 | Video and audio | Export media | 写出最终文件，并显示进度 |
+| Video and audio | Add to playlist | 把文件添加到播放列表的表中 |
 | Games | Game loop | 在每个时间步重复后面的步骤 |
 | Games | Read player input | 键盘、鼠标、手柄或触摸 |
 | Games | Move object | 根据速度改变位置 |
@@ -880,6 +890,9 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Mobile | Send notification | 手机上的消息，立即或稍后 |
 | Mobile | Vibrate | 手中的短促信号 |
 | Mobile | Share | 把文本或文件交给其他应用 |
+| Mobile | Load from server | 读取网络服务的最新数据 |
+| Mobile | Save on the phone | 保存数值，无网络也可以 |
+| Mobile | Show alert | 在屏幕上方通知用户 |
 | Security | Encrypt data | 用经典或后量子密码加密文本或字节 |
 | Security | Decrypt data | 读回已加密的数据 |
 | Security | Hash data | 用 SHA-2 计算数据的指纹 |
@@ -904,19 +917,33 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Mathematics | Compute matrices | 检查尺寸后计算乘积、逆和行列式 |
 | Mathematics | Find shortest way | 图中两点之间最近的路径 |
 | Mathematics | Draw random numbers | 在两个界限之间抽取数字，用于试验或游戏 |
+| Mathematics | Compute percentage | 整体的一部分：Part / Total * 100 |
+| Mathematics | Round number | 减少位数：round(Price, 2) |
+| Mathematics | Compare numbers | 最大或最小：max(First, Second) |
 | Physics | Compute motion | 根据受力计算物体的下一个位置和速度 |
 | Physics | Compute circuit | 电路每个部分的电压和电流 |
 | Physics | Trace light | 光穿过透镜和反射镜的路径 |
 | Physics | Compute wave | 波在每个位置和时刻的高度 |
+| Physics | Compute force | 质量乘以加速度：Mass * 9.81 |
+| Physics | Compute energy | 运动物体的能量：0.5 * Mass * Speed ^ 2 |
+| Physics | Compute pressure | 作用在表面上的力：Force / Area |
+| Physics | Convert temperature | 摄氏转华氏：Celsius * 9 / 5 + 32 |
 | Biology | Read sequence | 读取 DNA、RNA 或蛋白质序列，例如 FASTA 文件 |
 | Biology | Align sequences | 找出两个序列的共同之处 |
 | Biology | Translate sequence | 把 DNA 变成 RNA，再变成蛋白质 |
 | Biology | Count cells | 计数并测量图像中的细胞 |
 | Biology | Compute growth | 根据增长和上限计算种群的下一个大小 |
+| Biology | Record observation | 把所见内容及日期保存到表中 |
+| Biology | Find sample | 查找符合条件的样本 |
+| Biology | Compute concentration | 体积中的量：Mass / Volume |
 | Communication | Send message | 通过加密连接向个人或群组发送消息 |
 | Communication | Receive messages | 读取对话中的新消息 |
 | Communication | Start call | 在用户允许麦克风和摄像头后呼叫某人 |
 | Communication | Send file | 发送用户选择的文件，并显示进度 |
+| Communication | Add contact | 把一个人添加到联系人表 |
+| Communication | Find contact | 在联系人表中查找一个人 |
+| Communication | Delete message | 删除所选的消息 |
+| Communication | Invite by email | 打开邮件程序并附上邀请 |
 | IoT | List serial ports | 计算机的串口和 USB 端口名称，每行一个 |
 | IoT | Open serial port | 连接设备：Arduino、ESP32、GPS 接收器、秤、仪器 |
 | IoT | Close serial port | 断开设备 |
@@ -925,9 +952,19 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | IoT | Read sensor value | 从设备发送的内容中取一个数，例如 temp=21.5 |
 | IoT | Send over MQTT | 通过 MQTT 服务器向联网设备发送消息 |
 | IoT | Read from MQTT | 等待联网设备的下一条消息 |
+| IoT | Record measurement | 把传感器的数值保存到表中 |
+| IoT | Read last measurements | 读取已保存的数值 |
+| IoT | Convert measurement | 原始值转为单位：Raw * 3.3 / 4095 |
+| IoT | Call device | 询问有网址的设备 |
+| IoT | Switch device | 通过 MQTT 服务器打开或关闭设备 |
 | Maps | Read GPS position | 来自 GPS 接收器、一行文字或输入位置的纬度和经度 |
 | Maps | Distance between points | 沿地球表面两个 GPS 位置之间的公里数 |
 | Maps | Show on map | 在地图上标记一个位置并显示它 |
+| Maps | Save place | 把位置及名称保存到表中 |
+| Maps | Find places | 读取符合条件的已保存地点 |
+| Maps | Delete place | 删除所选的地点 |
+| Maps | Compute travel time | 行程的小时数：Distance / Speed |
+| Maps | Convert distance | 公里转英里：Kilometers * 0.621371 |
 | General | Show message | 通知用户 |
 | General | Instruction | 任何其他步骤，用您自己的话描述 |
 
@@ -1071,9 +1108,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | CREATE REST API SERVER | 创建 REST API 服务器 |
 | CREATE THE FILE | 创建文件 |
 | CREATE | 创建 |
+| Dark blue | 深蓝 |
+| Dark mode | 深色模式 |
 | DATA | 数据 |
 | DECLINE AND QUIT | 拒绝并退出 |
 | DEFINITION | 定义 |
+| DELETE FUNCTION | 删除函数 |
+| DELETE LINK | 删除链接 |
+| DELETE SCREEN | 删除屏幕 |
 | DELETE THE TABLE | 删除表 |
 | DELETE | 删除 |
 | DESIGN | 设计 |
@@ -1099,6 +1141,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | GraphCanvas | 图论画板 |
 | I ACCEPT | 我接受 |
 | IMPORT A PROGRAM | 导入程序 |
+| Light blue | 浅蓝 |
+| Light mode | 浅色模式 |
 | MAKE SOMETHING ELSE HERE | 在这里再做点别的 |
 | Maps | 地图 |
 | NEW MODEL | 新建模型 |
@@ -1107,6 +1151,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | SensorGauge | 传感器仪表 |
 | SerialConnection | 串口连接 |
 | SerialMonitor | 串口监视器 |
+| Show the links | 显示链接 |
 | TRAIN AGAIN OR CHANGE | 再训练或修改 |
 | PLUG IT IN A SCREEN | 放入屏幕 |
 | TOOL OF THE AGENTS | 智能体的工具 |

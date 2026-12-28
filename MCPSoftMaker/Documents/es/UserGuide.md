@@ -78,9 +78,15 @@ Abra la lista de arriba a la derecha de la ventana: inglés, francés, alemán, 
 
 Lo que usted escribe, los ejemplos y los diseños quedan como están. Los documentos dan las palabras de la interfaz en inglés, como en sus imágenes; el apéndice E de cada [guía de referencia](Guide.md) traducida las da en su idioma.
 
-El botón con la luna o el sol, junto a SIMPLE y EXPERT, pasa al modo oscuro o al claro. Esta elección también se guarda.
+El botón con un pequeño dibujo (sol, luna, nube o estrella), junto a la lista de idiomas, abre los cuatro temas de la ventana: **Light mode** (claro), **Dark mode** (oscuro), **Light blue** (azul claro) y **Dark blue** (azul oscuro). Esta elección también se guarda.
 
-![DESIGN](../images/design-dark.png)
+![DESIGN](../images/design-sky.png)
+
+*El tema Light blue.*
+
+![DESIGN](../images/design-night.png)
+
+*El tema Dark blue.*
 
 ### 2.5 Conectarlo a Claude Code
 
@@ -180,7 +186,7 @@ Puede cambiar en cualquier momento: no se pierde nada, y la elección se guarda 
 
 ### EASY ASSISTANCE
 
-El botón **EASY ASSISTANCE** (AYUDA FÁCIL) abre un asistente que crea con usted en la página abierta, una pregunta cada vez. Está en las nueve páginas: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT y RUN. En las vistas SIMPLE y EXPERT, el botón está arriba, junto al nombre del proyecto.
+El botón **EASY ASSISTANCE** (AYUDA FÁCIL) abre un asistente que crea con usted en la página abierta, una pregunta cada vez. Está en las nueve páginas: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT y RUN. El botón solo aparece en la vista EASY.
 
 ![EASY](../images/easy.png)
 
@@ -268,6 +274,8 @@ Todo se guarda mientras trabaja: no hay botón para guardar.
 3. Para cada paso, elija a la derecha el objeto que usa y escriba el detalle.
 4. Después de una **Condition**, llame a los enlaces `yes` y `no`.
 5. Cuando ningún paso sirva, use **Instruction** y descríbalo con sus palabras.
+
+La lista encima del dibujo da todas las funciones del proyecto, y **DELETE FUNCTION** elimina la elegida. DESIGN y LINKS tienen la misma lista para las pantallas y los enlaces.
 
 ### 5.4 Datos: DATA
 

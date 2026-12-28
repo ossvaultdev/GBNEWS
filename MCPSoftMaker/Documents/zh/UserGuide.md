@@ -78,9 +78,15 @@ git config --global user.email "you@example.com"
 
 您编写的内容、示例和设计保持不变。文档中的界面词语为英文，与图片一致；每份译文[参考指南](Guide.md)的附录 E 给出对应语言的词语。
 
-SIMPLE 和 EXPERT 旁边带月亮或太阳的按钮可切换到深色或浅色模式。此选择也会保留。
+语言列表旁边带小图案（太阳、月亮、云或星星）的按钮可打开窗口的四个主题：**Light mode**（浅色）、**Dark mode**（深色）、**Light blue**（浅蓝）和 **Dark blue**（深蓝）。此选择也会保留。
 
-![DESIGN](../images/design-dark.png)
+![DESIGN](../images/design-sky.png)
+
+*Light blue 主题。*
+
+![DESIGN](../images/design-night.png)
+
+*Dark blue 主题。*
 
 ### 2.5 连接到 Claude Code
 
@@ -180,7 +186,7 @@ claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/
 
 ### EASY ASSISTANCE
 
-**EASY ASSISTANCE**（轻松助手）按钮会打开一个助手，在当前页面中与您一起创建，每次只问一个问题。九个页面都有它：DESIGN、LINKS、FUNCTIONS、DATA、MODELS、AGENTS、CLAUDE TOOLS、CODE AGENT 和 RUN。在 SIMPLE 和 EXPERT 视图中，该按钮位于上方，在项目名称旁边。
+**EASY ASSISTANCE**（轻松助手）按钮会打开一个助手，在当前页面中与您一起创建，每次只问一个问题。九个页面都有它：DESIGN、LINKS、FUNCTIONS、DATA、MODELS、AGENTS、CLAUDE TOOLS、CODE AGENT 和 RUN。该按钮只在 EASY 视图中显示。
 
 ![EASY](../images/easy.png)
 
@@ -268,6 +274,8 @@ MCPSoftMaker 根据名称推断类型和链接：*Date* 是日期，*Orders* 中
 3. 对每个步骤，在右侧选择它使用的对象，并写出详细内容。
 4. 在 **Condition** 之后，把链接命名为 `yes` 和 `no`。
 5. 没有合适的步骤时，使用 **Instruction** 并用您自己的话描述。
+
+绘图上方的列表包含项目的所有函数，**DELETE FUNCTION** 会删除所选函数。DESIGN 和 LINKS 也有同样的列表，分别用于屏幕和链接。
 
 ### 5.4 数据：DATA
 

@@ -32,7 +32,7 @@ Escriba lo que gestiona el programa, vea sus pantallas mientras escribe, pruébe
 - **Varias bases de datos**: enlaces entre sus tablas, índices para una lectura más rápida, y un visor, VIEWER, que las dibuja todas.
 - **Pantallas listas**: 127 conjuntos en doce campos, entre ellos finanzas, sistema, red, OS y comunicación. El puntero muestra una imagen de cada uno. Cada uno de los doce campos tiene al menos diez conjuntos.
 - **Ciencias y mensajes**: plugs, pasos y pantallas listas para matemáticas, física, biología y comunicación, con fórmulas que calculan de verdad.
-- **Claro u oscuro**: el botón con la luna o el sol, arriba a la derecha.
+- **Cuatro temas**: claro, oscuro, azul claro y azul oscuro, con el pequeño dibujo de arriba a la derecha.
 - **Dispositivos y mapas**: lea un sensor o controle una placa por USB, puerto serie o MQTT, con un dispositivo simulado para empezar; muestre puntos GPS en un mapa y mida distancias.
 - **DELETE**: elimina un proyecto, su carpeta y su repositorio de GitHub, después de una confirmación.
 

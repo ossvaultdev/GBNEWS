@@ -32,7 +32,7 @@ Schreiben Sie, was das Programm verwaltet, sehen Sie dabei seine Bildschirme, pr
 - **Mehrere Datenbanken**: Verbindungen zwischen ihren Tabellen, Indizes für schnelleres Lesen und eine Ansicht, VIEWER, die alle zeichnet.
 - **Fertige Bildschirme**: 127 Sätze aus zwölf Gebieten, darunter Finanzen, System, Netzwerk, OS und Kommunikation. Der Zeiger zeigt ein Bild von jedem. Jedes der zwölf Gebiete hat mindestens zehn Sätze.
 - **Wissenschaft und Nachrichten**: Plugs, Schritte und fertige Bildschirme für Mathematik, Physik, Biologie und Kommunikation, mit Formeln, die wirklich rechnen.
-- **Hell oder dunkel**: die Schaltfläche mit dem Mond oder der Sonne oben rechts.
+- **Vier Farbschemas**: hell, dunkel, hellblau und dunkelblau, mit der kleinen Zeichnung oben rechts.
 - **Geräte und Karten**: Lesen Sie einen Sensor oder steuern Sie eine Platine über USB, serielle Schnittstelle oder MQTT, zu Beginn mit einem simulierten Gerät; zeigen Sie GPS-Punkte auf einer Karte und messen Sie Entfernungen.
 - **DELETE**: löscht nach einer Bestätigung ein Projekt, seinen Ordner und sein GitHub-Repository.
 
