@@ -550,7 +550,7 @@ Elimina per sempre il disegno, la cartella del progetto e il suo repository su G
 
 *EXAMPLES.*
 
-75 esempi coprono ogni framework e questi settori: primi passi, intelligenza artificiale, aziende, finanza, giochi, media, applicazioni mobili, scienza e istruzione, sicurezza, API web e siti web. 28 sono programmi funzionanti con i loro test; 47 sono disegni. L'elenco completo è in `MCPSoftMaker/Examples/README.md`.
+77 esempi coprono ogni framework e questi settori: primi passi, intelligenza artificiale, aziende, finanza, giochi, media, applicazioni mobili, scienza e istruzione, sicurezza, API web e siti web. 30 sono programmi funzionanti con i loro test; 47 sono disegni. L'elenco completo è in `MCPSoftMaker/Examples/README.md`.
 
 Un esempio è una cartella con lo stesso contenuto di un progetto esportato. Per aggiungere il tuo:
 
@@ -690,6 +690,26 @@ Un progetto C# può anche essere **offuscato e protetto** alla finalizzazione. L
 
 La tavolozza FUNCTIONS ha un gruppo **Email** perché un programma possa usare la posta come client, come server o entrambi. Un client apre una casella e invia con SMTP, legge con IMAP o POP3, compone un messaggio con i suoi allegati e lo consegna. Un server resta in ascolto dei messaggi con SMTP su IPv4 e IPv6 e li prende uno per uno. Per l'elaborazione, un messaggio ricevuto viene analizzato nelle sue parti e la posta in arrivo viene filtrata con regole sul mittente, l'oggetto o il contenuto. Claude Code li scrive con la libreria di posta del progetto, come MailKit per C#; non viene inviato nulla finché il programma non è in esecuzione, e il design registra solo l'intento e i nomi, mai un account né una password.
 
+### Dispositivi: USB, porta seriale e MQTT
+
+I plug **IoT** collegano un programma a una scheda o a uno strumento: Arduino, ESP32, ricevitore GPS, bilancia. **SerialConnection** sceglie la porta e la sua velocità, e **SerialMonitor** mostra le righe che arrivano: ognuna può avviare una funzione. **SensorGauge** mostra un valore, **DeviceSwitch** invia un ordine e **DeviceTable** elenca gli oggetti.
+
+- **Read sensor value** prende un numero dal suo nome: `temp` nella riga `temp=21.5;hum=48`.
+- La porta **Simulator** è un dispositivo che non esiste. Invia una temperatura, un'umidità, una luce e una posizione GPS, per provare il programma senza l'hardware.
+- **Send over MQTT** e **Read from MQTT** parlano con gli oggetti connessi tramite un server: `mqtt://` o, cifrato, `mqtts://`. La password resta in una variabile d'ambiente.
+- Un telefono non dà una porta seriale alle sue applicazioni: lì usa MQTT. MCPSoftMaker scrive queste parti in C# e in Python; in un altro linguaggio le scrive l'agente.
+
+![SensorStation](../images/devices.png)
+
+*DESIGN: SensorStation.*
+
+### Mappe e posizioni GPS
+
+**MapView** mostra i punti di una tabella su una mappa che l'utente sposta e ingrandisce. Indica i campi della latitudine, della longitudine e del nome. **GpsInput** controlla una posizione scritta, **Read GPS position** legge un ricevitore, **Distance between points** dà i chilometri e **Show on map** segna un luogo.
+
+- Lo sfondo viene da OpenStreetMap e richiede Internet. **Address of another background** accetta l'indirizzo di un altro server di mappe, con `{z}`, `{x}` e `{y}`. Con **None** si disegnano solo i punti.
+- Lascia la dicitura «© OpenStreetMap contributors» sulla mappa e leggi le condizioni d'uso del suo server prima di dare il programma a molte persone.
+
 ## 20. Struttura del codice sorgente
 
 | Cartella | Contenuto |
@@ -714,13 +734,14 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 - I programmi che MCPSoftMaker scrive da solo sono stati costruiti e provati con i framework C# citati nel capitolo 11. La versione mobile è stata provata solo su un computer.
 - MCPSoftMaker è compilato, installato e provato su Windows, Linux (Ubuntu) e macOS da GitHub Actions. Su macOS vengono eseguiti tutti i test tranne quello che verifica che la disposizione sia la stessa in tutte le lingue, che dipende dalla misura del testo del sistema. Su Linux e macOS nessuno ha ancora usato la sua finestra a mano. Un altro sistema Unix, come FreeBSD, richiede una versione di .NET 11 apposita, e non è stato provato.
 - Su Linux e macOS, **STOP** chiude subito un programma finalizzato con una finestra, senza chiedere di salvare.
-- I 28 esempi funzionanti sono stati compilati, e i loro test riescono. I 47 disegni sono stati importati; i programmi che Claude Code scrive a partire da essi non sono stati provati.
+- I 30 esempi funzionanti sono stati compilati, e i loro test riescono. I 47 disegni sono stati importati; i programmi che Claude Code scrive a partire da essi non sono stati provati.
 - RUN e FINALIZE sono stati provati con progetti C#, Python e Rust. I comandi per Node.js e Java sono quelli del loro README, ma non sono stati provati da RUN.
 - La finestra Kivy e il progetto Java per Android non sono stati eseguiti. Nessuna applicazione è stata installata su un telefono. .NET MAUI per computer è stato avviato su Windows, non su un Mac.
 - I Dockerfile e i workflow GitHub Actions non sono stati eseguiti.
 - Gli agenti sono stati provati con server Claude e Ollama simulati.
 - L'interfaccia e i documenti inglesi sono il riferimento: le traduzioni sono state scritte da Claude e non sono state verificate da persone madrelingua.
 - I programmi Python che MCPSoftMaker scrive sono stati provati su Windows, con Python 3.13.
+- La porta seriale è stata provata con un dispositivo simulato e MQTT con un server di prova: nessuna scheda reale e nessun ricevitore GPS sono stati collegati.
 - Gli installatori di PACKAGE sono stati creati su Windows per i tre sistemi. Quelli di Windows sono stati provati: installazione e disinstallazione. Quelli di Linux e macOS non sono stati avviati, quelli dei programmi Rust non sono stati creati, e la firma di Apple non è stata provata.
 - Solo Claude Code è stato provato con MCPSoftMaker. Gli altri agenti sono avviati come indicava la documentazione dei loro produttori nel dicembre 2026, e possono cambiare.
 - Rileggi e prova sempre il codice generato prima di pubblicarlo.
@@ -787,12 +808,14 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Physics | **QuantityInput** (Grandezza fisica: un numero con la sua unità nel suggerimento), **CircuitEditor** (Circuito elettrico: componenti, fili, tensione e corrente), **OscilloscopeView** (Segnale nel tempo, con periodo e ampiezza), **TrajectoryView** (Percorso di un corpo in moto, con velocità e forze), **OpticsBench** (Raggi di luce attraverso lenti e specchi), **InstrumentDial** (Quadrante di uno strumento, con limiti e allarme) |
 | Biology | **SequenceEditor** (Sequenza di DNA, RNA o proteina scritta o incollata dall'utente), **SequenceAlignment** (Sequenze allineate, con le differenze a colori), **SpeciesTree** (Albero di parentela tra specie o sequenze), **MicroscopeView** (Immagine al microscopio con la scala, per misurare e contare le cellule), **PlateGrid** (Piastra a pozzetti, con il campione e il valore di ognuno), **PopulationPlot** (Crescita di una o più popolazioni nel tempo) |
 | Communication | **ConversationList** (Conversazioni dell'utente, dalla più recente), **MessageList** (Messaggi di una conversazione, in ordine di tempo), **MessageBox** (Messaggio scritto dall'utente, su più righe), **ContactPicker** (Persona da scegliere tra i contatti), **CallPanel** (Chiamata vocale o video, con la durata), **PresenceLight** (Dice chi è in linea, occupato o assente) |
+| IoT | **SensorGauge** (Livello di un sensore tra il minimo e il massimo), **DeviceSwitch** (Accende o spegne una lampada, un motore o un relè del dispositivo), **DeviceTable** (Oggetti connessi, da una tabella), **SerialConnection** (Sceglie la porta seriale o USB di un dispositivo e lo connette: Arduino, ESP32, ricevitore GPS, strumento), **SerialMonitor** (Righe inviate dal dispositivo. Ognuna può avviare una funzione) |
+| Maps | **MapView** (Mappa con i punti GPS di una tabella. L'utente la sposta, la ingrandisce, sceglie un punto o segna un luogo), **GpsInput** (Posizione GPS scritta dall'utente: latitudine e longitudine, verificate) |
 
 ### Di un'applicazione mobile, in più
 
 | Campo | Plug |
 | --- | --- |
-| Mobile | **AppBar** (Barra in alto: indietro, titolo e azioni), **BottomTabs** (Schermate principali, in basso), **Drawer** (Menu che scorre dal lato), **FloatingButton** (Azione principale della schermata), **SwipeList** (Elenco da tirare giù per aggiornare, con azioni quando un elemento scorre), **CameraView** (Fotocamera. Il permesso è chiesto al primo uso), **BarcodeScanner** (Legge un codice QR o un codice a barre), **MapView** (Mappa con la posizione del telefono, se l'utente lo consente), **MotionSensor** (Movimento e direzione del telefono), **Notification** (Notifica, anche quando l'applicazione è chiusa), **BiometricLogin** (Accesso con il dito o il volto, tramite il sistema), **ShareButton** (Invia un testo o un file a un'altra applicazione) |
+| Mobile | **AppBar** (Barra in alto: indietro, titolo e azioni), **BottomTabs** (Schermate principali, in basso), **Drawer** (Menu che scorre dal lato), **FloatingButton** (Azione principale della schermata), **SwipeList** (Elenco da tirare giù per aggiornare, con azioni quando un elemento scorre), **CameraView** (Fotocamera. Il permesso è chiesto al primo uso), **BarcodeScanner** (Legge un codice QR o un codice a barre), **MotionSensor** (Movimento e direzione del telefono), **Notification** (Notifica, anche quando l'applicazione è chiusa), **BiometricLogin** (Accesso con il dito o il volto, tramite il sistema), **ShareButton** (Invia un testo o un file a un'altra applicazione) |
 
 ### Di un'API web
 
@@ -893,6 +916,17 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Communication | Receive messages | Legge i nuovi messaggi di una conversazione |
 | Communication | Start call | Chiama una persona, dopo il permesso dell'utente per microfono e fotocamera |
 | Communication | Send file | Invia un file scelto dall'utente, con l'avanzamento |
+| IoT | List serial ports | Nomi delle porte seriali e USB del computer, uno per riga |
+| IoT | Open serial port | Connette un dispositivo: Arduino, ESP32, ricevitore GPS, bilancia, strumento |
+| IoT | Close serial port | Disconnette il dispositivo |
+| IoT | Send over serial | Invia una riga al dispositivo, per esempio LED ON |
+| IoT | Read serial line | La riga arrivata, o la prossima |
+| IoT | Read sensor value | Prende un numero in ciò che il dispositivo ha inviato, per esempio temp=21.5 |
+| IoT | Send over MQTT | Invia un messaggio agli oggetti connessi tramite un server MQTT |
+| IoT | Read from MQTT | Aspetta il prossimo messaggio di un oggetto connesso |
+| Maps | Read GPS position | Latitudine e longitudine da un ricevitore GPS, da una riga o da una posizione scritta |
+| Maps | Distance between points | Chilometri tra due posizioni GPS, sulla superficie della Terra |
+| Maps | Show on map | Segna una posizione su una mappa e la mostra |
 | General | Show message | Informa l'utente |
 | General | Instruction | Qualsiasi altro passo, descritto con parole tue |
 
@@ -921,6 +955,11 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | C# | Raylib-cs | Zlib |
 | C# | SkiaSharp | MIT |
 | C# | ZXing.Net (bar codes) | Apache-2.0 |
+| C# | System.IO.Ports (serial and USB) | MIT |
+| C# | System.Device.Gpio (.NET IoT) | MIT |
+| C# | MQTTnet | MIT |
+| C# | Mapsui | MIT |
+| C# | Leaflet | BSD-2-Clause |
 | C# | QuestPDF | **A pagamento**: commerciale, edizione community gratuita a certe condizioni |
 | C# | Telerik UI | **A pagamento**: commerciale |
 | C# | DevExpress | **A pagamento**: commerciale |
@@ -938,12 +977,23 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Python | pygame | LGPL-2.1 |
 | Python | Arcade | MIT |
 | Python | Bootstrap | MIT |
+| Python | pySerial (serial and USB) | BSD-3-Clause |
+| Python | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Python | gpiozero (Raspberry Pi) | BSD-3-Clause |
+| Python | Folium | MIT |
+| Python | GeoPy | MIT |
+| Python | Leaflet | BSD-2-Clause |
 | TypeScript | Prisma ORM | Apache-2.0 |
 | TypeScript | Bootstrap | MIT |
 | TypeScript | Plotly.js | MIT |
 | TypeScript | Three.js | MIT |
 | TypeScript | Phaser | MIT |
 | TypeScript | PDFKit | MIT |
+| TypeScript | SerialPort (serial and USB) | MIT |
+| TypeScript | MQTT.js | MIT |
+| TypeScript | Johnny-Five (robots) | MIT |
+| TypeScript | Leaflet | BSD-2-Clause |
+| TypeScript | MapLibre GL JS | BSD-3-Clause |
 | TypeScript | AG Grid Enterprise | **A pagamento**: commerciale |
 | Java | Hibernate ORM | Apache-2.0 |
 | Java | LangChain4j | Apache-2.0 |
@@ -954,6 +1004,10 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Java | libGDX | Apache-2.0 |
 | Java | FlatLaf | Apache-2.0 |
 | Java | Bootstrap | MIT |
+| Java | jSerialComm (serial and USB) | Apache-2.0 / LGPL-3.0 |
+| Java | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Java | JXMapViewer2 | LGPL-2.1 |
+| Java | Leaflet | BSD-2-Clause |
 | Rust | Serde | MIT / Apache-2.0 |
 | Rust | Tokio | MIT |
 | Rust | SQLx | MIT / Apache-2.0 |
@@ -972,6 +1026,10 @@ Per i soli test rapidi, aggiungi `--filter "FullyQualifiedName!~GeneratedCode&Fu
 | Rust | rust_xlsxwriter (Excel files) | MIT / Apache-2.0 |
 | Rust | printpdf | MIT |
 | Rust | Bootstrap | MIT |
+| Rust | serialport (serial and USB) | MPL-2.0 |
+| Rust | rumqttc (MQTT) | Apache-2.0 |
+| Rust | Walkers | MIT |
+| Rust | Leaflet | BSD-2-Clause |
 
 ## Appendice E. Le parole dell'interfaccia
 
@@ -1016,6 +1074,8 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | DELETE THE TABLE | ELIMINA LA TABELLA |
 | DELETE | ELIMINA |
 | DESIGN | DISEGNO |
+| DeviceSwitch | Interruttore del dispositivo |
+| DeviceTable | Tabella dei dispositivi |
 | DUPLICATE | DUPLICA |
 | EquationEditor | Editor di equazioni |
 | EXAMPLES | ESEMPI |
@@ -1029,11 +1089,16 @@ Le parole dell'interfaccia in inglese, come nelle immagini, e in italiano, quand
 | FUNCTIONS | FUNZIONI |
 | GENERATE | GENERA |
 | GeometryCanvas | Figura geometrica |
+| GpsInput | Inserimento GPS |
 | GraphCanvas | Grafo |
 | I ACCEPT | ACCETTO |
 | IMPORT A PROGRAM | IMPORTA UN PROGRAMMA |
+| Maps | Mappe |
 | NEW MODEL | NUOVO |
 | CARD | SCHEDA |
+| SensorGauge | Indicatore del sensore |
+| SerialConnection | Connessione seriale |
+| SerialMonitor | Monitor seriale |
 | TRAIN AGAIN OR CHANGE | RIADDESTRA O MODIFICA |
 | PLUG IT IN A SCREEN | METTI IN UNA SCHERMATA |
 | TOOL OF THE AGENTS | STRUMENTO DEGLI AGENTI |
@@ -1273,6 +1338,12 @@ Le proprietà di ogni oggetto, oltre a nome, testo e dimensione. Una proprietà 
 | Administration<br>Amministrazione | **Table** (Tabella), **Read only** (Sola lettura), **Role allowed** (Ruolo ammesso), **Refresh every, in seconds** (Aggiorna ogni, in secondi) |
 | Video and audio<br>Video e audio | **File**, **Start with the program** (Avvia con il programma), **Repeat** (Ripeti), **Volume in percent** (Volume in percentuale) |
 | Games<br>Giochi | **File**, **Frames per second** (Immagini al secondo) |
+| SensorGauge<br>Indicatore del sensore | **Data shown** (Dato mostrato), **Minimum** (Minimo), **Maximum** (Massimo), **Value at the start** (Valore iniziale) |
+| DeviceSwitch<br>Interruttore del dispositivo | **Data shown** (Dato mostrato), **Checked at the start** (Spuntato all'inizio) |
+| DeviceTable<br>Tabella dei dispositivi | **Table** (Tabella), **Columns, one per line** (Colonne, una per riga), **Sort by column** (Ordina per colonna), **Filter** (Filtro), **Read only** (Sola lettura), **Several choices** (Più scelte), **Rows per page** (Righe per pagina) |
+| SerialConnection<br>Connessione seriale | **Speed in bauds** (Velocità in baud), **Role allowed** (Ruolo ammesso) |
+| MapView<br>Mappa | **Table** (Tabella), **Latitude field** (Campo della latitudine), **Longitude field** (Campo della longitudine), **Name field** (Campo del nome), **Position at the start** (Posizione all'inizio), **Line between the points** (Linea tra i punti), **Map background** (Sfondo della mappa), **Address of another background** (Indirizzo di un altro sfondo) |
+| GpsInput<br>Inserimento GPS | **Data shown** (Dato mostrato), **Value at the start** (Valore iniziale), **Hint in the empty field** (Aiuto nel campo vuoto), **Required** (Richiesto), **Read only** (Sola lettura) |
 | Menu | **Items, one per line** (Voci, una per riga) |
 | FileDialog<br>Scelta file | **File extensions allowed** (Estensioni di file ammesse), **Several files** (Più file) |
 | Link<br>Collegamento | **Address** (Indirizzo), **Open in a new tab** (Apri in una nuova scheda) |
@@ -1299,6 +1370,15 @@ Le proprietà di ogni oggetto, oltre a nome, testo e dimensione. Una proprietà 
 | Send email<br>Invia e-mail | **To** (A), **Subject** (Oggetto), **Question before the action** (Domanda prima dell'azione) |
 | Schedule task<br>Pianifica attività | **Repeat every, in seconds** (Ripeti ogni, in secondi) |
 | Compose email | **To** (A), **Subject** (Oggetto) |
+| Open serial port<br>Apri la porta seriale | **Port name** (Nome della porta), **Speed in bauds** (Velocità in baud) |
+| Send over serial<br>Invia sulla seriale | **Text to send** (Testo da inviare) |
+| Read serial line<br>Leggi una riga seriale | **Time limit in seconds** (Limite di tempo in secondi) |
+| Read sensor value<br>Leggi il valore di un sensore | **Name of the value** (Nome del valore), **Time limit in seconds** (Limite di tempo in secondi) |
+| Send over MQTT<br>Invia con MQTT | **Address** (Indirizzo), **Topic** (Argomento MQTT), **Text to send** (Testo da inviare), **User name** (Nome utente), **Environment variable of the password** (Variabile d'ambiente della password), **Time limit in seconds** (Limite di tempo in secondi) |
+| Read from MQTT<br>Leggi da MQTT | **Address** (Indirizzo), **Topic** (Argomento MQTT), **User name** (Nome utente), **Environment variable of the password** (Variabile d'ambiente della password), **Time limit in seconds** (Limite di tempo in secondi) |
+| Read GPS position<br>Leggi la posizione GPS | **Time limit in seconds** (Limite di tempo in secondi) |
+| Distance between points<br>Distanza tra i punti | **From** (Da), **To** (A) |
+| Show on map<br>Mostra sulla mappa | **Position** (Posizione) |
 | Show message<br>Mostra messaggio | **Message** (Messaggio), **Kind of message** (Tipo di messaggio) |
 | Collegamento tra passi | **Followed when** (Seguito quando), **Condition** (Condizione), **Priority** (Priorità), **Wait in milliseconds** (Attesa in millisecondi), **Values to pass, one per line** (Valori da passare, uno per riga), **Active** (Attivo), **Remarks for the developer** (Note per lo sviluppatore) |
 | File | **Back up** (Copia di sicurezza), **Copies to keep** (Copie da conservare), **Separator** (Separatore), **Read only** (Sola lettura), **Create the tables** (Crea le tabelle), **First rows to add** (Prime righe da aggiungere), **Text encoding** (Codifica del testo), **Encrypted file** (File cifrato), **Write in the log** (Scrivi nel registro), **Remarks for the developer** (Note per lo sviluppatore) |

@@ -124,9 +124,9 @@ claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/
 5. Первая сборка занимает немного больше времени. Когда сервер готов, появляется **OPEN IN BROWSER**: нажмите её.
 6. Нажмите **STOP**, когда закончите.
 
-Всего есть 75 примеров:
+Всего есть 77 примеров:
 
-- **WORKING PROGRAM** (28): код и тесты включены. Учётная запись Claude не нужна.
+- **WORKING PROGRAM** (30): код и тесты включены. Учётная запись Claude не нужна.
 - **DESIGN** (47): экраны, связи, функции и данные нарисованы, а проект начинается с пустого первого экрана. Измените дизайн по своему желанию, затем поручите Claude Code написать программу (глава 6).
 
 Пример **DESIGN** — это структура, а не готовая программа. После импорта откройте **CODE AGENT**, нажмите **WHOLE DESIGN**, затем **GENERATE**, чтобы получить готовую программу. MCPSoftMaker напоминает об этом.
@@ -357,6 +357,24 @@ index OrdersByState on Orders: State
 *DESIGN с цветами «Океан».*
 
 Текст без собственного цвета остаётся читаемым: MCPSoftMaker выбирает тёмный или светлый цвет в зависимости от фона. Предпросмотр и программа, которую пишет MCPSoftMaker, используют одни и те же цвета.
+
+### 5.9 Устройство или карта
+
+Чтобы читать плату, например Arduino, через USB:
+
+1. В DESIGN поместите **SerialConnection**, **SensorGauge** и **SerialMonitor**. Или нажмите **ADD READY-MADE SCREENS** и возьмите **Sensor station** (Станция датчиков) в Science.
+2. В FUNCTIONS шаг **Read sensor value** берёт число после имени: `temp` в строке `temp=21.5`.
+3. Нажмите **VIEW SCREEN**: предпросмотр использует имитацию устройства. В готовой программе выберите порт своей платы или **Simulator**.
+
+![VIEW SCREEN](../images/devices-preview.png)
+
+*Пример SensorStation в предпросмотре, с имитацией устройства. Карта: © OpenStreetMap contributors.*
+
+Чтобы показать места на карте, дайте **MapView** таблицу с широтой, долготой и названием. Готовый набор **Places on a map** (Места на карте) в Administration сделает это за вас.
+
+![VIEW SCREEN](../images/map-preview.png)
+
+*Пример PlacesMap. Карта: © OpenStreetMap contributors.*
 
 ## 6. Как поручить Claude Code написать программу
 

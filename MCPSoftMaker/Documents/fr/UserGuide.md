@@ -124,9 +124,9 @@ Vos projets sont conservés. La base de données d'une version antérieure est m
 5. La première compilation est un peu plus longue. Quand le serveur est prêt, **OPEN IN BROWSER** apparaît : cliquez dessus.
 6. Cliquez sur **STOP** quand vous avez fini.
 
-Il y a 75 exemples :
+Il y a 77 exemples :
 
-- **WORKING PROGRAM** (28) : le code et ses tests sont inclus. Aucun compte Claude n'est nécessaire.
+- **WORKING PROGRAM** (30) : le code et ses tests sont inclus. Aucun compte Claude n'est nécessaire.
 - **DESIGN** (47) : les écrans, liens, fonctions et données sont dessinés, et le projet commence par un premier écran vide. Modifiez le design comme vous voulez, puis laissez Claude Code écrire le programme (chapitre 6).
 
 Un exemple **DESIGN** est une structure, pas un programme fini. Après l'importation, ouvrez **CODE AGENT**, cliquez sur **WHOLE DESIGN**, puis sur **GENERATE**, pour obtenir le programme fini. MCPSoftMaker vous le rappelle.
@@ -357,6 +357,24 @@ Le bouton **COLORS** (COULEURS) de DESIGN change les couleurs des écrans et des
 *DESIGN avec les couleurs Océan.*
 
 Un texte sans couleur propre reste lisible : MCPSoftMaker en choisit une foncée ou claire selon le fond. L'aperçu et le programme écrit par MCPSoftMaker utilisent les mêmes couleurs.
+
+### 5.9 Un appareil ou une carte
+
+Pour lire une carte électronique comme un Arduino par USB :
+
+1. Dans DESIGN, placez **SerialConnection**, **SensorGauge** et **SerialMonitor**. Ou cliquez sur **ADD READY-MADE SCREENS** et prenez **Sensor station** (Station de capteurs) dans Science.
+2. Dans FUNCTIONS, l'étape **Read sensor value** prend le nombre après un nom : `temp` dans la ligne `temp=21.5`.
+3. Cliquez sur **VIEW SCREEN** : l'aperçu utilise un appareil simulé. Dans le programme terminé, choisissez le port de votre carte, ou **Simulator**.
+
+![VIEW SCREEN](../images/devices-preview.png)
+
+*L'exemple SensorStation dans l'aperçu, avec un appareil simulé. Carte : © OpenStreetMap contributors.*
+
+Pour montrer des lieux sur une carte, donnez à **MapView** une table avec une latitude, une longitude et un nom. L'ensemble prêt **Places on a map** (Lieux sur une carte), dans Administration, le fait pour vous.
+
+![VIEW SCREEN](../images/map-preview.png)
+
+*L'exemple PlacesMap. Carte : © OpenStreetMap contributors.*
 
 ## 6. Faire écrire le programme par Claude Code
 

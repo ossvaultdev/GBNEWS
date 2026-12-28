@@ -13,7 +13,7 @@ O MCPSoftMaker é um programa gráfico e um servidor MCP para o Claude Code. Des
 | [Guia de instalação](Installation.md) ([PDF](Installation.pdf)) | Como transferir e instalar o programa, e ligá-lo ao Claude |
 | [Guia do utilizador](UserGuide.md) ([PDF](UserGuide.pdf)) | Como instalar e usar o programa, passo a passo |
 | [Guia de referência](Guide.md) ([PDF](Guide.pdf)) | Cada página, opção, formato e limite |
-| [Exemplos](../../Examples/README.md) | 75 projetos para importar (em inglês) |
+| [Exemplos](../../Examples/README.md) | 77 projetos para importar (em inglês) |
 | [Todas as línguas](../README.md) | Os documentos em onze línguas |
 
 **Versão de demonstração.** Estes instaladores contêm a versão de demonstração do MCPSoftMaker: todas as funções, durante 10 minutos. Depois espera 10 minutos antes de a iniciar de novo. Os 10 minutos continuam a contar com a janela fechada, e o servidor MCP partilha-os. Os seus projetos ficam guardados, e os programas que cria não têm limite de tempo.
@@ -30,16 +30,21 @@ Escreva o que o programa gere, veja os seus ecrãs enquanto escreve, experimente
 - **Primeiro ecrã**: escolha o ecrã que abre primeiro, também com RUN. VIEW redesenha a árvore do projeto a partir dele.
 - **DEFINITION**: um duplo clique ou um clique direito num objeto mostra o que é, as suas ligações, todas as propriedades e ações.
 - **Várias bases de dados**: ligações entre as suas tabelas, índices para uma leitura mais rápida, e um visualizador, VIEWER, que as desenha todas.
-- **Ecrãs prontos**: 124 conjuntos em doze áreas, entre elas finanças, sistema, rede, OS e comunicação. O ponteiro mostra uma imagem de cada um. Cada uma das doze áreas tem pelo menos dez conjuntos.
+- **Ecrãs prontos**: 127 conjuntos em doze áreas, entre elas finanças, sistema, rede, OS e comunicação. O ponteiro mostra uma imagem de cada um. Cada uma das doze áreas tem pelo menos dez conjuntos.
 - **Ciências e mensagens**: plugs, passos e ecrãs prontos para matemática, física, biologia e comunicação, com fórmulas que calculam mesmo.
 - **Claro ou escuro**: o botão com a lua ou o sol, em cima à direita.
+- **Dispositivos e mapas**: leia um sensor ou comande uma placa por USB, porta série ou MQTT, com um dispositivo simulado para começar; mostre pontos GPS num mapa e meça distâncias.
 - **DELETE**: elimina um projeto, a sua pasta e o seu repositório do GitHub, depois de uma confirmação.
 
 ![VIEW SCREEN](../images/preview.png)
 
+![VIEW SCREEN](../images/devices-preview.png)
+
+*O exemplo SensorStation na pré-visualização, com um dispositivo simulado. Mapa: © OpenStreetMap contributors.*
+
 ## Uma visita em imagens
 
-**1. Comece por um exemplo ou por um novo projeto.** 28 exemplos são programas completos com os seus testes e 47 são modelos para alterar e mandar escrever.
+**1. Comece por um exemplo ou por um novo projeto.** 30 exemplos são programas completos com os seus testes e 47 são modelos para alterar e mandar escrever.
 
 ![A página EXAMPLES](../images/examples.png)
 
@@ -91,7 +96,7 @@ Escreva o que o programa gere, veja os seus ecrãs enquanto escreve, experimente
 - **APPLICATIONS**: os programas finalizados, com a sua versão e as suas notas, para iniciar, parar, atualizar ou retirar.
 - **PROJECTS**: duplique, mude o nome, exporte, importe ou retire os projetos da base de dados. Um projeto exportado é um só ficheiro `.softmaker`, com ou sem o seu código-fonte. Os segredos e os ficheiros ignorados pelo Git ficam de fora.
 - **Onze línguas**: a interface começa em inglês. A lista em cima à direita muda-a para francês, alemão, italiano, espanhol, português, chinês, japonês, árabe, russo ou hindi, e cada página mantém a mesma disposição.
-- **EXAMPLES**: 75 projetos para todos os frameworks, na pasta [Examples](../../Examples/README.md).
+- **EXAMPLES**: 77 projetos para todos os frameworks, na pasta [Examples](../../Examples/README.md).
 
 ### Aplicações de secretária
 

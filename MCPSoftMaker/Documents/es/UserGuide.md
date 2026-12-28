@@ -124,9 +124,9 @@ Sus proyectos se conservan. La base de datos de una versión anterior se actuali
 5. La primera compilación tarda un poco más. Cuando el servidor está listo, aparece **OPEN IN BROWSER**: haga clic en él.
 6. Haga clic en **STOP** cuando haya terminado.
 
-Hay 75 ejemplos:
+Hay 77 ejemplos:
 
-- **WORKING PROGRAM** (28): el código y sus pruebas están incluidos. No necesitan cuenta de Claude.
+- **WORKING PROGRAM** (30): el código y sus pruebas están incluidos. No necesitan cuenta de Claude.
 - **DESIGN** (47): las pantallas, los enlaces, las funciones y los datos están dibujados, y el proyecto empieza con una primera pantalla vacía. Cambie el diseño como quiera y deje que Claude Code escriba el programa (capítulo 6).
 
 Un ejemplo **DESIGN** es una estructura, no un programa terminado. Después de importarlo, abra **CODE AGENT**, haga clic en **WHOLE DESIGN** y luego en **GENERATE** para obtener el programa terminado. MCPSoftMaker se lo recuerda.
@@ -357,6 +357,24 @@ El botón **COLORS** (COLORES) de DESIGN cambia los colores de las pantallas y d
 *DESIGN con los colores Océano.*
 
 Un texto sin color propio sigue siendo legible: MCPSoftMaker elige uno oscuro o claro según su fondo. La vista previa y el programa que escribe MCPSoftMaker usan los mismos colores.
+
+### 5.9 Un dispositivo o un mapa
+
+Para leer una placa como un Arduino por USB:
+
+1. En DESIGN, coloque **SerialConnection**, **SensorGauge** y **SerialMonitor**. O haga clic en **ADD READY-MADE SCREENS** y tome **Sensor station** (Estación de sensores) en Science.
+2. En FUNCTIONS, el paso **Read sensor value** toma el número que sigue a un nombre: `temp` en la línea `temp=21.5`.
+3. Haga clic en **VIEW SCREEN**: la vista previa usa un dispositivo simulado. En el programa terminado, elija el puerto de su placa, o **Simulator**.
+
+![VIEW SCREEN](../images/devices-preview.png)
+
+*El ejemplo SensorStation en la vista previa, con un dispositivo simulado. Mapa: © OpenStreetMap contributors.*
+
+Para mostrar lugares en un mapa, dé a **MapView** una tabla con latitud, longitud y nombre. El conjunto listo **Places on a map** (Lugares en un mapa), en Administration, lo hace por usted.
+
+![VIEW SCREEN](../images/map-preview.png)
+
+*El ejemplo PlacesMap. Mapa: © OpenStreetMap contributors.*
 
 ## 6. Hacer que Claude Code escriba el programa
 

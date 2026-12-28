@@ -134,9 +134,9 @@ claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/
 5. يستغرق البناء الأول وقتًا أطول قليلًا. عندما يصبح الخادم جاهزًا، يظهر **OPEN IN BROWSER**: انقر عليه.
 6. انقر على **STOP** عند الانتهاء.
 
-يوجد 75 مثالًا:
+يوجد 77 مثالًا:
 
-- **WORKING PROGRAM** ‏(28): الشيفرة واختباراتها مضمّنة. لا حاجة إلى حساب Claude.
+- **WORKING PROGRAM** ‏(30): الشيفرة واختباراتها مضمّنة. لا حاجة إلى حساب Claude.
 - **DESIGN** ‏(47): الشاشات والروابط والدوال والبيانات مرسومة، ويبدأ المشروع بشاشة أولى فارغة. غيّر التصميم كما تشاء، ثم دع Claude Code يكتب البرنامج (الفصل 6).
 
 مثال **DESIGN** هو بنية وليس برنامجًا مكتملًا. بعد الاستيراد، افتح **CODE AGENT** وانقر **WHOLE DESIGN** ثم **GENERATE** للحصول على البرنامج المكتمل. ويذكّرك MCPSoftMaker بذلك.
@@ -371,6 +371,24 @@ index OrdersByState on Orders: State
 *صفحة DESIGN بألوان المحيط.*
 
 يبقى النص الذي ليس له لون خاص مقروءا: يختار MCPSoftMaker لونا داكنا أو فاتحا حسب الخلفية. تستخدم المعاينة والبرنامج الذي يكتبه MCPSoftMaker الألوان نفسها.
+
+### 5.9 جهاز أو خريطة
+
+لقراءة لوحة مثل Arduino عبر USB:
+
+1. في DESIGN ضع **SerialConnection** و**SensorGauge** و**SerialMonitor**. أو انقر على **ADD READY-MADE SCREENS** واختر **Sensor station** (محطة مستشعرات) في Science.
+2. في FUNCTIONS، تأخذ الخطوة **Read sensor value** الرقم الذي يلي اسمًا: `temp` في السطر `temp=21.5`.
+3. انقر على **VIEW SCREEN**: تستخدم المعاينة جهازًا محاكى. في البرنامج المكتمل، اختر منفذ لوحتك، أو **Simulator**.
+
+![VIEW SCREEN](../images/devices-preview.png)
+
+*المثال SensorStation في المعاينة، مع جهاز محاكى. الخريطة: © OpenStreetMap contributors.*
+
+لعرض أماكن على خريطة، أعطِ **MapView** جدولًا فيه خط العرض وخط الطول والاسم. تقوم المجموعة الجاهزة **Places on a map** (أماكن على خريطة) في Administration بذلك نيابة عنك.
+
+![VIEW SCREEN](../images/map-preview.png)
+
+*المثال PlacesMap. الخريطة: © OpenStreetMap contributors.*
 
 ## 6. جعل Claude Code يكتب البرنامج
 

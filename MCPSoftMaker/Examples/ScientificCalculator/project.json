@@ -2371,12 +2371,27 @@
           "properties": {
             "Value": "=''"
           }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
+          }
         }
       ],
       "links": [
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2399,7 +2414,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}("
+            "Value": "=if(LastFormula = '=', join(Display, '('), '(')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2407,6 +2432,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2429,7 +2459,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display})"
+            "Value": "=join(Display, ')')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2437,6 +2477,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2489,7 +2534,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}sqrt("
+            "Value": "=if(LastFormula = '=', join(Display, 'sqrt('), 'sqrt(')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2497,6 +2552,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2519,7 +2579,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}7"
+            "Value": "=if(LastFormula = '=', join(Display, '7'), '7')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2527,6 +2597,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2549,7 +2624,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}8"
+            "Value": "=if(LastFormula = '=', join(Display, '8'), '8')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2557,6 +2642,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2579,7 +2669,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}9"
+            "Value": "=if(LastFormula = '=', join(Display, '9'), '9')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2587,6 +2687,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2609,7 +2714,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}/"
+            "Value": "=join(Display, '/')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2617,6 +2732,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2639,7 +2759,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}^"
+            "Value": "=join(Display, '^')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2647,6 +2777,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2669,7 +2804,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}4"
+            "Value": "=if(LastFormula = '=', join(Display, '4'), '4')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2677,6 +2822,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2699,7 +2849,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}5"
+            "Value": "=if(LastFormula = '=', join(Display, '5'), '5')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2707,6 +2867,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2729,7 +2894,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}6"
+            "Value": "=if(LastFormula = '=', join(Display, '6'), '6')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2737,6 +2912,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2759,7 +2939,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}*"
+            "Value": "=join(Display, '*')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2767,6 +2957,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2789,7 +2984,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}%"
+            "Value": "=join(Display, '%')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2797,6 +3002,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2819,7 +3029,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}1"
+            "Value": "=if(LastFormula = '=', join(Display, '1'), '1')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2827,6 +3047,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2849,7 +3074,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}2"
+            "Value": "=if(LastFormula = '=', join(Display, '2'), '2')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2857,6 +3092,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2879,7 +3119,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}3"
+            "Value": "=if(LastFormula = '=', join(Display, '3'), '3')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2887,6 +3137,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2909,7 +3164,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}-"
+            "Value": "=join(Display, '-')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2917,6 +3182,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2969,7 +3239,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}0"
+            "Value": "=if(LastFormula = '=', join(Display, '0'), '0')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -2977,6 +3257,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -2999,7 +3284,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}."
+            "Value": "=if(LastFormula = '=', join(Display, '.'), '.')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -3007,6 +3302,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -3125,7 +3425,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}+"
+            "Value": "=join(Display, '+')"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -3133,6 +3443,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]
@@ -3155,7 +3470,17 @@
           "x": 260,
           "y": 40,
           "properties": {
-            "Value": "{Display}{Memory}"
+            "Value": "=if(LastFormula = '=', join(Display, Memory), Memory)"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:KeypadScreen.LastFormula",
+          "detail": "",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Value": "='='"
           }
         }
       ],
@@ -3163,6 +3488,11 @@
         {
           "from": 0,
           "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
           "label": ""
         }
       ]

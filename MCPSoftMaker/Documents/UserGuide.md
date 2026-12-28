@@ -122,9 +122,9 @@ Your projects are kept. The database of an earlier version is updated by itself 
 5. The first build takes a little longer. When the server is ready, **OPEN IN BROWSER** appears: click it.
 6. Click **STOP** when you have finished.
 
-There are 75 examples:
+There are 77 examples:
 
-- **WORKING PROGRAM** (28): the code and its tests are included. They need no Claude account.
+- **WORKING PROGRAM** (30): the code and its tests are included. They need no Claude account.
 - **DESIGN** (47): the screens, links, functions and data are drawn, and the project starts with an empty first screen. Change the design as you like, then let Claude Code write the program (chapter 6).
 
 A **DESIGN** example is a structure, not a finished program. After the import, open **CODE AGENT**, click **WHOLE DESIGN**, then **GENERATE**, to get the finished program. MCPSoftMaker reminds you of it.
@@ -355,6 +355,24 @@ The **COLORS** button of DESIGN changes the colors of the screens and the web pa
 *DESIGN with the Ocean colors.*
 
 A text without a color of its own stays readable: MCPSoftMaker chooses a dark or a light one for its background. The preview and the program that MCPSoftMaker writes use the same colors.
+
+### 5.9 A device or a map
+
+To read a board such as an Arduino over USB:
+
+1. In DESIGN, place **SerialConnection**, **SensorGauge** and **SerialMonitor**. Or click **ADD READY-MADE SCREENS** and take **Sensor station** in Science.
+2. In FUNCTIONS, the step **Read sensor value** takes the number after a name: `temp` in the line `temp=21.5`.
+3. Click **VIEW SCREEN**: the preview uses a simulated device. In the finished program, choose the port of your board, or **Simulator**.
+
+![VIEW SCREEN](images/devices-preview.png)
+
+*The example SensorStation in the preview, with a simulated device. Map: © OpenStreetMap contributors.*
+
+To show places on a map, give **MapView** a table with a latitude, a longitude and a name. The ready-made set **Places on a map**, in Administration, does it for you.
+
+![VIEW SCREEN](images/map-preview.png)
+
+*The example PlacesMap. Map: © OpenStreetMap contributors.*
 
 ## 6. Have Claude Code write the program
 

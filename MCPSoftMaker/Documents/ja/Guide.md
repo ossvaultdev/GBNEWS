@@ -550,7 +550,7 @@ REMOVE は、依頼とファイナライズしたプログラムとともに、�
 
 *EXAMPLES.*
 
-75 個のサンプルは、すべてのフレームワークと次の分野をカバーします：入門、人工知能、ビジネス、金融、ゲーム、メディア、モバイルアプリ、科学と教育、セキュリティ、Web API、Web サイト。28 個はテスト付きの完成したプログラムで、47 個はデザインです。完全な一覧は `MCPSoftMaker/Examples/README.md` にあります。
+77 個のサンプルは、すべてのフレームワークと次の分野をカバーします：入門、人工知能、ビジネス、金融、ゲーム、メディア、モバイルアプリ、科学と教育、セキュリティ、Web API、Web サイト。30 個はテスト付きの完成したプログラムで、47 個はデザインです。完全な一覧は `MCPSoftMaker/Examples/README.md` にあります。
 
 サンプルは、エクスポートしたプロジェクトと同じ内容のフォルダーです。自分のサンプルを追加するには：
 
@@ -690,6 +690,26 @@ C# プロジェクトは、最終化の際に**難読化して保護**するこ�
 
 FUNCTIONS パレットには **Email** グループがあり、プログラムはメールをクライアント、サーバー、またはその両方として扱えます。クライアントはメールボックスを開いて SMTP で送信し、IMAP または POP3 で読み、添付ファイル付きのメッセージを作成して配信します。サーバーは IPv4 と IPv6 で SMTP のメッセージを待ち受け、順に受け取ります。処理では、受信したメッセージはその各部に解析され、受信メールは送信者・件名・内容のルールで振り分けられます。Claude Code はこれらをプロジェクトのメールライブラリ（C# なら MailKit など）で書きます。プログラムを実行するまで何も送信されず、デザインは意図と名前だけを記録し、アカウントやパスワードは決して記録しません。
 
+### 機器：USB、シリアルポート、MQTT
+
+**IoT** のプラグは、プログラムを基板や計測器につなぎます：Arduino、ESP32、GPS 受信機、はかり。**SerialConnection** はポートと速度を選び、**SerialMonitor** は届いた行を表示します。各行で関数を開始できます。**SensorGauge** は値を表示し、**DeviceSwitch** は命令を送り、**DeviceTable** は機器を一覧にします。
+
+- **Read sensor value** は名前で数値を取り出します：行 `temp=21.5;hum=48` の `temp`。
+- ポート **Simulator** は実在しない機器です。温度、湿度、明るさ、GPS 位置を送るので、ハードウェアなしでプログラムを試せます。
+- **Send over MQTT** と **Read from MQTT** は、サーバーを通じて接続機器と通信します：`mqtt://`、または暗号化された `mqtts://`。パスワードは環境変数に置きます。
+- スマートフォンはアプリにシリアルポートを提供しません。そこでは MQTT を使います。MCPSoftMaker はこれらの部分を C# と Python で書きます。他の言語ではエージェントが書きます。
+
+![SensorStation](../images/devices.png)
+
+*DESIGN: SensorStation.*
+
+### 地図と GPS 位置
+
+**MapView** は、利用者が動かしたり拡大したりできる地図に、表の点を表示します。緯度、経度、名前のフィールドを指定します。**GpsInput** は入力された位置を確認し、**Read GPS position** は受信機を読み取り、**Distance between points** は距離をキロメートルで返し、**Show on map** は場所に印を付けます。
+
+- 背景は OpenStreetMap のもので、インターネットが必要です。**Address of another background** には、`{z}`、`{x}`、`{y}` を含む別の地図サーバーのアドレスを指定できます。**None** では点だけを描きます。
+- 地図の「© OpenStreetMap contributors」の表示は残し、多くの人にプログラムを渡す前に、サーバーの利用条件を読んでください。
+
 ## 20. ソースコードの構成
 
 | フォルダー | 内容 |
@@ -714,13 +734,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - MCPSoftMaker が自分で書くプログラムは、第 11 章に挙げた C# のフレームワークでビルドして試しました。モバイル版はコンピューターでのみ試しました。
 - MCPSoftMaker は GitHub Actions により Windows、Linux（Ubuntu）、macOS でビルド、インストール、テストされています。macOS では、各言語でレイアウトが同じかを確認するテスト（システムの文字計測に依存します）以外は、すべてのテストが実行されます。Linux と macOS では、ウィンドウを実際に手で操作した人はまだいません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
 - Linux と macOS では、**STOP** はウィンドウを持つファイナライズ済みプログラムを、保存の確認なしにすぐ終了します。
-- 完成済みの 28 個のサンプルはビルドし、テストに合格しています。47 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
+- 完成済みの 30 個のサンプルはビルドし、テストに合格しています。47 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
 - RUN と FINALIZE は C#、Python、Rust のプロジェクトでテスト済みです。Node.js と Java のコマンドは各 README のものと同じですが、RUN からは試していません。
 - Kivy のウィンドウと Android Java プロジェクトは実行していません。スマートフォンにインストールしたアプリはありません。コンピューター用の .NET MAUI は Windows で起動しましたが、Mac では試していません。
 - Dockerfile と GitHub Actions のワークフローは実行していません。
 - エージェントは模擬の Claude サーバーと Ollama サーバーでテストしました。
 - 英語のインターフェースと英語のドキュメントが正式版です。翻訳は Claude が作成したもので、母語話者による確認は受けていません。
 - MCPSoftMaker が書く Python のプログラムは、Windows と Python 3.13 で試しました。
+- シリアルポートは模擬機器で、MQTT はテスト用サーバーで試しました。実際の基板や GPS 受信機は接続していません。
 - PACKAGE のインストーラーは、3 つのシステム用を Windows で作成しました。Windows 用はインストールとアンインストールを試しました。Linux 用と macOS 用は起動していません。Rust のプログラム用は作成しておらず、Apple の署名は試していません。
 - MCPSoftMaker と一緒に試したのは Claude Code だけです。ほかのエージェントは、2026 年 12 月時点の開発元のドキュメントに従って起動します。今後変わる可能性があります。
 - 公開する前に、生成されたコードを必ず確認してテストしてください。
@@ -787,12 +808,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Physics | **QuantityInput** (物理量：数値と、ヒントに示す単位), **CircuitEditor** (電気回路：部品、配線、電圧、電流), **OscilloscopeView** (時間に対する信号。周期と振幅付き), **TrajectoryView** (動く物体の経路。速度と力付き), **OpticsBench** (レンズと鏡を通る光線), **InstrumentDial** (計器の目盛り。限界と警告付き) |
 | Biology | **SequenceEditor** (利用者が入力または貼り付けた DNA、RNA、タンパク質の配列), **SequenceAlignment** (整列した配列。違いを色で示します), **SpeciesTree** (種や配列の間の系統樹), **MicroscopeView** (縮尺付きの顕微鏡画像。細胞を測り、数えます), **PlateGrid** (ウェルプレート。各ウェルの試料と値付き), **PopulationPlot** (1 つ以上の個体群の時間に対する増殖) |
 | Communication | **ConversationList** (利用者の会話。新しいものが先です), **MessageList** (会話のメッセージ。時間順です), **MessageBox** (利用者が書く複数行のメッセージ), **ContactPicker** (連絡先から選ぶ相手), **CallPanel** (音声またはビデオ通話。通話時間付き), **PresenceLight** (オンライン、取り込み中、離席中を示します) |
+| IoT | **SensorGauge** (最小値と最大値の間でのセンサーの値), **DeviceSwitch** (機器のランプ、モーター、リレーをオンまたはオフにします), **DeviceTable** (テーブルにある接続機器), **SerialConnection** (機器のシリアルまたは USB ポートを選んで接続します：Arduino、ESP32、GPS 受信機、計測器), **SerialMonitor** (機器が送る行。それぞれの行で関数を開始できます) |
+| Maps | **MapView** (テーブルの GPS 地点を示す地図。ユーザーは移動、拡大、地点の選択、場所の目印ができます), **GpsInput** (ユーザーが入力する GPS 位置：緯度と経度を確認します) |
 
 ### モバイルアプリの追加プラグ
 
 | フィールド | プラグ |
 | --- | --- |
-| Mobile | **AppBar** (上部のバー：戻る、タイトル、操作), **BottomTabs** (下部に並ぶ主な画面), **Drawer** (横からスライドするメニュー), **FloatingButton** (画面の主な操作), **SwipeList** (下に引くと更新され、項目をスライドすると操作が表示されるリスト), **CameraView** (カメラ。初めて使うときに許可を求めます), **BarcodeScanner** (QR コードまたはバーコードを読み取ります), **MapView** (スマートフォンの位置を示すマップ（ユーザーが許可した場合）), **MotionSensor** (スマートフォンの動きと方向), **Notification** (通知。アプリが閉じているときも届きます), **BiometricLogin** (システムを通じた指紋または顔によるサインイン), **ShareButton** (テキストまたはファイルを別のアプリに送ります) |
+| Mobile | **AppBar** (上部のバー：戻る、タイトル、操作), **BottomTabs** (下部に並ぶ主な画面), **Drawer** (横からスライドするメニュー), **FloatingButton** (画面の主な操作), **SwipeList** (下に引くと更新され、項目をスライドすると操作が表示されるリスト), **CameraView** (カメラ。初めて使うときに許可を求めます), **BarcodeScanner** (QR コードまたはバーコードを読み取ります), **MotionSensor** (スマートフォンの動きと方向), **Notification** (通知。アプリが閉じているときも届きます), **BiometricLogin** (システムを通じた指紋または顔によるサインイン), **ShareButton** (テキストまたはファイルを別のアプリに送ります) |
 
 ### Web API のプラグ
 
@@ -893,6 +916,17 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Communication | Receive messages | 会話の新しいメッセージを読みます |
 | Communication | Start call | 利用者がマイクとカメラを許可した後、相手を呼び出します |
 | Communication | Send file | 利用者が選んだファイルを、進み具合を示しながら送ります |
+| IoT | List serial ports | コンピューターのシリアルと USB ポートの名前、1 行に 1 つ |
+| IoT | Open serial port | 機器を接続します：Arduino、ESP32、GPS 受信機、はかり、計測器 |
+| IoT | Close serial port | 機器を切断します |
+| IoT | Send over serial | 機器に 1 行送ります。例：LED ON |
+| IoT | Read serial line | 届いた行、または次の行 |
+| IoT | Read sensor value | 機器が送った内容から数値を取ります。例：temp=21.5 |
+| IoT | Send over MQTT | MQTT サーバーを通して接続機器にメッセージを送ります |
+| IoT | Read from MQTT | 接続機器の次のメッセージを待ちます |
+| Maps | Read GPS position | GPS 受信機、行、または入力された位置の緯度と経度 |
+| Maps | Distance between points | 地球の表面に沿った 2 つの GPS 位置の間のキロメートル |
+| Maps | Show on map | 地図に位置の目印を付けて表示します |
 | General | Show message | ユーザーに知らせます |
 | General | Instruction | その他のステップ。自分の言葉で記述します |
 
@@ -921,6 +955,11 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | C# | Raylib-cs | Zlib |
 | C# | SkiaSharp | MIT |
 | C# | ZXing.Net (bar codes) | Apache-2.0 |
+| C# | System.IO.Ports (serial and USB) | MIT |
+| C# | System.Device.Gpio (.NET IoT) | MIT |
+| C# | MQTTnet | MIT |
+| C# | Mapsui | MIT |
+| C# | Leaflet | BSD-2-Clause |
 | C# | QuestPDF | **有料**：商用。条件付きで無料のコミュニティ版あり |
 | C# | Telerik UI | **有料**：商用 |
 | C# | DevExpress | **有料**：商用 |
@@ -938,12 +977,23 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Python | pygame | LGPL-2.1 |
 | Python | Arcade | MIT |
 | Python | Bootstrap | MIT |
+| Python | pySerial (serial and USB) | BSD-3-Clause |
+| Python | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Python | gpiozero (Raspberry Pi) | BSD-3-Clause |
+| Python | Folium | MIT |
+| Python | GeoPy | MIT |
+| Python | Leaflet | BSD-2-Clause |
 | TypeScript | Prisma ORM | Apache-2.0 |
 | TypeScript | Bootstrap | MIT |
 | TypeScript | Plotly.js | MIT |
 | TypeScript | Three.js | MIT |
 | TypeScript | Phaser | MIT |
 | TypeScript | PDFKit | MIT |
+| TypeScript | SerialPort (serial and USB) | MIT |
+| TypeScript | MQTT.js | MIT |
+| TypeScript | Johnny-Five (robots) | MIT |
+| TypeScript | Leaflet | BSD-2-Clause |
+| TypeScript | MapLibre GL JS | BSD-3-Clause |
 | TypeScript | AG Grid Enterprise | **有料**：商用 |
 | Java | Hibernate ORM | Apache-2.0 |
 | Java | LangChain4j | Apache-2.0 |
@@ -954,6 +1004,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Java | libGDX | Apache-2.0 |
 | Java | FlatLaf | Apache-2.0 |
 | Java | Bootstrap | MIT |
+| Java | jSerialComm (serial and USB) | Apache-2.0 / LGPL-3.0 |
+| Java | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Java | JXMapViewer2 | LGPL-2.1 |
+| Java | Leaflet | BSD-2-Clause |
 | Rust | Serde | MIT / Apache-2.0 |
 | Rust | Tokio | MIT |
 | Rust | SQLx | MIT / Apache-2.0 |
@@ -972,6 +1026,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Rust | rust_xlsxwriter (Excel files) | MIT / Apache-2.0 |
 | Rust | printpdf | MIT |
 | Rust | Bootstrap | MIT |
+| Rust | serialport (serial and USB) | MPL-2.0 |
+| Rust | rumqttc (MQTT) | Apache-2.0 |
+| Rust | Walkers | MIT |
+| Rust | Leaflet | BSD-2-Clause |
 
 ## 付録 E. インターフェースの用語
 
@@ -1016,6 +1074,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DELETE THE TABLE | テーブルを削除 |
 | DELETE | 削除 |
 | DESIGN | 設計 |
+| DeviceSwitch | 機器スイッチ |
+| DeviceTable | 機器の表 |
 | DUPLICATE | 複製 |
 | EquationEditor | 方程式エディター |
 | EXAMPLES | 例 |
@@ -1029,11 +1089,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FUNCTIONS | 関数 |
 | GENERATE | 生成 |
 | GeometryCanvas | 幾何の図 |
+| GpsInput | GPS 入力 |
 | GraphCanvas | グラフ図 |
 | I ACCEPT | 同意する |
 | IMPORT A PROGRAM | プログラムを取り込む |
+| Maps | 地図 |
 | NEW MODEL | 新しいモデル |
 | CARD | カード |
+| SensorGauge | センサーゲージ |
+| SerialConnection | シリアル接続 |
+| SerialMonitor | シリアルモニター |
 | TRAIN AGAIN OR CHANGE | 再学習または変更 |
 | PLUG IT IN A SCREEN | 画面に入れる |
 | TOOL OF THE AGENTS | エージェントのツール |
@@ -1273,6 +1338,12 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration<br>管理業務 | **Table** (テーブル), **Read only** (読み取り専用), **Role allowed** (許可する役割), **Refresh every, in seconds** (更新の間隔（秒）) |
 | Video and audio<br>動画と音声 | **File** (ファイル), **Start with the program** (プログラムと同時に開始), **Repeat** (繰り返す), **Volume in percent** (音量（パーセント）) |
 | Games<br>ゲーム | **File** (ファイル), **Frames per second** (1 秒あたりのフレーム数) |
+| SensorGauge<br>センサーゲージ | **Data shown** (表示するデータ), **Minimum** (最小), **Maximum** (最大), **Value at the start** (最初の値) |
+| DeviceSwitch<br>機器スイッチ | **Data shown** (表示するデータ), **Checked at the start** (最初から選択) |
+| DeviceTable<br>機器の表 | **Table** (テーブル), **Columns, one per line** (列、1 行に 1 つ), **Sort by column** (列で並べ替え), **Filter** (フィルター), **Read only** (読み取り専用), **Several choices** (複数選択), **Rows per page** (1 ページの行数) |
+| SerialConnection<br>シリアル接続 | **Speed in bauds** (通信速度（ボー）), **Role allowed** (許可する役割) |
+| MapView<br>地図 | **Table** (テーブル), **Latitude field** (緯度のフィールド), **Longitude field** (経度のフィールド), **Name field** (名前のフィールド), **Position at the start** (開始時の位置), **Line between the points** (地点を結ぶ線), **Map background** (地図の背景), **Address of another background** (別の背景のアドレス) |
+| GpsInput<br>GPS 入力 | **Data shown** (表示するデータ), **Value at the start** (最初の値), **Hint in the empty field** (空欄のヒント), **Required** (必須), **Read only** (読み取り専用) |
 | Menu<br>メニュー | **Items, one per line** (項目、1 行に 1 つ) |
 | FileDialog<br>ファイル選択 | **File extensions allowed** (許可するファイル拡張子), **Several files** (複数のファイル) |
 | Link<br>リンク | **Address** (アドレス), **Open in a new tab** (新しいタブで開く) |
@@ -1299,6 +1370,15 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Send email<br>メールを送る | **To** (宛先), **Subject** (件名), **Question before the action** (操作の前の質問) |
 | Schedule task<br>タスクを予約 | **Repeat every, in seconds** (繰り返しの間隔（秒）) |
 | Compose email | **To** (宛先), **Subject** (件名) |
+| Open serial port<br>シリアルポートを開く | **Port name** (ポート名), **Speed in bauds** (通信速度（ボー）) |
+| Send over serial<br>シリアルで送る | **Text to send** (送る文字列) |
+| Read serial line<br>シリアルの行を読む | **Time limit in seconds** (制限時間（秒）) |
+| Read sensor value<br>センサーの値を読む | **Name of the value** (値の名前), **Time limit in seconds** (制限時間（秒）) |
+| Send over MQTT<br>MQTT で送る | **Address** (アドレス), **Topic** (トピック), **Text to send** (送る文字列), **User name** (ユーザー名), **Environment variable of the password** (パスワードの環境変数), **Time limit in seconds** (制限時間（秒）) |
+| Read from MQTT<br>MQTT から読む | **Address** (アドレス), **Topic** (トピック), **User name** (ユーザー名), **Environment variable of the password** (パスワードの環境変数), **Time limit in seconds** (制限時間（秒）) |
+| Read GPS position<br>GPS 位置を読む | **Time limit in seconds** (制限時間（秒）) |
+| Distance between points<br>地点間の距離 | **From** (始点), **To** (宛先) |
+| Show on map<br>地図に表示 | **Position** (位置) |
 | Show message<br>メッセージを表示 | **Message** (メッセージ), **Kind of message** (メッセージの種類) |
 | ステップ間のリンク | **Followed when** (進む条件), **Condition** (条件), **Priority** (優先度), **Wait in milliseconds** (待ち時間（ミリ秒）), **Values to pass, one per line** (渡す値、1 行に 1 つ), **Active** (有効にする), **Remarks for the developer** (開発者へのメモ) |
 | ファイル | **Back up** (バックアップ), **Copies to keep** (残すコピーの数), **Separator** (区切り文字), **Read only** (読み取り専用), **Create the tables** (テーブルの作成), **First rows to add** (最初に追加する行), **Text encoding** (テキストの文字コード), **Encrypted file** (暗号化されたファイル), **Write in the log** (ログに書く), **Remarks for the developer** (開発者へのメモ) |

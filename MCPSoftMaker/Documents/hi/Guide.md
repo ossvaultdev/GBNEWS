@@ -550,7 +550,7 @@ REMOVE प्रोजेक्ट को डेटाबेस से हटा
 
 *EXAMPLES.*
 
-75 उदाहरण हर फ़्रेमवर्क और इन क्षेत्रों को कवर करते हैं: शुरुआत करना, कृत्रिम बुद्धिमत्ता, व्यवसाय, वित्त, गेम, मीडिया, मोबाइल एप्लिकेशन, विज्ञान और शिक्षा, सुरक्षा, वेब API और वेब साइट. 28 अपने परीक्षणों के साथ कार्यशील प्रोग्राम हैं; 47 डिज़ाइन हैं. पूरी सूची `MCPSoftMaker/Examples/README.md` में है.
+77 उदाहरण हर फ़्रेमवर्क और इन क्षेत्रों को कवर करते हैं: शुरुआत करना, कृत्रिम बुद्धिमत्ता, व्यवसाय, वित्त, गेम, मीडिया, मोबाइल एप्लिकेशन, विज्ञान और शिक्षा, सुरक्षा, वेब API और वेब साइट. 30 अपने परीक्षणों के साथ कार्यशील प्रोग्राम हैं; 47 डिज़ाइन हैं. पूरी सूची `MCPSoftMaker/Examples/README.md` में है.
 
 एक उदाहरण एक फ़ोल्डर है जिसकी सामग्री एक निर्यातित प्रोजेक्ट जैसी होती है. अपना जोड़ने के लिए:
 
@@ -690,6 +690,26 @@ C# में सामान्य सिफर प्लेटफ़ॉर्�
 
 FUNCTIONS पैलेट में एक **Email** समूह है ताकि कोई प्रोग्राम ईमेल को क्लाइंट, सर्वर या दोनों के रूप में उपयोग कर सके. एक क्लाइंट मेलबॉक्स खोलता है और SMTP से भेजता है, IMAP या POP3 से पढ़ता है, अनुलग्नकों के साथ एक संदेश लिखता है और उसे पहुँचाता है. एक सर्वर IPv4 और IPv6 पर SMTP से संदेशों की प्रतीक्षा करता है और उन्हें एक-एक करके लेता है. प्रसंस्करण के लिए, प्राप्त संदेश को उसके भागों में पार्स किया जाता है और आने वाले मेल को प्रेषक, विषय या सामग्री के नियमों से छाना जाता है. Claude Code इन्हें परियोजना की मेल लाइब्रेरी से लिखता है, जैसे C# के लिए MailKit; प्रोग्राम चलने तक कुछ नहीं भेजा जाता, और डिज़ाइन केवल मंशा और नाम दर्ज करता है, कभी कोई खाता या पासवर्ड नहीं.
 
+### उपकरण: USB, सीरियल पोर्ट और MQTT
+
+**IoT** प्लग प्रोग्राम को किसी बोर्ड या यंत्र से जोड़ते हैं: Arduino, ESP32, GPS रिसीवर, तराज़ू. **SerialConnection** पोर्ट और उसकी गति चुनता है, और **SerialMonitor** आने वाली पंक्तियाँ दिखाता है: हर पंक्ति एक फ़ंक्शन शुरू कर सकती है. **SensorGauge** मान दिखाता है, **DeviceSwitch** आदेश भेजता है और **DeviceTable** उपकरणों की सूची देता है.
+
+- **Read sensor value** नाम से संख्या लेता है: पंक्ति `temp=21.5;hum=48` में `temp`.
+- पोर्ट **Simulator** ऐसा उपकरण है जो असल में नहीं है. यह तापमान, नमी, रोशनी और GPS स्थान भेजता है, ताकि आप हार्डवेयर के बिना प्रोग्राम आज़मा सकें.
+- **Send over MQTT** और **Read from MQTT** सर्वर के ज़रिए जुड़े उपकरणों से बात करते हैं: `mqtt://` या, एन्क्रिप्टेड, `mqtts://`. पासवर्ड एनवायरनमेंट वेरिएबल में रहता है.
+- फ़ोन अपने ऐप को सीरियल पोर्ट नहीं देता: वहाँ MQTT का उपयोग करें. MCPSoftMaker ये हिस्से C# और Python में लिखता है; दूसरी भाषा में एजेंट उन्हें लिखता है.
+
+![SensorStation](../images/devices.png)
+
+*DESIGN: SensorStation.*
+
+### नक्शे और GPS स्थान
+
+**MapView** किसी तालिका के बिंदु ऐसे नक्शे पर दिखाता है जिसे उपयोगकर्ता खिसकाता और बड़ा करता है. उसे अक्षांश, देशांतर और नाम के फ़ील्ड दें. **GpsInput** लिखे गए स्थान को जाँचता है, **Read GPS position** रिसीवर पढ़ता है, **Distance between points** किलोमीटर देता है और **Show on map** जगह पर निशान लगाता है.
+
+- पृष्ठभूमि OpenStreetMap से आती है और उसे इंटरनेट चाहिए. **Address of another background** में दूसरे नक्शा सर्वर का पता दें, `{z}`, `{x}` और `{y}` के साथ. **None** के साथ केवल बिंदु बनते हैं.
+- नक्शे पर “© OpenStreetMap contributors” लिखा रहने दें, और अपना प्रोग्राम बहुत लोगों को देने से पहले उसके सर्वर की उपयोग शर्तें पढ़ें.
+
 ## 20. स्रोत कोड की संरचना
 
 | फ़ोल्डर | सामग्री |
@@ -714,13 +734,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - MCPSoftMaker द्वारा खुद लिखे प्रोग्राम अध्याय 11 में बताए C# फ़्रेमवर्क के साथ बनाए और आज़माए गए हैं। मोबाइल संस्करण केवल कंप्यूटर पर आज़माया गया है।
 - MCPSoftMaker को GitHub Actions द्वारा Windows, Linux (Ubuntu) और macOS पर बिल्ड, इंस्टॉल और परीक्षण किया जाता है. macOS पर, हर परीक्षण चलता है सिवाय उसके जो जाँचता है कि लेआउट हर भाषा में एक समान है, जो सिस्टम के पाठ-मापन पर निर्भर करता है. Linux और macOS पर, अभी तक किसी ने इसकी विंडो को हाथ से उपयोग नहीं किया है. कोई अन्य Unix सिस्टम, जैसे FreeBSD, को इसके लिए .NET 11 के एक संस्करण की आवश्यकता है, और इसे आज़माया नहीं गया है.
 - Linux और macOS पर, **STOP** एक विंडो वाले अंतिम रूप दिए गए प्रोग्राम को तुरंत समाप्त करता है, सहेजने के लिए पूछे बिना.
-- 28 कार्यशील उदाहरण बिल्ड किए गए हैं, और उनके परीक्षण पास होते हैं. 47 डिज़ाइन आयात किए गए हैं; Claude Code जो प्रोग्राम उनसे लिखता है उनका परीक्षण नहीं किया गया है.
+- 30 कार्यशील उदाहरण बिल्ड किए गए हैं, और उनके परीक्षण पास होते हैं. 47 डिज़ाइन आयात किए गए हैं; Claude Code जो प्रोग्राम उनसे लिखता है उनका परीक्षण नहीं किया गया है.
 - RUN और FINALIZE को C#, Python और Rust प्रोजेक्ट के साथ परीक्षण किया गया है. Node.js और Java के कमांड उनके README के हैं, लेकिन RUN से आज़माए नहीं गए हैं.
 - Kivy विंडो और Android Java प्रोजेक्ट नहीं चलाए गए हैं. किसी फ़ोन पर कोई एप्लिकेशन इंस्टॉल नहीं किया गया है. कंप्यूटर के लिए .NET MAUI को Windows पर शुरू किया गया है, Mac पर नहीं.
 - Dockerfile और GitHub Actions वर्कफ़्लो नहीं चलाए गए हैं.
 - एजेंट को नकली Claude और Ollama सर्वर के साथ परीक्षण किया गया है.
 - अंग्रेज़ी इंटरफ़ेस और अंग्रेज़ी दस्तावेज़ संदर्भ हैं: अनुवाद Claude द्वारा लिखे गए थे और मूल-भाषियों द्वारा जाँचे नहीं गए हैं.
 - MCPSoftMaker के लिखे Python प्रोग्राम Windows पर Python 3.13 के साथ आज़माए गए हैं।
+- सीरियल पोर्ट को नकली उपकरण से और MQTT को परीक्षण सर्वर से आज़माया गया है: कोई असली बोर्ड या GPS रिसीवर नहीं जोड़ा गया.
 - PACKAGE के इंस्टॉलर Windows पर तीनों सिस्टम के लिए बनाए गए हैं। Windows वाले आज़माए गए हैं: इंस्टॉल और अनइंस्टॉल। Linux और macOS वाले शुरू नहीं किए गए, Rust प्रोग्रामों के नहीं बनाए गए, और Apple का हस्ताक्षर नहीं आज़माया गया।
 - MCPSoftMaker के साथ केवल Claude Code को आज़माया गया है। बाकी एजेंट दिसंबर 2026 में उनके निर्माताओं के दस्तावेज़ों के अनुसार चलाए जाते हैं, और बदल सकते हैं।
 - इसे प्रकाशित करने से पहले हमेशा जेनरेट किए गए कोड की समीक्षा और परीक्षण करें.
@@ -787,12 +808,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Physics | **QuantityInput** (भौतिक राशि: संख्या और संकेत में उसकी इकाई), **CircuitEditor** (विद्युत परिपथ: पुर्ज़े, तार, वोल्टेज और धारा), **OscilloscopeView** (समय के साथ संकेत, उसकी अवधि और आयाम सहित), **TrajectoryView** (चलती वस्तु का पथ, उसकी गति और बलों सहित), **OpticsBench** (लेंस और दर्पणों से गुज़रती प्रकाश किरणें), **InstrumentDial** (यंत्र का डायल, सीमाओं और चेतावनी सहित) |
 | Biology | **SequenceEditor** (उपयोगकर्ता का लिखा या चिपकाया DNA, RNA या प्रोटीन अनुक्रम), **SequenceAlignment** (संरेखित अनुक्रम, अंतर रंग में), **SpeciesTree** (प्रजातियों या अनुक्रमों के संबंध का वृक्ष), **MicroscopeView** (पैमाने वाली सूक्ष्मदर्शी तस्वीर, कोशिकाएँ मापने और गिनने के लिए), **PlateGrid** (वेल प्लेट, हर वेल के नमूने और मान सहित), **PopulationPlot** (समय के साथ एक या अधिक आबादियों की वृद्धि) |
 | Communication | **ConversationList** (उपयोगकर्ता के वार्तालाप, नवीनतम पहले), **MessageList** (एक वार्तालाप के संदेश, समय के क्रम में), **MessageBox** (उपयोगकर्ता का संदेश, कई पंक्तियों में), **ContactPicker** (संपर्कों में से चुना जाने वाला व्यक्ति), **CallPanel** (आवाज़ या वीडियो कॉल, अवधि सहित), **PresenceLight** (बताता है कौन ऑनलाइन, व्यस्त या दूर है) |
+| IoT | **SensorGauge** (न्यूनतम और अधिकतम के बीच सेंसर का स्तर), **DeviceSwitch** (डिवाइस की लाइट, मोटर या रिले को चालू या बंद करता है), **DeviceTable** (तालिका से जुड़ी हुई वस्तुएँ), **SerialConnection** (डिवाइस का सीरियल या USB पोर्ट चुनकर उसे जोड़ता है: Arduino, ESP32, GPS रिसीवर, उपकरण), **SerialMonitor** (डिवाइस द्वारा भेजी पंक्तियाँ। हर पंक्ति एक फ़ंक्शन शुरू कर सकती है) |
+| Maps | **MapView** (तालिका के GPS बिंदुओं वाला नक्शा। उपयोगकर्ता इसे खिसकाता, बड़ा करता, बिंदु चुनता या जगह चिह्नित करता है), **GpsInput** (उपयोगकर्ता द्वारा लिखी GPS स्थिति: अक्षांश और देशांतर, जाँचे हुए) |
 
 ### किसी मोबाइल एप्लिकेशन का, इसके अतिरिक्त
 
 | फ़ील्ड | प्लग |
 | --- | --- |
-| Mobile | **AppBar** (शीर्ष पर पट्टी: वापस, शीर्षक और क्रियाएँ), **BottomTabs** (मुख्य स्क्रीन, नीचे), **Drawer** (मेनू जो किनारे से खिसकता है), **FloatingButton** (स्क्रीन की मुख्य क्रिया), **SwipeList** (ताज़ा करने के लिए नीचे खींचने वाली सूची, किसी आइटम के खिसकने पर क्रियाओं के साथ), **CameraView** (कैमरा. पहली बार उपयोग किए जाने पर अनुमति माँगी जाती है), **BarcodeScanner** (एक QR कोड या एक बार कोड पढ़ता है), **MapView** (फ़ोन के स्थान वाला मानचित्र, यदि उपयोगकर्ता इसकी अनुमति दे), **MotionSensor** (फ़ोन की गति और दिशा), **Notification** (सूचना, तब भी जब एप्लिकेशन बंद हो), **BiometricLogin** (सिस्टम के माध्यम से, उंगली या चेहरे से साइन-इन), **ShareButton** (किसी अन्य एप्लिकेशन को कोई पाठ या फ़ाइल भेजता है) |
+| Mobile | **AppBar** (शीर्ष पर पट्टी: वापस, शीर्षक और क्रियाएँ), **BottomTabs** (मुख्य स्क्रीन, नीचे), **Drawer** (मेनू जो किनारे से खिसकता है), **FloatingButton** (स्क्रीन की मुख्य क्रिया), **SwipeList** (ताज़ा करने के लिए नीचे खींचने वाली सूची, किसी आइटम के खिसकने पर क्रियाओं के साथ), **CameraView** (कैमरा. पहली बार उपयोग किए जाने पर अनुमति माँगी जाती है), **BarcodeScanner** (एक QR कोड या एक बार कोड पढ़ता है), **MotionSensor** (फ़ोन की गति और दिशा), **Notification** (सूचना, तब भी जब एप्लिकेशन बंद हो), **BiometricLogin** (सिस्टम के माध्यम से, उंगली या चेहरे से साइन-इन), **ShareButton** (किसी अन्य एप्लिकेशन को कोई पाठ या फ़ाइल भेजता है) |
 
 ### किसी वेब API का
 
@@ -893,6 +916,17 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Communication | Receive messages | वार्तालाप के नए संदेश पढ़ता है |
 | Communication | Start call | माइक्रोफ़ोन और कैमरे की अनुमति के बाद व्यक्ति को कॉल करता है |
 | Communication | Send file | उपयोगकर्ता की चुनी फ़ाइल प्रगति दिखाते हुए भेजता है |
+| IoT | List serial ports | कंप्यूटर के सीरियल और USB पोर्ट के नाम, हर पंक्ति में एक |
+| IoT | Open serial port | डिवाइस जोड़ता है: Arduino, ESP32, GPS रिसीवर, तराज़ू, उपकरण |
+| IoT | Close serial port | डिवाइस को अलग करता है |
+| IoT | Send over serial | डिवाइस को एक पंक्ति भेजता है, जैसे LED ON |
+| IoT | Read serial line | आई हुई पंक्ति, या अगली पंक्ति |
+| IoT | Read sensor value | डिवाइस ने जो भेजा उसमें से संख्या लेता है, जैसे temp=21.5 |
+| IoT | Send over MQTT | MQTT सर्वर से जुड़ी वस्तुओं को संदेश भेजता है |
+| IoT | Read from MQTT | जुड़ी हुई वस्तु के अगले संदेश की प्रतीक्षा करता है |
+| Maps | Read GPS position | GPS रिसीवर, पंक्ति या लिखी स्थिति से अक्षांश और देशांतर |
+| Maps | Distance between points | पृथ्वी की सतह पर दो GPS स्थितियों के बीच किलोमीटर |
+| Maps | Show on map | नक्शे पर स्थिति चिह्नित करके दिखाता है |
 | General | Show message | उपयोगकर्ता को सूचित करता है |
 | General | Instruction | कोई अन्य चरण, आपके अपने शब्दों में वर्णित |
 
@@ -921,6 +955,11 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | C# | Raylib-cs | Zlib |
 | C# | SkiaSharp | MIT |
 | C# | ZXing.Net (bar codes) | Apache-2.0 |
+| C# | System.IO.Ports (serial and USB) | MIT |
+| C# | System.Device.Gpio (.NET IoT) | MIT |
+| C# | MQTTnet | MIT |
+| C# | Mapsui | MIT |
+| C# | Leaflet | BSD-2-Clause |
 | C# | QuestPDF | **Paid**: वाणिज्यिक, शर्तों के अधीन निःशुल्क कम्युनिटी संस्करण |
 | C# | Telerik UI | **Paid**: वाणिज्यिक |
 | C# | DevExpress | **Paid**: वाणिज्यिक |
@@ -938,12 +977,23 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Python | pygame | LGPL-2.1 |
 | Python | Arcade | MIT |
 | Python | Bootstrap | MIT |
+| Python | pySerial (serial and USB) | BSD-3-Clause |
+| Python | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Python | gpiozero (Raspberry Pi) | BSD-3-Clause |
+| Python | Folium | MIT |
+| Python | GeoPy | MIT |
+| Python | Leaflet | BSD-2-Clause |
 | TypeScript | Prisma ORM | Apache-2.0 |
 | TypeScript | Bootstrap | MIT |
 | TypeScript | Plotly.js | MIT |
 | TypeScript | Three.js | MIT |
 | TypeScript | Phaser | MIT |
 | TypeScript | PDFKit | MIT |
+| TypeScript | SerialPort (serial and USB) | MIT |
+| TypeScript | MQTT.js | MIT |
+| TypeScript | Johnny-Five (robots) | MIT |
+| TypeScript | Leaflet | BSD-2-Clause |
+| TypeScript | MapLibre GL JS | BSD-3-Clause |
 | TypeScript | AG Grid Enterprise | **Paid**: वाणिज्यिक |
 | Java | Hibernate ORM | Apache-2.0 |
 | Java | LangChain4j | Apache-2.0 |
@@ -954,6 +1004,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Java | libGDX | Apache-2.0 |
 | Java | FlatLaf | Apache-2.0 |
 | Java | Bootstrap | MIT |
+| Java | jSerialComm (serial and USB) | Apache-2.0 / LGPL-3.0 |
+| Java | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Java | JXMapViewer2 | LGPL-2.1 |
+| Java | Leaflet | BSD-2-Clause |
 | Rust | Serde | MIT / Apache-2.0 |
 | Rust | Tokio | MIT |
 | Rust | SQLx | MIT / Apache-2.0 |
@@ -972,6 +1026,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Rust | rust_xlsxwriter (Excel files) | MIT / Apache-2.0 |
 | Rust | printpdf | MIT |
 | Rust | Bootstrap | MIT |
+| Rust | serialport (serial and USB) | MPL-2.0 |
+| Rust | rumqttc (MQTT) | Apache-2.0 |
+| Rust | Walkers | MIT |
+| Rust | Leaflet | BSD-2-Clause |
 
 ## परिशिष्ट E. इंटरफ़ेस के शब्द
 
@@ -1016,6 +1074,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DELETE THE TABLE | तालिका हटाएँ |
 | DELETE | हटाएँ |
 | DESIGN | डिज़ाइन |
+| DeviceSwitch | डिवाइस स्विच |
+| DeviceTable | डिवाइस तालिका |
 | DUPLICATE | डुप्लिकेट करें |
 | EquationEditor | समीकरण एडिटर |
 | EXAMPLES | उदाहरण |
@@ -1029,11 +1089,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FUNCTIONS | फ़ंक्शन |
 | GENERATE | जेनरेट करें |
 | GeometryCanvas | ज्यामिति पटल |
+| GpsInput | GPS इनपुट |
 | GraphCanvas | ग्राफ़ पटल |
 | I ACCEPT | मैं स्वीकार करता हूँ |
 | IMPORT A PROGRAM | एक प्रोग्राम आयात करें |
+| Maps | नक्शे |
 | NEW MODEL | नया मॉडल |
 | CARD | कार्ड |
+| SensorGauge | सेंसर गेज |
+| SerialConnection | सीरियल कनेक्शन |
+| SerialMonitor | सीरियल मॉनिटर |
 | TRAIN AGAIN OR CHANGE | फिर प्रशिक्षित करें या बदलें |
 | PLUG IT IN A SCREEN | स्क्रीन में लगाएँ |
 | TOOL OF THE AGENTS | एजेंटों का टूल |
@@ -1273,6 +1338,12 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration<br>प्रशासन | **Table** (तालिका), **Read only** (केवल पढ़ने योग्य), **Role allowed** (अनुमत भूमिका), **Refresh every, in seconds** (ताज़ा करने का अंतराल, सेकंड में) |
 | Video and audio<br>वीडियो और ऑडियो | **File** (फ़ाइल), **Start with the program** (प्रोग्राम के साथ शुरू), **Repeat** (दोहराएँ), **Volume in percent** (आवाज़ प्रतिशत में) |
 | Games<br>गेम | **File** (फ़ाइल), **Frames per second** (प्रति सेकंड फ़्रेम) |
+| SensorGauge<br>सेंसर गेज | **Data shown** (दिखाया गया डेटा), **Minimum** (न्यूनतम), **Maximum** (अधिकतम), **Value at the start** (आरंभ का मान) |
+| DeviceSwitch<br>डिवाइस स्विच | **Data shown** (दिखाया गया डेटा), **Checked at the start** (आरंभ में चयनित) |
+| DeviceTable<br>डिवाइस तालिका | **Table** (तालिका), **Columns, one per line** (कॉलम, हर पंक्ति में एक), **Sort by column** (कॉलम से क्रमबद्ध करें), **Filter** (फ़िल्टर), **Read only** (केवल पढ़ने योग्य), **Several choices** (कई चयन), **Rows per page** (प्रति पृष्ठ पंक्तियाँ) |
+| SerialConnection<br>सीरियल कनेक्शन | **Speed in bauds** (गति, बॉड में), **Role allowed** (अनुमत भूमिका) |
+| MapView<br>मानचित्र व्यू | **Table** (तालिका), **Latitude field** (अक्षांश का फ़ील्ड), **Longitude field** (देशांतर का फ़ील्ड), **Name field** (नाम का फ़ील्ड), **Position at the start** (शुरू की स्थिति), **Line between the points** (बिंदुओं के बीच रेखा), **Map background** (नक्शे की पृष्ठभूमि), **Address of another background** (दूसरी पृष्ठभूमि का पता) |
+| GpsInput<br>GPS इनपुट | **Data shown** (दिखाया गया डेटा), **Value at the start** (आरंभ का मान), **Hint in the empty field** (खाली फ़ील्ड में संकेत), **Required** (अनिवार्य), **Read only** (केवल पढ़ने योग्य) |
 | Menu<br>मेनू | **Items, one per line** (आइटम, हर पंक्ति में एक) |
 | FileDialog<br>फ़ाइल संवाद | **File extensions allowed** (अनुमत फ़ाइल एक्सटेंशन), **Several files** (कई फ़ाइलें) |
 | Link<br>लिंक | **Address** (पता), **Open in a new tab** (नए टैब में खोलें) |
@@ -1299,6 +1370,15 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Send email<br>ईमेल भेजें | **To** (प्रति), **Subject** (विषय), **Question before the action** (क्रिया से पहले प्रश्न) |
 | Schedule task<br>कार्य शेड्यूल करें | **Repeat every, in seconds** (दोहराने का अंतराल, सेकंड में) |
 | Compose email | **To** (प्रति), **Subject** (विषय) |
+| Open serial port<br>सीरियल पोर्ट खोलें | **Port name** (पोर्ट का नाम), **Speed in bauds** (गति, बॉड में) |
+| Send over serial<br>सीरियल पर भेजें | **Text to send** (भेजने का पाठ) |
+| Read serial line<br>सीरियल पंक्ति पढ़ें | **Time limit in seconds** (समय सीमा सेकंड में) |
+| Read sensor value<br>सेंसर का मान पढ़ें | **Name of the value** (मान का नाम), **Time limit in seconds** (समय सीमा सेकंड में) |
+| Send over MQTT<br>MQTT से भेजें | **Address** (पता), **Topic** (MQTT विषय), **Text to send** (भेजने का पाठ), **User name** (उपयोगकर्ता नाम), **Environment variable of the password** (पासवर्ड का एनवायरनमेंट वेरिएबल), **Time limit in seconds** (समय सीमा सेकंड में) |
+| Read from MQTT<br>MQTT से पढ़ें | **Address** (पता), **Topic** (MQTT विषय), **User name** (उपयोगकर्ता नाम), **Environment variable of the password** (पासवर्ड का एनवायरनमेंट वेरिएबल), **Time limit in seconds** (समय सीमा सेकंड में) |
+| Read GPS position<br>GPS स्थिति पढ़ें | **Time limit in seconds** (समय सीमा सेकंड में) |
+| Distance between points<br>बिंदुओं के बीच दूरी | **From** (से), **To** (प्रति) |
+| Show on map<br>नक्शे पर दिखाएँ | **Position** (स्थिति) |
 | Show message<br>संदेश दिखाएँ | **Message** (संदेश), **Kind of message** (संदेश का प्रकार) |
 | चरणों के बीच लिंक | **Followed when** (कब अनुसरण हो), **Condition** (शर्त), **Priority** (प्राथमिकता), **Wait in milliseconds** (प्रतीक्षा मिलीसेकंड में), **Values to pass, one per line** (भेजे जाने वाले मान, हर पंक्ति में एक), **Active** (सक्रिय), **Remarks for the developer** (डेवलपर के लिए टिप्पणियाँ) |
 | फ़ाइल | **Back up** (बैकअप), **Copies to keep** (रखने की प्रतियाँ), **Separator** (विभाजक), **Read only** (केवल पढ़ने योग्य), **Create the tables** (तालिकाएँ बनाएँ), **First rows to add** (जोड़ने की पहली पंक्तियाँ), **Text encoding** (टेक्स्ट एन्कोडिंग), **Encrypted file** (एन्क्रिप्टेड फ़ाइल), **Write in the log** (लॉग में लिखें), **Remarks for the developer** (डेवलपर के लिए टिप्पणियाँ) |

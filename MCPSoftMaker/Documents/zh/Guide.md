@@ -550,7 +550,7 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 
 *EXAMPLES.*
 
-75 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、安全、Web API 和网站。28 个是带测试的完整程序；47 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
+77 个示例覆盖所有框架和以下领域：入门、人工智能、商业、金融、游戏、媒体、移动应用、科学与教育、安全、Web API 和网站。30 个是带测试的完整程序；47 个是设计。完整列表见 `MCPSoftMaker/Examples/README.md`。
 
 示例是一个文件夹，其内容与导出的项目相同。要添加您自己的示例：
 
@@ -690,6 +690,26 @@ C# 项目在最终化时还可以被**混淆和保护**。混淆会隐藏程序�
 
 FUNCTIONS 工具板有一个 **Email** 组，让程序能够以客户端、服务器或两者的方式处理电子邮件。客户端打开邮箱并通过 SMTP 发送，通过 IMAP 或 POP3 读取，编写带附件的邮件并将其投递。服务器在 IPv4 和 IPv6 上通过 SMTP 侦听消息，并逐条接收。在处理方面，收到的消息会被解析为各个部分，收到的邮件会按发件人、主题或内容的规则进行过滤。Claude Code 会用项目的邮件库来编写它们，例如用于 C# 的 MailKit；在程序运行之前不会发送任何内容，设计只记录意图和名称，绝不记录账户或密码。
 
+### 设备：USB、串口和 MQTT
+
+**IoT** 组件把程序连接到电路板或仪器：Arduino、ESP32、GPS 接收器、电子秤。**SerialConnection** 选择端口及其速度，**SerialMonitor** 显示收到的行：每一行都可以启动一个函数。**SensorGauge** 显示数值，**DeviceSwitch** 发送命令，**DeviceTable** 列出各个设备。
+
+- **Read sensor value** 按名称取出数字：在 `temp=21.5;hum=48` 这一行中取 `temp`。
+- 端口 **Simulator** 是一个不存在的设备。它发送温度、湿度、光照和 GPS 位置，让您在没有硬件时试用程序。
+- **Send over MQTT** 和 **Read from MQTT** 通过服务器与联网设备通信：`mqtt://`，或加密的 `mqtts://`。密码保存在环境变量中。
+- 手机不向应用提供串口：请在手机上使用 MQTT。MCPSoftMaker 用 C# 和 Python 编写这些部分；其他语言由代理编写。
+
+![SensorStation](../images/devices.png)
+
+*DESIGN: SensorStation.*
+
+### 地图与 GPS 位置
+
+**MapView** 在用户可移动和放大的地图上显示表中的点。请指定纬度、经度和名称字段。**GpsInput** 检查输入的位置，**Read GPS position** 读取接收器，**Distance between points** 给出公里数，**Show on map** 标记地点。
+
+- 底图来自 OpenStreetMap，需要互联网。**Address of another background** 可填写另一个地图服务器的地址，其中包含 `{z}`、`{x}` 和 `{y}`。选择 **None** 时只绘制点。
+- 请在地图上保留“© OpenStreetMap contributors”字样，并在把程序提供给很多人之前阅读其服务器的使用条件。
+
 ## 20. 源代码结构
 
 | 文件夹 | 内容 |
@@ -714,13 +734,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - MCPSoftMaker 自行编写的程序已用第 11 章列出的 C# 框架构建并试用。移动版本仅在计算机上试用过。
 - GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
-- 28 个完整示例已构建，测试通过。47 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
+- 30 个完整示例已构建，测试通过。47 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
 - RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令与其 README 中的相同，但尚未从 RUN 中试过。
 - Kivy 窗口和 Android Java 项目尚未运行过。尚未在手机上安装过任何应用。用于电脑的 .NET MAUI 已在 Windows 上启动，未在 Mac 上测试。
 - Dockerfile 和 GitHub Actions 工作流尚未运行过。
 - 代理是用模拟的 Claude 和 Ollama 服务器测试的。
 - 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
 - MCPSoftMaker 编写的 Python 程序已在 Windows 上用 Python 3.13 试用。
+- 串口使用模拟设备试验过，MQTT 使用测试服务器试验过：没有连接过真实的电路板或 GPS 接收器。
 - PACKAGE 的安装程序已在 Windows 上为三种系统制作。Windows 的安装程序已试用：安装和卸载。Linux 和 macOS 的尚未启动过，Rust 程序的尚未制作过，Apple 的签名尚未试用。
 - 只有 Claude Code 与 MCPSoftMaker 一起试用过。其他智能体按其开发商 2026 年 12 月的文档启动，今后可能有变化。
 - 发布之前，请务必检查和测试生成的代码。
@@ -787,12 +808,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Physics | **QuantityInput** (物理量：数字及提示中的单位), **CircuitEditor** (电路：元件、导线、电压和电流), **OscilloscopeView** (随时间绘制的信号，带周期和幅度), **TrajectoryView** (运动物体的路径，带速度和受力), **OpticsBench** (穿过透镜和反射镜的光线), **InstrumentDial** (仪器的表盘，带界限和警报) |
 | Biology | **SequenceEditor** (用户输入或粘贴的 DNA、RNA 或蛋白质序列), **SequenceAlignment** (已比对的序列，用颜色显示差异), **SpeciesTree** (物种或序列之间的亲缘树), **MicroscopeView** (带比例尺的显微图像，用于测量和计数细胞), **PlateGrid** (孔板，带每个孔的样品和数值), **PopulationPlot** (一个或多个种群随时间的增长) |
 | Communication | **ConversationList** (用户的对话，最近的在前), **MessageList** (一个对话的消息，按时间排列), **MessageBox** (用户书写的多行消息), **ContactPicker** (从联系人中选择的人), **CallPanel** (语音或视频通话，带时长), **PresenceLight** (显示谁在线、忙碌或离开) |
+| IoT | **SensorGauge** (传感器的数值在最小值与最大值之间的位置), **DeviceSwitch** (打开或关闭设备的灯、电机或继电器), **DeviceTable** (来自表的联网设备), **SerialConnection** (选择设备的串口或 USB 端口并连接：Arduino、ESP32、GPS 接收器、仪器), **SerialMonitor** (设备发送的各行。每一行都可以启动一个函数) |
+| Maps | **MapView** (显示表中 GPS 点的地图。用户可以移动、放大、选择一个点或标记一个地点), **GpsInput** (用户输入的 GPS 位置：纬度和经度，会被检查) |
 
 ### 移动应用另有的插件
 
 | 字段 | 插件 |
 | --- | --- |
-| Mobile | **AppBar** (顶部栏：返回、标题和操作), **BottomTabs** (主要屏幕，位于底部), **Drawer** (从侧面滑出的菜单), **FloatingButton** (屏幕的主要操作), **SwipeList** (下拉可刷新的列表，滑动条目时显示操作), **CameraView** (相机。首次使用时请求权限), **BarcodeScanner** (读取二维码或条形码), **MapView** (显示手机位置的地图（需用户允许）), **MotionSensor** (手机的运动和方向), **Notification** (通知，应用关闭时也可收到), **BiometricLogin** (通过系统用指纹或面容登录), **ShareButton** (把文本或文件发送到其他应用) |
+| Mobile | **AppBar** (顶部栏：返回、标题和操作), **BottomTabs** (主要屏幕，位于底部), **Drawer** (从侧面滑出的菜单), **FloatingButton** (屏幕的主要操作), **SwipeList** (下拉可刷新的列表，滑动条目时显示操作), **CameraView** (相机。首次使用时请求权限), **BarcodeScanner** (读取二维码或条形码), **MotionSensor** (手机的运动和方向), **Notification** (通知，应用关闭时也可收到), **BiometricLogin** (通过系统用指纹或面容登录), **ShareButton** (把文本或文件发送到其他应用) |
 
 ### Web API 的插件
 
@@ -893,6 +916,17 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Communication | Receive messages | 读取对话中的新消息 |
 | Communication | Start call | 在用户允许麦克风和摄像头后呼叫某人 |
 | Communication | Send file | 发送用户选择的文件，并显示进度 |
+| IoT | List serial ports | 计算机的串口和 USB 端口名称，每行一个 |
+| IoT | Open serial port | 连接设备：Arduino、ESP32、GPS 接收器、秤、仪器 |
+| IoT | Close serial port | 断开设备 |
+| IoT | Send over serial | 向设备发送一行，例如 LED ON |
+| IoT | Read serial line | 刚到达的行，或下一行 |
+| IoT | Read sensor value | 从设备发送的内容中取一个数，例如 temp=21.5 |
+| IoT | Send over MQTT | 通过 MQTT 服务器向联网设备发送消息 |
+| IoT | Read from MQTT | 等待联网设备的下一条消息 |
+| Maps | Read GPS position | 来自 GPS 接收器、一行文字或输入位置的纬度和经度 |
+| Maps | Distance between points | 沿地球表面两个 GPS 位置之间的公里数 |
+| Maps | Show on map | 在地图上标记一个位置并显示它 |
 | General | Show message | 通知用户 |
 | General | Instruction | 任何其他步骤，用您自己的话描述 |
 
@@ -921,6 +955,11 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | C# | Raylib-cs | Zlib |
 | C# | SkiaSharp | MIT |
 | C# | ZXing.Net (bar codes) | Apache-2.0 |
+| C# | System.IO.Ports (serial and USB) | MIT |
+| C# | System.Device.Gpio (.NET IoT) | MIT |
+| C# | MQTTnet | MIT |
+| C# | Mapsui | MIT |
+| C# | Leaflet | BSD-2-Clause |
 | C# | QuestPDF | **付费**：商业许可，符合条件时可使用免费社区版 |
 | C# | Telerik UI | **付费**：商业许可 |
 | C# | DevExpress | **付费**：商业许可 |
@@ -938,12 +977,23 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Python | pygame | LGPL-2.1 |
 | Python | Arcade | MIT |
 | Python | Bootstrap | MIT |
+| Python | pySerial (serial and USB) | BSD-3-Clause |
+| Python | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Python | gpiozero (Raspberry Pi) | BSD-3-Clause |
+| Python | Folium | MIT |
+| Python | GeoPy | MIT |
+| Python | Leaflet | BSD-2-Clause |
 | TypeScript | Prisma ORM | Apache-2.0 |
 | TypeScript | Bootstrap | MIT |
 | TypeScript | Plotly.js | MIT |
 | TypeScript | Three.js | MIT |
 | TypeScript | Phaser | MIT |
 | TypeScript | PDFKit | MIT |
+| TypeScript | SerialPort (serial and USB) | MIT |
+| TypeScript | MQTT.js | MIT |
+| TypeScript | Johnny-Five (robots) | MIT |
+| TypeScript | Leaflet | BSD-2-Clause |
+| TypeScript | MapLibre GL JS | BSD-3-Clause |
 | TypeScript | AG Grid Enterprise | **付费**：商业许可 |
 | Java | Hibernate ORM | Apache-2.0 |
 | Java | LangChain4j | Apache-2.0 |
@@ -954,6 +1004,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Java | libGDX | Apache-2.0 |
 | Java | FlatLaf | Apache-2.0 |
 | Java | Bootstrap | MIT |
+| Java | jSerialComm (serial and USB) | Apache-2.0 / LGPL-3.0 |
+| Java | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Java | JXMapViewer2 | LGPL-2.1 |
+| Java | Leaflet | BSD-2-Clause |
 | Rust | Serde | MIT / Apache-2.0 |
 | Rust | Tokio | MIT |
 | Rust | SQLx | MIT / Apache-2.0 |
@@ -972,6 +1026,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Rust | rust_xlsxwriter (Excel files) | MIT / Apache-2.0 |
 | Rust | printpdf | MIT |
 | Rust | Bootstrap | MIT |
+| Rust | serialport (serial and USB) | MPL-2.0 |
+| Rust | rumqttc (MQTT) | Apache-2.0 |
+| Rust | Walkers | MIT |
+| Rust | Leaflet | BSD-2-Clause |
 
 ## 附录 E. 界面词语
 
@@ -1016,6 +1074,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DELETE THE TABLE | 删除表 |
 | DELETE | 删除 |
 | DESIGN | 设计 |
+| DeviceSwitch | 设备开关 |
+| DeviceTable | 设备表格 |
 | DUPLICATE | 复制 |
 | EquationEditor | 方程编辑器 |
 | EXAMPLES | 示例 |
@@ -1029,11 +1089,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FUNCTIONS | 函数 |
 | GENERATE | 生成 |
 | GeometryCanvas | 几何画板 |
+| GpsInput | GPS 输入框 |
 | GraphCanvas | 图论画板 |
 | I ACCEPT | 我接受 |
 | IMPORT A PROGRAM | 导入程序 |
+| Maps | 地图 |
 | NEW MODEL | 新建模型 |
 | CARD | 卡片 |
+| SensorGauge | 传感器仪表 |
+| SerialConnection | 串口连接 |
+| SerialMonitor | 串口监视器 |
 | TRAIN AGAIN OR CHANGE | 再训练或修改 |
 | PLUG IT IN A SCREEN | 放入屏幕 |
 | TOOL OF THE AGENTS | 智能体的工具 |
@@ -1273,6 +1338,12 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration<br>行政 | **Table** (表), **Read only** (只读), **Role allowed** (允许的角色), **Refresh every, in seconds** (刷新间隔（秒）) |
 | Video and audio<br>视频和音频 | **File** (文件), **Start with the program** (随程序启动), **Repeat** (重复), **Volume in percent** (音量百分比) |
 | Games<br>游戏 | **File** (文件), **Frames per second** (每秒帧数) |
+| SensorGauge<br>传感器仪表 | **Data shown** (显示的数据), **Minimum** (最小值), **Maximum** (最大值), **Value at the start** (初始值) |
+| DeviceSwitch<br>设备开关 | **Data shown** (显示的数据), **Checked at the start** (初始为选中) |
+| DeviceTable<br>设备表格 | **Table** (表), **Columns, one per line** (列，每行一个), **Sort by column** (按列排序), **Filter** (筛选), **Read only** (只读), **Several choices** (可多选), **Rows per page** (每页行数) |
+| SerialConnection<br>串口连接 | **Speed in bauds** (波特率), **Role allowed** (允许的角色) |
+| MapView<br>地图 | **Table** (表), **Latitude field** (纬度字段), **Longitude field** (经度字段), **Name field** (名称字段), **Position at the start** (起始位置), **Line between the points** (点之间的连线), **Map background** (地图背景), **Address of another background** (其他背景的地址) |
+| GpsInput<br>GPS 输入框 | **Data shown** (显示的数据), **Value at the start** (初始值), **Hint in the empty field** (空字段中的提示), **Required** (必填), **Read only** (只读) |
 | Menu<br>菜单 | **Items, one per line** (项目，每行一个) |
 | FileDialog<br>文件对话框 | **File extensions allowed** (允许的文件扩展名), **Several files** (多个文件) |
 | Link<br>链接 | **Address** (地址), **Open in a new tab** (在新标签页中打开) |
@@ -1299,6 +1370,15 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Send email<br>发送邮件 | **To** (收件人), **Subject** (主题), **Question before the action** (操作前的提问) |
 | Schedule task<br>安排任务 | **Repeat every, in seconds** (重复间隔（秒）) |
 | Compose email | **To** (收件人), **Subject** (主题) |
+| Open serial port<br>打开串口 | **Port name** (端口名称), **Speed in bauds** (波特率) |
+| Send over serial<br>通过串口发送 | **Text to send** (要发送的文本) |
+| Read serial line<br>读取串口行 | **Time limit in seconds** (时间限制（秒）) |
+| Read sensor value<br>读取传感器数值 | **Name of the value** (数值的名称), **Time limit in seconds** (时间限制（秒）) |
+| Send over MQTT<br>通过 MQTT 发送 | **Address** (地址), **Topic** (主题), **Text to send** (要发送的文本), **User name** (用户名), **Environment variable of the password** (密码的环境变量), **Time limit in seconds** (时间限制（秒）) |
+| Read from MQTT<br>从 MQTT 读取 | **Address** (地址), **Topic** (主题), **User name** (用户名), **Environment variable of the password** (密码的环境变量), **Time limit in seconds** (时间限制（秒）) |
+| Read GPS position<br>读取 GPS 位置 | **Time limit in seconds** (时间限制（秒）) |
+| Distance between points<br>两点之间的距离 | **From** (从), **To** (收件人) |
+| Show on map<br>在地图上显示 | **Position** (位置) |
 | Show message<br>显示消息 | **Message** (消息), **Kind of message** (消息类型) |
 | 步骤之间的链接 | **Followed when** (何时沿此链接), **Condition** (条件), **Priority** (优先级), **Wait in milliseconds** (等待（毫秒）), **Values to pass, one per line** (要传递的值，每行一个), **Active** (有效), **Remarks for the developer** (给开发者的备注) |
 | 文件 | **Back up** (备份), **Copies to keep** (保留的副本数), **Separator** (分隔符), **Read only** (只读), **Create the tables** (创建表), **First rows to add** (要添加的首批行), **Text encoding** (文本编码), **Encrypted file** (加密文件), **Write in the log** (写入日志), **Remarks for the developer** (给开发者的备注) |

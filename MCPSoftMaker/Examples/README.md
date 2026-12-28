@@ -1,14 +1,14 @@
 # MCPSoftMaker examples
 
-75 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
+77 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
 **IMPORT THIS EXAMPLE**. From Claude Code, ask: "import the MCPSoftMaker example Calculator in C:\Projects".
 
 ## Working programs
 
 Their source code and their tests are included, or written by MCPSoftMaker while it imports them: import one, open
-**RUN**, then click **RUN**. Ten of them (ScientificCalculator, EngineerToolbox, GamesBox, OfficeDesk, NetworkToolkit,
-LaboratoryManager, FleetManager, TrainingCenter, SupportPortal and ProjectHoursApi) are written from their drawing, with
-no artificial intelligence: change a screen or a formula, then click **WRITE THE PROGRAM** in **RUN**.
+**RUN**, then click **RUN**. Twelve of them (ScientificCalculator, EngineerToolbox, GamesBox, OfficeDesk, NetworkToolkit,
+LaboratoryManager, FleetManager, TrainingCenter, SupportPortal, ProjectHoursApi, SensorStation and PlacesMap) are
+written from their drawing, with no artificial intelligence: change a screen or a formula, then click **WRITE THE PROGRAM** in **RUN**.
 
 | Example | Field | Language and framework | Description |
 | --- | --- | --- | --- |
@@ -26,11 +26,13 @@ no artificial intelligence: change a screen or a formula, then click **WRITE THE
 | [NotesSite](NotesSite) | Web sites | C#, ASP.NET Core Razor Pages | A web site to write, search, change and delete notes. |
 | [OfficeDesk](OfficeDesk) | Business | C#, Avalonia | The desk of a small company: customers, invoices, payments, expenses, contracts, and the calculation of prices, pay and savings. |
 | [ParkingApi](ParkingApi) | Web APIs | Rust, Axum | The API of a car park: entries, exits, free places and the price of each stay. |
+| [PlacesMap](PlacesMap) | Business | C#, ASP.NET Core Razor Pages | A web map with the points of a table: customers, shops or places to visit, with their GPS position, the distances between them and the tasks to do there. |
 | [PollSite](PollSite) | Web sites | C#, Blazor Server | A poll whose results change live in the browser of every visitor. |
 | [ProjectHoursApi](ProjectHoursApi) | Web APIs | C#, ASP.NET Core Minimal API | A REST API for clients, projects, tasks and the hours of each person, with checked values and links between the tables. |
 | [QuizSite](QuizSite) | Science and education | Python, FastAPI with Jinja2 pages | A quiz with its score and an explanation for each answer. |
 | [RecipeBook](RecipeBook) | Web sites | Rust, Axum with Askama pages | A recipe book whose quantities follow the number of guests, with a search by ingredient. |
 | [ScientificCalculator](ScientificCalculator) | Science and education | C#, Avalonia | A calculator with its keypad, its memory and eight tools: percentages, triangles, volumes, vectors, equations, statistics. |
+| [SensorStation](SensorStation) | System and network | C#, Avalonia | A device on a USB or serial port: its temperature, humidity, light and GPS position, kept in a table, with MQTT for the connected objects of the house. |
 | [SnakeGame](SnakeGame) | Games | Python, Tkinter | The classic snake: eat, grow and avoid the walls. |
 | [SupportPortal](SupportPortal) | Business | Python, FastAPI with Jinja2 pages | Requests of the customers, answers, satisfaction and announcements, in the browser. |
 | [TaskList](TaskList) | Getting started | C#, Avalonia | A list of tasks saved on the computer, for Windows, Linux and macOS. |

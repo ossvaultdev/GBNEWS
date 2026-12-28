@@ -124,9 +124,9 @@ claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/
 5. 第一次构建时间稍长。服务器就绪后会出现 **OPEN IN BROWSER**：单击它。
 6. 完成后单击 **STOP**。
 
-共有 75 个示例：
+共有 77 个示例：
 
-- **WORKING PROGRAM**（28 个）：包含代码及其测试。不需要 Claude 账户。
+- **WORKING PROGRAM**（30 个）：包含代码及其测试。不需要 Claude 账户。
 - **DESIGN**（47 个）：屏幕、链接、函数和数据都已绘制，项目从一个空白的首屏开始。按您的意愿修改设计，然后让 Claude Code 编写程序（第 6 章）。
 
 **DESIGN** 示例是一个结构，而不是完成的程序。导入后，打开 **CODE AGENT**，单击 **WHOLE DESIGN**，再单击 **GENERATE**，即可得到完成的程序。MCPSoftMaker 会提醒您。
@@ -357,6 +357,24 @@ DESIGN 中的 **COLORS**（颜色）按钮可更改屏幕和网页的颜色，SI
 *使用“海洋”颜色的 DESIGN。*
 
 没有单独设置颜色的文字始终清晰可读：MCPSoftMaker 根据背景选择深色或浅色。预览和 MCPSoftMaker 编写的程序使用相同的颜色。
+
+### 5.9 设备或地图
+
+通过 USB 读取 Arduino 之类的电路板：
+
+1. 在 DESIGN 中放置 **SerialConnection**、**SensorGauge** 和 **SerialMonitor**。或者单击 **ADD READY-MADE SCREENS**，在 Science 中选择**Sensor station** (传感器站)。
+2. 在 FUNCTIONS 中，步骤 **Read sensor value** 取名称后面的数字：在 `temp=21.5` 这一行中取 `temp`。
+3. 单击 **VIEW SCREEN**：预览使用模拟设备。在完成的程序中，选择您的电路板的端口，或选择 **Simulator**。
+
+![VIEW SCREEN](../images/devices-preview.png)
+
+*预览中的示例 SensorStation，使用模拟设备。地图：© OpenStreetMap contributors。*
+
+要在地图上显示地点，请给 **MapView** 一个包含纬度、经度和名称的表。Administration 中的现成套装**Places on a map** (地图上的地点)会为您完成。
+
+![VIEW SCREEN](../images/map-preview.png)
+
+*示例 PlacesMap。地图：© OpenStreetMap contributors。*
 
 ## 6. 让 Claude Code 编写程序
 

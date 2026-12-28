@@ -1,0 +1,2150 @@
+{
+  "format": 1,
+  "name": "PlacesMap",
+  "codeName": "",
+  "description": "A web map with the points of a table: customers, shops or places to visit, with their GPS position, the distances between them and the tasks to do there.",
+  "category": "Business",
+  "guide": "Run it, then open the address that RUN shows. Click the map to mark a place, give it a name and click Add. The background comes from OpenStreetMap: another one can be written in the properties of the map.",
+  "type": "WebServer",
+  "navigation": "Pages",
+  "language": "csharp",
+  "framework": "razor",
+  "tools": "",
+  "license": "MIT",
+  "author": "",
+  "complete": false,
+  "written": true,
+  "tests": true,
+  "continuousIntegration": true,
+  "docker": false,
+  "apiServer": false,
+  "security": "",
+  "screens": [
+    {
+      "name": "Home",
+      "kind": "Page",
+      "notes": "The first screen: one button for each tool.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ProgramTitle",
+          "text": "Places Map",
+          "notes": "",
+          "x": 24,
+          "y": 16,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "28",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenPlacesMapScreenButton",
+          "text": "Places on a map",
+          "notes": "",
+          "x": 24,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenPersonalTasksMenuButton",
+          "text": "Tasks and reminders",
+          "notes": "",
+          "x": 336,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PlacesMapScreen",
+      "kind": "Page",
+      "notes": "Click a point to choose it, or anywhere to mark a new place.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "MapView",
+          "name": "PlacesMap",
+          "text": "Places",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 616,
+          "height": 560,
+          "properties": {
+            "Table": "Places"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name of the new place",
+          "notes": "",
+          "x": 656,
+          "y": 24,
+          "width": 280,
+          "height": 24
+        },
+        {
+          "kind": "TextBox",
+          "name": "PlaceNameBox",
+          "text": "",
+          "notes": "",
+          "x": 656,
+          "y": 52,
+          "width": 280,
+          "height": 32,
+          "properties": {
+            "Data shown": "Places.Name"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PositionLabel",
+          "text": "GPS position",
+          "notes": "",
+          "x": 656,
+          "y": 96,
+          "width": 280,
+          "height": 24
+        },
+        {
+          "kind": "GpsInput",
+          "name": "PlacePositionBox",
+          "text": "46.2044, 6.1432",
+          "notes": "",
+          "x": 656,
+          "y": 124,
+          "width": 280,
+          "height": 32,
+          "properties": {
+            "Data shown": "Places.Position",
+            "Hint in the empty field": "46.2044, 6.1432"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "ShowPlaceButton",
+          "text": "Show",
+          "notes": "",
+          "x": 656,
+          "y": 168,
+          "width": 132,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "SavePlaceButton",
+          "text": "Add",
+          "notes": "",
+          "x": 804,
+          "y": 168,
+          "width": 132,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "FromLabel",
+          "text": "Distance from",
+          "notes": "",
+          "x": 656,
+          "y": 232,
+          "width": 280,
+          "height": 24
+        },
+        {
+          "kind": "GpsInput",
+          "name": "FromBox",
+          "text": "46.2044, 6.1432",
+          "notes": "",
+          "x": 656,
+          "y": 260,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "ToLabel",
+          "text": "to",
+          "notes": "",
+          "x": 656,
+          "y": 304,
+          "width": 280,
+          "height": 24
+        },
+        {
+          "kind": "GpsInput",
+          "name": "ToBox",
+          "text": "46.2044, 6.1432",
+          "notes": "",
+          "x": 656,
+          "y": 332,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "UseAsFromButton",
+          "text": "From here",
+          "notes": "",
+          "x": 656,
+          "y": 376,
+          "width": 132,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "UseAsToButton",
+          "text": "To here",
+          "notes": "",
+          "x": 804,
+          "y": 376,
+          "width": 132,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DistanceButton",
+          "text": "Compute",
+          "notes": "",
+          "x": 656,
+          "y": 420,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "DistanceLabel",
+          "text": "Kilometers",
+          "notes": "",
+          "x": 656,
+          "y": 464,
+          "width": 132,
+          "height": 32
+        },
+        {
+          "kind": "ResultBox",
+          "name": "DistanceBox",
+          "text": "=",
+          "notes": "",
+          "x": 804,
+          "y": 464,
+          "width": 132,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "OpenPlacesButton",
+          "text": "List of the places",
+          "notes": "",
+          "x": 656,
+          "y": 528,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PlacesScreen",
+      "kind": "Page",
+      "notes": "The list of Places: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewPlaceButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangePlaceButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeletePlaceButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "PlacesGrid",
+          "text": "Places",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Places",
+            "Columns, one per line": "Id\nName\nPosition\nNotes",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PlaceForm",
+      "kind": "Page",
+      "notes": "One row of Places: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Places.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PositionLabel",
+          "text": "Position",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "PositionBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Places.Position"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "NotesLabel",
+          "text": "Notes",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NotesBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Places.Notes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PersonalTasksMenu",
+      "kind": "Page",
+      "notes": "First screen: opens each part of the program.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Button",
+          "name": "TaskListsButton",
+          "text": "Task lists",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "PersonalTasksButton",
+          "text": "Personal tasks",
+          "notes": "",
+          "x": 336,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "TaskRemindersButton",
+          "text": "Task reminders",
+          "notes": "",
+          "x": 648,
+          "y": 24,
+          "width": 288,
+          "height": 88
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "TaskListsScreen",
+      "kind": "Page",
+      "notes": "The list of TaskLists: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewTaskListButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeTaskListButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteTaskListButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "TaskListsGrid",
+          "text": "Task lists",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "TaskLists",
+            "Columns, one per line": "Id\nName\nColor",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "TaskListForm",
+      "kind": "Page",
+      "notes": "One row of TaskLists: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "TaskLists.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "ColorLabel",
+          "text": "Color",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "ColorBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "TaskLists.Color"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PersonalTasksScreen",
+      "kind": "Page",
+      "notes": "The list of PersonalTasks: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewPersonalTaskButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangePersonalTaskButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeletePersonalTaskButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "PersonalTasksGrid",
+          "text": "Personal tasks",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "PersonalTasks",
+            "Columns, one per line": "Id\nTitle\nTaskListId\nDueDate\nPriority\nDone",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "PersonalTaskForm",
+      "kind": "Page",
+      "notes": "One row of PersonalTasks: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "TitleLabel",
+          "text": "Title",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "TitleBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "PersonalTasks.Title",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TaskListIdLabel",
+          "text": "Task list",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "TaskListIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "PersonalTasks.TaskListId",
+            "Table": "TaskLists"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DueDateLabel",
+          "text": "Due date",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DueDatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "PersonalTasks.DueDate"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PriorityLabel",
+          "text": "Priority",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "PriorityBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "PersonalTasks.Priority",
+            "Format to check": "Whole number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DoneLabel",
+          "text": "Done",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "CheckBox",
+          "name": "DoneCheck",
+          "text": "Yes",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "PersonalTasks.Done"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "TaskRemindersScreen",
+      "kind": "Page",
+      "notes": "The list of TaskReminders: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewTaskReminderButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeTaskReminderButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteTaskReminderButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "TaskRemindersGrid",
+          "text": "Task reminders",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "TaskReminders",
+            "Columns, one per line": "Id\nPersonalTaskId\nDate\nMessage",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "TaskReminderForm",
+      "kind": "Page",
+      "notes": "One row of TaskReminders: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 400,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "PersonalTaskIdLabel",
+          "text": "Personal task",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "ComboBox",
+          "name": "PersonalTaskIdBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "TaskReminders.PersonalTaskId",
+            "Table": "PersonalTasks"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "DateLabel",
+          "text": "Date",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "DatePicker",
+          "name": "DatePicker",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "TaskReminders.Date"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "MessageLabel",
+          "text": "Message",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "MessageBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "TaskReminders.Message",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "PlacesMapScreen",
+      "to": "PlacesScreen",
+      "control": "OpenPlacesButton",
+      "label": ""
+    },
+    {
+      "from": "PlacesScreen",
+      "to": "PlacesMapScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "PlacesScreen",
+      "to": "PlaceForm",
+      "control": "NewPlaceButton",
+      "label": ""
+    },
+    {
+      "from": "PlaceForm",
+      "to": "PlacesScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "Home",
+      "to": "PlacesMapScreen",
+      "control": "OpenPlacesMapScreenButton",
+      "label": ""
+    },
+    {
+      "from": "PlacesMapScreen",
+      "to": "Home",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "PersonalTasksMenu",
+      "to": "TaskListsScreen",
+      "control": "TaskListsButton",
+      "label": ""
+    },
+    {
+      "from": "TaskListsScreen",
+      "to": "PersonalTasksMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "TaskListsScreen",
+      "to": "TaskListForm",
+      "control": "NewTaskListButton",
+      "label": ""
+    },
+    {
+      "from": "TaskListForm",
+      "to": "TaskListsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "PersonalTasksMenu",
+      "to": "PersonalTasksScreen",
+      "control": "PersonalTasksButton",
+      "label": ""
+    },
+    {
+      "from": "PersonalTasksScreen",
+      "to": "PersonalTasksMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "PersonalTasksScreen",
+      "to": "PersonalTaskForm",
+      "control": "NewPersonalTaskButton",
+      "label": ""
+    },
+    {
+      "from": "PersonalTaskForm",
+      "to": "PersonalTasksScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "PersonalTasksMenu",
+      "to": "TaskRemindersScreen",
+      "control": "TaskRemindersButton",
+      "label": ""
+    },
+    {
+      "from": "TaskRemindersScreen",
+      "to": "PersonalTasksMenu",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "TaskRemindersScreen",
+      "to": "TaskReminderForm",
+      "control": "NewTaskReminderButton",
+      "label": ""
+    },
+    {
+      "from": "TaskReminderForm",
+      "to": "TaskRemindersScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "Home",
+      "to": "PersonalTasksMenu",
+      "control": "OpenPersonalTasksMenuButton",
+      "label": ""
+    },
+    {
+      "from": "PersonalTasksMenu",
+      "to": "Home",
+      "control": "MenuButton",
+      "label": ""
+    }
+  ],
+  "functions": [
+    {
+      "name": "ChoosePlace",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PlacesMapScreen.PlacesMap",
+          "detail": "PlaceSelected",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:PlacesMapScreen.PlacesMap",
+          "detail": "The chosen point or the marked place",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PlacesMapScreen.PlacePositionBox",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ShowPlace",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PlacesMapScreen.ShowPlaceButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:PlacesMapScreen.PlacePositionBox",
+          "detail": "Latitude and longitude",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Read GPS position",
+          "target": "",
+          "detail": "Checked",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Show on map",
+          "target": "control:PlacesMapScreen.PlacesMap",
+          "detail": "",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "KeepPlace",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PlacesMapScreen.SavePlaceButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:PlacesMapScreen.PlacePositionBox",
+          "detail": "Latitude and longitude",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The name and the position",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Places"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "UseAsFrom",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PlacesMapScreen.UseAsFromButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:PlacesMapScreen.PlacePositionBox",
+          "detail": "",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PlacesMapScreen.FromBox",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "UseAsTo",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PlacesMapScreen.UseAsToButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:PlacesMapScreen.PlacePositionBox",
+          "detail": "",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PlacesMapScreen.ToBox",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ComputeDistance",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PlacesMapScreen.DistanceButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Distance between points",
+          "target": "",
+          "detail": "Along the surface of the Earth",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "From": "{FromBox}",
+            "To": "{ToBox}"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PlacesMapScreen.DistanceBox",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchPlaces",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PlacesScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:PlacesScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Places"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PlacesScreen.PlacesGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangePlace",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PlacesScreen.ChangePlaceButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Places"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:PlaceForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SavePlace",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PlaceForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Places",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:PlacesScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeletePlace",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PlacesScreen.DeletePlaceButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Places",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchTaskLists",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TaskListsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:TaskListsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "TaskLists"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TaskListsScreen.TaskListsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeTaskList",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TaskListsScreen.ChangeTaskListButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "TaskLists"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:TaskListForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveTaskList",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TaskListForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "TaskLists",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:TaskListsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteTaskList",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TaskListsScreen.DeleteTaskListButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "TaskLists",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchPersonalTasks",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PersonalTasksScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:PersonalTasksScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "PersonalTasks"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:PersonalTasksScreen.PersonalTasksGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangePersonalTask",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PersonalTasksScreen.ChangePersonalTaskButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "PersonalTasks"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:PersonalTaskForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SavePersonalTask",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PersonalTaskForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "PersonalTasks",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:PersonalTasksScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeletePersonalTask",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:PersonalTasksScreen.DeletePersonalTaskButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "PersonalTasks",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchTaskReminders",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TaskRemindersScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:TaskRemindersScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "TaskReminders"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:TaskRemindersScreen.TaskRemindersGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeTaskReminder",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TaskRemindersScreen.ChangeTaskReminderButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "TaskReminders"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:TaskReminderForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveTaskReminder",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TaskReminderForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "TaskReminders",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:TaskRemindersScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteTaskReminder",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:TaskRemindersScreen.DeleteTaskReminderButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "TaskReminders",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "MainData",
+      "kind": "SQLite",
+      "location": "data/MainData.db",
+      "tables": "Places: Id integer key, Name text required, Position text, Notes text\nTaskLists: Id integer key, Name text required, Color text\nPersonalTasks: Id integer key, Title text required, TaskListId integer references TaskLists.Id, DueDate date, Priority integer, Done boolean\nTaskReminders: Id integer key, PersonalTaskId integer references PersonalTasks.Id, Date date, Message text required\nindex PersonalTasksByTaskListId on PersonalTasks: TaskListId\nindex TaskRemindersByPersonalTaskId on TaskReminders: PersonalTaskId",
+      "notes": "",
+      "properties": {
+        "First rows to add": "Places: Office in Geneva, \"46.2044, 6.1432\", Open from 8 to 17\nPlaces: Shop in Lausanne, \"46.5197, 6.6323\", Delivery on Monday\nPlaces: Workshop in Bern, \"46.948, 7.4474\", Ring at the back door\nPlaces: Customer in Zurich, \"47.3769, 8.5417\", Second floor\nPlaces: Store in Lugano, \"46.0037, 8.9511\", Closed on Wednesday\nTaskLists: Visits of the week, Green\nPersonalTasks: Bring the samples to Lausanne, 1, 2026-02-27, 1, no"
+      }
+    }
+  ],
+  "models": [],
+  "agents": []
+}

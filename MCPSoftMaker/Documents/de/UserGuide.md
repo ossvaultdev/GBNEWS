@@ -124,9 +124,9 @@ Ihre Projekte bleiben erhalten. Die Datenbank einer früheren Version wird beim 
 5. Das erste Kompilieren dauert etwas länger. Wenn der Server bereit ist, erscheint **OPEN IN BROWSER**: Klicken Sie darauf.
 6. Klicken Sie auf **STOP**, wenn Sie fertig sind.
 
-Es gibt 75 Beispiele:
+Es gibt 77 Beispiele:
 
-- **WORKING PROGRAM** (28): Der Code und seine Tests sind enthalten. Sie brauchen kein Claude-Konto.
+- **WORKING PROGRAM** (30): Der Code und seine Tests sind enthalten. Sie brauchen kein Claude-Konto.
 - **DESIGN** (47): Die Bildschirme, Verbindungen, Funktionen und Daten sind gezeichnet, und das Projekt beginnt mit einem leeren ersten Bildschirm. Ändern Sie den Entwurf nach Wunsch und lassen Sie dann Claude Code das Programm schreiben (Kapitel 6).
 
 Ein **DESIGN**-Beispiel ist eine Struktur, kein fertiges Programm. Öffnen Sie nach dem Import **CODE AGENT**, klicken Sie auf **WHOLE DESIGN** und dann auf **GENERATE**, um das fertige Programm zu erhalten. MCPSoftMaker erinnert Sie daran.
@@ -357,6 +357,24 @@ Die Schaltfläche **COLORS** (FARBEN) in DESIGN ändert die Farben der Bildschir
 *DESIGN mit den Farben Ozean.*
 
 Ein Text ohne eigene Farbe bleibt lesbar: MCPSoftMaker wählt je nach Hintergrund eine dunkle oder helle. Die Vorschau und das Programm, das MCPSoftMaker schreibt, verwenden dieselben Farben.
+
+### 5.9 Ein Gerät oder eine Karte
+
+So lesen Sie eine Platine wie einen Arduino über USB:
+
+1. Setzen Sie in DESIGN **SerialConnection**, **SensorGauge** und **SerialMonitor** ein. Oder klicken Sie auf **ADD READY-MADE SCREENS** und nehmen Sie **Sensor station** (Sensorstation) unter Science.
+2. In FUNCTIONS nimmt der Schritt **Read sensor value** die Zahl nach einem Namen: `temp` in der Zeile `temp=21.5`.
+3. Klicken Sie auf **VIEW SCREEN**: Die Vorschau verwendet ein simuliertes Gerät. Wählen Sie im fertigen Programm den Anschluss Ihrer Platine oder **Simulator**.
+
+![VIEW SCREEN](../images/devices-preview.png)
+
+*Das Beispiel SensorStation in der Vorschau, mit einem simulierten Gerät. Karte: © OpenStreetMap contributors.*
+
+Um Orte auf einer Karte zu zeigen, geben Sie **MapView** eine Tabelle mit Breite, Länge und Name. Der fertige Satz **Places on a map** (Orte auf einer Karte) unter Administration erledigt das für Sie.
+
+![VIEW SCREEN](../images/map-preview.png)
+
+*Das Beispiel PlacesMap. Karte: © OpenStreetMap contributors.*
 
 ## 6. Claude Code das Programm schreiben lassen
 

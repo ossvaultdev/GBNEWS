@@ -13,7 +13,7 @@ MCPSoftMaker ist ein grafisches Programm und ein MCP-Server für Claude Code. Si
 | [Installationsanleitung](Installation.md) ([PDF](Installation.pdf)) | Das Programm herunterladen, installieren und mit Claude verbinden |
 | [Benutzerhandbuch](UserGuide.md) ([PDF](UserGuide.pdf)) | Das Programm installieren und benutzen, Schritt für Schritt |
 | [Referenzhandbuch](Guide.md) ([PDF](Guide.pdf)) | Jede Seite, jede Option, jedes Format und jede Grenze |
-| [Beispiele](../../Examples/README.md) | 75 Projekte zum Importieren (auf Englisch) |
+| [Beispiele](../../Examples/README.md) | 77 Projekte zum Importieren (auf Englisch) |
 | [Alle Sprachen](../README.md) | Die Dokumente in elf Sprachen |
 
 **Demoversion.** Diese Installationsprogramme enthalten die Demoversion von MCPSoftMaker: alle Funktionen, 10 Minuten lang. Danach warten Sie 10 Minuten, bevor Sie sie erneut starten. Die 10 Minuten laufen weiter, wenn das Fenster geschlossen ist, und der MCP-Server teilt sie. Ihre Projekte sind gespeichert, und die Programme, die Sie erstellen, haben kein Zeitlimit.
@@ -30,16 +30,21 @@ Schreiben Sie, was das Programm verwaltet, sehen Sie dabei seine Bildschirme, pr
 - **Erster Bildschirm**: Wählen Sie den Bildschirm, der zuerst öffnet, auch mit RUN. VIEW zeichnet den Projektbaum von ihm aus neu.
 - **DEFINITION**: Ein Doppelklick oder Rechtsklick auf ein Objekt zeigt, was es ist, seine Verbindungen, alle Eigenschaften und Aktionen.
 - **Mehrere Datenbanken**: Verbindungen zwischen ihren Tabellen, Indizes für schnelleres Lesen und eine Ansicht, VIEWER, die alle zeichnet.
-- **Fertige Bildschirme**: 124 Sätze aus zwölf Gebieten, darunter Finanzen, System, Netzwerk, OS und Kommunikation. Der Zeiger zeigt ein Bild von jedem. Jedes der zwölf Gebiete hat mindestens zehn Sätze.
+- **Fertige Bildschirme**: 127 Sätze aus zwölf Gebieten, darunter Finanzen, System, Netzwerk, OS und Kommunikation. Der Zeiger zeigt ein Bild von jedem. Jedes der zwölf Gebiete hat mindestens zehn Sätze.
 - **Wissenschaft und Nachrichten**: Plugs, Schritte und fertige Bildschirme für Mathematik, Physik, Biologie und Kommunikation, mit Formeln, die wirklich rechnen.
 - **Hell oder dunkel**: die Schaltfläche mit dem Mond oder der Sonne oben rechts.
+- **Geräte und Karten**: Lesen Sie einen Sensor oder steuern Sie eine Platine über USB, serielle Schnittstelle oder MQTT, zu Beginn mit einem simulierten Gerät; zeigen Sie GPS-Punkte auf einer Karte und messen Sie Entfernungen.
 - **DELETE**: löscht nach einer Bestätigung ein Projekt, seinen Ordner und sein GitHub-Repository.
 
 ![VIEW SCREEN](../images/preview.png)
 
+![VIEW SCREEN](../images/devices-preview.png)
+
+*Das Beispiel SensorStation in der Vorschau, mit einem simulierten Gerät. Karte: © OpenStreetMap contributors.*
+
 ## Ein Rundgang in Bildern
 
-**1. Beginnen Sie mit einem Beispiel oder einem neuen Projekt.** 28 Beispiele sind vollständige Programme mit ihren Tests, und 47 sind Entwürfe zum Ändern und Schreibenlassen.
+**1. Beginnen Sie mit einem Beispiel oder einem neuen Projekt.** 30 Beispiele sind vollständige Programme mit ihren Tests, und 47 sind Entwürfe zum Ändern und Schreibenlassen.
 
 ![Die Seite EXAMPLES](../images/examples.png)
 
@@ -91,7 +96,7 @@ Schreiben Sie, was das Programm verwaltet, sehen Sie dabei seine Bildschirme, pr
 - **APPLICATIONS**: die finalisierten Programme mit Version und Notizen, zum Starten, Beenden, Aktualisieren oder Entfernen.
 - **PROJECTS**: die Projekte der Datenbank duplizieren, umbenennen, exportieren, importieren oder entfernen. Ein exportiertes Projekt ist eine einzige `.softmaker`-Datei, mit oder ohne Quellcode. Geheimnisse und von Git ignorierte Dateien bleiben draußen.
 - **Elf Sprachen**: Die Oberfläche startet auf Englisch. Die Liste oben rechts stellt sie auf Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch, Chinesisch, Japanisch, Arabisch, Russisch oder Hindi um, und jede Seite behält ihren Aufbau.
-- **EXAMPLES**: 75 Projekte für jedes Framework, im Ordner [Examples](../../Examples/README.md).
+- **EXAMPLES**: 77 Projekte für jedes Framework, im Ordner [Examples](../../Examples/README.md).
 
 ### Desktop-Anwendungen
 

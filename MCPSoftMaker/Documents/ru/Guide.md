@@ -550,7 +550,7 @@ REMOVE удаляет проект из базы данных вместе с е
 
 *EXAMPLES.*
 
-75 примеров охватывают все фреймворки и следующие области: первые шаги, искусственный интеллект, бизнес, финансы, игры, медиа, мобильные приложения, наука и образование, безопасность, веб-API и веб-сайты. 28 — готовые программы с тестами; 47 — дизайны. Полный список находится в `MCPSoftMaker/Examples/README.md`.
+77 примеров охватывают все фреймворки и следующие области: первые шаги, искусственный интеллект, бизнес, финансы, игры, медиа, мобильные приложения, наука и образование, безопасность, веб-API и веб-сайты. 30 — готовые программы с тестами; 47 — дизайны. Полный список находится в `MCPSoftMaker/Examples/README.md`.
 
 Пример — это папка с тем же содержимым, что и экспортированный проект. Чтобы добавить свой:
 
@@ -690,6 +690,26 @@ SYNCHRONIZE записывает изменения, получает измен
 
 В палитре FUNCTIONS есть группа **Email**, чтобы программа работала с почтой как клиент, как сервер или и то и другое. Клиент открывает почтовый ящик и отправляет по SMTP, читает по IMAP или POP3, составляет сообщение с вложениями и доставляет его. Сервер слушает сообщения по SMTP на IPv4 и IPv6 и принимает их по одному. Для обработки полученное сообщение разбирается на части, а входящая почта фильтруется по правилам для отправителя, темы или содержимого. Claude Code пишет их с почтовой библиотекой проекта, например MailKit для C#; ничего не отправляется, пока программа не запущена, а дизайн записывает только замысел и имена, но никогда учётную запись или пароль.
 
+### Устройства: USB, последовательный порт и MQTT
+
+Плаги **IoT** соединяют программу с платой или прибором: Arduino, ESP32, GPS-приёмник, весы. **SerialConnection** выбирает порт и его скорость, а **SerialMonitor** показывает приходящие строки: каждая может запустить функцию. **SensorGauge** показывает значение, **DeviceSwitch** отправляет команду, **DeviceTable** перечисляет объекты.
+
+- **Read sensor value** берёт число по имени: `temp` в строке `temp=21.5;hum=48`.
+- Порт **Simulator** — устройство, которого не существует. Он отправляет температуру, влажность, освещённость и GPS-позицию, чтобы попробовать программу без оборудования.
+- **Send over MQTT** и **Read from MQTT** общаются с подключёнными объектами через сервер: `mqtt://` или, с шифрованием, `mqtts://`. Пароль остаётся в переменной окружения.
+- Телефон не даёт приложениям последовательный порт: используйте там MQTT. MCPSoftMaker пишет эти части на C# и Python; на другом языке их пишет агент.
+
+![SensorStation](../images/devices.png)
+
+*DESIGN: SensorStation.*
+
+### Карты и GPS-позиции
+
+**MapView** показывает точки таблицы на карте, которую пользователь двигает и увеличивает. Укажите поля широты, долготы и названия. **GpsInput** проверяет введённую позицию, **Read GPS position** читает приёмник, **Distance between points** даёт километры, а **Show on map** отмечает место.
+
+- Фон берётся из OpenStreetMap и требует Интернета. **Address of another background** принимает адрес другого сервера карт с `{z}`, `{x}` и `{y}`. При **None** рисуются только точки.
+- Сохраняйте на карте надпись «© OpenStreetMap contributors» и прочитайте условия использования сервера, прежде чем передать программу многим людям.
+
 ## 20. Структура исходного кода
 
 | Папка | Содержание |
@@ -714,13 +734,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - Программы, которые MCPSoftMaker пишет сам, были собраны и испытаны с фреймворками C#, перечисленными в главе 11. Мобильная версия испытана только на компьютере.
 - GitHub Actions собирает, устанавливает и проверяет MCPSoftMaker в Windows, Linux (Ubuntu) и macOS. В macOS выполняются все тесты, кроме того, который проверяет, что расположение одинаково во всех языках, — он зависит от измерения текста системой. В Linux и macOS его окном ещё никто не пользовался вручную. Другой системе Unix, например FreeBSD, нужна своя версия .NET 11; такие системы не проверялись.
 - В Linux и macOS **STOP** сразу завершает финализированную программу с окном, не предлагая сохранить.
-- 28 готовых примеров собраны, и их тесты проходят. 47 дизайнов импортированы; программы, которые Claude Code пишет по ним, не проверялись.
+- 30 готовых примеров собраны, и их тесты проходят. 47 дизайнов импортированы; программы, которые Claude Code пишет по ним, не проверялись.
 - RUN и FINALIZE проверены на проектах C#, Python и Rust. Команды для Node.js и Java взяты из их README, но из RUN не проверялись.
 - Окно Kivy и проект Android Java не запускались. Ни одно приложение не устанавливалось на телефон. .NET MAUI для компьютеров запускался в Windows, но не на Mac.
 - Файлы Dockerfile и процессы GitHub Actions не запускались.
 - Агенты проверены с имитацией серверов Claude и Ollama.
 - Основными являются английский интерфейс и английские документы: переводы написаны Claude и не проверялись носителями языка.
 - Программы на Python, которые пишет MCPSoftMaker, проверены в Windows с Python 3.13.
+- Последовательный порт опробован с имитацией устройства, а MQTT — с тестовым сервером: настоящая плата и GPS-приёмник не подключались.
 - Установщики PACKAGE были созданы в Windows для трёх систем. Установщики для Windows проверены: установка и удаление. Установщики для Linux и macOS не запускались, для программ на Rust не создавались, подпись Apple не проверялась.
 - С MCPSoftMaker опробован только Claude Code. Остальные агенты запускаются так, как указывала документация их разработчиков в декабре 2026 года, и могут измениться.
 - Всегда проверяйте и тестируйте созданный код, прежде чем публиковать его.
@@ -787,12 +808,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Physics | **QuantityInput** (Физическая величина: число с единицей в подсказке), **CircuitEditor** (Электрическая цепь: детали, провода, напряжение и ток), **OscilloscopeView** (Сигнал во времени, с периодом и амплитудой), **TrajectoryView** (Путь движущегося тела, с его скоростью и силами), **OpticsBench** (Лучи света через линзы и зеркала), **InstrumentDial** (Шкала прибора с пределами и предупреждением) |
 | Biology | **SequenceEditor** (Последовательность ДНК, РНК или белка, введённая или вставленная), **SequenceAlignment** (Выровненные последовательности, различия выделены цветом), **SpeciesTree** (Древо родства видов или последовательностей), **MicroscopeView** (Снимок микроскопа с масштабом, чтобы измерять и считать клетки), **PlateGrid** (Планшет с лунками, с образцом и значением каждой), **PopulationPlot** (Рост одной или нескольких популяций во времени) |
 | Communication | **ConversationList** (Беседы пользователя, последняя сверху), **MessageList** (Сообщения беседы по порядку времени), **MessageBox** (Сообщение пользователя в несколько строк), **ContactPicker** (Человек, которого выбирают среди контактов), **CallPanel** (Голосовой или видеозвонок с его длительностью), **PresenceLight** (Показывает, кто в сети, занят или отсутствует) |
+| IoT | **SensorGauge** (Уровень датчика между минимумом и максимумом), **DeviceSwitch** (Включает и выключает лампу, мотор или реле устройства), **DeviceTable** (Подключённые объекты из таблицы), **SerialConnection** (Выбирает последовательный порт или USB устройства и подключает его: Arduino, ESP32, приёмник GPS, прибор), **SerialMonitor** (Строки, которые присылает устройство. Каждая может запустить функцию) |
+| Maps | **MapView** (Карта с точками GPS из таблицы. Пользователь двигает и увеличивает её, выбирает точку или отмечает место), **GpsInput** (Позиция GPS, введённая пользователем: широта и долгота с проверкой) |
 
 ### Мобильного приложения, дополнительно
 
 | Поле | Плаги |
 | --- | --- |
-| Mobile | **AppBar** (Панель вверху: назад, заголовок и действия), **BottomTabs** (Главные экраны, внизу), **Drawer** (Меню, выдвигающееся сбоку), **FloatingButton** (Главное действие экрана), **SwipeList** (Список, который тянут вниз для обновления, с действиями при сдвиге элемента), **CameraView** (Камера. Разрешение запрашивается при первом использовании), **BarcodeScanner** (Читает QR-код или штрихкод), **MapView** (Карта с местом телефона, если пользователь разрешает), **MotionSensor** (Движение и направление телефона), **Notification** (Уведомление, в том числе когда приложение закрыто), **BiometricLogin** (Вход по пальцу или лицу, через систему), **ShareButton** (Отправляет текст или файл в другое приложение) |
+| Mobile | **AppBar** (Панель вверху: назад, заголовок и действия), **BottomTabs** (Главные экраны, внизу), **Drawer** (Меню, выдвигающееся сбоку), **FloatingButton** (Главное действие экрана), **SwipeList** (Список, который тянут вниз для обновления, с действиями при сдвиге элемента), **CameraView** (Камера. Разрешение запрашивается при первом использовании), **BarcodeScanner** (Читает QR-код или штрихкод), **MotionSensor** (Движение и направление телефона), **Notification** (Уведомление, в том числе когда приложение закрыто), **BiometricLogin** (Вход по пальцу или лицу, через систему), **ShareButton** (Отправляет текст или файл в другое приложение) |
 
 ### Веб-API
 
@@ -893,6 +916,17 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Communication | Receive messages | Читает новые сообщения беседы |
 | Communication | Start call | Звонит человеку, когда пользователь разрешил микрофон и камеру |
 | Communication | Send file | Отправляет выбранный пользователем файл и показывает ход |
+| IoT | List serial ports | Имена последовательных портов и USB компьютера, по одному в строке |
+| IoT | Open serial port | Подключает устройство: Arduino, ESP32, приёмник GPS, весы, прибор |
+| IoT | Close serial port | Отключает устройство |
+| IoT | Send over serial | Отправляет устройству строку, например LED ON |
+| IoT | Read serial line | Пришедшая строка или следующая |
+| IoT | Read sensor value | Берёт число из того, что прислало устройство, например temp=21.5 |
+| IoT | Send over MQTT | Отправляет сообщение подключённым объектам через сервер MQTT |
+| IoT | Read from MQTT | Ждёт следующее сообщение подключённого объекта |
+| Maps | Read GPS position | Широта и долгота из приёмника GPS, строки или введённой позиции |
+| Maps | Distance between points | Километры между двумя позициями GPS по поверхности Земли |
+| Maps | Show on map | Отмечает позицию на карте и показывает её |
 | General | Show message | Сообщает пользователю |
 | General | Instruction | Любой другой шаг, описанный своими словами |
 
@@ -921,6 +955,11 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | C# | Raylib-cs | Zlib |
 | C# | SkiaSharp | MIT |
 | C# | ZXing.Net (bar codes) | Apache-2.0 |
+| C# | System.IO.Ports (serial and USB) | MIT |
+| C# | System.Device.Gpio (.NET IoT) | MIT |
+| C# | MQTTnet | MIT |
+| C# | Mapsui | MIT |
+| C# | Leaflet | BSD-2-Clause |
 | C# | QuestPDF | **Платно**: коммерческая лицензия, бесплатная редакция для сообщества на определённых условиях |
 | C# | Telerik UI | **Платно**: коммерческая лицензия |
 | C# | DevExpress | **Платно**: коммерческая лицензия |
@@ -938,12 +977,23 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Python | pygame | LGPL-2.1 |
 | Python | Arcade | MIT |
 | Python | Bootstrap | MIT |
+| Python | pySerial (serial and USB) | BSD-3-Clause |
+| Python | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Python | gpiozero (Raspberry Pi) | BSD-3-Clause |
+| Python | Folium | MIT |
+| Python | GeoPy | MIT |
+| Python | Leaflet | BSD-2-Clause |
 | TypeScript | Prisma ORM | Apache-2.0 |
 | TypeScript | Bootstrap | MIT |
 | TypeScript | Plotly.js | MIT |
 | TypeScript | Three.js | MIT |
 | TypeScript | Phaser | MIT |
 | TypeScript | PDFKit | MIT |
+| TypeScript | SerialPort (serial and USB) | MIT |
+| TypeScript | MQTT.js | MIT |
+| TypeScript | Johnny-Five (robots) | MIT |
+| TypeScript | Leaflet | BSD-2-Clause |
+| TypeScript | MapLibre GL JS | BSD-3-Clause |
 | TypeScript | AG Grid Enterprise | **Платно**: коммерческая лицензия |
 | Java | Hibernate ORM | Apache-2.0 |
 | Java | LangChain4j | Apache-2.0 |
@@ -954,6 +1004,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Java | libGDX | Apache-2.0 |
 | Java | FlatLaf | Apache-2.0 |
 | Java | Bootstrap | MIT |
+| Java | jSerialComm (serial and USB) | Apache-2.0 / LGPL-3.0 |
+| Java | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Java | JXMapViewer2 | LGPL-2.1 |
+| Java | Leaflet | BSD-2-Clause |
 | Rust | Serde | MIT / Apache-2.0 |
 | Rust | Tokio | MIT |
 | Rust | SQLx | MIT / Apache-2.0 |
@@ -972,6 +1026,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Rust | rust_xlsxwriter (Excel files) | MIT / Apache-2.0 |
 | Rust | printpdf | MIT |
 | Rust | Bootstrap | MIT |
+| Rust | serialport (serial and USB) | MPL-2.0 |
+| Rust | rumqttc (MQTT) | Apache-2.0 |
+| Rust | Walkers | MIT |
+| Rust | Leaflet | BSD-2-Clause |
 
 ## Приложение E. Слова интерфейса
 
@@ -1016,6 +1074,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DELETE THE TABLE | УДАЛИТЬ ТАБЛИЦУ |
 | DELETE | УДАЛИТЬ |
 | DESIGN | МАКЕТ |
+| DeviceSwitch | Выключатель устройства |
+| DeviceTable | Таблица устройств |
 | DUPLICATE | КОПИЯ |
 | EquationEditor | Редактор уравнений |
 | EXAMPLES | ПРИМЕРЫ |
@@ -1029,11 +1089,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FUNCTIONS | ФУНКЦИИ |
 | GENERATE | СОЗДАТЬ |
 | GeometryCanvas | Геометрия |
+| GpsInput | Ввод GPS |
 | GraphCanvas | Граф |
 | I ACCEPT | Я ПРИНИМАЮ |
 | IMPORT A PROGRAM | ИМПОРТИРОВАТЬ ПРОГРАММУ |
+| Maps | Карты |
 | NEW MODEL | НОВАЯ МОДЕЛЬ |
 | CARD | КАРТОЧКА |
+| SensorGauge | Шкала датчика |
+| SerialConnection | Последовательный порт |
+| SerialMonitor | Монитор порта |
 | TRAIN AGAIN OR CHANGE | ДООБУЧИТЬ ИЛИ ИЗМЕНИТЬ |
 | PLUG IT IN A SCREEN | ВСТАВИТЬ В ЭКРАН |
 | TOOL OF THE AGENTS | ИНСТРУМЕНТ АГЕНТОВ |
@@ -1273,6 +1338,12 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration<br>Администрирование | **Table** (Таблица), **Read only** (Только чтение), **Role allowed** (Разрешённая роль), **Refresh every, in seconds** (Обновлять каждые, в секундах) |
 | Video and audio<br>Видео и аудио | **File** (Файл), **Start with the program** (Запускать с программой), **Repeat** (Повторять), **Volume in percent** (Громкость в процентах) |
 | Games<br>Игры | **File** (Файл), **Frames per second** (Кадров в секунду) |
+| SensorGauge<br>Шкала датчика | **Data shown** (Показанные данные), **Minimum** (Минимум), **Maximum** (Максимум), **Value at the start** (Начальное значение) |
+| DeviceSwitch<br>Выключатель устройства | **Data shown** (Показанные данные), **Checked at the start** (Отмечен в начале) |
+| DeviceTable<br>Таблица устройств | **Table** (Таблица), **Columns, one per line** (Столбцы, по одному в строке), **Sort by column** (Сортировка по столбцу), **Filter** (Фильтр), **Read only** (Только чтение), **Several choices** (Несколько вариантов), **Rows per page** (Строк на странице) |
+| SerialConnection<br>Последовательный порт | **Speed in bauds** (Скорость в бодах), **Role allowed** (Разрешённая роль) |
+| MapView<br>Карта | **Table** (Таблица), **Latitude field** (Поле широты), **Longitude field** (Поле долготы), **Name field** (Поле имени), **Position at the start** (Позиция в начале), **Line between the points** (Линия между точками), **Map background** (Фон карты), **Address of another background** (Адрес другого фона) |
+| GpsInput<br>Ввод GPS | **Data shown** (Показанные данные), **Value at the start** (Начальное значение), **Hint in the empty field** (Подсказка в пустом поле), **Required** (Нужно), **Read only** (Только чтение) |
 | Menu<br>Меню | **Items, one per line** (Элементы, по одному в строке) |
 | FileDialog<br>Выбор файла | **File extensions allowed** (Допустимые расширения файлов), **Several files** (Несколько файлов) |
 | Link<br>Ссылка | **Address** (Адрес), **Open in a new tab** (Открыть в новой вкладке) |
@@ -1299,6 +1370,15 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Send email<br>Отправить письмо | **To** (Кому), **Subject** (Тема), **Question before the action** (Вопрос перед действием) |
 | Schedule task<br>Запланировать задачу | **Repeat every, in seconds** (Повторять каждые, в секундах) |
 | Compose email | **To** (Кому), **Subject** (Тема) |
+| Open serial port<br>Открыть порт | **Port name** (Имя порта), **Speed in bauds** (Скорость в бодах) |
+| Send over serial<br>Отправить в порт | **Text to send** (Текст для отправки) |
+| Read serial line<br>Прочитать строку порта | **Time limit in seconds** (Предел времени в секундах) |
+| Read sensor value<br>Прочитать значение датчика | **Name of the value** (Имя значения), **Time limit in seconds** (Предел времени в секундах) |
+| Send over MQTT<br>Отправить по MQTT | **Address** (Адрес), **Topic** (Тема MQTT), **Text to send** (Текст для отправки), **User name** (Имя пользователя), **Environment variable of the password** (Переменная окружения с паролем), **Time limit in seconds** (Предел времени в секундах) |
+| Read from MQTT<br>Прочитать из MQTT | **Address** (Адрес), **Topic** (Тема MQTT), **User name** (Имя пользователя), **Environment variable of the password** (Переменная окружения с паролем), **Time limit in seconds** (Предел времени в секундах) |
+| Read GPS position<br>Прочитать позицию GPS | **Time limit in seconds** (Предел времени в секундах) |
+| Distance between points<br>Расстояние между точками | **From** (От), **To** (Кому) |
+| Show on map<br>Показать на карте | **Position** (Позиция) |
 | Show message<br>Показать сообщение | **Message** (Сообщение), **Kind of message** (Вид сообщения) |
 | Связь между шагами | **Followed when** (Выполняется, когда), **Condition** (Условие), **Priority** (Приоритет), **Wait in milliseconds** (Ожидание в миллисекундах), **Values to pass, one per line** (Передаваемые значения, по одному в строке), **Active** (Активен), **Remarks for the developer** (Замечания для разработчика) |
 | Файл | **Back up** (Резервная копия), **Copies to keep** (Сколько копий хранить), **Separator** (Разделитель), **Read only** (Только чтение), **Create the tables** (Создать таблицы), **First rows to add** (Первые добавляемые строки), **Text encoding** (Кодировка текста), **Encrypted file** (Зашифрованный файл), **Write in the log** (Записать в журнал), **Remarks for the developer** (Замечания для разработчика) |

@@ -1,0 +1,1712 @@
+{
+  "format": 1,
+  "name": "SensorStation",
+  "codeName": "",
+  "description": "A device on a USB or serial port: its temperature, humidity, light and GPS position, kept in a table, with MQTT for the connected objects of the house.",
+  "category": "System and network",
+  "guide": "Run it, choose the port of your board, or Simulator to try without one, and click Connect. In FUNCTIONS, the step Read sensor value takes the number after temp= in each line: change this name for your own board.",
+  "type": "Gui",
+  "navigation": "Windows",
+  "language": "csharp",
+  "framework": "avalonia",
+  "tools": "",
+  "license": "MIT",
+  "author": "",
+  "complete": false,
+  "written": true,
+  "tests": true,
+  "continuousIntegration": true,
+  "docker": false,
+  "apiServer": false,
+  "security": "",
+  "screens": [
+    {
+      "name": "MainWindow",
+      "kind": "Window",
+      "notes": "The first screen: one button for each tool.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "ProgramTitle",
+          "text": "Sensor Station",
+          "notes": "",
+          "x": 24,
+          "y": 16,
+          "width": 912,
+          "height": 48,
+          "properties": {
+            "Font size": "28",
+            "Bold": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenStationScreenButton",
+          "text": "Sensor station",
+          "notes": "",
+          "x": 24,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenControlScreenButton",
+          "text": "Connected objects",
+          "notes": "",
+          "x": 336,
+          "y": 88,
+          "width": 288,
+          "height": 112,
+          "properties": {
+            "Font size": "18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "StationScreen",
+      "kind": "Window",
+      "notes": "Connect the device, or choose Simulator. Each line that arrives fills the values.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "SerialConnection",
+          "name": "DeviceConnection",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 448,
+          "height": 36
+        },
+        {
+          "kind": "Button",
+          "name": "SaveMeasureButton",
+          "text": "Keep this measurement",
+          "notes": "",
+          "x": 488,
+          "y": 24,
+          "width": 216,
+          "height": 36
+        },
+        {
+          "kind": "Button",
+          "name": "OpenMeasuresButton",
+          "text": "All the measurements",
+          "notes": "",
+          "x": 720,
+          "y": 24,
+          "width": 216,
+          "height": 36
+        },
+        {
+          "kind": "Label",
+          "name": "StationLabel",
+          "text": "Station",
+          "notes": "",
+          "x": 24,
+          "y": 80,
+          "width": 192,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "StationBox",
+          "text": "",
+          "notes": "",
+          "x": 232,
+          "y": 80,
+          "width": 240,
+          "height": 32,
+          "properties": {
+            "Value at the start": "Station 1",
+            "Data shown": "Measurements.Station"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TemperatureLabel",
+          "text": "Temperature, in °C",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 192,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "TemperatureBox",
+          "text": "",
+          "notes": "",
+          "x": 232,
+          "y": 120,
+          "width": 240,
+          "height": 32,
+          "properties": {
+            "Data shown": "Measurements.Temperature"
+          }
+        },
+        {
+          "kind": "SensorGauge",
+          "name": "TemperatureGauge",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 156,
+          "width": 448,
+          "height": 20,
+          "properties": {
+            "Minimum": "0",
+            "Maximum": "50"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "HumidityLabel",
+          "text": "Humidity, in %",
+          "notes": "",
+          "x": 24,
+          "y": 188,
+          "width": 192,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "HumidityBox",
+          "text": "",
+          "notes": "",
+          "x": 232,
+          "y": 188,
+          "width": 240,
+          "height": 32,
+          "properties": {
+            "Data shown": "Measurements.Humidity"
+          }
+        },
+        {
+          "kind": "SensorGauge",
+          "name": "HumidityGauge",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 224,
+          "width": 448,
+          "height": 20,
+          "properties": {
+            "Minimum": "0",
+            "Maximum": "100"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "LightLabel",
+          "text": "Light, from 0 to 1000",
+          "notes": "",
+          "x": 24,
+          "y": 256,
+          "width": 192,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "LightBox",
+          "text": "",
+          "notes": "",
+          "x": 232,
+          "y": 256,
+          "width": 240,
+          "height": 32,
+          "properties": {
+            "Data shown": "Measurements.Light"
+          }
+        },
+        {
+          "kind": "SensorGauge",
+          "name": "LightGauge",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 292,
+          "width": 448,
+          "height": 20,
+          "properties": {
+            "Minimum": "0",
+            "Maximum": "1000"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PositionLabel",
+          "text": "GPS position",
+          "notes": "",
+          "x": 24,
+          "y": 324,
+          "width": 192,
+          "height": 32
+        },
+        {
+          "kind": "GpsInput",
+          "name": "PositionBox",
+          "text": "46.2044, 6.1432",
+          "notes": "",
+          "x": 232,
+          "y": 324,
+          "width": 240,
+          "height": 32,
+          "properties": {
+            "Data shown": "Measurements.Position"
+          }
+        },
+        {
+          "kind": "MapView",
+          "name": "DeviceMap",
+          "text": "Where the device is",
+          "notes": "",
+          "x": 488,
+          "y": 80,
+          "width": 448,
+          "height": 276
+        },
+        {
+          "kind": "Label",
+          "name": "CommandLabel",
+          "text": "Command for the device",
+          "notes": "",
+          "x": 24,
+          "y": 372,
+          "width": 192,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "CommandBox",
+          "text": "",
+          "notes": "",
+          "x": 232,
+          "y": 372,
+          "width": 240,
+          "height": 32,
+          "properties": {
+            "Value at the start": "LED ON"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SendCommandButton",
+          "text": "Send",
+          "notes": "",
+          "x": 488,
+          "y": 372,
+          "width": 216,
+          "height": 32
+        },
+        {
+          "kind": "SerialMonitor",
+          "name": "DeviceLines",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 420,
+          "width": 448,
+          "height": 152
+        },
+        {
+          "kind": "Chart",
+          "name": "TemperatureChart",
+          "text": "Temperature",
+          "notes": "",
+          "x": 488,
+          "y": 420,
+          "width": 448,
+          "height": 152,
+          "properties": {
+            "Table": "Measurements",
+            "Horizontal axis": "Id",
+            "Vertical axis": "Temperature"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "MeasurementsScreen",
+      "kind": "Window",
+      "notes": "The list of Measurements: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 40,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewMeasurementButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeMeasurementButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteMeasurementButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "MeasurementsGrid",
+          "text": "Measurements",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Measurements",
+            "Columns, one per line": "Id\nStation\nTemperature\nHumidity\nLight\nPosition",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "MeasurementForm",
+      "kind": "Window",
+      "notes": "One row of Measurements: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "StationLabel",
+          "text": "Station",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "StationBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Measurements.Station",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TemperatureLabel",
+          "text": "Temperature",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "TemperatureBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Measurements.Temperature",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "HumidityLabel",
+          "text": "Humidity",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "HumidityBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Measurements.Humidity",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "LightLabel",
+          "text": "Light",
+          "notes": "",
+          "x": 24,
+          "y": 168,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "LightBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 168,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Measurements.Light",
+            "Format to check": "Decimal number"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "PositionLabel",
+          "text": "Position",
+          "notes": "",
+          "x": 24,
+          "y": 216,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "PositionBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 216,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Measurements.Position"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ControlScreen",
+      "kind": "Window",
+      "notes": "Write the address of your own server in FUNCTIONS, in the steps of MQTT.",
+      "width": 960,
+      "height": 640,
+      "mapX": 432,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "DeviceTable",
+          "name": "ObjectGrid",
+          "text": "Name | Topic | State",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 560,
+          "height": 544,
+          "properties": {
+            "Table": "Objects",
+            "Columns, one per line": "Name\nTopic\nRoom"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TopicLabel",
+          "text": "Topic",
+          "notes": "",
+          "x": 600,
+          "y": 72,
+          "width": 336,
+          "height": 24
+        },
+        {
+          "kind": "TextBox",
+          "name": "TopicBox",
+          "text": "",
+          "notes": "",
+          "x": 600,
+          "y": 100,
+          "width": 336,
+          "height": 32,
+          "properties": {
+            "Value at the start": "home/lamp"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "OrderLabel",
+          "text": "Order",
+          "notes": "",
+          "x": 600,
+          "y": 148,
+          "width": 336,
+          "height": 24
+        },
+        {
+          "kind": "ComboBox",
+          "name": "OrderBox",
+          "text": "",
+          "notes": "",
+          "x": 600,
+          "y": 176,
+          "width": 160,
+          "height": 32,
+          "properties": {
+            "Items, one per line": "ON\nOFF",
+            "Value at the start": "ON"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SendOrderButton",
+          "text": "Send",
+          "notes": "",
+          "x": 776,
+          "y": 176,
+          "width": 160,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ReadMessageButton",
+          "text": "Wait for the next message",
+          "notes": "",
+          "x": 600,
+          "y": 240,
+          "width": 336,
+          "height": 32
+        },
+        {
+          "kind": "Label",
+          "name": "MessageLabel",
+          "text": "Last message",
+          "notes": "",
+          "x": 600,
+          "y": 288,
+          "width": 336,
+          "height": 24
+        },
+        {
+          "kind": "TextArea",
+          "name": "MessageBox",
+          "text": "",
+          "notes": "",
+          "x": 600,
+          "y": 316,
+          "width": 336,
+          "height": 120,
+          "properties": {
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "SensorGauge",
+          "name": "ValueGauge",
+          "text": "",
+          "notes": "",
+          "x": 600,
+          "y": 452,
+          "width": 336,
+          "height": 24,
+          "properties": {
+            "Minimum": "0",
+            "Maximum": "100"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "OpenObjectsButton",
+          "text": "List of the objects",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 280,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "MenuButton",
+          "text": "Menu",
+          "notes": "",
+          "x": 808,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ObjectsScreen",
+      "kind": "Window",
+      "notes": "The list of Objects: search, add, change and delete.",
+      "width": 960,
+      "height": 640,
+      "mapX": 824,
+      "mapY": 160,
+      "controls": [
+        {
+          "kind": "TextBox",
+          "name": "SearchBox",
+          "text": "",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 256,
+          "height": 32,
+          "properties": {
+            "Hint in the empty field": "Search"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "NewObjectButton",
+          "text": "New",
+          "notes": "",
+          "x": 296,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "ChangeObjectButton",
+          "text": "Change",
+          "notes": "",
+          "x": 440,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "DeleteObjectButton",
+          "text": "Delete",
+          "notes": "",
+          "x": 584,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "DataGrid",
+          "name": "ObjectsGrid",
+          "text": "Objects",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 912,
+          "height": 544,
+          "properties": {
+            "Table": "Objects",
+            "Columns, one per line": "Id\nName\nTopic\nRoom",
+            "Read only": "Yes"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "BackButton",
+          "text": "Back",
+          "notes": "",
+          "x": 808,
+          "y": 24,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    },
+    {
+      "name": "ObjectForm",
+      "kind": "Window",
+      "notes": "One row of Objects: new, or changed.",
+      "width": 960,
+      "height": 640,
+      "mapX": 40,
+      "mapY": 280,
+      "controls": [
+        {
+          "kind": "Label",
+          "name": "NameLabel",
+          "text": "Name",
+          "notes": "",
+          "x": 24,
+          "y": 24,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "NameBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 24,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Objects.Name",
+            "Required": "Yes"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "TopicLabel",
+          "text": "Topic",
+          "notes": "",
+          "x": 24,
+          "y": 72,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "TopicBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 72,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Objects.Topic"
+          }
+        },
+        {
+          "kind": "Label",
+          "name": "RoomLabel",
+          "text": "Room",
+          "notes": "",
+          "x": 24,
+          "y": 120,
+          "width": 200,
+          "height": 32
+        },
+        {
+          "kind": "TextBox",
+          "name": "RoomBox",
+          "text": "",
+          "notes": "",
+          "x": 240,
+          "y": 120,
+          "width": 448,
+          "height": 32,
+          "properties": {
+            "Data shown": "Objects.Room"
+          }
+        },
+        {
+          "kind": "Button",
+          "name": "SaveButton",
+          "text": "Save",
+          "notes": "",
+          "x": 24,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        },
+        {
+          "kind": "Button",
+          "name": "CancelButton",
+          "text": "Cancel",
+          "notes": "",
+          "x": 168,
+          "y": 584,
+          "width": 128,
+          "height": 32
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "StationScreen",
+      "to": "MeasurementsScreen",
+      "control": "OpenMeasuresButton",
+      "label": ""
+    },
+    {
+      "from": "MeasurementsScreen",
+      "to": "StationScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "MeasurementsScreen",
+      "to": "MeasurementForm",
+      "control": "NewMeasurementButton",
+      "label": ""
+    },
+    {
+      "from": "MeasurementForm",
+      "to": "MeasurementsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "StationScreen",
+      "control": "OpenStationScreenButton",
+      "label": ""
+    },
+    {
+      "from": "StationScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    },
+    {
+      "from": "ControlScreen",
+      "to": "ObjectsScreen",
+      "control": "OpenObjectsButton",
+      "label": ""
+    },
+    {
+      "from": "ObjectsScreen",
+      "to": "ControlScreen",
+      "control": "BackButton",
+      "label": ""
+    },
+    {
+      "from": "ObjectsScreen",
+      "to": "ObjectForm",
+      "control": "NewObjectButton",
+      "label": ""
+    },
+    {
+      "from": "ObjectForm",
+      "to": "ObjectsScreen",
+      "control": "CancelButton",
+      "label": ""
+    },
+    {
+      "from": "MainWindow",
+      "to": "ControlScreen",
+      "control": "OpenControlScreenButton",
+      "label": ""
+    },
+    {
+      "from": "ControlScreen",
+      "to": "MainWindow",
+      "control": "MenuButton",
+      "label": ""
+    }
+  ],
+  "functions": [
+    {
+      "name": "ReadTemperature",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:StationScreen.DeviceLines",
+          "detail": "LineReceived",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read sensor value",
+          "target": "",
+          "detail": "The number after temp",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Name of the value": "temp"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StationScreen.TemperatureBox",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StationScreen.TemperatureGauge",
+          "detail": "",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ReadHumidity",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:StationScreen.DeviceLines",
+          "detail": "LineReceived",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read sensor value",
+          "target": "",
+          "detail": "The number after hum",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Name of the value": "hum"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StationScreen.HumidityBox",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StationScreen.HumidityGauge",
+          "detail": "",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ReadLight",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:StationScreen.DeviceLines",
+          "detail": "LineReceived",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read sensor value",
+          "target": "",
+          "detail": "The number after light",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Name of the value": "light"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StationScreen.LightBox",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StationScreen.LightGauge",
+          "detail": "",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ReadPosition",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:StationScreen.DeviceLines",
+          "detail": "LineReceived",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read GPS position",
+          "target": "",
+          "detail": "From a line of the receiver",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:StationScreen.PositionBox",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Show on map",
+          "target": "control:StationScreen.DeviceMap",
+          "detail": "",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "KeepMeasurement",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:StationScreen.SaveMeasureButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The values on the screen",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Measurements"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SendCommand",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:StationScreen.SendCommandButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Send over serial",
+          "target": "",
+          "detail": "The command, on a line",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Text to send": "{CommandBox}"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchMeasurements",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MeasurementsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:MeasurementsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Measurements"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:MeasurementsScreen.MeasurementsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeMeasurement",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MeasurementsScreen.ChangeMeasurementButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Measurements"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:MeasurementForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveMeasurement",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MeasurementForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Measurements",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:MeasurementsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteMeasurement",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:MeasurementsScreen.DeleteMeasurementButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Measurements",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SendOrder",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ControlScreen.SendOrderButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Send over MQTT",
+          "target": "",
+          "detail": "The order, confirmed by the server",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Address": "mqtt://localhost",
+            "Topic": "{TopicBox}",
+            "Text to send": "{OrderBox}"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ReadMessage",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ControlScreen.ReadMessageButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read from MQTT",
+          "target": "",
+          "detail": "The next message of this topic",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Address": "mqtt://localhost",
+            "Topic": "{TopicBox}"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ControlScreen.MessageBox",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        },
+        {
+          "kind": "Read sensor value",
+          "target": "",
+          "detail": "The first number of the message",
+          "x": 700,
+          "y": 40
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ControlScreen.ValueGauge",
+          "detail": "",
+          "x": 40,
+          "y": 160
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SearchObjects",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ObjectsScreen.SearchBox",
+          "detail": "TextChanged",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read value",
+          "target": "control:ObjectsScreen.SearchBox",
+          "detail": "Searched text",
+          "x": 260,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "Rows that contain this text",
+          "x": 480,
+          "y": 40,
+          "properties": {
+            "Table": "Objects"
+          }
+        },
+        {
+          "kind": "Set value",
+          "target": "control:ObjectsScreen.ObjectsGrid",
+          "detail": "Found rows",
+          "x": 700,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "ChangeObject",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ObjectsScreen.ChangeObjectButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Read data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Objects"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ObjectForm",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "SaveObject",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ObjectForm.SaveButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Write data",
+          "target": "data:MainData",
+          "detail": "The fields, after a check",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Objects",
+            "What to write": "Add or change"
+          }
+        },
+        {
+          "kind": "Open screen",
+          "target": "screen:ObjectsScreen",
+          "detail": "",
+          "x": 480,
+          "y": 40
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "label": ""
+        }
+      ]
+    },
+    {
+      "name": "DeleteObject",
+      "notes": "",
+      "steps": [
+        {
+          "kind": "Event",
+          "target": "control:ObjectsScreen.DeleteObjectButton",
+          "detail": "Click",
+          "x": 40,
+          "y": 40
+        },
+        {
+          "kind": "Delete data",
+          "target": "data:MainData",
+          "detail": "The selected row",
+          "x": 260,
+          "y": 40,
+          "properties": {
+            "Table": "Objects",
+            "Question before the action": "Delete this row?"
+          }
+        }
+      ],
+      "links": [
+        {
+          "from": 0,
+          "to": 1,
+          "label": ""
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "MainData",
+      "kind": "SQLite",
+      "location": "data/MainData.db",
+      "tables": "Measurements: Id integer key, Station text required, Temperature real, Humidity real, Light real, Position text\nObjects: Id integer key, Name text required, Topic text, Room text",
+      "notes": "",
+      "properties": {
+        "First rows to add": "Measurements: Garden, 18.4, 62, 710, \"46.2044, 6.1432\"\nMeasurements: Garden, 19.1, 60, 760, \"46.2044, 6.1432\"\nMeasurements: Garden, 21.3, 55, 820, \"46.2044, 6.1432\"\nMeasurements: Garden, 20.6, 57, 640, \"46.2044, 6.1432\"\nObjects: Lamp of the hall, home/hall/lamp, Hall\nObjects: Garden sensor, home/garden/sensor, Garden\nObjects: Pump, home/garden/pump, Garden"
+      }
+    }
+  ],
+  "models": [],
+  "agents": []
+}

@@ -13,7 +13,7 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 | [Guide d'installation](Installation.md) ([PDF](Installation.pdf)) | Comment télécharger et installer le programme, et le relier à Claude |
 | [Guide d'utilisation](UserGuide.md) ([PDF](UserGuide.pdf)) | Comment installer et utiliser le programme, pas à pas |
 | [Guide de référence](Guide.md) ([PDF](Guide.pdf)) | Chaque page, option, format et limite |
-| [Exemples](../../Examples/README.md) | 75 projets à importer (en anglais) |
+| [Exemples](../../Examples/README.md) | 77 projets à importer (en anglais) |
 | [Toutes les langues](../README.md) | Les documents en onze langues |
 
 **Version de démonstration.** Ces installateurs contiennent la version de démonstration de MCPSoftMaker : toutes les fonctions, pendant 10 minutes. Il faut ensuite attendre 10 minutes avant de la relancer. Les 10 minutes continuent quand la fenêtre est fermée, et le serveur MCP les partage. Vos projets sont enregistrés, et les programmes que vous créez n'ont aucune limite de temps.
@@ -30,16 +30,21 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 - **Premier écran** : choisissez l'écran qui s'ouvre d'abord, aussi avec RUN. VIEW redessine l'arbre du projet à partir de lui.
 - **DEFINITION** : un double clic ou un clic droit sur un objet montre ce qu'il est, ses liens, toutes ses propriétés et ses actions.
 - **Plusieurs bases de données** : des liens entre leurs tables, des index pour une lecture plus rapide, et une visionneuse, VIEWER, qui les dessine toutes.
-- **Écrans prêts** : 124 ensembles dans douze domaines, dont la finance, le système, le réseau, l'OS et la communication. Le pointeur montre une image de chacun. Chacun des douze domaines a au moins dix ensembles.
+- **Écrans prêts** : 127 ensembles dans douze domaines, dont la finance, le système, le réseau, l'OS et la communication. Le pointeur montre une image de chacun. Chacun des douze domaines a au moins dix ensembles.
 - **Sciences et messages** : plugs, étapes et écrans prêts pour les mathématiques, la physique, la biologie et la communication, avec des formules qui calculent vraiment.
 - **Clair ou sombre** : le bouton avec la lune ou le soleil, en haut à droite.
+- **Appareils et cartes** : lisez un capteur ou pilotez une carte électronique par USB, port série ou MQTT, avec un appareil simulé pour commencer ; affichez des points GPS sur une carte et mesurez les distances.
 - **DELETE** : supprime un projet, son dossier et son dépôt GitHub, après une confirmation.
 
 ![VIEW SCREEN](../images/preview.png)
 
+![VIEW SCREEN](../images/devices-preview.png)
+
+*L'exemple SensorStation dans l'aperçu, avec un appareil simulé. Carte : © OpenStreetMap contributors.*
+
 ## Visite en images
 
-**1. Partez d'un exemple ou d'un nouveau projet.** 28 exemples sont des programmes complets avec leurs tests, et 47 sont des maquettes à modifier et à faire écrire.
+**1. Partez d'un exemple ou d'un nouveau projet.** 30 exemples sont des programmes complets avec leurs tests, et 47 sont des maquettes à modifier et à faire écrire.
 
 ![La page EXAMPLES](../images/examples.png)
 
@@ -91,7 +96,7 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 - **APPLICATIONS** : les programmes finalisés, avec leur version et leurs notes, à lancer, arrêter, mettre à jour ou retirer.
 - **PROJECTS** : dupliquez, renommez, exportez, importez ou retirez les projets de la base de données. Un projet exporté est un seul fichier `.softmaker`, avec ou sans son code source. Les secrets et les fichiers ignorés par Git n'y sont pas.
 - **Onze langues** : l'interface démarre en anglais. La liste en haut à droite la change en français, allemand, italien, espagnol, portugais, chinois, japonais, arabe, russe ou hindi, et chaque page garde la même disposition.
-- **EXAMPLES** : 75 projets pour tous les frameworks, dans le dossier [Examples](../../Examples/README.md).
+- **EXAMPLES** : 77 projets pour tous les frameworks, dans le dossier [Examples](../../Examples/README.md).
 
 ### Applications de bureau
 

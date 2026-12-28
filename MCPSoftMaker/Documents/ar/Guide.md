@@ -552,7 +552,7 @@ index OrdersByState on Orders: State
 
 *EXAMPLES.*
 
-يغطي 75 مثالًا كل أطر العمل وهذه المجالات: البداية والذكاء الاصطناعي والأعمال والمالية والألعاب والوسائط وتطبيقات الجوال والعلوم والتعليم والأمان وواجهات API للويب ومواقع الويب. 28 منها برامج كاملة مع اختباراتها، و47 تصاميم. القائمة الكاملة موجودة في `MCPSoftMaker/Examples/README.md`.
+يغطي 77 مثالًا كل أطر العمل وهذه المجالات: البداية والذكاء الاصطناعي والأعمال والمالية والألعاب والوسائط وتطبيقات الجوال والعلوم والتعليم والأمان وواجهات API للويب ومواقع الويب. 30 منها برامج كاملة مع اختباراتها، و47 تصاميم. القائمة الكاملة موجودة في `MCPSoftMaker/Examples/README.md`.
 
 المثال مجلد له محتوى المشروع المصدَّر نفسه. لإضافة مثالك:
 
@@ -692,6 +692,26 @@ index OrdersByState on Orders: State
 
 تحتوي لوحة FUNCTIONS على مجموعة **Email** لكي يتعامل البرنامج مع البريد الإلكتروني كعميل أو كخادم أو كليهما. يفتح العميل صندوق بريد ويرسل عبر SMTP، ويقرأ عبر IMAP أو POP3، ويؤلّف رسالة مع مرفقاتها ويسلّمها. يستمع الخادم إلى الرسائل عبر SMTP على IPv4 وIPv6 ويأخذها واحدة تلو الأخرى. في المعالجة، تُحلَّل الرسالة الواردة إلى أجزائها ويُصفّى البريد الوارد وفق قواعد على المُرسِل أو الموضوع أو المحتوى. يكتبها Claude Code بمكتبة البريد الخاصة بالمشروع، مثل MailKit للغة C#‎؛ لا يُرسَل شيء حتى يُشغَّل البرنامج، ولا يسجّل التصميم سوى النية والأسماء، ولا يسجّل أبدًا حسابًا أو كلمة مرور.
 
+### الأجهزة: USB والمنفذ التسلسلي وMQTT
+
+تصل عناصر **IoT** البرنامج بلوحة أو بأداة قياس: Arduino أو ESP32 أو جهاز استقبال GPS أو ميزان. يختار **SerialConnection** المنفذ وسرعته، ويعرض **SerialMonitor** الأسطر الواردة: كل سطر يمكنه أن يبدأ دالة. يعرض **SensorGauge** قيمة، ويرسل **DeviceSwitch** أمرًا، ويسرد **DeviceTable** الأجهزة.
+
+- تأخذ **Read sensor value** رقمًا باسمه: `temp` في السطر `temp=21.5;hum=48`.
+- المنفذ **Simulator** جهاز غير موجود. يرسل درجة حرارة ورطوبة وضوءًا وموقع GPS، لتجربة البرنامج دون العتاد.
+- تتواصل **Send over MQTT** و**Read from MQTT** مع الأجهزة المتصلة عبر خادم: `mqtt://` أو، بالتشفير، `mqtts://`. تبقى كلمة المرور في متغير بيئة.
+- لا يمنح الهاتف تطبيقاته منفذًا تسلسليًا: استخدم MQTT هناك. يكتب MCPSoftMaker هذه الأجزاء بلغتي C#‎ وPython؛ وفي لغة أخرى يكتبها الوكيل.
+
+![SensorStation](../images/devices.png)
+
+*DESIGN: SensorStation.*
+
+### الخرائط ومواقع GPS
+
+يعرض **MapView** نقاط جدول على خريطة يحركها المستخدم ويكبرها. حدّد له حقول خط العرض وخط الطول والاسم. يتحقق **GpsInput** من موقع مكتوب، وتقرأ **Read GPS position** جهاز استقبال، وتعطي **Distance between points** الكيلومترات، وتضع **Show on map** علامة على مكان.
+
+- تأتي الخلفية من OpenStreetMap وتحتاج إلى الإنترنت. يقبل **Address of another background** عنوان خادم خرائط آخر، مع `{z}` و`{x}` و`{y}`. ومع **None** تُرسم النقاط وحدها.
+- أبقِ عبارة «© OpenStreetMap contributors» على الخريطة، واقرأ شروط استخدام خادمها قبل أن تعطي برنامجك لعدد كبير من الناس.
+
 ## 20. بنية الشيفرة المصدرية
 
 | المجلد | المحتوى |
@@ -720,13 +740,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - بُنيت البرامج التي يكتبها MCPSoftMaker بنفسه وجُربت مع أطر C# المذكورة في الفصل 11. جُربت نسخة الهاتف على حاسوب فقط.
 - تبني GitHub Actions برنامج MCPSoftMaker وتثبّته وتختبره على Windows وLinux ‏(Ubuntu) وmacOS. وعلى macOS تُشغَّل جميع الاختبارات ما عدا الاختبار الذي يتحقق من أن التخطيط نفسه في كل اللغات، لأنه يعتمد على قياس النص في النظام. ولم يستخدم أحد نافذته يدويًا بعد على Linux وmacOS. ويحتاج أي نظام Unix آخر، مثل FreeBSD، إلى إصدار ‎.NET 11 خاص به، ولم يُجرَّب.
 - على Linux وmacOS، يُنهي **STOP** البرنامج المعتمد ذا النافذة فورًا، دون السؤال عن الحفظ.
-- بُنيت الأمثلة الكاملة الـ28 ونجحت اختباراتها. واستُوردت التصاميم الـ47، لكن البرامج التي يكتبها Claude Code منها لم تُختبر.
+- بُنيت الأمثلة الكاملة الـ30 ونجحت اختباراتها. واستُوردت التصاميم الـ47، لكن البرامج التي يكتبها Claude Code منها لم تُختبر.
 - اختُبر RUN وFINALIZE مع مشاريع C#‎ وPython وRust. أوامر Node.js وJava هي نفسها المذكورة في README، لكنها لم تُجرَّب من RUN.
 - لم تُشغَّل نافذة Kivy ولا مشروع Android Java. ولم يُثبَّت أي تطبيق على هاتف. وشُغّل ‎.NET MAUI للحاسوب على Windows، وليس على Mac.
 - لم تُشغَّل ملفات Dockerfile ولا مسارات عمل GitHub Actions.
 - اختُبر الوكلاء مع خوادم Claude وOllama مُحاكاة.
 - الواجهة الإنجليزية والمستندات الإنجليزية هي المرجع: كتب Claude الترجمات ولم يراجعها متحدثون أصليون.
 - جُرّبت برامج Python التي يكتبها MCPSoftMaker على Windows مع Python 3.13.
+- جُرّب المنفذ التسلسلي مع جهاز محاكى، وجُرّب MQTT مع خادم اختبار: لم تُوصل أي لوحة حقيقية ولا أي جهاز استقبال GPS.
 - أُنشئت برامج تثبيت PACKAGE على Windows للأنظمة الثلاثة. جُرّبت برامج Windows: التثبيت وإلغاء التثبيت. لم تُشغَّل برامج Linux وmacOS، ولم تُنشأ برامج تثبيت لبرامج Rust، ولم يُجرَّب توقيع Apple.
 - لم يُجرَّب مع MCPSoftMaker إلا Claude Code. تُشغَّل الوكلاء الآخرون كما ورد في وثائق منتجيها في ديسمبر 2026، وقد تتغير.
 - راجع الشيفرة المولّدة واختبرها دائمًا قبل نشرها.
@@ -793,12 +814,14 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Physics | **QuantityInput** (كمية فيزيائية: رقم مع وحدته في التلميح), **CircuitEditor** (دائرة كهربائية: قطع وأسلاك وجهد وتيار), **OscilloscopeView** (إشارة مرسومة مع الزمن بدورها وسعتها), **TrajectoryView** (مسار جسم متحرك مع سرعته وقواه), **OpticsBench** (أشعة ضوء عبر العدسات والمرايا), **InstrumentDial** (قرص جهاز بحدوده وتنبيه) |
 | Biology | **SequenceEditor** (متتالية DNA أو RNA أو بروتين يكتبها المستخدم أو يلصقها), **SequenceAlignment** (متتاليات متحاذية تظهر فروقها بالألوان), **SpeciesTree** (شجرة القرابة بين الأنواع أو المتتاليات), **MicroscopeView** (صورة مجهر بمقياسها لقياس الخلايا وعدها), **PlateGrid** (لوحة آبار مع عينة كل بئر وقيمتها), **PopulationPlot** (نمو مجموعة أو أكثر مع الزمن) |
 | Communication | **ConversationList** (محادثات المستخدم، الأحدث أولا), **MessageList** (رسائل محادثة بترتيب الزمن), **MessageBox** (رسالة يكتبها المستخدم على عدة أسطر), **ContactPicker** (شخص يختار من جهات الاتصال), **CallPanel** (مكالمة صوتية أو مرئية مع مدتها), **PresenceLight** (يخبر من هو متصل أو مشغول أو غائب) |
+| IoT | **SensorGauge** (مستوى المستشعر بين حده الأدنى وحده الأقصى), **DeviceSwitch** (يشغل أو يطفئ مصباحًا أو محركًا أو مرحلًا في الجهاز), **DeviceTable** (الأجهزة المتصلة من جدول), **SerialConnection** (يختار المنفذ التسلسلي أو USB للجهاز ويوصله: Arduino أو ESP32 أو مستقبل GPS أو أداة قياس), **SerialMonitor** (الأسطر التي يرسلها الجهاز. يمكن لكل سطر أن يبدأ دالة) |
+| Maps | **MapView** (خريطة بنقاط GPS من جدول. يحركها المستخدم ويكبرها ويختار نقطة أو يحدد مكانًا), **GpsInput** (موقع GPS يكتبه المستخدم: خط العرض وخط الطول، مع التحقق) |
 
 ### عناصر إضافية لتطبيق جوال
 
 | الحقل | العناصر |
 | --- | --- |
-| Mobile | **AppBar** (شريط في الأعلى: رجوع وعنوان وإجراءات), **BottomTabs** (الشاشات الرئيسية، في الأسفل), **Drawer** (قائمة تنزلق من الجانب), **FloatingButton** (الإجراء الرئيسي للشاشة), **SwipeList** (قائمة تُسحب إلى الأسفل للتحديث، مع إجراءات عند انزلاق عنصر), **CameraView** (الكاميرا. يُطلب الإذن عند أول استخدام), **BarcodeScanner** (يقرأ رمز QR أو رمزًا شريطيًا), **MapView** (خريطة فيها مكان الهاتف، إذا سمح المستخدم), **MotionSensor** (حركة الهاتف واتجاهه), **Notification** (إشعار، حتى عندما يكون التطبيق مغلقًا), **BiometricLogin** (تسجيل الدخول بالإصبع أو الوجه عبر النظام), **ShareButton** (يرسل نصًا أو ملفًا إلى تطبيق آخر) |
+| Mobile | **AppBar** (شريط في الأعلى: رجوع وعنوان وإجراءات), **BottomTabs** (الشاشات الرئيسية، في الأسفل), **Drawer** (قائمة تنزلق من الجانب), **FloatingButton** (الإجراء الرئيسي للشاشة), **SwipeList** (قائمة تُسحب إلى الأسفل للتحديث، مع إجراءات عند انزلاق عنصر), **CameraView** (الكاميرا. يُطلب الإذن عند أول استخدام), **BarcodeScanner** (يقرأ رمز QR أو رمزًا شريطيًا), **MotionSensor** (حركة الهاتف واتجاهه), **Notification** (إشعار، حتى عندما يكون التطبيق مغلقًا), **BiometricLogin** (تسجيل الدخول بالإصبع أو الوجه عبر النظام), **ShareButton** (يرسل نصًا أو ملفًا إلى تطبيق آخر) |
 
 ### عناصر واجهة API للويب
 
@@ -899,6 +922,17 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Communication | Receive messages | يقرأ الرسائل الجديدة في محادثة |
 | Communication | Start call | يتصل بشخص بعد أن يسمح المستخدم بالميكروفون والكاميرا |
 | Communication | Send file | يرسل ملفا اختاره المستخدم مع إظهار التقدم |
+| IoT | List serial ports | أسماء المنافذ التسلسلية وUSB في الحاسوب، واحد في كل سطر |
+| IoT | Open serial port | يوصل جهازًا: Arduino أو ESP32 أو مستقبل GPS أو ميزان أو أداة قياس |
+| IoT | Close serial port | يفصل الجهاز |
+| IoT | Send over serial | يرسل سطرًا إلى الجهاز، مثل LED ON |
+| IoT | Read serial line | السطر الذي وصل، أو السطر التالي |
+| IoT | Read sensor value | يأخذ رقمًا مما أرسله الجهاز، مثل temp=21.5 |
+| IoT | Send over MQTT | يرسل رسالة إلى الأجهزة المتصلة عبر خادم MQTT |
+| IoT | Read from MQTT | ينتظر الرسالة التالية من جهاز متصل |
+| Maps | Read GPS position | خط العرض وخط الطول من مستقبل GPS أو سطر أو موقع مكتوب |
+| Maps | Distance between points | الكيلومترات بين موقعي GPS على سطح الأرض |
+| Maps | Show on map | يحدد موقعًا على خريطة ويعرضه |
 | General | Show message | تُعلم المستخدم |
 | General | Instruction | أي خطوة أخرى، موصوفة بكلماتك |
 
@@ -927,6 +961,11 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | C#‎ | Raylib-cs | Zlib |
 | C#‎ | SkiaSharp | MIT |
 | C#‎ | ZXing.Net (bar codes) | Apache-2.0 |
+| C#‎ | System.IO.Ports (serial and USB) | MIT |
+| C#‎ | System.Device.Gpio (.NET IoT) | MIT |
+| C#‎ | MQTTnet | MIT |
+| C#‎ | Mapsui | MIT |
+| C#‎ | Leaflet | BSD-2-Clause |
 | C#‎ | QuestPDF | **مدفوع**: تجاري، مع نسخة مجتمعية مجانية بشروط |
 | C#‎ | Telerik UI | **مدفوع**: تجاري |
 | C#‎ | DevExpress | **مدفوع**: تجاري |
@@ -944,12 +983,23 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Python | pygame | LGPL-2.1 |
 | Python | Arcade | MIT |
 | Python | Bootstrap | MIT |
+| Python | pySerial (serial and USB) | BSD-3-Clause |
+| Python | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Python | gpiozero (Raspberry Pi) | BSD-3-Clause |
+| Python | Folium | MIT |
+| Python | GeoPy | MIT |
+| Python | Leaflet | BSD-2-Clause |
 | TypeScript | Prisma ORM | Apache-2.0 |
 | TypeScript | Bootstrap | MIT |
 | TypeScript | Plotly.js | MIT |
 | TypeScript | Three.js | MIT |
 | TypeScript | Phaser | MIT |
 | TypeScript | PDFKit | MIT |
+| TypeScript | SerialPort (serial and USB) | MIT |
+| TypeScript | MQTT.js | MIT |
+| TypeScript | Johnny-Five (robots) | MIT |
+| TypeScript | Leaflet | BSD-2-Clause |
+| TypeScript | MapLibre GL JS | BSD-3-Clause |
 | TypeScript | AG Grid Enterprise | **مدفوع**: تجاري |
 | Java | Hibernate ORM | Apache-2.0 |
 | Java | LangChain4j | Apache-2.0 |
@@ -960,6 +1010,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Java | libGDX | Apache-2.0 |
 | Java | FlatLaf | Apache-2.0 |
 | Java | Bootstrap | MIT |
+| Java | jSerialComm (serial and USB) | Apache-2.0 / LGPL-3.0 |
+| Java | Eclipse Paho MQTT | EPL-2.0 / BSD-3-Clause |
+| Java | JXMapViewer2 | LGPL-2.1 |
+| Java | Leaflet | BSD-2-Clause |
 | Rust | Serde | MIT / Apache-2.0 |
 | Rust | Tokio | MIT |
 | Rust | SQLx | MIT / Apache-2.0 |
@@ -978,6 +1032,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Rust | rust_xlsxwriter (Excel files) | MIT / Apache-2.0 |
 | Rust | printpdf | MIT |
 | Rust | Bootstrap | MIT |
+| Rust | serialport (serial and USB) | MPL-2.0 |
+| Rust | rumqttc (MQTT) | Apache-2.0 |
+| Rust | Walkers | MIT |
+| Rust | Leaflet | BSD-2-Clause |
 
 ## الملحق E. كلمات الواجهة
 
@@ -1022,6 +1080,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DELETE THE TABLE | حذف الجدول |
 | DELETE | حذف |
 | DESIGN | التصميم |
+| DeviceSwitch | مفتاح الجهاز |
+| DeviceTable | جدول الأجهزة |
 | DUPLICATE | تكرار |
 | EquationEditor | محرر المعادلات |
 | EXAMPLES | الأمثلة |
@@ -1035,11 +1095,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FUNCTIONS | الدوال |
 | GENERATE | توليد |
 | GeometryCanvas | لوحة هندسية |
+| GpsInput | إدخال GPS |
 | GraphCanvas | لوحة البيان |
 | I ACCEPT | أوافق |
 | IMPORT A PROGRAM | استيراد برنامج |
+| Maps | الخرائط |
 | NEW MODEL | نموذج جديد |
 | CARD | البطاقة |
+| SensorGauge | مقياس المستشعر |
+| SerialConnection | اتصال تسلسلي |
+| SerialMonitor | مراقب المنفذ |
 | TRAIN AGAIN OR CHANGE | إعادة التدريب أو التغيير |
 | PLUG IT IN A SCREEN | وضعه في شاشة |
 | TOOL OF THE AGENTS | أداة للوكلاء |
@@ -1279,6 +1344,12 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Administration<br>الإدارة | **Table** (جدول), **Read only** (للقراءة فقط), **Role allowed** (الدور المسموح), **Refresh every, in seconds** (التحديث كل، بالثواني) |
 | Video and audio<br>الفيديو والصوت | **File** (ملف), **Start with the program** (يبدأ مع البرنامج), **Repeat** (تكرار), **Volume in percent** (مستوى الصوت بالمئة) |
 | Games<br>الألعاب | **File** (ملف), **Frames per second** (الإطارات في الثانية) |
+| SensorGauge<br>مقياس المستشعر | **Data shown** (البيانات المعروضة), **Minimum** (الحد الأدنى), **Maximum** (الحد الأقصى), **Value at the start** (القيمة عند البدء) |
+| DeviceSwitch<br>مفتاح الجهاز | **Data shown** (البيانات المعروضة), **Checked at the start** (محدد عند البدء) |
+| DeviceTable<br>جدول الأجهزة | **Table** (جدول), **Columns, one per line** (الأعمدة، واحد في كل سطر), **Sort by column** (الفرز حسب العمود), **Filter** (المرشح), **Read only** (للقراءة فقط), **Several choices** (عدة اختيارات), **Rows per page** (الصفوف في كل صفحة) |
+| SerialConnection<br>اتصال تسلسلي | **Speed in bauds** (السرعة بالبود), **Role allowed** (الدور المسموح) |
+| MapView<br>خريطة | **Table** (جدول), **Latitude field** (حقل خط العرض), **Longitude field** (حقل خط الطول), **Name field** (حقل الاسم), **Position at the start** (الموقع عند البدء), **Line between the points** (خط بين النقاط), **Map background** (خلفية الخريطة), **Address of another background** (عنوان خلفية أخرى) |
+| GpsInput<br>إدخال GPS | **Data shown** (البيانات المعروضة), **Value at the start** (القيمة عند البدء), **Hint in the empty field** (تلميح في الحقل الفارغ), **Required** (إلزامي), **Read only** (للقراءة فقط) |
 | Menu<br>قائمة أوامر | **Items, one per line** (العناصر، واحد في كل سطر) |
 | FileDialog<br>اختيار ملف | **File extensions allowed** (امتدادات الملفات المسموحة), **Several files** (عدة ملفات) |
 | Link<br>رابط | **Address** (العنوان), **Open in a new tab** (الفتح في علامة تبويب جديدة) |
@@ -1305,6 +1376,15 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | Send email<br>إرسال بريد | **To** (إلى), **Subject** (الموضوع), **Question before the action** (سؤال قبل الإجراء) |
 | Schedule task<br>جدولة مهمة | **Repeat every, in seconds** (التكرار كل، بالثواني) |
 | Compose email | **To** (إلى), **Subject** (الموضوع) |
+| Open serial port<br>فتح المنفذ التسلسلي | **Port name** (اسم المنفذ), **Speed in bauds** (السرعة بالبود) |
+| Send over serial<br>إرسال عبر المنفذ | **Text to send** (النص المرسل) |
+| Read serial line<br>قراءة سطر من المنفذ | **Time limit in seconds** (حد الوقت بالثواني) |
+| Read sensor value<br>قراءة قيمة المستشعر | **Name of the value** (اسم القيمة), **Time limit in seconds** (حد الوقت بالثواني) |
+| Send over MQTT<br>إرسال عبر MQTT | **Address** (العنوان), **Topic** (موضوع MQTT), **Text to send** (النص المرسل), **User name** (اسم المستخدم), **Environment variable of the password** (متغير البيئة لكلمة المرور), **Time limit in seconds** (حد الوقت بالثواني) |
+| Read from MQTT<br>قراءة من MQTT | **Address** (العنوان), **Topic** (موضوع MQTT), **User name** (اسم المستخدم), **Environment variable of the password** (متغير البيئة لكلمة المرور), **Time limit in seconds** (حد الوقت بالثواني) |
+| Read GPS position<br>قراءة موقع GPS | **Time limit in seconds** (حد الوقت بالثواني) |
+| Distance between points<br>المسافة بين النقاط | **From** (من), **To** (إلى) |
+| Show on map<br>عرض على الخريطة | **Position** (الموقع) |
 | Show message<br>عرض رسالة | **Message** (رسالة), **Kind of message** (نوع الرسالة) |
 | رابط بين خطوات | **Followed when** (يُتبع عندما), **Condition** (شرط), **Priority** (الأولوية), **Wait in milliseconds** (الانتظار بالملي ثانية), **Values to pass, one per line** (القيم المرسلة، واحدة في كل سطر), **Active** (نشط), **Remarks for the developer** (ملاحظات للمطور) |
 | ملف | **Back up** (النسخ الاحتياطي), **Copies to keep** (النسخ المحفوظة), **Separator** (الفاصل), **Read only** (للقراءة فقط), **Create the tables** (إنشاء الجداول), **First rows to add** (أول الصفوف المضافة), **Text encoding** (ترميز النص), **Encrypted file** (ملف مشفّر), **Write in the log** (الكتابة في السجل), **Remarks for the developer** (ملاحظات للمطور) |

@@ -15,7 +15,7 @@ code in a real project on your disk. It works on Windows, Linux and macOS.
 | [Installation guide](Documents/Installation.md) ([PDF](Documents/Installation.pdf)) | How to download and install the program, and connect it to Claude |
 | [User guide](Documents/UserGuide.md) ([PDF](Documents/UserGuide.pdf)) | How to install and use the program, step by step |
 | [Reference guide](Documents/Guide.md) ([PDF](Documents/MCPSoftMaker_Guide_EN.pdf)) | Every page, option, format and limit |
-| [Examples](Examples/README.md) | 75 projects to import |
+| [Examples](Examples/README.md) | 77 projects to import |
 | [All the languages](Documents/README.md) | The documents in eleven languages |
 
 **Demo version.** These installers hold the demo version of MCPSoftMaker: every function, for 10 minutes. Then you wait 10 minutes before you start it again. The 10 minutes go on when the window is closed, and the MCP server shares them. Your projects are saved, and the programs that you make have no time limit.
@@ -39,17 +39,22 @@ Claude Code, or you, can write the rest or go further.
   and its actions.
 - **Several databases**: links between their tables, indexes for a faster reading, and a VIEWER that draws
   them all.
-- **Ready-made screens**: 124 sets in twelve fields, among them finance, system, network, OS and communication.
+- **Ready-made screens**: 127 sets in twelve fields, among them finance, system, network, OS and communication.
   The pointer shows an image of each one. Each of the twelve fields has at least ten sets.
 - **Science and messages**: plugs, steps and ready-made screens for mathematics, physics, biology and communication, with formulas that really compute.
 - **Light or dark**: the button with the moon or the sun, at the top right.
+- **Devices and maps**: read a sensor or drive a board over USB, a serial port or MQTT, with a simulated device to begin; show GPS points on a map and measure distances.
 - **DELETE**: removes a project, its folder and its GitHub repository, after a confirmation.
 
 ![VIEW SCREEN](Documents/images/preview.png)
 
+![VIEW SCREEN](Documents/images/devices-preview.png)
+
+*The example SensorStation in the preview, with a simulated device. Map: © OpenStreetMap contributors.*
+
 ## A tour in images
 
-**1. Start from an example, or from a new project.** 28 examples are complete programs with their tests, and 47
+**1. Start from an example, or from a new project.** 30 examples are complete programs with their tests, and 47
 are designs to change and to have written.
 
 ![The EXAMPLES page](Documents/images/examples.png)
@@ -127,7 +132,7 @@ are designs to change and to have written.
   and files ignored by Git stay out of it.
 - **Eleven languages**: the interface starts in English. The list at the top right changes it to French, German,
   Italian, Spanish, Portuguese, Chinese, Japanese, Arabic, Russian or Hindi, and every page keeps the same layout.
-- **EXAMPLES**: 75 projects for every framework, in the [Examples](Examples/README.md) folder.
+- **EXAMPLES**: 77 projects for every framework, in the [Examples](Examples/README.md) folder.
 
 ### Desktop applications
 

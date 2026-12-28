@@ -124,9 +124,9 @@ MCPSoftMaker と、それを使用中の Claude Code セッションを閉じて
 5. 最初のビルドは少し時間がかかります。サーバーの準備ができると **OPEN IN BROWSER** が表示されるので、クリックします。
 6. 終わったら **STOP** をクリックします。
 
-サンプルは 75 個あります：
+サンプルは 77 個あります：
 
-- **WORKING PROGRAM**（28 個）：コードとテストが含まれています。Claude アカウントは不要です。
+- **WORKING PROGRAM**（30 個）：コードとテストが含まれています。Claude アカウントは不要です。
 - **DESIGN**（47 個）：画面、リンク、関数、データが描かれており、プロジェクトは空の最初の画面から始まります。デザインを自由に変更し、Claude Code にプログラムを書かせてください（第 6 章）。
 
 **DESIGN** の例は構造であり、完成したプログラムではありません。取り込んだ後、**CODE AGENT** を開き、**WHOLE DESIGN**、**GENERATE** の順にクリックすると、完成したプログラムになります。MCPSoftMaker がこれをお知らせします。
@@ -357,6 +357,24 @@ DESIGN の **COLORS**（色）ボタンで、画面とウェブページの色�
 *海の色を使った DESIGN。*
 
 色を指定していない文字も読みやすいままです。MCPSoftMaker が背景に合わせて濃い色か明るい色を選びます。プレビューと、MCPSoftMaker が書くプログラムは同じ色を使います。
+
+### 5.9 機器または地図
+
+Arduino などの基板を USB で読み取るには：
+
+1. DESIGN で **SerialConnection**、**SensorGauge**、**SerialMonitor** を置きます。または **ADD READY-MADE SCREENS** をクリックし、Science の**Sensor station** (センサーステーション)を選びます。
+2. FUNCTIONS では、ステップ **Read sensor value** が名前の後の数値を取り出します：行 `temp=21.5` の `temp`。
+3. **VIEW SCREEN** をクリックします。プレビューは模擬機器を使います。完成したプログラムでは、基板のポートか **Simulator** を選びます。
+
+![VIEW SCREEN](../images/devices-preview.png)
+
+*プレビューの例 SensorStation。模擬機器を使用。地図：© OpenStreetMap contributors。*
+
+地図に場所を表示するには、緯度、経度、名前のある表を **MapView** に指定します。Administration の既製セット**Places on a map** (地図上の場所)がこれを行います。
+
+![VIEW SCREEN](../images/map-preview.png)
+
+*例 PlacesMap。地図：© OpenStreetMap contributors。*
 
 ## 6. Claude Code にプログラムを書かせる
 
