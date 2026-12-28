@@ -60,7 +60,8 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | 左側のリスト | グループで絞り込んだプロジェクト |
 | 黒いバー | タブ |
 | ヘッダー | 番号、グループ、名前、フレームワーク、フォルダー、続いて OPEN EDITOR、SOURCE FOLDER、SYNCHRONIZE、LOCK |
-| SIMPLE、EXPERT | 表示：小さなプログラムに必要なものだけ、またはすべて。右上にあります |
+| EASY、SIMPLE、EXPERT | 表示：初心者向けの案内付き、小さなプログラムに必要なものだけ、またはすべて。右上にあります |
+| EASY ASSISTANCE | ページのアシスタントを開きます：質問は 1 つずつ、例と AI の助けがあります |
 | 言語リスト | インターフェースの言語（右上） |
 | PROJECT | プロジェクト全体のツリー。クリックすると、該当するタブでオブジェクトが開きます |
 | PALETTE | 描画領域にドラッグできるもの。上部のリストで分野を選びます |
@@ -1046,8 +1047,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | AGENTS | エージェント |
 | AI | AI |
 | ALL GROUPS | すべてのグループ |
+| ANOTHER QUESTION | 別の質問 |
 | APPLICATIONS | アプリケーション |
 | ASK AI TO FIX | AI に修正を依頼 |
+| Ask an AI for help | AIに助けてもらう |
 | BACK | 戻る |
 | Biology | 生物 |
 | BROWSE | 参照 |
@@ -1077,6 +1080,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DeviceSwitch | 機器スイッチ |
 | DeviceTable | 機器の表 |
 | DUPLICATE | 複製 |
+| EASY | かんたん |
+| EASY ASSISTANCE | かんたんアシスト |
 | EquationEditor | 方程式エディター |
 | EXAMPLES | 例 |
 | EXECUTE | 実行 |
@@ -1089,13 +1094,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FUNCTIONS | 関数 |
 | GENERATE | 生成 |
 | GeometryCanvas | 幾何の図 |
+| GO TO THE NEXT PAGE | 次のページへ進む |
 | GpsInput | GPS 入力 |
 | GraphCanvas | グラフ図 |
 | I ACCEPT | 同意する |
 | IMPORT A PROGRAM | プログラムを取り込む |
+| MAKE SOMETHING ELSE HERE | ここで別のものを作る |
 | Maps | 地図 |
 | NEW MODEL | 新しいモデル |
 | CARD | カード |
+| PUT IT IN THE FIELD | 欄に入れる |
 | SensorGauge | センサーゲージ |
 | SerialConnection | シリアル接続 |
 | SerialMonitor | シリアルモニター |

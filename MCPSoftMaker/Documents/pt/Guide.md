@@ -60,7 +60,8 @@ Uma página que está a trabalhar mantém o seu lugar: o MCPSoftMaker pede-lhe q
 | Lista à esquerda | Os projetos, filtrados por grupo |
 | Barra preta | Os separadores |
 | Cabeçalho | Número, grupo, nome, framework e pasta, e depois OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE e LOCK |
-| SIMPLE, EXPERT | A vista: só o que um programa pequeno precisa, ou tudo. Em cima à direita |
+| EASY, SIMPLE, EXPERT | A vista: guiada para um principiante, só o que um programa pequeno precisa, ou tudo. Em cima à direita |
+| EASY ASSISTANCE | Abre o assistente da página: uma pergunta de cada vez, com exemplos e a ajuda de uma IA |
 | Lista de línguas | A língua da interface, em cima à direita |
 | PROJECT | A árvore de todo o projeto. Um clique abre o objeto no separador certo |
 | PALETTE | O que pode arrastar para a zona de desenho. A lista em cima escolhe uma área |
@@ -1046,8 +1047,10 @@ As palavras da interface em inglês, como nas imagens, e em português, quando e
 | AGENTS | AGENTES |
 | AI | IA |
 | ALL GROUPS | TODOS OS GRUPOS |
+| ANOTHER QUESTION | OUTRA PERGUNTA |
 | APPLICATIONS | APLICAÇÕES |
 | ASK AI TO FIX | CORRIGIR COM IA |
+| Ask an AI for help | Pedir ajuda a uma IA |
 | BACK | VOLTAR |
 | Biology | Biologia |
 | BROWSE | PROCURAR |
@@ -1077,6 +1080,8 @@ As palavras da interface em inglês, como nas imagens, e em português, quando e
 | DeviceSwitch | Interruptor do dispositivo |
 | DeviceTable | Tabela de dispositivos |
 | DUPLICATE | DUPLICAR |
+| EASY | FÁCIL |
+| EASY ASSISTANCE | AJUDA FÁCIL |
 | EquationEditor | Editor de equações |
 | EXAMPLES | EXEMPLOS |
 | EXECUTE | EXECUTAR |
@@ -1089,13 +1094,16 @@ As palavras da interface em inglês, como nas imagens, e em português, quando e
 | FUNCTIONS | FUNÇÕES |
 | GENERATE | GERAR |
 | GeometryCanvas | Figura geométrica |
+| GO TO THE NEXT PAGE | IR PARA A PÁGINA SEGUINTE |
 | GpsInput | Entrada GPS |
 | GraphCanvas | Grafo |
 | I ACCEPT | ACEITO |
 | IMPORT A PROGRAM | IMPORTAR UM PROGRAMA |
+| MAKE SOMETHING ELSE HERE | FAZER OUTRA COISA AQUI |
 | Maps | Mapas |
 | NEW MODEL | NOVO MODELO |
 | CARD | FICHA |
+| PUT IT IN THE FIELD | PÔR NO CAMPO |
 | SensorGauge | Indicador de sensor |
 | SerialConnection | Conexão serial |
 | SerialMonitor | Monitor serial |

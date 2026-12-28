@@ -80,7 +80,7 @@ Schreiben Sie, was das Programm verwaltet, sehen Sie dabei seine Bildschirme, pr
 - **Zuerst lokal**: Das Projekt liegt in einem lokalen Ordner mit einem Git-Repository. Ein vorhandenes GitHub-Repository kann verbunden und synchronisiert werden.
 - **Editor**: findet Visual Studio Code, Cursor, Visual Studio und Rider und installiert die Erweiterungen der Sprache in Visual Studio Code und Cursor.
 - **Arbeitsbereiche**: ein Arbeitsbereich pro Projekt, in Gruppen. Ein Baum zeigt das ganze Projekt. Ein Arbeitsbereich kann gesperrt werden.
-- **SIMPLE und EXPERT**: Zwei Schaltflächen oben rechts wählen die Ansicht. SIMPLE, die erste, zeigt nur, was ein kleines Programm braucht. EXPERT zeigt alle Seiten und Optionen.
+- **EASY, SIMPLE und EXPERT**: Drei Schaltflächen oben rechts wählen die Ansicht. EASY ist für Personen, die noch nie ein Programm erstellt haben: Jede Seite erklärt sich selbst, und **EASY ASSISTANCE** erstellt mit Ihnen etwas, eine Frage nach der anderen, mit Beispielen und der Hilfe einer KI, wenn es eine gibt. SIMPLE, die Ansicht beim ersten Start, zeigt nur, was ein kleines Programm braucht. EXPERT zeigt alle Seiten und Optionen.
 - **DESIGN**: Ziehen Sie Plugs (Steuerelemente oder Endpunkte) auf einen Bildschirm, verschieben Sie sie und ändern Sie ihre Größe, und ziehen Sie dann von einem orangefarbenen Punkt zu einem anderen Plug, um sie zu verbinden.
 - **LINKS**: Karte der Fenster, MDI-Unterfenster, Arbeitsbereiche, Dialoge, Seiten oder Ressourcen und der Verbindungen zwischen ihnen.
 - **FUNCTIONS**: Schritte, die miteinander und mit den Objekten des Projekts verbunden sind.

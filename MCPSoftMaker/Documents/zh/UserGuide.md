@@ -164,18 +164,38 @@ claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/
 
 项目是一个已经可以启动的小程序。您可以立即检查：单击 **RUN**。
 
-### SIMPLE 或 EXPERT
+### EASY、SIMPLE 或 EXPERT
 
 ![SIMPLE 视图](../images/new-project-simple.png)
 
 *SIMPLE 视图中的 NEW PROJECT。*
 
-窗口右上角的两个按钮用于选择视图：
+窗口右上角的三个按钮用于选择视图：
 
-- **SIMPLE**：初始视图。只要求填写名称、说明、文件夹、语言、类型和存储，并有五个页面：DESIGN、LINKS、DATA、CODE AGENT 和 RUN。其余由 MCPSoftMaker 选择。
+- **EASY**（轻松）：适合从未做过程序的人。NEW PROJECT 只询问名称、程序管理什么以及类型。之后每个页面都用简单的话说明自己的用途，并提供 **EASY ASSISTANCE** 按钮。
+- **SIMPLE**：首次启动时的视图。只要求填写名称、说明、文件夹、语言、类型和存储，并有五个页面：DESIGN、LINKS、DATA、CODE AGENT 和 RUN。其余由 MCPSoftMaker 选择。
 - **EXPERT**：所有选项和所有页面。本指南介绍的是此视图。
 
 您可以随时切换：不会丢失任何内容，您的选择也会保留到下次。将指针在框架或组件上停留两秒，即可阅读它的用途。GitHub 选项起初未勾选：项目在 GitHub 上时再勾选。
+
+### EASY ASSISTANCE
+
+**EASY ASSISTANCE**（轻松助手）按钮会打开一个助手，在当前页面中与您一起创建，每次只问一个问题。九个页面都有它：DESIGN、LINKS、FUNCTIONS、DATA、MODELS、AGENTS、CLAUDE TOOLS、CODE AGENT 和 RUN。在 SIMPLE 和 EXPERT 视图中，该按钮位于上方，在项目名称旁边。
+
+![EASY](../images/easy.png)
+
+*EASY 视图：页面会自我说明。*
+
+1. 单击 **EASY ASSISTANCE**，选择您想做的事。暂时不能选择的项目会说明还缺少什么。
+2. 回答问题，或单击一个示例并加以修改，然后单击 **NEXT**。**BACK** 返回上一个问题。
+3. 阅读摘要，然后单击右下角的按钮。在此次单击之前，项目不会有任何改变。
+4. 单击 **GO TO THE NEXT PAGE** 继续到下一页，或单击 **MAKE SOMETHING ELSE HERE** 在此页继续创建。
+
+![EASY ASSISTANCE](../images/easy-assistance.png)
+
+*EASY ASSISTANCE：一个问题、它的示例和 AI 的帮助。*
+
+右侧的 **Ask an AI for help** 会回答您关于此页面的问题。助手使用在这台电脑上找到的 AI：您的代码代理，或 Ollama 的模型。AI 会收到页面和程序的说明、您的屏幕和表的名称以及您的回答，它不会更改任何内容。**PUT IT IN THE FIELD**（放入输入框）把它的建议放入您的回答。如果这台电脑上没有 AI，问题会被复制，供您粘贴到浏览器中的 AI。没有任何 AI 时，助手同样可以使用。
 
 ### 快速创建
 

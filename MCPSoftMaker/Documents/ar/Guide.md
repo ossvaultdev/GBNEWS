@@ -62,7 +62,8 @@ MCPSoftMaker برنامجان في واحد:
 | القائمة في اليسار | المشاريع، مصفّاة حسب المجموعة |
 | الشريط الأسود | علامات التبويب |
 | الرأس | الرقم والمجموعة والاسم وإطار العمل والمجلد، ثم OPEN EDITOR وSOURCE FOLDER وSYNCHRONIZE وLOCK |
-| SIMPLE, EXPERT | العرض: ما يحتاجه برنامج صغير فقط، أو كل شيء. في أعلى اليمين |
+| EASY, SIMPLE, EXPERT | العرض: موجّه للمبتدئ، أو ما يحتاجه برنامج صغير فقط، أو كل شيء. في أعلى اليمين |
+| EASY ASSISTANCE | يفتح مساعد الصفحة: سؤالا بعد سؤال، مع أمثلة ومساعدة الذكاء الاصطناعي |
 | قائمة اللغات | لغة الواجهة، في أعلى اليمين |
 | PROJECT | شجرة المشروع كله. تفتح النقرة الكائن في علامة التبويب المناسبة |
 | PALETTE | ما يمكنك سحبه إلى منطقة الرسم. تحدد القائمة في الأعلى المجال |
@@ -1052,8 +1053,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | AGENTS | الوكلاء |
 | AI | ذكاء اصطناعي |
 | ALL GROUPS | كل المجموعات |
+| ANOTHER QUESTION | سؤال آخر |
 | APPLICATIONS | التطبيقات |
 | ASK AI TO FIX | الإصلاح بالذكاء |
+| Ask an AI for help | طلب المساعدة من ذكاء اصطناعي |
 | BACK | رجوع |
 | Biology | الأحياء |
 | BROWSE | استعراض |
@@ -1083,6 +1086,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DeviceSwitch | مفتاح الجهاز |
 | DeviceTable | جدول الأجهزة |
 | DUPLICATE | تكرار |
+| EASY | سهل |
+| EASY ASSISTANCE | مساعدة سهلة |
 | EquationEditor | محرر المعادلات |
 | EXAMPLES | الأمثلة |
 | EXECUTE | تنفيذ |
@@ -1095,13 +1100,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FUNCTIONS | الدوال |
 | GENERATE | توليد |
 | GeometryCanvas | لوحة هندسية |
+| GO TO THE NEXT PAGE | إلى الصفحة التالية |
 | GpsInput | إدخال GPS |
 | GraphCanvas | لوحة البيان |
 | I ACCEPT | أوافق |
 | IMPORT A PROGRAM | استيراد برنامج |
+| MAKE SOMETHING ELSE HERE | اصنع شيئا آخر هنا |
 | Maps | الخرائط |
 | NEW MODEL | نموذج جديد |
 | CARD | البطاقة |
+| PUT IT IN THE FIELD | ضعه في الخانة |
 | SensorGauge | مقياس المستشعر |
 | SerialConnection | اتصال تسلسلي |
 | SerialMonitor | مراقب المنفذ |

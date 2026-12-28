@@ -164,18 +164,38 @@ MCPSoftMaker と、それを使用中の Claude Code セッションを閉じて
 
 プロジェクトは、すでに起動できる小さなプログラムです。すぐに確認できます：**RUN** をクリックしてください。
 
-### SIMPLE または EXPERT
+### EASY、SIMPLE または EXPERT
 
 ![SIMPLE 表示](../images/new-project-simple.png)
 
 *SIMPLE 表示の NEW PROJECT。*
 
-ウィンドウ右上の 2 つのボタンで表示を選びます：
+ウィンドウ右上の 3 つのボタンで表示を選びます：
 
-- **SIMPLE**：最初の表示。名前、説明、フォルダー、言語、種類、保存先だけを尋ね、DESIGN、LINKS、DATA、CODE AGENT、RUN の 5 ページがあります。残りは MCPSoftMaker が選びます。
+- **EASY**（かんたん）：プログラムを作ったことがない人のための表示。NEW PROJECT では、名前、プログラムが管理するもの、種類だけを尋ねます。その後は各ページが自分の役割をやさしい言葉で説明し、**EASY ASSISTANCE** ボタンを表示します。
+- **SIMPLE**：初回起動時の表示。名前、説明、フォルダー、言語、種類、保存先だけを尋ね、DESIGN、LINKS、DATA、CODE AGENT、RUN の 5 ページがあります。残りは MCPSoftMaker が選びます。
 - **EXPERT**：すべての選択肢とすべてのページ。このガイドはこの表示を説明します。
 
 いつでも切り替えられます。何も失われず、選択は次回も保持されます。フレームワークやコンポーネントの上にポインターを 2 秒置くと、その用途が読めます。GitHub の選択肢は最初はオフです。プロジェクトが GitHub にあるときにオンにしてください。
+
+### EASY ASSISTANCE
+
+**EASY ASSISTANCE**（かんたんアシスト）ボタンは、開いているページで一緒に作るアシスタントを開きます。質問は 1 つずつです。DESIGN、LINKS、FUNCTIONS、DATA、MODELS、AGENTS、CLAUDE TOOLS、CODE AGENT、RUN の 9 ページにあります。SIMPLE と EXPERT の表示では、ボタンは上のプロジェクト名の横にあります。
+
+![EASY](../images/easy.png)
+
+*EASY 表示：ページが自分の役割を説明します。*
+
+1. **EASY ASSISTANCE** をクリックし、したいことを選びます。まだ選べない項目には、足りないものが表示されます。
+2. 質問に答えるか、例をクリックして書き換え、**NEXT** をクリックします。**BACK** で前の質問に戻ります。
+3. まとめを読み、右下のボタンをクリックします。このクリックまで、プロジェクトは何も変わりません。
+4. 次のページへ進むには **GO TO THE NEXT PAGE**、このページで続けるには **MAKE SOMETHING ELSE HERE** をクリックします。
+
+![EASY ASSISTANCE](../images/easy-assistance.png)
+
+*EASY ASSISTANCE：質問、例、AI の助け。*
+
+右側の **Ask an AI for help** は、ページについての質問に答えます。アシスタントは、このコンピューターで見つかった AI（コードエージェントまたは Ollama のモデル）を使います。AI に渡されるのは、ページとプログラムの説明、画面とテーブルの名前、あなたの回答で、AI は何も変更しません。**PUT IT IN THE FIELD**（欄に入れる）で、提案を回答に入れます。このコンピューターに AI がないときは、ブラウザーの AI に貼り付けられるように質問がコピーされます。AI がなくてもアシスタントは使えます。
 
 ### クイック作成
 

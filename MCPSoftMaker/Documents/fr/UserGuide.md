@@ -164,18 +164,38 @@ La [liste des exemples](../../Examples/README.md) les décrit tous (en anglais).
 
 Le projet est un petit programme qui démarre déjà. Vous pouvez le vérifier tout de suite : cliquez sur **RUN**.
 
-### SIMPLE ou EXPERT
+### EASY, SIMPLE ou EXPERT
 
 ![La vue SIMPLE](../images/new-project-simple.png)
 
 *NEW PROJECT dans la vue SIMPLE.*
 
-Deux boutons en haut à droite de la fenêtre choisissent la vue :
+Trois boutons en haut à droite de la fenêtre choisissent la vue :
 
-- **SIMPLE** : La première vue. Elle ne demande que le nom, la description, le dossier, le langage, le type et le stockage, et a cinq pages : DESIGN, LINKS, DATA, CODE AGENT et RUN. MCPSoftMaker choisit le reste.
+- **EASY** (FACILE) : Pour une personne qui n'a jamais créé de programme. NEW PROJECT ne demande que le nom, ce que le programme gère et son type. Chaque page dit ensuite à quoi elle sert, avec des mots simples, et propose le bouton **EASY ASSISTANCE**.
+- **SIMPLE** : La vue du premier démarrage. Elle ne demande que le nom, la description, le dossier, le langage, le type et le stockage, et a cinq pages : DESIGN, LINKS, DATA, CODE AGENT et RUN. MCPSoftMaker choisit le reste.
 - **EXPERT** : Toutes les options et toutes les pages. Ce guide décrit cette vue.
 
 Vous pouvez changer à tout moment : rien n'est perdu, et le choix est gardé pour la prochaine fois. Laissez le pointeur deux secondes sur un framework ou un composant pour lire à quoi il sert. Les options pour GitHub ne sont pas cochées au départ : cochez-les quand le projet est sur GitHub.
+
+### EASY ASSISTANCE
+
+Le bouton **EASY ASSISTANCE** (ASSISTANCE FACILE) ouvre un assistant qui crée avec vous dans la page ouverte, une question à la fois. Il est dans les neuf pages : DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT et RUN. Dans les vues SIMPLE et EXPERT, le bouton est en haut, à côté du nom du projet.
+
+![EASY](../images/easy.png)
+
+*La vue EASY : la page s'explique elle-même.*
+
+1. Cliquez sur **EASY ASSISTANCE** et choisissez ce que vous voulez faire. Un choix encore impossible dit ce qui manque.
+2. Répondez à la question, ou cliquez sur un exemple et changez-le, puis cliquez sur **NEXT** (SUIVANT). **BACK** (RETOUR) revient à la question précédente.
+3. Lisez le résumé, puis cliquez sur le bouton en bas à droite. Rien ne change dans le projet avant ce clic.
+4. Cliquez sur **GO TO THE NEXT PAGE** (ALLER À LA PAGE SUIVANTE) pour continuer, ou sur **MAKE SOMETHING ELSE HERE** (CRÉER AUTRE CHOSE ICI) pour rester.
+
+![EASY ASSISTANCE](../images/easy-assistance.png)
+
+*EASY ASSISTANCE : une question, ses exemples et l'aide d'une IA.*
+
+À droite, **Ask an AI for help** (Demander de l'aide à une IA) répond à vos questions sur la page. L'assistant utilise l'IA trouvée sur cet ordinateur : votre agent de code, ou un modèle d'Ollama. Elle reçoit la description de la page et de votre programme, les noms de vos écrans et de vos tables et vos réponses, et elle ne change rien. **PUT IT IN THE FIELD** (METTRE DANS LE CHAMP) copie sa proposition dans votre réponse. Sans IA sur cet ordinateur, la question est copiée pour l'IA de votre navigateur. L'assistant fonctionne aussi sans aucune IA.
 
 ### Création rapide
 

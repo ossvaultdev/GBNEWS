@@ -102,8 +102,7 @@ are designs to change and to have written.
   installs the extensions of the language in Visual Studio Code and Cursor.
 - **Workspaces**: one workspace per project, in groups. A tree shows the whole
   project. A workspace can be locked.
-- **SIMPLE and EXPERT**: two buttons at the top right choose the view. SIMPLE, the first one, shows only what
-  a small program needs. EXPERT shows every page and option.
+- **EASY, SIMPLE and EXPERT**: three buttons at the top right choose the view. EASY is for somebody who has never made a program: each page explains itself, and **EASY ASSISTANCE** makes things with you, one question at a time, with examples and the help of an AI when there is one. SIMPLE, shown at the first start, holds only what a small program needs. EXPERT shows every page and option.
 - **DESIGN**: drag plugs (controls or endpoints) onto a screen, move and resize
   them, then drag from an orange point to another plug to link them.
 - **LINKS**: map of the windows, MDI children, workspaces, dialogs, pages or

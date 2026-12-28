@@ -164,18 +164,38 @@ Die [Liste der Beispiele](../../Examples/README.md) beschreibt sie alle (auf Eng
 
 Das Projekt ist ein kleines Programm, das bereits startet. Sie können es sofort prüfen: Klicken Sie auf **RUN**.
 
-### SIMPLE oder EXPERT
+### EASY, SIMPLE oder EXPERT
 
 ![Die Ansicht SIMPLE](../images/new-project-simple.png)
 
 *NEW PROJECT in der Ansicht SIMPLE.*
 
-Zwei Schaltflächen oben rechts im Fenster wählen die Ansicht:
+Drei Schaltflächen oben rechts im Fenster wählen die Ansicht:
 
-- **SIMPLE**: Die erste Ansicht. Sie fragt nur nach Name, Beschreibung, Ordner, Sprache, Typ und Speicher und hat fünf Seiten: DESIGN, LINKS, DATA, CODE AGENT und RUN. MCPSoftMaker wählt den Rest.
+- **EASY** (LEICHT): Für Personen, die noch nie ein Programm erstellt haben. NEW PROJECT fragt nur nach dem Namen, danach, was das Programm verwaltet, und nach dem Typ. Jede Seite erklärt dann mit einfachen Worten, wozu sie dient, und bietet die Schaltfläche **EASY ASSISTANCE** an.
+- **SIMPLE**: Die Ansicht beim ersten Start. Sie fragt nur nach Name, Beschreibung, Ordner, Sprache, Typ und Speicher und hat fünf Seiten: DESIGN, LINKS, DATA, CODE AGENT und RUN. MCPSoftMaker wählt den Rest.
 - **EXPERT**: Alle Optionen und alle Seiten. Dieses Handbuch beschreibt diese Ansicht.
 
 Sie können jederzeit wechseln: Nichts geht verloren, und die Wahl bleibt für das nächste Mal erhalten. Lassen Sie den Zeiger zwei Sekunden auf einem Framework oder einer Komponente, um zu lesen, wozu sie dient. Die Optionen für GitHub sind am Anfang nicht angehakt: Haken Sie sie an, wenn das Projekt auf GitHub liegt.
+
+### EASY ASSISTANCE
+
+Die Schaltfläche **EASY ASSISTANCE** (LEICHTE HILFE) öffnet einen Assistenten, der auf der geöffneten Seite mit Ihnen etwas erstellt, eine Frage nach der anderen. Es gibt ihn auf den neun Seiten: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT und RUN. In den Ansichten SIMPLE und EXPERT steht die Schaltfläche oben neben dem Namen des Projekts.
+
+![EASY](../images/easy.png)
+
+*Die Ansicht EASY: Die Seite erklärt sich selbst.*
+
+1. Klicken Sie auf **EASY ASSISTANCE** und wählen Sie, was Sie tun möchten. Eine Wahl, die noch nicht möglich ist, sagt, was fehlt.
+2. Beantworten Sie die Frage, oder klicken Sie auf ein Beispiel und ändern Sie es, dann klicken Sie auf **NEXT** (WEITER). **BACK** (ZURÜCK) führt zur vorigen Frage.
+3. Lesen Sie die Zusammenfassung und klicken Sie dann auf die Schaltfläche unten rechts. Vor diesem Klick ändert sich nichts im Projekt.
+4. Klicken Sie auf **GO TO THE NEXT PAGE** (ZUR NÄCHSTEN SEITE), um weiterzumachen, oder auf **MAKE SOMETHING ELSE HERE** (HIER NOCH ETWAS ERSTELLEN), um zu bleiben.
+
+![EASY ASSISTANCE](../images/easy-assistance.png)
+
+*EASY ASSISTANCE: eine Frage, ihre Beispiele und die Hilfe einer KI.*
+
+Rechts beantwortet **Ask an AI for help** (Eine KI um Hilfe bitten) Ihre Fragen zur Seite. Der Assistent benutzt die KI, die er auf diesem Computer findet: Ihren Code-Agenten oder ein Modell von Ollama. Sie erhält die Beschreibung der Seite und Ihres Programms, die Namen Ihrer Bildschirme und Tabellen und Ihre Antworten, und sie ändert nichts. **PUT IT IN THE FIELD** (INS FELD SETZEN) übernimmt ihren Vorschlag in Ihre Antwort. Ohne KI auf diesem Computer wird die Frage für die KI Ihres Browsers kopiert. Der Assistent funktioniert auch ganz ohne KI.
 
 ### Schnell erstellen
 

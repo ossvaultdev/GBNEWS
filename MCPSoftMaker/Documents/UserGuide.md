@@ -162,18 +162,38 @@ The [list of the examples](../Examples/README.md) describes them all.
 
 The project is a small program that already starts. You can check it at once: click **RUN**.
 
-### SIMPLE or EXPERT
+### EASY, SIMPLE or EXPERT
 
 ![The SIMPLE view](images/new-project-simple.png)
 
 *NEW PROJECT in the SIMPLE view.*
 
-Two buttons at the top right of the window choose the view:
+Three buttons at the top right of the window choose the view:
 
-- **SIMPLE**: The first view. It asks only for the name, the description, the folder, the language, the type and the storage, and has five pages: DESIGN, LINKS, DATA, CODE AGENT and RUN. MCPSoftMaker chooses the rest.
+- **EASY**: For somebody who has never made a program. NEW PROJECT asks only for the name, what the program manages and its type. Each page then says in simple words what it is for, and offers the **EASY ASSISTANCE** button.
+- **SIMPLE**: The view of the first start. It asks only for the name, the description, the folder, the language, the type and the storage, and has five pages: DESIGN, LINKS, DATA, CODE AGENT and RUN. MCPSoftMaker chooses the rest.
 - **EXPERT**: Every option and every page. This guide describes this view.
 
 You can change at any moment: nothing is lost, and the choice is kept for the next time. Leave the pointer for two seconds on a framework or on a component to read what it is for. The options for GitHub are not ticked at first: tick them when the project is on GitHub.
+
+### EASY ASSISTANCE
+
+The **EASY ASSISTANCE** button opens an assistant that makes things with you in the open page, one question at a time. It is in the nine pages: DESIGN, LINKS, FUNCTIONS, DATA, MODELS, AGENTS, CLAUDE TOOLS, CODE AGENT and RUN. In the SIMPLE and EXPERT views, the button is at the top, beside the name of the project.
+
+![EASY](images/easy.png)
+
+*The EASY view: the page explains itself.*
+
+1. Click **EASY ASSISTANCE** and choose what you want to do. A choice that is not possible yet says what is missing.
+2. Answer the question, or click an example and change it, then click **NEXT**. **BACK** returns to the question before.
+3. Read the summary, then click the button at the bottom right. Nothing changes in the project before this click.
+4. Click **GO TO THE NEXT PAGE** to go on, or **MAKE SOMETHING ELSE HERE** to stay.
+
+![EASY ASSISTANCE](images/easy-assistance.png)
+
+*EASY ASSISTANCE: a question, its examples, and the help of an AI.*
+
+On the right, **Ask an AI for help** answers your questions about the page. It uses the AI found on this computer: your code agent, or a model of Ollama. It is told about the page, the description of your program, the names of your screens and tables, and your answers, and it changes nothing. **PUT IT IN THE FIELD** copies its proposal into your answer. Without an AI on this computer, the question is copied for the AI of your browser. The assistant also works without any AI.
 
 ### Quick creation
 

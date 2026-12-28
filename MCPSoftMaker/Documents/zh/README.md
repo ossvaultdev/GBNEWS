@@ -80,7 +80,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **本地优先**：项目位于带有 Git 仓库的本地文件夹中。可以连接并同步已有的 GitHub 仓库。
 - **编辑器**：查找 Visual Studio Code、Cursor、Visual Studio 和 Rider，并在 Visual Studio Code 和 Cursor 中安装该语言的扩展。
 - **工作区**：每个项目一个工作区，按组排列。树形图显示整个项目。工作区可以锁定。
-- **SIMPLE 和 EXPERT**：右上角的两个按钮用于选择视图。SIMPLE 是初始视图，只显示小程序所需的内容。EXPERT 显示所有页面和选项。
+- **EASY、SIMPLE 和 EXPERT**：右上角的三个按钮用于选择视图。EASY 适合从未做过程序的人：每个页面都会自我说明，**EASY ASSISTANCE** 与您一起创建，每次一个问题，附有示例，有 AI 时还可得到 AI 的帮助。SIMPLE 是首次启动时的视图，只显示小程序所需的内容。EXPERT 显示所有页面和选项。
 - **DESIGN**：把插件（控件或端点）拖到屏幕上，移动并调整大小，然后从橙色圆点拖到另一个插件以建立链接。
 - **LINKS**：窗口、MDI 子窗口、工作区、对话框、页面或资源及其相互链接的地图。
 - **FUNCTIONS**：彼此相连并与项目对象相连的步骤。

@@ -60,7 +60,8 @@ MCPSoftMaker एक में दो प्रोग्राम हैं:
 | बाईं ओर की सूची | प्रोजेक्ट, समूह के अनुसार फ़िल्टर किए गए |
 | काली पट्टी | टैब |
 | हेडर | संख्या, समूह, नाम, फ़्रेमवर्क और फ़ोल्डर, फिर OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE और LOCK |
-| SIMPLE, EXPERT | दृश्य: केवल वही जो छोटे प्रोग्राम को चाहिए, या सब कुछ. ऊपर दाईं ओर |
+| EASY, SIMPLE, EXPERT | दृश्य: शुरुआती के लिए मार्गदर्शन के साथ, केवल वही जो छोटे प्रोग्राम को चाहिए, या सब कुछ. ऊपर दाईं ओर |
+| EASY ASSISTANCE | पृष्ठ का सहायक खोलता है: एक बार में एक सवाल, उदाहरणों और AI की मदद के साथ |
 | भाषा सूची | इंटरफ़ेस की भाषा, ऊपर दाईं ओर |
 | PROJECT | पूरे प्रोजेक्ट का ट्री. एक क्लिक वस्तु को दाएँ टैब में खोलता है |
 | PALETTE | आप आरेखण क्षेत्र पर क्या खींच सकते हैं. ऊपर की सूची एक क्षेत्र चुनती है |
@@ -1046,8 +1047,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | AGENTS | एजेंट |
 | AI | AI |
 | ALL GROUPS | सभी समूह |
+| ANOTHER QUESTION | दूसरा सवाल |
 | APPLICATIONS | एप्लिकेशन |
 | ASK AI TO FIX | AI से ठीक कराएँ |
+| Ask an AI for help | AI से मदद माँगें |
 | BACK | वापस |
 | Biology | जीव विज्ञान |
 | BROWSE | ब्राउज़ करें |
@@ -1077,6 +1080,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DeviceSwitch | डिवाइस स्विच |
 | DeviceTable | डिवाइस तालिका |
 | DUPLICATE | डुप्लिकेट करें |
+| EASY | आसान |
+| EASY ASSISTANCE | आसान सहायता |
 | EquationEditor | समीकरण एडिटर |
 | EXAMPLES | उदाहरण |
 | EXECUTE | चलाएँ |
@@ -1089,13 +1094,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FUNCTIONS | फ़ंक्शन |
 | GENERATE | जेनरेट करें |
 | GeometryCanvas | ज्यामिति पटल |
+| GO TO THE NEXT PAGE | अगले पेज पर जाएँ |
 | GpsInput | GPS इनपुट |
 | GraphCanvas | ग्राफ़ पटल |
 | I ACCEPT | मैं स्वीकार करता हूँ |
 | IMPORT A PROGRAM | एक प्रोग्राम आयात करें |
+| MAKE SOMETHING ELSE HERE | यहाँ कुछ और बनाएँ |
 | Maps | नक्शे |
 | NEW MODEL | नया मॉडल |
 | CARD | कार्ड |
+| PUT IT IN THE FIELD | खाने में डालें |
 | SensorGauge | सेंसर गेज |
 | SerialConnection | सीरियल कनेक्शन |
 | SerialMonitor | सीरियल मॉनिटर |

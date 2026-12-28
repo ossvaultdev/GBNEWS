@@ -80,7 +80,7 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 - **Local d'abord** : le projet se trouve dans un dossier local avec un dépôt Git. Un dépôt GitHub existant peut être relié et synchronisé.
 - **Éditeur** : trouve Visual Studio Code, Cursor, Visual Studio et Rider, et installe les extensions du langage dans Visual Studio Code et Cursor.
 - **Espaces de travail** : un par projet, rangés par groupes. Un arbre montre tout le projet. Un espace de travail peut être verrouillé.
-- **SIMPLE et EXPERT** : deux boutons en haut à droite choisissent la vue. SIMPLE, la première, ne montre que ce qu'il faut à un petit programme. EXPERT montre toutes les pages et toutes les options.
+- **EASY, SIMPLE et EXPERT** : trois boutons en haut à droite choisissent la vue. EASY est pour une personne qui n'a jamais créé de programme : chaque page s'explique elle-même, et **EASY ASSISTANCE** crée avec vous, une question à la fois, avec des exemples et l'aide d'une IA quand il y en a une. SIMPLE, la vue du premier démarrage, ne montre que ce qu'il faut à un petit programme. EXPERT montre toutes les pages et toutes les options.
 - **DESIGN** : faites glisser des plugs (contrôles ou points d'accès) sur un écran, déplacez-les et changez leur taille, puis tirez d'un point orange vers un autre plug pour les relier.
 - **LINKS** : carte des fenêtres, enfants MDI, espaces de travail, dialogues, pages ou ressources, et des liens entre eux.
 - **FUNCTIONS** : des étapes reliées entre elles et aux objets du projet.

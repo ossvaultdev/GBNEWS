@@ -60,7 +60,8 @@ Eine arbeitende Seite behält ihren Platz: MCPSoftMaker bittet Sie, die Arbeit z
 | Liste links | Die Projekte, nach Gruppe gefiltert |
 | Schwarze Leiste | Die Reiter |
 | Kopfzeile | Nummer, Gruppe, Name, Framework und Ordner, dann OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE und LOCK |
-| SIMPLE, EXPERT | Die Ansicht: nur das Nötige für ein kleines Programm oder alles. Oben rechts |
+| EASY, SIMPLE, EXPERT | Die Ansicht: geführt für Anfänger, nur das Nötige für ein kleines Programm oder alles. Oben rechts |
+| EASY ASSISTANCE | Öffnet den Assistenten der Seite: eine Frage nach der anderen, mit Beispielen und der Hilfe einer KI |
 | Sprachliste | Die Sprache der Oberfläche, oben rechts |
 | PROJECT | Der Baum des ganzen Projekts. Ein Klick öffnet das Objekt im richtigen Reiter |
 | PALETTE | Was Sie auf die Zeichenfläche ziehen können. Die Liste oben wählt ein Fachgebiet |
@@ -1046,8 +1047,10 @@ Die Wörter der Oberfläche auf Englisch, wie in den Bildern, und auf Deutsch, w
 | AGENTS | AGENTEN |
 | AI | KI |
 | ALL GROUPS | ALLE GRUPPEN |
+| ANOTHER QUESTION | ANDERE FRAGE |
 | APPLICATIONS | ANWENDUNGEN |
 | ASK AI TO FIX | KI KORRIGIERT |
+| Ask an AI for help | Eine KI um Hilfe bitten |
 | BACK | ZURÜCK |
 | Biology | Biologie |
 | BROWSE | WÄHLEN |
@@ -1077,6 +1080,8 @@ Die Wörter der Oberfläche auf Englisch, wie in den Bildern, und auf Deutsch, w
 | DeviceSwitch | Geräteschalter |
 | DeviceTable | Gerätetabelle |
 | DUPLICATE | DUPLIZIEREN |
+| EASY | LEICHT |
+| EASY ASSISTANCE | LEICHTE HILFE |
 | EquationEditor | Gleichungseditor |
 | EXAMPLES | BEISPIELE |
 | EXECUTE | AUSFÜHREN |
@@ -1089,13 +1094,16 @@ Die Wörter der Oberfläche auf Englisch, wie in den Bildern, und auf Deutsch, w
 | FUNCTIONS | FUNKTIONEN |
 | GENERATE | GENERIEREN |
 | GeometryCanvas | Geometrische Figur |
+| GO TO THE NEXT PAGE | ZUR NÄCHSTEN SEITE |
 | GpsInput | GPS-Eingabe |
 | GraphCanvas | Graph |
 | I ACCEPT | ICH AKZEPTIERE |
 | IMPORT A PROGRAM | PROGRAMM IMPORTIEREN |
+| MAKE SOMETHING ELSE HERE | HIER NOCH ETWAS ERSTELLEN |
 | Maps | Karten |
 | NEW MODEL | NEUES MODELL |
 | CARD | KARTE |
+| PUT IT IN THE FIELD | INS FELD SETZEN |
 | SensorGauge | Sensoranzeige |
 | SerialConnection | Serielle Verbindung |
 | SerialMonitor | Serieller Monitor |

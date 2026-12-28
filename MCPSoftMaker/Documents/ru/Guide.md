@@ -60,7 +60,8 @@ MCPSoftMaker — это две программы в одной:
 | Список слева | Проекты, отфильтрованные по группе |
 | Чёрная панель | Вкладки |
 | Заголовок | Номер, группа, имя, фреймворк и папка, затем OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE и LOCK |
-| SIMPLE, EXPERT | Вид: только нужное небольшой программе или всё. Справа вверху |
+| EASY, SIMPLE, EXPERT | Вид: с подсказками для начинающего, только нужное небольшой программе или всё. Справа вверху |
+| EASY ASSISTANCE | Открывает помощника страницы: по одному вопросу за раз, с примерами и помощью ИИ |
 | Список языков | Язык интерфейса, справа вверху |
 | PROJECT | Дерево всего проекта. Щелчок открывает объект в нужной вкладке |
 | PALETTE | То, что можно перетащить в область рисования. Список вверху выбирает область |
@@ -1046,8 +1047,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | AGENTS | АГЕНТЫ |
 | AI | ИИ |
 | ALL GROUPS | ВСЕ ГРУППЫ |
+| ANOTHER QUESTION | ДРУГОЙ ВОПРОС |
 | APPLICATIONS | ПРИЛОЖЕНИЯ |
 | ASK AI TO FIX | ИСПРАВИТЬ С ИИ |
+| Ask an AI for help | Спросить совета у ИИ |
 | BACK | НАЗАД |
 | Biology | Биология |
 | BROWSE | ОБЗОР |
@@ -1077,6 +1080,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DeviceSwitch | Выключатель устройства |
 | DeviceTable | Таблица устройств |
 | DUPLICATE | КОПИЯ |
+| EASY | ЛЕГКО |
+| EASY ASSISTANCE | ЛЁГКАЯ ПОМОЩЬ |
 | EquationEditor | Редактор уравнений |
 | EXAMPLES | ПРИМЕРЫ |
 | EXECUTE | ВЫПОЛНИТЬ |
@@ -1089,13 +1094,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FUNCTIONS | ФУНКЦИИ |
 | GENERATE | СОЗДАТЬ |
 | GeometryCanvas | Геометрия |
+| GO TO THE NEXT PAGE | К СЛЕДУЮЩЕЙ СТРАНИЦЕ |
 | GpsInput | Ввод GPS |
 | GraphCanvas | Граф |
 | I ACCEPT | Я ПРИНИМАЮ |
 | IMPORT A PROGRAM | ИМПОРТИРОВАТЬ ПРОГРАММУ |
+| MAKE SOMETHING ELSE HERE | СДЕЛАТЬ ЗДЕСЬ ЕЩЁ ЧТО-ТО |
 | Maps | Карты |
 | NEW MODEL | НОВАЯ МОДЕЛЬ |
 | CARD | КАРТОЧКА |
+| PUT IT IN THE FIELD | ВСТАВИТЬ В ПОЛЕ |
 | SensorGauge | Шкала датчика |
 | SerialConnection | Последовательный порт |
 | SerialMonitor | Монитор порта |

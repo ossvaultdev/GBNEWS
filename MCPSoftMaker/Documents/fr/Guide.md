@@ -60,7 +60,8 @@ Une page qui travaille garde sa place : MCPSoftMaker vous demande d'arrêter le
 | Liste à gauche | Les projets, filtrés par groupe |
 | Barre noire | Les onglets |
 | En-tête | Numéro, groupe, nom, framework et dossier, puis OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE et LOCK |
-| SIMPLE, EXPERT | La vue : seulement ce qu'il faut à un petit programme, ou tout. En haut à droite |
+| EASY, SIMPLE, EXPERT | La vue : guidée pour un débutant, seulement ce qu'il faut à un petit programme, ou tout. En haut à droite |
+| EASY ASSISTANCE | Ouvre l'assistant de la page : une question à la fois, avec des exemples et l'aide d'une IA |
 | Liste des langues | La langue de l'interface, en haut à droite |
 | PROJECT | L'arbre de tout le projet. Un clic ouvre l'objet dans le bon onglet |
 | PALETTE | Ce que vous pouvez faire glisser dans la zone de dessin. La liste en haut choisit un domaine |
@@ -1046,8 +1047,10 @@ Les mots de l'interface en anglais, comme dans les images, et en français, quan
 | AGENTS | AGENTS |
 | AI | IA |
 | ALL GROUPS | TOUS LES GROUPES |
+| ANOTHER QUESTION | AUTRE QUESTION |
 | APPLICATIONS | APPLICATIONS |
 | ASK AI TO FIX | CORRIGER PAR L'IA |
+| Ask an AI for help | Demander de l'aide à une IA |
 | BACK | RETOUR |
 | Biology | Biologie |
 | BROWSE | PARCOURIR |
@@ -1077,6 +1080,8 @@ Les mots de l'interface en anglais, comme dans les images, et en français, quan
 | DeviceSwitch | Interrupteur d'appareil |
 | DeviceTable | Tableau des appareils |
 | DUPLICATE | DUPLIQUER |
+| EASY | FACILE |
+| EASY ASSISTANCE | ASSISTANCE FACILE |
 | EquationEditor | Éditeur d'équation |
 | EXAMPLES | EXEMPLES |
 | EXECUTE | EXÉCUTER |
@@ -1089,13 +1094,16 @@ Les mots de l'interface en anglais, comme dans les images, et en français, quan
 | FUNCTIONS | FONCTIONS |
 | GENERATE | GÉNÉRER |
 | GeometryCanvas | Figure géométrique |
+| GO TO THE NEXT PAGE | ALLER À LA PAGE SUIVANTE |
 | GpsInput | Saisie GPS |
 | GraphCanvas | Graphe |
 | I ACCEPT | J'ACCEPTE |
 | IMPORT A PROGRAM | IMPORTER UN PROGRAMME |
+| MAKE SOMETHING ELSE HERE | CRÉER AUTRE CHOSE ICI |
 | Maps | Cartes |
 | NEW MODEL | NOUVEAU |
 | CARD | FICHE |
+| PUT IT IN THE FIELD | METTRE DANS LE CHAMP |
 | SensorGauge | Jauge de capteur |
 | SerialConnection | Connexion série |
 | SerialMonitor | Moniteur série |

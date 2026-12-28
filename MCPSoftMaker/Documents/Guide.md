@@ -58,7 +58,8 @@ A page that is working keeps its place: MCPSoftMaker asks you to stop the work, 
 | List on the left | The projects, filtered by group |
 | Black bar | The tabs |
 | Header | Number, group, name, framework and folder, then OPEN EDITOR, SOURCE FOLDER, SYNCHRONIZE and LOCK |
-| SIMPLE, EXPERT | The view: only what a small program needs, or everything. At the top right |
+| EASY, SIMPLE, EXPERT | The view: a guided one for a beginner, only what a small program needs, or everything. At the top right |
+| EASY ASSISTANCE | Opens the assistant of the page: one question at a time, with examples and the help of an AI |
 | Language list | The language of the interface, at the top right |
 | PROJECT | The tree of the whole project. A click opens the object in the right tab |
 | PALETTE | What you can drag onto the drawing area. The list at the top chooses a field |

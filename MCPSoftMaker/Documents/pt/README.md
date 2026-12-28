@@ -80,7 +80,7 @@ Escreva o que o programa gere, veja os seus ecrãs enquanto escreve, experimente
 - **Primeiro local**: o projeto fica numa pasta local com um repositório Git. Um repositório GitHub existente pode ser ligado e sincronizado.
 - **Editor**: encontra o Visual Studio Code, o Cursor, o Visual Studio e o Rider, e instala as extensões da linguagem no Visual Studio Code e no Cursor.
 - **Espaços de trabalho**: um por projeto, em grupos. Uma árvore mostra todo o projeto. Um espaço de trabalho pode ser bloqueado.
-- **SIMPLE e EXPERT**: dois botões em cima à direita escolhem a vista. SIMPLE, a primeira, mostra só o que um programa pequeno precisa. EXPERT mostra todas as páginas e opções.
+- **EASY, SIMPLE e EXPERT**: três botões em cima à direita escolhem a vista. EASY é para quem nunca fez um programa: cada página explica-se sozinha, e **EASY ASSISTANCE** cria consigo, uma pergunta de cada vez, com exemplos e a ajuda de uma IA quando existe uma. SIMPLE, a vista do primeiro arranque, mostra só o que um programa pequeno precisa. EXPERT mostra todas as páginas e opções.
 - **DESIGN**: arraste plugs (controlos ou pontos de acesso) para um ecrã, mova-os e mude o seu tamanho, e depois arraste de um ponto laranja até outro plug para os ligar.
 - **LINKS**: mapa das janelas, janelas filhas MDI, espaços de trabalho, diálogos, páginas ou recursos, e das ligações entre eles.
 - **FUNCTIONS**: passos ligados entre si e aos objetos do projeto.

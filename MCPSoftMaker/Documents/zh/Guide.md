@@ -60,7 +60,8 @@ MCPSoftMaker 是二合一的程序：
 | 左侧列表 | 按组筛选的项目 |
 | 黑色栏 | 选项卡 |
 | 标题栏 | 编号、组、名称、框架和文件夹，然后是 OPEN EDITOR、SOURCE FOLDER、SYNCHRONIZE 和 LOCK |
-| SIMPLE、EXPERT | 视图：只显示小程序所需的内容，或显示全部。位于右上角 |
+| EASY、SIMPLE、EXPERT | 视图：为初学者提供引导，只显示小程序所需的内容，或显示全部。位于右上角 |
+| EASY ASSISTANCE | 打开此页面的助手：每次一个问题，附有示例和 AI 的帮助 |
 | 语言列表 | 界面语言，位于右上角 |
 | PROJECT | 整个项目的树形图。单击会在相应的选项卡中打开对象 |
 | PALETTE | 可以拖到绘图区的内容。顶部的列表用于选择领域 |
@@ -1046,8 +1047,10 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | AGENTS | 智能体 |
 | AI | AI |
 | ALL GROUPS | 所有组 |
+| ANOTHER QUESTION | 另一个问题 |
 | APPLICATIONS | 应用程序 |
 | ASK AI TO FIX | 让 AI 修复 |
+| Ask an AI for help | 向 AI 求助 |
 | BACK | 上一步 |
 | Biology | 生物 |
 | BROWSE | 浏览 |
@@ -1077,6 +1080,8 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | DeviceSwitch | 设备开关 |
 | DeviceTable | 设备表格 |
 | DUPLICATE | 复制 |
+| EASY | 轻松 |
+| EASY ASSISTANCE | 轻松助手 |
 | EquationEditor | 方程编辑器 |
 | EXAMPLES | 示例 |
 | EXECUTE | 执行 |
@@ -1089,13 +1094,16 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 | FUNCTIONS | 函数 |
 | GENERATE | 生成 |
 | GeometryCanvas | 几何画板 |
+| GO TO THE NEXT PAGE | 转到下一页 |
 | GpsInput | GPS 输入框 |
 | GraphCanvas | 图论画板 |
 | I ACCEPT | 我接受 |
 | IMPORT A PROGRAM | 导入程序 |
+| MAKE SOMETHING ELSE HERE | 在这里再做点别的 |
 | Maps | 地图 |
 | NEW MODEL | 新建模型 |
 | CARD | 卡片 |
+| PUT IT IN THE FIELD | 放入输入框 |
 | SensorGauge | 传感器仪表 |
 | SerialConnection | 串口连接 |
 | SerialMonitor | 串口监视器 |
