@@ -164,11 +164,11 @@ Claude Code. .NET is not needed, nor are administrator rights.
 
 | System | Installer |
 | --- | --- |
-| Windows | [MCPSoftMakerDemoSetup.exe](./MCPSoftMaker/Installation/WINDOWS/MCPSoftMakerDemoSetup.exe) |
-| Linux (x64) | [MCPSoftMakerDemoSetup](./MCPSoftMaker/Installation/LINUX/MCPSoftMakerDemoSetup) |
-| macOS | [Apple silicon](./MCPSoftMaker/Installation/MACOS/MCPSoftMakerDemoSetup-AppleSilicon) or [Intel](./MCPSoftMaker/Installation/MACOS/MCPSoftMakerDemoSetup-Intel) |
+| Windows | [MCPSoftMakerSetup.exe](./MCPSoftMaker/Installation/WINDOWS/MCPSoftMakerSetup.exe) |
+| Linux (x64) | [MCPSoftMakerSetup](./MCPSoftMaker/Installation/LINUX/MCPSoftMakerSetup) |
+| macOS | [Apple silicon](./MCPSoftMaker/Installation/MACOS/MCPSoftMakerSetup-AppleSilicon) or [Intel](./MCPSoftMaker/Installation/MACOS/MCPSoftMakerSetup-Intel) |
 
-**Demo version.** These installers hold the demo version of MCPSoftMaker: every function, for 10 minutes. Then you wait 10 minutes before you start it again. The 10 minutes go on when the window is closed, and the MCP server shares them. Your projects are saved, and the programs that you make have no time limit.
+**Demo and license key.** These installers hold the normal version of MCPSoftMaker. Without a license key it is a demo: every function, for 10 minutes. Then you wait 10 minutes before you start it again. The 10 minutes go on when the window is closed, and the MCP server shares them. Your projects are saved, and the programs that you make have no time limit. With a license key, entered at the start, there is no time limit. If you have the older program “MCPSoftMaker Demo”, uninstall it: your projects stay.
 
 Then follow the [installation guide](./MCPSoftMaker/Documents/Installation.md). The source code
 of MCPSoftMaker is in a private repository.

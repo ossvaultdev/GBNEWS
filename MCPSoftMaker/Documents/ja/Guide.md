@@ -100,7 +100,7 @@ MCPSoftMaker は、2 つのプログラムが 1 つになったものです：
 | Screen system<br>画面の方式 | デスクトップアプリでは独立したウィンドウ、MDI、ワークスペース。スマートフォンでは重なる画面、または下部のタブ |
 | Main data storage<br>主なデータ保存先 | SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV、XML |
 | Optional components<br>オプションのコンポーネント | Claude Code がプログラムを書くときに追加するライブラリ。「Free only」は有料のものを隠します。コンポーネントにポインターを置くと、その用途が読めます |
-| Security<br>セキュリティ | 自前のセキュリティライブラリ。C# では文字列の難読化と改ざん防止も |
+| Security<br>セキュリティ | セキュリティライブラリ。C# では文字列の難読化と改ざん防止も |
 | Editor<br>エディター | コンピューターで見つかった Visual Studio Code、Cursor、Visual Studio、Rider。最初の 2 つには言語の拡張機能がインストールされます |
 
 ### クイック作成
@@ -135,7 +135,7 @@ MCPSoftMaker は名前から型とリンクを推測します：*Date* は日付
 | `<Name>.Models` | 訓練済みモデルと Ollama クライアント。パッケージは不要 |
 | `<Name>.Agents`, `<Name>.AgentApp` | AI エージェントと、それをターミナルで実行するプログラム |
 | `<Name>.Api` | 他の 2 つのための REST サーバー |
-| `<Name>.Security` | 自前のセキュリティライブラリ：各種暗号、TCP、そして後量子の ML-KEM を、パッケージなしで |
+| `<Name>.Security` | セキュリティライブラリ：.NET と BouncyCastle の暗号、TLS 付きの TCP、そして後量子の ML-KEM |
 
 C# プログラムはそれらを直接使います。Python、TypeScript、Java、Rust のプログラムは REST サーバー経由で使います。セキュリティライブラリは Rust 用にも、プロジェクト内の `security` モジュールとして書かれています。
 
@@ -413,7 +413,7 @@ ChatGPT、Le Chat、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity、Q
 
 確認なしでどのコマンドも実行できる場合にしか動かないエージェントがあります。許可のチェックを入れるまで、MCPSoftMaker は起動しません。Git で元に戻せるプロジェクトでのみ許可してください。
 
-MCPSoftMaker と一緒に試したのは Claude Code だけです。ほかのエージェントは、2026 年 12 月時点の開発元のドキュメントに従って起動します。今後変わる可能性があります。
+ほかのエージェントは、2026 年 12 月時点の開発元のドキュメントに従って起動します。今後変わる可能性があります。
 
 MCP サーバーに対応するエージェントは、MCPSoftMaker のツールも使えます。プログラムの完全なパスを付けて、コマンド `MCPSoftMaker --mcp` を指定してください。
 
@@ -478,7 +478,7 @@ MCPSoftMaker は、第 11 章のフレームワークを使い、C# と Python �
 
 1. **WINDOWS**、**LINUX**、**MACOS**、またはすべてを選びます。
 2. 名前、バージョン、発行者、同意が必要な告知、アイコンを確認します。
-3. 証明書があれば署名を選び、**CREATE** をクリックします。**Run the tests of the program first** にチェックを入れない限り、テストは実行されません。インストール中もプログラムの起動時も、コンソールウィンドウは表示されません。
+3. 証明書があれば署名を選び、**CREATE** をクリックします。**Run the tests of the program first** にチェックを入れない限り、テストは実行されません。インストール中もプログラムの起動時も、コンソールウィンドウは表示されません。C# のプログラムでは、**Encrypt the strings in the source code** にチェックを入れると、プログラムの文字列を暗号化します（AES-256-GCM）。コピーに対して行うため、元のソースコードは変わりません。定数、属性、補間文字列（`$"…"`）は読めるまま残ります。
 
 | プログラム | システム | 利用者に必要なもの |
 | --- | --- | --- |
@@ -593,9 +593,9 @@ C# Web プログラムは、通常のポートが使用中の場合、空いて�
 
 | インストール | コマンド |
 | --- | --- |
-| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp` |
-| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp` |
-| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Contents/MacOS/MCPSoftMaker --mcp` |
 
 | ツール | 動作 |
 | --- | --- |
@@ -657,7 +657,7 @@ SYNCHRONIZE は変更を記録し、GitHub の変更を取得してから、自�
 | ファイナライズした C# と Rust のプログラム | データベースの隣の `apps` |
 | インターフェースの言語 | `language.txt`（データベースと同じ場所） |
 | インターフェースの表示 | `view.txt`（データベースと同じ場所） |
-| インストールされたプログラムとサンプル | Windows では `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo`、Linux では `~/.local/opt/mcpsoftmaker-demo`、macOS では `~/Applications/MCPSoftMaker Demo.app` |
+| インストールされたプログラムとサンプル | Windows では `%LOCALAPPDATA%\Programs\MCPSoftMaker`、Linux では `~/.local/opt/mcpsoftmaker`、macOS では `~/Applications/MCPSoftMaker.app` |
 | Claude Code が読むデザイン | 各プロジェクト内の `.softmaker/DESIGN.md` |
 | エージェントのパラメーター | プロジェクト内の `.softmaker/agents` |
 | Claude Code のツール | プロジェクト内の `.claude` と `.mcp.json` |
@@ -678,15 +678,19 @@ SYNCHRONIZE は変更を記録し、GitHub の変更を取得してから、自�
 
 ### セキュリティ、暗号化、通信
 
-プロジェクトには自前のセキュリティライブラリを付けられます。**外部パッケージなし**で、C# 用と Rust 用に書かれています。これは `<Name>.Security` としてプロジェクトにコピーされ（Rust では `security` モジュール）、DESIGN と FUNCTIONS のパレットにセキュリティの手順（暗号化、復号、ハッシュ、署名、署名の検証、鍵の交換、パスワードからの鍵の導出、さらに TCP サーバー、接続、送信、受信）が加わります。
+プロジェクトには、C# 用と Rust 用に書かれたセキュリティライブラリを付けられます。MCPSoftMaker 自身は暗号を書きません。このライブラリは**多くのプログラムが使う、よく知られたライブラリ**を呼び出します。C# では .NET の暗号機能と BouncyCastle、Rust では AWS-LC と rustls です。これは `<Name>.Security` としてプロジェクトにコピーされ（Rust では `security` モジュール）、DESIGN と FUNCTIONS のパレットにセキュリティの手順（暗号化、復号、ハッシュ、署名、署名の検証、鍵の交換、パスワードからの鍵の導出、さらに TCP サーバー、接続、送信、受信）が加わります。
 
 | 部分 | 内容 |
 | --- | --- |
 | 暗号 | AES-256-GCM と ChaCha20-Poly1305（認証付き）、PBKDF2 パスワード、SHA-2、HMAC。C# ではさらに RSA-OAEP、ECDH、ECDSA |
-| 後量子 | ML-KEM-768（FIPS 203）。自前の Keccak の上にゼロから書かれ、速い暗号と結ぶ封筒を備えます。C# と Rust のビルドはバイト単位で一致します |
-| 通信 | IPv4 と IPv6 を同時に扱う TCP クライアントとサーバー。任意の安全モード付きで、C# では TLS、Rust では ML-KEM を鍵とするチャネルです |
+| 後量子 | ML-KEM-768（FIPS 203）。AES-256-GCM と結ぶ封筒を備えます。C# と Rust のプログラムは互いの封筒を開けます |
+| 通信 | IPv4 と IPv6 を同時に扱う TCP クライアントとサーバー。任意の安全モード付きで、C# では TLS、Rust では X25519 と ML-KEM-768 を併用する TLS 1.3 です |
 
-C# の一般的な暗号は、プラットフォームに組み込まれた、検証済みの暗号技術を使います。後量子の ML-KEM とハッシュは自前なので、プログラムは外部の何にも依存しません。自前の暗号技術はこの製品のために提供されます。重要度の高い用途の前には監査してください。
+Rust では、クライアントはサーバーの証明書をあらかじめ持っている必要があり、ほかのサーバーはすべて拒否します。ウイルス対策ソフトの中には、自分の証明書に差し替えて暗号化された接続を読むものがあります。その場合、ウイルス対策ソフトでこのプログラムを例外に加えるまで、接続は拒否されます。
+
+古いバージョンのプロジェクトを完成させると、MCPSoftMaker は古い暗号をこれらのライブラリに置き換えます。Rust では、その後サーバーの証明書を `connect` に渡してください。
+
+文字列を隠す機能は、文字を見えにくくするだけです。パスワードや秘密鍵をプログラムに書かないでください。
 
 C# プロジェクトは、最終化の際に**難読化して保護**することもできます。難読化はプログラムの平文の文字列を、コピー上で隠すので、あなた自身のソースは決して変更されません。改ざん防止は、シンボルなしの堅牢化した Release 版をビルドし、プログラムがデバッガーの下での実行を拒むようにし、自身のハッシュで封印します。マネージドプログラムは本当の秘密を守れないので、これらは気軽な改ざんや通常のデバッグを止めますが、根気強いリバースエンジニアは止められません。
 
@@ -722,32 +726,15 @@ FUNCTIONS パレットには **Email** グループがあり、プログラム�
 | `src/MCPSoftMaker` | ウィンドウ（Avalonia）と MCP サーバー |
 | `src/MCPSoftMaker/Languages` | インターフェースの翻訳：言語ごとに 1 ファイルで、英語の文字がキーです |
 | `Examples` | サンプル |
-| `tests/MCPSoftMaker.Tests` | テスト |
 | `Documents` | 11 言語のドキュメント、その画像、PDF ファイルを作成する `build.py` |
-
-```
-dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
-```
-
-短時間のテストだけを実行するには、`--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"` を追加します。
 
 ## 21. 制限
 
 - 設計は、プログラムの取り込み時にコードから読み取られます。その後のコードの変更は画面に表示されません。
 - GitHub リポジトリは、先に GitHub で作成する必要があります。
-- MCPSoftMaker が自分で書くプログラムは、第 11 章に挙げた C# のフレームワークでビルドして試しました。モバイル版はコンピューターでのみ試しました。
-- MCPSoftMaker は Windows でビルド、インストール、テストされています。Linux と macOS のインストーラーには同じプログラムが入っていますが、このバージョンはこの 2 つのシステムではまだ試していません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
+- Linux 版と macOS 版はプレビュー版です。主となるのは Windows 版です。
 - Linux と macOS では、**STOP** はウィンドウを持つファイナライズ済みプログラムを、保存の確認なしにすぐ終了します。
-- 完成済みの 30 個のサンプルはビルドし、テストに合格しています。47 個のデザインはインポートを確認しましたが、そこから Claude Code が書くプログラムはテストしていません。
-- RUN と FINALIZE は C#、Python、Rust のプロジェクトでテスト済みです。Node.js と Java のコマンドは各 README のものと同じですが、RUN からは試していません。
-- Kivy のウィンドウと Android Java プロジェクトは実行していません。スマートフォンにインストールしたアプリはありません。コンピューター用の .NET MAUI は Windows で起動しましたが、Mac では試していません。
-- Dockerfile と GitHub Actions のワークフローは実行していません。
-- エージェントは模擬の Claude サーバーと Ollama サーバーでテストしました。
 - 英語のインターフェースと英語のドキュメントが正式版です。翻訳は Claude が作成したもので、母語話者による確認は受けていません。
-- MCPSoftMaker が書く Python のプログラムは、Windows と Python 3.13 で試しました。
-- シリアルポートは模擬機器で、MQTT はテスト用サーバーで試しました。実際の基板や GPS 受信機は接続していません。
-- PACKAGE のインストーラーは、3 つのシステム用を Windows で作成しました。Windows 用はインストールとアンインストールを試しました。Linux 用と macOS 用は起動していません。Rust のプログラム用は作成しておらず、Apple の署名は試していません。
-- MCPSoftMaker と一緒に試したのは Claude Code だけです。ほかのエージェントは、2026 年 12 月時点の開発元のドキュメントに従って起動します。今後変わる可能性があります。
 - 公開する前に、生成されたコードを必ず確認してテストしてください。
 
 ## 付録 A. フレームワークとそのコマンド

@@ -60,7 +60,7 @@ git config --global user.email "you@example.com"
 
 从 [Installation](../../Installation) 文件夹下载适合您系统的安装程序，然后按照[安装指南](Installation.md)操作。源代码位于私有仓库中。
 
-**演示版。** 这些安装程序包含 MCPSoftMaker 的演示版：所有功能，可用 10 分钟。之后需等待 10 分钟才能再次启动。关闭窗口后 10 分钟继续计时，MCP 服务器也共用这段时间。您的项目会被保存，您制作的程序没有时间限制。
+**演示与许可证密钥。** 这些安装程序包含 MCPSoftMaker 的正常版本。没有许可证密钥时，它是演示版：所有功能，可用 10 分钟。之后需等待 10 分钟才能再次启动。关闭窗口后 10 分钟继续计时，MCP 服务器也共用这段时间。您的项目会被保存，您制作的程序没有时间限制。在启动时输入许可证密钥后，就没有时间限制。如果您装有旧程序“MCPSoftMaker Demo”，请将其卸载：您的项目会保留。
 
 ### 2.3 安装并创建图标
 
@@ -68,9 +68,9 @@ git config --global user.email "you@example.com"
 
 | 系统 | 图标 | 程序文件夹 |
 | --- | --- | --- |
-| Windows | 在桌面上 | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` |
-| Linux 和其他 Unix | 在应用程序菜单中。在终端中：`~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker-demo` |
-| macOS | 在个人文件夹的“应用程序”文件夹中 | `~/Applications/MCPSoftMaker Demo.app` |
+| Windows | 在桌面上 | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Linux 和其他 Unix | 在应用程序菜单中。在终端中：`~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
+| macOS | 在个人文件夹的“应用程序”文件夹中 | `~/Applications/MCPSoftMaker.app` |
 
 ### 2.4 选择语言
 
@@ -97,11 +97,11 @@ git config --global user.email "you@example.com"
 ```
 
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
 # Linux
 claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 重新启动 Claude Code，然后说：“打开 MCPSoftMaker”。
@@ -238,7 +238,7 @@ MCPSoftMaker 根据名称推断类型和链接：*Date* 是日期，*Orders* 中
 | REST API server in C#<br>C# 编写的 REST API 服务器 | 其他程序或手机需要使用您的模型或代理 |
 | Ready-made screens<br>现成屏幕 | 某个领域适合您：科学、行政、金融、视频和音频、游戏 |
 | AI agents, Claude Code tools<br>AI 代理、Claude Code 工具 | 您已经知道想要哪些。两者都可以以后添加 |
-| Security library<br>安全库 | 你的程序需要加密数据、通过 TCP 通信，或使用后量子密码学，且不依赖外部包 |
+| Security library<br>安全库 | 你的程序需要加密数据、通过 TCP 通信，或使用后量子密码学 |
 | Obfuscate, Anti-tamper (C#)<br>混淆、防篡改（C#） | 完成的 C# 程序应隐藏其字符串并拒绝在调试器下运行 |
 
 ## 5. 绘制程序
@@ -433,7 +433,7 @@ Claude Code 可以修改项目文件，并运行其构建、测试和软件包�
 
 ChatGPT、Le Chat、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity、Qwen 和 Kimi 也可以作为网页使用。它们无法读取您的文件夹：MCPSoftMaker 复制请求和设计，您把它们粘贴到网页中，然后把回答中的文件放入源代码文件夹。
 
-只有 Claude Code 与 MCPSoftMaker 一起试用过。其他智能体按其开发商 2026 年 12 月的文档启动，今后可能有变化。
+其他智能体按其开发商 2026 年 12 月的文档启动，今后可能有变化。
 
 智能体列表及其安装方法见[参考指南](Guide.md)第 11 章。
 
@@ -506,7 +506,7 @@ MCPSoftMaker 用 C# 和 Python 编写整个程序，框架见第 6 章。对于�
 
 1. 选择 **WINDOWS**、**LINUX**、**MACOS** 或全部。
 2. 检查名称、版本、发布者、需接受的声明和图标。
-3. 如果您有证书，请选择签名，然后单击 **CREATE**。除非勾选 **Run the tests of the program first**，否则不会运行测试。安装过程中和程序启动时都不会出现控制台窗口。
+3. 如果您有证书，请选择签名，然后单击 **CREATE**。除非勾选 **Run the tests of the program first**，否则不会运行测试。安装过程中和程序启动时都不会出现控制台窗口。对于 C# 程序，勾选 **Encrypt the strings in the source code** 可加密程序中的文本（AES-256-GCM）。操作在副本上进行：您的源代码不会改变。常量、特性和插值文本（`$"…"`）仍可读。
 
 | 程序 | 系统 | 其用户需要什么 |
 | --- | --- | --- |

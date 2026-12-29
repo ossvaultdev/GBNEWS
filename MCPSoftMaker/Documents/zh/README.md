@@ -16,7 +16,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 | [示例](../../Examples/README.md) | 77 个可导入的项目（英文） |
 | [所有语言](../README.md) | 十一种语言的文档 |
 
-**演示版。** 这些安装程序包含 MCPSoftMaker 的演示版：所有功能，可用 10 分钟。之后需等待 10 分钟才能再次启动。关闭窗口后 10 分钟继续计时，MCP 服务器也共用这段时间。您的项目会被保存，您制作的程序没有时间限制。
+**演示与许可证密钥。** 这些安装程序包含 MCPSoftMaker 的正常版本。没有许可证密钥时，它是演示版：所有功能，可用 10 分钟。之后需等待 10 分钟才能再次启动。关闭窗口后 10 分钟继续计时，MCP 服务器也共用这段时间。您的项目会被保存，您制作的程序没有时间限制。在启动时输入许可证密钥后，就没有时间限制。如果您装有旧程序“MCPSoftMaker Demo”，请将其卸载：您的项目会保留。
 
 ## 几分钟内创建程序，有没有 Claude Code 都可以
 
@@ -156,7 +156,7 @@ DESIGN 和 FUNCTIONS 的工具板提供用于科学、行政、金融、视频�
 | `<Name>.Models` | 训练好的模型和 Ollama 客户端，不需要任何软件包 |
 | `<Name>.Agents` | AI 代理及其限制（轮次、层级、代理、令牌、分钟）和审批 |
 | `<Name>.Api` | 供模型和代理使用的 REST 服务器 |
-| `<Name>.Security` | 自制的安全库：各种密码、TCP 以及后量子 ML-KEM，不依赖任何包 |
+| `<Name>.Security` | 安全库：.NET 和 BouncyCastle 的密码、带 TLS 的 TCP，以及后量子 ML-KEM |
 
 Claude 代理使用 Claude API，其费用与 Claude Code 分开计算：
 
@@ -168,15 +168,19 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 ### 安全、加密与通信
 
-可以为项目加入一个自制的安全库，**不依赖外部包**，为 C# 和 Rust 编写。它会以 `<Name>.Security` 复制到项目中（Rust 中为 `security` 模块），并且 DESIGN 和 FUNCTIONS 调色板会获得安全步骤（加密、解密、哈希、签名、验证签名、交换密钥、由密码派生密钥，以及 TCP 服务器、连接、发送和接收）。
+可以为项目加入一个安全库，为 C# 和 Rust 编写。MCPSoftMaker 自己不编写任何密码算法：该库调用**许多程序都在使用的知名库**，C# 中是 .NET 的密码学和 BouncyCastle，Rust 中是 AWS-LC 和 rustls。它会以 `<Name>.Security` 复制到项目中（Rust 中为 `security` 模块），并且 DESIGN 和 FUNCTIONS 调色板会获得安全步骤（加密、解密、哈希、签名、验证签名、交换密钥、由密码派生密钥，以及 TCP 服务器、连接、发送和接收）。
 
 | 部分 | 内容 |
 | --- | --- |
 | 密码 | AES-256-GCM 和 ChaCha20-Poly1305（带认证）、PBKDF2 口令、SHA-2、HMAC；在 C# 中还有 RSA-OAEP、ECDH 和 ECDSA |
-| 后量子 | ML-KEM-768（FIPS 203），在自制的 Keccak 上从零编写，并用一个信封将它与快速密码结合。C# 和 Rust 的构建逐字节一致 |
-| 通信 | 同时在 IPv4 和 IPv6 上的 TCP 客户端与服务器，带可选的安全模式：C# 中用 TLS，Rust 中用以 ML-KEM 为密钥的通道 |
+| 后量子 | ML-KEM-768（FIPS 203），并用一个信封将它与 AES-256-GCM 结合。C# 程序和 Rust 程序可以互相打开对方的信封 |
+| 通信 | 同时在 IPv4 和 IPv6 上的 TCP 客户端与服务器，带可选的安全模式：C# 中用 TLS，Rust 中用同时采用 X25519 和 ML-KEM-768 的 TLS 1.3 |
 
-C# 中常见的密码使用平台内置的、经过验证的密码学；后量子 ML-KEM 和哈希是自制的，使程序不依赖任何外部之物。自制的密码学是为本产品提供的；在高风险使用之前请先审计它。
+在 Rust 中，客户端必须事先持有服务器的证书，并拒绝其他任何服务器。有些杀毒软件会换上自己的证书来读取加密连接：这时连接会被拒绝，直到你在杀毒软件中为该程序添加例外。
+
+当你完成一个旧版本的项目时，MCPSoftMaker 会用这些库替换其旧的密码算法。在 Rust 中，之后请把服务器的证书传给 `connect`。
+
+隐藏字符串只是让文本不被直接看到：绝不要在程序中写入密码或密钥。
 
 C# 项目在最终化时还可以被**混淆和保护**：
 
@@ -203,25 +207,16 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 
 ## 限制
 
-- MCPSoftMaker 在 Windows 上构建、安装并测试。Linux 和 macOS 的安装程序包含同一个程序，但此版本尚未在这两个系统上试过。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
+- Linux 和 macOS 版本是预览版：主要版本是 Windows 版。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
-- RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令尚未从 RUN 中试过。手机应用无法定稿。
-- MCPSoftMaker 自行编写的程序已用 C# 框架构建并试用。移动版本仅在计算机上试用过。
-- Claude Code 从 47 个设计示例编写的程序尚未经过测试。
+- 手机应用无法定稿。
 - 导入的项目包含可能由他人编写的代码：只有在您信任作者时才运行它。
 - GitHub 仓库必须已经存在：MCPSoftMaker 不会创建它。
 - 同步冲突绝不会被强制处理：同步会被取消，必须在编辑器中解决冲突。
 - 导入程序时会从代码中读取设计。之后在代码中所做的更改不会显示在界面中。
-- C#、Django、Flask、FastAPI、React、Express、Swing 和 Spring Boot 项目，以及 Tkinter、PySide6、Electron、Avalonia 移动版的桌面版本、PWA、Expo 和 Rust 项目都已构建或测试。Kivy 窗口和 Android Java 项目尚未运行过。
-- Dockerfile 和 GitHub Actions 工作流尚未运行过。
-- 尚未在手机上安装过任何应用。Android、iPhone 和移动版 MAUI 的代码可以编译，但尚未构建安装包。
-- 用于电脑的 .NET MAUI 已在 Windows 上构建并启动，未在 Mac 上测试。
-- 代理是用模拟的 Claude 和 Ollama 服务器测试的，未使用真实服务。
 - 训练出的小模型会模仿您文本的风格：它不了解任何事实。多模态模型通过 Ollama 使用，而不是创建。
 - REST 服务器只响应本机，并且没有登录功能。发布之前，请添加登录功能并使用 HTTPS。
 - 服务器数据库在设计中描述；连接由 Claude Code 编写。
-- MCPSoftMaker 编写的 Python 程序已在 Windows 上用 Python 3.13 试用。
-- PACKAGE 的安装程序已在 Windows 上为三种系统制作。Windows 的安装程序已试用：安装和卸载。Linux 和 macOS 的尚未启动过，Rust 程序的尚未制作过，Apple 的签名尚未试用。
 
 ## 存储和安全
 
@@ -242,10 +237,3 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 - `Examples`：每个示例一个文件夹，会复制到程序旁边。
 - `Install`：适用于 Windows、Linux 和 macOS 的图形化向导安装程序。
 - `Documents`：十一种语言的文档，每种译文一个文件夹。`python build.py` 生成它们的 PDF 文件。
-- `tests/MCPSoftMaker.Tests`：核心、软件包、界面（模拟鼠标）、MCP 服务器、生成的代码和示例。`Screenshots.cs` 会重新绘制指南中的图片。
-
-```
-dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
-```
-
-`GeneratedCodeTests` 和 `ExampleRunTests` 会构建并运行真实项目，需要几分钟。后者需要 Python 3，其中的 Rust 示例还需要 Rust。这些测试已在 Windows 上运行。如只运行快速测试，请添加 `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`。

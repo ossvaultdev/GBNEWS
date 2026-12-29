@@ -100,7 +100,7 @@ Ce que vous écrivez, le contenu des exemples, les designs de la base de donnée
 | Screen system<br>Système d'écrans | Fenêtres indépendantes, MDI ou espaces de travail pour une application de bureau ; écrans superposés ou onglets en bas pour un téléphone |
 | Main data storage<br>Stockage principal des données | SQLite, PostgreSQL, SQL Server, MySQL, JSON, CSV ou XML |
 | Optional components<br>Composants facultatifs | Bibliothèques que Claude Code ajoute quand il écrit le programme. « Free only » cache celles qui sont payantes. Laissez le pointeur sur un composant pour lire à quoi il sert |
-| Security<br>Sécurité | La bibliothèque de sécurité maison, et pour C# l'obscurcissement des chaînes et la protection anti-altération |
+| Security<br>Sécurité | La bibliothèque de sécurité, et pour C# l'obscurcissement des chaînes et la protection anti-altération |
 | Editor<br>Éditeur | Visual Studio Code, Cursor, Visual Studio ou Rider, trouvé sur l'ordinateur. Les extensions du langage sont installées dans les deux premiers |
 
 ### Création rapide
@@ -135,7 +135,7 @@ La première version est enregistrée tout de suite dans Git.
 | `<Name>.Models` | Les modèles entraînés et les clients Ollama, sans aucun paquet |
 | `<Name>.Agents`, `<Name>.AgentApp` | Les agents IA, et un programme pour les lancer dans un terminal |
 | `<Name>.Api` | Le serveur REST pour les deux autres |
-| `<Name>.Security` | La bibliothèque de sécurité maison : chiffrements, TCP et le ML-KEM post-quantique, sans aucun paquet |
+| `<Name>.Security` | La bibliothèque de sécurité : les chiffrements de .NET et de BouncyCastle, TCP avec TLS, et le ML-KEM post-quantique |
 
 Un programme C# les utilise directement. Un programme Python, TypeScript, Java ou Rust les utilise via le serveur REST. La bibliothèque de sécurité est aussi écrite pour Rust, sous la forme d'un module `security` dans le projet.
 
@@ -413,7 +413,7 @@ ChatGPT, Le Chat, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity, Qwen et K
 
 Certains agents ne peuvent travailler que s'ils ont le droit de lancer n'importe quelle commande sans demander. MCPSoftMaker ne les démarre pas tant que vous n'avez pas coché la case qui l'autorise. Ne le faites que dans un projet que vous pouvez récupérer avec Git.
 
-Seul Claude Code a été essayé avec MCPSoftMaker. Les autres agents sont lancés comme l'indiquait la documentation de leurs éditeurs en décembre 2026, et peuvent changer.
+Les autres agents sont lancés comme l'indiquait la documentation de leurs éditeurs en décembre 2026, et peuvent changer.
 
 Un agent qui accepte les serveurs MCP peut aussi utiliser les outils de MCPSoftMaker : donnez-lui la commande `MCPSoftMaker --mcp`, avec le chemin complet du programme.
 
@@ -478,7 +478,7 @@ MCPSoftMaker écrit tout le programme en C# et en Python, avec les frameworks ci
 
 1. Choisissez **WINDOWS**, **LINUX**, **MACOS** ou les trois à la fois.
 2. Vérifiez le nom, la version, l'éditeur, l'avis à accepter et l'icône.
-3. Choisissez une signature si vous avez un certificat, puis cliquez sur **CREATE**. Les tests ne sont pas lancés, sauf si vous cochez **Run the tests of the program first**. Aucune fenêtre de console n'apparaît pendant l'installation ni au démarrage du programme.
+3. Choisissez une signature si vous avez un certificat, puis cliquez sur **CREATE**. Les tests ne sont pas lancés, sauf si vous cochez **Run the tests of the program first**. Aucune fenêtre de console n'apparaît pendant l'installation ni au démarrage du programme. Pour un programme C#, cochez **Encrypt the strings in the source code** pour chiffrer les textes du programme (AES-256-GCM). Le travail se fait sur une copie : votre code source ne change pas. Les constantes, les attributs et les textes composés (`$"…"`) restent lisibles.
 
 | Programme | Systèmes | Ce qu'il faut à son utilisateur |
 | --- | --- | --- |
@@ -593,9 +593,9 @@ Il écoute sur `http://127.0.0.1:5080`, pour cet ordinateur seulement. Avec la v
 
 | Installation | Commande |
 | --- | --- |
-| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp` |
-| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp` |
-| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Contents/MacOS/MCPSoftMaker --mcp` |
 
 | Outil | Ce qu'il fait |
 | --- | --- |
@@ -657,7 +657,7 @@ SYNCHRONIZE enregistre les changements, reçoit ceux de GitHub, puis envoie les 
 | Programmes C# et Rust finalisés | `apps`, à côté de la base de données |
 | Langue de l'interface | `language.txt`, à côté de la base de données |
 | Vue de l'interface | `view.txt`, à côté de la base de données |
-| Programme installé et exemples | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` sous Windows, `~/.local/opt/mcpsoftmaker-demo` sous Linux, `~/Applications/MCPSoftMaker Demo.app` sous macOS |
+| Programme installé et exemples | `%LOCALAPPDATA%\Programs\MCPSoftMaker` sous Windows, `~/.local/opt/mcpsoftmaker` sous Linux, `~/Applications/MCPSoftMaker.app` sous macOS |
 | Design lu par Claude Code | `.softmaker/DESIGN.md`, dans chaque projet |
 | Paramètres des agents | `.softmaker/agents`, dans le projet |
 | Outils de Claude Code | `.claude` et `.mcp.json`, dans le projet |
@@ -678,15 +678,19 @@ SYNCHRONIZE enregistre les changements, reçoit ceux de GitHub, puis envoie les 
 
 ### Sécurité, chiffrement et communication
 
-Un projet peut recevoir une bibliothèque de sécurité maison, **sans paquet externe**, écrite pour C# et pour Rust. Elle est copiée dans le projet sous le nom `<Name>.Security` (un module Rust `security`), et les palettes DESIGN et FUNCTIONS reçoivent des étapes de sécurité (chiffrer, déchiffrer, hacher, signer, vérifier une signature, échanger une clé, dériver une clé d'un mot de passe, ainsi que le serveur TCP, connecter, envoyer et recevoir).
+Un projet peut recevoir une bibliothèque de sécurité, écrite pour C# et pour Rust. MCPSoftMaker n'écrit lui-même aucun chiffrement : la bibliothèque appelle des **bibliothèques reconnues, utilisées par de nombreux programmes**, la cryptographie de .NET et BouncyCastle en C#, AWS-LC et rustls en Rust. Elle est copiée dans le projet sous le nom `<Name>.Security` (un module Rust `security`), et les palettes DESIGN et FUNCTIONS reçoivent des étapes de sécurité (chiffrer, déchiffrer, hacher, signer, vérifier une signature, échanger une clé, dériver une clé d'un mot de passe, ainsi que le serveur TCP, connecter, envoyer et recevoir).
 
 | Partie | Contenu |
 | --- | --- |
 | Chiffrements | AES-256-GCM et ChaCha20-Poly1305 (authentifiés), mots de passe PBKDF2, SHA-2, HMAC ; en C# aussi RSA-OAEP, ECDH et ECDSA |
-| Post-quantique | ML-KEM-768 (FIPS 203), écrit de zéro sur un Keccak maison, avec une enveloppe qui le combine à un chiffrement rapide. Les versions C# et Rust concordent octet pour octet |
-| Communication | Un client et un serveur TCP sur IPv4 et IPv6 à la fois, avec un mode sécurisé en option : TLS en C#, un canal chiffré par ML-KEM en Rust |
+| Post-quantique | ML-KEM-768 (FIPS 203), avec une enveloppe qui le combine à AES-256-GCM. Un programme C# et un programme Rust ouvrent les enveloppes l'un de l'autre |
+| Communication | Un client et un serveur TCP sur IPv4 et IPv6 à la fois, avec un mode sécurisé en option : TLS en C#, TLS 1.3 avec X25519 et ML-KEM-768 ensemble en Rust |
 
-Les chiffrements courants en C# utilisent la cryptographie intégrée à la plateforme, qui est éprouvée ; le ML-KEM post-quantique et les empreintes sont maison, pour qu'un programme ne dépende de rien d'extérieur. La cryptographie maison est fournie pour ce produit ; auditez-la avant un usage à fort enjeu.
+En Rust, le client doit déjà posséder le certificat du serveur, et il refuse tout autre serveur. Certains antivirus lisent les connexions chiffrées en y mettant leur propre certificat : la connexion est alors refusée, jusqu'à ce que vous ajoutiez une exception pour le programme dans l'antivirus.
+
+Quand vous finalisez un projet d'une version plus ancienne, MCPSoftMaker remplace ses anciens chiffrements par ces bibliothèques. En Rust, donnez ensuite le certificat du serveur à `connect`.
+
+Le masquage des chaînes évite seulement qu'un texte soit visible : n'écrivez jamais un mot de passe ni une clé secrète dans un programme.
 
 Un projet C# peut aussi être **obscurci et protégé** au moment de la finalisation. L'obscurcissement masque les chaînes de texte en clair du programme, sur une copie pour que votre propre source ne soit jamais modifiée. L'anti-altération construit une version Release durcie sans symboles, fait que le programme refuse de s'exécuter sous un débogueur, et le scelle avec sa propre empreinte. Un programme managé ne peut pas garder un vrai secret : cela arrête donc l'altération occasionnelle et le débogage ordinaire, pas un rétro-ingénieur patient.
 
@@ -722,32 +726,15 @@ Les plugs **IoT** relient un programme à une carte électronique ou à un instr
 | `src/MCPSoftMaker` | La fenêtre (Avalonia) et le serveur MCP |
 | `src/MCPSoftMaker/Languages` | Les traductions de l'interface : un fichier par langue, où le texte anglais est la clé |
 | `Examples` | Les exemples |
-| `tests/MCPSoftMaker.Tests` | Les tests |
 | `Documents` | Les documents en onze langues, leurs images et `build.py`, qui écrit les fichiers PDF |
-
-```
-dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
-```
-
-Pour les tests rapides seulement, ajoutez `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
 
 ## 21. Limites
 
 - Le design est lu dans le code quand un programme est importé. Les changements faits ensuite dans le code n'apparaissent pas dans l'interface.
 - Un dépôt GitHub doit d'abord être créé sur GitHub.
-- Les programmes que MCPSoftMaker écrit lui-même ont été construits et essayés avec les frameworks C# cités au chapitre 11. La version mobile n'a été essayée que sur un ordinateur.
-- MCPSoftMaker est compilé, installé et testé sous Windows. Les installateurs Linux et macOS contiennent le même programme, mais cette version n'a pas encore été essayée sur ces deux systèmes. Un autre système Unix, comme FreeBSD, demande une version de .NET 11 pour lui, et n'a pas été essayé.
+- Les versions Linux et macOS sont des aperçus : la version principale est celle de Windows.
 - Sous Linux et macOS, **STOP** arrête aussitôt un programme finalisé qui a une fenêtre, sans proposer d'enregistrer.
-- Les 30 exemples complets ont été compilés, et leurs tests réussissent. Les 47 designs ont été importés ; les programmes que Claude Code en écrit n'ont pas été testés.
-- RUN et FINALIZE ont été testés avec des projets C#, Python et Rust. Les commandes pour Node.js et Java sont celles de leur README, mais n'ont pas été essayées depuis RUN.
-- La fenêtre Kivy et le projet Android Java n'ont pas été lancés. Aucune application n'a été installée sur un téléphone. .NET MAUI pour ordinateur a été démarré sous Windows, pas sur un Mac.
-- Les Dockerfiles et les workflows GitHub Actions n'ont pas été lancés.
-- Les agents ont été testés avec des serveurs Claude et Ollama simulés.
 - L'interface et les documents anglais font référence : les traductions ont été écrites par Claude et n'ont pas été vérifiées par des personnes de langue maternelle.
-- Les programmes Python que MCPSoftMaker écrit ont été essayés sous Windows, avec Python 3.13.
-- Le port série a été essayé avec un appareil simulé, et MQTT avec un serveur de test : aucune vraie carte électronique ni aucun récepteur GPS n'a été branché.
-- Les installateurs de PACKAGE ont été créés sous Windows pour les trois systèmes. Ceux de Windows ont été essayés : installation et désinstallation. Ceux de Linux et de macOS n'ont pas été démarrés, ceux des programmes Rust n'ont pas été créés, et la signature d'Apple n'a pas été essayée.
-- Seul Claude Code a été essayé avec MCPSoftMaker. Les autres agents sont lancés comme l'indiquait la documentation de leurs éditeurs en décembre 2026, et peuvent changer.
 - Relisez et testez toujours le code généré avant de le publier.
 
 ## Annexe A. Les frameworks et leurs commandes

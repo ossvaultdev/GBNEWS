@@ -102,7 +102,7 @@ MCPSoftMaker برنامجان في واحد:
 | Screen system<br>نظام الشاشات | نوافذ مستقلة أو MDI أو مساحات عمل لتطبيق سطح المكتب؛ وشاشات فوق بعضها أو علامات تبويب في الأسفل للهاتف |
 | Main data storage<br>تخزين البيانات الرئيسي | SQLite أو PostgreSQL أو SQL Server أو MySQL أو JSON أو CSV أو XML |
 | Optional components<br>المكوّنات الاختيارية | مكتبات يضيفها Claude Code عند كتابة البرنامج. يخفي «Free only» المكتبات المدفوعة. أبق المؤشر على مكوّن لتقرأ فائدته |
-| Security<br>الأمان | مكتبة الأمان المصنوعة ذاتيًا، وللغة C#‎ تعمية السلاسل والحماية من العبث |
+| Security<br>الأمان | مكتبة الأمان، وللغة C#‎ تعمية السلاسل والحماية من العبث |
 | Editor<br>المحرر | Visual Studio Code أو Cursor أو Visual Studio أو Rider، الموجود على الحاسوب. تُثبَّت إضافات اللغة في الأولين |
 
 ### إنشاء سريع
@@ -137,7 +137,7 @@ Orders: Date, Customer, Quantity, Paid
 | `<Name>.Models` | النماذج المدرَّبة وعملاء Ollama، دون أي حزمة |
 | `<Name>.Agents`, `<Name>.AgentApp` | وكلاء الذكاء الاصطناعي، وبرنامج لتشغيلهم في طرفية |
 | `<Name>.Api` | خادم REST للاثنين الآخرين |
-| `<Name>.Security` | مكتبة الأمان المصنوعة ذاتيًا: الشِّفرات وTCP وML-KEM ما بعد الكمّي، دون أي حزمة |
+| `<Name>.Security` | مكتبة الأمان: شِفرات ‎.NET‎ وBouncyCastle، وTCP مع TLS، وML-KEM ما بعد الكمّي |
 
 يستخدمها برنامج C#‎ مباشرة. أما برنامج Python أو TypeScript أو Java أو Rust فيستخدمها عبر خادم REST. ومكتبة الأمان مكتوبة أيضًا للغة Rust، كوحدة `security` داخل المشروع.
 
@@ -415,7 +415,7 @@ index OrdersByState on Orders: State
 
 لا يستطيع بعض الوكلاء العمل إلا إذا سُمح لهم بتشغيل أي أمر دون سؤال. لا يشغّلهم MCPSoftMaker حتى تضع علامة في المربع الذي يسمح بذلك. افعل ذلك فقط في مشروع يمكنك استرجاعه باستخدام Git.
 
-لم يُجرَّب مع MCPSoftMaker إلا Claude Code. تُشغَّل الوكلاء الآخرون كما ورد في وثائق منتجيها في ديسمبر 2026، وقد تتغير.
+تُشغَّل الوكلاء الآخرون كما ورد في وثائق منتجيها في ديسمبر 2026، وقد تتغير.
 
 يمكن للوكيل الذي يقبل خوادم MCP أن يستخدم أيضا أدوات MCPSoftMaker: أعطه الأمر `MCPSoftMaker --mcp` مع المسار الكامل للبرنامج.
 
@@ -480,7 +480,7 @@ index OrdersByState on Orders: State
 
 1. اختر **WINDOWS** أو **LINUX** أو **MACOS** أو كلها معا.
 2. راجع الاسم والإصدار والناشر والإشعار الذي يجب قبوله والأيقونة.
-3. اختر توقيعا إن كانت لديك شهادة، ثم انقر **CREATE**. لا تُجرى الاختبارات إلا إذا حددت **Run the tests of the program first**. ولا تظهر أي نافذة أوامر أثناء التثبيت ولا عند بدء البرنامج.
+3. اختر توقيعا إن كانت لديك شهادة، ثم انقر **CREATE**. لا تُجرى الاختبارات إلا إذا حددت **Run the tests of the program first**. ولا تظهر أي نافذة أوامر أثناء التثبيت ولا عند بدء البرنامج. في برنامج C#‎ حدد **Encrypt the strings in the source code** لتشفير نصوص البرنامج (AES-256-GCM). يجري ذلك على نسخة: لا تتغير شيفرتك المصدرية. تبقى الثوابت والسمات والنصوص المركبة (`$"…"`) مقروءة.
 
 | البرنامج | الأنظمة | ما يحتاجه مستخدمه |
 | --- | --- | --- |
@@ -595,9 +595,9 @@ index OrdersByState on Orders: State
 
 | التثبيت | الأمر |
 | --- | --- |
-| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp` |
-| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp` |
-| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Contents/MacOS/MCPSoftMaker --mcp` |
 
 | الأداة | ما يفعله |
 | --- | --- |
@@ -659,7 +659,7 @@ index OrdersByState on Orders: State
 | برامج C#‎ وRust المعتمدة | `apps`، بجانب قاعدة البيانات |
 | لغة الواجهة | `language.txt`، بجانب قاعدة البيانات |
 | عرض الواجهة | `view.txt`، بجانب قاعدة البيانات |
-| البرنامج المثبّت والأمثلة | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` على Windows، و`~/.local/opt/mcpsoftmaker-demo` على Linux، و`~/Applications/MCPSoftMaker Demo.app` على macOS |
+| البرنامج المثبّت والأمثلة | `%LOCALAPPDATA%\Programs\MCPSoftMaker` على Windows، و`~/.local/opt/mcpsoftmaker` على Linux، و`~/Applications/MCPSoftMaker.app` على macOS |
 | التصميم الذي يقرؤه Claude Code | `.softmaker/DESIGN.md`، في كل مشروع |
 | معاملات الوكلاء | `.softmaker/agents`، في المشروع |
 | أدوات Claude Code | `.claude` و`.mcp.json`، في المشروع |
@@ -680,15 +680,19 @@ index OrdersByState on Orders: State
 
 ### الأمان والتشفير والاتصال
 
-يمكن منح المشروع مكتبة أمان مصنوعة ذاتيًا، **دون حزمة خارجية**، مكتوبة للغة C#‎ وللغة Rust. تُنسخ إلى المشروع باسم `<Name>.Security` (وحدة `security` في Rust)، وتحصل لوحتا DESIGN وFUNCTIONS على خطوات أمان (التشفير، وفك التشفير، والتجزئة، والتوقيع، والتحقق من توقيع، وتبادل مفتاح، واشتقاق مفتاح من كلمة مرور، إضافةً إلى خادم TCP والاتصال والإرسال والاستقبال).
+يمكن منح المشروع مكتبة أمان مكتوبة للغة C#‎ وللغة Rust. لا يكتب MCPSoftMaker أي شِفرة بنفسه: تستدعي المكتبة **مكتبات معروفة تستخدمها برامج كثيرة**، وهي تعمية ‎.NET‎ وBouncyCastle في C#‎، وAWS-LC وrustls في Rust. تُنسخ إلى المشروع باسم `<Name>.Security` (وحدة `security` في Rust)، وتحصل لوحتا DESIGN وFUNCTIONS على خطوات أمان (التشفير، وفك التشفير، والتجزئة، والتوقيع، والتحقق من توقيع، وتبادل مفتاح، واشتقاق مفتاح من كلمة مرور، إضافةً إلى خادم TCP والاتصال والإرسال والاستقبال).
 
 | الجزء | المحتوى |
 | --- | --- |
 | الشِّفرات | AES-256-GCM وChaCha20-Poly1305 (موثَّقان)، كلمات مرور PBKDF2، SHA-2، HMAC؛ وفي C#‎ أيضًا RSA-OAEP وECDH وECDSA |
-| ما بعد الكمّي | ML-KEM-768 (FIPS 203)، مكتوب من الصفر على Keccak مصنوع ذاتيًا، مع غلاف يربطه بشِفرة سريعة. تتطابق نسختا C#‎ وRust بايتًا ببايت |
-| الاتصال | عميل وخادم TCP على IPv4 وIPv6 معًا، مع وضع آمن اختياري: TLS في C#‎، وقناة مفتاحها ML-KEM في Rust |
+| ما بعد الكمّي | ML-KEM-768 (FIPS 203)، مع غلاف يربطه بـ AES-256-GCM. يفتح برنامج C#‎ وبرنامج Rust أغلفة بعضهما |
+| الاتصال | عميل وخادم TCP على IPv4 وIPv6 معًا، مع وضع آمن اختياري: TLS في C#‎، وTLS 1.3 مع X25519 وML-KEM-768 معًا في Rust |
 
-الشِّفرات الشائعة في C#‎ تستخدم التعمية المدمجة في المنصّة، وهي مُدقَّقة؛ أما ML-KEM ما بعد الكمّي والتجزئات فمصنوعة ذاتيًا كي لا يعتمد البرنامج على أي شيء خارجي. التعمية المصنوعة ذاتيًا مقدَّمة لهذا المنتج؛ دقِّقها قبل أي استخدام عالي المخاطر.
+في Rust يجب أن يملك العميل مسبقًا شهادة الخادم، وهو يرفض أي خادم آخر. بعض برامج مكافحة الفيروسات تقرأ الاتصالات المشفّرة بوضع شهادتها هي: يُرفض الاتصال حينئذٍ إلى أن تضيف استثناءً للبرنامج في برنامج مكافحة الفيروسات.
+
+عندما تُنهي مشروعًا من إصدار أقدم، يستبدل MCPSoftMaker شِفراته القديمة بهذه المكتبات. وفي Rust أعطِ بعد ذلك شهادة الخادم إلى `connect`.
+
+إخفاء السلاسل يحجب النص عن النظر فقط: لا تكتب أبدًا كلمة مرور أو مفتاحًا سريًا داخل برنامج.
 
 يمكن أيضًا **تعمية برنامج C#‎ وحمايته** عند الإنهاء. تُخفي التعمية سلاسل النص الصريح في البرنامج، على نسخة كي لا يُغيَّر مصدرك أبدًا. وتبني الحماية من العبث إصدار Release مُقوّى بلا رموز، وتجعل البرنامج يرفض العمل تحت منقّح، وتختمه بتجزئته الخاصة. لا يمكن لبرنامج مُدار أن يحفظ سرًّا حقيقيًا؛ لذا تمنع هذه الوسائل العبث العابر والتنقيح العادي، لا مهندسًا عكسيًا صبورًا.
 
@@ -724,36 +728,15 @@ index OrdersByState on Orders: State
 | `src/MCPSoftMaker` | النافذة (Avalonia) وخادم MCP |
 | `src/MCPSoftMaker/Languages` | ترجمات الواجهة: ملف لكل لغة، ومفتاحه النص الإنجليزي |
 | `Examples` | الأمثلة |
-| `tests/MCPSoftMaker.Tests` | الاختبارات |
 | `Documents` | المستندات بإحدى عشرة لغة وصورها و`build.py` الذي يكتب ملفات PDF |
-
-<div dir="ltr">
-
-```
-dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
-```
-
-</div>
-
-للاختبارات السريعة فقط، أضف `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
 
 ## 21. الحدود
 
 - يُقرأ التصميم من الشيفرة عند استيراد برنامج. أما التغييرات اللاحقة في الشيفرة فلا تظهر في الواجهة.
 - يجب إنشاء مستودع GitHub على GitHub أولًا.
-- بُنيت البرامج التي يكتبها MCPSoftMaker بنفسه وجُربت مع أطر C# المذكورة في الفصل 11. جُربت نسخة الهاتف على حاسوب فقط.
-- يُبنى MCPSoftMaker ويُثبَّت ويُختبر على Windows. ويحتوي مثبّتا Linux وmacOS على البرنامج نفسه، لكن هذا الإصدار لم يُجرَّب بعد على هذين النظامين. ويحتاج أي نظام Unix آخر، مثل FreeBSD، إلى إصدار ‎.NET 11 خاص به، ولم يُجرَّب.
+- إصدارا Linux وmacOS إصداران أوليان، والإصدار الرئيسي هو إصدار Windows.
 - على Linux وmacOS، يُنهي **STOP** البرنامج المعتمد ذا النافذة فورًا، دون السؤال عن الحفظ.
-- بُنيت الأمثلة الكاملة الـ30 ونجحت اختباراتها. واستُوردت التصاميم الـ47، لكن البرامج التي يكتبها Claude Code منها لم تُختبر.
-- اختُبر RUN وFINALIZE مع مشاريع C#‎ وPython وRust. أوامر Node.js وJava هي نفسها المذكورة في README، لكنها لم تُجرَّب من RUN.
-- لم تُشغَّل نافذة Kivy ولا مشروع Android Java. ولم يُثبَّت أي تطبيق على هاتف. وشُغّل ‎.NET MAUI للحاسوب على Windows، وليس على Mac.
-- لم تُشغَّل ملفات Dockerfile ولا مسارات عمل GitHub Actions.
-- اختُبر الوكلاء مع خوادم Claude وOllama مُحاكاة.
 - الواجهة الإنجليزية والمستندات الإنجليزية هي المرجع: كتب Claude الترجمات ولم يراجعها متحدثون أصليون.
-- جُرّبت برامج Python التي يكتبها MCPSoftMaker على Windows مع Python 3.13.
-- جُرّب المنفذ التسلسلي مع جهاز محاكى، وجُرّب MQTT مع خادم اختبار: لم تُوصل أي لوحة حقيقية ولا أي جهاز استقبال GPS.
-- أُنشئت برامج تثبيت PACKAGE على Windows للأنظمة الثلاثة. جُرّبت برامج Windows: التثبيت وإلغاء التثبيت. لم تُشغَّل برامج Linux وmacOS، ولم تُنشأ برامج تثبيت لبرامج Rust، ولم يُجرَّب توقيع Apple.
-- لم يُجرَّب مع MCPSoftMaker إلا Claude Code. تُشغَّل الوكلاء الآخرون كما ورد في وثائق منتجيها في ديسمبر 2026، وقد تتغير.
 - راجع الشيفرة المولّدة واختبرها دائمًا قبل نشرها.
 
 ## الملحق A. أطر العمل وأوامرها

@@ -125,8 +125,8 @@ the program.
 
 | Example | Language and framework | Description |
 | --- | --- | --- |
-| [SecureVault](SecureVault) | C#, Avalonia | A vault that encrypts your notes with a password, and signs and checks a text, with the homemade security library. |
-| [SecureLink](SecureLink) | Rust, egui | A messenger that talks over TCP through a channel keyed by post-quantum ML-KEM, in Rust, with the homemade security library. |
+| [SecureVault](SecureVault) | C#, Avalonia | A vault that encrypts your notes with a password, and signs and checks a text, with the security library. |
+| [SecureLink](SecureLink) | Rust, egui | A messenger in Rust that talks over TCP through a TLS 1.3 channel, with the post-quantum key exchange ML-KEM. |
 
 ### Web APIs
 

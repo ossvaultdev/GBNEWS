@@ -16,7 +16,7 @@ O MCPSoftMaker é um programa gráfico e um servidor MCP para o Claude Code. Des
 | [Exemplos](../../Examples/README.md) | 77 projetos para importar (em inglês) |
 | [Todas as línguas](../README.md) | Os documentos em onze línguas |
 
-**Versão de demonstração.** Estes instaladores contêm a versão de demonstração do MCPSoftMaker: todas as funções, durante 10 minutos. Depois espera 10 minutos antes de a iniciar de novo. Os 10 minutos continuam a contar com a janela fechada, e o servidor MCP partilha-os. Os seus projetos ficam guardados, e os programas que cria não têm limite de tempo.
+**Demonstração e chave de licença.** Estes instaladores contêm a versão normal do MCPSoftMaker. Sem chave de licença é uma demonstração: todas as funções, durante 10 minutos. Depois espera 10 minutos antes de a iniciar de novo. Os 10 minutos continuam a contar com a janela fechada, e o servidor MCP partilha-os. Os seus projetos ficam guardados, e os programas que cria não têm limite de tempo. Com uma chave de licença, introduzida no arranque, não há limite de tempo. Se tem o programa anterior «MCPSoftMaker Demo», desinstale-o: os seus projetos ficam.
 
 ## Criar um programa em minutos, com ou sem o Claude Code
 
@@ -156,7 +156,7 @@ Este código não precisa nem do MCPSoftMaker nem do Windows. Um programa noutra
 | `<Name>.Models` | Os modelos treinados e os clientes Ollama, sem qualquer pacote |
 | `<Name>.Agents` | Os agentes de IA, com os seus limites (turnos, níveis, agentes, tokens, minutos) e aprovações |
 | `<Name>.Api` | Servidor REST para os modelos e os agentes |
-| `<Name>.Security` | A biblioteca de segurança própria: cifras, TCP e o ML-KEM pós-quântico, sem nenhum pacote |
+| `<Name>.Security` | A biblioteca de segurança: as cifras do .NET e do BouncyCastle, TCP com TLS e o ML-KEM pós-quântico |
 
 Um agente Claude usa a API Claude, que é faturada separadamente do Claude Code:
 
@@ -168,15 +168,19 @@ O seu modelo predefinido, Claude Opus 5.6, precisa de uma retenção de dados de
 
 ### Segurança, cifragem e comunicação
 
-A um projeto pode ser dada uma biblioteca de segurança própria, **sem pacote externo**, escrita para C# e para Rust. É copiada para o projeto como `<Name>.Security` (um módulo Rust `security`), e as paletas DESIGN e FUNCTIONS ganham passos de segurança (cifrar, decifrar, calcular uma impressão, assinar, verificar uma assinatura, trocar uma chave, derivar uma chave de uma senha, além do servidor TCP, conectar, enviar e receber).
+A um projeto pode ser dada uma biblioteca de segurança, escrita para C# e para Rust. O MCPSoftMaker não escreve nenhuma cifra: a biblioteca chama **bibliotecas conhecidas, usadas por muitos programas**, a criptografia do .NET e o BouncyCastle em C#, o AWS-LC e o rustls em Rust. É copiada para o projeto como `<Name>.Security` (um módulo Rust `security`), e as paletas DESIGN e FUNCTIONS ganham passos de segurança (cifrar, decifrar, calcular uma impressão, assinar, verificar uma assinatura, trocar uma chave, derivar uma chave de uma senha, além do servidor TCP, conectar, enviar e receber).
 
 | Parte | Conteúdo |
 | --- | --- |
 | Cifras | AES-256-GCM e ChaCha20-Poly1305 (autenticados), senhas PBKDF2, SHA-2, HMAC; em C# também RSA-OAEP, ECDH e ECDSA |
-| Pós-quântico | ML-KEM-768 (FIPS 203), escrito do zero sobre um Keccak próprio, com um envelope que o une a uma cifra rápida. As versões C# e Rust concordam byte a byte |
-| Comunicação | Um cliente e um servidor TCP sobre IPv4 e IPv6 ao mesmo tempo, com um modo seguro opcional: TLS em C#, um canal cifrado com ML-KEM em Rust |
+| Pós-quântico | ML-KEM-768 (FIPS 203), com um envelope que o une a AES-256-GCM. Um programa C# e um programa Rust abrem os envelopes um do outro |
+| Comunicação | Um cliente e um servidor TCP sobre IPv4 e IPv6 ao mesmo tempo, com um modo seguro opcional: TLS em C#, TLS 1.3 com X25519 e ML-KEM-768 juntos em Rust |
 
-As cifras comuns em C# usam a criptografia integrada na plataforma, que é testada; o ML-KEM pós-quântico e os hashes são próprios, para que um programa não dependa de nada externo. A criptografia própria é fornecida para este produto; audite-a antes de um uso de alto risco.
+Em Rust, o cliente já deve ter o certificado do servidor, e recusa qualquer outro servidor. Alguns antivírus leem as ligações cifradas colocando o seu próprio certificado: a ligação é então recusada até que acrescente uma exceção para o programa no antivírus.
+
+Quando finaliza um projeto de uma versão mais antiga, o MCPSoftMaker substitui as suas antigas cifras por estas bibliotecas. Em Rust, dê depois o certificado do servidor a `connect`.
+
+Esconder as cadeias apenas evita que um texto fique à vista: nunca escreva uma senha nem uma chave secreta num programa.
 
 Um projeto C# também pode ser **ofuscado e protegido** na finalização:
 
@@ -203,25 +207,16 @@ O Claude pode abrir a interface, importar um exemplo, criar, duplicar e exportar
 
 ## Limites
 
-- O MCPSoftMaker é compilado, instalado e testado no Windows. Os instaladores para Linux e macOS contêm o mesmo programa, mas esta versão ainda não foi experimentada nesses dois sistemas. Outro sistema Unix, como o FreeBSD, precisa de uma versão do .NET 11 para ele, e não foi experimentado.
+- As versões para Linux e macOS são versões preliminares: a versão principal é a do Windows.
 - No Linux e no macOS, **STOP** termina logo um programa finalizado que tem uma janela, sem perguntar se quer guardar.
-- RUN e FINALIZE foram testados com projetos C#, Python e Rust. Os comandos para Node.js e Java não foram experimentados a partir de RUN. Uma aplicação para telefone não pode ser finalizada.
-- Os programas que o MCPSoftMaker escreve sozinho foram construídos e experimentados com os frameworks C#. A versão móvel só foi experimentada num computador.
-- Os programas que o Claude Code escreve a partir dos 47 exemplos de modelo não foram testados.
+- Uma aplicação para telefone não pode ser finalizada.
 - Um projeto importado contém código que outra pessoa pode ter escrito: execute-o só se confiar no seu autor.
 - O repositório GitHub já tem de existir: o MCPSoftMaker não o cria.
 - Um conflito de sincronização nunca é forçado: a troca é cancelada e o conflito tem de ser resolvido num editor.
 - O desenho é lido do código quando se importa um programa. As alterações feitas depois no código não aparecem na interface.
-- Os projetos C#, Django, Flask, FastAPI, React, Express, Swing e Spring Boot, Tkinter, PySide6, Electron, a versão de secretária do Avalonia móvel, a PWA, o Expo e os projetos Rust foram compilados ou testados. A janela Kivy e o projeto Android Java ainda não foram executados.
-- Os Dockerfiles e os fluxos do GitHub Actions ainda não foram executados.
-- Ainda não foi instalada nenhuma aplicação num telefone. O código Android, iPhone e MAUI móvel compila, mas os pacotes a instalar não foram criados.
-- O .NET MAUI para computador foi compilado e iniciado no Windows, não num Mac.
-- Os agentes foram testados com servidores Claude e Ollama simulados, não com os serviços reais.
 - Um pequeno modelo treinado imita o estilo dos seus textos: não conhece factos. Os modelos multimodais são usados através do Ollama, não são criados.
 - O servidor REST só responde ao computador local e não tem início de sessão. Adicione um, com HTTPS, antes de o publicar.
 - As bases de dados em servidor são descritas no design; o Claude Code escreve a ligação.
-- Os programas Python que o MCPSoftMaker escreve foram experimentados no Windows, com Python 3.13.
-- Os instaladores de PACKAGE foram criados no Windows para os três sistemas. Os de Windows foram experimentados: instalar e desinstalar. Os de Linux e macOS não foram iniciados, os de programas Rust não foram criados, e a assinatura da Apple não foi experimentada.
 
 ## Armazenamento e segurança
 
@@ -242,10 +237,3 @@ Defina `MCPSOFTMAKER_DB` para usar outro ficheiro. Os programas C# e Rust finali
 - `Examples`: uma pasta para cada exemplo, copiada para junto do programa.
 - `Install`: o instalador gráfico do tipo assistente para Windows, Linux e macOS.
 - `Documents`: os documentos em onze línguas, uma pasta para cada tradução. `python build.py` escreve os seus ficheiros PDF.
-- `tests/MCPSoftMaker.Tests`: núcleo, pacotes, interface (rato simulado), servidor MCP, código gerado e exemplos. `Screenshots.cs` volta a desenhar as imagens dos guias.
-
-```
-dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
-```
-
-Os `GeneratedCodeTests` e os `ExampleRunTests` compilam e executam projetos reais, e demoram vários minutos. Os segundos precisam do Python 3, e do Rust para os seus exemplos. Os testes foram executados no Windows. Só para os testes rápidos, adicione `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.

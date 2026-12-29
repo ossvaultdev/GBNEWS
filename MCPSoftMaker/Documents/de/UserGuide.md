@@ -60,7 +60,7 @@ git config --global user.email "you@example.com"
 
 Laden Sie das Installationsprogramm für Ihr System aus dem Ordner [Installation](../../Installation) herunter und folgen Sie der [Installationsanleitung](Installation.md). Der Quellcode liegt in einem privaten Repository.
 
-**Demoversion.** Diese Installationsprogramme enthalten die Demoversion von MCPSoftMaker: alle Funktionen, 10 Minuten lang. Danach warten Sie 10 Minuten, bevor Sie sie erneut starten. Die 10 Minuten laufen weiter, wenn das Fenster geschlossen ist, und der MCP-Server teilt sie. Ihre Projekte sind gespeichert, und die Programme, die Sie erstellen, haben kein Zeitlimit.
+**Demo und Lizenzschlüssel.** Diese Installationsprogramme enthalten die normale Version von MCPSoftMaker. Ohne Lizenzschlüssel ist sie eine Demo: alle Funktionen, 10 Minuten lang. Danach warten Sie 10 Minuten, bevor Sie sie erneut starten. Die 10 Minuten laufen weiter, wenn das Fenster geschlossen ist, und der MCP-Server teilt sie. Ihre Projekte sind gespeichert, und die Programme, die Sie erstellen, haben kein Zeitlimit. Mit einem Lizenzschlüssel, den Sie beim Start eingeben, gibt es kein Zeitlimit. Wenn Sie das ältere Programm „MCPSoftMaker Demo“ haben, deinstallieren Sie es: Ihre Projekte bleiben.
 
 ### 2.3 Mit einem Symbol installieren
 
@@ -68,9 +68,9 @@ Sobald MCPSoftMaker installiert ist, starten Sie es über sein Symbol:
 
 | System | Symbol | Programmordner |
 | --- | --- | --- |
-| Windows | Auf dem Desktop | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` |
-| Linux und andere Unix | Im Anwendungsmenü. In einem Terminal: `~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker-demo` |
-| macOS | Im Ordner „Applications“ Ihres persönlichen Ordners | `~/Applications/MCPSoftMaker Demo.app` |
+| Windows | Auf dem Desktop | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Linux und andere Unix | Im Anwendungsmenü. In einem Terminal: `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
+| macOS | Im Ordner „Applications“ Ihres persönlichen Ordners | `~/Applications/MCPSoftMaker.app` |
 
 ### 2.4 Ihre Sprache wählen
 
@@ -97,11 +97,11 @@ Das Installationsprogramm erledigt das, wenn **Claude Code** angekreuzt ist. Um 
 ```
 
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
 # Linux
 claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 Starten Sie Claude Code neu und bitten Sie dann: „öffne MCPSoftMaker“.
@@ -238,7 +238,7 @@ MCPSoftMaker errät die Typen und Verbindungen aus den Namen: *Date* ist ein Dat
 | REST API server in C#<br>REST-API-Server in C# | Ein anderes Programm oder ein Telefon Ihre Modelle oder Agenten verwenden soll |
 | Ready-made screens<br>Fertige Bildschirme | Ein Fachgebiet zu Ihnen passt: Wissenschaft, Verwaltung, Finanzen, Video und Audio, Spiele |
 | AI agents, Claude Code tools<br>KI-Agenten, Claude-Code-Werkzeuge | Sie schon wissen, welche Sie möchten. Beides kann später hinzugefügt werden |
-| Security library<br>Sicherheitsbibliothek | Ihr Programm muss Daten verschlüsseln, über TCP kommunizieren oder postquantensichere Kryptografie nutzen, ohne externes Paket |
+| Security library<br>Sicherheitsbibliothek | Ihr Programm muss Daten verschlüsseln, über TCP kommunizieren oder postquantensichere Kryptografie nutzen |
 | Obfuscate, Anti-tamper (C#)<br>Verschleiern, Manipulationsschutz (C#) | Das fertige C#-Programm soll seine Zeichenketten verbergen und die Ausführung unter einem Debugger verweigern |
 
 ## 5. Das Programm zeichnen
@@ -433,7 +433,7 @@ Manche Agenten können nur arbeiten, wenn sie jeden Befehl ohne Rückfrage ausf�
 
 ChatGPT, Le Chat, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity, Qwen und Kimi lassen sich auch als Webseiten nutzen. Sie können Ihren Ordner nicht lesen: MCPSoftMaker kopiert die Anfrage und das Design, Sie fügen beides in die Seite ein und legen dann die Dateien der Antwort in den Quellordner.
 
-Nur Claude Code wurde mit MCPSoftMaker ausprobiert. Die anderen Agenten werden so gestartet, wie es die Dokumentation ihrer Hersteller im Dezember 2026 angab, und können sich ändern.
+Die anderen Agenten werden so gestartet, wie es die Dokumentation ihrer Hersteller im Dezember 2026 angab, und können sich ändern.
 
 Die Tabelle der Agenten mit ihrer Installation steht in Kapitel 11 des [Referenzhandbuchs](Guide.md).
 
@@ -506,7 +506,7 @@ MCPSoftMaker schreibt das ganze Programm in C# und in Python, mit den Frameworks
 
 1. Wählen Sie **WINDOWS**, **LINUX**, **MACOS** oder alle zugleich.
 2. Prüfen Sie Name, Version, Herausgeber, den Hinweis zum Akzeptieren und das Symbol.
-3. Wählen Sie eine Signatur, wenn Sie ein Zertifikat haben, und klicken Sie auf **CREATE**. Die Tests laufen nur, wenn Sie **Run the tests of the program first** ankreuzen. Weder bei der Installation noch beim Start des Programms erscheint ein Konsolenfenster.
+3. Wählen Sie eine Signatur, wenn Sie ein Zertifikat haben, und klicken Sie auf **CREATE**. Die Tests laufen nur, wenn Sie **Run the tests of the program first** ankreuzen. Weder bei der Installation noch beim Start des Programms erscheint ein Konsolenfenster. Bei einem C#-Programm kreuzen Sie **Encrypt the strings in the source code** an, um die Texte des Programms zu verschlüsseln (AES-256-GCM). Das geschieht in einer Kopie: Ihr Quellcode bleibt unverändert. Konstanten, Attribute und zusammengesetzte Texte (`$"…"`) bleiben lesbar.
 
 | Programm | Systeme | Was der Benutzer braucht |
 | --- | --- | --- |

@@ -60,7 +60,7 @@ git config --global user.email "you@example.com"
 
 [Installation](../../Installation) फ़ोल्डर से अपने सिस्टम का इंस्टॉलर डाउनलोड करें, फिर [इंस्टॉलेशन गाइड](Installation.md) का पालन करें. सोर्स कोड एक निजी रिपॉज़िटरी में है.
 
-**डेमो संस्करण।** इन इंस्टॉलर में MCPSoftMaker का डेमो संस्करण है: 10 मिनट के लिए सभी सुविधाएँ। फिर दोबारा चलाने से पहले 10 मिनट रुकना होता है। विंडो बंद होने पर भी 10 मिनट चलते रहते हैं, और MCP सर्वर भी यही समय साझा करता है। आपके प्रोजेक्ट सहेजे जाते हैं, और आपके बनाए प्रोग्रामों पर कोई समय सीमा नहीं है।
+**डेमो और लाइसेंस कुंजी।** इन इंस्टॉलर में MCPSoftMaker का सामान्य संस्करण है। लाइसेंस कुंजी के बिना यह एक डेमो है: 10 मिनट के लिए सभी सुविधाएँ। फिर दोबारा चलाने से पहले 10 मिनट रुकना होता है। विंडो बंद होने पर भी 10 मिनट चलते रहते हैं, और MCP सर्वर भी यही समय साझा करता है। आपके प्रोजेक्ट सहेजे जाते हैं, और आपके बनाए प्रोग्रामों पर कोई समय सीमा नहीं है। शुरू में लाइसेंस कुंजी दर्ज करने पर कोई समय सीमा नहीं रहती। यदि आपके पास पुराना प्रोग्राम “MCPSoftMaker Demo” है, तो उसे अनइंस्टॉल करें: आपके प्रोजेक्ट बने रहते हैं।
 
 ### 2.3 इसे एक आइकन के साथ इंस्टॉल करें
 
@@ -68,9 +68,9 @@ MCPSoftMaker इंस्टॉल हो जाने के बाद, इस�
 
 | सिस्टम | आइकन | प्रोग्राम का फ़ोल्डर |
 | --- | --- | --- |
-| Windows | डेस्कटॉप पर | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` |
-| Linux और अन्य Unix | एप्लिकेशन के मेनू में. किसी टर्मिनल में: `~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker-demo` |
-| macOS | अपने होम के Applications फ़ोल्डर में | `~/Applications/MCPSoftMaker Demo.app` |
+| Windows | डेस्कटॉप पर | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Linux और अन्य Unix | एप्लिकेशन के मेनू में. किसी टर्मिनल में: `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
+| macOS | अपने होम के Applications फ़ोल्डर में | `~/Applications/MCPSoftMaker.app` |
 
 ### 2.4 अपनी भाषा चुनें
 
@@ -97,11 +97,11 @@ MCPSoftMaker इंस्टॉल हो जाने के बाद, इस�
 ```
 
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
 # Linux
 claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 Claude Code पुनः आरंभ करें, फिर पूछें: "open MCPSoftMaker".
@@ -238,7 +238,7 @@ MCPSoftMaker नामों से प्रकार और लिंक क�
 | REST API server in C#<br>C# में REST API सर्वर | किसी अन्य प्रोग्राम या फ़ोन को आपके मॉडल या एजेंट का उपयोग करना चाहिए |
 | Ready-made screens<br>तैयार स्क्रीन | कोई क्षेत्र आपके लिए उपयुक्त है: विज्ञान, प्रशासन, वित्त, वीडियो और ऑडियो, गेम |
 | AI agents, Claude Code tools<br>AI एजेंट, Claude Code उपकरण | आप पहले से जानते हैं कि आपको कौन से चाहिए. दोनों बाद में जोड़े जा सकते हैं |
-| Security library<br>सुरक्षा लाइब्रेरी | आपके प्रोग्राम को डेटा एन्क्रिप्ट करना है, TCP पर बात करनी है, या पोस्ट-क्वांटम क्रिप्टोग्राफ़ी का उपयोग करना है, बिना किसी बाहरी पैकेज के |
+| Security library<br>सुरक्षा लाइब्रेरी | आपके प्रोग्राम को डेटा एन्क्रिप्ट करना है, TCP पर बात करनी है, या पोस्ट-क्वांटम क्रिप्टोग्राफ़ी का उपयोग करना है |
 | Obfuscate, Anti-tamper (C#)<br>ऑब्फ़स्केट, Anti-tamper (C#) | तैयार C# प्रोग्राम को अपनी स्ट्रिंग्स छिपानी चाहिए और किसी डिबगर के तहत चलने से मना करना चाहिए |
 
 ## 5. प्रोग्राम बनाएँ
@@ -433,7 +433,7 @@ Claude Code प्रोजेक्ट की फ़ाइलें बदल �
 
 ChatGPT, Le Chat, Claude, Gemini, Copilot, DeepSeek, Grok, Perplexity, Qwen और Kimi वेब पेज के रूप में भी उपयोग किए जा सकते हैं। वे आपका फ़ोल्डर नहीं पढ़ सकते: MCPSoftMaker अनुरोध और डिज़ाइन कॉपी करता है, आप उन्हें पेज में पेस्ट करते हैं, फिर उत्तर की फ़ाइलें सोर्स फ़ोल्डर में रखते हैं।
 
-MCPSoftMaker के साथ केवल Claude Code को आज़माया गया है। बाकी एजेंट दिसंबर 2026 में उनके निर्माताओं के दस्तावेज़ों के अनुसार चलाए जाते हैं, और बदल सकते हैं।
+बाकी एजेंट दिसंबर 2026 में उनके निर्माताओं के दस्तावेज़ों के अनुसार चलाए जाते हैं, और बदल सकते हैं।
 
 एजेंटों की तालिका और उनका इंस्टॉलेशन [संदर्भ गाइड](Guide.md) के अध्याय 11 में है।
 
@@ -506,7 +506,7 @@ MCPSoftMaker पूरा प्रोग्राम C# और Python में
 
 1. **WINDOWS**, **LINUX**, **MACOS** या तीनों चुनें।
 2. नाम, संस्करण, प्रकाशक, स्वीकार करने की सूचना और आइकन जाँचें।
-3. प्रमाणपत्र हो तो हस्ताक्षर चुनें, फिर **CREATE** पर क्लिक करें। परीक्षण तभी चलते हैं जब आप **Run the tests of the program first** पर निशान लगाएँ। इंस्टॉल के दौरान या प्रोग्राम शुरू होने पर कोई कंसोल विंडो नहीं दिखती।
+3. प्रमाणपत्र हो तो हस्ताक्षर चुनें, फिर **CREATE** पर क्लिक करें। परीक्षण तभी चलते हैं जब आप **Run the tests of the program first** पर निशान लगाएँ। इंस्टॉल के दौरान या प्रोग्राम शुरू होने पर कोई कंसोल विंडो नहीं दिखती। C# प्रोग्राम के लिए **Encrypt the strings in the source code** पर निशान लगाएँ, तो प्रोग्राम के पाठ एन्क्रिप्ट होते हैं (AES-256-GCM)। यह एक प्रति पर होता है: आपका सोर्स कोड नहीं बदलता। स्थिरांक, एट्रिब्यूट और जुड़े हुए पाठ (`$"…"`) पढ़ने योग्य रहते हैं।
 
 | प्रोग्राम | सिस्टम | उसके उपयोगकर्ता को क्या चाहिए |
 | --- | --- | --- |

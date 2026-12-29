@@ -66,7 +66,7 @@ git config --global user.email "you@example.com"
 
 نزّل برنامج التثبيت الخاص بنظامك من مجلد [Installation](../../Installation)، ثم اتبع [دليل التثبيت](Installation.md). يوجد الكود المصدري في مستودع خاص.
 
-**نسخة تجريبية.** تحتوي برامج التثبيت هذه على النسخة التجريبية من MCPSoftMaker: كل الوظائف لمدة 10 دقائق. ثم تنتظر 10 دقائق قبل تشغيلها من جديد. تستمر الدقائق العشر عند إغلاق النافذة، ويشاركها خادم MCP. مشاريعك محفوظة، والبرامج التي تصنعها ليس لها حد زمني.
+**التجربة ومفتاح الترخيص.** تحتوي برامج التثبيت هذه على النسخة العادية من MCPSoftMaker. من دون مفتاح ترخيص تكون نسخة تجريبية: كل الوظائف لمدة 10 دقائق. ثم تنتظر 10 دقائق قبل تشغيلها من جديد. تستمر الدقائق العشر عند إغلاق النافذة، ويشاركها خادم MCP. مشاريعك محفوظة، والبرامج التي تصنعها ليس لها حد زمني. مع مفتاح ترخيص يُدخل عند التشغيل لا يوجد حد زمني. إذا كان لديك البرنامج الأقدم «MCPSoftMaker Demo» فأزل تثبيته: تبقى مشاريعك.
 
 ### 2.3 تثبيته مع أيقونة
 
@@ -74,9 +74,9 @@ git config --global user.email "you@example.com"
 
 | النظام | الأيقونة | مجلد البرنامج |
 | --- | --- | --- |
-| Windows | على سطح المكتب | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` |
-| Linux وأنظمة Unix الأخرى | في قائمة التطبيقات. وفي الطرفية: `~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker-demo` |
-| macOS | في مجلد التطبيقات داخل مجلدك الشخصي | `~/Applications/MCPSoftMaker Demo.app` |
+| Windows | على سطح المكتب | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Linux وأنظمة Unix الأخرى | في قائمة التطبيقات. وفي الطرفية: `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
+| macOS | في مجلد التطبيقات داخل مجلدك الشخصي | `~/Applications/MCPSoftMaker.app` |
 
 ### 2.4 اختيار لغتك
 
@@ -105,11 +105,11 @@ git config --global user.email "you@example.com"
 ```
 
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
 # Linux
 claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 </div>
@@ -248,7 +248,7 @@ Orders: Date, Customer, Quantity, Paid
 | REST API server in C#‎<br>خادم REST API بلغة C#‎ | يجب أن يستخدم برنامج آخر أو هاتف نماذجك أو وكلاءك |
 | Ready-made screens<br>شاشات جاهزة | يناسبك أحد المجالات: العلوم أو الإدارة أو المالية أو الفيديو والصوت أو الألعاب |
 | AI agents, Claude Code tools<br>وكلاء ذكاء اصطناعي وأدوات Claude Code | تعرف مسبقًا ما تريده منها. ويمكن إضافة الاثنين لاحقًا |
-| Security library<br>مكتبة الأمان | عندما يحتاج برنامجك إلى تشفير البيانات أو التواصل عبر TCP أو استخدام تعمية ما بعد الكمّ، دون حزمة خارجية |
+| Security library<br>مكتبة الأمان | عندما يحتاج برنامجك إلى تشفير البيانات أو التواصل عبر TCP أو استخدام تعمية ما بعد الكمّ |
 | Obfuscate, Anti-tamper (C#‎)<br>التعمية، الحماية من العبث (C#‎) | عندما ينبغي للبرنامج C#‎ النهائي أن يُخفي سلاسله ويرفض العمل تحت منقّح |
 
 ## 5. رسم البرنامج
@@ -447,7 +447,7 @@ index OrdersByState on Orders: State
 
 يمكن أيضا استخدام ChatGPT وLe Chat وClaude وGemini وCopilot وDeepSeek وGrok وPerplexity وQwen وKimi كصفحات ويب. لا يمكنها قراءة مجلدك: ينسخ MCPSoftMaker الطلب والتصميم، وتلصقهما في الصفحة، ثم تضع ملفات الإجابة في مجلد الشيفرة المصدرية.
 
-لم يُجرَّب مع MCPSoftMaker إلا Claude Code. تُشغَّل الوكلاء الآخرون كما ورد في وثائق منتجيها في ديسمبر 2026، وقد تتغير.
+تُشغَّل الوكلاء الآخرون كما ورد في وثائق منتجيها في ديسمبر 2026، وقد تتغير.
 
 جدول الوكلاء وطريقة تثبيتهم في الفصل 11 من [الدليل المرجعي](Guide.md).
 
@@ -520,7 +520,7 @@ index OrdersByState on Orders: State
 
 1. اختر **WINDOWS** أو **LINUX** أو **MACOS** أو كلها معا.
 2. راجع الاسم والإصدار والناشر والإشعار الذي يجب قبوله والأيقونة.
-3. اختر توقيعا إن كانت لديك شهادة، ثم انقر **CREATE**. لا تُجرى الاختبارات إلا إذا حددت **Run the tests of the program first**. ولا تظهر أي نافذة أوامر أثناء التثبيت ولا عند بدء البرنامج.
+3. اختر توقيعا إن كانت لديك شهادة، ثم انقر **CREATE**. لا تُجرى الاختبارات إلا إذا حددت **Run the tests of the program first**. ولا تظهر أي نافذة أوامر أثناء التثبيت ولا عند بدء البرنامج. في برنامج C#‎ حدد **Encrypt the strings in the source code** لتشفير نصوص البرنامج (AES-256-GCM). يجري ذلك على نسخة: لا تتغير شيفرتك المصدرية. تبقى الثوابت والسمات والنصوص المركبة (`$"…"`) مقروءة.
 
 | البرنامج | الأنظمة | ما يحتاجه مستخدمه |
 | --- | --- | --- |

@@ -60,7 +60,7 @@ git config --global user.email "you@example.com"
 
 [Installation](../../Installation) フォルダーからお使いのシステムのインストーラーをダウンロードし、[インストールガイド](Installation.md)に従います。ソースコードは非公開のリポジトリにあります。
 
-**デモ版。** これらのインストーラーには MCPSoftMaker のデモ版が入っています。全機能を 10 分間使えます。その後、再び起動するまで 10 分待ちます。ウィンドウを閉じても 10 分は進み続け、MCP サーバーも同じ時間を共有します。プロジェクトは保存され、作成したプログラムに時間制限はありません。
+**デモとライセンスキー。** これらのインストーラーには MCPSoftMaker の通常版が入っています。ライセンスキーがない場合はデモとして動作し、全機能を 10 分間使えます。その後、再び起動するまで 10 分待ちます。ウィンドウを閉じても 10 分は進み続け、MCP サーバーも同じ時間を共有します。プロジェクトは保存され、作成したプログラムに時間制限はありません。起動時にライセンスキーを入力すると、時間制限はなくなります。以前のプログラム「MCPSoftMaker Demo」がある場合は、アンインストールしてください。プロジェクトは残ります。
 
 ### 2.3 アイコン付きでインストールする
 
@@ -68,9 +68,9 @@ MCPSoftMaker をインストールしたら、アイコンから起動します�
 
 | システム | アイコン | プログラムのフォルダー |
 | --- | --- | --- |
-| Windows | デスクトップ | `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo` |
-| Linux とその他の Unix | アプリケーションのメニュー。ターミナルでは `~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker-demo` |
-| macOS | ホームフォルダーの「アプリケーション」フォルダー | `~/Applications/MCPSoftMaker Demo.app` |
+| Windows | デスクトップ | `%LOCALAPPDATA%\Programs\MCPSoftMaker` |
+| Linux とその他の Unix | アプリケーションのメニュー。ターミナルでは `~/.local/opt/mcpsoftmaker/MCPSoftMaker` | `~/.local/opt/mcpsoftmaker` |
+| macOS | ホームフォルダーの「アプリケーション」フォルダー | `~/Applications/MCPSoftMaker.app` |
 
 ### 2.4 言語を選ぶ
 
@@ -97,11 +97,11 @@ MCPSoftMaker をインストールしたら、アイコンから起動します�
 ```
 
 # Windows (PowerShell)
-claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp
+claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp
 # Linux
 claude mcp add --scope user softmaker -- ~/.local/bin/mcpsoftmaker --mcp
 # macOS
-claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp
+claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Contents/MacOS/MCPSoftMaker --mcp
 ```
 
 Claude Code を再起動し、「MCPSoftMaker を開いて」と頼みます。
@@ -238,7 +238,7 @@ MCPSoftMaker は名前から型とリンクを推測します：*Date* は日付
 | REST API server in C#<br>C# の REST API サーバー | 他のプログラムやスマートフォンからモデルやエージェントを使う必要がある |
 | Ready-made screens<br>既製の画面 | 科学、管理業務、金融、動画と音声、ゲームのいずれかの分野が合っている |
 | AI agents, Claude Code tools<br>AI エージェント、Claude Code ツール | 必要なものがすでに決まっている。どちらも後から追加できます |
-| Security library<br>セキュリティライブラリ | プログラムが、データの暗号化、TCP での通信、または後量子暗号を、外部パッケージなしで必要とするとき |
+| Security library<br>セキュリティライブラリ | プログラムが、データの暗号化、TCP での通信、または後量子暗号を必要とするとき |
 | Obfuscate, Anti-tamper (C#)<br>難読化、改ざん防止（C#） | 完成した C# プログラムが、その文字列を隠し、デバッガーの下での実行を拒むべきとき |
 
 ## 5. プログラムを描く
@@ -433,7 +433,7 @@ Claude Code はプロジェクトのファイルを変更し、ビルド、テ�
 
 ChatGPT、Le Chat、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity、Qwen、Kimi はウェブページとしても使えます。フォルダーは読めないため、MCPSoftMaker が依頼と設計をコピーします。それをページに貼り付け、回答のファイルをソースフォルダーに入れてください。
 
-MCPSoftMaker と一緒に試したのは Claude Code だけです。ほかのエージェントは、2026 年 12 月時点の開発元のドキュメントに従って起動します。今後変わる可能性があります。
+ほかのエージェントは、2026 年 12 月時点の開発元のドキュメントに従って起動します。今後変わる可能性があります。
 
 エージェントの一覧とインストール方法は、[リファレンスガイド](Guide.md)の第 11 章にあります。
 
@@ -506,7 +506,7 @@ MCPSoftMaker は、第 6 章のフレームワークを使い、C# と Python �
 
 1. **WINDOWS**、**LINUX**、**MACOS**、またはすべてを選びます。
 2. 名前、バージョン、発行者、同意が必要な告知、アイコンを確認します。
-3. 証明書があれば署名を選び、**CREATE** をクリックします。**Run the tests of the program first** にチェックを入れない限り、テストは実行されません。インストール中もプログラムの起動時も、コンソールウィンドウは表示されません。
+3. 証明書があれば署名を選び、**CREATE** をクリックします。**Run the tests of the program first** にチェックを入れない限り、テストは実行されません。インストール中もプログラムの起動時も、コンソールウィンドウは表示されません。C# のプログラムでは、**Encrypt the strings in the source code** にチェックを入れると、プログラムの文字列を暗号化します（AES-256-GCM）。コピーに対して行うため、元のソースコードは変わりません。定数、属性、補間文字列（`$"…"`）は読めるまま残ります。
 
 | プログラム | システム | 利用者に必要なもの |
 | --- | --- | --- |

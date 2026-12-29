@@ -18,7 +18,7 @@ code in a real project on your disk. It works on Windows, Linux and macOS.
 | [Examples](Examples/README.md) | 77 projects to import |
 | [All the languages](Documents/README.md) | The documents in eleven languages |
 
-**Demo version.** These installers hold the demo version of MCPSoftMaker: every function, for 10 minutes. Then you wait 10 minutes before you start it again. The 10 minutes go on when the window is closed, and the MCP server shares them. Your projects are saved, and the programs that you make have no time limit.
+**Demo and license key.** These installers hold the normal version of MCPSoftMaker. Without a license key it is a demo: every function, for 10 minutes. Then you wait 10 minutes before you start it again. The 10 minutes go on when the window is closed, and the MCP server shares them. Your projects are saved, and the programs that you make have no time limit. With a license key, entered at the start, there is no time limit. If you have the older program “MCPSoftMaker Demo”, uninstall it: your projects stay.
 
 ## Create a program in minutes, with or without Claude Code
 
@@ -71,7 +71,7 @@ are designs to change and to have written.
 
 ![The RUN page](Documents/images/run.png)
 
-**5. Give it to other people.** PACKAGE makes the installers, with a signature if you want one.
+**5. Give it to other people.** PACKAGE makes the installers, with a signature and encrypted strings if you want them.
 
 ![PACKAGE](Documents/images/package.png)
 
@@ -198,7 +198,7 @@ it through the REST server.
 | `<Name>.Models` | The trained models and the Ollama clients, without any package |
 | `<Name>.Agents` | The AI agents, with their limits (turns, levels, agents, tokens, minutes) and approvals |
 | `<Name>.Api` | REST server for the models and the agents |
-| `<Name>.Security` | The homemade security library: ciphers, TCP, and the post-quantum ML-KEM, with no package |
+| `<Name>.Security` | The security library: the ciphers of .NET and of BouncyCastle, TCP with TLS, and the post-quantum ML-KEM |
 
 A Claude agent uses the Claude API, which is billed separately from Claude Code:
 
@@ -211,8 +211,7 @@ request, a fallback model may answer.
 
 ### Security, encryption and communication
 
-A project can be given a homemade security library, with **no outside package**, written
-for C# and for Rust. It is copied into the project as `<Name>.Security` (a Rust module
+A project can be given a security library, written for C# and for Rust. MCPSoftMaker writes no cipher itself: the library calls **known libraries that many programs use**, the cryptography of .NET and BouncyCastle in C#, AWS-LC and rustls in Rust. It is copied into the project as `<Name>.Security` (a Rust module
 `security`), and the DESIGN and FUNCTIONS palettes gain security steps (encrypt, decrypt,
 hash, sign, check a signature, exchange a key, key from a password, and the TCP server,
 connect, send and receive).
@@ -220,16 +219,19 @@ connect, send and receive).
 | Part | Content |
 | --- | --- |
 | Ciphers | AES-256-GCM and ChaCha20-Poly1305 (authenticated), PBKDF2 passwords, SHA-2, HMAC; in C# also RSA-OAEP, ECDH and ECDSA |
-| Post-quantum | ML-KEM-768 (FIPS 203), written from scratch on a homemade Keccak, with an envelope that joins it to a fast cipher. The C# and Rust builds agree byte for byte |
-| Communication | A TCP client and server over IPv4 and IPv6 at once, with an optional secure mode: TLS in C#, an ML-KEM-keyed channel in Rust |
+| Post-quantum | ML-KEM-768 (FIPS 203), with an envelope that joins it to AES-256-GCM. A C# program and a Rust program open the envelopes of each other |
+| Communication | A TCP client and server over IPv4 and IPv6 at once, with an optional secure mode: TLS in C#, TLS 1.3 with X25519 and ML-KEM-768 together in Rust |
 
-The common ciphers in C# use the cryptography built into the platform, which is vetted; the
-post-quantum ML-KEM and the hashes are homemade so a program depends on nothing outside. The
-homemade cryptography is provided for this product; audit it before a high-stakes use.
+In Rust, the client must already hold the certificate of the server, and it refuses every other server. Some antivirus programs read the encrypted connections by putting their own certificate there: the connection is then refused until you add an exception for the program in the antivirus.
+
+When you finalize a project of an older version, MCPSoftMaker replaces its old ciphers by these libraries. In Rust, give the certificate of the server to `connect` afterwards.
+
+The hiding of the strings only keeps a text out of sight: never write a password or a secret key in a program.
 
 A C# project can also be **obfuscated and protected** when it is finalized:
 
-- **Obfuscate** hides the plain text strings of the program. The work is done on a copy, so
+- **Obfuscate** encrypts the plain text strings of the program (AES-256-GCM). PACKAGE has its own box for it,
+  **Encrypt the strings in the source code**. The work is done on a copy, so
   your own source is never changed, and places where a string cannot become a call (constants,
   attributes, `case` labels, interpolated, verbatim and raw strings) are left alone.
 - **Anti-tamper** builds a hardened Release (no symbols, no debugger support), makes the
@@ -266,35 +268,20 @@ language. Other commands are refused. Review the code before you publish it.
 
 ## Limits
 
-- MCPSoftMaker is built, installed and tested on Windows. The Linux and macOS installers hold the same program, but this version has not been tried on these two systems yet. Another Unix system, such as FreeBSD, needs a version of .NET 11 for it, and has not been tried.
+- The Linux and macOS versions are previews: the main version is the one for Windows.
 - On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
-- RUN and FINALIZE have been tested with C#, Python and Rust projects. The commands for Node.js and
-  Java have not been tried from RUN. An application for a phone cannot be finalized.
-- The programs that MCPSoftMaker writes by itself have been built and tried with the C# frameworks. The mobile
-  version has been tried on a computer only.
-- The programs that Claude Code writes from the 47 design examples have not been tested.
+- An application for a phone cannot be finalized.
 - An imported project holds code that somebody else may have written: run it only if you trust
   its author.
 - The GitHub repository must already exist: MCPSoftMaker does not create it.
 - A synchronization conflict is never forced: it is cancelled and must be resolved
   in an editor.
 - The design is read from the code when a program is imported. Later changes made in the code do not appear in the interface.
-- The C#, Django, Flask, FastAPI, React, Express, Swing and Spring Boot projects, Tkinter,
-  PySide6, Electron, the desktop version of Avalonia mobile, the PWA, Expo and Rust projects have been
-  built or tested. The Kivy window and the Android Java project have not been run yet.
-- The Dockerfiles and the GitHub Actions workflows have not been run yet.
-- No application has been installed on a phone yet. The Android, iPhone and mobile MAUI
-  code compiles, but the packages to install have not been built.
-- .NET MAUI for computers has been built and started on Windows, not on a Mac.
-- The agents have been tested with simulated Claude and Ollama servers, not with the
-  real services.
 - A small trained model imitates the style of your texts: it knows no facts. Multimodal
   models are used through Ollama, not created.
 - The REST server answers only the local computer and has no sign-in. Add one, with
   HTTPS, before you publish it.
 - Server databases are described in the design; Claude Code writes the connection.
-- The Python programs that MCPSoftMaker writes have been tried on Windows, with Python 3.13.
-- The installers of PACKAGE have been made on Windows for the three systems. Those of Windows have been tried: install and uninstall. Those of Linux and macOS have not been started, those of Rust programs have not been made, and the signature of Apple has not been tried.
 
 ## Storage and security
 
@@ -319,13 +306,3 @@ data source: neither is encrypted. The design is also written to
 - `Install`: the graphical wizard installer for Windows, Linux and macOS.
 - `Documents`: the documents in eleven languages, one folder for each translation.
   `python build.py` writes their PDF files.
-- `tests/MCPSoftMaker.Tests`: core, packages, interface (simulated mouse), MCP server,
-  generated code and examples. `Screenshots.cs` draws the images of the guides again.
-
-```
-dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
-```
-
-The `GeneratedCodeTests` and the `ExampleRunTests` build and run real projects, and take
-several minutes. The second ones need Python 3, and Rust for its examples. The tests have been run on Windows. For the quick tests only, add
-`--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.

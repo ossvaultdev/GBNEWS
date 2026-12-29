@@ -100,7 +100,7 @@ MCPSoftMaker 是二合一的程序：
 | Screen system<br>屏幕系统 | 桌面应用可用独立窗口、MDI 或工作区；手机可用层叠屏幕或底部选项卡 |
 | Main data storage<br>主要数据存储 | SQLite、PostgreSQL、SQL Server、MySQL、JSON、CSV 或 XML |
 | Optional components<br>可选组件 | Claude Code 编写程序时添加的库。“Free only”会隐藏付费组件。将指针停在组件上，即可阅读它的用途 |
-| Security<br>安全 | 自制的安全库，对 C# 还包括字符串的混淆和防篡改保护 |
+| Security<br>安全 | 安全库，对 C# 还包括字符串的混淆和防篡改保护 |
 | Editor<br>编辑器 | 在电脑上找到的 Visual Studio Code、Cursor、Visual Studio 或 Rider。前两者会安装该语言的扩展 |
 
 ### 快速创建
@@ -135,7 +135,7 @@ MCPSoftMaker 根据名称推断类型和链接：*Date* 是日期，*Orders* 中
 | `<Name>.Models` | 训练好的模型和 Ollama 客户端，不需要任何软件包 |
 | `<Name>.Agents`, `<Name>.AgentApp` | AI 代理，以及在终端中运行它们的程序 |
 | `<Name>.Api` | 供其他两者使用的 REST 服务器 |
-| `<Name>.Security` | 自制的安全库：各种密码、TCP 以及后量子 ML-KEM，不依赖任何包 |
+| `<Name>.Security` | 安全库：.NET 和 BouncyCastle 的密码、带 TLS 的 TCP，以及后量子 ML-KEM |
 
 C# 程序直接使用它们。Python、TypeScript、Java 或 Rust 程序通过 REST 服务器使用它们。安全库也为 Rust 编写，作为项目中的 `security` 模块。
 
@@ -413,7 +413,7 @@ ChatGPT、Le Chat、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity、Q
 
 有些智能体只有在可以不经询问运行任何命令时才能工作。在您勾选允许的复选框之前，MCPSoftMaker 不会启动它们。请只在可以用 Git 恢复的项目中这样做。
 
-只有 Claude Code 与 MCPSoftMaker 一起试用过。其他智能体按其开发商 2026 年 12 月的文档启动，今后可能有变化。
+其他智能体按其开发商 2026 年 12 月的文档启动，今后可能有变化。
 
 支持 MCP 服务器的智能体也可以使用 MCPSoftMaker 的工具：给它命令 `MCPSoftMaker --mcp`，并写出程序的完整路径。
 
@@ -478,7 +478,7 @@ MCPSoftMaker 用 C# 和 Python 编写整个程序，框架见第 11 章。对于
 
 1. 选择 **WINDOWS**、**LINUX**、**MACOS** 或全部。
 2. 检查名称、版本、发布者、需接受的声明和图标。
-3. 如果您有证书，请选择签名，然后单击 **CREATE**。除非勾选 **Run the tests of the program first**，否则不会运行测试。安装过程中和程序启动时都不会出现控制台窗口。
+3. 如果您有证书，请选择签名，然后单击 **CREATE**。除非勾选 **Run the tests of the program first**，否则不会运行测试。安装过程中和程序启动时都不会出现控制台窗口。对于 C# 程序，勾选 **Encrypt the strings in the source code** 可加密程序中的文本（AES-256-GCM）。操作在副本上进行：您的源代码不会改变。常量、特性和插值文本（`$"…"`）仍可读。
 
 | 程序 | 系统 | 其用户需要什么 |
 | --- | --- | --- |
@@ -593,9 +593,9 @@ REMOVE 从数据库中删除项目及其请求和已定稿的程序。不会触�
 
 | 安装 | 命令 |
 | --- | --- |
-| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker Demo\MCPSoftMaker.exe" --mcp` |
-| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker-demo/MCPSoftMaker --mcp` |
-| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker Demo.app"/Contents/MacOS/MCPSoftMaker --mcp` |
+| Windows (PowerShell) | `claude mcp add --scope user softmaker -- "$env:LOCALAPPDATA\Programs\MCPSoftMaker\MCPSoftMaker.exe" --mcp` |
+| Linux | `claude mcp add --scope user softmaker -- ~/.local/opt/mcpsoftmaker/MCPSoftMaker --mcp` |
+| macOS | `claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Contents/MacOS/MCPSoftMaker --mcp` |
 
 | 工具 | 作用 |
 | --- | --- |
@@ -657,7 +657,7 @@ SYNCHRONIZE 会记录更改，获取 GitHub 上的更改，然后发送您的更
 | 已定稿的 C# 和 Rust 程序 | `apps`，位于数据库旁边 |
 | 界面语言 | `language.txt`，位于数据库旁边 |
 | 界面视图 | `view.txt`，位于数据库旁边 |
-| 已安装的程序和示例 | Windows 上为 `%LOCALAPPDATA%\Programs\MCPSoftMaker Demo`，Linux 上为 `~/.local/opt/mcpsoftmaker-demo`，macOS 上为 `~/Applications/MCPSoftMaker Demo.app` |
+| 已安装的程序和示例 | Windows 上为 `%LOCALAPPDATA%\Programs\MCPSoftMaker`，Linux 上为 `~/.local/opt/mcpsoftmaker`，macOS 上为 `~/Applications/MCPSoftMaker.app` |
 | Claude Code 读取的设计 | `.softmaker/DESIGN.md`，位于每个项目中 |
 | 代理的参数 | `.softmaker/agents`，位于项目中 |
 | Claude Code 的工具 | `.claude` 和 `.mcp.json`，位于项目中 |
@@ -678,15 +678,19 @@ SYNCHRONIZE 会记录更改，获取 GitHub 上的更改，然后发送您的更
 
 ### 安全、加密与通信
 
-可以为项目加入一个自制的安全库，**不依赖外部包**，为 C# 和 Rust 编写。它会以 `<Name>.Security` 复制到项目中（Rust 中为 `security` 模块），并且 DESIGN 和 FUNCTIONS 调色板会获得安全步骤（加密、解密、哈希、签名、验证签名、交换密钥、由密码派生密钥，以及 TCP 服务器、连接、发送和接收）。
+可以为项目加入一个安全库，为 C# 和 Rust 编写。MCPSoftMaker 自己不编写任何密码算法：该库调用**许多程序都在使用的知名库**，C# 中是 .NET 的密码学和 BouncyCastle，Rust 中是 AWS-LC 和 rustls。它会以 `<Name>.Security` 复制到项目中（Rust 中为 `security` 模块），并且 DESIGN 和 FUNCTIONS 调色板会获得安全步骤（加密、解密、哈希、签名、验证签名、交换密钥、由密码派生密钥，以及 TCP 服务器、连接、发送和接收）。
 
 | 部分 | 内容 |
 | --- | --- |
 | 密码 | AES-256-GCM 和 ChaCha20-Poly1305（带认证）、PBKDF2 口令、SHA-2、HMAC；在 C# 中还有 RSA-OAEP、ECDH 和 ECDSA |
-| 后量子 | ML-KEM-768（FIPS 203），在自制的 Keccak 上从零编写，并用一个信封将它与快速密码结合。C# 和 Rust 的构建逐字节一致 |
-| 通信 | 同时在 IPv4 和 IPv6 上的 TCP 客户端与服务器，带可选的安全模式：C# 中用 TLS，Rust 中用以 ML-KEM 为密钥的通道 |
+| 后量子 | ML-KEM-768（FIPS 203），并用一个信封将它与 AES-256-GCM 结合。C# 程序和 Rust 程序可以互相打开对方的信封 |
+| 通信 | 同时在 IPv4 和 IPv6 上的 TCP 客户端与服务器，带可选的安全模式：C# 中用 TLS，Rust 中用同时采用 X25519 和 ML-KEM-768 的 TLS 1.3 |
 
-C# 中常见的密码使用平台内置的、经过验证的密码学；后量子 ML-KEM 和哈希是自制的，使程序不依赖任何外部之物。自制的密码学是为本产品提供的；在高风险使用之前请先审计它。
+在 Rust 中，客户端必须事先持有服务器的证书，并拒绝其他任何服务器。有些杀毒软件会换上自己的证书来读取加密连接：这时连接会被拒绝，直到你在杀毒软件中为该程序添加例外。
+
+当你完成一个旧版本的项目时，MCPSoftMaker 会用这些库替换其旧的密码算法。在 Rust 中，之后请把服务器的证书传给 `connect`。
+
+隐藏字符串只是让文本不被直接看到：绝不要在程序中写入密码或密钥。
 
 C# 项目在最终化时还可以被**混淆和保护**。混淆会隐藏程序的明文字符串，在一份副本上进行，使你自己的源代码绝不会被改动。防篡改会构建一个无符号的加固 Release 版本，使程序拒绝在调试器下运行，并用它自己的哈希封印它。托管程序无法保守真正的秘密：因此这些只能阻止随意的篡改和普通的调试，而不能阻止有耐心的逆向工程师。
 
@@ -722,32 +726,15 @@ FUNCTIONS 工具板有一个 **Email** 组，让程序能够以客户端、服�
 | `src/MCPSoftMaker` | 窗口（Avalonia）和 MCP 服务器 |
 | `src/MCPSoftMaker/Languages` | 界面的译文：每种语言一个文件，以英文文本为键 |
 | `Examples` | 示例 |
-| `tests/MCPSoftMaker.Tests` | 测试 |
 | `Documents` | 十一种语言的文档、其图片，以及生成 PDF 文件的 `build.py` |
-
-```
-dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
-```
-
-如只运行快速测试，请添加 `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`。
 
 ## 21. 限制
 
 - 导入程序时会从代码中读取设计。之后在代码中所做的更改不会显示在界面中。
 - 必须先在 GitHub 上创建 GitHub 仓库。
-- MCPSoftMaker 自行编写的程序已用第 11 章列出的 C# 框架构建并试用。移动版本仅在计算机上试用过。
-- MCPSoftMaker 在 Windows 上构建、安装并测试。Linux 和 macOS 的安装程序包含同一个程序，但此版本尚未在这两个系统上试过。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
+- Linux 和 macOS 版本是预览版：主要版本是 Windows 版。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
-- 30 个完整示例已构建，测试通过。47 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
-- RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令与其 README 中的相同，但尚未从 RUN 中试过。
-- Kivy 窗口和 Android Java 项目尚未运行过。尚未在手机上安装过任何应用。用于电脑的 .NET MAUI 已在 Windows 上启动，未在 Mac 上测试。
-- Dockerfile 和 GitHub Actions 工作流尚未运行过。
-- 代理是用模拟的 Claude 和 Ollama 服务器测试的。
 - 以英文界面和英文文档为准：译文由 Claude 撰写，未经母语人士审核。
-- MCPSoftMaker 编写的 Python 程序已在 Windows 上用 Python 3.13 试用。
-- 串口使用模拟设备试验过，MQTT 使用测试服务器试验过：没有连接过真实的电路板或 GPS 接收器。
-- PACKAGE 的安装程序已在 Windows 上为三种系统制作。Windows 的安装程序已试用：安装和卸载。Linux 和 macOS 的尚未启动过，Rust 程序的尚未制作过，Apple 的签名尚未试用。
-- 只有 Claude Code 与 MCPSoftMaker 一起试用过。其他智能体按其开发商 2026 年 12 月的文档启动，今后可能有变化。
 - 发布之前，请务必检查和测试生成的代码。
 
 ## 附录 A. 框架及其命令

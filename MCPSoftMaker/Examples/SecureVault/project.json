@@ -2,7 +2,7 @@
   "format": 1,
   "name": "SecureVault",
   "category": "Security",
-  "description": "A vault that encrypts your notes with a password, and signs and checks a text, with the homemade security library.",
+  "description": "A vault that encrypts your notes with a password, and signs and checks a text, with the security library.",
   "guide": "The Security library is already turned on, with obfuscation and anti-tamper. The steps use AES-256-GCM, a key from the password with PBKDF2, a SHA-256 fingerprint, and a signature. No password is ever stored.",
   "type": "Gui",
   "navigation": "Windows",
