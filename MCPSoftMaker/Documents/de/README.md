@@ -203,7 +203,7 @@ Claude kann die Oberfläche öffnen, ein Beispiel importieren, Projekte anlegen,
 
 ## Grenzen
 
-- MCPSoftMaker wird unter Windows, Linux (Ubuntu) und macOS von GitHub Actions kompiliert, installiert und getestet. Unter macOS laufen alle Tests außer dem, der prüft, ob das Layout in allen Sprachen gleich ist, da dieser von der Textmessung des Systems abhängt. Unter Linux und macOS hat noch niemand sein Fenster von Hand benutzt. Ein anderes Unix-System wie FreeBSD braucht eine eigene Version von .NET 11 und wurde nicht ausprobiert.
+- MCPSoftMaker wird unter Windows kompiliert, installiert und getestet. Die Installationsprogramme für Linux und macOS enthalten dasselbe Programm, aber diese Version wurde auf diesen beiden Systemen noch nicht ausprobiert. Ein anderes Unix-System wie FreeBSD braucht eine eigene Version von .NET 11 und wurde nicht ausprobiert.
 - Unter Linux und macOS beendet **STOP** ein finalisiertes Programm mit Fenster sofort, ohne nach dem Speichern zu fragen.
 - RUN und FINALIZE wurden mit C#-, Python- und Rust-Projekten getestet. Die Befehle für Node.js und Java wurden aus RUN noch nicht ausprobiert. Eine Anwendung für ein Telefon kann nicht finalisiert werden.
 - Die Programme, die MCPSoftMaker selbst schreibt, wurden mit den C#-Frameworks gebaut und ausprobiert. Die mobile Version wurde nur auf einem Computer ausprobiert.
@@ -248,4 +248,4 @@ Setzen Sie `MCPSOFTMAKER_DB`, um eine andere Datei zu verwenden. Die finalisiert
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
-Die `GeneratedCodeTests` und die `ExampleRunTests` kompilieren und starten echte Projekte und dauern mehrere Minuten. Die zweiten brauchen Python 3 und für seine Beispiele Rust. GitHub Actions führt alle Tests unter Windows, Linux und macOS aus. Nur für die schnellen Tests fügen Sie `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"` hinzu.
+Die `GeneratedCodeTests` und die `ExampleRunTests` kompilieren und starten echte Projekte und dauern mehrere Minuten. Die zweiten brauchen Python 3 und für seine Beispiele Rust. Die Tests wurden unter Windows ausgeführt. Nur für die schnellen Tests fügen Sie `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"` hinzu.

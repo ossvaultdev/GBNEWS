@@ -203,7 +203,7 @@ Claude は、インターフェースを開く、サンプルをインポート�
 
 ## 制限
 
-- MCPSoftMaker は GitHub Actions により Windows、Linux（Ubuntu）、macOS でビルド、インストール、テストされています。macOS では、各言語でレイアウトが同じかを確認するテスト（システムの文字計測に依存します）以外は、すべてのテストが実行されます。Linux と macOS では、ウィンドウを実際に手で操作した人はまだいません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
+- MCPSoftMaker は Windows でビルド、インストール、テストされています。Linux と macOS のインストーラーには同じプログラムが入っていますが、このバージョンはこの 2 つのシステムではまだ試していません。FreeBSD など他の Unix システムには専用の .NET 11 が必要で、試していません。
 - Linux と macOS では、**STOP** はウィンドウを持つファイナライズ済みプログラムを、保存の確認なしにすぐ終了します。
 - RUN と FINALIZE は C#、Python、Rust のプロジェクトでテスト済みです。Node.js と Java のコマンドは RUN からは試していません。スマートフォン用アプリはファイナライズできません。
 - MCPSoftMaker が自分で書くプログラムは、C# のフレームワークでビルドして試しました。モバイル版はコンピューターでのみ試しました。
@@ -248,4 +248,4 @@ Claude は、インターフェースを開く、サンプルをインポート�
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
-`GeneratedCodeTests` と `ExampleRunTests` は実際のプロジェクトをビルドして実行するため、数分かかります。後者には Python 3 が、その Rust のサンプルには Rust が必要です。GitHub Actions はすべてのテストを Windows、Linux、macOS で実行します。短時間のテストだけを実行するには、`--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"` を追加します。
+`GeneratedCodeTests` と `ExampleRunTests` は実際のプロジェクトをビルドして実行するため、数分かかります。後者には Python 3 が、その Rust のサンプルには Rust が必要です。テストは Windows で実行しました。短時間のテストだけを実行するには、`--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"` を追加します。

@@ -203,7 +203,7 @@ O Claude pode abrir a interface, importar um exemplo, criar, duplicar e exportar
 
 ## Limites
 
-- O MCPSoftMaker é compilado, instalado e testado no Windows, no Linux (Ubuntu) e no macOS pelo GitHub Actions. No macOS são executados todos os testes exceto o que verifica se a disposição é a mesma em todos os idiomas, que depende da medição do texto do sistema. No Linux e no macOS, ninguém usou ainda a sua janela à mão. Outro sistema Unix, como o FreeBSD, precisa de uma versão do .NET 11 para ele, e não foi experimentado.
+- O MCPSoftMaker é compilado, instalado e testado no Windows. Os instaladores para Linux e macOS contêm o mesmo programa, mas esta versão ainda não foi experimentada nesses dois sistemas. Outro sistema Unix, como o FreeBSD, precisa de uma versão do .NET 11 para ele, e não foi experimentado.
 - No Linux e no macOS, **STOP** termina logo um programa finalizado que tem uma janela, sem perguntar se quer guardar.
 - RUN e FINALIZE foram testados com projetos C#, Python e Rust. Os comandos para Node.js e Java não foram experimentados a partir de RUN. Uma aplicação para telefone não pode ser finalizada.
 - Os programas que o MCPSoftMaker escreve sozinho foram construídos e experimentados com os frameworks C#. A versão móvel só foi experimentada num computador.
@@ -248,4 +248,4 @@ Defina `MCPSOFTMAKER_DB` para usar outro ficheiro. Os programas C# e Rust finali
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
-Os `GeneratedCodeTests` e os `ExampleRunTests` compilam e executam projetos reais, e demoram vários minutos. Os segundos precisam do Python 3, e do Rust para os seus exemplos. O GitHub Actions executa todos os testes no Windows, no Linux e no macOS. Só para os testes rápidos, adicione `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
+Os `GeneratedCodeTests` e os `ExampleRunTests` compilam e executam projetos reais, e demoram vários minutos. Os segundos precisam do Python 3, e do Rust para os seus exemplos. Os testes foram executados no Windows. Só para os testes rápidos, adicione `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.

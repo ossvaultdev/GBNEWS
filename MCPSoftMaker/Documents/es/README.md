@@ -203,7 +203,7 @@ Claude puede abrir la interfaz, importar un ejemplo, crear, duplicar y exportar 
 
 ## Límites
 
-- GitHub Actions compila, instala y prueba MCPSoftMaker en Windows, Linux (Ubuntu) y macOS. En macOS se ejecutan todas las pruebas salvo la que comprueba que la disposición es la misma en todos los idiomas, que depende de la medición del texto del sistema. En Linux y macOS, nadie ha usado todavía su ventana a mano. Otro sistema Unix, como FreeBSD, necesita una versión de .NET 11 para él, y no se ha probado.
+- MCPSoftMaker se compila, se instala y se prueba en Windows. Los instaladores de Linux y macOS contienen el mismo programa, pero esta versión todavía no se ha probado en estos dos sistemas. Otro sistema Unix, como FreeBSD, necesita una versión de .NET 11 para él, y no se ha probado.
 - En Linux y macOS, **STOP** cierra enseguida un programa finalizado que tiene una ventana, sin preguntar si se guarda.
 - RUN y FINALIZE se han probado con proyectos C#, Python y Rust. Los comandos para Node.js y Java no se han probado desde RUN. Una aplicación para teléfono no se puede finalizar.
 - Los programas que MCPSoftMaker escribe por sí mismo se han construido y probado con los frameworks de C#. La versión móvil solo se ha probado en un ordenador.
@@ -248,4 +248,4 @@ Defina `MCPSOFTMAKER_DB` para usar otro archivo. Los programas C# y Rust finaliz
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
-Los `GeneratedCodeTests` y los `ExampleRunTests` compilan y ejecutan proyectos reales, y tardan varios minutos. Los segundos necesitan Python 3, y Rust para sus ejemplos. GitHub Actions ejecuta todas las pruebas en Windows, Linux y macOS. Para las pruebas rápidas solamente, añada `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
+Los `GeneratedCodeTests` y los `ExampleRunTests` compilan y ejecutan proyectos reales, y tardan varios minutos. Los segundos necesitan Python 3, y Rust para sus ejemplos. Las pruebas se han ejecutado en Windows. Para las pruebas rápidas solamente, añada `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.

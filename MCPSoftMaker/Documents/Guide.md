@@ -734,7 +734,7 @@ For the quick tests only, add `--filter "FullyQualifiedName!~GeneratedCode&Fully
 - The design is read from the code when a program is imported. Later changes made in the code do not appear in the interface.
 - A GitHub repository must be created on GitHub first.
 - The programs that MCPSoftMaker writes by itself have been built and tried with the C# frameworks listed in chapter 11. The mobile version has been tried on a computer only.
-- MCPSoftMaker is built, installed and tested on Windows, Linux (Ubuntu) and macOS by GitHub Actions. On macOS, every test runs except the one that checks the layout is the same in every language, which depends on the text measurement of the system. On Linux and macOS, nobody has used its window by hand yet. Another Unix system, such as FreeBSD, needs a version of .NET 11 for it, and has not been tried.
+- MCPSoftMaker is built, installed and tested on Windows. The Linux and macOS installers hold the same program, but this version has not been tried on these two systems yet. Another Unix system, such as FreeBSD, needs a version of .NET 11 for it, and has not been tried.
 - On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
 - The 30 working examples have been built, and their tests pass. The 47 designs have been imported; the programs that Claude Code writes from them have not been tested.
 - RUN and FINALIZE have been tested with C#, Python and Rust projects. The commands for Node.js and Java are the ones of their README, but have not been tried from RUN.

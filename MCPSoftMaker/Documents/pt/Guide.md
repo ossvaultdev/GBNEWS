@@ -736,7 +736,7 @@ Só para os testes rápidos, adicione `--filter "FullyQualifiedName!~GeneratedCo
 - O desenho é lido do código quando se importa um programa. As alterações feitas depois no código não aparecem na interface.
 - Um repositório GitHub tem de ser criado primeiro no GitHub.
 - Os programas que o MCPSoftMaker escreve sozinho foram construídos e experimentados com os frameworks C# indicados no capítulo 11. A versão móvel só foi experimentada num computador.
-- O MCPSoftMaker é compilado, instalado e testado no Windows, no Linux (Ubuntu) e no macOS pelo GitHub Actions. No macOS são executados todos os testes exceto o que verifica se a disposição é a mesma em todos os idiomas, que depende da medição do texto do sistema. No Linux e no macOS, ninguém usou ainda a sua janela à mão. Outro sistema Unix, como o FreeBSD, precisa de uma versão do .NET 11 para ele, e não foi experimentado.
+- O MCPSoftMaker é compilado, instalado e testado no Windows. Os instaladores para Linux e macOS contêm o mesmo programa, mas esta versão ainda não foi experimentada nesses dois sistemas. Outro sistema Unix, como o FreeBSD, precisa de uma versão do .NET 11 para ele, e não foi experimentado.
 - No Linux e no macOS, **STOP** termina logo um programa finalizado que tem uma janela, sem perguntar se quer guardar.
 - Os 30 exemplos completos foram compilados, e os seus testes passam. Os 47 designs foram importados; os programas que o Claude Code escreve a partir deles não foram testados.
 - RUN e FINALIZE foram testados com projetos C#, Python e Rust. Os comandos para Node.js e Java são os do seu README, mas não foram experimentados a partir de RUN.

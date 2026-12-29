@@ -209,7 +209,7 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 ## الحدود
 
-- تبني GitHub Actions برنامج MCPSoftMaker وتثبّته وتختبره على Windows وLinux ‏(Ubuntu) وmacOS. وعلى macOS تُشغَّل جميع الاختبارات ما عدا الاختبار الذي يتحقق من أن التخطيط نفسه في كل اللغات، لأنه يعتمد على قياس النص في النظام. ولم يستخدم أحد نافذته يدويًا بعد على Linux وmacOS. ويحتاج أي نظام Unix آخر، مثل FreeBSD، إلى إصدار ‎.NET 11 خاص به، ولم يُجرَّب.
+- يُبنى MCPSoftMaker ويُثبَّت ويُختبر على Windows. ويحتوي مثبّتا Linux وmacOS على البرنامج نفسه، لكن هذا الإصدار لم يُجرَّب بعد على هذين النظامين. ويحتاج أي نظام Unix آخر، مثل FreeBSD، إلى إصدار ‎.NET 11 خاص به، ولم يُجرَّب.
 - على Linux وmacOS، يُنهي **STOP** البرنامج المعتمد ذا النافذة فورًا، دون السؤال عن الحفظ.
 - اختُبر RUN وFINALIZE مع مشاريع C#‎ وPython وRust. أما أوامر Node.js وJava فلم تُجرَّب من RUN. ولا يمكن اعتماد تطبيق مخصص للهاتف.
 - بُنيت البرامج التي يكتبها MCPSoftMaker بنفسه وجُربت مع أطر C#. جُربت نسخة الهاتف على حاسوب فقط.
@@ -258,6 +258,6 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 
 </div>
 
-تبني `GeneratedCodeTests` و`ExampleRunTests` مشاريع حقيقية وتشغّلها، وتستغرق عدة دقائق. وتحتاج الثانية إلى Python 3، وإلى Rust لأمثلته. وتشغّل GitHub Actions كل الاختبارات على Windows وLinux وmacOS. للاختبارات السريعة فقط، أضف `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
+تبني `GeneratedCodeTests` و`ExampleRunTests` مشاريع حقيقية وتشغّلها، وتستغرق عدة دقائق. وتحتاج الثانية إلى Python 3، وإلى Rust لأمثلته. شُغِّلت الاختبارات على Windows. للاختبارات السريعة فقط، أضف `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
 
 </div>

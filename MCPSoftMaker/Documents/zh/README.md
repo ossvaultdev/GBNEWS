@@ -203,7 +203,7 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 
 ## 限制
 
-- GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
+- MCPSoftMaker 在 Windows 上构建、安装并测试。Linux 和 macOS 的安装程序包含同一个程序，但此版本尚未在这两个系统上试过。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
 - RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令尚未从 RUN 中试过。手机应用无法定稿。
 - MCPSoftMaker 自行编写的程序已用 C# 框架构建并试用。移动版本仅在计算机上试用过。
@@ -248,4 +248,4 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
-`GeneratedCodeTests` 和 `ExampleRunTests` 会构建并运行真实项目，需要几分钟。后者需要 Python 3，其中的 Rust 示例还需要 Rust。GitHub Actions 会在 Windows、Linux 和 macOS 上运行所有测试。如只运行快速测试，请添加 `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`。
+`GeneratedCodeTests` 和 `ExampleRunTests` 会构建并运行真实项目，需要几分钟。后者需要 Python 3，其中的 Rust 示例还需要 Rust。这些测试已在 Windows 上运行。如只运行快速测试，请添加 `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`。

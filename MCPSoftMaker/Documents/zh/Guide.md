@@ -736,7 +736,7 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 - 导入程序时会从代码中读取设计。之后在代码中所做的更改不会显示在界面中。
 - 必须先在 GitHub 上创建 GitHub 仓库。
 - MCPSoftMaker 自行编写的程序已用第 11 章列出的 C# 框架构建并试用。移动版本仅在计算机上试用过。
-- GitHub Actions 会在 Windows、Linux（Ubuntu）和 macOS 上构建、安装并测试 MCPSoftMaker。在 macOS 上，除了检查各语言下布局是否一致的那个测试（它取决于系统的文本测量）之外，其余所有测试都会运行。在 Linux 和 macOS 上，还没有人实际操作过它的窗口。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
+- MCPSoftMaker 在 Windows 上构建、安装并测试。Linux 和 macOS 的安装程序包含同一个程序，但此版本尚未在这两个系统上试过。FreeBSD 等其他 Unix 系统需要有对应的 .NET 11 版本，尚未试过。
 - 在 Linux 和 macOS 上，**STOP** 会立即结束已定稿的窗口程序，不会询问是否保存。
 - 30 个完整示例已构建，测试通过。47 个设计已导入；Claude Code 根据它们编写的程序尚未测试。
 - RUN 和 FINALIZE 已用 C#、Python 和 Rust 项目测试。Node.js 和 Java 的命令与其 README 中的相同，但尚未从 RUN 中试过。

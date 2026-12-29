@@ -266,8 +266,7 @@ language. Other commands are refused. Review the code before you publish it.
 
 ## Limits
 
-- MCPSoftMaker is built, installed and tested on Windows, Linux (Ubuntu) and macOS by GitHub Actions. On macOS, every test runs except the one that checks the layout is the same in every language, which depends on the text measurement of the system. On Linux and macOS, nobody has used
-  its window by hand yet. Another Unix system, such as FreeBSD, needs a version of .NET 11 for it, and has not been tried.
+- MCPSoftMaker is built, installed and tested on Windows. The Linux and macOS installers hold the same program, but this version has not been tried on these two systems yet. Another Unix system, such as FreeBSD, needs a version of .NET 11 for it, and has not been tried.
 - On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
 - RUN and FINALIZE have been tested with C#, Python and Rust projects. The commands for Node.js and
   Java have not been tried from RUN. An application for a phone cannot be finalized.
@@ -328,5 +327,5 @@ dotnet test MCPSoftMaker/tests/MCPSoftMaker.Tests
 ```
 
 The `GeneratedCodeTests` and the `ExampleRunTests` build and run real projects, and take
-several minutes. The second ones need Python 3, and Rust for its examples. GitHub Actions runs all the tests on Windows, Linux and macOS. For the quick tests only, add
+several minutes. The second ones need Python 3, and Rust for its examples. The tests have been run on Windows. For the quick tests only, add
 `--filter "FullyQualifiedName!~GeneratedCode&FullyQualifiedName!~ExampleRun"`.
