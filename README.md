@@ -22,7 +22,8 @@ git clone https://github.com/ossvaultdev/GBNEWS.git
 cd GBNEWS
 ```
 
-`OmniAIStudio.slnx` contains all four applications. Build everything and run
+`OmniAIStudio.slnx` contains DPRMS, LM Market Pulse and OmniAI Studio. MCPSoftMaker has its
+own [installers](./MCPSoftMaker/Installation/README.md). Build everything and run
 the tests with:
 
 ```powershell
