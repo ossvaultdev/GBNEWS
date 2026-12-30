@@ -13,7 +13,7 @@ MCPSoftMaker ist ein grafisches Programm und ein MCP-Server für Claude Code. Si
 | [Installationsanleitung](Installation.md) ([PDF](Installation.pdf)) | Das Programm herunterladen, installieren und mit Claude verbinden |
 | [Benutzerhandbuch](UserGuide.md) ([PDF](UserGuide.pdf)) | Das Programm installieren und benutzen, Schritt für Schritt |
 | [Referenzhandbuch](Guide.md) ([PDF](Guide.pdf)) | Jede Seite, jede Option, jedes Format und jede Grenze |
-| [Beispiele](../../Examples/README.md) | 77 Projekte zum Importieren (auf Englisch) |
+| [Beispiele](../../Examples/README.md) | 76 Projekte zum Importieren (auf Englisch) |
 | [Alle Sprachen](../README.md) | Die Dokumente in elf Sprachen |
 
 **Demo und Lizenzschlüssel.** Diese Installationsprogramme enthalten die normale Version von MCPSoftMaker. Ohne Lizenzschlüssel ist sie eine Demo: alle Funktionen, 10 Minuten lang. Danach warten Sie 10 Minuten, bevor Sie sie erneut starten. Die 10 Minuten laufen weiter, wenn das Fenster geschlossen ist, und der MCP-Server teilt sie. Ihre Projekte sind gespeichert, und die Programme, die Sie erstellen, haben kein Zeitlimit. Mit einem Lizenzschlüssel, den Sie beim Start eingeben, gibt es kein Zeitlimit. Wenn Sie das ältere Programm „MCPSoftMaker Demo“ haben, deinstallieren Sie es: Ihre Projekte bleiben.
@@ -44,7 +44,7 @@ Schreiben Sie, was das Programm verwaltet, sehen Sie dabei seine Bildschirme, pr
 
 ## Ein Rundgang in Bildern
 
-**1. Beginnen Sie mit einem Beispiel oder einem neuen Projekt.** 30 Beispiele sind vollständige Programme mit ihren Tests, und 47 sind Entwürfe zum Ändern und Schreibenlassen.
+**1. Beginnen Sie mit einem Beispiel oder einem neuen Projekt.** 29 Beispiele sind vollständige Programme mit ihren Tests, und 47 sind Entwürfe zum Ändern und Schreibenlassen.
 
 ![Die Seite EXAMPLES](../images/examples.png)
 
@@ -97,7 +97,7 @@ Schreiben Sie, was das Programm verwaltet, sehen Sie dabei seine Bildschirme, pr
 - **APPLICATIONS**: die finalisierten Programme mit Version und Notizen, zum Starten, Beenden, Aktualisieren oder Entfernen.
 - **PROJECTS**: die Projekte der Datenbank duplizieren, umbenennen, exportieren, importieren oder entfernen. Ein exportiertes Projekt ist eine einzige `.softmaker`-Datei, mit oder ohne Quellcode. Geheimnisse und von Git ignorierte Dateien bleiben draußen.
 - **Elf Sprachen**: Die Oberfläche startet auf Englisch. Die Liste oben rechts stellt sie auf Französisch, Deutsch, Italienisch, Spanisch, Portugiesisch, Chinesisch, Japanisch, Arabisch, Russisch oder Hindi um, und jede Seite behält ihren Aufbau.
-- **EXAMPLES**: 77 Projekte für jedes Framework, im Ordner [Examples](../../Examples/README.md).
+- **EXAMPLES**: 76 Projekte für jedes Framework, im Ordner [Examples](../../Examples/README.md).
 
 ### Desktop-Anwendungen
 

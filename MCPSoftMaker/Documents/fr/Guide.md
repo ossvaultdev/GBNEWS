@@ -564,7 +564,7 @@ Supprime définitivement le dessin, le dossier du projet et son dépôt sur GitH
 
 *EXAMPLES.*
 
-77 exemples couvrent tous les frameworks et ces domaines : premiers pas, intelligence artificielle, entreprise, finance, jeux, médias, applications mobiles, science et éducation, sécurité, API web et sites web. 30 sont des programmes complets avec leurs tests ; 47 sont des designs. La liste complète est dans `MCPSoftMaker/Examples/README.md`.
+76 exemples couvrent tous les frameworks et ces domaines : premiers pas, intelligence artificielle, entreprise, finance, jeux, médias, applications mobiles, science et éducation, sécurité, API web et sites web. 29 sont des programmes complets avec leurs tests ; 47 sont des designs. La liste complète est dans `MCPSoftMaker/Examples/README.md`.
 
 Un exemple est un dossier avec le même contenu qu'un projet exporté. Pour ajouter le vôtre :
 

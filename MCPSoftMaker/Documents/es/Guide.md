@@ -564,7 +564,7 @@ Elimina para siempre el diseño, la carpeta del proyecto y su repositorio en Git
 
 *EXAMPLES.*
 
-77 ejemplos cubren todos los frameworks y estos campos: primeros pasos, inteligencia artificial, empresa, finanzas, juegos, medios, aplicaciones móviles, ciencia y educación, seguridad, API web y sitios web. 30 son programas completos con sus pruebas; 47 son diseños. La lista completa está en `MCPSoftMaker/Examples/README.md`.
+76 ejemplos cubren todos los frameworks y estos campos: primeros pasos, inteligencia artificial, empresa, finanzas, juegos, medios, aplicaciones móviles, ciencia y educación, seguridad, API web y sitios web. 29 son programas completos con sus pruebas; 47 son diseños. La lista completa está en `MCPSoftMaker/Examples/README.md`.
 
 Un ejemplo es una carpeta con el mismo contenido que un proyecto exportado. Para añadir el suyo:
 

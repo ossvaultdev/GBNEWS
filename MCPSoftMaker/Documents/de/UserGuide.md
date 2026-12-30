@@ -132,15 +132,15 @@ Ihre Projekte bleiben erhalten. Die Datenbank einer früheren Version wird beim 
 *Die Beispiele, mit dem, was mit jedem zu tun ist und was es enthält.*
 
 1. Klicken Sie links auf **EXAMPLES**.
-2. Wählen Sie in der ersten Liste **Working programs**, dann **ContactsApi**. Die rechte Seite erklärt das Beispiel.
+2. Wählen Sie in der ersten Liste **Working programs**, dann **BooksApi**. Die rechte Seite erklärt das Beispiel.
 3. Behalten Sie den Namen oder geben Sie Ihren ein, wählen Sie den lokalen Ordner (**local folder**) und klicken Sie auf **IMPORT THIS EXAMPLE**. Das Projekt bekommt darin seinen eigenen Ordner.
 4. Der Arbeitsbereich des Projekts öffnet sich. Klicken Sie in der schwarzen Leiste auf **RUN**, dann auf die Schaltfläche **RUN**.
 5. Das erste Kompilieren dauert etwas länger. Wenn der Server bereit ist, erscheint **OPEN IN BROWSER**: Klicken Sie darauf.
 6. Klicken Sie auf **STOP**, wenn Sie fertig sind.
 
-Es gibt 77 Beispiele:
+Es gibt 76 Beispiele:
 
-- **WORKING PROGRAM** (30): Der Code und seine Tests sind enthalten. Sie brauchen kein Claude-Konto.
+- **WORKING PROGRAM** (29): Der Code und seine Tests sind enthalten. Sie brauchen kein Claude-Konto.
 - **DESIGN** (47): Die Bildschirme, Verbindungen, Funktionen und Daten sind gezeichnet, und das Projekt beginnt mit einem leeren ersten Bildschirm. Ändern Sie den Entwurf nach Wunsch und lassen Sie dann Claude Code das Programm schreiben (Kapitel 6).
 
 Ein **DESIGN**-Beispiel ist eine Struktur, kein fertiges Programm. Öffnen Sie nach dem Import **CODE AGENT**, klicken Sie auf **WHOLE DESIGN** und dann auf **GENERATE**, um das fertige Programm zu erhalten. MCPSoftMaker erinnert Sie daran.
@@ -155,7 +155,7 @@ Gute Beispiele für den Anfang:
 | --- | --- |
 | Calculator, TaskList, TextEditor | Wie ein kleines Desktop-Programm aufgebaut ist |
 | NotesSite, Guestbook | Eine Website, die Daten speichert |
-| ContactsApi, WeatherStationApi | Eine Web-API und ihre Tests |
+| BooksApi, WeatherStationApi | Eine Web-API und ihre Tests |
 | InventoryAdmin | Eine Website mit Verwaltungsseite. Legen Sie zuerst Ihr Konto an: siehe die Anleitung des Beispiels |
 | PointOfSale | Ein vollständiger Entwurf mit einer Bedingung, die zwei Wege hat |
 | DocumentAssistant, ResearchTeam | Ein KI-Agent in einem Programm |

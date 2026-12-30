@@ -13,7 +13,7 @@ MCPSoftMaker es un programa gráfico y un servidor MCP para Claude Code. Usted d
 | [Guía de instalación](Installation.md) ([PDF](Installation.pdf)) | Cómo descargar e instalar el programa, y conectarlo a Claude |
 | [Guía de usuario](UserGuide.md) ([PDF](UserGuide.pdf)) | Cómo instalar y usar el programa, paso a paso |
 | [Guía de referencia](Guide.md) ([PDF](Guide.pdf)) | Cada página, opción, formato y límite |
-| [Ejemplos](../../Examples/README.md) | 77 proyectos para importar (en inglés) |
+| [Ejemplos](../../Examples/README.md) | 76 proyectos para importar (en inglés) |
 | [Todos los idiomas](../README.md) | Los documentos en once idiomas |
 
 **Demostración y clave de licencia.** Estos instaladores contienen la versión normal de MCPSoftMaker. Sin clave de licencia es una demostración: todas las funciones, durante 10 minutos. Después hay que esperar 10 minutos para volver a iniciarla. Los 10 minutos siguen contando con la ventana cerrada, y el servidor MCP los comparte. Sus proyectos quedan guardados, y los programas que usted crea no tienen límite de tiempo. Con una clave de licencia, que se introduce al iniciar, no hay límite de tiempo. Si tiene el programa anterior «MCPSoftMaker Demo», desinstálelo: sus proyectos se conservan.
@@ -44,7 +44,7 @@ Escriba lo que gestiona el programa, vea sus pantallas mientras escribe, pruébe
 
 ## Un recorrido en imágenes
 
-**1. Empieza con un ejemplo o con un proyecto nuevo.** 30 ejemplos son programas completos con sus pruebas y 47 son diseños para modificar y mandar a escribir.
+**1. Empieza con un ejemplo o con un proyecto nuevo.** 29 ejemplos son programas completos con sus pruebas y 47 son diseños para modificar y mandar a escribir.
 
 ![La página EXAMPLES](../images/examples.png)
 
@@ -97,7 +97,7 @@ Escriba lo que gestiona el programa, vea sus pantallas mientras escribe, pruébe
 - **APPLICATIONS**: los programas finalizados, con su versión y sus notas, para iniciar, detener, actualizar o quitar.
 - **PROJECTS**: duplique, cambie el nombre, exporte, importe o quite los proyectos de la base de datos. Un proyecto exportado es un solo archivo `.softmaker`, con o sin su código fuente. Los secretos y los archivos ignorados por Git quedan fuera.
 - **Once idiomas**: la interfaz empieza en inglés. La lista de arriba a la derecha la cambia a francés, alemán, italiano, español, portugués, chino, japonés, árabe, ruso o hindi, y cada página conserva la misma disposición.
-- **EXAMPLES**: 77 proyectos para todos los frameworks, en la carpeta [Examples](../../Examples/README.md).
+- **EXAMPLES**: 76 proyectos para todos los frameworks, en la carpeta [Examples](../../Examples/README.md).
 
 ### Aplicaciones de escritorio
 

@@ -132,15 +132,15 @@ Sus proyectos se conservan. La base de datos de una versión anterior se actuali
 *Los ejemplos, con lo que hay que hacer con cada uno y lo que contiene.*
 
 1. Haga clic en **EXAMPLES**, a la izquierda.
-2. Elija **Working programs** en la primera lista y luego **ContactsApi**. La parte derecha explica el ejemplo.
+2. Elija **Working programs** en la primera lista y luego **BooksApi**. La parte derecha explica el ejemplo.
 3. Conserve el nombre o escriba el suyo, elija la carpeta local (**local folder**) y haga clic en **IMPORT THIS EXAMPLE**. El proyecto recibe su propia carpeta dentro.
 4. Se abre el espacio de trabajo del proyecto. Haga clic en **RUN** en la barra negra y luego en el botón **RUN**.
 5. La primera compilación tarda un poco más. Cuando el servidor está listo, aparece **OPEN IN BROWSER**: haga clic en él.
 6. Haga clic en **STOP** cuando haya terminado.
 
-Hay 77 ejemplos:
+Hay 76 ejemplos:
 
-- **WORKING PROGRAM** (30): el código y sus pruebas están incluidos. No necesitan cuenta de Claude.
+- **WORKING PROGRAM** (29): el código y sus pruebas están incluidos. No necesitan cuenta de Claude.
 - **DESIGN** (47): las pantallas, los enlaces, las funciones y los datos están dibujados, y el proyecto empieza con una primera pantalla vacía. Cambie el diseño como quiera y deje que Claude Code escriba el programa (capítulo 6).
 
 Un ejemplo **DESIGN** es una estructura, no un programa terminado. Después de importarlo, abra **CODE AGENT**, haga clic en **WHOLE DESIGN** y luego en **GENERATE** para obtener el programa terminado. MCPSoftMaker se lo recuerda.
@@ -155,7 +155,7 @@ Buenos ejemplos para empezar:
 | --- | --- |
 | Calculator, TaskList, TextEditor | Cómo se organiza un pequeño programa de escritorio |
 | NotesSite, Guestbook | Un sitio web que guarda datos |
-| ContactsApi, WeatherStationApi | Una API web y sus pruebas |
+| BooksApi, WeatherStationApi | Una API web y sus pruebas |
 | InventoryAdmin | Un sitio con una página de administración. Cree primero su cuenta: vea su guía |
 | PointOfSale | Un diseño completo, con una condición que tiene dos caminos |
 | DocumentAssistant, ResearchTeam | Un agente de IA en un programa |

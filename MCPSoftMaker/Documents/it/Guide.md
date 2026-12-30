@@ -564,7 +564,7 @@ Elimina per sempre il disegno, la cartella del progetto e il suo repository su G
 
 *EXAMPLES.*
 
-77 esempi coprono ogni framework e questi settori: primi passi, intelligenza artificiale, aziende, finanza, giochi, media, applicazioni mobili, scienza e istruzione, sicurezza, API web e siti web. 30 sono programmi funzionanti con i loro test; 47 sono disegni. L'elenco completo è in `MCPSoftMaker/Examples/README.md`.
+76 esempi coprono ogni framework e questi settori: primi passi, intelligenza artificiale, aziende, finanza, giochi, media, applicazioni mobili, scienza e istruzione, sicurezza, API web e siti web. 29 sono programmi funzionanti con i loro test; 47 sono disegni. L'elenco completo è in `MCPSoftMaker/Examples/README.md`.
 
 Un esempio è una cartella con lo stesso contenuto di un progetto esportato. Per aggiungere il tuo:
 

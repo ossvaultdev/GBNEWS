@@ -132,15 +132,15 @@ I tuoi progetti sono conservati. Il database di una versione precedente si aggio
 *Gli esempi, con che cosa fare di ognuno e che cosa contiene.*
 
 1. Fai clic su **EXAMPLES** a sinistra.
-2. Scegli **Working programs** nel primo elenco, poi **ContactsApi**. La parte destra spiega l'esempio.
+2. Scegli **Working programs** nel primo elenco, poi **BooksApi**. La parte destra spiega l'esempio.
 3. Conserva il nome o inserisci il tuo, scegli la **cartella locale** e fai clic su **IMPORT THIS EXAMPLE**. Il progetto riceve la propria cartella al suo interno.
 4. Si apre lo spazio di lavoro del progetto. Fai clic su **RUN** nella barra nera, poi sul pulsante **RUN**.
 5. La prima compilazione richiede un po' più di tempo. Quando il server è pronto, appare **OPEN IN BROWSER**: fai clic.
 6. Fai clic su **STOP** quando hai finito.
 
-Ci sono 77 esempi:
+Ci sono 76 esempi:
 
-- **WORKING PROGRAM** (30): il codice e i suoi test sono inclusi. Non serve un account Claude.
+- **WORKING PROGRAM** (29): il codice e i suoi test sono inclusi. Non serve un account Claude.
 - **DESIGN** (47): le schermate, i collegamenti, le funzioni e i dati sono disegnati, e il progetto si avvia con una prima schermata vuota. Modifica il disegno come vuoi, poi fai scrivere il programma a Claude Code (capitolo 6).
 
 Un esempio **DESIGN** è una struttura, non un programma finito. Dopo l'importazione apri **CODE AGENT**, fai clic su **WHOLE DESIGN**, poi su **GENERATE**, per ottenere il programma finito. MCPSoftMaker te lo ricorda.
@@ -155,7 +155,7 @@ Buoni esempi per cominciare:
 | --- | --- |
 | Calculator, TaskList, TextEditor | Come è organizzato un piccolo programma desktop |
 | NotesSite, Guestbook | Un sito web che conserva dati |
-| ContactsApi, WeatherStationApi | Un'API web e i suoi test |
+| BooksApi, WeatherStationApi | Un'API web e i suoi test |
 | InventoryAdmin | Un sito con una pagina di amministrazione. Crea prima il tuo account: vedi la sua guida |
 | PointOfSale | Un disegno completo, con una condizione che ha due percorsi |
 | DocumentAssistant, ResearchTeam | Un agente IA in un programma |

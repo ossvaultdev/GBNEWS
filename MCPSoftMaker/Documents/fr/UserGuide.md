@@ -132,15 +132,15 @@ Vos projets sont conservés. La base de données d'une version antérieure est m
 *Les exemples, avec ce qu'il faut faire de chacun et ce qu'il contient.*
 
 1. Cliquez sur **EXAMPLES** à gauche.
-2. Choisissez **Working programs** dans la première liste, puis **ContactsApi**. La partie droite explique l'exemple.
+2. Choisissez **Working programs** dans la première liste, puis **BooksApi**. La partie droite explique l'exemple.
 3. Gardez le nom ou entrez le vôtre, choisissez le dossier local (**local folder**) et cliquez sur **IMPORT THIS EXAMPLE**. Le projet reçoit son propre dossier à l'intérieur.
 4. L'espace de travail du projet s'ouvre. Cliquez sur **RUN** dans la barre noire, puis sur le bouton **RUN**.
 5. La première compilation est un peu plus longue. Quand le serveur est prêt, **OPEN IN BROWSER** apparaît : cliquez dessus.
 6. Cliquez sur **STOP** quand vous avez fini.
 
-Il y a 77 exemples :
+Il y a 76 exemples :
 
-- **WORKING PROGRAM** (30) : le code et ses tests sont inclus. Aucun compte Claude n'est nécessaire.
+- **WORKING PROGRAM** (29) : le code et ses tests sont inclus. Aucun compte Claude n'est nécessaire.
 - **DESIGN** (47) : les écrans, liens, fonctions et données sont dessinés, et le projet commence par un premier écran vide. Modifiez le design comme vous voulez, puis laissez Claude Code écrire le programme (chapitre 6).
 
 Un exemple **DESIGN** est une structure, pas un programme fini. Après l'importation, ouvrez **CODE AGENT**, cliquez sur **WHOLE DESIGN**, puis sur **GENERATE**, pour obtenir le programme fini. MCPSoftMaker vous le rappelle.
@@ -155,7 +155,7 @@ De bons exemples pour commencer :
 | --- | --- |
 | Calculator, TaskList, TextEditor | Comment est organisé un petit programme de bureau |
 | NotesSite, Guestbook | Un site web qui garde des données |
-| ContactsApi, WeatherStationApi | Une API web et ses tests |
+| BooksApi, WeatherStationApi | Une API web et ses tests |
 | InventoryAdmin | Un site avec une page d'administration. Créez d'abord votre compte : voyez son guide |
 | PointOfSale | Un design complet, avec une condition à deux chemins |
 | DocumentAssistant, ResearchTeam | Un agent IA dans un programme |

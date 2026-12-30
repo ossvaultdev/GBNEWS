@@ -564,7 +564,7 @@ Elimina para sempre o desenho, a pasta do projeto e o seu repositório no GitHub
 
 *EXAMPLES.*
 
-77 exemplos cobrem todos os frameworks e estas áreas: primeiros passos, inteligência artificial, empresa, finanças, jogos, multimédia, aplicações móveis, ciência e educação, segurança, API web e sites web. 30 são programas completos com os seus testes; 47 são designs. A lista completa está em `MCPSoftMaker/Examples/README.md`.
+76 exemplos cobrem todos os frameworks e estas áreas: primeiros passos, inteligência artificial, empresa, finanças, jogos, multimédia, aplicações móveis, ciência e educação, segurança, API web e sites web. 29 são programas completos com os seus testes; 47 são designs. A lista completa está em `MCPSoftMaker/Examples/README.md`.
 
 Um exemplo é uma pasta com o mesmo conteúdo que um projeto exportado. Para adicionar o seu:
 

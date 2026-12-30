@@ -142,15 +142,15 @@ claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Conte
 *الأمثلة، مع ما يجب فعله بكل منها وما يحتويه.*
 
 1. انقر على **EXAMPLES** في اليسار.
-2. اختر **Working programs** في القائمة الأولى، ثم **ContactsApi**. يشرح الجانب الأيمن المثال.
+2. اختر **Working programs** في القائمة الأولى، ثم **BooksApi**. يشرح الجانب الأيمن المثال.
 3. أبقِ الاسم أو أدخل اسمًا من عندك، واختر المجلد المحلي (**local folder**) وانقر على **IMPORT THIS EXAMPLE**. يحصل المشروع على مجلده الخاص في داخله.
 4. تُفتح مساحة عمل المشروع. انقر على **RUN** في الشريط الأسود، ثم على الزر **RUN**.
 5. يستغرق البناء الأول وقتًا أطول قليلًا. عندما يصبح الخادم جاهزًا، يظهر **OPEN IN BROWSER**: انقر عليه.
 6. انقر على **STOP** عند الانتهاء.
 
-يوجد 77 مثالًا:
+يوجد 76 مثالًا:
 
-- **WORKING PROGRAM** ‏(30): الشيفرة واختباراتها مضمّنة. لا حاجة إلى حساب Claude.
+- **WORKING PROGRAM** ‏(29): الشيفرة واختباراتها مضمّنة. لا حاجة إلى حساب Claude.
 - **DESIGN** ‏(47): الشاشات والروابط والدوال والبيانات مرسومة، ويبدأ المشروع بشاشة أولى فارغة. غيّر التصميم كما تشاء، ثم دع Claude Code يكتب البرنامج (الفصل 6).
 
 مثال **DESIGN** هو بنية وليس برنامجًا مكتملًا. بعد الاستيراد، افتح **CODE AGENT** وانقر **WHOLE DESIGN** ثم **GENERATE** للحصول على البرنامج المكتمل. ويذكّرك MCPSoftMaker بذلك.
@@ -165,7 +165,7 @@ claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Conte
 | --- | --- |
 | Calculator, TaskList, TextEditor | كيف يُنظَّم برنامج سطح مكتب صغير |
 | NotesSite, Guestbook | موقع ويب يحفظ البيانات |
-| ContactsApi, WeatherStationApi | واجهة API للويب واختباراتها |
+| BooksApi, WeatherStationApi | واجهة API للويب واختباراتها |
 | InventoryAdmin | موقع فيه صفحة إدارة. أنشئ حسابك أولًا: انظر دليل المثال |
 | PointOfSale | تصميم كامل فيه شرط له مساران |
 | DocumentAssistant, ResearchTeam | وكيل ذكاء اصطناعي داخل برنامج |

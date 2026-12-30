@@ -132,15 +132,15 @@ claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Conte
 *示例，以及每个示例的用法和内容。*
 
 1. 单击左侧的 **EXAMPLES**。
-2. 在第一个列表中选择 **Working programs**，然后选择 **ContactsApi**。右侧会说明该示例。
+2. 在第一个列表中选择 **Working programs**，然后选择 **BooksApi**。右侧会说明该示例。
 3. 保留名称或输入您自己的名称，选择本地文件夹（**local folder**），然后单击 **IMPORT THIS EXAMPLE**。项目会在其中获得自己的文件夹。
 4. 项目的工作区会打开。单击黑色栏中的 **RUN**，然后单击 **RUN** 按钮。
 5. 第一次构建时间稍长。服务器就绪后会出现 **OPEN IN BROWSER**：单击它。
 6. 完成后单击 **STOP**。
 
-共有 77 个示例：
+共有 76 个示例：
 
-- **WORKING PROGRAM**（30 个）：包含代码及其测试。不需要 Claude 账户。
+- **WORKING PROGRAM**（29 个）：包含代码及其测试。不需要 Claude 账户。
 - **DESIGN**（47 个）：屏幕、链接、函数和数据都已绘制，项目从一个空白的首屏开始。按您的意愿修改设计，然后让 Claude Code 编写程序（第 6 章）。
 
 **DESIGN** 示例是一个结构，而不是完成的程序。导入后，打开 **CODE AGENT**，单击 **WHOLE DESIGN**，再单击 **GENERATE**，即可得到完成的程序。MCPSoftMaker 会提醒您。
@@ -155,7 +155,7 @@ claude mcp add --scope user softmaker -- ~/"Applications/MCPSoftMaker.app"/Conte
 | --- | --- |
 | Calculator, TaskList, TextEditor | 小型桌面程序的组织方式 |
 | NotesSite, Guestbook | 保存数据的网站 |
-| ContactsApi, WeatherStationApi | Web API 及其测试 |
+| BooksApi, WeatherStationApi | Web API 及其测试 |
 | InventoryAdmin | 带管理页面的网站。请先创建您的账户：参见其说明 |
 | PointOfSale | 完整的设计，其中的条件有两条路径 |
 | DocumentAssistant, ResearchTeam | 程序中的 AI 代理 |

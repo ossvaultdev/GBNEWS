@@ -130,15 +130,15 @@ Your projects are kept. The database of an earlier version is updated by itself 
 *The examples, with what to do with each one and what it holds.*
 
 1. Click **EXAMPLES** on the left.
-2. Choose **Working programs** in the first list, then **ContactsApi**. The right side explains the example.
+2. Choose **Working programs** in the first list, then **BooksApi**. The right side explains the example.
 3. Keep the name or enter yours, choose the **local folder** and click **IMPORT THIS EXAMPLE**. The project gets its own folder inside.
 4. The workspace of the project opens. Click **RUN** in the black bar, then the button **RUN**.
 5. The first build takes a little longer. When the server is ready, **OPEN IN BROWSER** appears: click it.
 6. Click **STOP** when you have finished.
 
-There are 77 examples:
+There are 76 examples:
 
-- **WORKING PROGRAM** (30): the code and its tests are included. They need no Claude account.
+- **WORKING PROGRAM** (29): the code and its tests are included. They need no Claude account.
 - **DESIGN** (47): the screens, links, functions and data are drawn, and the project starts with an empty first screen. Change the design as you like, then let Claude Code write the program (chapter 6).
 
 A **DESIGN** example is a structure, not a finished program. After the import, open **CODE AGENT**, click **WHOLE DESIGN**, then **GENERATE**, to get the finished program. MCPSoftMaker reminds you of it.
@@ -153,7 +153,7 @@ Good examples to begin with:
 | --- | --- |
 | Calculator, TaskList, TextEditor | How a small desktop program is organized |
 | NotesSite, Guestbook | A web site that keeps data |
-| ContactsApi, WeatherStationApi | A web API and its tests |
+| BooksApi, WeatherStationApi | A web API and its tests |
 | InventoryAdmin | A site with an administration page. Create your account first: see its guide |
 | PointOfSale | A complete design, with a condition that has two paths |
 | DocumentAssistant, ResearchTeam | An AI agent in a program |

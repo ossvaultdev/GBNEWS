@@ -132,15 +132,15 @@ MCPSoftMaker と、それを使用中の Claude Code セッションを閉じて
 *サンプルの一覧。それぞれの使い方と内容が表示されます。*
 
 1. 左側の **EXAMPLES** をクリックします。
-2. 最初のリストで **Working programs** を選び、次に **ContactsApi** を選びます。右側にサンプルの説明が表示されます。
+2. 最初のリストで **Working programs** を選び、次に **BooksApi** を選びます。右側にサンプルの説明が表示されます。
 3. 名前をそのまま使うか自分の名前を入力し、ローカルフォルダー（**local folder**）を選んで **IMPORT THIS EXAMPLE** をクリックします。その中にプロジェクト専用のフォルダーが作られます。
 4. プロジェクトのワークスペースが開きます。黒いバーの **RUN** をクリックし、次に **RUN** ボタンをクリックします。
 5. 最初のビルドは少し時間がかかります。サーバーの準備ができると **OPEN IN BROWSER** が表示されるので、クリックします。
 6. 終わったら **STOP** をクリックします。
 
-サンプルは 77 個あります：
+サンプルは 76 個あります：
 
-- **WORKING PROGRAM**（30 個）：コードとテストが含まれています。Claude アカウントは不要です。
+- **WORKING PROGRAM**（29 個）：コードとテストが含まれています。Claude アカウントは不要です。
 - **DESIGN**（47 個）：画面、リンク、関数、データが描かれており、プロジェクトは空の最初の画面から始まります。デザインを自由に変更し、Claude Code にプログラムを書かせてください（第 6 章）。
 
 **DESIGN** の例は構造であり、完成したプログラムではありません。取り込んだ後、**CODE AGENT** を開き、**WHOLE DESIGN**、**GENERATE** の順にクリックすると、完成したプログラムになります。MCPSoftMaker がこれをお知らせします。
@@ -155,7 +155,7 @@ MCPSoftMaker と、それを使用中の Claude Code セッションを閉じて
 | --- | --- |
 | Calculator, TaskList, TextEditor | 小さなデスクトッププログラムの構成 |
 | NotesSite, Guestbook | データを保存する Web サイト |
-| ContactsApi, WeatherStationApi | Web API とそのテスト |
+| BooksApi, WeatherStationApi | Web API とそのテスト |
 | InventoryAdmin | 管理ページのあるサイト。最初にアカウントを作成してください。手順はサンプルの説明にあります |
 | PointOfSale | 2 つの経路を持つ条件を含む完全なデザイン |
 | DocumentAssistant, ResearchTeam | プログラム内の AI エージェント |

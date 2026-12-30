@@ -132,15 +132,15 @@ Os seus projetos são conservados. A base de dados de uma versão anterior é at
 *Os exemplos, com o que fazer com cada um e o que ele contém.*
 
 1. Clique em **EXAMPLES**, à esquerda.
-2. Escolha **Working programs** na primeira lista e depois **ContactsApi**. O lado direito explica o exemplo.
+2. Escolha **Working programs** na primeira lista e depois **BooksApi**. O lado direito explica o exemplo.
 3. Mantenha o nome ou escreva o seu, escolha a pasta local (**local folder**) e clique em **IMPORT THIS EXAMPLE**. O projeto recebe a sua própria pasta lá dentro.
 4. O espaço de trabalho do projeto abre-se. Clique em **RUN** na barra preta e depois no botão **RUN**.
 5. A primeira compilação demora um pouco mais. Quando o servidor está pronto, aparece **OPEN IN BROWSER**: clique nele.
 6. Clique em **STOP** quando terminar.
 
-Há 77 exemplos:
+Há 76 exemplos:
 
-- **WORKING PROGRAM** (30): o código e os seus testes estão incluídos. Não precisam de conta Claude.
+- **WORKING PROGRAM** (29): o código e os seus testes estão incluídos. Não precisam de conta Claude.
 - **DESIGN** (47): os ecrãs, as ligações, as funções e os dados estão desenhados, e o projeto começa com um primeiro ecrã vazio. Altere o design como quiser e deixe o Claude Code escrever o programa (capítulo 6).
 
 Um exemplo **DESIGN** é uma estrutura, não um programa acabado. Depois da importação, abra **CODE AGENT**, clique em **WHOLE DESIGN** e depois em **GENERATE** para obter o programa acabado. O MCPSoftMaker lembra-lho.
@@ -155,7 +155,7 @@ Bons exemplos para começar:
 | --- | --- |
 | Calculator, TaskList, TextEditor | Como é organizado um pequeno programa de secretária |
 | NotesSite, Guestbook | Um site web que guarda dados |
-| ContactsApi, WeatherStationApi | Uma API web e os seus testes |
+| BooksApi, WeatherStationApi | Uma API web e os seus testes |
 | InventoryAdmin | Um site com uma página de administração. Crie primeiro a sua conta: veja o seu guia |
 | PointOfSale | Um design completo, com uma condição que tem dois caminhos |
 | DocumentAssistant, ResearchTeam | Um agente de IA num programa |

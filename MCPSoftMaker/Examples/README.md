@@ -1,6 +1,6 @@
 # MCPSoftMaker examples
 
-77 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
+76 projects to import, run and change. In MCPSoftMaker, click **EXAMPLES**, choose one, then
 **IMPORT THIS EXAMPLE**. From Claude Code, ask: "import the MCPSoftMaker example Calculator in C:\Projects".
 
 ## Working programs
@@ -14,7 +14,6 @@ written from their drawing, with no artificial intelligence: change a screen or 
 | --- | --- | --- | --- |
 | [BooksApi](BooksApi) | Web APIs | C#, ASP.NET Core Controllers | The API of a library: books, search by page, loans and returns. |
 | [Calculator](Calculator) | Getting started | C#, Windows Forms | A calculator with its keypad: formulas with parentheses, powers and roots, for the mouse and the keyboard. |
-| [ContactsApi](ContactsApi) | Web APIs | C#, ASP.NET Core Minimal API | A REST API that adds, finds, changes and deletes contacts, with checked values. |
 | [EngineerToolbox](EngineerToolbox) | Science and education | C#, WPF | Physics for the workshop: forces, heat, fluids, springs, waves, lenses, gases and measurement errors, each with its formulas. |
 | [FleetManager](FleetManager) | Business | C#, ASP.NET Core Razor Pages | The vehicles of a company on the web: bookings, fuel, repairs, visitors, and the chart of the costs. |
 | [FocusTimer](FocusTimer) | Getting started | C#, Avalonia | A focus timer with its breaks, a stopwatch with laps, a goal for the day and the statistics of the week. |

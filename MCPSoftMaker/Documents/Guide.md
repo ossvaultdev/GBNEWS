@@ -562,7 +562,7 @@ Deletes for good the design, the folder of the project and its repository on Git
 
 *EXAMPLES.*
 
-77 examples cover every framework and these fields: getting started, artificial intelligence, business, finance, games, media, mobile applications, science and education, security, web APIs and web sites. 30 are working programs with their tests; 47 are designs. The complete list is in `MCPSoftMaker/Examples/README.md`.
+76 examples cover every framework and these fields: getting started, artificial intelligence, business, finance, games, media, mobile applications, science and education, security, web APIs and web sites. 29 are working programs with their tests; 47 are designs. The complete list is in `MCPSoftMaker/Examples/README.md`.
 
 An example is a folder with the same content as an exported project. To add yours:
 

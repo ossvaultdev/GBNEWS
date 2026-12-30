@@ -564,7 +564,7 @@ Löscht den Entwurf, den Ordner des Projekts und sein Repository auf GitHub endg
 
 *EXAMPLES.*
 
-77 Beispiele decken jedes Framework und diese Gebiete ab: erste Schritte, künstliche Intelligenz, Unternehmen, Finanzen, Spiele, Medien, mobile Anwendungen, Wissenschaft und Bildung, Sicherheit, Web-APIs und Websites. 30 sind vollständige Programme mit ihren Tests; 47 sind Entwürfe. Die vollständige Liste steht in `MCPSoftMaker/Examples/README.md`.
+76 Beispiele decken jedes Framework und diese Gebiete ab: erste Schritte, künstliche Intelligenz, Unternehmen, Finanzen, Spiele, Medien, mobile Anwendungen, Wissenschaft und Bildung, Sicherheit, Web-APIs und Websites. 29 sind vollständige Programme mit ihren Tests; 47 sind Entwürfe. Die vollständige Liste steht in `MCPSoftMaker/Examples/README.md`.
 
 Ein Beispiel ist ein Ordner mit demselben Inhalt wie ein exportiertes Projekt. So fügen Sie Ihres hinzu:
 

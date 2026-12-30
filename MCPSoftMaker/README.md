@@ -15,7 +15,7 @@ code in a real project on your disk. It works on Windows, Linux and macOS.
 | [Installation guide](Documents/Installation.md) ([PDF](Documents/Installation.pdf)) | How to download and install the program, and connect it to Claude |
 | [User guide](Documents/UserGuide.md) ([PDF](Documents/UserGuide.pdf)) | How to install and use the program, step by step |
 | [Reference guide](Documents/Guide.md) ([PDF](Documents/MCPSoftMaker_Guide_EN.pdf)) | Every page, option, format and limit |
-| [Examples](Examples/README.md) | 77 projects to import |
+| [Examples](Examples/README.md) | 76 projects to import |
 | [All the languages](Documents/README.md) | The documents in eleven languages |
 
 **Demo and license key.** These installers hold the normal version of MCPSoftMaker. Without a license key it is a demo: every function, for 10 minutes. Then you wait 10 minutes before you start it again. The 10 minutes go on when the window is closed, and the MCP server shares them. Your projects are saved, and the programs that you make have no time limit. With a license key, entered at the start, there is no time limit. If you have the older program “MCPSoftMaker Demo”, uninstall it: your projects stay.
@@ -54,7 +54,7 @@ Claude Code, or you, can write the rest or go further.
 
 ## A tour in images
 
-**1. Start from an example, or from a new project.** 30 examples are complete programs with their tests, and 47
+**1. Start from an example, or from a new project.** 29 examples are complete programs with their tests, and 47
 are designs to change and to have written.
 
 ![The EXAMPLES page](Documents/images/examples.png)
@@ -132,7 +132,7 @@ are designs to change and to have written.
   and files ignored by Git stay out of it.
 - **Eleven languages**: the interface starts in English. The list at the top right changes it to French, German,
   Italian, Spanish, Portuguese, Chinese, Japanese, Arabic, Russian or Hindi, and every page keeps the same layout.
-- **EXAMPLES**: 77 projects for every framework, in the [Examples](Examples/README.md) folder.
+- **EXAMPLES**: 76 projects for every framework, in the [Examples](Examples/README.md) folder.
 
 ### Desktop applications
 
