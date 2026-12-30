@@ -120,6 +120,7 @@ are designs to change and to have written.
 - **CODE AGENT**: a prompt that sends the design and your request to Claude Code.
 - **Choice of the agent**: at any moment, the list on the left chooses who writes the code: Claude Code, Codex (ChatGPT), Mistral Vibe, GitHub Copilot, Gemini CLI, Cursor and 16 others, your own command, or a web page such as ChatGPT or Le Chat.
 - **COLORS**: ready-made themes, or your own colors for the background, the texts and the buttons, for one plug, one screen or the whole program, in windows and web pages.
+- **Languages installed for you**: when the language that you choose is not on your computer, a window proposes to install it from its official publisher. Nothing is installed without your click.
 - **RUN**: starts and tests the program at any moment, installs the packages of Python and
   Node.js projects, and opens a web program in the browser. After a failure, one click
   prepares the request that asks Claude Code to correct it. A list starts the same design in another

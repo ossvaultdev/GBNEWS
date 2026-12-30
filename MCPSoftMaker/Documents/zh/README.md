@@ -92,6 +92,7 @@ MCPSoftMaker 是一个图形化程序，也是 Claude Code 的 MCP 服务器。�
 - **CODE AGENT**：把设计和您的请求发送给 Claude Code。
 - **选择智能体**：随时可以在左侧列表中选择由谁编写代码：Claude Code、Codex (ChatGPT)、Mistral Vibe、GitHub Copilot、Gemini CLI、Cursor 以及另外 16 个，您自己的命令，或 ChatGPT、Le Chat 等网页。
 - **COLORS**（颜色）：现成的主题，或由您自选背景、文字和按钮的颜色，可用于一个插件、一个屏幕或整个程序，适用于窗口和网页。
+- **自动安装语言**：如果您的计算机上没有所选的语言，会出现一个窗口，提议从其官方发布者处安装。没有您的单击，不会安装任何内容。
 - **RUN**：随时启动和测试程序，安装 Python 和 Node.js 项目的软件包，并在浏览器中打开网页程序。失败后，单击一下即可准备请 Claude Code 修正的请求。
 - **APPLICATIONS**：已定稿的程序及其版本和说明，可以启动、停止、更新或移除。
 - **PROJECTS**：复制、重命名、导出、导入或移除数据库中的项目。导出的项目是一个 `.softmaker` 文件，可包含或不包含源代码。机密信息和 Git 忽略的文件不会放入其中。

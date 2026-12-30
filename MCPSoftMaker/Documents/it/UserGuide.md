@@ -49,6 +49,14 @@ Ogni linguaggio ha bisogno dei propri strumenti. Installa solo quelli che usi:
 | Android application | Android Studio, che porta Java e l'Android SDK |
 | Local language models | Ollama, https://ollama.com |
 
+**Non devi installarli da solo.** Quando scegli un linguaggio assente, in **NEW PROJECT** o nell'elenco di **RUN**, una finestra mostra che cosa manca, chi lo pubblica, quanto si scarica all'incirca e il comando esatto. Fai clic su **INSTALL NOW** per installarlo, o su **NOT NOW** per continuare senza: **CREATE PROJECT** e **RUN** funzionano come prima, e **RUN** lo propone di nuovo.
+
+![INSTALL NOW](../images/language-setup.png)
+
+*La finestra mostra che cosa sarà installato prima che qualcosa cominci.*
+
+MCPSoftMaker usa winget su Windows, Homebrew su Mac e il gestore di pacchetti del sistema su Linux; il sistema può chiedere il tuo consenso o la tua password. Se questo strumento manca, **WEBSITE** apre la pagina dell'editore. Gli strumenti C++ di Microsoft sono grandi: circa 2,5 GB. Questa finestra non installa Android Studio.
+
 Di' a Git chi sei, una volta per ogni computer:
 
 ```

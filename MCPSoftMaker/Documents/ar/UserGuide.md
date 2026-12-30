@@ -51,6 +51,14 @@
 | Android application | Android Studio الذي يتضمن Java وAndroid SDK |
 | Local language models | Ollama، ‏https://ollama.com |
 
+**لا حاجة إلى أن تثبّتها بنفسك.** عندما تختار لغة ناقصة في **NEW PROJECT** أو في قائمة **RUN**، تعرض نافذة ما ينقص ومن ينشره وحجم التنزيل التقريبي والأمر الدقيق. انقر على **INSTALL NOW** لتثبيتها، أو على **NOT NOW** للمتابعة دونها: يعمل **CREATE PROJECT** و**RUN** كما في السابق، ويقترحها **RUN** من جديد.
+
+![INSTALL NOW](../images/language-setup.png)
+
+*تعرض النافذة ما سيُثبَّت قبل أن يبدأ أي شيء.*
+
+يستخدم MCPSoftMaker أداة winget على Windows، وHomebrew على Mac، ومدير حزم النظام على Linux؛ وقد يطلب نظامك موافقتك أو كلمة مرورك. إذا كانت هذه الأداة ناقصة، يفتح **WEBSITE** صفحة الناشر. أدوات C++ من Microsoft كبيرة: نحو 2.5 غيغابايت. لا تثبّت هذه النافذة Android Studio.
+
 عرّف Git بنفسك، مرة واحدة لكل حاسوب:
 
 <div dir="ltr">

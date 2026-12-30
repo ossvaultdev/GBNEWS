@@ -449,6 +449,16 @@ O programa segue também estas propriedades: **First rows to add**, **Value at t
 
 Os comandos estão no apêndice A. `<Name>.Api` pode ser iniciado da mesma forma quando o projeto tem um servidor REST.
 
+### Quando falta uma linguagem
+
+**Não tem de as instalar.** Quando escolhe uma linguagem ausente, em **NEW PROJECT** ou na lista de **RUN**, uma janela mostra o que falta, quem o publica, quanto é transferido aproximadamente e o comando exato. Clique em **INSTALL NOW** para instalar, ou em **NOT NOW** para continuar sem ela: **CREATE PROJECT** e **RUN** funcionam como antes, e **RUN** volta a propor.
+
+![INSTALL NOW](../images/language-setup.png)
+
+*A janela mostra o que será instalado antes de algo começar.*
+
+O MCPSoftMaker usa o winget no Windows, o Homebrew num Mac e o gestor de pacotes do sistema no Linux; o seu sistema pode pedir a sua autorização ou a sua palavra-passe. Se esta ferramenta faltar, **WEBSITE** abre a página do editor. As ferramentas C++ da Microsoft são grandes: cerca de 2,5 GB. Esta janela não instala o Android Studio.
+
 ### O que faz FINALIZE
 
 1. Executa os testes. Uma falha para tudo.

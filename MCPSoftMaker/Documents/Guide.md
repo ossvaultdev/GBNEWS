@@ -447,6 +447,16 @@ The program follows these properties too: **First rows to add**, **Value at the 
 
 The commands are in appendix A. `<Name>.Api` can be started in the same way when the project has a REST server.
 
+### When a language is missing
+
+**You do not have to install them yourself.** When you choose a language that is missing, in **NEW PROJECT** or in the list of **RUN**, a window shows what is missing, who publishes it, about how much is downloaded and the exact command. Click **INSTALL NOW** to install it, or **NOT NOW** to go on without it: **CREATE PROJECT** and **RUN** work as before, and **RUN** proposes it again.
+
+![INSTALL NOW](images/language-setup.png)
+
+*The window shows what will be installed before anything starts.*
+
+MCPSoftMaker uses winget on Windows, Homebrew on a Mac, and the package manager of the system on Linux; your system can ask for your agreement or your password. When this tool is missing, **WEBSITE** opens the page of the publisher. The C++ tools of Microsoft are large: about 2.5 GB. Android Studio is not installed by this window.
+
 ### What FINALIZE does
 
 1. It runs the tests. A failure stops everything.

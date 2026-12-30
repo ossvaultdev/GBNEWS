@@ -92,6 +92,7 @@ Schreiben Sie, was das Programm verwaltet, sehen Sie dabei seine Bildschirme, pr
 - **CODE AGENT**: eine Eingabe, die den Entwurf und Ihre Anfrage an Claude Code sendet.
 - **Wahl des Agenten**: Die Liste links bestimmt jederzeit, wer den Code schreibt: Claude Code, Codex (ChatGPT), Mistral Vibe, GitHub Copilot, Gemini CLI, Cursor und 16 weitere, Ihr eigener Befehl oder eine Webseite wie ChatGPT oder Le Chat.
 - **COLORS** (FARBEN): fertige Farbschemas oder eigene Farben für Hintergrund, Texte und Schaltflächen, für einen Plug, einen Bildschirm oder das ganze Programm, in Fenstern und Webseiten.
+- **Sprachen werden für Sie installiert**: Fehlt die gewählte Sprache auf Ihrem Computer, schlägt ein Fenster vor, sie vom offiziellen Hersteller zu installieren. Ohne Ihren Klick wird nichts installiert.
 - **RUN**: startet und testet das Programm jederzeit, installiert die Pakete von Python- und Node.js-Projekten und öffnet ein Webprogramm im Browser. Nach einem Fehler bereitet ein Klick die Anfrage vor, mit der Claude Code ihn beheben soll.
 - **APPLICATIONS**: die finalisierten Programme mit Version und Notizen, zum Starten, Beenden, Aktualisieren oder Entfernen.
 - **PROJECTS**: die Projekte der Datenbank duplizieren, umbenennen, exportieren, importieren oder entfernen. Ein exportiertes Projekt ist eine einzige `.softmaker`-Datei, mit oder ohne Quellcode. Geheimnisse und von Git ignorierte Dateien bleiben draußen.

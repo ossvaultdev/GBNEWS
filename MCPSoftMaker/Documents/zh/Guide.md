@@ -449,6 +449,16 @@ ChatGPT、Le Chat、Claude、Gemini、Copilot、DeepSeek、Grok、Perplexity、Q
 
 命令见附录 A。项目有 REST 服务器时，可以用同样的方式启动 `<Name>.Api`。
 
+### 缺少某种语言时
+
+**您不必自己安装它们。** 当您在 **NEW PROJECT** 或 **RUN** 的列表中选择缺少的语言时，会出现一个窗口，显示缺少什么、由谁发布、大约需要下载多少以及确切的命令。单击 **INSTALL NOW** 进行安装，或单击 **NOT NOW** 不安装并继续：**CREATE PROJECT** 和 **RUN** 照常工作，**RUN** 会再次提议。
+
+![INSTALL NOW](../images/language-setup.png)
+
+*在开始之前，窗口会显示将要安装的内容。*
+
+MCPSoftMaker 在 Windows 上使用 winget，在 Mac 上使用 Homebrew，在 Linux 上使用系统的软件包管理器；您的系统可能会请求您的同意或密码。如果缺少该工具，**WEBSITE** 会打开发布者的页面。Microsoft 的 C++ 工具很大：约 2.5 GB。此窗口不安装 Android Studio。
+
 ### FINALIZE 的作用
 
 1. 运行测试。一旦失败，全部停止。

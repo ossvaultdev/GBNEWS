@@ -49,6 +49,14 @@ MCPSoftMaker 无需您自己编写代码即可制作程序。您用可视化屏�
 | Android application | Android Studio，其中包含 Java 和 Android SDK |
 | Local language models | Ollama，https://ollama.com |
 
+**您不必自己安装它们。** 当您在 **NEW PROJECT** 或 **RUN** 的列表中选择缺少的语言时，会出现一个窗口，显示缺少什么、由谁发布、大约需要下载多少以及确切的命令。单击 **INSTALL NOW** 进行安装，或单击 **NOT NOW** 不安装并继续：**CREATE PROJECT** 和 **RUN** 照常工作，**RUN** 会再次提议。
+
+![INSTALL NOW](../images/language-setup.png)
+
+*在开始之前，窗口会显示将要安装的内容。*
+
+MCPSoftMaker 在 Windows 上使用 winget，在 Mac 上使用 Homebrew，在 Linux 上使用系统的软件包管理器；您的系统可能会请求您的同意或密码。如果缺少该工具，**WEBSITE** 会打开发布者的页面。Microsoft 的 C++ 工具很大：约 2.5 GB。此窗口不安装 Android Studio。
+
 告诉 Git 您是谁，每台电脑只需一次：
 
 ```

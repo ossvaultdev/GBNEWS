@@ -92,6 +92,7 @@ MCPSoftMaker est un programme graphique et un serveur MCP pour Claude Code. Vous
 - **CODE AGENT** : une demande qui envoie le design et votre texte à Claude Code.
 - **Choix de l'agent** : à tout moment, la liste de gauche choisit qui écrit le code : Claude Code, Codex (ChatGPT), Mistral Vibe, GitHub Copilot, Gemini CLI, Cursor et 16 autres, votre propre commande, ou une page web comme ChatGPT ou Le Chat.
 - **COLORS** (COULEURS) : des thèmes tout prêts, ou vos propres couleurs pour le fond, les textes et les boutons, pour un plug, un écran ou tout le programme, dans les fenêtres et les pages web.
+- **Langages installés pour vous** : si le langage choisi n'est pas sur votre ordinateur, une fenêtre propose de l'installer depuis son éditeur officiel. Rien n'est installé sans votre clic.
 - **RUN** : démarre et teste le programme à tout moment, installe les paquets des projets Python et Node.js, et ouvre un programme web dans le navigateur. Après un échec, un clic prépare la demande de correction pour Claude Code.
 - **APPLICATIONS** : les programmes finalisés, avec leur version et leurs notes, à lancer, arrêter, mettre à jour ou retirer.
 - **PROJECTS** : dupliquez, renommez, exportez, importez ou retirez les projets de la base de données. Un projet exporté est un seul fichier `.softmaker`, avec ou sans son code source. Les secrets et les fichiers ignorés par Git n'y sont pas.
