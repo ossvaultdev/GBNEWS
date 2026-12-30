@@ -19,4 +19,4 @@ checked by native speakers.
 
 The [examples](../Examples/README.md) are in English.
 
-`python Documents/build.py` writes the PDF files again after a change of the documents.
+`dotnet run --file Documents/build.cs` writes the PDF files again after a change of the documents.

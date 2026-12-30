@@ -724,7 +724,7 @@ The **IoT** plugs connect a program to a board or an instrument: Arduino, ESP32,
 | `src/MCPSoftMaker` | The window (Avalonia) and the MCP server |
 | `src/MCPSoftMaker/Languages` | The translations of the interface: one file for each language, where the English text is the key |
 | `Examples` | The examples |
-| `Documents` | The documents in eleven languages, their images and `build.py`, which writes the PDF files |
+| `Documents` | The documents in eleven languages, their images and `build.cs`, which writes the PDF files |
 
 ## 21. Limits
 

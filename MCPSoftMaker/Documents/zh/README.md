@@ -236,4 +236,4 @@ Claude 可以打开界面、导入示例、创建、复制和导出项目，添�
 - `src/MCPSoftMaker`：Avalonia 界面，以及使用 `--mcp` 的 MCP 服务器。
 - `Examples`：每个示例一个文件夹，会复制到程序旁边。
 - `Install`：适用于 Windows、Linux 和 macOS 的图形化向导安装程序。
-- `Documents`：十一种语言的文档，每种译文一个文件夹。`python build.py` 生成它们的 PDF 文件。
+- `Documents`：十一种语言的文档，每种译文一个文件夹。`dotnet run --file build.cs` 生成它们的 PDF 文件。

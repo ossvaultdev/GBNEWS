@@ -236,4 +236,4 @@ Claude は、インターフェースを開く、サンプルをインポート�
 - `src/MCPSoftMaker`：Avalonia のインターフェースと、`--mcp` で起動する MCP サーバー。
 - `Examples`：サンプルごとに 1 つのフォルダー。プログラムの隣にコピーされます。
 - `Install`：Windows、Linux、macOS 向けのグラフィカルなウィザードインストーラー。
-- `Documents`：11 言語のドキュメント。翻訳ごとに 1 つのフォルダーがあります。`python build.py` が PDF ファイルを作成します。
+- `Documents`：11 言語のドキュメント。翻訳ごとに 1 つのフォルダーがあります。`dotnet run --file build.cs` が PDF ファイルを作成します。

@@ -726,7 +726,7 @@ Die **IoT**-Plugs verbinden ein Programm mit einer Platine oder einem Instrument
 | `src/MCPSoftMaker` | Das Fenster (Avalonia) und der MCP-Server |
 | `src/MCPSoftMaker/Languages` | Die Übersetzungen der Oberfläche: eine Datei je Sprache, in der der englische Text der Schlüssel ist |
 | `Examples` | Die Beispiele |
-| `Documents` | Die Dokumente in elf Sprachen, ihre Bilder und `build.py`, das die PDF-Dateien schreibt |
+| `Documents` | Die Dokumente in elf Sprachen, ihre Bilder und `build.cs`, das die PDF-Dateien schreibt |
 
 ## 21. Grenzen
 

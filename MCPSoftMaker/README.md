@@ -305,4 +305,4 @@ data source: neither is encrypted. The design is also written to
 - `Examples`: one folder for each example, copied beside the program.
 - `Install`: the graphical wizard installer for Windows, Linux and macOS.
 - `Documents`: the documents in eleven languages, one folder for each translation.
-  `python build.py` writes their PDF files.
+  `dotnet run --file build.cs` writes their PDF files.

@@ -726,7 +726,7 @@ FUNCTIONS パレットには **Email** グループがあり、プログラム�
 | `src/MCPSoftMaker` | ウィンドウ（Avalonia）と MCP サーバー |
 | `src/MCPSoftMaker/Languages` | インターフェースの翻訳：言語ごとに 1 ファイルで、英語の文字がキーです |
 | `Examples` | サンプル |
-| `Documents` | 11 言語のドキュメント、その画像、PDF ファイルを作成する `build.py` |
+| `Documents` | 11 言語のドキュメント、その画像、PDF ファイルを作成する `build.cs` |
 
 ## 21. 制限
 

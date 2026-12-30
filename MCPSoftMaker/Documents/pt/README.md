@@ -236,4 +236,4 @@ Defina `MCPSOFTMAKER_DB` para usar outro ficheiro. Os programas C# e Rust finali
 - `src/MCPSoftMaker`: interface Avalonia, e servidor MCP com `--mcp`.
 - `Examples`: uma pasta para cada exemplo, copiada para junto do programa.
 - `Install`: o instalador gráfico do tipo assistente para Windows, Linux e macOS.
-- `Documents`: os documentos em onze línguas, uma pasta para cada tradução. `python build.py` escreve os seus ficheiros PDF.
+- `Documents`: os documentos em onze línguas, uma pasta para cada tradução. `dotnet run --file build.cs` escreve os seus ficheiros PDF.

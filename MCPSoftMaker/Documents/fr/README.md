@@ -236,4 +236,4 @@ Définissez `MCPSOFTMAKER_DB` pour utiliser un autre fichier. Les programmes C# 
 - `src/MCPSoftMaker` : interface Avalonia, et serveur MCP avec `--mcp`.
 - `Examples` : un dossier par exemple, copié à côté du programme.
 - `Install` : l'installateur graphique de type assistant pour Windows, Linux et macOS.
-- `Documents` : les documents en onze langues, un dossier par traduction. `python build.py` écrit leurs fichiers PDF.
+- `Documents` : les documents en onze langues, un dossier par traduction. `dotnet run --file build.cs` écrit leurs fichiers PDF.

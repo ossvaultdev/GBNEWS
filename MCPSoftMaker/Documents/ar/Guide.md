@@ -728,7 +728,7 @@ index OrdersByState on Orders: State
 | `src/MCPSoftMaker` | النافذة (Avalonia) وخادم MCP |
 | `src/MCPSoftMaker/Languages` | ترجمات الواجهة: ملف لكل لغة، ومفتاحه النص الإنجليزي |
 | `Examples` | الأمثلة |
-| `Documents` | المستندات بإحدى عشرة لغة وصورها و`build.py` الذي يكتب ملفات PDF |
+| `Documents` | المستندات بإحدى عشرة لغة وصورها و`build.cs` الذي يكتب ملفات PDF |
 
 ## 21. الحدود
 

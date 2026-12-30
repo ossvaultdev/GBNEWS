@@ -726,7 +726,7 @@ FUNCTIONS 工具板有一个 **Email** 组，让程序能够以客户端、服�
 | `src/MCPSoftMaker` | 窗口（Avalonia）和 MCP 服务器 |
 | `src/MCPSoftMaker/Languages` | 界面的译文：每种语言一个文件，以英文文本为键 |
 | `Examples` | 示例 |
-| `Documents` | 十一种语言的文档、其图片，以及生成 PDF 文件的 `build.py` |
+| `Documents` | 十一种语言的文档、其图片，以及生成 PDF 文件的 `build.cs` |
 
 ## 21. 限制
 

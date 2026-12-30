@@ -726,7 +726,7 @@ I plug **IoT** collegano un programma a una scheda o a uno strumento: Arduino, E
 | `src/MCPSoftMaker` | La finestra (Avalonia) e il server MCP |
 | `src/MCPSoftMaker/Languages` | Le traduzioni dell'interfaccia: un file per ogni lingua, in cui il testo inglese è la chiave |
 | `Examples` | Gli esempi |
-| `Documents` | I documenti in undici lingue, le loro immagini e `build.py`, che scrive i file PDF |
+| `Documents` | I documenti in undici lingue, le loro immagini e `build.cs`, che scrive i file PDF |
 
 ## 21. Limiti
 

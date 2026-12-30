@@ -242,6 +242,6 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 - `src/MCPSoftMaker`: واجهة Avalonia، وخادم MCP مع `--mcp`.
 - `Examples`: مجلد لكل مثال، يُنسخ بجانب البرنامج.
 - `Install`: مثبّت رسومي بأسلوب المعالج لنظام Windows وLinux وmacOS.
-- `Documents`: المستندات بإحدى عشرة لغة، مجلد لكل ترجمة. يكتب `python build.py` ملفات PDF الخاصة بها.
+- `Documents`: المستندات بإحدى عشرة لغة، مجلد لكل ترجمة. يكتب `dotnet run --file build.cs` ملفات PDF الخاصة بها.
 
 </div>

@@ -236,4 +236,4 @@ Setzen Sie `MCPSOFTMAKER_DB`, um eine andere Datei zu verwenden. Die finalisiert
 - `src/MCPSoftMaker`: Avalonia-Oberfläche und MCP-Server mit `--mcp`.
 - `Examples`: ein Ordner für jedes Beispiel, neben das Programm kopiert.
 - `Install`: das grafische Assistenten-Installationsprogramm für Windows, Linux und macOS.
-- `Documents`: die Dokumente in elf Sprachen, ein Ordner für jede Übersetzung. `python build.py` schreibt ihre PDF-Dateien.
+- `Documents`: die Dokumente in elf Sprachen, ein Ordner für jede Übersetzung. `dotnet run --file build.cs` schreibt ihre PDF-Dateien.
