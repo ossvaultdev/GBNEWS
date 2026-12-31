@@ -267,23 +267,6 @@ tools, read a design, and process the requests saved with **LEAVE FOR THE AGENT*
 usage limits. It may edit files and run the build, test and package commands of the
 language. Other commands are refused. Review the code before you publish it.
 
-## Limits
-
-- The Linux and macOS versions are previews: the main version is the one for Windows.
-- On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
-- An application for a phone cannot be finalized.
-- An imported project holds code that somebody else may have written: run it only if you trust
-  its author.
-- The GitHub repository must already exist: MCPSoftMaker does not create it.
-- A synchronization conflict is never forced: it is cancelled and must be resolved
-  in an editor.
-- The design is read from the code when a program is imported. Later changes made in the code do not appear in the interface.
-- A small trained model imitates the style of your texts: it knows no facts. Multimodal
-  models are used through Ollama, not created.
-- The REST server answers only the local computer and has no sign-in. Add one, with
-  HTTPS, before you publish it.
-- Server databases are described in the design; Claude Code writes the connection.
-
 ## Storage and security
 
 Workspaces are stored in `softmaker.db` (SQLite), in the folder of the data:
