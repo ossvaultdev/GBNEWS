@@ -738,15 +738,6 @@ Les plugs **IoT** relient un programme à une carte électronique ou à un instr
 | `Examples` | Les exemples |
 | `Documents` | Les documents en onze langues, leurs images et `build.cs`, qui écrit les fichiers PDF |
 
-## 21. Limites
-
-- Le design est lu dans le code quand un programme est importé. Les changements faits ensuite dans le code n'apparaissent pas dans l'interface.
-- Un dépôt GitHub doit d'abord être créé sur GitHub.
-- Les versions Linux et macOS sont des aperçus : la version principale est celle de Windows.
-- Sous Linux et macOS, **STOP** arrête aussitôt un programme finalisé qui a une fenêtre, sans proposer d'enregistrer.
-- L'interface et les documents anglais font référence : les traductions ont été écrites par Claude et n'ont pas été vérifiées par des personnes de langue maternelle.
-- Relisez et testez toujours le code généré avant de le publier.
-
 ## Annexe A. Les frameworks et leurs commandes
 
 | Id | Framework | Langage | Type | Licence | Commande |

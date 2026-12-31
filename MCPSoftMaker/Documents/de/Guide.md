@@ -738,15 +738,6 @@ Die **IoT**-Plugs verbinden ein Programm mit einer Platine oder einem Instrument
 | `Examples` | Die Beispiele |
 | `Documents` | Die Dokumente in elf Sprachen, ihre Bilder und `build.cs`, das die PDF-Dateien schreibt |
 
-## 21. Grenzen
-
-- Der Entwurf wird beim Import eines Programms aus dem Code gelesen. Spätere Änderungen im Code erscheinen nicht in der Oberfläche.
-- Ein GitHub-Repository muss zuerst auf GitHub angelegt werden.
-- Die Versionen für Linux und macOS sind Vorschauversionen: Die Hauptversion ist die für Windows.
-- Unter Linux und macOS beendet **STOP** ein finalisiertes Programm mit Fenster sofort, ohne nach dem Speichern zu fragen.
-- Maßgeblich sind die englische Oberfläche und die englischen Dokumente: Die Übersetzungen wurden von Claude geschrieben und nicht von Muttersprachlern geprüft.
-- Prüfen und testen Sie den erzeugten Code immer, bevor Sie ihn veröffentlichen.
-
 ## Anhang A. Die Frameworks und ihre Befehle
 
 | Id | Framework | Sprache | Art | Lizenz | Befehl |

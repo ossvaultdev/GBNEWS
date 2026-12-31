@@ -738,15 +738,6 @@ I plug **IoT** collegano un programma a una scheda o a uno strumento: Arduino, E
 | `Examples` | Gli esempi |
 | `Documents` | I documenti in undici lingue, le loro immagini e `build.cs`, che scrive i file PDF |
 
-## 21. Limiti
-
-- Il disegno viene letto dal codice quando si importa un programma. Le modifiche fatte dopo nel codice non appaiono nell'interfaccia.
-- Un repository GitHub deve prima essere creato su GitHub.
-- Le versioni per Linux e macOS sono anteprime: la versione principale è quella per Windows.
-- Su Linux e macOS, **STOP** chiude subito un programma finalizzato con una finestra, senza chiedere di salvare.
-- L'interfaccia e i documenti inglesi sono il riferimento: le traduzioni sono state scritte da Claude e non sono state verificate da persone madrelingua.
-- Rileggi e prova sempre il codice generato prima di pubblicarlo.
-
 ## Appendice A. Framework e i loro comandi
 
 | Id | Framework | Linguaggio | Tipo | Licenza | Comando |

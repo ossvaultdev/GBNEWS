@@ -206,19 +206,6 @@ Claude puede abrir la interfaz, importar un ejemplo, crear, duplicar y exportar 
 
 **GENERATE** ejecuta Claude Code en la carpeta del proyecto, con su cuenta y sus límites de uso. Puede modificar archivos y ejecutar los comandos de compilación, pruebas y paquetes del lenguaje. Los demás comandos se rechazan. Revise el código antes de publicarlo.
 
-## Límites
-
-- Las versiones para Linux y macOS son versiones preliminares: la versión principal es la de Windows.
-- En Linux y macOS, **STOP** cierra enseguida un programa finalizado que tiene una ventana, sin preguntar si se guarda.
-- Una aplicación para teléfono no se puede finalizar.
-- Un proyecto importado contiene código que puede haber escrito otra persona: ejecútelo solo si confía en su autor.
-- El repositorio de GitHub debe existir ya: MCPSoftMaker no lo crea.
-- Un conflicto de sincronización nunca se fuerza: el intercambio se cancela y el conflicto debe resolverse en un editor.
-- El diseño se lee del código cuando se importa un programa. Los cambios hechos después en el código no aparecen en la interfaz.
-- Un modelo pequeño entrenado imita el estilo de sus textos: no conoce hechos. Los modelos multimodales se usan a través de Ollama, no se crean.
-- El servidor REST solo responde al ordenador local y no tiene inicio de sesión. Añada uno, con HTTPS, antes de publicarlo.
-- Las bases de datos en servidor se describen en el diseño; Claude Code escribe la conexión.
-
 ## Almacenamiento y seguridad
 
 Los espacios de trabajo se guardan en `softmaker.db` (SQLite), en la carpeta de datos:

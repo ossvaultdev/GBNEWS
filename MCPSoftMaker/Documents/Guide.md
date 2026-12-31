@@ -736,15 +736,6 @@ The **IoT** plugs connect a program to a board or an instrument: Arduino, ESP32,
 | `Examples` | The examples |
 | `Documents` | The documents in eleven languages, their images and `build.cs`, which writes the PDF files |
 
-## 21. Limits
-
-- The design is read from the code when a program is imported. Later changes made in the code do not appear in the interface.
-- A GitHub repository must be created on GitHub first.
-- The Linux and macOS versions are previews: the main version is the one for Windows.
-- On Linux and macOS, **STOP** ends a finalized program with a window at once, without asking to save.
-- The English interface and the English documents are the reference: the translations were written by Claude and have not been checked by native speakers.
-- Always review and test the generated code before you publish it.
-
 ## Appendix A. Frameworks and their commands
 
 | Id | Framework | Language | Type | License | Command |
