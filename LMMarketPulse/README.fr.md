@@ -2,86 +2,122 @@
 
 *Langues : [English](README.md) · **Français***
 
-**LM Market Pulse est une application de bureau pour explorer et prévoir des séries de marché.**
-Importez ou téléchargez des historiques de prix, lancez une douzaine de modèles de prévision et
-d'indicateurs techniques, suivez l'actualité financière avec un score de sentiment, ajoutez des
-données macroéconomiques américaines, et lisez le tout sous forme de graphiques interactifs.
-Multiplateforme, en C# avec .NET 11 et Avalonia.
+**LM Market Pulse est une application de bureau pour explorer et prévoir des séries de marché.** Elle
+réunit dans une seule fenêtre ce que l'on répartit d'habitude entre plusieurs outils : le
+téléchargement d'historiques de prix, des prévisions statistiques et des indicateurs techniques, la
+lecture d'actualités financières notées par sentiment, et le suivi de données macro‑économiques
+américaines et d'actions sur titres — le tout tracé sous forme de graphiques interactifs. Elle est
+multiplateforme, écrite en C# avec .NET 11 et Avalonia, et conserve toutes les données récupérées
+dans une base SQLite locale : elle fonctionne donc aussi hors ligne.
 
-![Prévision de séries : modèles, prix importés et graphiques](Documents/images/forecasting.png)
+![Prévision de séries : prix importés, modèles sélectionnés et graphique prix/prévision en ligne](Documents/images/forecasting.png)
 
-> C'est un **outil d'exploration**. Les prévisions sont des estimations, pas un conseil en
-> investissement ni une garantie de performance future ; les résultats de sentiment sont exploratoires
-> et peuvent être inexacts.
+> C'est un **outil d'exploration**. Les prévisions sont des estimations, pas des conseils en
+> investissement ni une garantie de performance future ; les résultats de sentiment sont
+> exploratoires et peuvent être inexacts.
 
-## En bref
+## En un coup d'œil
 
-- Une douzaine de modèles de prévision, de la régression linéaire à un modèle de séries temporelles Chronos (ONNX).
-- Des historiques quotidiens pour indices, actions, matières premières, métaux et cryptomonnaies, mis en cache localement.
-- L'actualité financière avec un score de sentiment, tracée sur le graphique de l'instrument.
-- Un espace **CORPORATE** avec des séries macroéconomiques américaines et des actions d'entreprise.
-- Graphiques en ligne, OHLC et chandeliers, volumes, moyennes mobiles et indicateurs techniques.
-- Tout fonctionne localement en SQLite ; **aucun runtime Python** n'est utilisé.
+LM Market Pulse s'organise en trois espaces, accessibles par les boutons en haut à droite :
 
-## Données de marché
+| Espace | Bouton | À quoi il sert |
+| --- | --- | --- |
+| **Prévision de séries** | PRICE | Importer un historique de prix, lancer des modèles de prévision et des indicateurs techniques, lire le résultat en graphiques ligne, OHLC ou chandeliers. |
+| **Actualités** | NEWS | Lire les actualités financières mondiales et par instrument, notées par sentiment, posées en points sur le graphique des prix de l'instrument. |
+| **Entreprise** | CORPORATE | Suivre les séries macro‑économiques américaines et les actions sur titres (dividendes, splits), également superposées au graphique des prix. |
 
-- Historiques quotidiens depuis **Yahoo Finance** ; historiques complets de cryptos depuis Yahoo,
-  avec **Binance** en secours pour la plupart des monnaies.
-- Un catalogue intégré d'instruments (indices, actions, matières premières, métaux, cryptomonnaies)
-  et un choix de période : 1, 3 ou 6 mois, 1 an, ou toutes les données disponibles.
-- Vues Close/valeur, OHLC et volume, avec les variations en pourcentage des prix et des volumes.
-- Saisie manuelle d'une série (valeurs séparées par points‑virgules, virgules, espaces, tabulations
-  ou sauts de ligne).
-- Stockage **SQLite** local : seuls les jours manquants ou récents sont téléchargés, et l'historique
-  reste utilisable quand un fournisseur est indisponible.
+Tout s'exécute localement dans SQLite ; il n'y a **aucun runtime Python** ni compte à créer. Aucune
+des sources de données ne demande de clé d'API.
 
-## Prévisions
+## Prévision de séries
 
-Un horizon de 1 à 24 périodes, à partir d'un ou plusieurs modèles :
+C'est l'espace principal. On choisit un marché et un instrument, une longueur d'historique, et
+l'application télécharge ou recharge la série, puis l'affiche avec les modèles de prévision choisis.
 
-- régression linéaire, moyenne mobile, EMA ;
-- Stochastique, MACD, RSI, Ichimoku, DMI, ADX ;
-- lissage exponentiel double de Holt, ARIMA (1,1,0) ;
-- **Chronos‑Bolt‑Tiny** (export ONNX communautaire quantifié, téléchargé et vérifié par SHA‑256 à la première utilisation).
+**Importer une série.** On choisit un **marché** (indices, actions, matières premières, métaux,
+cryptomonnaies), on filtre les instruments par nom ou symbole, on en sélectionne un, puis un
+**historique** : 1, 3 ou 6 mois, 1 an, ou toutes les données disponibles. *Fetch prices* ne
+télécharge que les jours manquants ou récents et les enregistre dans SQLite, de sorte que la série
+reste utilisable même quand le fournisseur est injoignable. On peut aussi saisir une série à la main
+(valeurs séparées par des points‑virgules, virgules, espaces, tabulations ou sauts de ligne) pour
+tester un modèle sur ses propres données. Le panneau **Series Data** montre les valeurs sous forme de
+tableau — clôture/valeur avec variation en pourcentage, OHLC, ou volumes — sur des onglets séparés.
 
-Les prévisions se calculent à partir de valeurs absolues ou de variations successives en pourcentage.
-La vue des résultats montre la projection de chaque modèle, la moyenne des modèles sélectionnés, le
-momentum projeté et le détail du calcul. Certains modèles techniques demandent des données OHLC
-complètes plutôt qu'une série de clôtures saisie à la main.
+**Modèles de prévision.** On sélectionne un ou plusieurs modèles à la fois et un horizon de **1 à 24
+périodes** :
 
-## Actualité et sentiment
+- tendance et lissage : **régression linéaire**, **moyenne mobile**, **EMA**, **lissage exponentiel
+  double de Holt**, **ARIMA (1,1,0)** ;
+- indicateurs techniques utilisés comme signaux : **Stochastique**, **MACD**, **RSI**, **Ichimoku**,
+  **DMI**, **ADX** ;
+- un modèle d'apprentissage automatique : **Chronos‑Bolt‑Tiny**, un export ONNX communautaire
+  quantifié, téléchargé et vérifié par SHA‑256 à la première utilisation.
 
-- Actualité financière mondiale depuis le flux RSS de Google Actualités, avec date, source,
-  sous‑jacent détecté, titre et sentiment.
-- Un score de sentiment de −10 (négatif) à +10 (positif), avec un filtre entre deux bornes choisies
-  dans les espaces **NEWS** et **CORPORATE**.
-- Titres analysés par une analyse lexicale déterministe (marquée `(fallback)`, ce n'est pas un modèle
-  de langage) ou un modèle de sentiment ONNX compatible optionnel placé dans `Models/news-sentiment.onnx`.
+Chaque modèle a ses propres paramètres (périodes, coefficients) affichés à côté de lui. Les
+prévisions se calculent directement à partir des valeurs absolues, ou à partir des variations
+successives en pourcentage entre clôtures, converties ensuite en prix. *Calculate forecasts* remplit
+les graphiques ; **RESULT** ouvre une vue détaillée avec la projection de chaque modèle, la moyenne
+des modèles sélectionnés, le momentum projeté et le détail des calculs. Certains modèles techniques
+exigent des données OHLC complètes plutôt qu'une série de clôtures saisie à la main.
 
-## Espace CORPORATE
+**Graphiques.** Le panneau des prix trace l'historique, les modèles sélectionnés et leur moyenne, la
+prévision prolongeant le dernier point réel. On bascule entre **Line**, **OHLC** et **Candlestick**,
+et on lit les volumes échangés (ou leur variation en pourcentage) sur le panneau du dessous.
 
-- Séries macroéconomiques américaines sans clé d'API, depuis les agences officielles (BEA, BLS,
-  Census Bureau, Réserve fédérale, Fed de New York) ou Yahoo Finance, pour l'Inflation, l'Emploi, la
-  Politique monétaire, les Taux, la Production et le Secteur extérieur. **DOWNLOAD ALL** les récupère
-  et les stocke localement.
-- Actions d'entreprise — dividendes et splits de Yahoo Finance — stockées en SQLite et affichées en
-  points rouges sur le graphique de l'instrument ; les observations macro disponibles apparaissent en
-  points gris.
+![Vue chandeliers avec la moyenne mobile superposée et le panneau des volumes échangés en dessous](Documents/images/candlestick.png)
+
+## Actualités
+
+L'espace **NEWS** associe un fil d'actualités à un graphique de prix pour replacer les titres dans le
+contexte des mouvements de l'instrument.
+
+- **Global Financial News** (à gauche) liste les actualités financières mondiales issues du flux RSS
+  Google News, chacune avec sa date, sa source, le sous‑jacent détecté, son titre et un **score de
+  sentiment de −10 à +10**.
+- L'**Instrument Workspace** (à droite) charge l'historique de prix et les actualités propres à
+  l'instrument, et pose chaque actualité en point coloré sur le graphique des prix — un amas de titres
+  négatifs autour d'une baisse, ou positifs autour d'une hausse, se repère d'un coup d'œil.
+- Des filtres gardent indépendamment les actualités **mondiales**, celles de l'**instrument** et les
+  actualités **neutres**, et restreignent le sentiment à une plage choisie entre deux bornes.
+- Les titres sont notés par une analyse lexicale déterministe (marquée `(fallback)` — ce n'est pas un
+  modèle de langage), ou par un modèle de sentiment ONNX compatible optionnel placé dans
+  `Models/news-sentiment.onnx`.
+
+![L'espace Actualités : une liste d'actualités mondiales à gauche, et le graphique de prix de l'instrument avec les points de sentiment à droite](Documents/images/news.png)
+
+## Entreprise
+
+L'espace **CORPORATE** ajoute le contexte macro‑économique et les actions sur titres autour d'un
+instrument.
+
+- **Macro‑Economic Data** (à gauche) est un catalogue de **séries macro‑économiques américaines** —
+  inflation, emploi, politique monétaire, taux d'intérêt, production et secteur extérieur — obtenues
+  **sans clé d'API** auprès d'agences officielles (BEA, BLS, Census Bureau, Réserve fédérale, Fed de
+  New York) ou de Yahoo Finance. *DOWNLOAD ALL* les récupère et les stocke localement ; chaque
+  observation porte une valeur et une lecture de sentiment de marché.
+- L'**Instrument Workspace** (à droite) superpose ce contexte au graphique des prix : les
+  observations macro disponibles apparaissent en **points gris**, et les **actions sur titres** —
+  dividendes et splits de Yahoo Finance, stockés dans SQLite — apparaissent en **points rouges**,
+  avec un tableau **Corporate Actions** listant chaque dividende et split avec son montant et sa date.
+- Les mêmes filtres **Macro‑Economic** / **Corporate** / **Neutral** et la même plage de sentiment
+  s'appliquent ici.
+
+![L'espace Entreprise : les séries macro‑économiques à gauche, le graphique de prix avec les points macro et d'actions sur titres à droite, et le tableau des dividendes](Documents/images/corporate.png)
 
 ## Sources de données
 
 | Donnée | Source principale | Secours |
 | --- | --- | --- |
 | Indices, actions, matières premières, devises | Yahoo Finance | Historique local |
-| Cryptomonnaies | Yahoo Finance | Historique local, puis Binance pour 14 des 20 monnaies |
+| Cryptomonnaies | Yahoo Finance | Historique local, puis Binance pour 14 des 20 pièces |
 | PIB, inflation PCE, commerce extérieur réel, exportations nettes | BEA | FRED |
 | Inflation CPI, emploi, chômage | BLS (années anciennes via DBnomics) | FRED |
 | Taux, inflation anticipée, bilan de la Fed, production industrielle, indice du dollar | Réserve fédérale | FRED |
 | Taux cible de la Fed (depuis déc. 2008) | Fed de New York | FRED |
 | Mises en chantier, balance commerciale | Census Bureau | FRED |
-| Demandes d'allocations chômage hebdomadaires | FRED | — |
+| Demandes hebdomadaires d'allocations chômage | FRED | — |
 | Dividendes et splits | Yahoo Finance | Historique local |
-| Actualité | Google Actualités RSS | — |
+| Actualités | RSS Google News | — |
 
 Aucune de ces sources ne demande de clé ni d'inscription. Les listes et classements intégrés ne sont
 pas mis à jour automatiquement.
@@ -89,8 +125,10 @@ pas mis à jour automatiquement.
 ## Technologies
 
 - C# et .NET 11 ; Avalonia 12 ;
-- LiveChartsCore avec SkiaSharp ; Microsoft.ML.OnnxRuntime ; Microsoft.Data.Sqlite ;
-- Yahoo Finance, Binance, BEA, BLS, DBnomics, Census Bureau, Réserve fédérale, FRED et Google Actualités RSS.
+- LiveChartsCore avec SkiaSharp pour les graphiques ; Microsoft.ML.OnnxRuntime pour Chronos et le
+  modèle de sentiment optionnel ; Microsoft.Data.Sqlite pour le stockage local ;
+- données de Yahoo Finance, Binance, BEA, BLS, DBnomics, Census Bureau, Réserve fédérale, FRED et le
+  flux RSS Google News.
 
 ## Compiler et lancer
 
@@ -107,7 +145,7 @@ Compiler sans lancer l'application :
 dotnet build LMMarketPulse\LMMarketPulse.csproj
 ```
 
-**Prérequis :** le SDK .NET 11 ; un accès Internet pour les sources de données et le premier
+**Prérequis :** le SDK .NET 11 ; un accès internet pour les sources de données et le premier
 téléchargement de Chronos‑Bolt‑Tiny ; les dépendances d'exécution d'Avalonia pour votre plateforme.
 
 ## Fichiers locaux
@@ -124,11 +162,12 @@ LM Market Pulse utilise `LocalApplicationData` (sous Windows, `%LOCALAPPDATA%\LM
 - Les prix déjà stockés ne sont pas réajustés après un split d'action.
 - Au‑delà de 800 barres, les graphiques sont condensés (en gardant les valeurs les plus hautes et les
   plus basses) ; les calculs utilisent toujours toutes les données.
-- L'historique disponible dépend de chaque instrument (par exemple Bitcoin depuis 2014, Ethereum depuis 2017).
+- L'historique disponible dépend de chaque instrument (par exemple Bitcoin depuis 2014, Ethereum
+  depuis 2017).
 
 ## Fiabilité et données
 
-Les informations de marché peuvent être différées, incomplètes ou affectées par la disponibilité des
-fournisseurs. Utilisez Yahoo Finance, Binance, les agences officielles, DBnomics, FRED, Google
-Actualités et les sources de modèles conformément à leurs conditions. Les prévisions ne sont pas des
+Les informations de marché peuvent être différées, incomplètes ou dépendre de la disponibilité des
+fournisseurs. Utilisez Yahoo Finance, Binance, les agences officielles, DBnomics, FRED, Google News
+et les sources de modèles conformément à leurs conditions. Les résultats de prévision ne sont pas des
 signaux de trading et ne remplacent pas une analyse financière professionnelle.

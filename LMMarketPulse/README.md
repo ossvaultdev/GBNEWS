@@ -2,66 +2,100 @@
 
 *Languages: **English** · [Français](README.fr.md)*
 
-**LM Market Pulse is a desktop app for exploring and forecasting market series.** Import or download
-price histories, run a dozen forecasting and technical models, follow financial news with sentiment
-scoring, add US macroeconomic data, and read it all as interactive charts. It is cross‑platform,
-built in C# with .NET 11 and Avalonia.
+**LM Market Pulse is a desktop application for exploring and forecasting market series.** It brings
+together, in a single window, the things you normally juggle across several tools: downloading price
+histories, running statistical forecasts and technical indicators, reading financial news with a
+sentiment score, and following US macroeconomic data and corporate actions — all drawn as
+interactive charts. It is cross‑platform, written in C# with .NET 11 and Avalonia, and keeps every
+piece of data it fetches in a local SQLite database so it also works offline.
 
-![Series forecasting: models, imported prices and charts](Documents/images/forecasting.png)
+![Series forecasting: imported prices, selected models and the price/forecast line chart](Documents/images/forecasting.png)
 
 > It is an **exploration tool**. Forecasts are estimates, not investment advice or a guarantee of
 > future performance; sentiment results are exploratory and can be inaccurate.
 
-## Highlights
+## At a glance
 
-- A dozen forecasting models, from linear regression to a Chronos ONNX time‑series model.
-- Daily histories for indices, stocks, commodities, metals and cryptocurrencies, cached locally.
-- Financial news with a sentiment score, plotted over the instrument's chart.
-- A **CORPORATE** workspace with US macroeconomic series and corporate actions.
-- Line, OHLC and candlestick charts, volumes, moving averages and technical indicators.
-- Everything runs locally in SQLite; **no Python runtime** is used.
+LM Market Pulse is organised into three workspaces, reached from the buttons at the top right:
 
-## Market data
+| Workspace | Button | What it is for |
+| --- | --- | --- |
+| **Series Forecasting** | PRICE | Import a price history, run forecasting models and technical indicators, read the result as line, OHLC or candlestick charts. |
+| **News** | NEWS | Read world and per‑instrument financial news with a sentiment score, plotted as dots over the instrument's price chart. |
+| **Corporate** | CORPORATE | Follow US macroeconomic series and corporate actions (dividends, splits), also laid over the price chart. |
 
-- Daily histories from **Yahoo Finance**; full crypto histories from Yahoo, with **Binance** as a
-  backup for most coins.
-- A built‑in catalog of instruments (indices, stocks, commodities, metals, cryptocurrencies) and a
-  choice of period: 1, 3 or 6 months, 1 year, or all available data.
-- Close/value, OHLC and volume views, with the percentage changes of prices and volumes.
-- Manual entry of a series (values separated by semicolons, commas, spaces, tabs or line breaks).
-- Local **SQLite** storage: only missing or recent days are downloaded, and the history stays usable
-  when a provider is unavailable.
+Everything runs locally in SQLite; there is **no Python runtime** and no account to create. None of
+the data sources needs an API key.
 
-## Forecasts
+## Series Forecasting
 
-A horizon of 1 to 24 periods, from one or several models:
+This is the main workspace. You pick a market and an instrument, choose a history length, and the
+application downloads or reloads the series, then shows it with the forecasting models you selected.
 
-- linear regression, moving average, EMA;
-- Stochastic, MACD, RSI, Ichimoku, DMI, ADX;
-- Holt's double exponential smoothing, ARIMA (1,1,0);
-- **Chronos‑Bolt‑Tiny** (quantized community ONNX export, downloaded and SHA‑256‑checked on first use).
+**Importing a series.** Choose a **market** (indices, stocks, commodities, metals,
+cryptocurrencies), filter the instruments by name or symbol, pick one, and choose a **history**: 1, 3
+or 6 months, 1 year, or all the data available. *Fetch prices* downloads only the missing or recent
+days and stores them in SQLite, so the series stays usable even when the provider is unreachable. You
+can also type a series by hand (values separated by semicolons, commas, spaces, tabs or line breaks)
+to test a model on your own data. The **Series Data** panel shows the values as a table — close/value
+with percentage change, OHLC, or volumes — on separate tabs.
 
-Forecasts can be computed from absolute values or from successive percentage changes. The results
-view shows each model's projection, the average of the selected models, the projected momentum and
-the calculation details. Some technical models need complete OHLC data rather than a hand‑entered
-series of closing prices.
+**Forecasting models.** You select one or several models at once and a horizon of **1 to 24
+periods**:
 
-## News and sentiment
+- trend and smoothing: **linear regression**, **moving average**, **EMA**, **Holt's double
+  exponential smoothing**, **ARIMA (1,1,0)**;
+- technical indicators used as signals: **Stochastic**, **MACD**, **RSI**, **Ichimoku**, **DMI**,
+  **ADX**;
+- a machine‑learning model: **Chronos‑Bolt‑Tiny**, a quantized community ONNX export, downloaded and
+  verified by SHA‑256 the first time it is used.
 
-- World financial news from the Google News RSS feed, with date, source, detected underlying, title
-  and sentiment.
-- A sentiment score from −10 (negative) to +10 (positive), with a filter between two chosen bounds
-  in the **NEWS** and **CORPORATE** workspaces.
-- Titles analysed with a deterministic lexical analysis (marked `(fallback)`, not a language model)
-  or an optional compatible ONNX sentiment model placed in `Models/news-sentiment.onnx`.
+Each model has its own parameters (periods, coefficients) shown next to it. Forecasts can be computed
+directly from absolute values, or from the successive percentage changes between closes and then
+converted back to prices. *Calculate forecasts* fills the charts; **RESULT** opens a detailed view
+with each model's projection, the average of the selected models, the projected momentum and the
+calculation details. Some technical models need complete OHLC data rather than a hand‑entered series
+of closing prices.
 
-## CORPORATE workspace
+**Charts.** The price panel draws the history, the selected models and their average, with the
+forecast extending past the last real point. Switch between **Line**, **OHLC** and **Candlestick**,
+and read the traded volumes (or their percentage change) on the panel below.
 
-- US macroeconomic series without an API key, from official agencies (BEA, BLS, Census Bureau,
-  Federal Reserve, New York Fed) or Yahoo Finance, across Inflation, Labor, Monetary Policy, Interest
-  Rate, Production and External Sector. **DOWNLOAD ALL** fetches and stores them locally.
-- Corporate actions — Yahoo Finance dividends and splits — stored in SQLite and shown as red points
-  on the instrument's chart; available macro observations appear as gray points.
+![Candlestick view with the moving average overlaid and the traded‑volume panel below](Documents/images/candlestick.png)
+
+## News
+
+The **NEWS** workspace pairs a news feed with a price chart so you can see headlines in the context of
+the instrument's moves.
+
+- **Global Financial News** (left) lists world financial news from the Google News RSS feed, each
+  with its date, source, detected underlying, title and a **sentiment score from −10 to +10**.
+- The **Instrument Workspace** (right) loads the instrument's own price history and news, and plots
+  each news item as a coloured dot on the price chart — so a cluster of negative headlines around a
+  drop, or positive ones around a rally, is visible at a glance.
+- Filters let you keep **global** news, **instrument** news and **neutral** news independently, and
+  restrict the sentiment to a chosen range between two bounds.
+- Titles are scored by a deterministic lexical analysis (marked `(fallback)` — it is not a language
+  model), or by an optional compatible ONNX sentiment model placed in `Models/news-sentiment.onnx`.
+
+![The News workspace: a global news list on the left, and the instrument's price chart with sentiment dots on the right](Documents/images/news.png)
+
+## Corporate
+
+The **CORPORATE** workspace adds the macroeconomic and corporate context around an instrument.
+
+- **Macro‑Economic Data** (left) is a catalogue of **US macroeconomic series** — inflation, labor,
+  monetary policy, interest rates, production and the external sector — obtained **without an API
+  key** from official agencies (BEA, BLS, Census Bureau, Federal Reserve, New York Fed) or Yahoo
+  Finance. *DOWNLOAD ALL* fetches and stores them locally; each observation carries a value and a
+  market‑sentiment reading.
+- The **Instrument Workspace** (right) overlays this context on the price chart: available macro
+  observations appear as **gray points**, and **corporate actions** — Yahoo Finance dividends and
+  splits, stored in SQLite — appear as **red points**, with a **Corporate Actions** table listing
+  each dividend and split with its amount and date.
+- The same **Macro‑Economic** / **Corporate** / **Neutral** filters and sentiment range apply here.
+
+![The Corporate workspace: macroeconomic series on the left, the price chart with macro and corporate‑action points on the right, and the dividends table](Documents/images/corporate.png)
 
 ## Data sources
 
@@ -84,8 +118,10 @@ automatically.
 ## Technologies
 
 - C# and .NET 11; Avalonia 12;
-- LiveChartsCore with SkiaSharp; Microsoft.ML.OnnxRuntime; Microsoft.Data.Sqlite;
-- Yahoo Finance, Binance, BEA, BLS, DBnomics, Census Bureau, Federal Reserve, FRED and Google News RSS.
+- LiveChartsCore with SkiaSharp for the charts; Microsoft.ML.OnnxRuntime for Chronos and the optional
+  sentiment model; Microsoft.Data.Sqlite for local storage;
+- data from Yahoo Finance, Binance, BEA, BLS, DBnomics, Census Bureau, Federal Reserve, FRED and
+  Google News RSS.
 
 ## Build and run
 
