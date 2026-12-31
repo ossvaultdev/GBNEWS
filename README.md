@@ -6,7 +6,7 @@ This repository contains four independent .NET 11 applications:
 
 | Project | Type | Purpose | Documentation |
 | --- | --- | --- | --- |
-| **DPRMS** | Web (ASP.NET Core Razor Pages) | Acquire data from APIs, transform it, and export it | [English](./DPRMS/README.md) · [Français](./DPRMS/README.fr.md) |
+| **DPRM** | Web (ASP.NET Core Razor Pages) | Acquire data from APIs, transform it, and export it | [English](./DPRM/README.md) · [Français](./DPRM/README.fr.md) |
 | **LM Market Pulse** | Desktop (Avalonia) | Analyze and forecast market series, with news and macroeconomic data | [English](./LMMarketPulse/README.md) · [Français](./LMMarketPulse/README.fr.md) |
 | **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects and use local models | [English](./OmniAIStudio/README.md) · [Français](./OmniAIStudio/README.fr.md) |
 | **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with a visual screen, try them at once, and have them written with or without Claude Code | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
@@ -22,7 +22,7 @@ git clone https://github.com/ossvaultdev/GBNEWS.git
 cd GBNEWS
 ```
 
-`OmniAIStudio.slnx` contains DPRMS, LM Market Pulse and OmniAI Studio. MCPSoftMaker has its
+`OmniAIStudio.slnx` contains DPRM, LM Market Pulse and OmniAI Studio. MCPSoftMaker has its
 own [installers](./MCPSoftMaker/Installation/README.md). Build everything and run
 the tests with:
 
@@ -33,9 +33,9 @@ dotnet test OmniAIStudio.slnx
 
 If a build runs out of memory, add `-m:1` to build one project at a time.
 
-## DPRMS
+## DPRM
 
-DPRMS is an ASP.NET Core Razor Pages application organized into three steps:
+DPRM is an ASP.NET Core Razor Pages application organized into three steps:
 
 - **Acquisition**: save HTTP requests in a workspace and run them one by one or
   all together.
@@ -47,7 +47,7 @@ Each user signs in and only sees their own workspaces. Data is stored in a local
 SQLite database.
 
 ```powershell
-dotnet run --project DPRMS\GBNews_PRJ1.csproj
+dotnet run --project DPRM\GBNews_PRJ1.csproj
 ```
 
 ## LM Market Pulse
@@ -195,5 +195,5 @@ distributing it requires prior written permission: see [LICENSE](./LICENSE).
 As an exception, you may install and use MCPSoftMaker from its published
 [installers](./MCPSoftMaker/Installation), for personal use or to evaluate it. Professional use
 requires prior written permission.
-Third-party components, such as Bootstrap and jQuery in DPRMS, remain under their
+Third-party components, such as Bootstrap and jQuery in DPRM, remain under their
 own licenses.

@@ -1,14 +1,14 @@
-# DPRMS — Data Product Refined Management
+# DPRM — Data Product Refined Management
 
 *Langues : [English](README.md) · **Français***
 
-**DPRMS transforme des données d'API web éparpillées en jeux de données propres et prêts à l'emploi.**
+**DPRM transforme des données d'API web éparpillées en jeux de données propres et prêts à l'emploi.**
 Acquérez des données depuis n'importe quelle API HTTP, affinez‑les par des jointures, des filtres,
 des agrégations et des calculs de séries, puis exportez le résultat en JSON, XML ou CSV. C'est une
 application web en C#, bâtie avec ASP.NET Core Razor Pages et SQLite, organisée autour d'un flux
 simple en trois étapes : **Acquisition → Transformation → Exploitation**.
 
-![La page d'accueil de DPRMS](Documents/images/home.png)
+![La page d'accueil de DPRM](Documents/images/home.png)
 
 Chaque utilisateur se connecte, travaille dans des espaces privés et conserve tout l'historique de
 chaque étape — une transformation n'écrase jamais les données dont elle est issue.
@@ -93,8 +93,8 @@ format attendu par vos applications :
 ```powershell
 git clone https://github.com/ossvaultdev/GBNEWS.git
 cd GBNEWS
-dotnet restore DPRMS\GBNews_PRJ1.csproj
-dotnet run --project DPRMS\GBNews_PRJ1.csproj
+dotnet restore DPRM\GBNews_PRJ1.csproj
+dotnet run --project DPRM\GBNews_PRJ1.csproj
 ```
 
 Ouvrez l'adresse affichée dans le terminal (`http://localhost:5167` par défaut), créez un compte,
@@ -104,7 +104,7 @@ puis un espace de travail. La base SQLite et ses tables sont créées au premier
 Compiler sans lancer :
 
 ```powershell
-dotnet build DPRMS\GBNews_PRJ1.csproj
+dotnet build DPRM\GBNews_PRJ1.csproj
 ```
 
 ### Prérequis

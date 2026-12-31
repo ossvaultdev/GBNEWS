@@ -104,7 +104,7 @@ Dans VS Code, lancez la t√¢che **OmniAI Studio: Run**, ou depuis la racine du d√
 dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
 ```
 
-Compilez la solution (qui contient aussi DPRMS et LM Market Pulse) et lancez les tests :
+Compilez la solution (qui contient aussi DPRM et LM Market Pulse) et lancez les tests :
 
 ```powershell
 dotnet build OmniAIStudio.slnx
