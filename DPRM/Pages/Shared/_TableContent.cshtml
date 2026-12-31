@@ -1,0 +1,14 @@
+@model GBNews_PRJ1.Tables.WorkTable
+@{ var limit = GBNews_PRJ1.Pages.Workspace.WorkspacePageModel.PreviewRowLimit; }
+<div class="dprm-table-wrap">
+    <table class="dprm-table">
+        <thead><tr>@foreach (var column in Model.Columns) { <th>@column</th> }</tr></thead>
+        <tbody>
+            @foreach (var row in Model.Rows.Take(limit))
+            {
+                <tr>@foreach (var column in Model.Columns) { <td>@GBNews_PRJ1.Tables.WorkTable.Text(row, column)</td> }</tr>
+            }
+        </tbody>
+    </table>
+</div>
+<small class="dprm-count">@(Model.Rows.Count > limit ? F("The first {0} of {1} rows.", limit, Model.Rows.Count) : F("{0} rows", Model.Rows.Count))</small>

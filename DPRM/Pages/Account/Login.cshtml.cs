@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using GBNews_PRJ1.Data;
+using static GBNews_PRJ1.Localization.UiText;
 
 namespace GBNews_PRJ1.Pages.Account;
 
@@ -54,20 +55,21 @@ public class LoginModel : PageModel
         }
 
         ModelState.AddModelError(string.Empty, result.IsLockedOut
-            ? "This account is temporarily locked. Try again later."
-            : "Invalid email address or password.");
+            ? T("This account is temporarily locked. Try again later.")
+            : T("Invalid email address or password."));
         return Page();
     }
 
     public class InputModel
     {
-        [Required]
-        [EmailAddress]
+        [Required(ErrorMessage = Validation.Required)]
+        [EmailAddress(ErrorMessage = Validation.Email)]
         [Display(Name = "Email address")]
         public string Email { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = Validation.Required)]
         [DataType(DataType.Password)]
+        [Display(Name = "Password")]
         public string Password { get; set; } = string.Empty;
 
         [Display(Name = "Keep me signed in")]

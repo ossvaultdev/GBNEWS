@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OmniAI.Desktop.ViewModels"
+             xmlns:v="using:OmniAI.Desktop.Views"
+             xmlns:l="using:OmniAI.Desktop"
+             xmlns:domain="using:OmniAI.Core.Domain"
+             xmlns:dto="using:OmniAI.Core.DTOs"
+             xmlns:sys="using:System"
+             x:DataType="vm:MainViewModel"
+             x:Class="OmniAI.Desktop.Views.ProjectsView">
+    <ScrollViewer>
+        <StackPanel MaxWidth="900" Spacing="18" Margin="20">
+            <StackPanel Spacing="5">
+                <TextBlock Classes="title" Text="{l:T 'Your projects'}" />
+                <TextBlock Classes="hint" Text="{l:T 'A project is a folder of this computer. It keeps your models, your datasets and everything that you produce.'}" />
+            </StackPanel>
+
+            <Border Classes="card">
+                <StackPanel Spacing="12">
+                    <TextBlock Classes="section" Text="{l:T 'Recent projects'}" />
+                    <ComboBox ItemsSource="{Binding Projects}" SelectedItem="{Binding SelectedProject}"
+                              HorizontalAlignment="Stretch" PlaceholderText="{l:T 'Choose a project'}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="domain:WorkspaceProject">
+                                <TextBlock Text="{Binding Name}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <WrapPanel ItemSpacing="10" LineSpacing="8">
+                        <Button Content="{l:T 'OPEN THE CHOSEN PROJECT'}" Command="{Binding OpenSelectedProjectCommand}" Padding="14,9" />
+                        <Button Content="{l:T 'REFRESH'}" Command="{Binding LoadProjectsCommand}" Padding="14,9" />
+                    </WrapPanel>
+                    <v:Setting Label="{l:T 'Or open the folder of a project'}">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <TextBox Text="{Binding ProjectPath}" PlaceholderText="{l:T 'Folder that holds project.sqlite3'}" />
+                            <Button Grid.Column="1" Content="{l:T 'BROWSE…'}" Click="Browse_Click" />
+                            <Button Grid.Column="2" Content="{l:T 'OPEN'}" Command="{Binding OpenProjectFromPathCommand}" />
+                        </Grid>
+                    </v:Setting>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+                <StackPanel Spacing="12">
+                    <TextBlock Classes="section" Text="{l:T 'New project'}" />
+                    <TextBlock Classes="hint" Text="{l:T 'Creates a folder with an SQLite database and one place for each kind of file.'}" />
+                    <TextBox Text="{Binding ProjectName}" PlaceholderText="{l:T 'For example: Research assistant'}" MaxLength="80" />
+                    <Button Classes="primary" Content="{l:T 'CREATE AND OPEN THE PROJECT'}" Command="{Binding CreateProjectCommand}" />
+                </StackPanel>
+            </Border>
+
+            <Border IsVisible="{Binding HasSelectedProject}" Background="#D3E3F4" BorderBrush="#124A82" BorderThickness="1" CornerRadius="8" Padding="14">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{l:T 'Active project'}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding SelectedProject.RootPath}" FontSize="12" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="{l:T 'OPEN THE FOLDER'}"
+                            Command="{Binding OpenOutsideCommand}" CommandParameter="{Binding SelectedProject.RootPath}" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

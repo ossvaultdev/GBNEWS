@@ -15,19 +15,19 @@ public static class LinearTrendForecaster
 
         if (observations.Count < 2)
         {
-            throw new ArgumentException("La série doit contenir au moins deux valeurs.", nameof(observations));
+            throw new ArgumentException(UiText.T("The series must contain at least two values."), nameof(observations));
         }
 
         if (steps is < 1 or > 24)
         {
-            throw new ArgumentOutOfRangeException(nameof(steps), "L’horizon doit être compris entre 1 et 24.");
+            throw new ArgumentOutOfRangeException(nameof(steps), UiText.T("The horizon must be between 1 and 24."));
         }
 
         if (window != 0 && (window < 2 || window > observations.Count))
         {
             throw new ArgumentOutOfRangeException(
                 nameof(window),
-                "La fenêtre doit être égale à 0 (toute la série) ou comprise entre 2 et le nombre d’observations.");
+                UiText.T("The window must be 0 (entire series) or between 2 and the number of observations."));
         }
 
         var startIndex = window == 0 ? 0 : observations.Count - window;
@@ -37,7 +37,7 @@ public static class LinearTrendForecaster
         {
             if (!double.IsFinite(observations[index]))
             {
-                throw new ArgumentException("Toutes les valeurs doivent être des nombres finis.", nameof(observations));
+                throw new ArgumentException(UiText.T("All values must be finite numbers."), nameof(observations));
             }
 
             if (index >= startIndex)
@@ -67,7 +67,7 @@ public static class LinearTrendForecaster
             var forecast = (mean + slope * (count + step - meanIndex)) * scale;
             if (!double.IsFinite(forecast))
             {
-                throw new InvalidOperationException("La prévision dépasse la plage numérique prise en charge.");
+                throw new InvalidOperationException(UiText.T("The forecast exceeds the supported numeric range."));
             }
 
             forecasts[step] = forecast;

@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OmniAI.Desktop.ViewModels"
+             xmlns:v="using:OmniAI.Desktop.Views"
+             xmlns:l="using:OmniAI.Desktop"
+             xmlns:domain="using:OmniAI.Core.Domain"
+             xmlns:dto="using:OmniAI.Core.DTOs"
+             xmlns:sys="using:System"
+             x:DataType="vm:MainViewModel"
+             x:Class="OmniAI.Desktop.Views.ChatView">
+    <ScrollViewer>
+        <StackPanel MaxWidth="900" Spacing="14" Margin="20">
+            <TextBlock Classes="title" Text="{l:T 'Chat with a model'}" />
+            <TextBlock Classes="hint" Text="{l:T 'START OLLAMA starts the local server and lists its models. CONFIGURATION installs other models, chooses another server and sets the answers.'}" />
+            <Border Classes="card">
+                <StackPanel Spacing="10">
+                    <WrapPanel ItemSpacing="10" LineSpacing="8">
+                        <Button Classes="primary" Content="{l:T 'START OLLAMA'}" IsVisible="{Binding IsOllama}" Command="{Binding StartOllamaCommand}" />
+                        <Button Content="{l:T 'STOP'}" IsVisible="{Binding CanStopOllama}" Command="{Binding StopOllamaCommand}" Padding="14,10" />
+                        <Button Content="{l:T 'CONFIGURATION…'}" Click="Configure_Click" Padding="14,10" />
+                        <Button Content="{l:T 'REFRESH'}" Command="{Binding RefreshOllamaModelsCommand}" Padding="14,10" />
+                        <Button Content="{l:T 'ERASE THE CONVERSATION'}" Command="{Binding ClearChatCommand}" Padding="14,10" />
+                    </WrapPanel>
+                    <ProgressBar IsIndeterminate="True" IsVisible="{Binding StartOllamaCommand.IsRunning}" Height="4" />
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <ComboBox Width="320" ItemsSource="{Binding OllamaModels}" SelectedItem="{Binding SelectedModel}"
+                                  PlaceholderText="{l:T 'Choose a model'}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="dto:OllamaModelInfo">
+                                    <TextBlock Text="{Binding Name}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Grid.Column="1" Classes="hint" Text="{Binding ServerState}" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <ItemsControl ItemsSource="{Binding ChatHistory}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="domain:ChatTurn">
+                        <Border Background="White" BorderBrush="#8A9DB8" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,6">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{Binding Role, Converter={x:Static l:Converters.Role}}" FontSize="12" FontWeight="SemiBold" Foreground="#124A82" />
+                                <SelectableTextBlock Text="{Binding Content}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBox Text="{Binding Prompt}" PlaceholderText="{l:T 'Type your question or your instruction…'}"
+                     AcceptsReturn="True" TextWrapping="Wrap" MinHeight="110" VerticalContentAlignment="Top" Padding="12" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <TextBox Text="{Binding ImagePath}" PlaceholderText="{l:T 'Optional image, for a model that reads images'}" />
+                <Button Grid.Column="1" Content="{l:T 'CHOOSE AN IMAGE…'}" Click="BrowseImage_Click" />
+            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Classes="primary" Content="{l:T 'SEND'}" Command="{Binding SendPromptCommand}" />
+                <Button Content="{l:T 'CANCEL'}" Command="{Binding SendPromptCancelCommand}" IsVisible="{Binding SendPromptCommand.IsRunning}" Padding="16,10" />
+                <ProgressBar IsIndeterminate="True" Width="180" Height="4" VerticalAlignment="Center" IsVisible="{Binding SendPromptCommand.IsRunning}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -8,8 +8,11 @@ This repository contains four independent .NET 11 applications:
 | --- | --- | --- | --- |
 | **DPRM** | Web (ASP.NET Core Razor Pages) | Acquire data from APIs, transform it, and export it | [English](./DPRM/README.md) · [Français](./DPRM/README.fr.md) |
 | **LM Market Pulse** | Desktop (Avalonia) | Analyze and forecast market series, with news and macroeconomic data | [English](./LMMarketPulse/README.md) · [Français](./LMMarketPulse/README.fr.md) |
-| **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects and use local models | [English](./OmniAIStudio/README.md) · [Français](./OmniAIStudio/README.fr.md) |
+| **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects, use local models and create your own | [English](./OmniAIStudio/README.md) · [Français](./OmniAIStudio/README.fr.md) |
 | **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with a visual screen, try them at once, and have them written with or without Claude Code | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
+
+DPRM, LM Market Pulse and OmniAI Studio are in English and in French: the **FR** and **EN** buttons change the
+language at any time.
 
 This repository is developed by Antonio Scrima.
 
@@ -35,16 +38,25 @@ If a build runs out of memory, add `-m:1` to build one project at a time.
 
 ## DPRM
 
-DPRM is an ASP.NET Core Razor Pages application organized into three steps:
+DPRM is an ASP.NET Core Razor Pages application that turns the answers of web APIs into clean tables, in
+three steps:
 
-- **Acquisition**: save HTTP requests in a workspace and run them one by one or
-  all together.
-- **Transformation**: join, filter, aggregate, and calculate on the received
-  tables. Each operation creates a new dataset.
-- **Exploitation**: export the latest dataset in JSON, XML, or CSV.
+- **Acquisition**: save HTTP requests in a workspace and run them one by one or all together. Each level
+  of the answer becomes a table, in its own tab.
+- **Transformation**: on a copy of these tables, rename, calculate, filter, sort, group, cross and delete.
+- **Exploitation**: export all the tables, or one, as a SQLite database, XML, JSON or CSV.
+
+![The tables of an API answer in DPRM](./DPRM/Documents/images/tables.png)
 
 Each user signs in and only sees their own workspaces. Data is stored in a local
 SQLite database.
+
+Documents: [description](./DPRM/Documents/Description.md) ([PDF](./DPRM/Documents/Description.pdf)) ·
+[user guide](./DPRM/Documents/UserGuide.md) ([PDF](./DPRM/Documents/UserGuide.pdf)) ·
+[PowerPoint](./DPRM/DPRM_Description_EN.pptx) —
+en français : [description](./DPRM/Documents/fr/Description.md) ([PDF](./DPRM/Documents/fr/Description.pdf)) ·
+[guide](./DPRM/Documents/fr/UserGuide.md) ([PDF](./DPRM/Documents/fr/UserGuide.pdf)) ·
+[PowerPoint](./DPRM/DPRM_Description_FR.pptx)
 
 ```powershell
 dotnet run --project DPRM\GBNews_PRJ1.csproj
@@ -58,13 +70,23 @@ LM Market Pulse is an Avalonia application for exploring market series:
   Finance, with Binance as a backup for most cryptocurrencies;
 - twelve forecasting models that can be combined, from linear regression to
   Chronos-Bolt-Tiny (ONNX);
-- line, OHLC, and candlestick charts, volumes, and technical indicators;
+- line, OHLC, and candlestick charts, with the volumes and the indicators aligned under the price of the same
+  day, and a marked **FORECAST** zone;
 - financial news from Google News with sentiment analysis;
 - US macroeconomic series downloaded without an API key from the BEA, BLS,
   Census Bureau, Federal Reserve, and New York Fed, plus dividends and splits.
 
+![Prices, models and forecast in LM Market Pulse](./LMMarketPulse/Documents/images/forecasting.png)
+
 Downloaded data is stored in SQLite and stays available offline. Forecasts are
 estimates, not investment advice.
+
+Documents: [description](./LMMarketPulse/Documents/Description.md) ([PDF](./LMMarketPulse/Documents/Description.pdf)) ·
+[user guide](./LMMarketPulse/Documents/UserGuide.md) ([PDF](./LMMarketPulse/Documents/UserGuide.pdf)) ·
+[PowerPoint](./LMMarketPulse/LMMarketPulse_Description_EN.pptx) —
+en français : [description](./LMMarketPulse/Documents/fr/Description.md) ([PDF](./LMMarketPulse/Documents/fr/Description.pdf)) ·
+[guide](./LMMarketPulse/Documents/fr/UserGuide.md) ([PDF](./LMMarketPulse/Documents/fr/UserGuide.pdf)) ·
+[PowerPoint](./LMMarketPulse/LMMarketPulse_Description_FR.pptx)
 
 ```powershell
 dotnet run --project LMMarketPulse\LMMarketPulse.csproj
@@ -76,13 +98,28 @@ OmniAI Studio is an Avalonia application for working with AI models on your own
 computer:
 
 - isolated projects, each with its SQLite database and data folders;
-- chat with Ollama models, including vision models;
-- resumable model downloads with SHA-256 verification;
-- dataset import;
-- local audio transcription with Whisper.net;
-- submission of workflows to ComfyUI.
+- chat with Ollama models, including vision models: Ollama starts with one button, and a configuration window
+  sets the answers or chooses another server;
+- a catalog of 18 models, with the micro models of Microsoft and others, downloaded, checked and installed for
+  you;
+- datasets with collections, duplicates, chunks and validation or test files;
+- local audio transcription with Whisper.net, as text or subtitles;
+- image generation with ComfyUI, with explained settings;
+- creation of your own models from your files, in five steps: a small language model, a text sorter, questions and
+  answers, numbers, groups, a specialist of an Ollama model, ONNX files, or several models that work as one.
+
+![A chat with a local model in OmniAI Studio](./OmniAIStudio/Documents/images/chat.png)
+
+![A model made of several models in the CREATION tab](./OmniAIStudio/Documents/images/creation-combined.png)
 
 Chat requires Ollama and image generation requires ComfyUI; both run separately.
+
+Documents: [description](./OmniAIStudio/Documents/Description.md) ([PDF](./OmniAIStudio/Documents/Description.pdf)) ·
+[user guide](./OmniAIStudio/Documents/UserGuide.md) ([PDF](./OmniAIStudio/Documents/UserGuide.pdf)) ·
+[PowerPoint](./OmniAIStudio/OmniAIStudio_Description_EN.pptx) —
+en français : [description](./OmniAIStudio/Documents/fr/Description.md) ([PDF](./OmniAIStudio/Documents/fr/Description.pdf)) ·
+[guide](./OmniAIStudio/Documents/fr/UserGuide.md) ([PDF](./OmniAIStudio/Documents/fr/UserGuide.pdf)) ·
+[PowerPoint](./OmniAIStudio/OmniAIStudio_Description_FR.pptx)
 
 ```powershell
 dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj

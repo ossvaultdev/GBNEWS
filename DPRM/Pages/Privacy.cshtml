@@ -1,8 +1,10 @@
-﻿@page
+@page
 @model PrivacyModel
 @{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = T("Privacy");
 }
 <h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<p>@T("Your account, your requests and your tables are stored in the SQLite database of this server, and nowhere else.")</p>
+<p>@T("DPRM sends data only to the web addresses of the requests that you run. The headers of a request, such as an API key, are stored without encryption.")</p>
+<p>@T("Two cookies keep your sign-in and your workspace; two others keep your language and your acceptance of the legal notice.")</p>

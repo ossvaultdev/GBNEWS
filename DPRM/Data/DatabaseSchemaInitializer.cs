@@ -19,30 +19,9 @@ public static class DatabaseSchemaInitializer
         await dbContext.Database.OpenConnectionAsync();
         try
         {
-            var connection = dbContext.Database.GetDbConnection();
-            var existingColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-            await using (var command = connection.CreateCommand())
-            {
-                command.CommandText = "PRAGMA table_info('AspNetUsers');";
-                await using var reader = await command.ExecuteReaderAsync();
-                while (await reader.ReadAsync())
-                {
-                    existingColumns.Add(reader.GetString(1));
-                }
-            }
-
             foreach (var column in UserProfileColumns)
             {
-                if (existingColumns.Contains(column))
-                {
-                    continue;
-                }
-
-                await using var command = connection.CreateCommand();
-                command.CommandText =
-                    $"ALTER TABLE \"AspNetUsers\" ADD COLUMN \"{column}\" TEXT NOT NULL DEFAULT '';";
-                await command.ExecuteNonQueryAsync();
+                await EnsureColumnAsync(dbContext, "AspNetUsers", column, "TEXT NOT NULL DEFAULT ''");
             }
         }
         finally
@@ -107,10 +86,31 @@ public static class DatabaseSchemaInitializer
                 CREATE INDEX IF NOT EXISTS "IX_DprmTransformationDataSets_WorkspaceId" ON "DprmTransformationDataSets" ("WorkspaceId");
                 """;
             await command.ExecuteNonQueryAsync();
+            await EnsureColumnAsync(dbContext, "DprmWorkspaces", "TablesAcquiredAt", "TEXT NULL");
+            await EnsureColumnAsync(dbContext, "DprmWorkspaces", "TablesModified", "INTEGER NOT NULL DEFAULT 0");
         }
         finally
         {
             await dbContext.Database.CloseConnectionAsync();
         }
+    }
+
+    // Adds a column to a database created by an earlier version. The connection must be open.
+    private static async Task EnsureColumnAsync(ApplicationDbContext dbContext, string table, string column, string definition)
+    {
+        var connection = dbContext.Database.GetDbConnection();
+        await using (var command = connection.CreateCommand())
+        {
+            command.CommandText = $"PRAGMA table_info('{table}');";
+            await using var reader = await command.ExecuteReaderAsync();
+            while (await reader.ReadAsync())
+            {
+                if (string.Equals(reader.GetString(1), column, StringComparison.OrdinalIgnoreCase)) return;
+            }
+        }
+
+        await using var alter = connection.CreateCommand();
+        alter.CommandText = $"ALTER TABLE \"{table}\" ADD COLUMN \"{column}\" {definition};";
+        await alter.ExecuteNonQueryAsync();
     }
 }

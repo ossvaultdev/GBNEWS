@@ -6,32 +6,31 @@
 
 <section class="dprm-landing">
     <div class="dprm-hero">
-        <p class="dprm-kicker">DATA PRODUCT REFINED MANAGEMENT</p>
-        <h1>Connect all data from worldwide.</h1>
+        <p class="dprm-kicker">@T("DATA PRODUCT REFINED MANAGEMENT")</p>
+        <h1>@T("Connect all data from worldwide.")</h1>
         <p class="dprm-hero-copy">
-            Acquire web API data, transform it into a usable dataset, and export the result
-            in formats ready for your applications.
+            @T("Acquire web API data, transform it into a usable dataset, and export the result in formats ready for your applications.")
         </p>
         @if (User.Identity?.IsAuthenticated == true)
         {
-            <a class="dprm-primary" asp-page="/Workspace/Index">Open workspaces</a>
+            <a class="dprm-primary" asp-page="/Workspace/Index">@T("Open workspaces")</a>
         }
         else
         {
-            <a class="dprm-primary" asp-page="/Account/Login">Sign in</a>
-            <a class="dprm-secondary" asp-page="/Account/Register">Create account</a>
+            <a class="dprm-primary" asp-page="/Account/Login">@T("Sign in")</a>
+            <a class="dprm-secondary" asp-page="/Account/Register">@T("Create account")</a>
             @if (Model.IsTestLoginEnabled)
             {
                 <form method="post" asp-page-handler="TestLogin" class="dprm-test-login">
-                    <button type="submit" class="dprm-secondary">Automatic test login</button>
+                    <button type="submit" class="dprm-secondary">@T("Automatic test login")</button>
                 </form>
             }
             <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
         }
     </div>
-    <div class="dprm-process" aria-label="DPRM process">
-        <div><span>01</span><strong>Acquisition</strong><small>Create and execute web API requests.</small></div>
-        <div><span>02</span><strong>Transformation</strong><small>Inspect and refine acquired data.</small></div>
-        <div><span>03</span><strong>Exploitation</strong><small>Download JSON, XML or CSV datasets.</small></div>
+    <div class="dprm-process" aria-label="@T("The three steps")">
+        <div><span>01</span><strong>@T("Acquisition")</strong><small>@T("Create and execute web API requests.")</small></div>
+        <div><span>02</span><strong>@T("Transformation")</strong><small>@T("Inspect and refine acquired data.")</small></div>
+        <div><span>03</span><strong>@T("Exploitation")</strong><small>@T("Download a database, JSON, XML or CSV files.")</small></div>
     </div>
 </section>

@@ -53,23 +53,23 @@ public sealed class ChronosBoltForecastClient
         ArgumentNullException.ThrowIfNull(observations);
         if (observations.Count == 0 || observations.Any(value => !double.IsFinite(value)))
         {
-            throw new InvalidOperationException("Chronos-Bolt-Tiny nécessite une série non vide de nombres finis.");
+            throw new InvalidOperationException(UiText.T("Chronos-Bolt-Tiny requires a non-empty series of finite numbers."));
         }
 
         if (horizon is < 1 or > 24)
         {
-            throw new InvalidOperationException("L’horizon doit être compris entre 1 et 24.");
+            throw new InvalidOperationException(UiText.T("The horizon must be between 1 and 24."));
         }
 
         if (contextLength is < 1 or > ContextLength)
         {
             throw new InvalidOperationException(
-                $"La taille du contexte doit être comprise entre 1 et {ContextLength} observations.");
+                UiText.F("The context length must be between 1 and {0} observations.", ContextLength));
         }
 
-        progress?.Invoke("Vérification du modèle Chronos-Bolt-Tiny…");
+        progress?.Invoke(UiText.T("Checking the Chronos-Bolt-Tiny model…"));
         var session = await GetSessionAsync(progress, cancellationToken);
-        progress?.Invoke("Calcul de la prévision avec Chronos-Bolt-Tiny…");
+        progress?.Invoke(UiText.T("Calculating the forecast with Chronos-Bolt-Tiny…"));
 
         // The inference is CPU-bound: keep it off the UI thread.
         return await Task.Run(() => RunModel(session, observations, horizon, contextLength), cancellationToken);
@@ -102,7 +102,7 @@ public sealed class ChronosBoltForecastClient
     }
 
     private static InvalidOperationException CreateRuntimeException(OnnxRuntimeException exception) =>
-        new($"Impossible d’exécuter Chronos-Bolt-Tiny avec ONNX Runtime : {exception.Message}", exception);
+        new(UiText.F("Unable to run Chronos-Bolt-Tiny with ONNX Runtime: {0}", exception.Message), exception);
 
     private static IReadOnlyList<double> RunModel(
         InferenceSession session,
@@ -117,7 +117,7 @@ public sealed class ChronosBoltForecastClient
                 || !session.OutputMetadata.ContainsKey("quantiles"))
             {
                 throw new InvalidOperationException(
-                    "Le fichier Chronos-Bolt-Tiny téléchargé ne possède pas les entrées/sorties attendues.");
+                    UiText.T("The downloaded Chronos-Bolt-Tiny file does not have the expected inputs and outputs."));
             }
 
             var input = CreateInput(observations, contextLength);
@@ -130,13 +130,13 @@ public sealed class ChronosBoltForecastClient
             var quantileOutput = outputs.FirstOrDefault(output => output.Name == "quantiles");
             if (quantileOutput is null)
             {
-                throw new InvalidOperationException("Chronos-Bolt-Tiny n’a pas retourné les quantiles attendus.");
+                throw new InvalidOperationException(UiText.T("Chronos-Bolt-Tiny did not return the expected quantiles."));
             }
 
             var quantiles = quantileOutput.AsTensor<float>().ToArray();
             if (quantiles.Length < QuantileCount * PredictionLength)
             {
-                throw new InvalidOperationException("La sortie Chronos-Bolt-Tiny est incomplète.");
+                throw new InvalidOperationException(UiText.T("The Chronos-Bolt-Tiny output is incomplete."));
             }
 
             var forecasts = new double[horizon];
@@ -146,7 +146,7 @@ public sealed class ChronosBoltForecastClient
                 var value = normalizedForecast * input.Scale + input.Location;
                 if (!float.IsFinite(normalizedForecast) || !double.IsFinite(value))
                 {
-                    throw new InvalidOperationException("Chronos-Bolt-Tiny a retourné une prévision non finie.");
+                    throw new InvalidOperationException(UiText.T("Chronos-Bolt-Tiny returned a forecast that is not finite."));
                 }
 
                 forecasts[period] = value;
@@ -169,9 +169,9 @@ public sealed class ChronosBoltForecastClient
             return _modelPath;
         }
 
-        progress?.Invoke("Téléchargement initial du modèle Chronos-Bolt-Tiny (~10 Mo)…");
+        progress?.Invoke(UiText.T("First download of the Chronos-Bolt-Tiny model (~10 MB)…"));
         var directory = Path.GetDirectoryName(_modelPath)
-            ?? throw new InvalidOperationException("Le dossier de cache du modèle est introuvable.");
+            ?? throw new InvalidOperationException(UiText.T("The model cache folder cannot be found."));
         Directory.CreateDirectory(directory);
 
         var temporaryPath = _modelPath + "." + Guid.NewGuid().ToString("N") + ".download";
@@ -197,7 +197,7 @@ public sealed class ChronosBoltForecastClient
             if (!await IsValidModelFileAsync(temporaryPath, cancellationToken))
             {
                 throw new InvalidOperationException(
-                    "Le modèle téléchargé ne correspond pas à la version attendue (taille ou SHA-256 incorrect).");
+                    UiText.T("The downloaded model is not the expected version (wrong size or SHA-256)."));
             }
 
             File.Move(temporaryPath, _modelPath, overwrite: true);
@@ -270,7 +270,7 @@ public sealed class ChronosBoltForecastClient
             || !double.IsFinite(normalizedStandardDeviation)
             || normalizedStandardDeviation < 0)
         {
-            throw new InvalidOperationException("La normalisation de la série dépasse la plage numérique prise en charge.");
+            throw new InvalidOperationException(UiText.T("The series normalization exceeds the supported numeric range."));
         }
 
         var context = new float[ContextLength];
@@ -284,7 +284,7 @@ public sealed class ChronosBoltForecastClient
             var value = (float)normalizedValue;
             if (!float.IsFinite(value))
             {
-                throw new InvalidOperationException("La normalisation de la série dépasse la précision prise en charge.");
+                throw new InvalidOperationException(UiText.T("The series normalization exceeds the supported precision."));
             }
 
             context[padding + index] = value;

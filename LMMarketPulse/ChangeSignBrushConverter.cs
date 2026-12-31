@@ -11,7 +11,7 @@ public sealed class ChangeSignBrushConverter : IValueConverter
     {
         if (value is not string text)
         {
-            return Brushes.Gray;
+            return ValueBrushes.Neutral;
         }
 
         var numericText = text
@@ -21,20 +21,20 @@ public sealed class ChangeSignBrushConverter : IValueConverter
 
         if (!double.TryParse(numericText, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.InvariantCulture, out var change))
         {
-            return Brushes.Gray;
+            return ValueBrushes.Neutral;
         }
 
         if (change < 0)
         {
-            return Brushes.Red;
+            return ValueBrushes.Falling;
         }
 
         if (change > 0)
         {
-            return Brushes.Green;
+            return ValueBrushes.Rising;
         }
 
-        return Brushes.Gray;
+        return ValueBrushes.Neutral;
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>

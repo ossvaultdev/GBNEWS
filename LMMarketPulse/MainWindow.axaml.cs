@@ -14,6 +14,7 @@ using System.Xml.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.LogicalTree;
 using Avalonia.Media;
 using Avalonia.Threading;
 using LiveChartsCore;
@@ -64,6 +65,8 @@ public partial class MainWindow : Window
     private int _newsInstrumentRequest;
     private int _corporateInstrumentRequest;
     private int _macroEconomicRequest;
+    private readonly Dictionary<TextBlock, Func<string>> _statuses = new();
+    private bool _isChangingLanguage;
 
     public MainWindow()
     {
@@ -76,7 +79,7 @@ public partial class MainWindow : Window
         {
             MarketSelector.Items.Add(new ComboBoxItem
             {
-                Content = market.Name,
+                Content = ItemText(market),
                 Tag = market
             });
         }
@@ -86,7 +89,7 @@ public partial class MainWindow : Window
         {
             NewsMarketSelector.Items.Add(new ComboBoxItem
             {
-                Content = market.Name,
+                Content = ItemText(market),
                 Tag = market
             });
         }
@@ -95,21 +98,21 @@ public partial class MainWindow : Window
         {
             CorporateMarketSelector.Items.Add(new ComboBoxItem
             {
-                Content = market.Name,
+                Content = ItemText(market),
                 Tag = market
             });
         }
         CorporateMarketSelector.SelectedIndex = 0;
         MacroEconomicSeriesSelector.Items.Add(new ComboBoxItem
         {
-            Content = "All Macro-Economic Data",
+            Content = UiText.T("All Macro-Economic Data"),
             Tag = null
         });
         foreach (var series in MacroEconomicClient.Catalog)
         {
             MacroEconomicSeriesSelector.Items.Add(new ComboBoxItem
             {
-                Content = $"{series.Category} — {series.Name}",
+                Content = ItemText(series),
                 Tag = series
             });
         }
@@ -118,6 +121,97 @@ public partial class MainWindow : Window
         NewsList.ItemsSource = _newsItems;
         NewsInstrumentNewsList.ItemsSource = _newsInstrumentItems;
         CorporateActionsList.ItemsSource = _corporateActionRows;
+        UpdateLanguageButtons();
+        UiText.LanguageChanged += OnLanguageChanged;
+        Closed += (_, _) => UiText.LanguageChanged -= OnLanguageChanged;
+    }
+
+    /// <summary>The text of an entry of a list: a market, an instrument, an economic series, or all of them.</summary>
+    private static string ItemText(object? item) => item switch
+    {
+        MarketIndex market => UiText.T(market.Name),
+        MarketInstrument instrument => $"{UiText.T(instrument.Name)} ({instrument.Symbol})",
+        MacroEconomicSeries series => $"{UiText.T(series.Category)} — {UiText.T(series.Name)}",
+        _ => UiText.T("All Macro-Economic Data")
+    };
+
+    /// <summary>Shows a status which is written again when the language changes.</summary>
+    private void Show(TextBlock status, Func<string> text)
+    {
+        _statuses[status] = text;
+        status.Text = text();
+    }
+
+    private void OnLanguageButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        UiText.SetLanguage((sender as Button)?.Tag as string);
+        UiText.SaveChoice();
+    }
+
+    private void UpdateLanguageButtons()
+    {
+        FrenchButton.Classes.Set("chosen", UiText.IsFrench);
+        EnglishButton.Classes.Set("chosen", !UiText.IsFrench);
+    }
+
+    private void OnLanguageChanged()
+    {
+        UpdateLanguageButtons();
+        _isChangingLanguage = true;
+        try
+        {
+            foreach (var selector in this.GetLogicalDescendants().OfType<ComboBox>().ToArray())
+            {
+                foreach (var item in selector.Items.OfType<ComboBoxItem>()
+                             .Where(item => item.Tag is MarketIndex or MarketInstrument or MacroEconomicSeries
+                                 || (item.Tag is null && selector == MacroEconomicSeriesSelector)))
+                {
+                    item.Content = ItemText(item.Tag);
+                }
+
+                // The closed list copies the text of its entry only when the selection changes.
+                var selected = selector.SelectedIndex;
+                selector.SelectedIndex = -1;
+                selector.SelectedIndex = selected;
+            }
+
+            foreach (var bound in this.GetLogicalDescendants().OfType<NumericUpDown>().ToArray())
+            {
+                bound.Text = SentimentBoundTextConverter.Format(bound.Value ?? 0);
+            }
+        }
+        finally
+        {
+            _isChangingLanguage = false;
+        }
+
+        foreach (var (status, text) in _statuses)
+        {
+            status.Text = text();
+        }
+
+        NewsList.ItemsSource = null;
+        NewsList.ItemsSource = _newsItems;
+        NewsInstrumentNewsList.ItemsSource = null;
+        NewsInstrumentNewsList.ItemsSource = _newsInstrumentItems;
+        MacroEconomicDataList.ItemsSource = null;
+        MacroEconomicDataList.ItemsSource = _macroEconomicRows;
+        if (_corporateActions.Count > 0)
+        {
+            ShowCorporateActions();
+        }
+
+        if (_loadedMarketBars is not null)
+        {
+            UpdateMarketDataTables(_loadedMarketBars);
+        }
+
+        RenderNewsInstrumentCharts();
+        RenderCorporateInstrumentCharts();
+        if (_forecastChartData is not null && ForecastButton.IsEnabled)
+        {
+            _ = CalculateSelectedForecastsAsync();
+        }
     }
 
     private async void OnLoaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -132,8 +226,17 @@ public partial class MainWindow : Window
         await CalculateSelectedForecastsAsync();
     }
 
+    private void ShowSection(Button chosen)
+    {
+        foreach (var button in new[] { PriceHeaderButton, NewsHeaderButton, CorporateHeaderButton })
+        {
+            button.Classes.Set("chosen", button == chosen);
+        }
+    }
+
     private void OnPriceHeaderButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        ShowSection(PriceHeaderButton);
         PriceWorkspace.IsVisible = true;
         NewsWorkspace.IsVisible = false;
         CorporateWorkspace.IsVisible = false;
@@ -146,6 +249,7 @@ public partial class MainWindow : Window
 
     private void OnNewsHeaderButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        ShowSection(NewsHeaderButton);
         PriceWorkspace.IsVisible = false;
         NewsWorkspace.IsVisible = true;
         CorporateWorkspace.IsVisible = false;
@@ -162,6 +266,7 @@ public partial class MainWindow : Window
 
     private void OnCorporateHeaderButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        ShowSection(CorporateHeaderButton);
         PriceWorkspace.IsVisible = false;
         NewsWorkspace.IsVisible = false;
         CorporateWorkspace.IsVisible = true;
@@ -178,6 +283,11 @@ public partial class MainWindow : Window
 
     private void OnNewsMarketSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
+        if (_isChangingLanguage)
+        {
+            return;
+        }
+
         if (NewsMarketSelector.SelectedItem is not ComboBoxItem { Tag: MarketIndex market })
         {
             return;
@@ -189,7 +299,7 @@ public partial class MainWindow : Window
         {
             NewsInstrumentSelector.Items.Add(new ComboBoxItem
             {
-                Content = $"{instrument.Name} ({instrument.Symbol})",
+                Content = ItemText(instrument),
                 Tag = instrument
             });
         }
@@ -202,6 +312,11 @@ public partial class MainWindow : Window
 
     private async void OnMacroEconomicSeriesSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
+        if (_isChangingLanguage)
+        {
+            return;
+        }
+
         if (!_corporateWorkspaceInitialized)
         {
             return;
@@ -219,16 +334,16 @@ public partial class MainWindow : Window
 
     private async Task DownloadSelectedMacroEconomicDataAsync(MacroEconomicSeries series)
     {
-        MacroEconomicStatus.Text = $"Downloading {series.Name}...";
-        string status;
+        Show(MacroEconomicStatus, () => UiText.F("Downloading {0}...", UiText.T(series.Name)));
+        Func<string> status;
         try
         {
             var count = await DownloadAndSaveMacroEconomicSeriesAsync(series);
-            status = $"{count} observations downloaded and saved for {series.Name}.";
+            status = () => UiText.F("{0} observations downloaded and saved for {1}.", count, UiText.T(series.Name));
         }
         catch (Exception exception)
         {
-            status = $"Unable to download {series.Name}: {exception.Message}";
+            status = () => UiText.F("Unable to download {0}: {1}", UiText.T(series.Name), exception.Message);
         }
 
         await LoadCachedMacroEconomicDataAsync(status);
@@ -264,7 +379,7 @@ public partial class MainWindow : Window
         {
             // Show the saved data at once; the download refreshes it.
             await LoadCachedMacroEconomicDataAsync(
-                $"Downloading all {MacroEconomicClient.Catalog.Count} macro-economic series...");
+                () => UiText.F("Downloading all {0} macro-economic series...", MacroEconomicClient.Catalog.Count));
 
             var failures = new ConcurrentQueue<string>();
             await Parallel.ForEachAsync(
@@ -278,14 +393,14 @@ public partial class MainWindow : Window
                     }
                     catch (Exception exception)
                     {
-                        failures.Enqueue($"{series.Name}: {exception.Message}");
+                        failures.Enqueue($"{UiText.T(series.Name)}: {exception.Message}");
                     }
                 });
 
             var successes = MacroEconomicClient.Catalog.Count - failures.Count;
-            await LoadCachedMacroEconomicDataAsync(failures.IsEmpty
-                ? $"{successes} macro-economic series downloaded and saved to the local database."
-                : $"{successes} series downloaded. Failures: {string.Join("; ", failures)}");
+            await LoadCachedMacroEconomicDataAsync(() => failures.IsEmpty
+                ? UiText.F("{0} macro-economic series downloaded and saved to the local database.", successes)
+                : UiText.F("{0} series downloaded. Failures: {1}", successes, string.Join("; ", failures)));
         }
         finally
         {
@@ -294,7 +409,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>Shows the saved observations. Returns false if a newer request replaced this one.</summary>
-    private async Task<bool> LoadCachedMacroEconomicDataAsync(string? status = null)
+    private async Task<bool> LoadCachedMacroEconomicDataAsync(Func<string>? status = null)
     {
         var request = ++_macroEconomicRequest;
         IReadOnlyList<MacroEconomicSeries> selectedSeries =
@@ -309,7 +424,7 @@ public partial class MainWindow : Window
         }
         catch (Exception exception)
         {
-            MacroEconomicStatus.Text = $"Unable to read the local database: {exception.Message}";
+            Show(MacroEconomicStatus, () => UiText.F("Unable to read the local database: {0}", exception.Message));
             return false;
         }
 
@@ -320,9 +435,9 @@ public partial class MainWindow : Window
 
         _macroEconomicRows = rows;
         MacroEconomicDataList.ItemsSource = rows;
-        MacroEconomicStatus.Text = status ?? (rows.Count == 0
-            ? "No macro-economic data is available yet."
-            : $"{rows.Count} observations available in the local database.");
+        Show(MacroEconomicStatus, status ?? (() => rows.Count == 0
+            ? UiText.T("No macro-economic data is available yet.")
+            : UiText.F("{0} observations available in the local database.", rows.Count)));
         RenderCorporateInstrumentCharts();
         return true;
     }
@@ -371,6 +486,11 @@ public partial class MainWindow : Window
 
     private void OnCorporateMarketSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
+        if (_isChangingLanguage)
+        {
+            return;
+        }
+
         if (CorporateMarketSelector.SelectedItem is not ComboBoxItem { Tag: MarketIndex market })
         {
             return;
@@ -382,7 +502,7 @@ public partial class MainWindow : Window
         {
             CorporateInstrumentSelector.Items.Add(new ComboBoxItem
             {
-                Content = $"{instrument.Name} ({instrument.Symbol})",
+                Content = ItemText(instrument),
                 Tag = instrument
             });
         }
@@ -395,6 +515,11 @@ public partial class MainWindow : Window
 
     private void OnCorporateInstrumentSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
+        if (_isChangingLanguage)
+        {
+            return;
+        }
+
         if (CorporateInstrumentSelector == null || CorporateInstrumentRangeSelector == null)
         {
             return;
@@ -413,6 +538,11 @@ public partial class MainWindow : Window
 
     private void OnCorporateMovingAverageChanged(object? sender, SelectionChangedEventArgs e)
     {
+        if (_isChangingLanguage)
+        {
+            return;
+        }
+
         RenderCorporateInstrumentCharts();
     }
 
@@ -453,7 +583,7 @@ public partial class MainWindow : Window
         }
 
         var request = ++_corporateInstrumentRequest;
-        CorporateInstrumentStatus.Text = $"Loading {instrument.Name}...";
+        Show(CorporateInstrumentStatus, () => UiText.F("Loading {0}...", UiText.T(instrument.Name)));
         // The actions of the previous instrument must not stay on the chart of the new one.
         _corporateActionRows.Clear();
         _corporateActions = Array.Empty<(DateTimeOffset Date, string Type, double? Amount, string Details)>();
@@ -467,7 +597,7 @@ public partial class MainWindow : Window
 
             _corporateInstrumentBars = bars;
             RenderCorporateInstrumentCharts();
-            CorporateInstrumentStatus.Text = DescribeLoadedBars(bars, instrument.Name);
+            Show(CorporateInstrumentStatus, () => DescribeLoadedBars(bars, UiText.T(instrument.Name)));
         }
         catch (Exception exception)
         {
@@ -477,7 +607,7 @@ public partial class MainWindow : Window
                 CorporateInstrumentPriceChart.Series = Array.Empty<ISeries>();
                 CorporateInstrumentVolumeChart.Series = Array.Empty<ISeries>();
                 CorporateInstrumentVolumeChangeChart.Series = Array.Empty<ISeries>();
-                CorporateInstrumentStatus.Text = $"Error: {exception.Message}";
+                Show(CorporateInstrumentStatus, () => UiText.F("Error: {0}", exception.Message));
                 CorporateActionsStatus.Text = string.Empty;
             }
 
@@ -488,14 +618,14 @@ public partial class MainWindow : Window
         {
             _corporateActionRows.Add(new CorporateActionTableRow(
                 "—",
-                "N/A",
+                UiText.T("N/A"),
                 "—",
-                "Cryptocurrency instruments do not have stock corporate actions."));
-            CorporateActionsStatus.Text = "N/A — corporate actions are a stock-market concept.";
+                UiText.T("Cryptocurrency instruments do not have stock corporate actions.")));
+            Show(CorporateActionsStatus, () => UiText.T("N/A — corporate actions are a stock-market concept."));
             return;
         }
 
-        CorporateActionsStatus.Text = "Downloading corporate actions...";
+        Show(CorporateActionsStatus, () => UiText.T("Downloading corporate actions..."));
         try
         {
             var actions = await Task.Run(() => _marketDataClient.GetCorporateActionsAsync(instrument.Symbol));
@@ -504,26 +634,32 @@ public partial class MainWindow : Window
                 return;
             }
 
-            foreach (var action in actions)
-            {
-                _corporateActionRows.Add(new CorporateActionTableRow(
-                    action.Date.ToLocalTime().ToString("yyyy-MM-dd"),
-                    action.Type,
-                    action.Amount?.ToString("0.######", EnglishCulture) ?? "—",
-                    action.Details));
-            }
-            CorporateActionsStatus.Text = actions.Count == 0
-                ? "No corporate actions found for the available period or in the cache."
-                : $"{actions.Count} corporate actions available.";
+            Show(CorporateActionsStatus, () => actions.Count == 0
+                ? UiText.T("No corporate actions found for the available period or in the cache.")
+                : UiText.F("{0} corporate actions available.", actions.Count));
             _corporateActions = actions;
+            ShowCorporateActions();
             RenderCorporateInstrumentCharts();
         }
         catch (Exception exception)
         {
             if (request == _corporateInstrumentRequest)
             {
-                CorporateActionsStatus.Text = $"Unable to load corporate actions: {exception.Message}";
+                Show(CorporateActionsStatus, () => UiText.F("Unable to load corporate actions: {0}", exception.Message));
             }
+        }
+    }
+
+    private void ShowCorporateActions()
+    {
+        _corporateActionRows.Clear();
+        foreach (var action in _corporateActions)
+        {
+            _corporateActionRows.Add(new CorporateActionTableRow(
+                action.Date.ToLocalTime().ToString("yyyy-MM-dd"),
+                UiText.T(action.Type),
+                action.Amount?.ToString("0.######", EnglishCulture) ?? "—",
+                UiText.Words(action.Details)));
         }
     }
 
@@ -535,12 +671,12 @@ public partial class MainWindow : Window
             MarketDataProvider.Crypto =>
                 _cryptoClient.GetDailyMarketDataAsync(
                     instrument.Symbol, instrument.ProviderId ?? instrument.Symbol, range),
-            _ => throw new InvalidOperationException("The selected data source is not supported.")
+            _ => throw new InvalidOperationException(UiText.T("The selected data source is not supported."))
         };
 
     // The latest date makes visible that saved data is shown when a provider is unavailable.
     private static string DescribeLoadedBars(IReadOnlyList<MarketBar> bars, string instrumentName) =>
-        $"{bars.Count} observations loaded for {instrumentName} (latest: {bars[^1].Timestamp.ToLocalTime():yyyy-MM-dd}).";
+        UiText.F("{0} observations loaded for {1} (latest: {2:yyyy-MM-dd}).", bars.Count, instrumentName, bars[^1].Timestamp.ToLocalTime());
 
     private static double?[] CalculateVolumeChanges(IReadOnlyList<MarketBar> bars)
     {
@@ -641,9 +777,9 @@ public partial class MainWindow : Window
         IReadOnlyList<(DateTimeOffset Date, string Type, double? Amount, string Details)> actions)
     {
         AddDatedChartMarkers(series, bars, actions, action => action.Date, action => action.Amount.HasValue
-                ? $"{action.Date.ToLocalTime():yyyy-MM-dd} — {action.Type}: {action.Amount.Value.ToString("0.######", EnglishCulture)} — {action.Details}"
-                : $"{action.Date.ToLocalTime():yyyy-MM-dd} — {action.Type}: {action.Details}",
-            "Corporate Actions", new SKColor(220, 38, 38), new SKColor(255, 255, 255), 9);
+                ? $"{action.Date.ToLocalTime():yyyy-MM-dd} — {UiText.T(action.Type)}: {action.Amount.Value.ToString("0.######", EnglishCulture)} — {UiText.Words(action.Details)}"
+                : $"{action.Date.ToLocalTime():yyyy-MM-dd} — {UiText.T(action.Type)}: {UiText.Words(action.Details)}",
+            UiText.T("Corporate Actions"), new SKColor(220, 38, 38), new SKColor(255, 255, 255), 9);
     }
 
     private static void AddMacroEconomicMarkers(
@@ -652,8 +788,8 @@ public partial class MainWindow : Window
         IEnumerable<MacroEconomicTableRow> observations)
     {
         AddDatedChartMarkers(series, bars, observations, row => row.Timestamp,
-            row => $"{row.Timestamp.ToLocalTime():yyyy-MM-dd} — {row.Source.Name}: {row.Value}",
-            "Macro-Economic Data", new SKColor(145, 145, 145), new SKColor(55, 55, 55), 7);
+            row => $"{row.Timestamp.ToLocalTime():yyyy-MM-dd} — {UiText.T(row.Source.Name)}: {row.Value}",
+            UiText.T("Macro-Economic Data"), new SKColor(145, 145, 145), new SKColor(55, 55, 55), 7);
     }
 
     private static void AddDatedChartMarkers<T>(
@@ -716,7 +852,7 @@ public partial class MainWindow : Window
         var separator = Environment.NewLine + Environment.NewLine;
         var text = string.Join(separator, labels.Take(MaximumTooltipItems));
         return count > MaximumTooltipItems
-            ? $"{text}{separator}… and {count - MaximumTooltipItems} more"
+            ? text + separator + UiText.F("… and {0} more", count - MaximumTooltipItems)
             : text;
     }
 
@@ -744,6 +880,11 @@ public partial class MainWindow : Window
 
     private void OnNewsInstrumentSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
+        if (_isChangingLanguage)
+        {
+            return;
+        }
+
         if (NewsInstrumentSelector == null || NewsInstrumentRangeSelector == null)
         {
             return;
@@ -774,7 +915,7 @@ public partial class MainWindow : Window
         }
 
         var request = ++_newsInstrumentRequest;
-        NewsInstrumentStatus.Text = $"Loading {instrumentLabel}...";
+        Show(NewsInstrumentStatus, () => UiText.F("Loading {0}...", instrumentLabel));
         // The news of the previous instrument must not stay on the chart of the new one.
         _newsInstrumentItems.Clear();
         try
@@ -787,7 +928,7 @@ public partial class MainWindow : Window
 
             _newsInstrumentBars = bars;
             RenderNewsInstrumentCharts();
-            NewsInstrumentStatus.Text = DescribeLoadedBars(bars, instrumentLabel);
+            Show(NewsInstrumentStatus, () => DescribeLoadedBars(bars, instrumentLabel));
             await RefreshInstrumentNewsAsync(instrument, request);
         }
         catch (Exception exception)
@@ -798,7 +939,7 @@ public partial class MainWindow : Window
                 NewsInstrumentPriceChart.Series = Array.Empty<ISeries>();
                 NewsInstrumentVolumeChart.Series = Array.Empty<ISeries>();
                 NewsInstrumentVolumeChangeChart.Series = Array.Empty<ISeries>();
-                NewsInstrumentStatus.Text = $"Unable to load {instrumentLabel}: {exception.Message}";
+                Show(NewsInstrumentStatus, () => UiText.F("Unable to load {0}: {1}", instrumentLabel, exception.Message));
             }
         }
     }
@@ -810,6 +951,11 @@ public partial class MainWindow : Window
 
     private void OnNewsMovingAverageChanged(object? sender, SelectionChangedEventArgs e)
     {
+        if (_isChangingLanguage)
+        {
+            return;
+        }
+
         RenderNewsInstrumentCharts();
     }
 
@@ -862,10 +1008,49 @@ public partial class MainWindow : Window
 
         var hiddenNeutral = inRange.Length - visible.Length;
         status.Text =
-            $"{inRange.Length} of {items.Count} {itemName} from {SentimentBoundTextConverter.Format(minimum)} " +
-            $"to {SentimentBoundTextConverter.Format(maximum)}" +
-            (hiddenNeutral > 0 ? $", including {hiddenNeutral} neutral hidden." : ".");
+            UiText.F(
+                "{0} of {1} {2} from {3} to {4}",
+                inRange.Length,
+                items.Count,
+                UiText.T(itemName),
+                SentimentBoundTextConverter.Format(minimum),
+                SentimentBoundTextConverter.Format(maximum)) +
+            (hiddenNeutral > 0 ? UiText.F(", including {0} neutral hidden.", hiddenNeutral) : ".");
         return visible;
+    }
+
+    /// <summary>
+    /// The forecast of the news chart: the average of the models that need only closing prices,
+    /// for the number of periods entered in the price page. Empty when the history is too short.
+    /// </summary>
+    private double[] CalculateNewsForecast(IReadOnlyList<double> closes)
+    {
+        if (!int.TryParse(HorizonInput.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var horizon)
+            || horizon is < 1 or > 24)
+        {
+            horizon = 3;
+        }
+
+        try
+        {
+            var changes = CalculatePercentChanges(closes);
+            var latest = closes[^1];
+            var forecasts = new[]
+            {
+                LinearTrendForecaster.Forecast(changes, horizon),
+                AdditionalForecastModels.MovingAverage(changes, horizon),
+                AdditionalForecastModels.Holt(changes, horizon),
+                AdditionalForecastModels.Arima110(changes, horizon)
+            }.Select(values => ConvertPercentForecastToPrices(latest, values)).ToArray();
+            var totals = Enumerable.Range(0, horizon)
+                .Select(period => (forecasts.Average(values => values[period]) - latest) / latest * 100)
+                .ToArray();
+            return totals.Select((total, period) => period == 0 ? total : total - totals[period - 1]).ToArray();
+        }
+        catch (Exception exception) when (exception is InvalidOperationException or ArgumentException)
+        {
+            return [];
+        }
     }
 
     private void RenderNewsInstrumentCharts()
@@ -891,12 +1076,14 @@ public partial class MainWindow : Window
             "Candles" => PriceChartMode.Candles,
             _ => PriceChartMode.Close
         };
+        var forecast = CalculateNewsForecast(closes);
+        NewsForecastLabel.IsVisible = forecast.Length > 0;
         var data = new ForecastChartData(
             closes,
             bars,
             Array.Empty<ForecastChartProjection>(),
             Array.Empty<double>(),
-            Array.Empty<double>(),
+            forecast,
             Array.Empty<double?>(),
             volumes,
             volumeChanges,
@@ -910,7 +1097,7 @@ public partial class MainWindow : Window
             NewsInstrumentIndicatorCharts,
             NewsInstrumentChartStatus);
         NewsInstrumentPriceChart.TooltipBackgroundPaint =
-            new SolidColorPaint(new SKColor(255, 255, 255, 128));
+            new SolidColorPaint(new SKColor(255, 255, 255, 215));
         NewsInstrumentPriceChart.TooltipTextPaint =
             new SolidColorPaint(new SKColor(55, 65, 81));
         NewsInstrumentPriceChart.TooltipTextSize = 11;
@@ -939,7 +1126,7 @@ public partial class MainWindow : Window
                 series,
                 bars,
                 globalNewsByIndex,
-                "Global News",
+                UiText.T("Global News"),
                 new SKColor(145, 145, 145),
                 new SKColor(55, 55, 55),
                 7,
@@ -951,7 +1138,7 @@ public partial class MainWindow : Window
                 series,
                 bars,
                 instrumentNewsByIndex,
-                "Instrument news",
+                UiText.T("Instrument news"),
                 new SKColor(220, 38, 38),
                 new SKColor(255, 255, 255),
                 10,
@@ -1023,11 +1210,11 @@ public partial class MainWindow : Window
         IReadOnlyList<double> values,
         int period) =>
         ForecastChartPresenter.CreateHistoricalLineSeries(
-            $"Moving average ({period})",
+            UiText.F("Moving average ({0})", period),
             RollingWindow.Average(values, period)
                 .Select((value, index) => index + 1 >= period ? (double?)value : null)
                 .ToArray(),
-            new SKColor(123, 92, 176),
+            new SKColor(91, 58, 150),
             2);
 
     private (
@@ -1060,17 +1247,19 @@ public partial class MainWindow : Window
     }
 
     private static string FormatNewsMarkerTooltip(FinancialNewsItem item) =>
-        $"Date/time: {item.PublishedText}\n" +
-        $"Source: {item.Source}\n" +
-        $"Underlying: {item.Underlying}\n" +
-        $"News: {item.Headline}\n" +
-        $"Market sentiment: {item.SentimentText}";
+        UiText.F(
+            "Date/time: {0}\nSource: {1}\nUnderlying: {2}\nNews: {3}\nMarket sentiment: {4}",
+            item.PublishedText,
+            item.Source,
+            item.Underlying,
+            item.Headline,
+            item.SentimentText);
 
     private async Task RefreshInstrumentNewsAsync(MarketInstrument instrument, int request)
     {
         var query = Uri.EscapeDataString($"{instrument.Name} {instrument.Symbol} markets");
         var url = $"https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en";
-        NewsInstrumentNewsStatus.Text = "Downloading instrument news...";
+        Show(NewsInstrumentNewsStatus, () => UiText.T("Downloading instrument news..."));
         try
         {
             using var response = await _newsHttpClient.GetAsync(url);
@@ -1092,11 +1281,11 @@ public partial class MainWindow : Window
                 var sentiment = _newsSentimentAnalyzer.Analyze(item.Headline);
                 item.SentimentScore = sentiment.Score;
                 item.SentimentLabel = sentiment.Label;
-                item.Underlying = $"{instrument.Name} ({instrument.Symbol})";
+                item.Underlying = ItemText(instrument);
                 _newsInstrumentItems.Add(item);
             }
-            NewsInstrumentNewsStatus.Text =
-                $"Source: Google News RSS — {_newsInstrumentItems.Count} news";
+            Show(NewsInstrumentNewsStatus,
+                () => UiText.F("Source: Google News RSS — {0} news", _newsInstrumentItems.Count));
         }
         catch (Exception exception)
         {
@@ -1106,8 +1295,8 @@ public partial class MainWindow : Window
             }
 
             _newsInstrumentItems.Clear();
-            NewsInstrumentNewsStatus.Text =
-                $"Unable to load instrument news: {exception.Message}";
+            Show(NewsInstrumentNewsStatus,
+                () => UiText.F("Unable to load instrument news: {0}", exception.Message));
         }
 
         RenderNewsInstrumentCharts();
@@ -1141,7 +1330,7 @@ public partial class MainWindow : Window
                 _newsHttpClient.DefaultRequestHeaders.UserAgent.ParseAdd("LMMarketPulse/1.0");
             }
 
-            NewsStatus.Text = "Downloading from Google News RSS...";
+            Show(NewsStatus, () => UiText.T("Downloading from Google News RSS..."));
             using var response = await _newsHttpClient.GetAsync(url);
             response.EnsureSuccessStatusCode();
             await using var stream = await response.Content.ReadAsStreamAsync();
@@ -1163,7 +1352,7 @@ public partial class MainWindow : Window
                 item.SentimentLabel = sentiment.Label;
                 _newsItems.Add(item);
             }
-            NewsStatus.Text = $"Source: Google News RSS — {_newsItems.Count} news";
+            Show(NewsStatus, () => UiText.F("Source: Google News RSS — {0} news", _newsItems.Count));
         }
         catch (Exception exception)
         {
@@ -1172,8 +1361,8 @@ public partial class MainWindow : Window
                 DateTimeOffset.Now,
                 "—",
                 "—",
-                $"Unable to refresh global financial news: {exception.Message}"));
-            NewsStatus.Text = "Source unavailable";
+                UiText.F("Unable to refresh global financial news: {0}", exception.Message)));
+            Show(NewsStatus, () => UiText.T("Source unavailable"));
         }
         finally
         {
@@ -1196,7 +1385,7 @@ public partial class MainWindow : Window
             ? parsedPublished.ToUniversalTime()
             : DateTimeOffset.UtcNow;
 
-        var rawHeadline = item.Element("title")?.Value?.Trim() ?? "Untitled news";
+        var rawHeadline = item.Element("title")?.Value?.Trim() ?? UiText.T("Untitled news");
         var headline = Regex.Replace(rawHeadline, @"\s-\s[^-]+$", string.Empty).Trim();
         if (string.IsNullOrWhiteSpace(headline))
         {
@@ -1408,7 +1597,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        PriceCrosshairLabelText.Text = $"Price: {selectedPrice.ToString("N2", EnglishCulture)}";
+        PriceCrosshairLabelText.Text = UiText.F("Price: {0}", selectedPrice.ToString("N2", EnglishCulture));
         PriceCrosshairLabel.IsVisible = true;
 
         var labelWidth = PriceCrosshairLabel.Bounds.Width;
@@ -1457,6 +1646,7 @@ public partial class MainWindow : Window
             VolumeChangeChart,
             IndicatorChartsPanel,
             ForecastChartStatus);
+        PriceForecastLabel.IsVisible = _forecastChartData.Impulse.Count > 0;
         UpdateMainChartLegend();
         ForecastChartsSection.IsVisible = true;
     }
@@ -1472,19 +1662,19 @@ public partial class MainWindow : Window
             var periods = Regex.Matches(name.Split('—')[0], @"\d+").Select(match => match.Value).ToArray();
             if (name.StartsWith("Moving average", StringComparison.Ordinal))
             {
-                AddMainChartLegendItem($"Moving average ({periods[0]})", "#7B5CB0");
+                AddMainChartLegendItem(UiText.F("Moving average ({0})", periods[0]), "#5B3A96");
             }
             else if (name.StartsWith("EMA", StringComparison.Ordinal))
             {
-                AddMainChartLegendItem($"EMA rapide ({periods[0]})", "#174A7E");
-                AddMainChartLegendItem($"EMA lente ({periods[1]})", "#DD6E1F");
+                AddMainChartLegendItem(UiText.F("Fast EMA ({0})", periods[0]), "#174A7E");
+                AddMainChartLegendItem(UiText.F("Slow EMA ({0})", periods[1]), "#DD6E1F");
             }
             else if (name.StartsWith("Ichimoku", StringComparison.Ordinal))
             {
-                AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku conversion", "#174A7E");
-                AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku base", "#DD6E1F");
-                AddMainChartLegendItem(IchimokuChartLegend, "Ichimoku span A", "#228B66");
-                AddMainChartLegendItem(IchimokuChartLegend, $"Ichimoku span B ({periods[2]})", "#B04C4C");
+                AddMainChartLegendItem(IchimokuChartLegend, UiText.T("Ichimoku conversion"), "#174A7E");
+                AddMainChartLegendItem(IchimokuChartLegend, UiText.T("Ichimoku base"), "#DD6E1F");
+                AddMainChartLegendItem(IchimokuChartLegend, UiText.T("Ichimoku span A"), "#228B66");
+                AddMainChartLegendItem(IchimokuChartLegend, UiText.F("Ichimoku span B ({0})", periods[2]), "#B04C4C");
             }
         }
     }
@@ -1522,6 +1712,11 @@ public partial class MainWindow : Window
 
     private void OnMarketSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
+        if (_isChangingLanguage)
+        {
+            return;
+        }
+
         if (MarketSelector.SelectedItem is not ComboBoxItem { Tag: MarketIndex market })
         {
             return;
@@ -1539,6 +1734,11 @@ public partial class MainWindow : Window
 
     private void OnInstrumentSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
+        if (_isChangingLanguage)
+        {
+            return;
+        }
+
         FetchMarketDataButton.IsEnabled = !_isLoadingMarketData
             && InstrumentSelector.SelectedItem is ComboBoxItem;
     }
@@ -1596,7 +1796,7 @@ public partial class MainWindow : Window
             var previousBar = index > 0 ? marketBars[index - 1] : null;
             return new MarketDataRow(
                 index + 1,
-                bar.Timestamp.ToLocalTime().ToString("MM/dd/yyyy HH:mm", EnglishCulture),
+                bar.Timestamp.ToLocalTime().ToString(UiText.IsFrench ? "dd/MM/yyyy HH:mm" : "MM/dd/yyyy HH:mm", CultureInfo.InvariantCulture),
                 FormatMarketValue(bar.Open),
                 FormatMarketValue(bar.High),
                 FormatMarketValue(bar.Low),
@@ -1655,7 +1855,7 @@ public partial class MainWindow : Window
             : null;
         var instruments = _selectedMarket?.Instruments
             .Where(instrument =>
-                instrument.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
+                UiText.T(instrument.Name).Contains(search, StringComparison.OrdinalIgnoreCase)
                 || instrument.Symbol.Contains(search, StringComparison.OrdinalIgnoreCase))
             .ToArray() ?? Array.Empty<MarketInstrument>();
 
@@ -1664,7 +1864,7 @@ public partial class MainWindow : Window
         {
             InstrumentSelector.Items.Add(new ComboBoxItem
             {
-                Content = $"{instrument.Name} ({instrument.Symbol})",
+                Content = ItemText(instrument),
                 Tag = instrument
             });
         }
@@ -1681,7 +1881,7 @@ public partial class MainWindow : Window
         FetchMarketDataButton.IsEnabled = !_isLoadingMarketData
             && InstrumentSelector.SelectedItem is ComboBoxItem;
         MarketDataStatus.Text = instruments.Length == 0
-            ? "No instrument matches this filter."
+            ? UiText.T("No instrument matches this filter.")
             : string.Empty;
     }
 
@@ -1694,7 +1894,7 @@ public partial class MainWindow : Window
             }
             || RangeSelector.SelectedItem is not ComboBoxItem { Tag: string range })
         {
-            MarketDataStatus.Text = "Select a market, instrument, and history period.";
+            Show(MarketDataStatus, () => UiText.T("Select a market, instrument, and history period."));
             return;
         }
 
@@ -1704,7 +1904,7 @@ public partial class MainWindow : Window
         InstrumentSearchInput.IsEnabled = false;
         InstrumentSelector.IsEnabled = false;
         RangeSelector.IsEnabled = false;
-        MarketDataStatus.Text = $"Fetching prices for {instrumentLabel}…";
+        Show(MarketDataStatus, () => UiText.F("Fetching prices for {0}…", instrumentLabel));
 
         try
         {
@@ -1716,7 +1916,7 @@ public partial class MainWindow : Window
             if (closingPrices.Length < 2)
             {
                 throw new InvalidOperationException(
-                    "At least two closing prices are required for forecasting.");
+                    UiText.T("At least two closing prices are required for forecasting."));
             }
 
             var marketDataSeriesText = string.Join(
@@ -1736,21 +1936,21 @@ public partial class MainWindow : Window
             _loadedMarketBars = marketBars;
             UpdateMarketDataTables(marketBars);
             SeriesTabs.SelectedIndex = 1;
-            MarketDataStatus.Text =
-                $"{closingPrices.Length} closing prices loaded for {instrumentLabel} (latest: {marketBars[^1].Timestamp.ToLocalTime():yyyy-MM-dd}), with OHLC and volume fields available.";
+            Show(MarketDataStatus,
+                () => UiText.F("{0} closing prices loaded for {1} (latest: {2:yyyy-MM-dd}), with OHLC and volume fields available.", closingPrices.Length, instrumentLabel, marketBars[^1].Timestamp.ToLocalTime()));
             await CalculateSelectedForecastsAsync();
         }
         catch (HttpRequestException exception)
         {
-            MarketDataStatus.Text = $"Unable to fetch prices: {exception.Message}";
+            Show(MarketDataStatus, () => UiText.F("Unable to fetch prices: {0}", exception.Message));
         }
         catch (TaskCanceledException)
         {
-            MarketDataStatus.Text = "The price request timed out. Check your connection and try again.";
+            Show(MarketDataStatus, () => UiText.T("The price request timed out. Check your connection and try again."));
         }
         catch (JsonException exception)
         {
-            MarketDataStatus.Text = $"The response could not be read: {exception.Message}";
+            Show(MarketDataStatus, () => UiText.F("The response could not be read: {0}", exception.Message));
         }
         catch (InvalidOperationException exception)
         {
@@ -1759,7 +1959,7 @@ public partial class MainWindow : Window
         catch (Exception exception)
         {
             // An unhandled exception in an event handler would close the application.
-            MarketDataStatus.Text = $"Unable to load prices: {exception.Message}";
+            Show(MarketDataStatus, () => UiText.F("Unable to load prices: {0}", exception.Message));
         }
         finally
         {
@@ -1781,14 +1981,14 @@ public partial class MainWindow : Window
     {
         var closeButton = new Button
         {
-            Content = "Close",
+            Content = UiText.T("CLOSE"),
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
             Padding = new Thickness(16, 8)
         };
 
         var informationWindow = new Window
         {
-            Title = "Forecast model information",
+            Title = UiText.T("Forecast model information"),
             Width = 620,
             Height = 320,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
@@ -1802,17 +2002,17 @@ public partial class MainWindow : Window
                     {
                         new TextBlock
                         {
-                            Text = "For models with a window of 0, all history is used for the calculation. EMA, MACD, RSI, DMI and ADX require at least as many prices as their longest period. Stochastic, Ichimoku, DMI and ADX also require complete OHLC data.",
+                            Text = UiText.T("For models with a window of 0, all history is used for the calculation. EMA, MACD, RSI, DMI and ADX require at least as many prices as their longest period. Stochastic, Ichimoku, DMI and ADX also require complete OHLC data."),
                             TextWrapping = Avalonia.Media.TextWrapping.Wrap
                         },
                         new TextBlock
                         {
-                            Text = "EMA, Stochastic, MACD, RSI, Ichimoku, DMI and ADX produce directional projections based on the signal and average amplitude of the last 14 moves. Stochastic, Ichimoku, DMI and ADX require OHLC data retrieved from the market.",
+                            Text = UiText.T("EMA, Stochastic, MACD, RSI, Ichimoku, DMI and ADX produce directional projections based on the signal and average amplitude of the last 14 moves. Stochastic, Ichimoku, DMI and ADX require OHLC data retrieved from the market."),
                             TextWrapping = Avalonia.Media.TextWrapping.Wrap
                         },
                         new TextBlock
                         {
-                            Text = "Chronos-Bolt-Tiny uses a quantized community ONNX export (~10 MB), downloaded on first use and cached locally. Only the median (q50) is used. The identified TTM export does not indicate a verifiable license; no Chronos-T5 export was validated. Moirai is excluded because its license is non-commercial.",
+                            Text = UiText.T("Chronos-Bolt-Tiny uses a quantized community ONNX export (~10 MB), downloaded on first use and cached locally. Only the median (q50) is used. The identified TTM export does not indicate a verifiable license; no Chronos-T5 export was validated. Moirai is excluded because its license is non-commercial."),
                             TextWrapping = Avalonia.Media.TextWrapping.Wrap
                         },
                         closeButton
@@ -1829,14 +2029,14 @@ public partial class MainWindow : Window
     {
         var closeButton = new Button
         {
-            Content = "Close",
+            Content = UiText.T("CLOSE"),
             HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right,
             Padding = new Thickness(16, 8)
         };
 
         var resultWindow = new Window
         {
-            Title = "Forecast result",
+            Title = UiText.T("Forecast result"),
             Width = 620,
             Height = 420,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
@@ -1874,7 +2074,7 @@ public partial class MainWindow : Window
         if (!int.TryParse(HorizonInput.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var horizon)
             || horizon is < 1 or > 24)
         {
-            ForecastOutput.Text = "Enter a number of periods between 1 and 24.";
+            ForecastOutput.Text = UiText.T("Enter a number of periods between 1 and 24.");
             return;
         }
 
@@ -1890,7 +2090,7 @@ public partial class MainWindow : Window
         {
             if (!TryParseSeriesValue(token, usesSemicolonDelimiter, out var value))
             {
-                ForecastOutput.Text = $"Invalid value: \"{token}\". Use finite numbers only.";
+                ForecastOutput.Text = UiText.F("Invalid value: \"{0}\". Use finite numbers only.", token);
                 return;
             }
 
@@ -1899,7 +2099,7 @@ public partial class MainWindow : Window
 
         if (observations.Count < 2)
         {
-            ForecastOutput.Text = "Enter at least two values to calculate a trend.";
+            ForecastOutput.Text = UiText.T("Enter at least two values to calculate a trend.");
             return;
         }
 
@@ -1930,7 +2130,7 @@ public partial class MainWindow : Window
             && !useArima
             && !useChronosBolt)
         {
-            ForecastOutput.Text = "Select at least one forecast model.";
+            ForecastOutput.Text = UiText.T("Select at least one forecast model.");
             return;
         }
 
@@ -1938,19 +2138,19 @@ public partial class MainWindow : Window
             && _loadedMarketBars is null)
         {
             ForecastOutput.Text =
-                "Stochastic, Ichimoku, DMI and ADX require OHLC data. Fetch market prices first.";
+                UiText.T("Stochastic, Ichimoku, DMI and ADX require OHLC data. Fetch market prices first.");
             return;
         }
 
         var indicatorMarketBars = _loadedMarketBars ?? Array.Empty<MarketBar>();
         if (!usePercentChanges && observations[^1] == 0)
         {
-            ForecastOutput.Text = "Percentage momentum cannot be calculated if the last observation is zero.";
+            ForecastOutput.Text = UiText.T("Percentage momentum cannot be calculated if the last observation is zero.");
             return;
         }
 
         ForecastButton.IsEnabled = false;
-        ForecastOutput.Text = "Calculating forecasts…";
+        ForecastOutput.Text = UiText.T("Calculating forecasts…");
 
         try
         {
@@ -1974,7 +2174,7 @@ public partial class MainWindow : Window
             {
                 var period = ParseIntegerParameters(
                     MovingAveragePeriodInput.Text,
-                    "Moyenne mobile",
+                    "Moving average",
                     (1, 100000))[0];
                 forecasts.Add(new ForecastResult(
                     $"Moving average (max period {period})",
@@ -2007,7 +2207,7 @@ public partial class MainWindow : Window
                     (1, 10000),
                     (1, 10000));
                 forecasts.Add(CreateTechnicalForecast(
-                    $"Stochastic ({parameters[0]},{parameters[1]},{parameters[2]})",
+                    UiText.F("Stochastic ({0},{1},{2})", parameters[0], parameters[1], parameters[2]),
                     TechnicalIndicatorForecaster.Stochastic(
                         indicatorMarketBars,
                         forecastObservations,
@@ -2139,7 +2339,7 @@ public partial class MainWindow : Window
                     "Chronos-Bolt-Tiny",
                     (1, 2048))[0];
                 forecasts.Add(new ForecastResult(
-                    $"Chronos-Bolt-Tiny (contexte {contextLength})",
+                    $"Chronos-Bolt-Tiny (context {contextLength})",
                     await _chronosBoltForecaster.ForecastAsync(
                         forecastObservations,
                         horizon,
@@ -2164,14 +2364,14 @@ public partial class MainWindow : Window
                 .Select(period => CalculateMean(forecasts.Select(result => result.Values[period]).ToArray()))
                 .ToArray();
             var lines = forecasts.Select(result =>
-                $"{result.Name} : {FormatForecastSeries(result.Values)}").ToList();
+                $"{UiText.Words(result.Name)}: {FormatForecastSeries(result.Values)}").ToList();
             if (usePercentChanges)
             {
-                lines.Insert(0, "Mode : variations de clôture (%) reconverties en cours.");
+                lines.Insert(0, UiText.T("Mode: closing changes (%) converted back to prices."));
             }
 
-            lines.Add($"Moyenne simple : {FormatForecastSeries(averageForecasts)}");
-            lines.Add("Momentum strength: average relative change and agreement between models");
+            lines.Add(UiText.F("Simple average: {0}", FormatForecastSeries(averageForecasts)));
+            lines.Add(UiText.T("Momentum strength: average relative change and agreement between models"));
             var impulseValues = new double[horizon];
             var agreementValues = new double?[horizon];
             double[]? previousModelChanges = null;
@@ -2185,7 +2385,7 @@ public partial class MainWindow : Window
                 if (changes.Any(change => !double.IsFinite(change)))
                 {
                     throw new InvalidOperationException(
-                        "Momentum exceeds the supported numeric range.");
+                        UiText.T("Momentum exceeds the supported numeric range."));
                 }
 
                 var periodChanges = period == 0
@@ -2203,15 +2403,15 @@ public partial class MainWindow : Window
                 impulseValues[period] = averageChange;
                 agreementValues[period] = agreement;
                 var direction = averageChange > 0
-                    ? "hausse"
+                    ? UiText.T("up")
                     : averageChange < 0
-                        ? "baisse"
-                        : "neutre";
+                        ? UiText.T("down")
+                        : UiText.T("neutral");
                 var agreementText = agreement is null
-                    ? "agreement not applicable (single model)"
-                    : $"agreement {agreement.Value.ToString("N0", EnglishCulture)} %";
+                    ? UiText.T("agreement not applicable (single model)")
+                    : UiText.F("agreement {0} %", agreement.Value.ToString("N0", EnglishCulture));
                 lines.Add(
-                    $"Period +{period + 1}: {averageChange.ToString("+#,##0.00;-#,##0.00;0.00", EnglishCulture)} %; {agreementText} ({direction}).");
+                    UiText.F("Period +{0}: {1} %; {2} ({3}).", period + 1, averageChange.ToString("+#,##0.00;-#,##0.00;0.00", EnglishCulture), agreementText, direction));
             }
 
             ForecastOutput.Text = string.Join(Environment.NewLine, lines);
@@ -2232,11 +2432,11 @@ public partial class MainWindow : Window
         }
         catch (HttpRequestException exception)
         {
-            ForecastOutput.Text = $"Unable to download Chronos-Bolt-Tiny: {exception.Message}";
+            ForecastOutput.Text = UiText.F("Unable to download Chronos-Bolt-Tiny: {0}", exception.Message);
         }
         catch (TaskCanceledException)
         {
-            ForecastOutput.Text = "Chronos-Bolt-Tiny download timed out. Check your connection and try again.";
+            ForecastOutput.Text = UiText.T("Chronos-Bolt-Tiny download timed out. Check your connection and try again.");
         }
         catch (InvalidOperationException exception)
         {
@@ -2245,7 +2445,7 @@ public partial class MainWindow : Window
         catch (Exception exception)
         {
             // An unhandled exception in an event handler would close the application.
-            ForecastOutput.Text = $"Unable to calculate the forecasts: {exception.Message}";
+            ForecastOutput.Text = UiText.F("Unable to calculate the forecasts: {0}", exception.Message);
         }
         finally
         {
@@ -2258,13 +2458,13 @@ public partial class MainWindow : Window
         TechnicalIndicatorProjection projection)
     {
         var direction = projection.Signal > 0
-            ? "haussier"
+            ? UiText.T("bullish")
             : projection.Signal < 0
-                ? "baissier"
-                : "neutre";
+                ? UiText.T("bearish")
+                : UiText.T("neutral");
         var strength = Math.Abs(projection.Signal).ToString("P0", EnglishCulture);
         return new ForecastResult(
-            $"{name} — signal {direction}, force {strength}",
+            UiText.F("{0} — signal {1}, strength {2}", name, direction, strength),
             projection.Values);
     }
 
@@ -2360,7 +2560,7 @@ public partial class MainWindow : Window
     private int ReadIndicatorMovementWindow() =>
         ParseIntegerParameters(
             IndicatorMovementWindowInput.Text,
-            "Technical indicator movement window",
+            UiText.T("Technical indicator movement window"),
             (1, 10000))[0];
 
     private static int[] ParseIntegerParameters(
@@ -2374,7 +2574,7 @@ public partial class MainWindow : Window
         if (values.Length != ranges.Length)
         {
             throw new InvalidOperationException(
-                $"Invalid parameters for {modelName}: enter {ranges.Length} integer value(s) separated by semicolons.");
+                UiText.F("Invalid parameters for {0}: enter {1} integer value(s) separated by semicolons.", UiText.T(modelName), ranges.Length));
         }
 
         var parameters = new int[ranges.Length];
@@ -2385,7 +2585,7 @@ public partial class MainWindow : Window
                 || value > ranges[index].Maximum)
             {
                 throw new InvalidOperationException(
-                    $"Invalid parameter for {modelName}: value {index + 1} must be between {ranges[index].Minimum} and {ranges[index].Maximum}.");
+                    UiText.F("Invalid parameter for {0}: value {1} must be between {2} and {3}.", UiText.T(modelName), index + 1, ranges[index].Minimum, ranges[index].Maximum));
             }
 
             parameters[index] = value;
@@ -2405,7 +2605,7 @@ public partial class MainWindow : Window
         if (values.Length != ranges.Length)
         {
             throw new InvalidOperationException(
-                $"Invalid parameters for {modelName}: enter {ranges.Length} numeric value(s) separated by semicolons.");
+                UiText.F("Invalid parameters for {0}: enter {1} numeric value(s) separated by semicolons.", UiText.T(modelName), ranges.Length));
         }
 
         var parameters = new double[ranges.Length];
@@ -2427,7 +2627,7 @@ public partial class MainWindow : Window
                 || value > ranges[index].Maximum)
             {
                 throw new InvalidOperationException(
-                    $"Invalid parameter for {modelName}: value {index + 1} must be between {ranges[index].Minimum.ToString(CultureInfo.InvariantCulture)} and {ranges[index].Maximum.ToString(CultureInfo.InvariantCulture)}.");
+                    UiText.F("Invalid parameter for {0}: value {1} must be between {2} and {3}.", UiText.T(modelName), index + 1, ranges[index].Minimum.ToString(CultureInfo.InvariantCulture), ranges[index].Maximum.ToString(CultureInfo.InvariantCulture)));
             }
 
             parameters[index] = value;
@@ -2445,25 +2645,25 @@ public partial class MainWindow : Window
         if (window != 0 && (window < minimumWindow || window > observationCount))
         {
             throw new InvalidOperationException(
-                $"{modelName}: the window must be 0 (all history) or between {minimumWindow} and {observationCount} observations.");
+                UiText.F("{0}: the window must be 0 (all history) or between {1} and {2} observations.", UiText.T(modelName), minimumWindow, observationCount));
         }
     }
 
     private static string FormatWindow(int window) =>
-        window == 0 ? "tout l’historique" : window.ToString(CultureInfo.InvariantCulture);
+        window == 0 ? "all history" : window.ToString(CultureInfo.InvariantCulture);
 
     private static IReadOnlyList<double> CalculatePercentChanges(IReadOnlyList<double> closes)
     {
         if (closes.Count < 3)
         {
             throw new InvalidOperationException(
-                "Percentage forecast mode requires at least three closes to calculate two changes.");
+                UiText.T("Percentage forecast mode requires at least three closes to calculate two changes."));
         }
 
         if (closes.Any(value => value <= 0))
         {
             throw new InvalidOperationException(
-                "Percentage forecast mode requires strictly positive closing prices.");
+                UiText.T("Percentage forecast mode requires strictly positive closing prices."));
         }
 
         var changes = new double[closes.Count - 1];
@@ -2473,7 +2673,7 @@ public partial class MainWindow : Window
             if (!double.IsFinite(change))
             {
                 throw new InvalidOperationException(
-                    "Percentage change calculation exceeds the supported numeric range.");
+                    UiText.T("Percentage change calculation exceeds the supported numeric range."));
             }
 
             changes[index - 1] = change;
@@ -2494,7 +2694,7 @@ public partial class MainWindow : Window
             if (!double.IsFinite(percentage) || percentage < -100)
             {
                 throw new InvalidOperationException(
-                    "A forecast change below -100% cannot be converted to a price.");
+                    UiText.T("A forecast change below -100% cannot be converted to a price."));
             }
 
             var ratio = 1 + percentage / 100;
@@ -2502,7 +2702,7 @@ public partial class MainWindow : Window
             if (!double.IsFinite(price))
             {
                 throw new InvalidOperationException(
-                    "Conversion of forecast changes to prices exceeds the supported numeric range.");
+                    UiText.T("Conversion of forecast changes to prices exceeds the supported numeric range."));
             }
 
             prices[index] = price;
@@ -2529,7 +2729,7 @@ public partial class MainWindow : Window
         var mean = values.Average(value => value / scale) * scale;
         if (!double.IsFinite(mean))
         {
-            throw new InvalidOperationException("The average exceeds the supported numeric range.");
+            throw new InvalidOperationException(UiText.T("The average exceeds the supported numeric range."));
         }
 
         return mean;
@@ -2559,7 +2759,7 @@ public sealed class FinancialNewsItem
     public double SentimentScore { get; set; }
     public string SentimentLabel { get; set; } = "Neutral (fallback)";
     public string SentimentText =>
-        string.Create(CultureInfo.InvariantCulture, $"{Underlying}: {SentimentScore:+0.0;-0.0;0.0}  {SentimentLabel}");
+        string.Create(CultureInfo.InvariantCulture, $"{Underlying}: {SentimentScore:+0.0;-0.0;0.0}  {UiText.T(SentimentLabel)}");
     public bool IsNeutral => Math.Abs(SentimentScore) < 0.05;
 }
 
@@ -2572,10 +2772,10 @@ public sealed record MacroEconomicTableRow(
     string SentimentLabel)
 {
     public string Date => Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
-    public string Series => $"{Source.Category} — {Source.Name}";
-    public string Value => string.Create(CultureInfo.InvariantCulture, $"{RawValue:0.######} {Source.Unit}");
+    public string Series => $"{UiText.T(Source.Category)} — {UiText.T(Source.Name)}";
+    public string Value => string.Create(CultureInfo.InvariantCulture, $"{RawValue:0.######} {UiText.T(Source.Unit)}");
     public string Sentiment =>
-        string.Create(CultureInfo.InvariantCulture, $"{SentimentScore:+0.0;-0.0;0.0}  {SentimentLabel}");
+        string.Create(CultureInfo.InvariantCulture, $"{SentimentScore:+0.0;-0.0;0.0}  {UiText.T(SentimentLabel)}");
 }
 
 public sealed record CorporateActionTableRow(

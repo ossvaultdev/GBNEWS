@@ -86,7 +86,7 @@ internal static class OfficialMacroSources
         var observations = await Sources[code]().WaitAsync(cancellationToken);
         return observations.Count > 0
             ? observations
-            : throw new InvalidOperationException($"Aucune observation macroéconomique trouvée pour {code}.");
+            : throw new InvalidOperationException(UiText.F("No macro-economic observation found for {0}.", code));
     }
 
     private static HttpClient CreateHttpClient()
@@ -116,7 +116,7 @@ internal static class OfficialMacroSources
         string series) =>
         release.TryGetValue(series, out var observations)
             ? observations
-            : throw new InvalidOperationException($"La série {series} est absente de la publication officielle.");
+            : throw new InvalidOperationException(UiText.F("The series {0} is missing from the official publication.", series));
 
     private static void Add(
         Dictionary<string, List<MacroEconomicObservation>> release,
@@ -165,7 +165,7 @@ internal static class OfficialMacroSources
             $"https://www.federalreserve.gov/datadownload/Output.aspx?rel={release}&filetype=zip");
         var result = new Dictionary<string, List<MacroEconomicObservation>>();
         var entry = archive.GetEntry($"{release}_data.xml")
-            ?? throw new InvalidOperationException($"La publication {release} de la Fed est incomplète.");
+            ?? throw new InvalidOperationException(UiText.F("The Fed publication {0} is incomplete.", release));
         await using var stream = entry.Open();
         // The files reach 130 MB once extracted: they are read as a stream.
         using var reader = XmlReader.Create(stream, new XmlReaderSettings { IgnoreWhitespace = true });
@@ -317,7 +317,7 @@ internal static class OfficialMacroSources
         if (document.RootElement.GetProperty("status").GetString() != "REQUEST_SUCCEEDED")
         {
             throw new InvalidOperationException(
-                $"Le BLS a refusé la demande : {document.RootElement.GetProperty("message")}");
+                UiText.F("The BLS refused the request: {0}", document.RootElement.GetProperty("message")));
         }
 
         var result = new Dictionary<string, List<MacroEconomicObservation>>();
@@ -396,7 +396,7 @@ internal static class OfficialMacroSources
         using var archive = await DownloadArchiveAsync(
             $"https://www.census.gov/econ_getzippedfile/?programCode={program}");
         var entry = archive.GetEntry($"{program}-mf.csv")
-            ?? throw new InvalidOperationException($"La publication {program} du Census Bureau est incomplète.");
+            ?? throw new InvalidOperationException(UiText.F("The Census Bureau publication {0} is incomplete.", program));
         using var reader = new StreamReader(entry.Open());
 
         // The file is a list of titled sections; the DATA section refers to the other ones by index.
@@ -466,7 +466,7 @@ internal static class OfficialMacroSources
         }
         catch (InvalidDataException exception)
         {
-            throw new InvalidOperationException("La source officielle n’a pas retourné le fichier attendu.", exception);
+            throw new InvalidOperationException(UiText.T("The official source did not return the expected file."), exception);
         }
     }
 

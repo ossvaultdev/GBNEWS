@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OmniAI.Desktop.ViewModels"
+             xmlns:v="using:OmniAI.Desktop.Views"
+             xmlns:l="using:OmniAI.Desktop"
+             xmlns:domain="using:OmniAI.Core.Domain"
+             xmlns:dto="using:OmniAI.Core.DTOs"
+             xmlns:sys="using:System"
+             x:DataType="vm:MainViewModel"
+             x:Class="OmniAI.Desktop.Views.AudioView">
+    <ScrollViewer>
+        <StackPanel MaxWidth="900" Spacing="16" Margin="20">
+            <TextBlock Classes="title" Text="{l:T 'Audio transcription'}" />
+            <TextBlock Classes="hint" Text="{l:T 'Writes what is said in a recording, on this computer: nothing is sent to the Internet. First choose a Whisper model, then a WAV file.'}" />
+
+            <Border Classes="card">
+                <StackPanel Spacing="14">
+                    <TextBlock Classes="section" Text="{l:T '1. Model and recording'}" />
+                    <v:Setting Label="{l:T 'Whisper model'}" Hint="{l:T 'tiny is fast, small is recommended for French, large v3 turbo is the most accurate.'}">
+                        <StackPanel Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <ComboBox ItemsSource="{Binding AudioModels}" SelectedItem="{Binding SelectedAudioModel}" HorizontalAlignment="Stretch" PlaceholderText="{l:T 'Models of the project'}">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate x:DataType="domain:ProjectFileItem"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                                <Button Grid.Column="1" Content="{l:T 'GET A MODEL…'}" Click="Catalog_Click" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBox Text="{Binding WhisperModelPath}" PlaceholderText="{l:T 'Or the path of a GGML model (.bin)'}" />
+                                <Button Grid.Column="1" Content="{l:T 'BROWSE…'}" Click="BrowseModel_Click" />
+                            </Grid>
+                        </StackPanel>
+                    </v:Setting>
+                    <v:Setting Label="{l:T 'Recording'}" Hint="{l:T 'WAV file of any frequency, mono or stereo: it is converted automatically for Whisper.'}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBox Text="{Binding AudioFilePath}" PlaceholderText="{l:T 'Path of the audio file'}" />
+                            <Button Grid.Column="1" Content="{l:T 'BROWSE…'}" Click="BrowseAudio_Click" />
+                        </Grid>
+                    </v:Setting>
+                    <TextBlock Text="{Binding AudioDetails}" IsVisible="{Binding AudioDetails.Length}" FontWeight="SemiBold" Foreground="#14552B" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+                <StackPanel Spacing="14">
+                    <TextBlock Classes="section" Text="{l:T '2. Settings'}" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+                        <v:Setting Label="{l:T 'Spoken language'}" Hint="{l:T 'Choosing it is faster and safer than the detection.'}">
+                            <ComboBox ItemsSource="{Binding AudioLanguages}" SelectedIndex="{Binding AudioLanguage}" HorizontalAlignment="Stretch" />
+                        </v:Setting>
+                        <v:Setting Grid.Column="1" Label="{l:T 'Result'}" Hint="{l:T 'Can also be changed after the transcription.'}">
+                            <ComboBox ItemsSource="{Binding TranscriptFormats}" SelectedIndex="{Binding TranscriptFormat}" HorizontalAlignment="Stretch" />
+                        </v:Setting>
+                        <v:Setting Grid.Row="1" Label="{l:T 'Processor threads'}" Hint="{l:T 'More is faster, but slows down the other programs.'}">
+                            <NumericUpDown Value="{Binding AudioThreads}" Minimum="1" Maximum="{Binding ProcessorCount}" FormatString="0" />
+                        </v:Setting>
+                        <v:Setting Grid.Row="1" Grid.Column="1" Label="{l:T 'Temperature'}" Hint="{l:T '0: the most faithful. Higher: helps when the text repeats itself.'}">
+                            <NumericUpDown Value="{Binding AudioTemperature}" Minimum="0" Maximum="1" Increment="0.1" FormatString="0.0" />
+                        </v:Setting>
+                    </Grid>
+                    <v:Setting Label="{l:T 'Helpful words (optional)'}" Hint="{l:T 'Proper names and technical terms of the recording, to have them spelled correctly.'}">
+                        <TextBox Text="{Binding AudioPrompt}" PlaceholderText="{l:T 'For example: DPRM, OmniAI Studio, Geneva'}" />
+                    </v:Setting>
+                    <CheckBox IsChecked="{Binding AudioTranslate}" Content="{l:T 'Translate into English'}" />
+                    <CheckBox IsChecked="{Binding SaveTranscript}" Content="{l:T 'Save the result in the outputs of the project'}" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Classes="primary" Content="{l:T 'TRANSCRIBE'}" Command="{Binding TranscribeAudioCommand}" />
+                <Button Content="{l:T 'CANCEL'}" Command="{Binding TranscribeAudioCancelCommand}" IsVisible="{Binding TranscribeAudioCommand.IsRunning}" Padding="16,10" />
+                <ProgressBar Value="{Binding TranscriptionProgress}" Maximum="100" Width="220" Height="8" VerticalAlignment="Center" />
+            </StackPanel>
+            <Border IsVisible="{Binding HasTranscriptionResult}" Classes="card">
+                <StackPanel Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Classes="section" Text="{l:T 'Transcription'}" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Content="{l:T 'SAVE AS…'}" Click="Save_Click" />
+                    </Grid>
+                    <SelectableTextBlock Text="{Binding TranscriptionResult}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

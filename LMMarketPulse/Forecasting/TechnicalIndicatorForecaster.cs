@@ -37,8 +37,8 @@ public static class TechnicalIndicatorForecaster
         int movementWindow = ProjectionMovementWindow)
     {
         ValidatePeriod(lookback, "Stochastic - %K");
-        ValidatePeriod(kSmoothing, "Stochastic - lissage %K");
-        ValidatePeriod(dSmoothing, "Stochastic - lissage %D");
+        ValidatePeriod(kSmoothing, "Stochastic - %K smoothing");
+        ValidatePeriod(dSmoothing, "Stochastic - %D smoothing");
         var minimumBars = lookback + kSmoothing + dSmoothing - 2;
         ValidateCloses(closes, steps, minimumCount: minimumBars, "Stochastic");
         var bars = GetPriceBars(marketBars, minimumBars, "Stochastic");
@@ -152,7 +152,7 @@ public static class TechnicalIndicatorForecaster
         if (conversionPeriod >= basePeriod || basePeriod >= spanBPeriod)
         {
             throw new InvalidOperationException(
-                "Les périodes Ichimoku doivent respecter l’ordre conversion < base < Span B.");
+                UiText.T("The Ichimoku periods must follow the order conversion < base < Span B."));
         }
 
         ValidateCloses(closes, steps, minimumCount: spanBPeriod, "Ichimoku");
@@ -210,11 +210,11 @@ public static class TechnicalIndicatorForecaster
         double signal,
         int movementWindow)
     {
-        ValidateCloses(closes, steps, minimumCount: 2, "Indicateur technique");
-        ValidatePeriod(movementWindow, "Fenêtre d’amplitude");
+        ValidateCloses(closes, steps, minimumCount: 2, UiText.T("Technical indicator"));
+        ValidatePeriod(movementWindow, UiText.T("Amplitude window"));
         if (!double.IsFinite(signal) || signal is < -1 or > 1)
         {
-            throw new InvalidOperationException("Le signal technique calculé est invalide.");
+            throw new InvalidOperationException(UiText.T("The calculated technical signal is not valid."));
         }
 
         var firstDifferenceIndex = Math.Max(1, closes.Count - movementWindow);
@@ -356,8 +356,7 @@ public static class TechnicalIndicatorForecaster
         if (bars.Length < minimumCount)
         {
             throw new InvalidOperationException(
-                $"{indicatorName} nécessite au moins {minimumCount} cours OHLC complets. " +
-                "Récupérez un historique de marché plus long.");
+                UiText.F("{0} requires at least {1} complete OHLC prices. Fetch a longer market history.", UiText.T(indicatorName), minimumCount));
         }
 
         foreach (var bar in bars)
@@ -367,7 +366,7 @@ public static class TechnicalIndicatorForecaster
                 || !double.IsFinite(bar.Close)
                 || bar.High < bar.Low)
             {
-                throw new InvalidOperationException($"{indicatorName} nécessite des cours OHLC valides.");
+                throw new InvalidOperationException(UiText.F("{0} requires valid OHLC prices.", UiText.T(indicatorName)));
             }
         }
 
@@ -384,28 +383,28 @@ public static class TechnicalIndicatorForecaster
         if (closes.Count < minimumCount)
         {
             throw new InvalidOperationException(
-                $"{indicatorName} nécessite au moins {minimumCount} cours de clôture.");
+                UiText.F("{0} requires at least {1} closing prices.", UiText.T(indicatorName), minimumCount));
         }
 
         if (steps is < 1 or > 24)
         {
-            throw new InvalidOperationException("L’horizon doit être compris entre 1 et 24.");
+            throw new InvalidOperationException(UiText.T("The horizon must be between 1 and 24."));
         }
 
         if (closes.Any(value => !double.IsFinite(value)))
         {
-            throw new InvalidOperationException("Toutes les observations doivent être des nombres finis.");
+            throw new InvalidOperationException(UiText.T("All observations must be finite numbers."));
         }
     }
 
     private static void ValidateFastSlowPeriods(int fastPeriod, int slowPeriod, string indicatorName)
     {
-        ValidatePeriod(fastPeriod, $"{indicatorName} - rapide");
-        ValidatePeriod(slowPeriod, $"{indicatorName} - lente");
+        ValidatePeriod(fastPeriod, UiText.F("{0} - fast", UiText.T(indicatorName)));
+        ValidatePeriod(slowPeriod, UiText.F("{0} - slow", UiText.T(indicatorName)));
         if (fastPeriod >= slowPeriod)
         {
             throw new InvalidOperationException(
-                $"La période rapide doit être inférieure à la période lente pour {indicatorName}.");
+                UiText.F("The fast period must be shorter than the slow period for {0}.", UiText.T(indicatorName)));
         }
     }
 
@@ -414,7 +413,7 @@ public static class TechnicalIndicatorForecaster
         if (period is < 1 or > 10000)
         {
             throw new InvalidOperationException(
-                $"Le paramètre « {parameterName} » doit être compris entre 1 et 10 000.");
+                UiText.F("The parameter \"{0}\" must be between 1 and 10,000.", UiText.T(parameterName)));
         }
     }
 
@@ -425,7 +424,7 @@ public static class TechnicalIndicatorForecaster
             if (!double.IsFinite(value))
             {
                 throw new InvalidOperationException(
-                    "Le calcul de l’indicateur technique a dépassé la plage numérique prise en charge.");
+                    UiText.T("The technical indicator calculation exceeds the supported numeric range."));
             }
         }
     }

@@ -48,8 +48,8 @@ public static class TechnicalIndicatorChartFactory
                 $"EMA ({emaFast}/{emaSlow})",
                 closes.Count,
                 marketBars,
-                Line("EMA rapide", fast, new SKColor(23, 74, 126)),
-                Line("EMA lente", slow, new SKColor(221, 110, 31))));
+                Line(UiText.T("Fast EMA"), fast, new SKColor(23, 74, 126)),
+                Line(UiText.T("Slow EMA"), slow, new SKColor(221, 110, 31))));
         }
 
         if (showStochastic)
@@ -57,7 +57,7 @@ public static class TechnicalIndicatorChartFactory
             var bars = GetOhlcBars(marketBars);
             var (k, d) = Stochastic(bars, stochasticLookback, stochasticKSmoothing, stochasticDSmoothing);
             panels.Add(CreatePanel(
-                $"Stochastic ({stochasticLookback},{stochasticKSmoothing},{stochasticDSmoothing})",
+                UiText.F("Stochastic ({0},{1},{2})", stochasticLookback, stochasticKSmoothing, stochasticDSmoothing),
                 bars.Length,
                 marketBars,
                 Line("%K", k, new SKColor(23, 74, 126)),
@@ -73,8 +73,8 @@ public static class TechnicalIndicatorChartFactory
                 closes.Count,
                 marketBars,
                 Line("MACD", macd, new SKColor(23, 74, 126)),
-                Line("Signal", signal, new SKColor(221, 110, 31)),
-                Columns("Histogramme", histogram, new SKColor(83, 145, 190))));
+                Line(UiText.T("Signal"), signal, new SKColor(221, 110, 31)),
+                Columns(UiText.T("Histogram"), histogram, new SKColor(38, 104, 158))));
         }
 
         if (showRsi)
@@ -83,7 +83,7 @@ public static class TechnicalIndicatorChartFactory
                 $"RSI ({rsiPeriod})",
                 closes.Count,
                 marketBars,
-                Line("RSI", Rsi(closes, rsiPeriod), new SKColor(123, 92, 176))));
+                Line("RSI", Rsi(closes, rsiPeriod), new SKColor(91, 58, 150))));
         }
 
         if (showIchimoku)
@@ -95,10 +95,10 @@ public static class TechnicalIndicatorChartFactory
                 $"Ichimoku ({ichimokuConversion}/{ichimokuBase}/{ichimokuSpanB})",
                 bars.Length,
                 marketBars,
-                Line("Conversion", conversion, new SKColor(23, 74, 126)),
-                Line("Base", baseline, new SKColor(221, 110, 31)),
-                Line("Span A", spanA, new SKColor(34, 139, 102)),
-                Line("Span B", spanB, new SKColor(176, 76, 76))));
+                Line(UiText.T("Conversion"), conversion, new SKColor(23, 74, 126)),
+                Line(UiText.T("Base"), baseline, new SKColor(221, 110, 31)),
+                Line(UiText.T("Span A"), spanA, new SKColor(34, 139, 102)),
+                Line(UiText.T("Span B"), spanB, new SKColor(176, 76, 76))));
         }
 
         if (showDmi)
@@ -121,7 +121,7 @@ public static class TechnicalIndicatorChartFactory
                 $"ADX ({adxPeriod})",
                 bars.Length,
                 marketBars,
-                Line($"ADX ({adxPeriod})", adx, new SKColor(123, 92, 176))));
+                Line($"ADX ({adxPeriod})", adx, new SKColor(91, 58, 150))));
         }
 
         return panels;

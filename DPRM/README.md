@@ -2,15 +2,24 @@
 
 *Languages: **English** · [Français](README.fr.md)*
 
-**DPRM turns scattered web‑API data into clean, ready‑to‑use datasets.** Acquire data from any
-HTTP API, refine it with joins, filters, aggregations and series calculations, then export the
-result as JSON, XML or CSV. It is a C# web application built with ASP.NET Core Razor Pages and
-SQLite, organised around a simple three‑step workflow: **Acquisition → Transformation → Exploitation**.
+**DPRM turns scattered web‑API data into clean, ready‑to‑use tables.** Acquire data from any HTTP
+API, refine it with calculations, filters, groups and joins, then export the result as a SQLite
+database, XML, JSON or CSV. It is a C# web application built with ASP.NET Core Razor Pages and
+SQLite, in English and in French, organised around three steps:
+**Acquisition → Transformation → Exploitation**.
 
 ![The DPRM home page](Documents/images/home.png)
 
-Each user signs in, works in private workspaces, and keeps a full history of every step — a
-transformation never overwrites the data it came from.
+Each user signs in and works in private workspaces. The transformation works on a copy: the acquired
+data never changes.
+
+## Documents
+
+| Document | English | Français |
+| --- | --- | --- |
+| Description, 3–4 pages | [Page](Documents/Description.md) · [PDF](Documents/Description.pdf) | [Page](Documents/fr/Description.md) · [PDF](Documents/fr/Description.pdf) |
+| User guide, 4 pages | [Page](Documents/UserGuide.md) · [PDF](Documents/UserGuide.pdf) | [Page](Documents/fr/UserGuide.md) · [PDF](Documents/fr/UserGuide.pdf) |
+| Presentation | [PowerPoint](DPRM_Description_EN.pptx) · [PDF](DPRM_Description_EN.pdf) | [PowerPoint](DPRM_Description_FR.pptx) · [PDF](DPRM_Description_FR.pdf) |
 
 ## The three‑step workflow
 
@@ -21,8 +30,12 @@ the top of every page; each stage unlocks the next:
 2. **Transformation** — refine that data into derived datasets.
 3. **Exploitation** — export the result in the format your applications need.
 
-The stages are sequential: **Transformation** opens once an acquisition request has run, and
-**Exploitation** opens once a transformation has produced a dataset.
+**Transformation** opens once an acquisition request has run, and **Exploitation** once the tables are
+validated.
+
+The page is a frame of four areas that scroll separately: the header (account, language, the three
+steps), the workspaces on the left, the current step in the center, and the footer with the active
+workspace. The **FR** and **EN** buttons change the language at any time; the choice is remembered.
 
 ## Accounts and workspaces
 
@@ -41,40 +54,42 @@ Save HTTP(S) requests and run them, one by one or all at once.
   **headers** (one `name:value` per line), a **query** string and a **description**.
 - **EXECUTE** runs a single request; **EXECUTE ALL** runs every request in the workspace. When they
   are all `GET`, up to four run in parallel; otherwise they run one after another.
-- Responses are stored, and a JSON array of records is shown as a table with its row count. The HTTP
-  status and execution time are kept for each run.
-- Running a request marks the acquisition as complete and unlocks **Transformation**.
+- Each run **replaces** the previous result: nothing accumulates on the screen.
+- A JSON or XML answer is split into **one table for each level**, shown as tabs with their number of
+  rows. The `KEY_LINK_ID` field links a nested table to its parent table. The HTTP status and the time
+  of each run are shown.
 
-![Acquisition: a saved request and its execution result, shown as a 100‑row table](Documents/images/acquisition.png)
+![Acquisition: two saved requests and their five tables, one tab for each](Documents/images/tables.png)
 
-## Transformation — refine into datasets
+## Transformation — prepare the tables
 
-Every operation reads a source table (an acquisition result or an earlier derived dataset) and saves
-a **new dataset**, leaving the original untouched. The source tables list their fields, so you always
-know which columns you can work on:
+Transformation shows the same tabs, on a copy of the acquired tables.
 
-- **Cross tables** — inner or left **join** of two tables on their key columns.
-- **Calculated series** — a new numeric column from a field: add, subtract, multiply or divide by a
-  constant, cumulative sum, moving average, or difference from the previous row, following row order
-  or an optional sort column.
-- **Group and aggregate** — group rows by a field and compute `SUM`, `AVG`, `COUNT`, `MIN` or `MAX`.
-- **Filter rows** — keep the rows whose field contains a given value.
+- **RENAME** changes the name of a table or of a field.
+- **FUNCTION on a field**: add, subtract, multiply, divide, round; cumulative sum, moving average,
+  difference from the previous row; upper or lower case, remove the spaces, replace a text, convert to
+  a number. The result replaces the field or goes into a new one.
+- **FUNCTION on a table**: filter (contains, does not contain, equal, greater, less, not empty), sort,
+  remove the duplicates, group and summarize (count, sum, average, minimum, maximum), cross with
+  another table (matching rows or every row), duplicate.
+- **TRANSFORM** deletes the ticked rows, fields or table.
+- **RELOAD THE ACQUISITION** starts again from the acquired data. If you run the requests again, your
+  changed tables are kept until you press it.
+- **VALIDATION** sends the tables to Exploitation.
 
-Each derived dataset appears in the sidebar and can be reused as the source of the next operation, so
-you can chain transformations. A join or transformation result is limited to 50,000 rows; pages
-preview the first 100, while exports contain all of them.
+![Transformation: the tables in tabs, with RENAME and FUNCTION on each field](Documents/images/transformation.png)
 
-![Transformation: the join, calculated‑series, aggregate and filter tools over the acquired table](Documents/images/transformation.png)
+![A function on a table](Documents/images/function.png)
 
 ## Exploitation — export the result
 
-Export the latest transformed dataset — or, if none exists, the latest acquisition — in the format
-your applications need:
+Export all the validated tables together, or a single one:
 
-- **JSON**, **XML** or **CSV** files;
-- **DATABASE**, which downloads the dataset as a JSON file.
+- **DATABASE**: a real SQLite file, with one table for each tab;
+- **XML** or **JSON**: one structured file;
+- **CSV**: one file for a table, or a ZIP with one file for each table.
 
-![Exploitation: the latest dataset and the JSON, XML, CSV and DATABASE export buttons](Documents/images/exploitation.png)
+![Exploitation: export all the tables or one table as DATABASE, XML, JSON or CSV](Documents/images/exploitation.png)
 
 ## Technologies
 
@@ -102,6 +117,12 @@ Build without running:
 dotnet build DPRM\GBNews_PRJ1.csproj
 ```
 
+Run the tests:
+
+```powershell
+dotnet test DPRM\tests\DPRM.Tests
+```
+
 ### Prerequisites
 
 - .NET 11 SDK.
@@ -114,8 +135,7 @@ dotnet build DPRM\GBNews_PRJ1.csproj
 
 - A response can hold up to 2 million characters, and a request times out after 30 seconds.
 - Request bodies are not supported yet: `POST` and `PUT` are sent without content.
-- A join or transformation result is limited to 50,000 rows; pages preview the first 100 rows, while
-  exports contain all of them.
+- A table is limited to 50,000 rows; pages show the first 100, while exports contain all of them.
 - The **Valid key**, **Start key** and **End key** fields are saved with a request but not used yet.
 
 ## Security
@@ -127,6 +147,10 @@ database. `App_Data/` is ignored by Git: do not share or publish it.
 
 - `Pages/` — Razor pages, UI and server‑side logic.
 - `Data/` — models, the Entity Framework context and schema initialisation.
+- `Tables/` — reading the answers into tables, the functions and the exports.
+- `Localization/` — the English and French texts.
+- `tests/DPRM.Tests` — tests of the tables, the pages and the languages.
+- `Documents/` — description, user guide and pictures.
 - `App_Data/` — the local SQLite database (`gbnews.db`), created at startup if needed.
 - `wwwroot/` — stylesheets and static resources.
 - `Program.cs` — services, authentication, SQLite and the HTTP pipeline.

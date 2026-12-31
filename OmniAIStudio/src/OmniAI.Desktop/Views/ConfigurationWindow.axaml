@@ -1,0 +1,124 @@
+<Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OmniAI.Desktop.ViewModels"
+             xmlns:v="using:OmniAI.Desktop.Views"
+             xmlns:l="using:OmniAI.Desktop"
+             xmlns:domain="using:OmniAI.Core.Domain"
+             xmlns:dto="using:OmniAI.Core.DTOs"
+             xmlns:sys="using:System"
+             x:DataType="vm:MainViewModel"
+        x:Class="OmniAI.Desktop.Views.ConfigurationWindow"
+        Title="{l:T 'Configuration of the chat'}"
+        Width="860" Height="680" MinWidth="640" MinHeight="460"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="#E3EAF3">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="18" RowSpacing="12">
+        <StackPanel Spacing="8">
+                <Border IsVisible="{Binding HasError}" Background="#FFE9E7" BorderBrush="#C4443C" BorderThickness="1" CornerRadius="8" Padding="10">
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="#8A1610" TextWrapping="Wrap" />
+                </Border>
+                <TextBlock Classes="hint" Text="{Binding StatusMessage}" IsVisible="{Binding HasStatus}" />
+            </StackPanel>
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="14" Margin="0,0,14,0">
+                <Border Classes="card">
+                    <StackPanel Spacing="12">
+                        <TextBlock Classes="section" Text="{l:T 'Server of the models'}" />
+                        <v:Setting Label="{l:T 'Program'}" Hint="{Binding ProviderDescription}">
+                            <ComboBox ItemsSource="{x:Static vm:ChatProvider.All}" SelectedItem="{Binding SelectedProvider}" HorizontalAlignment="Stretch">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ChatProvider"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </v:Setting>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" IsVisible="{Binding IsOllama}">
+                            <v:Setting Label="{l:T 'Address of Ollama'}" Hint="{l:T 'http://127.0.0.1:11434 unless you changed it.'}">
+                                <TextBox Text="{Binding Settings.OllamaAddress}" />
+                            </v:Setting>
+                            <v:Setting Grid.Column="1" Label="{l:T 'Program of Ollama (optional)'}" Hint="{l:T 'Empty: found automatically.'}">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                    <TextBox x:Name="OllamaPathBox" Text="{Binding Settings.OllamaPath}" PlaceholderText="ollama.exe" />
+                                    <Button Grid.Column="1" Content="…" Click="BrowseOllama_Click" />
+                                </Grid>
+                            </v:Setting>
+                        </Grid>
+                        <CheckBox IsVisible="{Binding IsOllama}" IsChecked="{Binding Settings.StartOllamaAutomatically}" Content="{l:T 'Start Ollama when OmniAI Studio opens'}" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" IsVisible="{Binding IsCompatible}">
+                            <v:Setting Label="{l:T 'Address of the server'}" Hint="{l:T 'Ends with /v1 for most programs.'}">
+                                <TextBox Text="{Binding CompatibleAddress}" />
+                            </v:Setting>
+                            <v:Setting Grid.Column="1" Label="{l:T 'Key (online services)'}" Hint="{l:T 'Never written to the disk: type it again after a restart.'}">
+                                <TextBox Text="{Binding ApiKey}" PasswordChar="●" />
+                            </v:Setting>
+                        </Grid>
+                        <WrapPanel ItemSpacing="10" LineSpacing="8">
+                            <Button Classes="primary" Content="{l:T 'START OLLAMA'}" IsVisible="{Binding IsOllama}" Command="{Binding StartOllamaCommand}" />
+                            <Button Content="{l:T 'INSTALL OLLAMA…'}" IsVisible="{Binding IsOllamaMissing}" Command="{Binding OpenOutsideCommand}" CommandParameter="{x:Static vm:MainViewModel.OllamaDownloadPage}" Padding="14,10" />
+                            <Button Content="{l:T 'REFRESH'}" Command="{Binding RefreshOllamaModelsCommand}" Padding="14,10" />
+                            <TextBlock Text="{Binding ServerState}" VerticalAlignment="Center" FontWeight="SemiBold" />
+                        </WrapPanel>
+                        <ProgressBar IsIndeterminate="True" IsVisible="{Binding StartOllamaCommand.IsRunning}" Height="4" />
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card">
+                    <StackPanel Spacing="12">
+                        <TextBlock Classes="section" Text="{l:T 'Answers'}" />
+                        <v:Setting Label="{l:T 'Role of the assistant'}" Hint="{l:T 'An instruction sent before each conversation. For example: answer in French, in three sentences.'}">
+                            <TextBox Text="{Binding Settings.SystemPrompt}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="56" />
+                        </v:Setting>
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                            <v:Setting Label="{l:T 'Temperature'}" Hint="{l:T '0: precise and stable. 1 and more: inventive.'}">
+                                <NumericUpDown Value="{Binding Settings.Temperature}" Minimum="0" Maximum="2" Increment="0.1" FormatString="0.0" />
+                            </v:Setting>
+                            <v:Setting Grid.Column="1" Label="{l:T 'Variety of the words (top-p)'}" Hint="{l:T '0.9 is usual. Lower: only the most likely words.'}">
+                                <NumericUpDown Value="{Binding Settings.TopP}" Minimum="0.05" Maximum="1" Increment="0.05" FormatString="0.00" />
+                            </v:Setting>
+                            <v:Setting Grid.Row="1" Label="{l:T 'Memory of the conversation (tokens)'}" Hint="{l:T 'Longer conversations need more memory. Only for Ollama.'}">
+                                <NumericUpDown Value="{Binding Settings.ContextLength}" Minimum="512" Maximum="131072" Increment="1024" FormatString="0" IsEnabled="{Binding IsOllama}" />
+                            </v:Setting>
+                            <v:Setting Grid.Row="1" Grid.Column="1" Label="{l:T 'Longest answer (tokens)'}" Hint="{l:T 'About 750 words for 1000 tokens.'}">
+                                <NumericUpDown Value="{Binding Settings.MaximumTokens}" Minimum="16" Maximum="32768" Increment="256" FormatString="0" />
+                            </v:Setting>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="card" IsVisible="{Binding IsOllama}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="section" Text="{l:T 'Other models for Ollama'}" />
+                        <TextBlock Classes="hint" Text="{l:T 'Ollama must be running. The files are kept by Ollama and shared by all your projects.'}" />
+                        <ProgressBar Value="{Binding PullProgress}" Maximum="100" Height="8" IsVisible="{Binding PullOllamaModelCommand.IsRunning}" />
+                        <Button Content="{l:T 'CANCEL'}" Command="{Binding PullOllamaModelCancelCommand}" IsVisible="{Binding PullOllamaModelCommand.IsRunning}" />
+                        <ItemsControl ItemsSource="{Binding Suggestions}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SuggestionRow">
+                                    <Border BorderBrush="#8A9DB8" BorderThickness="0,1,0,0" Padding="0,8">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                            <StackPanel>
+                                                <TextBlock><Run Text="{Binding Name}" FontWeight="SemiBold" /><Run Text=" · " /><Run Text="{Binding Publisher}" Foreground="#33435A" /></TextBlock>
+                                                <TextBlock Classes="hint" FontSize="12" Text="{Binding Description}" />
+                                            </StackPanel>
+                                            <Panel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{l:T 'Installed'}" IsVisible="{Binding IsInstalled}" Foreground="#14552B" FontWeight="SemiBold" />
+                                                <Button Content="{l:T 'INSTALL'}" IsVisible="{Binding !IsInstalled}"
+                                                        Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).InstallSuggestionCommand}" CommandParameter="{Binding Name}" />
+                                            </Panel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <v:Setting Label="{l:T 'Another model'}" Hint="{l:T 'Any name of ollama.com/library.'}">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <TextBox Text="{Binding ModelToPull}" PlaceholderText="phi4-mini" />
+                                <Button Grid.Column="1" Content="{l:T 'INSTALL'}" Command="{Binding PullOllamaModelCommand}" />
+                            </Grid>
+                        </v:Setting>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        <Button Grid.Row="2" Content="{l:T 'CLOSE'}" HorizontalAlignment="Right" IsCancel="True" Click="Close_Click" Padding="18,10" />
+    </Grid>
+</Window>

@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OmniAI.Desktop.ViewModels"
+             xmlns:v="using:OmniAI.Desktop.Views"
+             xmlns:l="using:OmniAI.Desktop"
+             xmlns:domain="using:OmniAI.Core.Domain"
+             xmlns:dto="using:OmniAI.Core.DTOs"
+             xmlns:sys="using:System"
+             x:DataType="vm:MainViewModel"
+             x:Class="OmniAI.Desktop.Views.ModelsView">
+    <ScrollViewer>
+        <StackPanel MaxWidth="900" Spacing="16" Margin="20">
+            <TextBlock Classes="title" Text="{l:T 'Local models'}" />
+            <TextBlock Classes="hint" Text="{l:T 'The catalog proposes the micro models of Microsoft (Phi) and others, downloads the one that you choose into the project, checks it and prepares it for the Chat or the Audio tab.'}" />
+            <Border Classes="card">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                    <StackPanel Spacing="4">
+                        <TextBlock Classes="section" Text="{l:T 'Model catalog'}" />
+                        <TextBlock Classes="hint" Text="{l:T 'Size, memory, licence and use of each model, with a one-button installation.'}" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="primary" Content="{l:T 'OPEN THE CATALOG…'}" Click="Catalog_Click" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+            <Expander Header="{l:T 'Download another file from its address'}" HorizontalAlignment="Stretch">
+                <StackPanel Spacing="12" Margin="4">
+                    <v:Setting Label="{l:T 'Address of the file'}" Hint="{l:T 'A direct HTTP or HTTPS address. An interrupted download is resumed.'}">
+                        <TextBox Text="{Binding ModelDownloadUrl}" PlaceholderText="https://…/model.gguf" />
+                    </v:Setting>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <v:Setting Label="{l:T 'File name'}" Hint="{l:T 'Empty: the name found in the address.'}">
+                            <TextBox Text="{Binding ModelDownloadFileName}" PlaceholderText="model.gguf" />
+                        </v:Setting>
+                        <v:Setting Grid.Column="1" Label="{l:T 'Family'}" Hint="{l:T 'The folder of the project that receives the file.'}">
+                            <ComboBox ItemsSource="{Binding ModelFamilyOptions}" SelectedItem="{Binding SelectedModelFamily}" HorizontalAlignment="Stretch" />
+                        </v:Setting>
+                    </Grid>
+                    <v:Setting Label="{l:T 'Expected SHA-256 (optional)'}" Hint="{l:T 'The checksum given by the publisher: a file that differs is deleted.'}">
+                        <TextBox Text="{Binding ExpectedSha256}" />
+                    </v:Setting>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="{l:T 'DOWNLOAD AND CHECK'}" Command="{Binding DownloadModelCommand}" Padding="16,9" />
+                        <Button Content="{l:T 'CANCEL'}" Command="{Binding DownloadModelCancelCommand}" IsVisible="{Binding DownloadModelCommand.IsRunning}" Padding="16,9" />
+                    </StackPanel>
+                    <ProgressBar Value="{Binding DownloadProgress}" Maximum="100" Height="8" />
+                </StackPanel>
+            </Expander>
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="section" Text="{l:T 'Models of the active project'}" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Content="{l:T 'OPEN THE FOLDER'}" Command="{Binding OpenOutsideCommand}" CommandParameter="{Binding SelectedProject.DataLake.RawModelsPath}" />
+            </Grid>
+            <TextBlock Classes="hint" Text="{l:T 'No model yet.'}" IsVisible="{Binding !ModelFiles.Count}" />
+            <ItemsControl ItemsSource="{Binding ModelFiles}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="domain:ProjectFileItem">
+                        <Border Background="White" BorderBrush="#8A9DB8" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,5">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Details}" FontSize="12" Classes="hint" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

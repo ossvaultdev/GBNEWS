@@ -17,6 +17,12 @@ public class DprmWorkspace
     public bool TransformationCompleted { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+    /// <summary>The time of the acquisition that the tables of Transformation come from.</summary>
+    public DateTime? TablesAcquiredAt { get; set; }
+
+    /// <summary>True when the user has changed the tables: a new acquisition must not replace them alone.</summary>
+    public bool TablesModified { get; set; }
+
     public ICollection<DprmApiRequest> Requests { get; set; } = new List<DprmApiRequest>();
     public ICollection<DprmAcquisitionResult> Results { get; set; } = new List<DprmAcquisitionResult>();
 }
@@ -75,6 +81,7 @@ public class DprmAcquisitionResult
     public DateTime ExecutedAt { get; set; } = DateTime.UtcNow;
 }
 
+/// <summary>One table of the Transformation page, which Exploitation exports.</summary>
 public class DprmTransformationDataSet
 {
     public int Id { get; set; }
@@ -91,5 +98,7 @@ public class DprmTransformationDataSet
 
     public int WorkspaceId { get; set; }
     public DprmWorkspace? Workspace { get; set; }
+
+    /// <summary>The time of the last change.</summary>
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

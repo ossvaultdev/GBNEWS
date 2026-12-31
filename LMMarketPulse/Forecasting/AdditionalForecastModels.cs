@@ -15,7 +15,7 @@ public static class AdditionalForecastModels
 
         if (period < 1)
         {
-            throw new ArgumentOutOfRangeException(nameof(period), "La période doit être positive.");
+            throw new ArgumentOutOfRangeException(nameof(period), UiText.T("The period must be positive."));
         }
 
         var window = Math.Min(period, observations.Count);
@@ -38,14 +38,14 @@ public static class AdditionalForecastModels
         {
             throw new ArgumentOutOfRangeException(
                 nameof(levelSmoothing),
-                "Le paramètre alpha doit être compris entre 0 et 1.");
+                UiText.T("The alpha parameter must be between 0 and 1."));
         }
 
         if (!double.IsFinite(trendSmoothing) || trendSmoothing is < 0 or > 1)
         {
             throw new ArgumentOutOfRangeException(
                 nameof(trendSmoothing),
-                "Le paramètre beta doit être compris entre 0 et 1.");
+                UiText.T("The beta parameter must be between 0 and 1."));
         }
 
         var level = observations[0];
@@ -83,7 +83,7 @@ public static class AdditionalForecastModels
         {
             throw new ArgumentOutOfRangeException(
                 nameof(estimationWindow),
-                "La fenêtre d’estimation doit être égale à 0 (toute la série) ou comprise entre 3 et le nombre d’observations.");
+                UiText.T("The estimation window must be 0 (entire series) or between 3 and the number of observations."));
         }
 
         var startIndex = estimationWindow == 0
@@ -133,17 +133,17 @@ public static class AdditionalForecastModels
         if (observations.Count < minimumCount)
         {
             throw new InvalidOperationException(
-                $"Ce modèle nécessite au moins {minimumCount} observations.");
+                UiText.F("This model requires at least {0} observations.", minimumCount));
         }
 
         if (steps is < 1 or > 24)
         {
-            throw new InvalidOperationException("L’horizon doit être compris entre 1 et 24.");
+            throw new InvalidOperationException(UiText.T("The horizon must be between 1 and 24."));
         }
 
         if (observations.Any(value => !double.IsFinite(value)))
         {
-            throw new InvalidOperationException("Toutes les observations doivent être des nombres finis.");
+            throw new InvalidOperationException(UiText.T("All observations must be finite numbers."));
         }
     }
 
@@ -153,7 +153,7 @@ public static class AdditionalForecastModels
         {
             if (!double.IsFinite(value))
             {
-                throw new InvalidOperationException("Le calcul du modèle a dépassé la plage numérique prise en charge.");
+                throw new InvalidOperationException(UiText.T("The model calculation exceeds the supported numeric range."));
             }
         }
     }

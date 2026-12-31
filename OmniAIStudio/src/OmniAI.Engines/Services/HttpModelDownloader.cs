@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using OmniAI.Core.DTOs;
 using OmniAI.Core.Interfaces;
+using OmniAI.Core.Localization;
 
 namespace OmniAI.Engines.Services;
 
@@ -25,7 +26,7 @@ public sealed class HttpModelDownloader(HttpClient httpClient) : IModelDownloade
         ArgumentNullException.ThrowIfNull(source);
         if (!source.IsAbsoluteUri || source.Scheme is not ("http" or "https"))
         {
-            throw new ArgumentException("L'URL doit utiliser HTTP ou HTTPS.", nameof(source));
+            throw new ArgumentException(UiText.T("The address must use HTTP or HTTPS."), nameof(source));
         }
 
         if (string.IsNullOrWhiteSpace(fileName)
@@ -33,7 +34,7 @@ public sealed class HttpModelDownloader(HttpClient httpClient) : IModelDownloade
             || fileName is "." or ".."
             || fileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
         {
-            throw new ArgumentException("Le nom de fichier doit être un nom simple.", nameof(fileName));
+            throw new ArgumentException(UiText.T("The file name must be a simple name."), nameof(fileName));
         }
 
         expectedSha256 = expectedSha256?.Trim();
@@ -41,7 +42,7 @@ public sealed class HttpModelDownloader(HttpClient httpClient) : IModelDownloade
             && (expectedSha256.Length != 64 || !expectedSha256.All(char.IsAsciiHexDigit)))
         {
             throw new ArgumentException(
-                "La somme SHA-256 attendue doit contenir 64 caractères hexadécimaux.",
+                UiText.T("The expected SHA-256 must have 64 hexadecimal characters."),
                 nameof(expectedSha256));
         }
 
@@ -83,7 +84,7 @@ public sealed class HttpModelDownloader(HttpClient httpClient) : IModelDownloade
             && !string.Equals(sha256, expectedSha256, StringComparison.OrdinalIgnoreCase))
         {
             partial.Delete();
-            throw new InvalidDataException("La somme SHA-256 du fichier téléchargé ne correspond pas à la valeur attendue.");
+            throw new InvalidDataException(UiText.T("The SHA-256 of the received file is not the expected one: the file was deleted."));
         }
 
         File.Move(partial.Path, destinationPath, overwrite: true);
@@ -127,7 +128,7 @@ public sealed class HttpModelDownloader(HttpClient httpClient) : IModelDownloade
         var append = partial.Length > 0 && response.StatusCode == HttpStatusCode.PartialContent;
         if (append && response.Content.Headers.ContentRange?.From != partial.Length)
         {
-            throw new InvalidDataException("Le serveur a renvoyé une plage de données inattendue.");
+            throw new InvalidDataException(UiText.T("The server sent another part of the file than the one requested."));
         }
 
         var downloaded = append ? partial.Length : 0;
@@ -164,7 +165,7 @@ public sealed class HttpModelDownloader(HttpClient httpClient) : IModelDownloade
             }
             catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
             {
-                throw new IOException("Le serveur n'envoie plus de données. Relancez le téléchargement pour le reprendre.");
+                throw new IOException(UiText.T("The server sends no more data. Start the download again to resume it."));
             }
 
             if (bytesRead == 0)
@@ -185,7 +186,7 @@ public sealed class HttpModelDownloader(HttpClient httpClient) : IModelDownloade
 
         if (totalLength is not null && downloaded != totalLength)
         {
-            throw new IOException("Le téléchargement est incomplet. Relancez-le pour le reprendre.");
+            throw new IOException(UiText.T("The download is incomplete. Start it again to resume it."));
         }
     }
 

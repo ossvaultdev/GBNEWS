@@ -153,14 +153,14 @@ public sealed class MacroEconomicClient
 
         if (string.IsNullOrWhiteSpace(csv))
         {
-            throw new InvalidOperationException($"FRED n’a pas pu fournir la série {code}.");
+            throw new InvalidOperationException(UiText.F("FRED could not provide the series {0}.", code));
         }
 
         using var reader = new StringReader(csv);
         var header = reader.ReadLine();
         if (string.IsNullOrWhiteSpace(header))
         {
-            throw new InvalidOperationException("FRED a retourné une réponse vide.");
+            throw new InvalidOperationException(UiText.T("FRED returned an empty answer."));
         }
 
         var observations = new List<MacroEconomicObservation>();
@@ -186,7 +186,7 @@ public sealed class MacroEconomicClient
 
         if (observations.Count == 0)
         {
-            throw new InvalidOperationException($"Aucune observation macroéconomique trouvée pour {code}.");
+            throw new InvalidOperationException(UiText.F("No macro-economic observation found for {0}.", code));
         }
 
         return observations;
@@ -270,7 +270,7 @@ public sealed class MacroEconomicClient
 
         if (observations.Count == 0)
         {
-            throw new InvalidOperationException($"Aucune donnée macro Yahoo trouvée pour {symbol}.");
+            throw new InvalidOperationException(UiText.F("No Yahoo macro data found for {0}.", symbol));
         }
         return observations;
     }

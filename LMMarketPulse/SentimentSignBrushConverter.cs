@@ -13,7 +13,7 @@ public sealed class SentimentSignBrushConverter : IValueConverter
             ?? (value is IConvertible ? System.Convert.ToString(value, CultureInfo.InvariantCulture) : null);
         if (string.IsNullOrWhiteSpace(text))
         {
-            return Brushes.Gray;
+            return ValueBrushes.Neutral;
         }
 
         var sentimentText = text.Split(
@@ -26,20 +26,20 @@ public sealed class SentimentSignBrushConverter : IValueConverter
             CultureInfo.InvariantCulture,
             out var sentiment))
         {
-            return Brushes.Gray;
+            return ValueBrushes.Neutral;
         }
 
         if (sentiment < 0)
         {
-            return Brushes.Red;
+            return ValueBrushes.Falling;
         }
 
         if (sentiment > 0)
         {
-            return Brushes.Green;
+            return ValueBrushes.Rising;
         }
 
-        return Brushes.Gray;
+        return ValueBrushes.Neutral;
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>

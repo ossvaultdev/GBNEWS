@@ -49,7 +49,7 @@ internal static class MarketHistoryLoader
             "6mo" => now.AddMonths(-6),
             "1y" => now.AddYears(-1),
             "all" => earliestStart,
-            _ => throw new InvalidOperationException("La période d’historique sélectionnée n’est pas prise en charge.")
+            _ => throw new InvalidOperationException(UiText.T("The selected history period is not supported."))
         });
 
         var coverage = repository.GetCoverage(provider, symbol);
@@ -70,7 +70,7 @@ internal static class MarketHistoryLoader
                 var downloaded = await download(downloadStart.Value, now, cancellationToken);
                 if (downloaded.Count == 0)
                 {
-                    throw new InvalidOperationException("Aucune donnée historique n’a été trouvée pour ce symbole.");
+                    throw new InvalidOperationException(UiText.T("No historical data was found for this symbol."));
                 }
 
                 var coverageStart = coverage is { } known && known.Start < downloadStart.Value
@@ -89,7 +89,7 @@ internal static class MarketHistoryLoader
         var bars = repository.GetBars(provider, symbol, start, now);
         if (bars.Count < 2)
         {
-            throw new InvalidOperationException("Il faut au moins deux cours quotidiens pour effectuer une prévision.");
+            throw new InvalidOperationException(UiText.T("At least two daily prices are required for forecasting."));
         }
 
         return bars;

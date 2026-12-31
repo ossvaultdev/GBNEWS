@@ -1,47 +1,48 @@
 @page
 @model GBNews_PRJ1.Pages.LegalModel
 @{
-    ViewData["Title"] = "Before you use DPRM";
+    ViewData["Title"] = T("Before you use DPRM");
     Layout = null;
 }
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@LanguageCode">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] | DPRM</title>
+    <script>if (window.top !== window) window.top.location = window.location;</script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <style>
         body { background:#f1f1f1; }
         .legal-card { max-width:620px; margin:6vh auto; background:#fff; border-radius:10px;
                       box-shadow:0 8px 30px rgba(0,0,0,.12); padding:32px; }
+        .language-choice a { display:inline-block; padding:4px 9px; color:#444; font-size:12px; font-weight:700; text-decoration:none; }
+        .language-choice a.selected { background:#444; color:#fff; border-radius:3px; }
         .legal-title { color:#8C2525; font-weight:700; }
     </style>
 </head>
 <body>
     <div class="legal-card">
-        <h1 class="legal-title h4 mb-4">Before you use DPRM</h1>
+        <div class="text-end"><partial name="_LanguageChoice" model="@($"/Legal?returnUrl={Uri.EscapeDataString(Model.ReturnUrl)}")" /></div>
+        <h1 class="legal-title h4 mb-4">@T("Before you use DPRM")</h1>
 
         @if (Model.Declined)
         {
-            <p>You declined the notice. You must accept it to use DPRM.</p>
-            <a class="btn btn-outline-secondary" asp-page="/Legal">Back to the notice</a>
+            <p>@T("You declined the notice. You must accept it to use DPRM.")</p>
+            <a class="btn btn-outline-secondary" asp-page="/Legal">@T("Back to the notice")</a>
         }
         else
         {
-            <p>DPRM is provided &quot;as is&quot;, without warranty of any kind.</p>
-            <p>To the fullest extent permitted by law, the author declines all responsibility
-               for any damage, data loss, lost profit or any other loss arising from the use of
-               this software or the data it acquires, transforms or exports.</p>
-            <p>You must accept this notice to use DPRM. If you do not agree, decline and you will
-               not be able to continue.</p>
+            <p>@T("DPRM is provided “as is”, without warranty of any kind.")</p>
+            <p>@T("To the fullest extent permitted by law, the author declines all responsibility for any damage, data loss, lost profit or any other loss arising from the use of this software or the data it acquires, transforms or exports.")</p>
+            <p>@T("You must accept this notice to use DPRM. If you do not agree, decline and you will not be able to continue.")</p>
 
             <div class="d-flex justify-content-end gap-2 mt-4">
                 <form method="post" asp-page-handler="Decline">
-                    <button type="submit" class="btn btn-outline-secondary">Decline</button>
+                    <button type="submit" class="btn btn-outline-secondary">@T("Decline")</button>
                 </form>
                 <form method="post" asp-page-handler="Accept" asp-route-returnUrl="@Model.ReturnUrl">
-                    <button type="submit" class="btn btn-primary">I accept</button>
+                    <button type="submit" class="btn btn-primary">@T("I accept")</button>
                 </form>
             </div>
         }

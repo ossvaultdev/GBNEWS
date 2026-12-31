@@ -1,0 +1,69 @@
+<Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OmniAI.Desktop.ViewModels"
+             xmlns:v="using:OmniAI.Desktop.Views"
+             xmlns:l="using:OmniAI.Desktop"
+             xmlns:domain="using:OmniAI.Core.Domain"
+             xmlns:dto="using:OmniAI.Core.DTOs"
+             xmlns:sys="using:System"
+             x:DataType="vm:MainViewModel"
+        x:Class="OmniAI.Desktop.Views.CatalogWindow"
+        Title="{l:T 'Model catalog'}"
+        Width="920" Height="640" MinWidth="720" MinHeight="460"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="#E3EAF3">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="18" RowSpacing="12">
+        <Grid ColumnDefinitions="*,220" ColumnSpacing="10">
+            <TextBox Text="{Binding CatalogSearch}" PlaceholderText="{l:T 'Search: Phi, code, French…'}" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding CatalogFamilies}" SelectedIndex="{Binding CatalogFamily}" HorizontalAlignment="Stretch" />
+        </Grid>
+        <Panel Grid.Row="1">
+            <StackPanel Spacing="8">
+                <Border IsVisible="{Binding HasError}" Background="#FFE9E7" BorderBrush="#C4443C" BorderThickness="1" CornerRadius="8" Padding="10">
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="#8A1610" TextWrapping="Wrap" />
+                </Border>
+                <TextBlock Classes="hint" Text="{Binding StatusMessage}" IsVisible="{Binding HasStatus}" />
+            </StackPanel>
+        </Panel>
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="14">
+            <ListBox ItemsSource="{Binding CatalogRows}" SelectedItem="{Binding SelectedCatalogRow}" IsEnabled="{Binding !DownloadCatalogModelCommand.IsRunning}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CatalogRow">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                <TextBlock Classes="hint" FontSize="12" Text="{Binding Summary}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Text="✓" ToolTip.Tip="{l:T 'Already in the project'}" IsVisible="{Binding IsInProject}" Foreground="#14552B" FontWeight="Bold" VerticalAlignment="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <Border Grid.Column="1" Classes="card" IsVisible="{Binding HasCatalogModel}">
+                <ScrollViewer>
+                    <StackPanel Spacing="10">
+                        <TextBlock Classes="section" Text="{Binding SelectedCatalogRow.Name}" />
+                        <TextBlock Classes="hint" Text="{Binding SelectedCatalogRow.Summary}" />
+                        <TextBlock Text="{Binding SelectedCatalogRow.Description}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding SelectedCatalogRow.Use}" TextWrapping="Wrap" />
+                        <TextBlock Classes="hint" Text="{Binding SelectedCatalogRow.Requirements}" />
+                        <Button Content="{l:T 'PAGE OF THE PUBLISHER…'}" Command="{Binding OpenOutsideCommand}" CommandParameter="{Binding SelectedCatalogRow.Page}" />
+                        <CheckBox IsVisible="{Binding IsCatalogChatModel}" IsChecked="{Binding AddToChat}">
+                            <TextBlock Text="{l:T 'Then add it to Ollama, to use it in the chat at once'}" TextWrapping="Wrap" />
+                        </CheckBox>
+                        <TextBlock Text="{l:T 'Already in the project'}" IsVisible="{Binding SelectedCatalogRow.IsInProject}" Foreground="#14552B" FontWeight="SemiBold" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+        <Grid Grid.Row="3" ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
+            <Button Classes="primary" Content="{l:T 'ADD TO THE PROJECT'}" Command="{Binding DownloadCatalogModelCommand}" />
+            <Button Grid.Column="1" Content="{l:T 'CANCEL'}" Command="{Binding DownloadCatalogModelCancelCommand}" IsVisible="{Binding DownloadCatalogModelCommand.IsRunning}" Padding="16,10" />
+            <Grid Grid.Column="2" ColumnDefinitions="*,48" ColumnSpacing="8" VerticalAlignment="Center">
+                <ProgressBar Value="{Binding DownloadProgress}" Maximum="100" Height="8" MinWidth="80" />
+                <TextBlock Grid.Column="1" Text="{Binding DownloadProgress, Converter={x:Static l:Converters.Percent}}" />
+            </Grid>
+            <Button Grid.Column="3" Content="{l:T 'CLOSE'}" IsCancel="True" Click="Close_Click" Padding="18,10" />
+        </Grid>
+    </Grid>
+</Window>

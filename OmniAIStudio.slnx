@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/DPRM/">
     <Project Path="DPRM/GBNews_PRJ1.csproj" />
+    <Project Path="DPRM/tests/DPRM.Tests/DPRM.Tests.csproj" />
   </Folder>
   <Folder Name="/OmniAIStudio/" />
   <Folder Name="/OmniAIStudio/src/">
@@ -12,5 +13,8 @@
   <Folder Name="/OmniAIStudio/tests/">
     <Project Path="OmniAIStudio/tests/OmniAI.Data.Tests/OmniAI.Data.Tests.csproj" />
   </Folder>
-  <Project Path="LMMarketPulse/LMMarketPulse.csproj" />
+  <Folder Name="/LMMarketPulse/">
+    <Project Path="LMMarketPulse/LMMarketPulse.csproj" />
+    <Project Path="LMMarketPulse/tests/LMMarketPulse.Tests/LMMarketPulse.Tests.csproj" />
+  </Folder>
 </Solution>

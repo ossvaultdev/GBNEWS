@@ -2,16 +2,24 @@
 
 *Langues : [English](README.md) · **Français***
 
-**DPRM transforme des données d'API web éparpillées en jeux de données propres et prêts à l'emploi.**
-Acquérez des données depuis n'importe quelle API HTTP, affinez‑les par des jointures, des filtres,
-des agrégations et des calculs de séries, puis exportez le résultat en JSON, XML ou CSV. C'est une
-application web en C#, bâtie avec ASP.NET Core Razor Pages et SQLite, organisée autour d'un flux
-simple en trois étapes : **Acquisition → Transformation → Exploitation**.
+**DPRM transforme des données d'API web éparpillées en tables propres et prêtes à l'emploi.** Acquérez
+des données depuis n'importe quelle API HTTP, affinez‑les par des calculs, des filtres, des
+regroupements et des croisements, puis exportez le résultat en base SQLite, XML, JSON ou CSV. C'est
+une application web en C#, bâtie avec ASP.NET Core Razor Pages et SQLite, en français et en anglais,
+organisée en trois étapes : **Acquisition → Transformation → Exploitation**.
 
-![La page d'accueil de DPRM](Documents/images/home.png)
+![La page d'accueil de DPRM](Documents/images/home.fr.png)
 
-Chaque utilisateur se connecte, travaille dans des espaces privés et conserve tout l'historique de
-chaque étape — une transformation n'écrase jamais les données dont elle est issue.
+Chaque utilisateur se connecte et travaille dans des espaces privés. La transformation agit sur une
+copie : les données acquises ne changent jamais.
+
+## Documents
+
+| Document | Français | English |
+| --- | --- | --- |
+| Description, 3 à 4 pages | [Page](Documents/fr/Description.md) · [PDF](Documents/fr/Description.pdf) | [Page](Documents/Description.md) · [PDF](Documents/Description.pdf) |
+| Guide d'utilisation, 4 pages | [Page](Documents/fr/UserGuide.md) · [PDF](Documents/fr/UserGuide.pdf) | [Page](Documents/UserGuide.md) · [PDF](Documents/UserGuide.pdf) |
+| Présentation | [PowerPoint](DPRM_Description_FR.pptx) · [PDF](DPRM_Description_FR.pdf) | [PowerPoint](DPRM_Description_EN.pptx) · [PDF](DPRM_Description_EN.pdf) |
 
 ## Le flux en trois étapes
 
@@ -22,8 +30,12 @@ forme de barre d'outils en haut de chaque page ; chaque étape débloque la suiv
 2. **Transformation** — affiner ces données en jeux de données dérivés.
 3. **Exploitation** — exporter le résultat dans le format attendu par vos applications.
 
-Les étapes sont séquentielles : la **Transformation** s'ouvre dès qu'une requête d'acquisition a été
-exécutée, et l'**Exploitation** dès qu'une transformation a produit un jeu de données.
+La **Transformation** s'ouvre dès qu'une requête d'acquisition a été exécutée, et l'**Exploitation**
+dès que les tables sont validées.
+
+La page est un cadre de quatre zones qui défilent séparément : l'en‑tête (compte, langue, les trois
+étapes), les espaces de travail à gauche, l'étape en cours au centre, et le pied de page avec l'espace
+actif. Les boutons **FR** et **EN** changent la langue à tout moment ; le choix est mémorisé.
 
 ## Comptes et espaces de travail
 
@@ -32,7 +44,7 @@ propres espaces, et l'espace actif est mémorisé d'une visite à l'autre. Les m
 moins 8 caractères avec une majuscule, une minuscule et un chiffre ; les noms d'espace comptent 4 à
 15 lettres, chiffres, `-` ou `_`.
 
-Un bouton **Automatic test login** ouvre un espace `TEST` prêt à l'emploi sans mot de passe — mais
+Un bouton **Connexion de test automatique** ouvre un espace `TEST` prêt à l'emploi sans mot de passe — mais
 seulement dans les builds Debug, et en Release uniquement sous l'environnement Development. Ne mettez
 jamais un build Debug en ligne.
 
@@ -41,45 +53,45 @@ jamais un build Debug en ligne.
 Enregistrez des requêtes HTTP(S) et exécutez‑les, une par une ou toutes à la fois.
 
 - Chaque requête a un **nom**, une **URL**, une **méthode** (`GET`, `POST`, `PUT`, `DELETE`), des
-  **en‑têtes** optionnels (un `nom:valeur` par ligne), une **query** et une **description**.
-- **EXECUTE** lance une requête ; **EXECUTE ALL** lance toutes les requêtes de l'espace. Quand elles
+  **en‑têtes** optionnels (un `nom:valeur` par ligne), des **paramètres** et une **description**.
+- **EXÉCUTER** lance une requête ; **TOUT EXÉCUTER** lance toutes les requêtes de l'espace. Quand elles
   sont toutes en `GET`, jusqu'à quatre s'exécutent en parallèle ; sinon elles s'enchaînent.
-- Les réponses sont stockées, et un tableau JSON d'enregistrements s'affiche sous forme de table avec
-  son nombre de lignes. Le statut HTTP et l'heure d'exécution sont conservés pour chaque exécution.
-- Exécuter une requête marque l'acquisition comme terminée et débloque la **Transformation**.
+- Chaque exécution **remplace** le résultat précédent : rien ne s'accumule à l'écran.
+- Une réponse JSON ou XML est découpée en **une table par niveau**, affichée dans un onglet avec son
+  nombre de lignes. Le champ `KEY_LINK_ID` relie une table imbriquée à sa table parente. Le statut HTTP
+  et l'heure de chaque exécution sont affichés.
 
-![Acquisition : une requête enregistrée et son résultat d'exécution, affiché en table de 100 lignes](Documents/images/acquisition.png)
+![Acquisition : deux requêtes enregistrées et leurs cinq tables, une par onglet](Documents/images/tables.fr.png)
 
-## Transformation — affiner en jeux de données
+## Transformation — préparer les tables
 
-Chaque opération lit une table source (un résultat d'acquisition ou un jeu dérivé antérieur) et
-enregistre un **nouveau jeu de données**, sans toucher à l'original. Les tables sources listent leurs
-champs, pour toujours savoir sur quelles colonnes travailler :
+La Transformation montre les mêmes onglets, sur une copie des tables acquises.
 
-- **Cross tables** — **jointure** interne ou gauche de deux tables sur leurs colonnes clés.
-- **Calculated series** — une nouvelle colonne numérique à partir d'un champ : ajouter, soustraire,
-  multiplier ou diviser par une constante, somme cumulée, moyenne mobile, ou différence avec la ligne
-  précédente, selon l'ordre des lignes ou une colonne de tri optionnelle.
-- **Group and aggregate** — regrouper les lignes par un champ et calculer `SUM`, `AVG`, `COUNT`,
-  `MIN` ou `MAX`.
-- **Filter rows** — garder les lignes dont le champ contient une valeur donnée.
+- **RENOMMER** change le nom d'une table ou d'un champ.
+- **FONCTION sur un champ** : ajouter, soustraire, multiplier, diviser, arrondir ; somme cumulée,
+  moyenne mobile, différence avec la ligne précédente ; majuscules ou minuscules, retirer les espaces,
+  remplacer un texte, convertir en nombre. Le résultat remplace le champ ou va dans un nouveau.
+- **FONCTION sur une table** : filtrer (contient, ne contient pas, égal, supérieur, inférieur, non
+  vide), trier, supprimer les doublons, regrouper et résumer (nombre, somme, moyenne, minimum, maximum),
+  croiser avec une autre table (lignes communes ou toutes les lignes), dupliquer.
+- **TRANSFORMER** supprime les lignes, les champs ou la table cochés.
+- **RECHARGER L'ACQUISITION** repart des données acquises. Si vous exécutez de nouveau les requêtes, vos
+  tables modifiées sont gardées tant que vous ne cliquez pas dessus.
+- **VALIDATION** envoie les tables à l'Exploitation.
 
-Chaque jeu dérivé apparaît dans la barre latérale et peut servir de source à l'opération suivante :
-on enchaîne ainsi les transformations. Un résultat de jointure ou de transformation est limité à
-50 000 lignes ; les pages en prévisualisent les 100 premières, tandis que les exports les
-contiennent toutes.
+![Transformation : les tables en onglets, avec RENOMMER et FONCTION sur chaque champ](Documents/images/transformation.fr.png)
 
-![Transformation : les outils de jointure, série calculée, agrégation et filtre sur la table acquise](Documents/images/transformation.png)
+![Une fonction sur une table](Documents/images/function.fr.png)
 
 ## Exploitation — exporter le résultat
 
-Exportez le dernier jeu de données transformé — ou, à défaut, la dernière acquisition — dans le
-format attendu par vos applications :
+Exportez toutes les tables validées ensemble, ou une seule :
 
-- fichiers **JSON**, **XML** ou **CSV** ;
-- **DATABASE**, qui télécharge le jeu de données en fichier JSON.
+- **BASE DE DONNÉES** : un vrai fichier SQLite, avec une table par onglet ;
+- **XML** ou **JSON** : un fichier structuré ;
+- **CSV** : un fichier pour une table, ou un ZIP avec un fichier par table.
 
-![Exploitation : le dernier jeu de données et les boutons d'export JSON, XML, CSV et DATABASE](Documents/images/exploitation.png)
+![Exploitation : exporter toutes les tables ou une seule en base de données, XML, JSON ou CSV](Documents/images/exploitation.fr.png)
 
 ## Technologies
 
@@ -107,6 +119,12 @@ Compiler sans lancer :
 dotnet build DPRM\GBNews_PRJ1.csproj
 ```
 
+Lancer les tests :
+
+```powershell
+dotnet test DPRM\tests\DPRM.Tests
+```
+
 ### Prérequis
 
 - Le SDK .NET 11.
@@ -119,9 +137,9 @@ dotnet build DPRM\GBNews_PRJ1.csproj
 
 - Une réponse peut contenir jusqu'à 2 millions de caractères, et une requête expire après 30 secondes.
 - Les corps de requête ne sont pas encore pris en charge : `POST` et `PUT` sont envoyés sans contenu.
-- Un résultat de jointure ou de transformation est limité à 50 000 lignes ; les pages en
-  prévisualisent les 100 premières, tandis que les exports les contiennent toutes.
-- Les champs **Valid key**, **Start key** et **End key** sont enregistrés avec une requête mais pas
+- Une table est limitée à 50 000 lignes ; les pages montrent les 100 premières, tandis que les exports
+  les contiennent toutes.
+- Les champs **Clé de validation**, **Clé de début** et **Clé de fin** sont enregistrés avec une requête mais pas
   encore utilisés.
 
 ## Sécurité
@@ -133,6 +151,10 @@ base SQLite locale. `App_Data/` est ignoré par Git : ne le partagez pas et ne l
 
 - `Pages/` — pages Razor, interface et logique côté serveur.
 - `Data/` — modèles, contexte Entity Framework et initialisation du schéma.
+- `Tables/` — lecture des réponses en tables, fonctions et exports.
+- `Localization/` — les textes anglais et français.
+- `tests/DPRM.Tests` — tests des tables, des pages et des langues.
+- `Documents/` — description, guide d'utilisation et images.
 - `App_Data/` — la base SQLite locale (`gbnews.db`), créée au démarrage si besoin.
 - `wwwroot/` — feuilles de style et ressources statiques.
 - `Program.cs` — services, authentification, SQLite et le pipeline HTTP.
