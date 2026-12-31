@@ -54,6 +54,8 @@ The left side lists US economic data: inflation, employment, interest rates, pro
 
 Prices come from Yahoo Finance, with Binance as a backup for most cryptocurrencies. Economic data comes from the BEA, the BLS, the Census Bureau, the Federal Reserve and the New York Fed, with FRED as a backup. News comes from Google News. No account and no key are needed.
 
+One [installer](../Installation/README.md) for each system, Windows, Linux and macOS, puts LM Market Pulse on your computer without .NET or administrator rights.
+
 LM Market Pulse is written in C# with .NET 11, Avalonia, LiveCharts and SQLite.
 
 - The scores of the titles come from a list of words, not from a language model, unless you add a compatible ONNX model. They can be wrong.

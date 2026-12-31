@@ -15,7 +15,19 @@ cross‑platform, built in C# with Avalonia and .NET 11, in English and in Frenc
 | --- | --- | --- |
 | Description, 3–4 pages | [Page](Documents/Description.md) · [PDF](Documents/Description.pdf) | [Page](Documents/fr/Description.md) · [PDF](Documents/fr/Description.pdf) |
 | User guide, 4 pages | [Page](Documents/UserGuide.md) · [PDF](Documents/UserGuide.pdf) | [Page](Documents/fr/UserGuide.md) · [PDF](Documents/fr/UserGuide.pdf) |
+| Installation | [Page](Installation/README.md) | [Page](Installation/README.fr.md) |
 | Presentation | [PowerPoint](OmniAIStudio_Description_EN.pptx) · [PDF](OmniAIStudio_Description_EN.pdf) | [PowerPoint](OmniAIStudio_Description_FR.pptx) · [PDF](OmniAIStudio_Description_FR.pdf) |
+
+## Install
+
+One file installs OmniAI Studio, without .NET or administrator rights:
+[Windows](Installation/WINDOWS/OmniAIStudioSetup.exe) ·
+[Linux x64](Installation/LINUX/OmniAIStudioSetup) ·
+[macOS Apple silicon](Installation/MACOS/OmniAIStudioSetup-AppleSilicon) ·
+[macOS Intel](Installation/MACOS/OmniAIStudioSetup-Intel).
+The [installation page](Installation/README.md) explains each step, the updates and the removal.
+
+## The window
 
 The window is a row of tabs — **Projects**, **Chat & vision**, **Models**, **Datasets**, **Audio**,
 **Image generation**, **CREATION** — under a midnight blue header with the active project and the **FR** / **EN** buttons. The
@@ -157,7 +169,7 @@ again without losing what it knows, or delete it. Other programs use it in three
 
 The solution has four application projects and one test project.
 
-## Build and run
+## Build and run from the source code
 
 In VS Code, run the **OmniAI Studio: Run** task, or from the repository root:
 
@@ -186,6 +198,7 @@ dotnet test OmniAIStudio.slnx
 - `src/OmniAI.Engines` — resumable HTTP downloads with SHA‑256 verification, the Ollama and ComfyUI
   clients, transcription with Whisper.net, ONNX Runtime, and the server of the created models.
 - `src/OmniAI.Desktop` — the Avalonia interface and CommunityToolkit.Mvvm ViewModels.
+- `Installation` — the installers for Windows, Linux and macOS.
 - `tests/OmniAI.Data.Tests` — tests for projects, downloads, the catalog, datasets, audio, HTTP clients,
   the created models, their ONNX files and their server, and the languages.
 

@@ -4,9 +4,11 @@
 
 Ce guide montre comment charger un cours, calculer une prévision, puis lire les actualités et les données économiques qui l'entourent.
 
-## 1. Démarrer l'application
+## 1. Installer et démarrer l'application
 
-Il faut le SDK .NET 11 et une connexion internet. Depuis la racine du dépôt :
+Prenez l'installateur de votre système dans [LMMarketPulse/Installation](../../Installation/README.fr.md) : un seul fichier pour Windows, Linux ou macOS, sans .NET ni droits d'administrateur. Choisissez votre langue, cliquez sur **Installer**, puis démarrez LM Market Pulse depuis votre bureau. Il faut une connexion internet.
+
+Depuis le code source, avec le SDK .NET 11 et à la racine du dépôt :
 
 ```
 dotnet run --project LMMarketPulse\LMMarketPulse.csproj

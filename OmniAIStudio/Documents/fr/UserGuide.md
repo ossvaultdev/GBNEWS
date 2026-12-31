@@ -4,9 +4,11 @@
 
 Ce guide va du premier projet à une discussion, un jeu de données, une transcription, une image et votre propre modèle.
 
-## 1. Démarrer et créer un projet
+## 1. Installer, démarrer et créer un projet
 
-Il faut le SDK .NET 11. Depuis la racine du dépôt :
+Prenez l'installateur de votre système dans [OmniAIStudio/Installation](../../Installation/README.fr.md) : un seul fichier pour Windows, Linux ou macOS, sans .NET ni droits d'administrateur. Choisissez votre langue, cliquez sur **Installer**, puis démarrez OmniAI Studio depuis votre bureau.
+
+Depuis le code source, avec le SDK .NET 11 et à la racine du dépôt :
 
 ```
 dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj

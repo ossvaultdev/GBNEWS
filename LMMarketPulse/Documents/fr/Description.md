@@ -54,6 +54,8 @@ La partie gauche liste des données économiques américaines : inflation, emplo
 
 Les cours viennent de Yahoo Finance, avec Binance en secours pour la plupart des cryptomonnaies. Les données économiques viennent du BEA, du BLS, du Census Bureau, de la Réserve fédérale et de la Fed de New York, avec FRED en secours. Les actualités viennent de Google News. Aucun compte et aucune clé ne sont nécessaires.
 
+Un [installateur](../../Installation/README.fr.md) pour chaque système, Windows, Linux et macOS, met LM Market Pulse sur votre ordinateur sans .NET ni droits d'administrateur.
+
 LM Market Pulse est écrit en C# avec .NET 11, Avalonia, LiveCharts et SQLite.
 
 - Les notes des titres viennent d'une liste de mots, pas d'un modèle de langage, sauf si vous ajoutez un modèle ONNX compatible. Elles peuvent être fausses.

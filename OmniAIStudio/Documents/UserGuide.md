@@ -4,9 +4,11 @@
 
 This guide goes from the first project to a chat, a dataset, a transcription, a picture and your own model.
 
-## 1. Start and create a project
+## 1. Install, start and create a project
 
-You need the .NET 11 SDK. From the root of the repository:
+Take the installer of your system in [OmniAIStudio/Installation](../Installation/README.md): one file for Windows, Linux or macOS, which needs neither .NET nor administrator rights. Choose your language, click **Install**, then start OmniAI Studio from your desktop.
+
+From the source code, with the .NET 11 SDK and from the root of the repository:
 
 ```
 dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
