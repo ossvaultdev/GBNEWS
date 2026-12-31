@@ -5,6 +5,7 @@ using OmniAI.Core.Domain;
 using OmniAI.Core.DTOs;
 using OmniAI.Core.Exceptions;
 using OmniAI.Core.Interfaces;
+using OmniAI.Core.Localization;
 using OmniAI.Data.Entities;
 using OmniAI.Data.Persistence;
 
@@ -13,7 +14,6 @@ namespace OmniAI.Data.Services;
 public sealed class ProjectWorkspaceService : IProjectWorkspaceService
 {
     private const string DatabaseFileName = "project.sqlite3";
-    private const int CopyBufferSize = 1024 * 1024;
 
     private static readonly string[] ModelFamilies =
     [
@@ -93,13 +93,13 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
 
         if (string.IsNullOrWhiteSpace(request.Name))
         {
-            throw new ArgumentException("Le nom du projet est obligatoire.", nameof(request));
+            throw new ArgumentException(UiText.T("The project needs a name."), nameof(request));
         }
 
         var name = request.Name.Trim();
         if (name.Length is < 1 or > 80)
         {
-            throw new ArgumentException("Le nom doit contenir entre 1 et 80 caractères.", nameof(request));
+            throw new ArgumentException(UiText.T("The name must have between 1 and 80 characters."), nameof(request));
         }
 
         var projectId = Guid.NewGuid();
@@ -137,7 +137,7 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
             if (exception is DbUpdateException or SqliteException)
             {
                 throw new ProjectWorkspaceException(
-                    $"Impossible d'initialiser la base SQLite du projet « {name} ».",
+                    UiText.F("The SQLite database of the project “{0}” cannot be created.", name),
                     exception);
             }
 
@@ -159,7 +159,7 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
                 var databasePath = Path.Combine(rootPath, DatabaseFileName);
                 return File.Exists(databasePath)
                     ? ReadProject(rootPath)
-                    : throw new FileNotFoundException("Ce dossier ne contient pas de projet OmniAI Studio.", databasePath);
+                    : throw new FileNotFoundException(UiText.T("This folder does not hold an OmniAI Studio project."), databasePath);
             },
             cancellationToken);
     }
@@ -171,13 +171,10 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
     {
         ArgumentNullException.ThrowIfNull(project);
         var folder = GetDataLakeFolder(project, dataLakeFolder);
-        var searchOption = dataLakeFolder == "raw_models"
-            ? SearchOption.AllDirectories
-            : SearchOption.TopDirectoryOnly;
         return Task.Run<IReadOnlyList<ProjectFileItem>>(
             () => !Directory.Exists(folder)
                 ? []
-                : new DirectoryInfo(folder).EnumerateFiles("*", searchOption)
+                : new DirectoryInfo(folder).EnumerateFiles("*", SearchOption.AllDirectories)
                     .Where(file => dataLakeFolder != "raw_models" || !IsUnfinishedDownload(file.Name))
                     .Select(file => new ProjectFileItem(
                         file.Name,
@@ -189,41 +186,17 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
             cancellationToken);
     }
 
-    public async Task<ProjectFileItem> ImportDatasetAsync(
+    public Task<DatasetImportResult> ImportDatasetAsync(
         WorkspaceProject project,
-        string sourcePath,
+        DatasetImportOptions options,
+        IProgress<double>? progress = null,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(project);
-        ArgumentException.ThrowIfNullOrWhiteSpace(sourcePath);
-        var source = Path.GetFullPath(sourcePath.Trim());
-        if (!File.Exists(source))
-        {
-            throw new FileNotFoundException("Le fichier source est introuvable.", source);
-        }
-
-        var destinationDirectory = GetDataLakeFolder(project, "datasets");
-        Directory.CreateDirectory(destinationDirectory);
-        var destination = Path.Combine(
-            destinationDirectory,
-            $"{Path.GetFileNameWithoutExtension(source)}-{Guid.NewGuid():N}{Path.GetExtension(source)}");
-        try
-        {
-            await using var input = new FileStream(
-                source, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 0, useAsync: true);
-            await using var output = new FileStream(
-                destination, FileMode.CreateNew, FileAccess.Write, FileShare.None, bufferSize: 0, useAsync: true);
-            await input.CopyToAsync(output, CopyBufferSize, cancellationToken);
-        }
-        catch
-        {
-            // An incomplete copy would look like a valid dataset.
-            File.Delete(destination);
-            throw;
-        }
-
-        var file = new FileInfo(destination);
-        return new ProjectFileItem(file.Name, file.FullName, file.Length, file.LastWriteTimeUtc);
+        ArgumentNullException.ThrowIfNull(options);
+        return Task.Run(
+            () => new DatasetImporter(GetDataLakeFolder(project, "datasets"), options).RunAsync(progress, cancellationToken),
+            cancellationToken);
     }
 
     private static DbContextOptions<ProjectDbContext> CreateDatabaseOptions(string databasePath) =>
@@ -253,7 +226,7 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
                 DateTimeStyles.AssumeUniversal,
                 out var createdAtUtc))
         {
-            throw new InvalidDataException("La base SQLite ne contient pas de métadonnées de projet valides.");
+            throw new InvalidDataException(UiText.T("The SQLite database does not hold a valid project."));
         }
 
         return CreateWorkspaceProject(projectId, reader.GetString(1), rootPath, createdAtUtc);
@@ -305,7 +278,7 @@ public sealed class ProjectWorkspaceService : IProjectWorkspaceService
             "raw_models" => project.DataLake.RawModelsPath,
             "checkpoints" => project.DataLake.CheckpointsPath,
             "outputs" => project.DataLake.OutputsPath,
-            _ => throw new ArgumentException("Dossier de datalake non pris en charge.", nameof(folder))
+            _ => throw new ArgumentException("Unknown datalake folder.", nameof(folder))
         };
 
     private static string CreateDirectoryName(string name)

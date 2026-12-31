@@ -1,0 +1,27 @@
+@page
+@model GBNews_PRJ1.Pages.Workspace.HomeModel
+@{
+    Layout = "_FrameLayout";
+    ViewData["Title"] = T("Workspaces");
+}
+<partial name="_WorkspaceStatus" model="Model" />
+<h1>@(Model.Workspace is null ? T("No workspace yet") : F("WORKSPACE: {0}", Model.Workspace.Name))</h1>
+<p class="dprm-help">@T("Choose a workspace on the left, or add a new one. The buttons at the top open its three steps.")</p>
+<div class="stage-cards">
+    <section>
+        <h2>1. @T("ACQUISITION")</h2>
+        <p>@T("Save one or more web API requests, run them, and read the answers as tables, one tab for each.")</p>
+        @if (Model.Workspace is not null)
+        {
+            <a class="dprm-button dark" target="_top" asp-page="/Workspace/Index" asp-route-workspaceId="@Model.Workspace.Id" asp-route-stage="Acquisition">@T("OPEN")</a>
+        }
+    </section>
+    <section>
+        <h2>2. @T("TRANSFORMATION")</h2>
+        <p>@T("Rename, delete, calculate, filter, group and cross the tables. VALIDATION then opens the last step.")</p>
+    </section>
+    <section>
+        <h2>3. @T("EXPLOITATION")</h2>
+        <p>@T("Download one table or all of them as a SQLite database, XML, JSON or CSV.")</p>
+    </section>
+</div>

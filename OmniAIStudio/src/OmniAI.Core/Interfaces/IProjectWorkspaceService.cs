@@ -22,8 +22,9 @@ public interface IProjectWorkspaceService
         string dataLakeFolder,
         CancellationToken cancellationToken = default);
 
-    Task<ProjectFileItem> ImportDatasetAsync(
+    Task<DatasetImportResult> ImportDatasetAsync(
         WorkspaceProject project,
-        string sourcePath,
+        DatasetImportOptions options,
+        IProgress<double>? progress = null,
         CancellationToken cancellationToken = default);
 }

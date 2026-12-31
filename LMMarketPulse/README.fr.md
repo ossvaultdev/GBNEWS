@@ -8,13 +8,22 @@ téléchargement d'historiques de prix, des prévisions statistiques et des indi
 lecture d'actualités financières notées par sentiment, et le suivi de données macro‑économiques
 américaines et d'actions sur titres — le tout tracé sous forme de graphiques interactifs. Elle est
 multiplateforme, écrite en C# avec .NET 11 et Avalonia, et conserve toutes les données récupérées
-dans une base SQLite locale : elle fonctionne donc aussi hors ligne.
+dans une base SQLite locale : elle fonctionne donc aussi hors ligne. L'interface existe en
+français et en anglais.
 
-![Prévision de séries : prix importés, modèles sélectionnés et graphique prix/prévision en ligne](Documents/images/forecasting.png)
+![Prévision de séries : prix importés, modèles sélectionnés et graphique prix/prévision en ligne](Documents/images/forecasting.fr.png)
 
 > C'est un **outil d'exploration**. Les prévisions sont des estimations, pas des conseils en
 > investissement ni une garantie de performance future ; les résultats de sentiment sont
 > exploratoires et peuvent être inexacts.
+
+## Documents
+
+| Document | Français | English |
+| --- | --- | --- |
+| Description, 3 à 4 pages | [Page](Documents/fr/Description.md) · [PDF](Documents/fr/Description.pdf) | [Page](Documents/Description.md) · [PDF](Documents/Description.pdf) |
+| Guide d'utilisation, 4 pages | [Page](Documents/fr/UserGuide.md) · [PDF](Documents/fr/UserGuide.pdf) | [Page](Documents/UserGuide.md) · [PDF](Documents/UserGuide.pdf) |
+| Présentation | [PowerPoint](LMMarketPulse_Description_FR.pptx) · [PDF](LMMarketPulse_Description_FR.pdf) | [PowerPoint](LMMarketPulse_Description_EN.pptx) · [PDF](LMMarketPulse_Description_EN.pdf) |
 
 ## En un coup d'œil
 
@@ -22,9 +31,14 @@ LM Market Pulse s'organise en trois espaces, accessibles par les boutons en haut
 
 | Espace | Bouton | À quoi il sert |
 | --- | --- | --- |
-| **Prévision de séries** | PRICE | Importer un historique de prix, lancer des modèles de prévision et des indicateurs techniques, lire le résultat en graphiques ligne, OHLC ou chandeliers. |
-| **Actualités** | NEWS | Lire les actualités financières mondiales et par instrument, notées par sentiment, posées en points sur le graphique des prix de l'instrument. |
-| **Entreprise** | CORPORATE | Suivre les séries macro‑économiques américaines et les actions sur titres (dividendes, splits), également superposées au graphique des prix. |
+| **Prévision de séries** | PRIX | Importer un historique de prix, lancer des modèles de prévision et des indicateurs techniques, lire le résultat en graphiques ligne, OHLC ou chandeliers. |
+| **Actualités** | ACTUALITÉS | Lire les actualités financières mondiales et par instrument, notées par sentiment, posées en points sur le graphique des prix de l'instrument. |
+| **Entreprise** | ENTREPRISES | Suivre les séries macro‑économiques américaines et les actions sur titres (dividendes, splits), également superposées au graphique des prix. |
+
+Les boutons **FR** et **EN** changent la langue à tout moment, et le choix est mémorisé. La fenêtre
+s'ouvre avec une hauteur réduite (428 pixels) pour les petits écrans ; chaque section reste accessible
+en défilant ou en agrandissant la fenêtre. Un en‑tête bleu marine, des cartes blanches et des textes
+foncés gardent chaque libellé lisible.
 
 Tout s'exécute localement dans SQLite ; il n'y a **aucun runtime Python** ni compte à créer. Aucune
 des sources de données ne demande de clé d'API.
@@ -36,11 +50,11 @@ l'application télécharge ou recharge la série, puis l'affiche avec les modèl
 
 **Importer une série.** On choisit un **marché** (indices, actions, matières premières, métaux,
 cryptomonnaies), on filtre les instruments par nom ou symbole, on en sélectionne un, puis un
-**historique** : 1, 3 ou 6 mois, 1 an, ou toutes les données disponibles. *Fetch prices* ne
+**historique** : 1, 3 ou 6 mois, 1 an, ou toutes les données disponibles. *Charger les cours* ne
 télécharge que les jours manquants ou récents et les enregistre dans SQLite, de sorte que la série
 reste utilisable même quand le fournisseur est injoignable. On peut aussi saisir une série à la main
 (valeurs séparées par des points‑virgules, virgules, espaces, tabulations ou sauts de ligne) pour
-tester un modèle sur ses propres données. Le panneau **Series Data** montre les valeurs sous forme de
+tester un modèle sur ses propres données. Le panneau **Données de la série** montre les valeurs sous forme de
 tableau — clôture/valeur avec variation en pourcentage, OHLC, ou volumes — sur des onglets séparés.
 
 **Modèles de prévision.** On sélectionne un ou plusieurs modèles à la fois et un horizon de **1 à 24
@@ -55,54 +69,62 @@ périodes** :
 
 Chaque modèle a ses propres paramètres (périodes, coefficients) affichés à côté de lui. Les
 prévisions se calculent directement à partir des valeurs absolues, ou à partir des variations
-successives en pourcentage entre clôtures, converties ensuite en prix. *Calculate forecasts* remplit
-les graphiques ; **RESULT** ouvre une vue détaillée avec la projection de chaque modèle, la moyenne
+successives en pourcentage entre clôtures, converties ensuite en prix. *Calculer les prévisions* remplit
+les graphiques ; **RÉSULTAT** ouvre une vue détaillée avec la projection de chaque modèle, la moyenne
 des modèles sélectionnés, le momentum projeté et le détail des calculs. Certains modèles techniques
 exigent des données OHLC complètes plutôt qu'une série de clôtures saisie à la main.
 
-**Graphiques.** Le panneau des prix trace l'historique, les modèles sélectionnés et leur moyenne, la
-prévision prolongeant le dernier point réel. On bascule entre **Line**, **OHLC** et **Candlestick**,
-et on lit les volumes échangés (ou leur variation en pourcentage) sur le panneau du dessous.
+**Graphiques.** Le panneau des cours trace l'historique, les modèles sélectionnés et leur moyenne. On
+bascule entre **Ligne**, **OHLC** et **Chandeliers**, et on lit les volumes échangés, leur variation en
+pourcentage ou un indicateur sur le panneau du dessous.
 
-![Vue chandeliers avec la moyenne mobile superposée et le panneau des volumes échangés en dessous](Documents/images/candlestick.png)
+- **Graphiques alignés.** Sur les pages PRIX, ACTUALITÉS et ENTREPRISES, le graphique des cours et celui du
+  dessous partagent le même axe de temps et les mêmes marges : un volume est toujours exactement sous le
+  cours de son jour.
+- **Zone PRÉVISION.** Une ligne verticale marque le dernier cours connu. Après elle, un fond légèrement plus
+  foncé et l'étiquette **PRÉVISION** montrent que les valeurs sont estimées, sans couvrir la courbe.
+
+![Vue chandeliers avec la moyenne mobile superposée et le panneau des volumes échangés en dessous](Documents/images/candlestick.fr.png)
 
 ## Actualités
 
-L'espace **NEWS** associe un fil d'actualités à un graphique de prix pour replacer les titres dans le
+L'espace **ACTUALITÉS** associe un fil d'actualités à un graphique de prix pour replacer les titres dans le
 contexte des mouvements de l'instrument.
 
-- **Global Financial News** (à gauche) liste les actualités financières mondiales issues du flux RSS
+- **Actualités financières mondiales** (à gauche) liste les actualités financières mondiales issues du flux RSS
   Google News, chacune avec sa date, sa source, le sous‑jacent détecté, son titre et un **score de
   sentiment de −10 à +10**.
-- L'**Instrument Workspace** (à droite) charge l'historique de prix et les actualités propres à
-  l'instrument, et pose chaque actualité en point coloré sur le graphique des prix — un amas de titres
+- L'**Espace de l'instrument** (à droite) charge l'historique de prix et les actualités propres à
+  l'instrument, et pose chaque actualité en point sur le graphique des prix, rouge pour l'instrument et gris pour le monde — un amas de titres
   négatifs autour d'une baisse, ou positifs autour d'une hausse, se repère d'un coup d'œil.
+- Une **prévision** prolonge le cours : la moyenne de la régression linéaire, de la moyenne mobile, de Holt
+  et d'ARIMA, sur l'horizon de la page PRIX (3 périodes par défaut), dans sa propre zone **PRÉVISION**.
 - Des filtres gardent indépendamment les actualités **mondiales**, celles de l'**instrument** et les
   actualités **neutres**, et restreignent le sentiment à une plage choisie entre deux bornes.
 - Les titres sont notés par une analyse lexicale déterministe (marquée `(fallback)` — ce n'est pas un
   modèle de langage), ou par un modèle de sentiment ONNX compatible optionnel placé dans
   `Models/news-sentiment.onnx`.
 
-![L'espace Actualités : une liste d'actualités mondiales à gauche, et le graphique de prix de l'instrument avec les points de sentiment à droite](Documents/images/news.png)
+![L'espace Actualités : une liste d'actualités mondiales à gauche, et le graphique de prix de l'instrument avec les points de sentiment à droite](Documents/images/news.fr.png)
 
 ## Entreprise
 
-L'espace **CORPORATE** ajoute le contexte macro‑économique et les actions sur titres autour d'un
+L'espace **ENTREPRISES** ajoute le contexte macro‑économique et les actions sur titres autour d'un
 instrument.
 
-- **Macro‑Economic Data** (à gauche) est un catalogue de **séries macro‑économiques américaines** —
+- **Données macroéconomiques** (à gauche) est un catalogue de **séries macro‑économiques américaines** —
   inflation, emploi, politique monétaire, taux d'intérêt, production et secteur extérieur — obtenues
   **sans clé d'API** auprès d'agences officielles (BEA, BLS, Census Bureau, Réserve fédérale, Fed de
-  New York) ou de Yahoo Finance. *DOWNLOAD ALL* les récupère et les stocke localement ; chaque
+  New York) ou de Yahoo Finance. *TOUT TÉLÉCHARGER* les récupère et les stocke localement ; chaque
   observation porte une valeur et une lecture de sentiment de marché.
-- L'**Instrument Workspace** (à droite) superpose ce contexte au graphique des prix : les
+- L'**Espace de l'instrument** (à droite) superpose ce contexte au graphique des prix : les
   observations macro disponibles apparaissent en **points gris**, et les **actions sur titres** —
   dividendes et splits de Yahoo Finance, stockés dans SQLite — apparaissent en **points rouges**,
-  avec un tableau **Corporate Actions** listant chaque dividende et split avec son montant et sa date.
-- Les mêmes filtres **Macro‑Economic** / **Corporate** / **Neutral** et la même plage de sentiment
-  s'appliquent ici.
+  avec un tableau **Opérations sur titres** listant chaque dividende et split avec son montant et sa date.
+- Des filtres sur les données macroéconomiques, les opérations sur titres et les valeurs neutres, et la
+  même plage de sentiment, s'appliquent ici.
 
-![L'espace Entreprise : les séries macro‑économiques à gauche, le graphique de prix avec les points macro et d'actions sur titres à droite, et le tableau des dividendes](Documents/images/corporate.png)
+![L'espace Entreprise : les séries macro‑économiques à gauche, le graphique de prix avec les points macro et d'actions sur titres à droite, et le tableau des dividendes](Documents/images/corporate.fr.png)
 
 ## Sources de données
 
@@ -145,6 +167,12 @@ Compiler sans lancer l'application :
 dotnet build LMMarketPulse\LMMarketPulse.csproj
 ```
 
+Lancer les tests de la fenêtre, des graphiques et des langues :
+
+```powershell
+dotnet test LMMarketPulse\tests\LMMarketPulse.Tests
+```
+
 **Prérequis :** le SDK .NET 11 ; un accès internet pour les sources de données et le premier
 téléchargement de Chronos‑Bolt‑Tiny ; les dépendances d'exécution d'Avalonia pour votre plateforme.
 
@@ -155,11 +183,13 @@ LM Market Pulse utilise `LocalApplicationData` (sous Windows, `%LOCALAPPDATA%\LM
 - données de marché : `market-data.sqlite3` ;
 - modèle Chronos : `Models\Chronos-Bolt-Tiny\model_quantized.onnx` ;
 - modèle de sentiment optionnel : `Models/news-sentiment.onnx`, à côté de l'application ;
+- langue choisie : `language.txt` ;
 - journal de plantage : `LMMarketPulse-crash.log`.
 
 ## Limites connues
 
 - Les prix déjà stockés ne sont pas réajustés après un split d'action.
+- La page ENTREPRISES ne montre pas de prévision.
 - Au‑delà de 800 barres, les graphiques sont condensés (en gardant les valeurs les plus hautes et les
   plus basses) ; les calculs utilisent toujours toutes les données.
 - L'historique disponible dépend de chaque instrument (par exemple Bitcoin depuis 2014, Ethereum

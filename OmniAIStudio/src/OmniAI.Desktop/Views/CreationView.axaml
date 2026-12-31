@@ -1,0 +1,270 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OmniAI.Desktop.ViewModels"
+             xmlns:v="using:OmniAI.Desktop.Views"
+             xmlns:c="using:OmniAI.Desktop.Controls"
+             xmlns:l="using:OmniAI.Desktop"
+             xmlns:domain="using:OmniAI.Core.Domain"
+             xmlns:sys="using:System"
+             x:DataType="vm:CreationViewModel"
+             x:Class="OmniAI.Desktop.Views.CreationView">
+    <Grid RowDefinitions="Auto,*" RowSpacing="12" Margin="20,16,20,0">
+        <StackPanel Spacing="4">
+            <TextBlock Classes="title" Text="{l:T 'Creation of models'}" />
+            <TextBlock Classes="hint" Text="{l:T 'Create your own model from your files, on this computer: a small language model (LM), a text sorter, a specialist of a large model (LLM), an ONNX model, or several models that work as one.'}" />
+        </StackPanel>
+        <Grid Grid.Row="1" ColumnDefinitions="180,*" ColumnSpacing="14">
+            <ListBox x:Name="Steps" SelectedIndex="{Binding Step}" VerticalAlignment="Top">
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem">
+                        <Setter Property="FontWeight" Value="SemiBold" />
+                        <Setter Property="Padding" Value="12,11" />
+                    </Style>
+                </ListBox.Styles>
+                <ListBoxItem Content="{l:T '1. Scenario'}" />
+                <ListBoxItem Content="{l:T '2. Data'}" />
+                <ListBoxItem Content="{l:T '3. Training'}" />
+                <ListBoxItem Content="{l:T '4. Evaluation'}" />
+                <ListBoxItem Content="{l:T '5. Use'}" />
+            </ListBox>
+
+            <Border Grid.Column="1" Classes="card" Padding="0">
+                <Grid RowDefinitions="*,Auto">
+                    <ScrollViewer x:Name="Page">
+                        <Panel Margin="18">
+                            <StackPanel Spacing="10" IsVisible="{Binding IsScenario}">
+                                <TextBlock Classes="section" Text="{l:T 'What must the model do?'}" />
+                                <ListBox x:Name="KindList" ItemsSource="{Binding Kinds}" SelectedIndex="{Binding KindIndex}" IsEnabled="{Binding IsIdle}">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:CreationChoice">
+                                            <StackPanel Spacing="2" Margin="0,3">
+                                                <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                                                <TextBlock Classes="hint" Text="{Binding Description}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+
+                            <StackPanel Spacing="14" IsVisible="{Binding IsData}">
+                                <TextBlock Text="{Binding AgainText}" IsVisible="{Binding IsAgain}" FontWeight="Bold" Foreground="#14552B" TextWrapping="Wrap" />
+                                <StackPanel Spacing="14" IsVisible="{Binding Learns}">
+                                    <TextBlock Classes="section" Text="{l:T 'Your data'}" />
+                                    <TextBlock Classes="hint" Text="{Binding DataHint}" />
+                                    <v:Setting Label="{l:T 'A file of the project'}" Hint="{l:T 'The files of the Datasets tab.'}">
+                                        <ComboBox ItemsSource="{Binding Main.DatasetFiles}" SelectedItem="{Binding SelectedDataset}" HorizontalAlignment="Stretch" PlaceholderText="{l:T 'Choose a file of the project'}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="domain:ProjectFileItem"><TextBlock Text="{Binding Name}" /></DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </v:Setting>
+                                </StackPanel>
+                                <StackPanel Spacing="14" IsVisible="{Binding IsOnnx}">
+                                    <TextBlock Classes="section" Text="{l:T 'The ONNX file'}" />
+                                    <TextBlock Classes="hint" Text="{l:T 'ONNX is the common format of the models. Many are published on huggingface.co, and Python programs can write it. CHECK shows what the model receives and gives.'}" />
+                                </StackPanel>
+                                <Panel>
+                                    <Panel.IsVisible>
+                                        <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                                            <Binding Path="Learns" />
+                                            <Binding Path="IsOnnx" />
+                                        </MultiBinding>
+                                    </Panel.IsVisible>
+                                    <v:Setting Label="{l:T 'Path of the file'}">
+                                        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+                                            <TextBox Text="{Binding SourcePath}" PlaceholderText="{l:T 'Path of the file'}" />
+                                            <Button Grid.Column="1" Content="{l:T 'BROWSE…'}" Click="File_Click" />
+                                            <Button Grid.Column="2" Content="{l:T 'FOLDER…'}" Click="Folder_Click" IsVisible="{Binding IsWriter}" />
+                                            <Button Grid.Column="3" Content="{l:T 'CHECK'}" Command="{Binding CheckDataCommand}" />
+                                        </Grid>
+                                    </v:Setting>
+                                </Panel>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="14" IsVisible="{Binding IsTable}">
+                                    <v:Setting Label="{Binding TextTitle}" Hint="{l:T 'What the model reads.'}" IsVisible="{Binding HasTextColumn}">
+                                        <ComboBox ItemsSource="{Binding Columns}" SelectedItem="{Binding TextColumn}" HorizontalAlignment="Stretch" PlaceholderText="{l:T 'Filled by CHECK'}" />
+                                    </v:Setting>
+                                    <v:Setting Grid.Column="1" Label="{Binding ResultTitle}" Hint="{l:T 'What the model must find.'}" IsVisible="{Binding HasResultColumn}">
+                                        <ComboBox ItemsSource="{Binding Columns}" SelectedItem="{Binding ResultColumn}" HorizontalAlignment="Stretch" PlaceholderText="{l:T 'Filled by CHECK'}" />
+                                    </v:Setting>
+                                </Grid>
+                                <Border Background="#E6F0FA" CornerRadius="8" Padding="12" IsVisible="{Binding DataSummary.Length}">
+                                    <TextBlock Text="{Binding DataSummary}" FontWeight="Medium" TextWrapping="Wrap" MaxLines="12" />
+                                </Border>
+
+                                <StackPanel Spacing="14" IsVisible="{Binding IsSpecialist}">
+                                    <TextBlock Classes="section" Text="{l:T 'The large model and its role'}" />
+                                    <v:Setting Label="{l:T 'Model of Ollama'}" Hint="{l:T 'LIST THE INSTALLED ONES asks Ollama. Models such as llava or llama3.2-vision also read images. The catalog downloads micro models of Microsoft and of others.'}">
+                                        <Grid ColumnDefinitions="*,*,Auto,Auto" ColumnSpacing="8">
+                                            <TextBox Text="{Binding Engine}" PlaceholderText="{l:T 'For example: llama3.2'}" />
+                                            <ComboBox Grid.Column="1" ItemsSource="{Binding OllamaModels}" SelectedItem="{Binding SelectedOllamaModel}" HorizontalAlignment="Stretch" PlaceholderText="{l:T 'Installed models'}" />
+                                            <Button Grid.Column="2" Content="{l:T 'LIST THE INSTALLED ONES'}" Command="{Binding ListOllamaCommand}" />
+                                            <Button Grid.Column="3" Content="{l:T 'OPEN THE CATALOG…'}" Click="Catalog_Click" />
+                                        </Grid>
+                                    </v:Setting>
+                                    <v:Setting Label="{l:T 'Its role'}" Hint="{l:T 'What it does, for whom and how it answers. One precise role gives better answers than a long list.'}">
+                                        <TextBox Text="{Binding Role}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="72" PlaceholderText="{l:T 'For example: you answer the customers of a bookshop, in two polite sentences.'}" />
+                                    </v:Setting>
+                                    <v:Setting Label="{l:T 'Examples to imitate'}" Hint="{l:T 'One on each line: question | answer. Three to five examples are enough.'}">
+                                        <TextBox Text="{Binding RoleExamples}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="86" PlaceholderText="{l:T 'question | answer'}" />
+                                    </v:Setting>
+                                </StackPanel>
+
+                                <Panel IsVisible="{Binding IsCombined}">
+                                <StackPanel Spacing="10" DataContext="{Binding Combine}" x:DataType="vm:CombineViewModel">
+                                    <TextBlock Classes="section" Text="{l:T 'Draw the combined model'}" />
+                                    <TextBlock Classes="hint" Text="{l:T 'Click a model to add its box. Drag from the orange point of a box to another box: its answer goes there. A link with a word is followed only when the answer holds this word.'}" />
+                                    <TextBlock Classes="hint" Text="{l:T 'The project has no model yet: create at least one first.'}" IsVisible="{Binding HasNoModel}" FontWeight="Bold" />
+                                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                        <ItemsControl x:Name="ModelsToAdd" ItemsSource="{Binding Available}">
+                                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="6" LineSpacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="sys:String">
+                                                    <Button Command="{Binding $parent[ItemsControl].((vm:CombineViewModel)DataContext).AddCommand}" CommandParameter="{Binding}">
+                                                        <TextBlock><Run Text="+ " /><Run Text="{Binding Mode=OneWay}" /></TextBlock>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <Button Grid.Column="1" VerticalAlignment="Top" Content="{l:T '+ VOTE'}" Command="{Binding AddVoteCommand}" ToolTip.Tip="{l:T 'Keeps the most frequent answer of the models linked to it'}" />
+                                        <Button Grid.Column="2" VerticalAlignment="Top" Content="{l:T 'START AGAIN'}" Command="{Binding ClearCommand}" />
+                                    </Grid>
+                                    <Border BorderBrush="#5F7796" BorderThickness="1" Height="250">
+                                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                            <c:CombinedDrawing x:Name="Drawing" />
+                                        </ScrollViewer>
+                                    </Border>
+                                    <Grid ColumnDefinitions="220,*,Auto" ColumnSpacing="14">
+                                        <StackPanel Spacing="8">
+                                            <TextBlock Text="{Binding Selected}" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                            <v:Setting Label="{l:T 'Name of the box'}" IsVisible="{Binding IsModel}"><TextBox Text="{Binding BoxName}" /></v:Setting>
+                                            <v:Setting Label="{l:T 'Followed when the answer holds'}" IsVisible="{Binding IsLink}"><TextBox Text="{Binding When}" PlaceholderText="{l:T 'always'}" /></v:Setting>
+                                        </StackPanel>
+                                        <v:Setting Grid.Column="1" Label="{l:T 'What it receives'}" IsVisible="{Binding IsModel}" Hint="{l:T 'Write {text} for what arrives, {question} for the first question, and the name of a box between braces for its answer.'}">
+                                            <TextBox Text="{Binding BoxText}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="56" />
+                                        </v:Setting>
+                                        <TextBlock Grid.Column="1" Classes="hint" VerticalAlignment="Center" IsVisible="{Binding IsLink}" Text="{l:T 'Write the word other for all the cases that no other link of the same box takes.'}" />
+                                        <Button Grid.Column="2" VerticalAlignment="Top" Content="{l:T 'DELETE'}" Command="{Binding DeleteCommand}" IsVisible="{Binding CanDelete}" />
+                                    </Grid>
+                                </StackPanel>
+                                </Panel>
+                            </StackPanel>
+
+                            <StackPanel Spacing="14" IsVisible="{Binding IsTrain}">
+                                <TextBlock Classes="section" Text="{l:T 'The training'}" />
+                                <TextBlock Text="{Binding AgainText}" IsVisible="{Binding IsAgain}" FontWeight="Bold" Foreground="#14552B" TextWrapping="Wrap" />
+                                <TextBlock Classes="hint" Text="{l:T 'This kind of model has nothing to learn: go to the evaluation.'}" IsVisible="{Binding DoesNotLearn}" />
+                                <TextBlock Classes="hint" Text="{l:T 'This kind of model needs no setting.'}" IsVisible="{Binding HasNoChoice}" />
+                                <v:Setting Label="{l:T 'Care'}" Hint="{l:T 'A longer training is useful with many examples.'}" IsVisible="{Binding HasEffort}">
+                                    <ComboBox ItemsSource="{Binding Efforts}" SelectedIndex="{Binding EffortIndex}" HorizontalAlignment="Stretch" />
+                                </v:Setting>
+                                <v:Setting Label="{l:T 'Number of groups'}" Hint="{l:T 'From 2 to 50, with at least five texts for each group.'}" IsVisible="{Binding IsGroups}">
+                                    <NumericUpDown Value="{Binding Groups}" Minimum="2" Maximum="50" FormatString="0" HorizontalAlignment="Left" Width="160" />
+                                </v:Setting>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="14" IsVisible="{Binding IsWriter}">
+                                    <v:Setting Label="{l:T 'Size'}" Hint="{l:T 'A larger model writes better, but needs more texts and more time.'}">
+                                        <ComboBox ItemsSource="{Binding Sizes}" SelectedIndex="{Binding SizeIndex}" IsEnabled="{Binding CanChooseSize}" HorizontalAlignment="Stretch" />
+                                    </v:Setting>
+                                    <v:Setting Grid.Column="1" Label="{l:T 'Time, in minutes'}" Hint="{l:T 'It stops before when the texts have nothing more to teach.'}">
+                                        <NumericUpDown Value="{Binding Minutes}" Minimum="1" Maximum="600" FormatString="0" HorizontalAlignment="Left" Width="160" />
+                                    </v:Setting>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding Learns}">
+                                    <Button Classes="primary" Content="{l:T 'START THE TRAINING'}" Command="{Binding TrainCommand}" IsEnabled="{Binding IsIdle}" />
+                                    <Button Content="{l:T 'STOP'}" Command="{Binding TrainCancelCommand}" IsVisible="{Binding TrainCommand.IsRunning}" Padding="16,10" />
+                                </StackPanel>
+                                <ProgressBar Value="{Binding Progress}" Maximum="100" Height="8" IsVisible="{Binding Learns}" />
+                                <TextBlock Text="{Binding TrainingLog}" FontFamily="Consolas, Menlo, monospace" TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="14" IsVisible="{Binding IsEvaluate}">
+                                <TextBlock Classes="section" Text="{l:T 'Is it good enough?'}" />
+                                <TextBlock Text="{Binding TriedText}" IsVisible="{Binding HasTried}" FontWeight="Bold" Foreground="#14552B" TextWrapping="Wrap" />
+                                <Border Background="#E6F0FA" CornerRadius="8" Padding="12" IsVisible="{Binding Result.Length}">
+                                    <TextBlock Text="{Binding Result}" FontWeight="Medium" TextWrapping="Wrap" />
+                                </Border>
+                                <v:Setting Label="{l:T 'Try it'}" Hint="{Binding TryHint}">
+                                    <TextBox Text="{Binding TryText}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="72" />
+                                </v:Setting>
+                                <v:Setting Label="{l:T 'Image (optional)'}" Hint="{l:T 'Only for the models that read images, such as llava.'}" IsVisible="{Binding AcceptsImage}">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <TextBox Text="{Binding TryImagePath}" />
+                                        <Button Grid.Column="1" Content="{l:T 'BROWSE…'}" Click="Image_Click" />
+                                    </Grid>
+                                </v:Setting>
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Button Classes="primary" Content="{l:T 'TRY'}" Command="{Binding TryCommand}" IsEnabled="{Binding IsIdle}" />
+                                    <Button Content="{l:T 'STOP'}" Command="{Binding TryCancelCommand}" IsVisible="{Binding TryCommand.IsRunning}" Padding="16,10" />
+                                </StackPanel>
+                                <Border Background="#EAF6EE" CornerRadius="8" Padding="12" IsVisible="{Binding Answer.Length}">
+                                    <SelectableTextBlock Text="{Binding Answer}" TextWrapping="Wrap" />
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Spacing="14" IsVisible="{Binding IsUse}">
+                                <TextBlock Classes="section" Text="{l:T 'Add the model to the project'}" />
+                                <Grid ColumnDefinitions="*,2*,*" ColumnSpacing="14">
+                                    <v:Setting Label="{l:T 'Name'}" Hint="{l:T 'The same name makes a new version.'}"><TextBox Text="{Binding Name}" PlaceholderText="MessageSorter" /></v:Setting>
+                                    <v:Setting Grid.Column="1" Label="{l:T 'What it is for'}" Hint="{l:T 'One sentence, written on its card.'}"><TextBox Text="{Binding Purpose}" /></v:Setting>
+                                    <v:Setting Grid.Column="2" Label="{l:T 'Labels'}" Hint="{l:T 'Separated by commas.'}"><TextBox Text="{Binding Labels}" /></v:Setting>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Button Classes="primary" Content="{l:T 'ADD TO THE PROJECT'}" Command="{Binding SaveCommand}" IsEnabled="{Binding IsIdle}" />
+                                    <Button Content="{l:T 'CREATE IT IN OLLAMA'}" Command="{Binding AddToOllamaCommand}" IsVisible="{Binding IsSpecialist}" IsEnabled="{Binding IsIdle}" Padding="16,10" />
+                                </StackPanel>
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Classes="section" VerticalAlignment="Center" Text="{l:T 'Models of the project'}" />
+                                    <Button Grid.Column="1" Content="{l:T 'NEW MODEL'}" Command="{Binding NewModelCommand}" IsEnabled="{Binding IsIdle}" />
+                                </Grid>
+                                <TextBlock Classes="hint" Text="{l:T 'No created model yet.'}" IsVisible="{Binding !HasItems}" />
+                                <ItemsControl ItemsSource="{Binding Items}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:CreationRow">
+                                            <Border Classes="card" Padding="12" Margin="0,0,0,8">
+                                                <StackPanel Spacing="4">
+                                                    <TextBlock TextWrapping="Wrap"><Run Text="{Binding Name, Mode=OneWay}" FontWeight="Bold" /><Run Text="   " /><Run Text="{Binding Kind, Mode=OneWay}" Foreground="#24344B" /></TextBlock>
+                                                    <TextBlock Classes="hint" Text="{Binding Details}" />
+                                                    <WrapPanel ItemSpacing="6" LineSpacing="6">
+                                                        <Button Content="{l:T 'CARD'}" Command="{Binding $parent[ItemsControl].((vm:CreationViewModel)DataContext).ShowCardCommand}" CommandParameter="{Binding}" />
+                                                        <Button Content="{l:T 'TRY'}" Command="{Binding $parent[ItemsControl].((vm:CreationViewModel)DataContext).TryModelCommand}" CommandParameter="{Binding}" IsEnabled="{Binding $parent[ItemsControl].((vm:CreationViewModel)DataContext).IsIdle}" />
+                                                        <Button Content="{l:T 'TRAIN AGAIN OR CHANGE'}" Command="{Binding $parent[ItemsControl].((vm:CreationViewModel)DataContext).ChangeModelCommand}" CommandParameter="{Binding}" IsEnabled="{Binding $parent[ItemsControl].((vm:CreationViewModel)DataContext).IsIdle}" />
+                                                        <Button Content="{l:T 'DELETE'}" Command="{Binding $parent[ItemsControl].((vm:CreationViewModel)DataContext).AskDeletionCommand}" CommandParameter="{Binding}" IsEnabled="{Binding $parent[ItemsControl].((vm:CreationViewModel)DataContext).IsIdle}" />
+                                                    </WrapPanel>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Border Background="#FFE9E7" BorderBrush="#C4443C" BorderThickness="1" CornerRadius="8" Padding="12" IsVisible="{Binding HasDeletion}">
+                                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                        <TextBlock Text="{Binding DeletionQuestion}" Foreground="#8A1610" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        <Button Grid.Column="1" Content="{l:T 'DELETE'}" Command="{Binding DeleteModelCommand}" />
+                                        <Button Grid.Column="2" Content="{l:T 'KEEP'}" Command="{Binding KeepModelCommand}" />
+                                    </Grid>
+                                </Border>
+
+                                <TextBlock Classes="section" Text="{l:T 'Give the models to your other programs'}" />
+                                <v:Setting Label="{l:T 'Port of the server'}" Hint="{l:T 'A small REST server, open to this computer only. The card of each model shows how to ask it.'}">
+                                    <Grid ColumnDefinitions="140,Auto,*" ColumnSpacing="10">
+                                        <NumericUpDown Value="{Binding Port}" Minimum="1024" Maximum="65535" FormatString="0" />
+                                        <Button Grid.Column="1" Content="{Binding ServerAction}" Command="{Binding ToggleServerCommand}" />
+                                        <TextBlock Grid.Column="2" Text="{Binding ServerDetails}" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                    </Grid>
+                                </v:Setting>
+                                <Border Background="#E6F0FA" CornerRadius="8" Padding="12" IsVisible="{Binding CardPage.Length}">
+                                    <SelectableTextBlock Text="{Binding CardPage}" FontFamily="Consolas, Menlo, monospace" FontSize="13" TextWrapping="Wrap" />
+                                </Border>
+                            </StackPanel>
+                        </Panel>
+                    </ScrollViewer>
+                    <Border Grid.Row="1" BorderBrush="#8A9DB8" BorderThickness="0,1,0,0" Padding="18,10">
+                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                            <Button Content="{l:T 'BACK'}" Command="{Binding BackCommand}" IsEnabled="{Binding CanGoBack}" Padding="16,8" />
+                            <Button Classes="primary" Content="{l:T 'NEXT'}" Command="{Binding NextCommand}" IsEnabled="{Binding CanGoOn}" Padding="18,8" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

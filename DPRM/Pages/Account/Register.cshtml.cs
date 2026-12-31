@@ -78,56 +78,57 @@ public class RegisterModel : PageModel
 
     public class InputModel
     {
-        [Required]
-        [StringLength(100)]
+        [Required(ErrorMessage = Validation.Required)]
+        [StringLength(100, ErrorMessage = Validation.Length)]
         [Display(Name = "First name")]
         public string FirstName { get; set; } = string.Empty;
 
-        [Required]
-        [StringLength(100)]
+        [Required(ErrorMessage = Validation.Required)]
+        [StringLength(100, ErrorMessage = Validation.Length)]
         [Display(Name = "Last name")]
         public string LastName { get; set; } = string.Empty;
 
-        [Required]
-        [StringLength(200)]
+        [Required(ErrorMessage = Validation.Required)]
+        [StringLength(200, ErrorMessage = Validation.Length)]
         [Display(Name = "Street")]
         public string Street { get; set; } = string.Empty;
 
-        [Required]
-        [StringLength(20)]
+        [Required(ErrorMessage = Validation.Required)]
+        [StringLength(20, ErrorMessage = Validation.Length)]
         [Display(Name = "House number")]
         public string HouseNumber { get; set; } = string.Empty;
 
-        [Required]
-        [StringLength(100)]
+        [Required(ErrorMessage = Validation.Required)]
+        [StringLength(100, ErrorMessage = Validation.Length)]
         [Display(Name = "City")]
         public string City { get; set; } = string.Empty;
 
-        [Required]
-        [StringLength(100)]
+        [Required(ErrorMessage = Validation.Required)]
+        [StringLength(100, ErrorMessage = Validation.Length)]
         [Display(Name = "Country")]
         public string Country { get; set; } = string.Empty;
 
-        [Required]
-        [Phone]
-        [StringLength(30)]
+        [Required(ErrorMessage = Validation.Required)]
+        [Phone(ErrorMessage = Validation.Phone)]
+        [StringLength(30, ErrorMessage = Validation.Length)]
         [Display(Name = "Phone number")]
         public string PhoneNumber { get; set; } = string.Empty;
 
-        [Required]
-        [EmailAddress]
+        [Required(ErrorMessage = Validation.Required)]
+        [EmailAddress(ErrorMessage = Validation.Email)]
         [Display(Name = "Email address")]
         public string Email { get; set; } = string.Empty;
 
-        [Required]
-        [StringLength(100, MinimumLength = 8)]
+        [Required(ErrorMessage = Validation.Required)]
+        [StringLength(100, MinimumLength = 8, ErrorMessage = Validation.LengthBetween)]
         [DataType(DataType.Password)]
+        [Display(Name = "Password")]
         public string Password { get; set; } = string.Empty;
 
-        [Required]
+        [Required(ErrorMessage = Validation.Required)]
         [DataType(DataType.Password)]
         [Display(Name = "Confirm password")]
-        [Compare(nameof(Password), ErrorMessage = "The passwords do not match.")]
+        [Compare(nameof(Password), ErrorMessage = Validation.SamePassword)]
         public string ConfirmPassword { get; set; } = string.Empty;
     }
 }

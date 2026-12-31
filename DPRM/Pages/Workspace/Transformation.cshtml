@@ -1,220 +1,187 @@
 @page
 @model GBNews_PRJ1.Pages.Workspace.TransformationModel
+@using GBNews_PRJ1.Tables
 @{
-    ViewData["Title"] = "Transformation";
+    Layout = "_FrameLayout";
+    ViewData["Title"] = T("TRANSFORMATION");
+    ViewData["Stage"] = "Transformation";
+}
+<partial name="_WorkspaceStatus" model="Model" />
+<div class="dprm-title-row">
+    <h1>@T("TRANSFORMATION") - @Model.Workspace!.Name</h1>
+    <form method="post" asp-page-handler="Reload" asp-route-workspaceId="@Model.WorkspaceId"
+          data-confirm="@T("Replace every table by those of the last acquisition? Your changes will be lost.")">
+        <button class="dprm-button" type="submit">@T("RELOAD THE ACQUISITION")</button>
+    </form>
+</div>
+<p class="dprm-help">@T("You work on a copy: the acquired data does not change. FUNCTION and RENAME act on a table or on a field; tick what you want to remove, then press TRANSFORM.")</p>
+@if (Model.HasNewAcquisition)
+{
+    <div class="dprm-status">@T("A newer acquisition exists. Your changed tables were kept: press RELOAD THE ACQUISITION to start again from the new data.")</div>
 }
 
-<div class="dprm-shell">
-    <aside class="dprm-sidebar">
-        <h2>@Model.Workspace?.Name</h2>
-        <a asp-page="/Workspace/Index" asp-route-workspaceId="@Model.WorkspaceId">WORKSPACES</a>
-        @foreach (var dataSet in Model.SavedDataSets)
+@if (Model.Tabs.Count == 0)
+{
+    <div class="dprm-empty">@T("There is no table yet. Run a request in Acquisition that returns JSON or XML data.")</div>
+}
+else
+{
+    <div class="dprm-tabs" role="tablist" aria-label="@T("Tables")">
+        @foreach (var tab in Model.Tabs)
         {
-            <a asp-page="/Workspace/Transformation"
-               asp-route-workspaceId="@Model.WorkspaceId"
-               asp-route-datasetId="@dataSet.Id">@dataSet.Name</a>
+            <button type="button" role="tab" class="dprm-tab" id="tab-@tab.Id" aria-controls="panel-@tab.Id" aria-selected="@(tab.Id == Model.ActiveTableId ? "true" : "false")" title="@tab.Table.Name">@tab.Table.Name <span>(@tab.Table.Rows.Count)</span></button>
         }
-    </aside>
-    <main class="dprm-main">
-        <header class="dprm-stagebar">
-            <nav>
-                <a asp-page="/Workspace/Acquisition" asp-route-workspaceId="@Model.WorkspaceId">ACQUISITION</a>
-                <a asp-page="/Workspace/Transformation" asp-route-workspaceId="@Model.WorkspaceId" class="selected">TRANSFORMATION</a>
-                @if (Model.Workspace?.TransformationCompleted == true)
-                {
-                    <a asp-page="/Workspace/Exploitation" asp-route-workspaceId="@Model.WorkspaceId">EXPLOITATION</a>
-                }
-                else
-                {
-                    <span class="disabled">EXPLOITATION</span>
-                }
-            </nav>
-        </header>
-        <div class="dprm-content">
-            @if (!string.IsNullOrEmpty(Model.Status))
-            {
-                <div class="dprm-status error">@Model.Status</div>
-            }
-            <div class="dprm-title-row">
-                <h1>TRANSFORMATION - @Model.Workspace?.Name</h1>
-            </div>
-            <p class="dprm-help">
-                Source acquisition data remains unchanged. Each operation saves a separate derived dataset,
-                which can be reused here or exported from Exploitation.
-            </p>
-
-            @if (Model.SourceTables.Count == 0)
-            {
-                <div class="dprm-empty">Execute an acquisition request that returns a JSON array of records first.</div>
-            }
-            else
-            {
-                <section class="dprm-transform-section">
-                    <h2>Cross tables</h2>
-                    <p>Match two acquired or transformed tables by their key columns.</p>
-                    <form method="post" asp-page-handler="Join" asp-route-workspaceId="@Model.WorkspaceId" class="dprm-form-grid">
-                        <div class="dprm-field">
-                            <label>Left table</label>
-                            <select name="Join.SourceA" required>
-                                @foreach (var table in Model.SourceTables)
+    </div>
+    @foreach (var tab in Model.Tabs)
+    {
+        var table = tab.Table;
+        <section role="tabpanel" class="dprm-panel" id="panel-@tab.Id" aria-labelledby="tab-@tab.Id"
+                 data-table="@tab.Id" data-version="@tab.Version" data-name="@table.Name">
+            <form method="post" asp-page-handler="Transform" asp-route-workspaceId="@Model.WorkspaceId">
+                <input type="hidden" name="table" value="@tab.Id" />
+                <input type="hidden" name="version" value="@tab.Version" />
+                <div class="dprm-table-actions">
+                    <button type="button" class="dprm-button" data-dialog="renameTable">@T("RENAME")</button>
+                    <button type="button" class="dprm-button" data-dialog="tableFunction">@T("FUNCTION")</button>
+                    <label class="dprm-check"><input type="checkbox" name="deleteTable" value="true" /> @T("Delete the table")</label>
+                    <button type="submit" class="dprm-button dark">@T("TRANSFORM")</button>
+                </div>
+                <div class="dprm-table-wrap">
+                    <table class="dprm-table dprm-editable">
+                        <thead>
+                            <tr>
+                                <th class="row-check" title="@T("Tick the rows to delete")">✕</th>
+                                @foreach (var column in table.Columns)
                                 {
-                                    <option value="@table.Key">@table.Label</option>
+                                    <th>
+                                        <span>@column</span>
+                                        <div>
+                                            <button type="button" class="field-button" data-dialog="renameField" data-field="@column">@T("RENAME")</button>
+                                            <button type="button" class="field-button" data-dialog="fieldFunction" data-field="@column">@T("FUNCTION")</button>
+                                            <input type="checkbox" name="fields" value="@column" title="@F("Delete the field {0}", column)" aria-label="@F("Delete the field {0}", column)" />
+                                        </div>
+                                    </th>
                                 }
-                            </select>
-                        </div>
-                        <div class="dprm-field"><label>Left key (field name)</label><input name="Join.KeyA" required placeholder="e.g. id" /></div>
-                        <div class="dprm-field">
-                            <label>Right table</label>
-                            <select name="Join.SourceB" required>
-                                @foreach (var table in Model.SourceTables)
-                                {
-                                    <option value="@table.Key">@table.Label</option>
-                                }
-                            </select>
-                        </div>
-                        <div class="dprm-field"><label>Right key (field name)</label><input name="Join.KeyB" required placeholder="e.g. id" /></div>
-                        <div class="dprm-field">
-                            <label>Join type</label>
-                            <select name="Join.Mode">
-                                <option value="inner">Inner - matching rows only</option>
-                                <option value="left">Left - keep every left row</option>
-                            </select>
-                        </div>
-                        <div class="dprm-field"><label>Output dataset name</label><input name="Join.Name" maxlength="100" placeholder="Optional" /></div>
-                        <div class="dprm-form-actions">
-                            <button class="dprm-button dark" type="submit">CREATE JOINED DATASET</button>
-                        </div>
-                    </form>
-                </section>
-
-                <section class="dprm-transform-section">
-                    <h2>Calculated series</h2>
-                    <p>Calculate a new numeric column from a field. Series functions use row order or an optional sort column.</p>
-                    <form method="post" asp-page-handler="Calculate" asp-route-workspaceId="@Model.WorkspaceId" class="dprm-form-grid">
-                        <div class="dprm-field">
-                            <label>Source table</label>
-                            <select name="Calculation.Source" required>
-                                @foreach (var table in Model.SourceTables)
-                                {
-                                    <option value="@table.Key">@table.Label</option>
-                                }
-                            </select>
-                        </div>
-                        <div class="dprm-field"><label>Numeric field</label><input name="Calculation.Column" required placeholder="e.g. amount" /></div>
-                        <div class="dprm-field">
-                            <label>Function</label>
-                            <select name="Calculation.Function">
-                                <option value="add">Add constant</option>
-                                <option value="subtract">Subtract constant</option>
-                                <option value="multiply">Multiply by constant</option>
-                                <option value="divide">Divide by constant</option>
-                                <option value="cumulative">Cumulative sum</option>
-                                <option value="moving-average">Moving average</option>
-                                <option value="difference">Difference from previous row</option>
-                            </select>
-                        </div>
-                        <div class="dprm-field"><label>Constant (arithmetic functions)</label><input name="Calculation.Operand" type="number" step="any" value="0" /></div>
-                        <div class="dprm-field"><label>New field name</label><input name="Calculation.NewColumn" required maxlength="100" placeholder="e.g. adjusted_amount" /></div>
-                        <div class="dprm-field"><label>Sort series by (optional field)</label><input name="Calculation.SortBy" placeholder="e.g. year" /></div>
-                        <div class="dprm-field"><label>Moving-average window (rows)</label><input name="Calculation.WindowSize" type="number" min="1" max="1000" value="3" /></div>
-                        <div class="dprm-field">
-                            <label>Series direction</label>
-                            <select name="Calculation.SortDescending">
-                                <option value="false">Ascending</option>
-                                <option value="true">Descending</option>
-                            </select>
-                        </div>
-                        <div class="dprm-field"><label>Output dataset name</label><input name="Calculation.Name" maxlength="100" placeholder="Optional" /></div>
-                        <div class="dprm-form-actions">
-                            <button class="dprm-button dark" type="submit">CALCULATE COLUMN</button>
-                        </div>
-                    </form>
-                </section>
-
-                <section class="dprm-transform-section">
-                    <h2>Group and aggregate</h2>
-                    <p>Group rows by a field and calculate a summary value for each group.</p>
-                    <form method="post" asp-page-handler="Aggregate" asp-route-workspaceId="@Model.WorkspaceId" class="dprm-form-grid">
-                        <div class="dprm-field">
-                            <label>Source table</label>
-                            <select name="Aggregate.Source" required>
-                                @foreach (var table in Model.SourceTables)
-                                {
-                                    <option value="@table.Key">@table.Label</option>
-                                }
-                            </select>
-                        </div>
-                        <div class="dprm-field"><label>Group by field</label><input name="Aggregate.GroupColumn" required placeholder="e.g. state" /></div>
-                        <div class="dprm-field">
-                            <label>Function</label>
-                            <select name="Aggregate.Function">
-                                <option value="sum">SUM</option>
-                                <option value="average">AVG</option>
-                                <option value="count">COUNT</option>
-                                <option value="min">MIN</option>
-                                <option value="max">MAX</option>
-                            </select>
-                        </div>
-                        <div class="dprm-field"><label>Numeric value field (not needed for COUNT)</label><input name="Aggregate.ValueColumn" placeholder="e.g. population" /></div>
-                        <div class="dprm-field"><label>Output dataset name</label><input name="Aggregate.Name" maxlength="100" placeholder="Optional" /></div>
-                        <div class="dprm-form-actions">
-                            <button class="dprm-button dark" type="submit">CREATE AGGREGATE</button>
-                        </div>
-                    </form>
-                </section>
-
-                <section class="dprm-transform-section">
-                    <h2>Filter rows</h2>
-                    <form method="post" asp-page-handler="Filter" asp-route-workspaceId="@Model.WorkspaceId" class="dprm-form-grid">
-                        <div class="dprm-field">
-                            <label>Source table</label>
-                            <select name="Filter.Source" required>
-                                @foreach (var table in Model.SourceTables)
-                                {
-                                    <option value="@table.Key">@table.Label</option>
-                                }
-                            </select>
-                        </div>
-                        <div class="dprm-field"><label>Field to match</label><input name="Filter.Column" required /></div>
-                        <div class="dprm-field"><label>Contains value</label><input name="Filter.Contains" /></div>
-                        <div class="dprm-field"><label>Output dataset name</label><input name="Filter.Name" maxlength="100" placeholder="Optional" /></div>
-                        <div class="dprm-form-actions">
-                            <button class="dprm-button dark" type="submit">FILTER ROWS</button>
-                        </div>
-                    </form>
-                </section>
-
-                @if (Model.ActiveDataSet is not null)
-                {
-                    <section class="dprm-transform-section">
-                        <h2>@Model.ActiveDataSet.Name</h2>
-                        <p>@Model.ActiveRowCount rows · saved @Model.ActiveDataSet.CreatedAt.ToLocalTime().ToString("g")</p>
-                        @if (Model.PreviewColumns.Count > 0)
-                        {
-                            <div class="dprm-table-wrap">
-                                <table class="dprm-table">
-                                    <thead><tr>@foreach (var column in Model.PreviewColumns) { <th>@column</th> }</tr></thead>
-                                    <tbody>
-                                        @foreach (var row in Model.PreviewRows)
-                                        {
-                                            <tr>
-                                                @foreach (var column in Model.PreviewColumns)
-                                                {
-                                                    <td>@(row.TryGetValue(column, out var value) ? value.ToString() : "")</td>
-                                                }
-                                            </tr>
-                                        }
-                                    </tbody>
-                                </table>
-                            </div>
-                            @if (Model.ActiveRowCount > Model.PreviewRows.Count)
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var index = 0; index < Math.Min(table.Rows.Count, WorkspacePageModel.PreviewRowLimit); index++)
                             {
-                                <small>Previewing the first @Model.PreviewRows.Count of @Model.ActiveRowCount rows.</small>
+                                <tr>
+                                    <td class="row-check"><input type="checkbox" name="rows" value="@index" aria-label="@F("Delete the row {0}", index + 1)" /></td>
+                                    @foreach (var column in table.Columns)
+                                    {
+                                        <td>@WorkTable.Text(table.Rows[index], column)</td>
+                                    }
+                                </tr>
                             }
-                        }
-                    </section>
-                }
-            }
-        </div>
-    </main>
-</div>
+                        </tbody>
+                    </table>
+                </div>
+            </form>
+            <small class="dprm-count">@(table.Rows.Count > WorkspacePageModel.PreviewRowLimit ? F("The first {0} of {1} rows.", WorkspacePageModel.PreviewRowLimit, table.Rows.Count) : F("{0} rows", table.Rows.Count))</small>
+        </section>
+    }
+    <form method="post" asp-page-handler="Validate" asp-route-workspaceId="@Model.WorkspaceId" class="dprm-validation">
+        <span>@(Model.Workspace.TransformationCompleted ? T("These tables are validated and available in Exploitation.") : T("When the tables are ready, validate them to open Exploitation."))</span>
+        <button class="dprm-button dark" type="submit">@T("VALIDATION")</button>
+    </form>
+
+    <dialog id="renameTable">
+        <form method="post" asp-page-handler="RenameTable" asp-route-workspaceId="@Model.WorkspaceId">
+            <h2>@T("Rename the table")</h2>
+            <label class="dprm-field"><span>@T("New name")</span><input name="name" required maxlength="100" data-fill="name" /></label>
+            <partial name="_DialogActions" />
+        </form>
+    </dialog>
+    <dialog id="renameField">
+        <form method="post" asp-page-handler="RenameField" asp-route-workspaceId="@Model.WorkspaceId">
+            <h2>@T("Rename the field")</h2>
+            <label class="dprm-field"><span>@T("New name")</span><input name="name" required maxlength="100" data-fill="field" /></label>
+            <partial name="_DialogActions" />
+        </form>
+    </dialog>
+    <dialog id="fieldFunction">
+        <form method="post" asp-page-handler="FieldFunction" asp-route-workspaceId="@Model.WorkspaceId">
+            <h2>@T("Function on the field") <em data-text="field"></em></h2>
+            <label class="dprm-field"><span>@T("Function")</span>
+                <select name="function" data-switch>
+                    <optgroup label="@T("Calculation")">
+                        <option value="add">@T("Add a number")</option>
+                        <option value="subtract">@T("Subtract a number")</option>
+                        <option value="multiply">@T("Multiply by a number")</option>
+                        <option value="divide">@T("Divide by a number")</option>
+                        <option value="round">@T("Round")</option>
+                    </optgroup>
+                    <optgroup label="@T("Series, in the order of the rows")">
+                        <option value="cumulative">@T("Cumulative sum")</option>
+                        <option value="moving-average">@T("Moving average")</option>
+                        <option value="difference">@T("Difference from the previous row")</option>
+                    </optgroup>
+                    <optgroup label="@T("Text")">
+                        <option value="upper">@T("Upper case")</option>
+                        <option value="lower">@T("Lower case")</option>
+                        <option value="trim">@T("Remove the spaces around")</option>
+                        <option value="replace">@T("Replace a text")</option>
+                        <option value="to-number">@T("Convert to a number")</option>
+                    </optgroup>
+                </select>
+            </label>
+            <label class="dprm-field" data-for="add subtract multiply divide"><span>@T("Number")</span><input name="operand" type="number" step="any" value="1" required /></label>
+            <label class="dprm-field" data-for="round"><span>@T("Decimals")</span><input name="operand" type="number" min="0" max="15" value="2" required /></label>
+            <label class="dprm-field" data-for="moving-average"><span>@T("Number of rows")</span><input name="operand" type="number" min="1" max="1000" value="3" required /></label>
+            <label class="dprm-field" data-for="replace"><span>@T("Text to replace")</span><input name="operand" required /></label>
+            <label class="dprm-field" data-for="replace"><span>@T("New text")</span><input name="replacement" /></label>
+            <label class="dprm-field"><span>@T("Write the result in a new field (empty: replace this field)")</span><input name="newField" maxlength="100" /></label>
+            <partial name="_DialogActions" />
+        </form>
+    </dialog>
+    <dialog id="tableFunction">
+        <form method="post" asp-page-handler="TableFunction" asp-route-workspaceId="@Model.WorkspaceId">
+            <h2>@T("Function on the table") <em data-text="name"></em></h2>
+            <label class="dprm-field"><span>@T("Function")</span>
+                <select name="function" data-switch>
+                    <option value="filter">@T("Filter the rows")</option>
+                    <option value="sort-ascending">@T("Sort, ascending")</option>
+                    <option value="sort-descending">@T("Sort, descending")</option>
+                    <option value="duplicates">@T("Remove the duplicate rows")</option>
+                    <option value="aggregate">@T("Group and summarize (new table)")</option>
+                    <option value="join-inner">@T("Cross with a table, matching rows only (new table)")</option>
+                    <option value="join-left">@T("Cross with a table, keep every row (new table)")</option>
+                    <option value="duplicate">@T("Duplicate the table (new table)")</option>
+                </select>
+            </label>
+            <label class="dprm-field" data-for="filter sort-ascending sort-descending aggregate join-inner join-left"><span>@T("Field")</span><select name="field" data-fields="own"></select></label>
+            <label class="dprm-field" data-for="filter"><span>@T("Condition")</span>
+                <select name="condition">
+                    <option value="contains">@T("contains")</option>
+                    <option value="not-contains">@T("does not contain")</option>
+                    <option value="equals">@T("is equal to")</option>
+                    <option value="greater">@T("is greater than")</option>
+                    <option value="less">@T("is less than")</option>
+                    <option value="not-empty">@T("is not empty")</option>
+                </select>
+            </label>
+            <label class="dprm-field" data-for="filter"><span>@T("Value")</span><input name="value" /></label>
+            <label class="dprm-field" data-for="aggregate"><span>@T("Summary")</span>
+                <select name="aggregate">
+                    <option value="count">@T("Count the rows")</option>
+                    <option value="sum">@T("Sum")</option>
+                    <option value="average">@T("Average")</option>
+                    <option value="min">@T("Minimum")</option>
+                    <option value="max">@T("Maximum")</option>
+                </select>
+            </label>
+            <label class="dprm-field" data-for="aggregate"><span>@T("Field to summarize (not used to count)")</span><select name="valueField" data-fields="own"></select></label>
+            <label class="dprm-field" data-for="join-inner join-left"><span>@T("Second table")</span>
+                <select name="otherTable" data-other-table>
+                    @foreach (var tab in Model.Tabs) { <option value="@tab.Id">@tab.Table.Name</option> }
+                </select>
+            </label>
+            <label class="dprm-field" data-for="join-inner join-left"><span>@T("Field of the second table")</span><select name="otherField" data-fields="other"></select></label>
+            <p class="dprm-help" data-for="join-inner join-left">@T("The nested data of an answer is linked by KEY_LINK_ID: cross the field of the parent table with KEY_LINK_ID of the child table.")</p>
+            <label class="dprm-field" data-for="aggregate join-inner join-left duplicate"><span>@T("Name of the new table (optional)")</span><input name="name" maxlength="100" /></label>
+            <partial name="_DialogActions" />
+        </form>
+    </dialog>
+}

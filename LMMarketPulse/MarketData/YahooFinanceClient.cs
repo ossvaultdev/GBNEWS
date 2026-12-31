@@ -238,7 +238,7 @@ public sealed class YahooFinanceClient
         var root = document.RootElement;
         if (!root.TryGetProperty("chart", out var chart))
         {
-            throw new InvalidOperationException("La réponse du fournisseur ne contient pas de données de marché.");
+            throw new InvalidOperationException(UiText.T("The provider's answer contains no market data."));
         }
 
         if (chart.TryGetProperty("error", out var error) && error.ValueKind != JsonValueKind.Null)
@@ -248,15 +248,15 @@ public sealed class YahooFinanceClient
                 : null;
             throw new InvalidOperationException(
                 string.IsNullOrWhiteSpace(message)
-                    ? "Le fournisseur n’a pas pu récupérer ce symbole boursier."
-                    : $"Le fournisseur a refusé la demande : {message}");
+                    ? UiText.T("The provider could not find this stock symbol.")
+                    : UiText.F("The provider refused the request: {0}", message));
         }
 
         if (!chart.TryGetProperty("result", out var results)
             || results.ValueKind != JsonValueKind.Array
             || results.GetArrayLength() == 0)
         {
-            throw new InvalidOperationException("Aucune donnée historique n’a été trouvée pour ce symbole.");
+            throw new InvalidOperationException(UiText.T("No historical data was found for this symbol."));
         }
 
         var result = results[0];
@@ -272,7 +272,7 @@ public sealed class YahooFinanceClient
             || quotes.ValueKind != JsonValueKind.Array
             || quotes.GetArrayLength() == 0)
         {
-            throw new InvalidOperationException("La réponse du fournisseur ne contient pas les données OHLC attendues.");
+            throw new InvalidOperationException(UiText.T("The provider's answer does not contain the expected OHLC data."));
         }
 
         var quote = quotes[0];
@@ -287,7 +287,7 @@ public sealed class YahooFinanceClient
         {
             if (!timestamps[index].TryGetInt64(out var unixTime))
             {
-                throw new InvalidOperationException("Le fournisseur a retourné un horodatage invalide.");
+                throw new InvalidOperationException(UiText.T("The provider returned an invalid timestamp."));
             }
 
             var close = ReadNullableNumber(closes, index, "close");
@@ -310,7 +310,7 @@ public sealed class YahooFinanceClient
         if (!parent.TryGetProperty(name, out var value) || value.ValueKind != JsonValueKind.Array)
         {
             throw new InvalidOperationException(
-                $"La réponse du fournisseur ne contient pas le tableau « {name} » attendu.");
+                UiText.F("The provider's answer does not contain the expected \"{0}\" table.", name));
         }
 
         return value;
@@ -326,7 +326,7 @@ public sealed class YahooFinanceClient
         if (value.ValueKind != JsonValueKind.Array)
         {
             throw new InvalidOperationException(
-                $"La réponse du fournisseur contient un tableau « {name} » invalide.");
+                UiText.F("The provider's answer contains an invalid \"{0}\" table.", name));
         }
 
         return value;
@@ -337,7 +337,7 @@ public sealed class YahooFinanceClient
         if (index >= values.GetArrayLength())
         {
             throw new InvalidOperationException(
-                $"Le tableau « {name} » ne contient pas de valeur pour chaque horodatage.");
+                UiText.F("The \"{0}\" table has no value for every timestamp.", name));
         }
 
         var value = values[index];
@@ -350,7 +350,7 @@ public sealed class YahooFinanceClient
             || !value.TryGetDouble(out var number)
             || !double.IsFinite(number))
         {
-            throw new InvalidOperationException($"Le fournisseur a retourné une valeur « {name} » invalide.");
+            throw new InvalidOperationException(UiText.F("The provider returned an invalid \"{0}\" value.", name));
         }
 
         return number;

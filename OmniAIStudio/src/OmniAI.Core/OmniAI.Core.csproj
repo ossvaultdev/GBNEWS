@@ -1,9 +1,15 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- The training of the models is several times slower without it. -->
+    <Optimize>true</Optimize>
   </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OmniAI.Data.Tests" />
+  </ItemGroup>
 
 </Project>

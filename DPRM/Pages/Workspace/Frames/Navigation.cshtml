@@ -1,0 +1,26 @@
+@page
+@model GBNews_PRJ1.Pages.Workspace.Frames.NavigationModel
+@{
+    Layout = "_FrameLayout";
+    ViewData["Title"] = T("Workspaces");
+    ViewData["Frame"] = "nav";
+}
+<h2>@T("Workspaces")</h2>
+<form method="post" asp-page-handler="Create" target="_top" class="workspace-add">
+    <input name="name" required minlength="4" maxlength="15" pattern="[\p{L}\p{Nd}_\-]{4,15}" placeholder="@T("New workspace")" aria-label="@T("New workspace")"
+           title="@T("Use 4-15 characters: letters, digits, '-' or '_'.")" />
+    <button type="submit" class="dprm-button">@T("ADD")</button>
+</form>
+<nav aria-label="@T("Workspaces")">
+    @foreach (var workspace in Model.Workspaces)
+    {
+        <a target="_top" class="@(workspace.Id == Model.WorkspaceId ? "selected" : "")" asp-page="/Workspace/Index" asp-route-workspaceId="@workspace.Id" asp-route-stage="Acquisition">@workspace.Name</a>
+    }
+</nav>
+@if (Model.Workspace is not null)
+{
+    <form method="post" asp-page-handler="Delete" asp-route-workspaceId="@Model.WorkspaceId" target="_top"
+          data-confirm="@F("Delete the workspace {0} with its requests and its tables?", Model.Workspace.Name)">
+        <button type="submit" class="dprm-button danger workspace-remove">@T("REMOVE ACTIVE")</button>
+    </form>
+}

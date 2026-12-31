@@ -1,14 +1,14 @@
 @page
 @model GBNews_PRJ1.Pages.Account.LoginModel
 @{
-    ViewData["Title"] = "Sign in";
+    ViewData["Title"] = T("Sign in");
 }
 
 <section class="auth-page">
     <div class="auth-card">
-        <p class="eyebrow">Your GB News account</p>
-        <h1>Welcome back.</h1>
-        <p class="auth-intro">Sign in to continue to your account.</p>
+        <p class="eyebrow">@T("Your DPRM account")</p>
+        <h1>@T("Welcome back.")</h1>
+        <p class="auth-intro">@T("Sign in to continue to your account.")</p>
 
         <form method="post" class="auth-form">
             <input type="hidden" asp-for="ReturnUrl" />
@@ -28,13 +28,13 @@
 
             <label class="remember-option">
                 <input asp-for="Input.RememberMe" />
-                <span>Keep me signed in</span>
+                <span>@T("Keep me signed in")</span>
             </label>
 
-            <button type="submit" class="auth-submit">Sign in <span aria-hidden="true">→</span></button>
+            <button type="submit" class="auth-submit">@T("Sign in") <span aria-hidden="true">→</span></button>
         </form>
 
-        <p class="auth-switch">New here? <a asp-page="/Account/Register" asp-route-returnUrl="@Model.ReturnUrl">Create an account</a></p>
+        <p class="auth-switch">@T("New here?") <a asp-page="/Account/Register" asp-route-returnUrl="@Model.ReturnUrl">@T("Create an account")</a></p>
     </div>
 </section>
 

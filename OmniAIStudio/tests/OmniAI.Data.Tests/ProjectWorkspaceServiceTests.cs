@@ -49,12 +49,47 @@ public sealed class ProjectWorkspaceServiceTests : IDisposable
         var sourcePath = Path.Combine(_temporaryRoot, "corpus.txt");
         await File.WriteAllTextAsync(sourcePath, "sample corpus");
 
-        var imported = await service.ImportDatasetAsync(project, sourcePath);
+        await service.ImportDatasetAsync(project, new DatasetImportOptions(sourcePath));
         var files = await service.GetFilesAsync(project, "datasets");
 
+        var imported = Assert.Single(files, file => file.Name == "corpus.txt");
         Assert.Equal("sample corpus", await File.ReadAllTextAsync(imported.FullPath));
-        Assert.Contains(files, file => file.FullPath == imported.FullPath);
         Assert.Equal("sample corpus", await File.ReadAllTextAsync(sourcePath));
+    }
+
+    [Fact]
+    public async Task ImportFolder_FiltersSplitsAndChunksWithoutDuplicates()
+    {
+        var service = new ProjectWorkspaceService(_temporaryRoot);
+        var project = await service.CreateProjectAsync(new CreateProjectRequest("Dataset project"));
+        var source = Directory.CreateDirectory(Path.Combine(_temporaryRoot, "source", "sub")).Parent!.FullName;
+        for (var index = 0; index < 10; index++)
+        {
+            await File.WriteAllTextAsync(
+                Path.Combine(source, index % 2 == 0 ? "" : "sub", $"{index}.txt"),
+                $"Document {index}. " + string.Concat(Enumerable.Repeat("A short sentence. ", 20)));
+        }
+
+        File.Copy(Path.Combine(source, "0.txt"), Path.Combine(source, "copy.txt"));
+        await File.WriteAllTextAsync(Path.Combine(source, "ignored.bin"), "x");
+        var options = new DatasetImportOptions(
+            source, "..\\contracts", "My texts", Extensions: "*.txt; md", ChunkText: true, ChunkSize: 100, ChunkOverlap: 20,
+            ValidationPercent: 20, TestPercent: 10);
+
+        var result = await service.ImportDatasetAsync(project, options);
+
+        // The name of a collection can never leave the datasets.
+        Assert.Equal(project.DataLake.DatasetsPath, Path.GetDirectoryName(result.Folder));
+        Assert.Equal((10, 1), (result.Imported, result.Duplicates));
+        int Count(string split) => Directory.GetFiles(Path.Combine(result.Folder, split)).Length;
+        Assert.Equal((7, 2, 1), (Count("train"), Count("validation"), Count("test")));
+        var chunks = await File.ReadAllLinesAsync(Path.Combine(result.Folder, "chunks.jsonl"));
+        Assert.Equal(result.Chunks, chunks.Length);
+        Assert.Contains("\"source\":", chunks[0]);
+        Assert.Contains("My texts", await File.ReadAllTextAsync(Path.Combine(result.Folder, "dataset.json")));
+
+        var again = await service.ImportDatasetAsync(project, options);
+        Assert.Equal((0, 11, 0), (again.Imported, again.Duplicates, again.Chunks));
     }
 
     [Fact]

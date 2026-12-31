@@ -2,8 +2,12 @@ using Microsoft.AspNetCore.Hosting.StaticWebAssets;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.WebEncoders;
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
 using GBNews_PRJ1;
 using GBNews_PRJ1.Data;
+using GBNews_PRJ1.Localization;
 using GBNews_PRJ1.Pages.Workspace;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -36,6 +40,7 @@ builder.Services
         options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
     })
     .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddErrorDescriber<AccountErrors>()
     .AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(options =>
@@ -48,7 +53,13 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.ExpireTimeSpan = TimeSpan.FromDays(14);
 });
 
-builder.Services.AddRazorPages();
+builder.Services.AddLocalization();
+builder.Services.AddRazorPages()
+    .AddDataAnnotationsLocalization(options =>
+        options.DataAnnotationLocalizerProvider = (_, _) => new UiTextLocalizer());
+// The accented letters are written as they are.
+builder.Services.Configure<WebEncoderOptions>(options =>
+    options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
 builder.Services.AddHttpClient(AcquisitionModel.HttpClientName, client =>
 {
     client.Timeout = TimeSpan.FromSeconds(30);
@@ -79,6 +90,12 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseRequestLocalization(options =>
+{
+    string[] cultures = [UiText.English, UiText.French];
+    options.SetDefaultCulture(UiText.English).AddSupportedCultures(cultures).AddSupportedUICultures(cultures);
+});
+
 app.UseRouting();
 
 // Legal notice gate: until the current notice is accepted (a cookie), every page is
@@ -88,6 +105,7 @@ app.Use(async (context, next) =>
     var path = context.Request.Path.Value ?? "/";
     static bool IsExempt(string p) =>
         p.StartsWith("/Legal", StringComparison.OrdinalIgnoreCase) ||
+        p.StartsWith("/Language", StringComparison.OrdinalIgnoreCase) ||
         p.StartsWith("/Error", StringComparison.OrdinalIgnoreCase) ||
         p.StartsWith("/css", StringComparison.OrdinalIgnoreCase) ||
         p.StartsWith("/js", StringComparison.OrdinalIgnoreCase) ||
@@ -115,3 +133,6 @@ app.MapRazorPages()
    .WithStaticAssets();
 
 app.Run();
+
+/// <summary>Visible to the tests.</summary>
+public partial class Program;

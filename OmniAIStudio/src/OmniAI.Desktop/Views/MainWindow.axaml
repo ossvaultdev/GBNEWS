@@ -1,455 +1,50 @@
 <Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:OmniAI.Desktop.ViewModels"
-        xmlns:domain="using:OmniAI.Core.Domain"
-        xmlns:dto="using:OmniAI.Core.DTOs"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="1120" d:DesignHeight="760"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OmniAI.Desktop.ViewModels"
+             xmlns:v="using:OmniAI.Desktop.Views"
+             xmlns:l="using:OmniAI.Desktop"
+             xmlns:domain="using:OmniAI.Core.Domain"
+             xmlns:dto="using:OmniAI.Core.DTOs"
+             xmlns:sys="using:System"
+             x:DataType="vm:MainViewModel"
         x:Class="OmniAI.Desktop.Views.MainWindow"
-        x:DataType="vm:MainViewModel"
         Title="OmniAI Studio"
         Width="1120"
         Height="760"
         MinWidth="820"
         MinHeight="620"
-        Background="#F3F5F8">
+        Background="#E3EAF3">
 
     <Grid RowDefinitions="Auto,*">
-        <Border Grid.Row="0" Background="#17263D" Padding="24,16">
-            <Grid ColumnDefinitions="*,Auto">
+        <Border Background="#0A1A33" Padding="24,14">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="18">
                 <StackPanel>
-                    <TextBlock Text="OmniAI Studio"
-                               FontSize="21"
-                               FontWeight="Bold"
-                               Foreground="White" />
-                    <TextBlock Text="{Binding StatusMessage}"
-                               IsVisible="{Binding HasStatus}"
-                               FontSize="12"
-                               Foreground="#C5D2E2"
-                               TextWrapping="Wrap" />
+                    <TextBlock Text="OmniAI Studio" FontSize="21" FontWeight="Bold" Foreground="White" />
+                    <TextBlock Text="{Binding StatusMessage}" IsVisible="{Binding HasStatus}" FontSize="12" Foreground="#E3ECF7" TextWrapping="Wrap" />
                 </StackPanel>
-                <TextBlock Grid.Column="1"
-                           Text="{Binding SelectedProject.Name, FallbackValue='Aucun projet ouvert'}"
-                           VerticalAlignment="Center"
-                           Foreground="#DDE6F0"
-                           FontSize="14" />
+                <Panel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding SelectedProject.Name}" IsVisible="{Binding HasSelectedProject}" Foreground="#FFFFFF" FontSize="14" />
+                    <TextBlock Text="{l:T 'No open project'}" IsVisible="{Binding !HasSelectedProject}" Foreground="#FFFFFF" FontSize="14" />
+                </Panel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                    <Button Classes="language" Classes.chosen="{Binding IsFrench}" Content="FR" ToolTip.Tip="Français" Command="{Binding SetLanguageCommand}" CommandParameter="fr" />
+                    <Button Classes="language" Classes.chosen="{Binding IsEnglish}" Content="EN" ToolTip.Tip="English" Command="{Binding SetLanguageCommand}" CommandParameter="en" />
+                </StackPanel>
             </Grid>
         </Border>
 
-        <Grid Grid.Row="1" RowDefinitions="Auto,*" Margin="24">
-            <Border Grid.Row="0"
-                    IsVisible="{Binding HasError}"
-                    Background="#FFF1F0"
-                    CornerRadius="8"
-                    Padding="12"
-                    Margin="0,0,0,12">
-                <TextBlock Text="{Binding ErrorMessage}"
-                           Foreground="#A52A24"
-                           TextWrapping="Wrap" />
+        <Grid Grid.Row="1" RowDefinitions="Auto,*" Margin="24,16,24,16">
+            <Border IsVisible="{Binding HasError}" Background="#FFE9E7" BorderBrush="#C4443C" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="#8A1610" TextWrapping="Wrap" />
             </Border>
-
-            <TabControl Grid.Row="1">
-                <TabItem Header="Projets">
-                    <ScrollViewer>
-                        <StackPanel MaxWidth="900" Spacing="20" Margin="20">
-                            <StackPanel Spacing="5">
-                                <TextBlock Text="Vos projets"
-                                           FontSize="26"
-                                           FontWeight="Bold"
-                                           Foreground="#17263D" />
-                                <TextBlock Text="Ouvrez un espace de travail existant ou créez-en un nouveau."
-                                           Foreground="#68778D"
-                                           TextWrapping="Wrap" />
-                            </StackPanel>
-
-                            <Border Background="White"
-                                    BorderBrush="#E1E6ED"
-                                    BorderThickness="1"
-                                    CornerRadius="12"
-                                    Padding="20">
-                                <StackPanel Spacing="12">
-                                    <TextBlock Text="Projets récents"
-                                               FontSize="18"
-                                               FontWeight="SemiBold" />
-                                    <ComboBox ItemsSource="{Binding Projects}"
-                                              SelectedItem="{Binding SelectedProject}"
-                                              PlaceholderText="Sélectionner un projet">
-                                        <ComboBox.ItemTemplate>
-                                            <DataTemplate x:DataType="domain:WorkspaceProject">
-                                                <TextBlock Text="{Binding Name}" />
-                                            </DataTemplate>
-                                        </ComboBox.ItemTemplate>
-                                    </ComboBox>
-                                    <StackPanel Orientation="Horizontal" Spacing="10">
-                                        <Button Content="Ouvrir le projet sélectionné"
-                                                Command="{Binding OpenSelectedProjectCommand}"
-                                                Padding="14,9" />
-                                        <Button Content="Actualiser"
-                                                Command="{Binding LoadProjectsCommand}"
-                                                Padding="14,9" />
-                                    </StackPanel>
-                                    <TextBlock Text="Ou ouvrir un dossier de projet"
-                                               FontWeight="SemiBold"
-                                               Margin="0,8,0,0" />
-                                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-                                        <TextBox Grid.Column="0"
-                                                 Text="{Binding ProjectPath}"
-                                                 PlaceholderText="Chemin du dossier contenant project.sqlite3" />
-                                        <Button Grid.Column="1"
-                                                Content="Parcourir…"
-                                                Click="BrowseProject_Click" />
-                                        <Button Grid.Column="2"
-                                                Content="Ouvrir"
-                                                Command="{Binding OpenProjectFromPathCommand}" />
-                                    </Grid>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Background="White"
-                                    BorderBrush="#E1E6ED"
-                                    BorderThickness="1"
-                                    CornerRadius="12"
-                                    Padding="20">
-                                <StackPanel Spacing="12">
-                                    <TextBlock Text="Nouveau projet"
-                                               FontSize="18"
-                                               FontWeight="SemiBold" />
-                                    <TextBlock Text="Un dossier local dédié avec SQLite et son datalake."
-                                               Foreground="#68778D" />
-                                    <TextBox Text="{Binding ProjectName}"
-                                             PlaceholderText="Ex. Assistant de recherche"
-                                             MaxLength="80" />
-                                    <Button Content="Créer et ouvrir le projet"
-                                            Command="{Binding CreateProjectCommand}"
-                                            HorizontalAlignment="Left"
-                                            Padding="16,10"
-                                            Background="#245A91"
-                                            Foreground="White" />
-                                </StackPanel>
-                            </Border>
-
-                            <Border IsVisible="{Binding HasSelectedProject}"
-                                    Background="#EEF5FB"
-                                    CornerRadius="8"
-                                    Padding="14">
-                                <StackPanel Spacing="4">
-                                    <TextBlock Text="Projet actif" FontWeight="SemiBold" />
-                                    <TextBlock Text="{Binding ProjectPath}"
-                                               FontSize="12"
-                                               TextWrapping="Wrap" />
-                                </StackPanel>
-                            </Border>
-                        </StackPanel>
-                    </ScrollViewer>
-                </TabItem>
-
-                <TabItem Header="Chat &amp; vision">
-                    <ScrollViewer>
-                        <StackPanel MaxWidth="900" Spacing="16" Margin="20">
-                            <TextBlock Text="Chat avec un modèle local"
-                                       FontSize="25"
-                                       FontWeight="Bold"
-                                       Foreground="#17263D" />
-                            <TextBlock Text="Ollama doit être lancé sur localhost:11434. Les modèles vision acceptent une image en plus de la question."
-                                       Foreground="#68778D"
-                                       TextWrapping="Wrap" />
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <Button Content="Actualiser les modèles"
-                                        Command="{Binding RefreshOllamaModelsCommand}"
-                                        Padding="14,9" />
-                                <ComboBox Width="320"
-                                          ItemsSource="{Binding OllamaModels}"
-                                          SelectedItem="{Binding SelectedModel}"
-                                          PlaceholderText="Choisir un modèle">
-                                    <ComboBox.ItemTemplate>
-                                        <DataTemplate x:DataType="dto:OllamaModelInfo">
-                                            <TextBlock Text="{Binding Name}" />
-                                        </DataTemplate>
-                                    </ComboBox.ItemTemplate>
-                                </ComboBox>
-                                <Button Content="Effacer la conversation"
-                                        Command="{Binding ClearChatCommand}"
-                                        Padding="14,9" />
-                            </StackPanel>
-                            <ItemsControl ItemsSource="{Binding ChatHistory}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="domain:ChatTurn">
-                                        <Border Background="White"
-                                                BorderBrush="#E1E6ED"
-                                                BorderThickness="1"
-                                                CornerRadius="8"
-                                                Padding="12"
-                                                Margin="0,0,0,6">
-                                            <StackPanel Spacing="4">
-                                                <TextBlock Text="{Binding Role}"
-                                                           FontSize="11"
-                                                           FontWeight="SemiBold"
-                                                           Foreground="#5279A5" />
-                                                <TextBlock Text="{Binding Content}"
-                                                           TextWrapping="Wrap" />
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                            <TextBox Text="{Binding Prompt}"
-                                     PlaceholderText="Écrivez votre question ou instruction…"
-                                     AcceptsReturn="True"
-                                     TextWrapping="Wrap"
-                                     MinHeight="130"
-                                     VerticalContentAlignment="Top"
-                                     Padding="12" />
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                <TextBox Grid.Column="0"
-                                         Text="{Binding ImagePath}"
-                                         PlaceholderText="Image facultative pour un modèle vision" />
-                                <Button Grid.Column="1"
-                                        Content="Choisir une image…"
-                                        Click="BrowseImage_Click" />
-                            </Grid>
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <Button Content="Envoyer"
-                                        Command="{Binding SendPromptCommand}"
-                                        HorizontalAlignment="Left"
-                                        Padding="18,10"
-                                        Background="#245A91"
-                                        Foreground="White" />
-                                <Button Content="Annuler"
-                                        Command="{Binding SendPromptCancelCommand}"
-                                        IsVisible="{Binding SendPromptCommand.IsRunning}"
-                                        Padding="16,9" />
-                            </StackPanel>
-                        </StackPanel>
-                    </ScrollViewer>
-                </TabItem>
-
-                <TabItem Header="Modèles">
-                    <ScrollViewer>
-                        <StackPanel MaxWidth="900" Spacing="16" Margin="20">
-                            <TextBlock Text="Modèles locaux"
-                                       FontSize="25"
-                                       FontWeight="Bold"
-                                       Foreground="#17263D" />
-                            <TextBlock Text="Téléchargez un fichier depuis une URL directe dans le datalake du projet, ou demandez à Ollama d'installer un modèle."
-                                       Foreground="#68778D"
-                                       TextWrapping="Wrap" />
-                            <Border Background="White"
-                                    BorderBrush="#E1E6ED"
-                                    BorderThickness="1"
-                                    CornerRadius="12"
-                                    Padding="18">
-                                <StackPanel Spacing="10">
-                                    <TextBlock Text="Télécharger un fichier modèle"
-                                               FontSize="17"
-                                               FontWeight="SemiBold" />
-                                    <TextBox Text="{Binding ModelDownloadUrl}"
-                                             PlaceholderText="URL directe du fichier (HTTP/HTTPS)" />
-                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                                        <TextBox Grid.Column="0"
-                                                 Text="{Binding ModelDownloadFileName}"
-                                                 PlaceholderText="Nom du fichier, ex. modele.gguf" />
-                                        <ComboBox Grid.Column="1"
-                                                  ItemsSource="{Binding ModelFamilyOptions}"
-                                                  SelectedItem="{Binding SelectedModelFamily}" />
-                                    </Grid>
-                                    <TextBox Text="{Binding ExpectedSha256}"
-                                             PlaceholderText="SHA-256 attendu (facultatif)" />
-                                    <StackPanel Orientation="Horizontal" Spacing="10">
-                                        <Button Content="Télécharger et vérifier"
-                                                Command="{Binding DownloadModelCommand}"
-                                                HorizontalAlignment="Left"
-                                                Padding="16,9" />
-                                        <Button Content="Annuler"
-                                                Command="{Binding DownloadModelCancelCommand}"
-                                                IsVisible="{Binding DownloadModelCommand.IsRunning}"
-                                                Padding="16,9" />
-                                    </StackPanel>
-                                    <ProgressBar Value="{Binding DownloadProgress}"
-                                                 Maximum="100"
-                                                 Height="8" />
-                                </StackPanel>
-                            </Border>
-                            <Border Background="White"
-                                    BorderBrush="#E1E6ED"
-                                    BorderThickness="1"
-                                    CornerRadius="12"
-                                    Padding="18">
-                                <StackPanel Spacing="10">
-                                    <TextBlock Text="Installer depuis Ollama"
-                                               FontSize="17"
-                                               FontWeight="SemiBold" />
-                                    <TextBlock Text="Exemple : llama3.2, qwen2.5:7b ou llava."
-                                               Foreground="#68778D" />
-                                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-                                        <TextBox Grid.Column="0"
-                                                 Text="{Binding ModelToPull}"
-                                                 PlaceholderText="Nom du modèle Ollama" />
-                                        <Button Grid.Column="1"
-                                                Content="Télécharger"
-                                                Command="{Binding PullOllamaModelCommand}" />
-                                        <Button Grid.Column="2"
-                                                Content="Annuler"
-                                                Command="{Binding PullOllamaModelCancelCommand}"
-                                                IsVisible="{Binding PullOllamaModelCommand.IsRunning}" />
-                                    </Grid>
-                                </StackPanel>
-                            </Border>
-                            <TextBlock Text="Fichiers dans le projet actif"
-                                       FontSize="17"
-                                       FontWeight="SemiBold" />
-                            <ItemsControl ItemsSource="{Binding ModelFiles}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="domain:ProjectFileItem">
-                                        <Border Background="White"
-                                                CornerRadius="6"
-                                                Padding="10"
-                                                Margin="0,0,0,5">
-                                            <StackPanel Spacing="3">
-                                                <TextBlock Text="{Binding Name}"
-                                                           FontWeight="SemiBold" />
-                                                <TextBlock Text="{Binding FullPath}"
-                                                           FontSize="11"
-                                                           Foreground="#68778D"
-                                                           TextWrapping="Wrap" />
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                    </ScrollViewer>
-                </TabItem>
-
-                <TabItem Header="Jeux de données">
-                    <ScrollViewer>
-                        <StackPanel MaxWidth="900" Spacing="16" Margin="20">
-                            <TextBlock Text="Jeux de données"
-                                       FontSize="25"
-                                       FontWeight="Bold"
-                                       Foreground="#17263D" />
-                            <TextBlock Text="Importez des documents, corpus, images ou fichiers audio dans le dossier datasets de votre projet."
-                                       Foreground="#68778D"
-                                       TextWrapping="Wrap" />
-                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-                                <TextBox Grid.Column="0"
-                                         Text="{Binding DatasetSourcePath}"
-                                         PlaceholderText="Chemin du fichier à importer" />
-                                <Button Grid.Column="1"
-                                        Content="Parcourir…"
-                                        Click="BrowseDataset_Click" />
-                                <Button Grid.Column="2"
-                                        Content="Importer"
-                                        Command="{Binding ImportDatasetCommand}" />
-                            </Grid>
-                            <TextBlock Text="Fichiers du projet actif"
-                                       FontSize="17"
-                                       FontWeight="SemiBold" />
-                            <ItemsControl ItemsSource="{Binding DatasetFiles}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="domain:ProjectFileItem">
-                                        <Border Background="White"
-                                                CornerRadius="6"
-                                                Padding="10"
-                                                Margin="0,0,0,5">
-                                            <StackPanel Spacing="3">
-                                                <TextBlock Text="{Binding Name}"
-                                                           FontWeight="SemiBold" />
-                                                <TextBlock Text="{Binding FullPath}"
-                                                           FontSize="11"
-                                                           Foreground="#68778D"
-                                                           TextWrapping="Wrap" />
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                    </ScrollViewer>
-                </TabItem>
-
-                <TabItem Header="Audio">
-                    <ScrollViewer>
-                        <StackPanel MaxWidth="900" Spacing="16" Margin="20">
-                            <TextBlock Text="Transcription audio"
-                                       FontSize="25"
-                                       FontWeight="Bold"
-                                       Foreground="#17263D" />
-                            <TextBlock Text="Transcription locale via Whisper.net. Téléchargez un modèle GGML dans la famille audio, puis sélectionnez-le ici. Format accepté : WAV/PCM à 16 kHz."
-                                       Foreground="#68778D"
-                                       TextWrapping="Wrap" />
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                <TextBox Grid.Column="0"
-                                         Text="{Binding WhisperModelPath}"
-                                         PlaceholderText="Chemin du modèle Whisper .bin" />
-                                <Button Grid.Column="1"
-                                        Content="Choisir le modèle…"
-                                        Click="BrowseWhisperModel_Click" />
-                            </Grid>
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                <TextBox Grid.Column="0"
-                                         Text="{Binding AudioFilePath}"
-                                         PlaceholderText="Chemin du fichier audio" />
-                                <Button Grid.Column="1"
-                                        Content="Choisir l'audio…"
-                                        Click="BrowseAudio_Click" />
-                            </Grid>
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <Button Content="Transcrire"
-                                        Command="{Binding TranscribeAudioCommand}"
-                                        HorizontalAlignment="Left"
-                                        Padding="18,10"
-                                        Background="#245A91"
-                                        Foreground="White" />
-                                <Button Content="Annuler"
-                                        Command="{Binding TranscribeAudioCancelCommand}"
-                                        IsVisible="{Binding TranscribeAudioCommand.IsRunning}"
-                                        Padding="16,9" />
-                            </StackPanel>
-                            <Border IsVisible="{Binding HasTranscriptionResult}"
-                                    Background="White"
-                                    BorderBrush="#E1E6ED"
-                                    BorderThickness="1"
-                                    CornerRadius="10"
-                                    Padding="18">
-                                <TextBlock Text="{Binding TranscriptionResult}"
-                                           TextWrapping="Wrap" />
-                            </Border>
-                        </StackPanel>
-                    </ScrollViewer>
-                </TabItem>
-
-                <TabItem Header="ComfyUI">
-                    <ScrollViewer>
-                        <StackPanel MaxWidth="900" Spacing="16" Margin="20">
-                            <TextBlock Text="Génération d'images"
-                                       FontSize="25"
-                                       FontWeight="Bold"
-                                       Foreground="#17263D" />
-                            <TextBlock Text="Démarrez ComfyUI sur localhost:8188, exportez un workflow API en JSON, puis envoyez-le pour lancer la génération."
-                                       Foreground="#68778D"
-                                       TextWrapping="Wrap" />
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                <TextBox Grid.Column="0"
-                                         Text="{Binding ComfyWorkflowPath}"
-                                         PlaceholderText="Chemin du workflow API (.json)" />
-                                <Button Grid.Column="1"
-                                        Content="Choisir un workflow…"
-                                        Click="BrowseWorkflow_Click" />
-                            </Grid>
-                            <Button Content="Envoyer le workflow"
-                                    Command="{Binding QueueComfyWorkflowCommand}"
-                                    HorizontalAlignment="Left"
-                                    Padding="18,10"
-                                    Background="#245A91"
-                                    Foreground="White" />
-                            <TextBlock Text="{Binding ComfyPromptId}"
-                                       IsVisible="{Binding HasComfyPromptId}"
-                                       FontWeight="SemiBold"
-                                       Foreground="#236B3B" />
-                        </StackPanel>
-                    </ScrollViewer>
-                </TabItem>
+            <TabControl x:Name="Tabs" Grid.Row="1">
+                <TabItem Header="{l:T 'Projects'}"><v:ProjectsView /></TabItem>
+                <TabItem Header="{l:T 'Chat &amp; vision'}"><v:ChatView /></TabItem>
+                <TabItem Header="{l:T 'Models'}"><v:ModelsView /></TabItem>
+                <TabItem Header="{l:T 'Datasets'}"><v:DatasetsView /></TabItem>
+                <TabItem Header="{l:T 'Audio'}"><v:AudioView /></TabItem>
+                <TabItem Header="{l:T 'Image generation'}"><v:ComfyView /></TabItem>
+                <TabItem Header="{l:T 'CREATION'}"><v:CreationView DataContext="{Binding Creation}" /></TabItem>
             </TabControl>
         </Grid>
     </Grid>

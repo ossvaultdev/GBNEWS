@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using OmniAI.Core.Localization;
 
 namespace OmniAI.Desktop;
 
@@ -11,12 +12,12 @@ namespace OmniAI.Desktop;
 /// </summary>
 public sealed class LegalWindow : Window
 {
-    private static readonly string[] Paragraphs =
-    {
-        "OmniAI Studio est fourni « en l'état », sans aucune garantie.",
-        "Dans toute la mesure permise par la loi, l'auteur décline toute responsabilité pour tout dommage, perte de données, perte de profit ou préjudice résultant de l'utilisation de ce logiciel, des modèles qu'il exécute ou des résultats qu'il produit.",
-        "Vous devez accepter ces mentions pour utiliser OmniAI Studio. Si vous n'êtes pas d'accord, refusez et le programme se fermera.",
-    };
+    private static string[] Paragraphs =>
+    [
+        UiText.T("OmniAI Studio is provided “as is”, without any warranty."),
+        UiText.T("To the fullest extent permitted by law, the author accepts no liability for any damage, loss of data, loss of profit or harm resulting from the use of this software, of the models that it runs or of the results that it produces."),
+        UiText.T("You must accept this notice to use OmniAI Studio. If you do not agree, decline and the program will close."),
+    ];
 
     public LegalWindow()
     {
@@ -34,16 +35,16 @@ public sealed class LegalWindow : Window
 
         var accept = new Button
         {
-            Content = "J'ACCEPTE",
+            Content = UiText.T("I ACCEPT"),
             MinWidth = 160,
             HorizontalContentAlignment = HorizontalAlignment.Center,
-            Background = new SolidColorBrush(Color.Parse("#1F6FEB")),
+            Background = new SolidColorBrush(Color.Parse("#124A82")),
             Foreground = Brushes.White,
             IsDefault = true,
         };
         var decline = new Button
         {
-            Content = "REFUSER ET QUITTER",
+            Content = UiText.T("DECLINE AND QUIT"),
             MinWidth = 160,
             HorizontalContentAlignment = HorizontalAlignment.Center,
             IsCancel = true,
@@ -59,7 +60,7 @@ public sealed class LegalWindow : Window
             {
                 new TextBlock
                 {
-                    Text = "Avant d'utiliser OmniAI Studio",
+                    Text = UiText.T("Before you use OmniAI Studio"),
                     FontSize = 18,
                     FontWeight = FontWeight.Bold,
                     Foreground = new SolidColorBrush(Color.Parse("#8C2525")),

@@ -11,11 +11,11 @@ namespace LMMarketPulse;
 /// </summary>
 public sealed class LegalWindow : Window
 {
-    private static readonly string[] Paragraphs =
+    private static string[] Paragraphs => new[]
     {
-        "LM Market Pulse is provided \"as is\", without warranty of any kind.",
-        "To the fullest extent permitted by law, the author declines all responsibility for any damage, data loss, lost profit or financial loss arising from the use of this software, its forecasts or the information it shows. Nothing here is financial advice.",
-        "You must accept this notice to use LM Market Pulse. If you do not agree, decline and the program will close.",
+        UiText.T("LM Market Pulse is provided \"as is\", without warranty of any kind."),
+        UiText.T("To the fullest extent permitted by law, the author declines all responsibility for any damage, data loss, lost profit or financial loss arising from the use of this software, its forecasts or the information it shows. Nothing here is financial advice."),
+        UiText.T("You must accept this notice to use LM Market Pulse. If you do not agree, decline and the program will close."),
     };
 
     public LegalWindow()
@@ -34,7 +34,7 @@ public sealed class LegalWindow : Window
 
         var accept = new Button
         {
-            Content = "I ACCEPT",
+            Content = UiText.T("I ACCEPT"),
             MinWidth = 140,
             HorizontalContentAlignment = HorizontalAlignment.Center,
             Background = new SolidColorBrush(Color.Parse("#1F6FEB")),
@@ -43,7 +43,7 @@ public sealed class LegalWindow : Window
         };
         var decline = new Button
         {
-            Content = "DECLINE AND QUIT",
+            Content = UiText.T("DECLINE AND QUIT"),
             MinWidth = 140,
             HorizontalContentAlignment = HorizontalAlignment.Center,
             IsCancel = true,
@@ -59,7 +59,7 @@ public sealed class LegalWindow : Window
             {
                 new TextBlock
                 {
-                    Text = "Before you use LM Market Pulse",
+                    Text = UiText.T("Before you use LM Market Pulse"),
                     FontSize = 18,
                     FontWeight = FontWeight.Bold,
                     Foreground = new SolidColorBrush(Color.Parse("#8C2525")),

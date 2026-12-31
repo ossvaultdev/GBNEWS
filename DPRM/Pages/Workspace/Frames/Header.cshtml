@@ -1,0 +1,34 @@
+@page
+@model GBNews_PRJ1.Pages.Workspace.Frames.HeaderModel
+@{
+    Layout = "_FrameLayout";
+    ViewData["Title"] = T("Header");
+    ViewData["Frame"] = "header";
+    ViewData["Stage"] = Model.Stage;
+    var workspace = Model.Workspace;
+    var shell = Url.Page("/Workspace/Index", new { workspaceId = workspace?.Id, stage = Model.Stage });
+    var stages = new[]
+    {
+        (Stage: "Acquisition", Label: T("ACQUISITION"), Open: workspace is not null),
+        (Stage: "Transformation", Label: T("TRANSFORMATION"), Open: workspace is not null && (workspace.AcquisitionCompleted || workspace.TablesAcquiredAt is not null)),
+        (Stage: "Exploitation", Label: T("EXPLOITATION"), Open: workspace?.TransformationCompleted == true)
+    };
+}
+<a class="frame-brand" target="_top" asp-page="/Workspace/Index" asp-route-workspaceId="@workspace?.Id" aria-label="DPRM"><span class="brand-mark">DP</span>DPRM</a>
+<form asp-page="/Account/Logout" method="post" target="_top"><button type="submit" class="dprm-button">@T("LOG OUT")</button></form>
+<span class="frame-user">@User.Identity?.Name</span>
+<partial name="_LanguageChoice" model="shell" />
+<nav aria-label="@T("Steps")">
+    @foreach (var item in stages)
+    {
+        if (item.Open)
+        {
+            <a target="_top" class="@(item.Stage == Model.Stage ? "selected" : "")" aria-current="@(item.Stage == Model.Stage ? "page" : null)"
+               asp-page="/Workspace/Index" asp-route-workspaceId="@workspace!.Id" asp-route-stage="@item.Stage">@item.Label</a>
+        }
+        else
+        {
+            <span class="disabled" title="@T("Finish the previous step first.")">@item.Label</span>
+        }
+    }
+</nav>

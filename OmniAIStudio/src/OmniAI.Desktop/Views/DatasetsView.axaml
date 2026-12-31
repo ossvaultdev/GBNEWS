@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OmniAI.Desktop.ViewModels"
+             xmlns:v="using:OmniAI.Desktop.Views"
+             xmlns:l="using:OmniAI.Desktop"
+             xmlns:domain="using:OmniAI.Core.Domain"
+             xmlns:dto="using:OmniAI.Core.DTOs"
+             xmlns:sys="using:System"
+             x:DataType="vm:MainViewModel"
+             x:Class="OmniAI.Desktop.Views.DatasetsView">
+    <ScrollViewer>
+        <StackPanel MaxWidth="900" Spacing="16" Margin="20">
+            <TextBlock Classes="title" Text="{l:T 'Datasets'}" />
+            <TextBlock Classes="hint" Text="{l:T 'Copies your documents, tables, images or sounds into the project, sorted in collections, and prepares them for a search or a training. Your original files never change.'}" />
+
+            <Border Classes="card">
+                <StackPanel Spacing="14">
+                    <TextBlock Classes="section" Text="{l:T '1. What to import'}" />
+                    <v:Setting Label="{l:T 'File or folder'}">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <TextBox Text="{Binding DatasetSourcePath}" PlaceholderText="{l:T 'Path of a file or of a whole folder'}" />
+                            <Button Grid.Column="1" Content="{l:T 'FILE…'}" Click="BrowseFile_Click" />
+                            <Button Grid.Column="2" Content="{l:T 'FOLDER…'}" Click="BrowseFolder_Click" />
+                        </Grid>
+                    </v:Setting>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                        <v:Setting Label="{l:T 'File types'}" Hint="{l:T 'For a folder: only these files are copied.'}">
+                            <ComboBox ItemsSource="{Binding DatasetTypes}" SelectedIndex="{Binding DatasetType}" HorizontalAlignment="Stretch" />
+                        </v:Setting>
+                        <v:Setting Grid.Column="1" Label="{l:T 'My extensions'}" Hint="{l:T 'For example: .txt; .pdf'}" IsVisible="{Binding HasOwnExtensions}">
+                            <TextBox Text="{Binding DatasetExtensions}" />
+                        </v:Setting>
+                    </Grid>
+                    <CheckBox IsChecked="{Binding DatasetSubfolders}" Content="{l:T 'Include the subfolders'}" />
+                    <CheckBox IsChecked="{Binding DatasetSkipDuplicates}" Content="{l:T 'Ignore the files already in the collection, even under another name'}" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+                <StackPanel Spacing="14">
+                    <TextBlock Classes="section" Text="{l:T '2. Where to store it'}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                        <v:Setting Label="{l:T 'Collection'}" Hint="{l:T 'A folder of the datasets, new or existing. Empty: no collection.'}">
+                            <AutoCompleteBox Text="{Binding DatasetCollection}" ItemsSource="{Binding Collections}" FilterMode="Contains" MinimumPrefixLength="0" PlaceholderText="{l:T 'For example: contracts'}" />
+                        </v:Setting>
+                        <v:Setting Grid.Column="1" Label="{l:T 'Description'}" Hint="{l:T 'Origin, rights, content: kept in dataset.json.'}">
+                            <TextBox Text="{Binding DatasetDescription}" />
+                        </v:Setting>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+                <StackPanel Spacing="14">
+                    <TextBlock Classes="section" Text="{l:T '3. How to prepare it'}" />
+                    <CheckBox IsChecked="{Binding DatasetChunk}" Content="{l:T 'Cut the texts into chunks, for a search by an AI (RAG)'}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="14" IsVisible="{Binding DatasetChunk}">
+                        <v:Setting Label="{l:T 'Chunk size (characters)'}" Hint="{l:T 'Small chunks are more precise, large ones keep more context. Written in chunks.jsonl.'}">
+                            <NumericUpDown Value="{Binding DatasetChunkSize}" Minimum="50" Maximum="20000" Increment="100" FormatString="0" />
+                        </v:Setting>
+                        <v:Setting Grid.Column="1" Label="{l:T 'Overlap (characters)'}" Hint="{l:T 'Repeated between two chunks, so that a sentence is not lost at the cut.'}">
+                            <NumericUpDown Value="{Binding DatasetChunkOverlap}" Minimum="0" Maximum="10000" Increment="50" FormatString="0" />
+                        </v:Setting>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                        <v:Setting Label="{l:T 'Validation files (%)'}" Hint="{l:T 'Set aside to check a model during its training.'}">
+                            <NumericUpDown Value="{Binding DatasetValidation}" Minimum="0" Maximum="45" Increment="5" FormatString="0" />
+                        </v:Setting>
+                        <v:Setting Grid.Column="1" Label="{l:T 'Test files (%)'}" Hint="{l:T 'Set aside for the final measure, never shown before.'}">
+                            <NumericUpDown Value="{Binding DatasetTest}" Minimum="0" Maximum="45" Increment="5" FormatString="0" />
+                        </v:Setting>
+                    </Grid>
+                    <TextBlock Classes="hint" Text="{Binding DatasetTrainText}" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Classes="primary" Content="{l:T 'IMPORT'}" Command="{Binding ImportDatasetCommand}" />
+                <Button Content="{l:T 'CANCEL'}" Command="{Binding ImportDatasetCancelCommand}" IsVisible="{Binding ImportDatasetCommand.IsRunning}" Padding="16,10" />
+                <ProgressBar Value="{Binding DatasetProgress}" Maximum="100" Width="220" Height="8" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel>
+                    <TextBlock Classes="section" Text="{l:T 'Files of the active project'}" />
+                    <TextBlock Classes="hint" Text="{Binding DatasetSummary}" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="{l:T 'OPEN THE FOLDER'}" Command="{Binding OpenOutsideCommand}" CommandParameter="{Binding SelectedProject.DataLake.DatasetsPath}" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                <ListBox ItemsSource="{Binding DatasetFiles}" SelectedItem="{Binding SelectedDataset}" MaxHeight="340">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="domain:ProjectFileItem">
+                            <StackPanel Spacing="2">
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding Details}" FontSize="12" Classes="hint" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Border Grid.Column="1" Classes="card" Padding="12" MaxHeight="340">
+                    <Panel>
+                        <TextBlock Classes="hint" Text="{l:T 'Choose a file to see its content.'}" IsVisible="{Binding SelectedDataset, Converter={x:Static ObjectConverters.IsNull}}" />
+                        <ScrollViewer IsVisible="{Binding HasDatasetPreview}">
+                            <SelectableTextBlock Text="{Binding DatasetPreview}" TextWrapping="Wrap" FontSize="12" />
+                        </ScrollViewer>
+                        <Image Source="{Binding DatasetPicture, Converter={x:Static l:Converters.Picture}}" IsVisible="{Binding HasDatasetPicture}" Stretch="Uniform" />
+                    </Panel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

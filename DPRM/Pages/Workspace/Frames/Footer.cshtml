@@ -1,0 +1,10 @@
+@page
+@model GBNews_PRJ1.Pages.Workspace.Frames.FooterModel
+@{
+    Layout = "_FrameLayout";
+    ViewData["Title"] = T("Workspace footer");
+    ViewData["Frame"] = "footer";
+}
+<span>&copy; 2026 DPRM</span>
+<span>@(Model.Workspace is null ? "" : F("WORKSPACE: {0}", Model.Workspace.Name))</span>
+<a target="_top" asp-page="/Privacy">@T("Privacy")</a>

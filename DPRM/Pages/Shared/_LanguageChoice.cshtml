@@ -1,0 +1,5 @@
+@model string
+<span class="language-choice" role="group" aria-label="@T("Language")">
+    <a target="_top" asp-page="/Language" asp-route-culture="@French" asp-route-returnUrl="@Model" lang="fr" class="@(IsFrench ? "selected" : "")" title="Français">FR</a>
+    <a target="_top" asp-page="/Language" asp-route-culture="@English" asp-route-returnUrl="@Model" lang="en" class="@(IsFrench ? "" : "selected")" title="English">EN</a>
+</span>

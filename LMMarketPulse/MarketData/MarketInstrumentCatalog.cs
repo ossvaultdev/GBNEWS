@@ -54,7 +54,7 @@ public static class MarketInstrumentCatalog
             new MarketInstrument("Visa", "V"),
             new MarketInstrument("Walmart", "WMT"),
         }),
-        new MarketIndex("Nasdaq-100 (101 titres)", new MarketInstrument[]
+        new MarketIndex("Nasdaq-100 (101 stocks)", new MarketInstrument[]
         {
             new MarketInstrument("Adobe Inc.", "ADBE"),
             new MarketInstrument("Advanced Micro Devices", "AMD"),
@@ -413,14 +413,14 @@ public static class MarketInstrumentCatalog
             new MarketInstrument("UniCredit", "UCG.MI"),
             new MarketInstrument("Unipol", "UNI.MI"),
         }),
-        new MarketIndex("Indices boursiers principaux", new MarketInstrument[]
+        new MarketIndex("Main stock indices", new MarketInstrument[]
         {
             new MarketInstrument("Dow Jones Industrial Average", "^DJI"),
             new MarketInstrument("Nasdaq-100", "^NDX"),
             new MarketInstrument("Nasdaq Composite", "^IXIC"),
             new MarketInstrument("S&P 500", "^GSPC"),
             new MarketInstrument("Russell 2000", "^RUT"),
-            new MarketInstrument("Volatilité CBOE (VIX)", "^VIX"),
+            new MarketInstrument("CBOE Volatility (VIX)", "^VIX"),
             new MarketInstrument("SMI", "^SSMI"),
             new MarketInstrument("CAC 40", "^FCHI"),
             new MarketInstrument("DAX", "^GDAXI"),
@@ -436,32 +436,32 @@ public static class MarketInstrumentCatalog
             new MarketInstrument("S&P/ASX 200", "^AXJO"),
             new MarketInstrument("KOSPI Composite", "^KS11"),
         }),
-        new MarketIndex("Indices de matières premières", new MarketInstrument[]
+        new MarketIndex("Commodity indices", new MarketInstrument[]
         {
-            new MarketInstrument("S&P GSCI (matières premières)", "^SPGSCI"),
+            new MarketInstrument("S&P GSCI (commodities)", "^SPGSCI"),
             new MarketInstrument("Dow Jones Precious Metals Index", "^DJGSP"),
         }),
-        new MarketIndex("Indices crypto (ETF proxy)", new MarketInstrument[]
+        new MarketIndex("Crypto indices (ETF proxy)", new MarketInstrument[]
         {
             new MarketInstrument("Hashdex Nasdaq CME Crypto Index ETF (proxy)", "NCIQ"),
             new MarketInstrument("Bitwise 10 Crypto Index Fund (proxy)", "BITW"),
         }),
-        new MarketIndex("Métaux précieux", new MarketInstrument[]
+        new MarketIndex("Precious metals", new MarketInstrument[]
         {
-            new MarketInstrument("Or", "GC=F"),
-            new MarketInstrument("Argent", "SI=F"),
-            new MarketInstrument("Platine", "PL=F"),
+            new MarketInstrument("Gold", "GC=F"),
+            new MarketInstrument("Silver", "SI=F"),
+            new MarketInstrument("Platinum", "PL=F"),
             new MarketInstrument("Palladium", "PA=F"),
         }),
-        new MarketIndex("Matières premières", new MarketInstrument[]
+        new MarketIndex("Commodities", new MarketInstrument[]
         {
-            new MarketInstrument("Pétrole brut (WTI)", "CL=F"),
+            new MarketInstrument("Crude Oil (WTI)", "CL=F"),
             new MarketInstrument("Brent", "BZ=F"),
-            new MarketInstrument("Gaz naturel", "NG=F"),
-            new MarketInstrument("Charbon (ETF, proxy)", "COAL"),
-            new MarketInstrument("Uranium (fonds physique)", "U-UN.TO"),
+            new MarketInstrument("Natural gas", "NG=F"),
+            new MarketInstrument("Coal (ETF, proxy)", "COAL"),
+            new MarketInstrument("Uranium (physical fund)", "U-UN.TO"),
         }),
-        new MarketIndex("Cryptomonnaies (top 20 par capitalisation)", new MarketInstrument[]
+        new MarketIndex("Cryptocurrencies (top 20 by market value)", new MarketInstrument[]
         {
             new MarketInstrument("Bitcoin", "BTC", MarketDataProvider.Crypto, "BTC-USD"),
             new MarketInstrument("Ethereum", "ETH", MarketDataProvider.Crypto, "ETH-USD"),

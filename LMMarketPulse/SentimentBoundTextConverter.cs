@@ -22,6 +22,6 @@ public sealed class SentimentBoundTextConverter : IValueConverter
     public static string Format(decimal bound)
     {
         var label = bound > 0 ? "Positive" : bound < 0 ? "Negative" : "Neutral";
-        return string.Create(CultureInfo.InvariantCulture, $"{bound:+0.0;-0.0;0.0} {label}");
+        return string.Create(CultureInfo.InvariantCulture, $"{bound:+0.0;-0.0;0.0} {UiText.T(label)}");
     }
 }

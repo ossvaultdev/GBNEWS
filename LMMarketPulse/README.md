@@ -7,12 +7,21 @@ together, in a single window, the things you normally juggle across several tool
 histories, running statistical forecasts and technical indicators, reading financial news with a
 sentiment score, and following US macroeconomic data and corporate actions — all drawn as
 interactive charts. It is cross‑platform, written in C# with .NET 11 and Avalonia, and keeps every
-piece of data it fetches in a local SQLite database so it also works offline.
+piece of data it fetches in a local SQLite database so it also works offline. The interface is in
+English and in French.
 
 ![Series forecasting: imported prices, selected models and the price/forecast line chart](Documents/images/forecasting.png)
 
 > It is an **exploration tool**. Forecasts are estimates, not investment advice or a guarantee of
 > future performance; sentiment results are exploratory and can be inaccurate.
+
+## Documents
+
+| Document | English | Français |
+| --- | --- | --- |
+| Description, 3–4 pages | [Page](Documents/Description.md) · [PDF](Documents/Description.pdf) | [Page](Documents/fr/Description.md) · [PDF](Documents/fr/Description.pdf) |
+| User guide, 4 pages | [Page](Documents/UserGuide.md) · [PDF](Documents/UserGuide.pdf) | [Page](Documents/fr/UserGuide.md) · [PDF](Documents/fr/UserGuide.pdf) |
+| Presentation | [PowerPoint](LMMarketPulse_Description_EN.pptx) · [PDF](LMMarketPulse_Description_EN.pdf) | [PowerPoint](LMMarketPulse_Description_FR.pptx) · [PDF](LMMarketPulse_Description_FR.pdf) |
 
 ## At a glance
 
@@ -23,6 +32,10 @@ LM Market Pulse is organised into three workspaces, reached from the buttons at 
 | **Series Forecasting** | PRICE | Import a price history, run forecasting models and technical indicators, read the result as line, OHLC or candlestick charts. |
 | **News** | NEWS | Read world and per‑instrument financial news with a sentiment score, plotted as dots over the instrument's price chart. |
 | **Corporate** | CORPORATE | Follow US macroeconomic series and corporate actions (dividends, splits), also laid over the price chart. |
+
+The **FR** and **EN** buttons change the language at any time, and the choice is remembered. The window
+opens at a reduced height (428 pixels) for small screens; every section stays reachable by scrolling or
+by enlarging the window. A navy header, white cards and dark texts keep every label readable.
 
 Everything runs locally in SQLite; there is **no Python runtime** and no account to create. None of
 the data sources needs an API key.
@@ -57,9 +70,14 @@ with each model's projection, the average of the selected models, the projected 
 calculation details. Some technical models need complete OHLC data rather than a hand‑entered series
 of closing prices.
 
-**Charts.** The price panel draws the history, the selected models and their average, with the
-forecast extending past the last real point. Switch between **Line**, **OHLC** and **Candlestick**,
-and read the traded volumes (or their percentage change) on the panel below.
+**Charts.** The price panel draws the history, the selected models and their average. Switch between
+**Line**, **OHLC** and **Candlestick**, and read the traded volumes, their percentage change or an
+indicator on the panel below.
+
+- **Aligned charts.** On the PRICE, NEWS and CORPORATE pages, the price chart and the chart below it share
+  the same time axis and margins: a volume is always exactly under the price of its day.
+- **FORECAST zone.** A vertical line marks the last known price. After it, a slightly darker background and
+  the label **FORECAST** show that the values are estimated, without covering the curve.
 
 ![Candlestick view with the moving average overlaid and the traded‑volume panel below](Documents/images/candlestick.png)
 
@@ -71,8 +89,10 @@ the instrument's moves.
 - **Global Financial News** (left) lists world financial news from the Google News RSS feed, each
   with its date, source, detected underlying, title and a **sentiment score from −10 to +10**.
 - The **Instrument Workspace** (right) loads the instrument's own price history and news, and plots
-  each news item as a coloured dot on the price chart — so a cluster of negative headlines around a
+  each news item as a dot on the price chart, red for the instrument and gray for the world — so a cluster of negative headlines around a
   drop, or positive ones around a rally, is visible at a glance.
+- A **forecast** extends the price: the average of the linear regression, the moving average, Holt and
+  ARIMA, over the horizon of the PRICE page (3 periods by default), in its own **FORECAST** zone.
 - Filters let you keep **global** news, **instrument** news and **neutral** news independently, and
   restrict the sentiment to a chosen range between two bounds.
 - Titles are scored by a deterministic lexical analysis (marked `(fallback)` — it is not a language
@@ -138,6 +158,12 @@ Build without starting the application:
 dotnet build LMMarketPulse\LMMarketPulse.csproj
 ```
 
+Run the tests of the window, the charts and the languages:
+
+```powershell
+dotnet test LMMarketPulse\tests\LMMarketPulse.Tests
+```
+
 **Prerequisites:** the .NET 11 SDK; internet access for the data sources and the first download of
 Chronos‑Bolt‑Tiny; Avalonia's runtime dependencies for your platform.
 
@@ -148,11 +174,13 @@ LM Market Pulse uses `LocalApplicationData` (on Windows, `%LOCALAPPDATA%\LMMarke
 - market data: `market-data.sqlite3`;
 - Chronos model: `Models\Chronos-Bolt-Tiny\model_quantized.onnx`;
 - optional sentiment model: `Models/news-sentiment.onnx`, next to the application;
+- chosen language: `language.txt`;
 - crash log: `LMMarketPulse-crash.log`.
 
 ## Known limits
 
 - Prices already stored are not readjusted after a stock split.
+- The CORPORATE page shows no forecast.
 - Beyond 800 bars, the charts are condensed (keeping the highest and lowest values); calculations
   always use all the data.
 - The available history depends on each instrument (e.g. Bitcoin since 2014, Ethereum since 2017).

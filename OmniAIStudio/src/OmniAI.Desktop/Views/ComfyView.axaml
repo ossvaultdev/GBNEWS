@@ -1,0 +1,107 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:OmniAI.Desktop.ViewModels"
+             xmlns:v="using:OmniAI.Desktop.Views"
+             xmlns:l="using:OmniAI.Desktop"
+             xmlns:domain="using:OmniAI.Core.Domain"
+             xmlns:dto="using:OmniAI.Core.DTOs"
+             xmlns:sys="using:System"
+             x:DataType="vm:MainViewModel"
+             x:Class="OmniAI.Desktop.Views.ComfyView">
+    <ScrollViewer>
+        <StackPanel MaxWidth="900" Spacing="16" Margin="20">
+            <TextBlock Classes="title" Text="{l:T 'Image generation'}" />
+            <TextBlock Classes="hint" Text="{l:T 'ComfyUI is a separate program that draws pictures from a text. Start it, check the connection, describe the picture and press GENERATE: the result is saved in the project.'}" />
+
+            <Border Classes="card">
+                <StackPanel Spacing="14">
+                    <TextBlock Classes="section" Text="{l:T '1. Server and workflow'}" />
+                    <v:Setting Label="{l:T 'Address of ComfyUI'}" Hint="{l:T 'http://127.0.0.1:8188 unless you changed it in ComfyUI.'}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBox Text="{Binding Settings.ComfyAddress}" />
+                            <Button Grid.Column="1" Content="{l:T 'CHECK THE CONNECTION'}" Command="{Binding CheckComfyCommand}" />
+                        </Grid>
+                    </v:Setting>
+                    <TextBlock Text="{Binding ComfyServerDetails}" IsVisible="{Binding ComfyServerDetails.Length}" FontWeight="SemiBold" Foreground="#14552B" TextWrapping="Wrap" />
+                    <v:Setting Label="{l:T 'Workflow (optional)'}" Hint="{l:T 'Empty: the text to image workflow of the program. Your own must be exported with “Export (API)” in ComfyUI.'}">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <TextBox Text="{Binding ComfyWorkflowPath}" PlaceholderText="{l:T 'Path of the workflow (.json)'}" />
+                            <Button Grid.Column="1" Content="{l:T 'BROWSE…'}" Click="BrowseWorkflow_Click" />
+                            <Button Grid.Column="2" Content="{l:T 'READ ITS SETTINGS'}" Command="{Binding LoadWorkflowCommand}" />
+                        </Grid>
+                    </v:Setting>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+                <StackPanel Spacing="14">
+                    <TextBlock Classes="section" Text="{l:T '2. The picture'}" />
+                    <v:Setting Label="{l:T 'Description'}" Hint="{l:T 'What must be seen: subject, place, light, style. Most models understand English best.'}">
+                        <TextBox Text="{Binding ComfyPrompt}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64" PlaceholderText="{l:T 'For example: a lighthouse at sunrise, watercolor'}" />
+                    </v:Setting>
+                    <v:Setting Label="{l:T 'To avoid'}" Hint="{l:T 'What must not appear in the picture.'}">
+                        <TextBox Text="{Binding ComfyNegativePrompt}" TextWrapping="Wrap" PlaceholderText="{l:T 'For example: blurry, text, watermark'}" />
+                    </v:Setting>
+                    <v:Setting Label="{l:T 'Image model (checkpoint)'}" Hint="{l:T 'The models installed in ComfyUI. The list is filled by CHECK THE CONNECTION.'}">
+                        <ComboBox ItemsSource="{Binding ComfyCheckpoints}" SelectedItem="{Binding ComfyCheckpoint}" HorizontalAlignment="Stretch" PlaceholderText="{l:T 'First model found'}" />
+                    </v:Setting>
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="14">
+                        <v:Setting Label="{l:T 'Width'}" Hint="{l:T '512 for SD 1.5, 1024 for SDXL.'}">
+                            <NumericUpDown Value="{Binding ComfyWidth}" Minimum="64" Maximum="4096" Increment="64" FormatString="0" />
+                        </v:Setting>
+                        <v:Setting Grid.Column="1" Label="{l:T 'Height'}" Hint="{l:T 'Multiple of 8. Larger is slower.'}">
+                            <NumericUpDown Value="{Binding ComfyHeight}" Minimum="64" Maximum="4096" Increment="64" FormatString="0" />
+                        </v:Setting>
+                        <v:Setting Grid.Column="2" Label="{l:T 'Number of pictures'}" Hint="{l:T 'Drawn together, with more memory.'}">
+                            <NumericUpDown Value="{Binding ComfyCount}" Minimum="1" Maximum="16" FormatString="0" />
+                        </v:Setting>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+                <StackPanel Spacing="14">
+                    <TextBlock Classes="section" Text="{l:T '3. The drawing'}" />
+                    <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+                        <v:Setting Label="{l:T 'Steps'}" Hint="{l:T '20 to 30: more detail, but slower.'}">
+                            <NumericUpDown Value="{Binding ComfySteps}" Minimum="1" Maximum="200" FormatString="0" />
+                        </v:Setting>
+                        <v:Setting Grid.Column="1" Label="{l:T 'Fidelity to the text (CFG)'}" Hint="{l:T '7 is usual. Low: more freedom.'}">
+                            <NumericUpDown Value="{Binding ComfyGuidance}" Minimum="0" Maximum="30" Increment="0.5" FormatString="0.0" />
+                        </v:Setting>
+                        <v:Setting Grid.Column="2" Label="{l:T 'Change of the image (denoise)'}" Hint="{l:T 'Only for your own image to image workflows.'}">
+                            <NumericUpDown Value="{Binding ComfyDenoise}" Minimum="0" Maximum="1" Increment="0.05" FormatString="0.00" />
+                        </v:Setting>
+                        <v:Setting Grid.Row="1" Label="{l:T 'Method (sampler)'}" Hint="{l:T 'euler suits everyone; dpmpp_2m is often finer.'}">
+                            <ComboBox ItemsSource="{Binding ComfySamplers}" SelectedItem="{Binding ComfySampler}" HorizontalAlignment="Stretch" />
+                        </v:Setting>
+                        <v:Setting Grid.Row="1" Grid.Column="1" Label="{l:T 'Rhythm (scheduler)'}" Hint="{l:T 'normal, or karras with dpmpp_2m.'}">
+                            <ComboBox ItemsSource="{Binding ComfySchedulers}" SelectedItem="{Binding ComfyScheduler}" HorizontalAlignment="Stretch" />
+                        </v:Setting>
+                        <v:Setting Grid.Row="1" Grid.Column="2" Label="{l:T 'Seed'}" Hint="{l:T 'The same number makes the same picture again.'}">
+                            <NumericUpDown Value="{Binding ComfySeed}" Minimum="0" Maximum="9007199254740991" FormatString="0" IsEnabled="{Binding !ComfyRandomSeed}" />
+                        </v:Setting>
+                    </Grid>
+                    <CheckBox IsChecked="{Binding ComfyRandomSeed}" Content="{l:T 'New random seed for each generation'}" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button Classes="primary" Content="{l:T 'GENERATE'}" Command="{Binding QueueComfyWorkflowCommand}" />
+                <Button Content="{l:T 'CANCEL'}" Command="{Binding QueueComfyWorkflowCancelCommand}" IsVisible="{Binding QueueComfyWorkflowCommand.IsRunning}" Padding="16,10" />
+                <Button Content="{l:T 'OPEN THE FOLDER'}" Command="{Binding OpenOutsideCommand}" CommandParameter="{Binding SelectedProject.DataLake.OutputsPath}" Padding="16,10" />
+                <ProgressBar IsIndeterminate="True" Width="180" Height="4" VerticalAlignment="Center" IsVisible="{Binding QueueComfyWorkflowCommand.IsRunning}" />
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding ComfyImages}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel ItemSpacing="10" LineSpacing="10" /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="sys:String">
+                        <Image Source="{Binding Converter={x:Static l:Converters.Picture}}" Width="280" Stretch="Uniform" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
