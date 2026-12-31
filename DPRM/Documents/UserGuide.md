@@ -4,15 +4,17 @@
 
 This guide goes from the first start to the exported file. The example uses the free test service `jsonplaceholder.typicode.com`, which needs no key.
 
-## 1. Start DPRM
+## 1. Install and start DPRM
 
-You need the .NET 11 SDK. From the root of the repository:
+Take the installer of your system in [DPRM/Installation](../Installation/README.md): one file for Windows, Linux or macOS, which needs neither .NET nor administrator rights. Choose your language, click **Install**, then start DPRM from your desktop.
+
+Your browser opens DPRM by itself. From the source code, with the .NET 11 SDK and from the root of the repository:
 
 ```
 dotnet run --project DPRM\GBNews_PRJ1.csproj
 ```
 
-Open the address shown in the terminal, `http://localhost:5167` by default. The database is created at the first start.
+The address is `http://localhost:5167`. The database is created at the first start.
 
 ## 2. Create an account and a workspace
 

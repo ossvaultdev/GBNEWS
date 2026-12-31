@@ -69,6 +69,8 @@ Dans un modèle combiné, la réponse d'un modèle va au suivant, choisit lequel
 
 L'interface existe en français et en anglais, avec les boutons **FR** et **EN** de l'en-tête. Des textes foncés sur des cartes claires, sous un en-tête bleu nuit, gardent chaque libellé lisible.
 
+Un [installateur](../../Installation/README.fr.md) pour chaque système, Windows, Linux et macOS, met OmniAI Studio sur votre ordinateur sans .NET ni droits d'administrateur.
+
 OmniAI Studio est écrit en C# avec .NET 11, Avalonia, Entity Framework Core, SQLite, Whisper.net et ONNX Runtime.
 
 - Ollama et ComfyUI sont des programmes séparés, que vous installez vous-même.

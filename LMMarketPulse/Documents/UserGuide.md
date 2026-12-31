@@ -4,9 +4,11 @@
 
 This guide shows how to load a price, calculate a forecast, and read the news and the economic data around it.
 
-## 1. Start the application
+## 1. Install and start the application
 
-You need the .NET 11 SDK and an internet connection. From the root of the repository:
+Take the installer of your system in [LMMarketPulse/Installation](../Installation/README.md): one file for Windows, Linux or macOS, which needs neither .NET nor administrator rights. Choose your language, click **Install**, then start LM Market Pulse from your desktop. You need an internet connection.
+
+From the source code, with the .NET 11 SDK and from the root of the repository:
 
 ```
 dotnet run --project LMMarketPulse\LMMarketPulse.csproj

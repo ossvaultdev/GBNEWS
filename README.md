@@ -14,19 +14,23 @@ This repository contains four independent .NET 11 applications:
 DPRM, LM Market Pulse and OmniAI Studio are in English and in French: the **FR** and **EN** buttons change the
 language at any time.
 
+Each project has its installers for Windows, Linux and macOS, which need neither .NET nor administrator rights:
+[DPRM](./DPRM/Installation/README.md) · [LM Market Pulse](./LMMarketPulse/Installation/README.md) ·
+[OmniAI Studio](./OmniAIStudio/Installation/README.md) · [MCPSoftMaker](./MCPSoftMaker/Installation/README.md).
+
 This repository is developed by Antonio Scrima.
 
 ## Getting started
 
-You need the .NET 11 SDK. Each project's README lists its other prerequisites.
+To build the programs from the source code, you need the .NET 11 SDK. Each project's README lists its other prerequisites.
 
 ```powershell
 git clone https://github.com/ossvaultdev/GBNEWS.git
 cd GBNEWS
 ```
 
-`OmniAIStudio.slnx` contains DPRM, LM Market Pulse and OmniAI Studio. MCPSoftMaker has its
-own [installers](./MCPSoftMaker/Installation/README.md). Build everything and run
+`OmniAIStudio.slnx` contains DPRM, LM Market Pulse and OmniAI Studio. The source code of MCPSoftMaker
+is in a private repository. Build everything and run
 the tests with:
 
 ```powershell
@@ -58,6 +62,12 @@ en français : [description](./DPRM/Documents/fr/Description.md) ([PDF](./DPRM/D
 [guide](./DPRM/Documents/fr/UserGuide.md) ([PDF](./DPRM/Documents/fr/UserGuide.pdf)) ·
 [PowerPoint](./DPRM/DPRM_Description_FR.pptx)
 
+Installers: [Windows](./DPRM/Installation/WINDOWS/DPRMSetup.exe) · [Linux x64](./DPRM/Installation/LINUX/DPRMSetup) ·
+[macOS Apple silicon](./DPRM/Installation/MACOS/DPRMSetup-AppleSilicon) · [macOS Intel](./DPRM/Installation/MACOS/DPRMSetup-Intel) —
+[how to install](./DPRM/Installation/README.md) · [comment installer](./DPRM/Installation/README.fr.md)
+
+From the source code:
+
 ```powershell
 dotnet run --project DPRM\GBNews_PRJ1.csproj
 ```
@@ -87,6 +97,12 @@ Documents: [description](./LMMarketPulse/Documents/Description.md) ([PDF](./LMMa
 en français : [description](./LMMarketPulse/Documents/fr/Description.md) ([PDF](./LMMarketPulse/Documents/fr/Description.pdf)) ·
 [guide](./LMMarketPulse/Documents/fr/UserGuide.md) ([PDF](./LMMarketPulse/Documents/fr/UserGuide.pdf)) ·
 [PowerPoint](./LMMarketPulse/LMMarketPulse_Description_FR.pptx)
+
+Installers: [Windows](./LMMarketPulse/Installation/WINDOWS/LMMarketPulseSetup.exe) · [Linux x64](./LMMarketPulse/Installation/LINUX/LMMarketPulseSetup) ·
+[macOS Apple silicon](./LMMarketPulse/Installation/MACOS/LMMarketPulseSetup-AppleSilicon) · [macOS Intel](./LMMarketPulse/Installation/MACOS/LMMarketPulseSetup-Intel) —
+[how to install](./LMMarketPulse/Installation/README.md) · [comment installer](./LMMarketPulse/Installation/README.fr.md)
+
+From the source code:
 
 ```powershell
 dotnet run --project LMMarketPulse\LMMarketPulse.csproj
@@ -120,6 +136,12 @@ Documents: [description](./OmniAIStudio/Documents/Description.md) ([PDF](./OmniA
 en français : [description](./OmniAIStudio/Documents/fr/Description.md) ([PDF](./OmniAIStudio/Documents/fr/Description.pdf)) ·
 [guide](./OmniAIStudio/Documents/fr/UserGuide.md) ([PDF](./OmniAIStudio/Documents/fr/UserGuide.pdf)) ·
 [PowerPoint](./OmniAIStudio/OmniAIStudio_Description_FR.pptx)
+
+Installers: [Windows](./OmniAIStudio/Installation/WINDOWS/OmniAIStudioSetup.exe) · [Linux x64](./OmniAIStudio/Installation/LINUX/OmniAIStudioSetup) ·
+[macOS Apple silicon](./OmniAIStudio/Installation/MACOS/OmniAIStudioSetup-AppleSilicon) · [macOS Intel](./OmniAIStudio/Installation/MACOS/OmniAIStudioSetup-Intel) —
+[how to install](./OmniAIStudio/Installation/README.md) · [comment installer](./OmniAIStudio/Installation/README.fr.md)
+
+From the source code:
 
 ```powershell
 dotnet run --project OmniAIStudio\src\OmniAI.Desktop\OmniAI.Desktop.csproj
@@ -232,5 +254,6 @@ distributing it requires prior written permission: see [LICENSE](./LICENSE).
 As an exception, you may install and use MCPSoftMaker from its published
 [installers](./MCPSoftMaker/Installation), for personal use or to evaluate it. Professional use
 requires prior written permission.
+This exception does not cover the installers of DPRM, LM Market Pulse and OmniAI Studio: ask the author for permission.
 Third-party components, such as Bootstrap and jQuery in DPRM, remain under their
 own licenses.

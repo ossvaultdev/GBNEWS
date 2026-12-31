@@ -57,6 +57,8 @@ On peut exporter toutes les tables dans un seul fichier, ou une seule table.
 
 L'interface existe en français et en anglais. Les boutons **FR** et **EN** de l'en-tête la changent à tout moment, et le choix est mémorisé.
 
+Un [installateur](../../Installation/README.fr.md) pour chaque système, Windows, Linux et macOS, met DPRM sur votre ordinateur sans .NET ni droits d'administrateur.
+
 DPRM est écrit en C# avec .NET 11, ASP.NET Core Razor Pages, ASP.NET Core Identity, Entity Framework Core et SQLite.
 
 - Une table contient jusqu'à 50 000 lignes. L'écran montre les 100 premières ; les exports les contiennent toutes.

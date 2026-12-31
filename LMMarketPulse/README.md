@@ -21,7 +21,17 @@ English and in French.
 | --- | --- | --- |
 | Description, 3–4 pages | [Page](Documents/Description.md) · [PDF](Documents/Description.pdf) | [Page](Documents/fr/Description.md) · [PDF](Documents/fr/Description.pdf) |
 | User guide, 4 pages | [Page](Documents/UserGuide.md) · [PDF](Documents/UserGuide.pdf) | [Page](Documents/fr/UserGuide.md) · [PDF](Documents/fr/UserGuide.pdf) |
+| Installation | [Page](Installation/README.md) | [Page](Installation/README.fr.md) |
 | Presentation | [PowerPoint](LMMarketPulse_Description_EN.pptx) · [PDF](LMMarketPulse_Description_EN.pdf) | [PowerPoint](LMMarketPulse_Description_FR.pptx) · [PDF](LMMarketPulse_Description_FR.pdf) |
+
+## Install
+
+One file installs LM Market Pulse, without .NET or administrator rights:
+[Windows](Installation/WINDOWS/LMMarketPulseSetup.exe) ·
+[Linux x64](Installation/LINUX/LMMarketPulseSetup) ·
+[macOS Apple silicon](Installation/MACOS/LMMarketPulseSetup-AppleSilicon) ·
+[macOS Intel](Installation/MACOS/LMMarketPulseSetup-Intel).
+The [installation page](Installation/README.md) explains each step, the updates and the removal.
 
 ## At a glance
 
@@ -143,7 +153,7 @@ automatically.
 - data from Yahoo Finance, Binance, BEA, BLS, DBnomics, Census Bureau, Federal Reserve, FRED and
   Google News RSS.
 
-## Build and run
+## Build and run from the source code
 
 From the root of the repository:
 
@@ -163,6 +173,8 @@ Run the tests of the window, the charts and the languages:
 ```powershell
 dotnet test LMMarketPulse\tests\LMMarketPulse.Tests
 ```
+
+The [`Installation`](Installation/README.md) folder holds the installers, which need no SDK.
 
 **Prerequisites:** the .NET 11 SDK; internet access for the data sources and the first download of
 Chronos‑Bolt‑Tiny; Avalonia's runtime dependencies for your platform.

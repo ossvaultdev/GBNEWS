@@ -1,0 +1,3 @@
+# The installers, and the lists with which sha256sum checks them.
+*/Installation/*/* binary
+*/Installation/SHA256SUMS text eol=lf

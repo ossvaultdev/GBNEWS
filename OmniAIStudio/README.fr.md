@@ -16,7 +16,19 @@ français et en anglais.
 | --- | --- | --- |
 | Description, 3 à 4 pages | [Page](Documents/fr/Description.md) · [PDF](Documents/fr/Description.pdf) | [Page](Documents/Description.md) · [PDF](Documents/Description.pdf) |
 | Guide d'utilisation, 4 pages | [Page](Documents/fr/UserGuide.md) · [PDF](Documents/fr/UserGuide.pdf) | [Page](Documents/UserGuide.md) · [PDF](Documents/UserGuide.pdf) |
+| Installation | [Page](Installation/README.fr.md) | [Page](Installation/README.md) |
 | Présentation | [PowerPoint](OmniAIStudio_Description_FR.pptx) · [PDF](OmniAIStudio_Description_FR.pdf) | [PowerPoint](OmniAIStudio_Description_EN.pptx) · [PDF](OmniAIStudio_Description_EN.pdf) |
+
+## Installer
+
+Un seul fichier installe OmniAI Studio, sans .NET ni droits d'administrateur :
+[Windows](Installation/WINDOWS/OmniAIStudioSetup.exe) ·
+[Linux x64](Installation/LINUX/OmniAIStudioSetup) ·
+[macOS puce Apple](Installation/MACOS/OmniAIStudioSetup-AppleSilicon) ·
+[macOS Intel](Installation/MACOS/OmniAIStudioSetup-Intel).
+La [page d'installation](Installation/README.fr.md) explique chaque étape, les mises à jour et la suppression.
+
+## La fenêtre
 
 La fenêtre est une barre d'onglets — **Projets**, **Chat et vision**, **Modèles**, **Jeux de données**,
 **Audio**, **Génération d'images**, **CRÉATION** — sous un en‑tête bleu nuit qui contient le projet actif et les boutons **FR** /
@@ -160,7 +172,7 @@ façons :
 
 La solution compte quatre projets d'application et un projet de tests.
 
-## Compiler et lancer
+## Compiler et lancer depuis le code source
 
 Dans VS Code, lancez la tâche **OmniAI Studio: Run**, ou depuis la racine du dépôt :
 
@@ -189,6 +201,7 @@ dotnet test OmniAIStudio.slnx
 - `src/OmniAI.Engines` — téléchargements HTTP reprenables avec vérification SHA‑256, les clients
   Ollama et ComfyUI, la transcription avec Whisper.net, ONNX Runtime et le serveur des modèles créés.
 - `src/OmniAI.Desktop` — l'interface Avalonia et les ViewModels CommunityToolkit.Mvvm.
+- `Installation` — les installateurs pour Windows, Linux et macOS.
 - `tests/OmniAI.Data.Tests` — tests des projets, téléchargements, du catalogue, des jeux de données, de
   l'audio, des clients HTTP, des modèles créés, de leurs fichiers ONNX et de leur serveur, et des langues.
 

@@ -5,7 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="$(OnnxRuntimeVersion)" />
     <PackageReference Include="Whisper.net" Version="1.8.1" />
     <PackageReference Include="Whisper.net.Runtime" Version="1.8.1" />
   </ItemGroup>
@@ -14,6 +14,8 @@
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- The installer for the Macs with an Intel processor asks for 1.23.2, the last version with their library. -->
+    <OnnxRuntimeVersion Condition="'$(OnnxRuntimeVersion)' == ''">1.32.0</OnnxRuntimeVersion>
   </PropertyGroup>
 
 </Project>

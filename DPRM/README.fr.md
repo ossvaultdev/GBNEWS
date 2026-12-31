@@ -19,7 +19,17 @@ copie : les données acquises ne changent jamais.
 | --- | --- | --- |
 | Description, 3 à 4 pages | [Page](Documents/fr/Description.md) · [PDF](Documents/fr/Description.pdf) | [Page](Documents/Description.md) · [PDF](Documents/Description.pdf) |
 | Guide d'utilisation, 4 pages | [Page](Documents/fr/UserGuide.md) · [PDF](Documents/fr/UserGuide.pdf) | [Page](Documents/UserGuide.md) · [PDF](Documents/UserGuide.pdf) |
+| Installation | [Page](Installation/README.fr.md) | [Page](Installation/README.md) |
 | Présentation | [PowerPoint](DPRM_Description_FR.pptx) · [PDF](DPRM_Description_FR.pdf) | [PowerPoint](DPRM_Description_EN.pptx) · [PDF](DPRM_Description_EN.pdf) |
+
+## Installer
+
+Un seul fichier installe DPRM, sans .NET ni droits d'administrateur :
+[Windows](Installation/WINDOWS/DPRMSetup.exe) ·
+[Linux x64](Installation/LINUX/DPRMSetup) ·
+[macOS puce Apple](Installation/MACOS/DPRMSetup-AppleSilicon) ·
+[macOS Intel](Installation/MACOS/DPRMSetup-Intel).
+La [page d'installation](Installation/README.fr.md) explique chaque étape, les mises à jour et la suppression.
 
 ## Le flux en trois étapes
 
@@ -100,7 +110,7 @@ Exportez toutes les tables validées ensemble, ou une seule :
 - Entity Framework Core et SQLite
 - HTML et CSS (Bootstrap)
 
-## Compiler et lancer
+## Compiler et lancer depuis le code source
 
 ```powershell
 git clone https://github.com/ossvaultdev/GBNEWS.git
@@ -155,6 +165,7 @@ base SQLite locale. `App_Data/` est ignoré par Git : ne le partagez pas et ne l
 - `Localization/` — les textes anglais et français.
 - `tests/DPRM.Tests` — tests des tables, des pages et des langues.
 - `Documents/` — description, guide d'utilisation et images.
+- `Installation/` — les installateurs pour Windows, Linux et macOS.
 - `App_Data/` — la base SQLite locale (`gbnews.db`), créée au démarrage si besoin.
 - `wwwroot/` — feuilles de style et ressources statiques.
 - `Program.cs` — services, authentification, SQLite et le pipeline HTTP.

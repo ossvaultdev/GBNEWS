@@ -23,7 +23,17 @@ français et en anglais.
 | --- | --- | --- |
 | Description, 3 à 4 pages | [Page](Documents/fr/Description.md) · [PDF](Documents/fr/Description.pdf) | [Page](Documents/Description.md) · [PDF](Documents/Description.pdf) |
 | Guide d'utilisation, 4 pages | [Page](Documents/fr/UserGuide.md) · [PDF](Documents/fr/UserGuide.pdf) | [Page](Documents/UserGuide.md) · [PDF](Documents/UserGuide.pdf) |
+| Installation | [Page](Installation/README.fr.md) | [Page](Installation/README.md) |
 | Présentation | [PowerPoint](LMMarketPulse_Description_FR.pptx) · [PDF](LMMarketPulse_Description_FR.pdf) | [PowerPoint](LMMarketPulse_Description_EN.pptx) · [PDF](LMMarketPulse_Description_EN.pdf) |
+
+## Installer
+
+Un seul fichier installe LM Market Pulse, sans .NET ni droits d'administrateur :
+[Windows](Installation/WINDOWS/LMMarketPulseSetup.exe) ·
+[Linux x64](Installation/LINUX/LMMarketPulseSetup) ·
+[macOS puce Apple](Installation/MACOS/LMMarketPulseSetup-AppleSilicon) ·
+[macOS Intel](Installation/MACOS/LMMarketPulseSetup-Intel).
+La [page d'installation](Installation/README.fr.md) explique chaque étape, les mises à jour et la suppression.
 
 ## En un coup d'œil
 
@@ -152,7 +162,7 @@ pas mis à jour automatiquement.
 - données de Yahoo Finance, Binance, BEA, BLS, DBnomics, Census Bureau, Réserve fédérale, FRED et le
   flux RSS Google News.
 
-## Compiler et lancer
+## Compiler et lancer depuis le code source
 
 Depuis la racine du dépôt :
 
@@ -172,6 +182,8 @@ Lancer les tests de la fenêtre, des graphiques et des langues :
 ```powershell
 dotnet test LMMarketPulse\tests\LMMarketPulse.Tests
 ```
+
+Le dossier [`Installation`](Installation/README.fr.md) contient les installateurs, qui ne demandent pas de SDK.
 
 **Prérequis :** le SDK .NET 11 ; un accès internet pour les sources de données et le premier
 téléchargement de Chronos‑Bolt‑Tiny ; les dépendances d'exécution d'Avalonia pour votre plateforme.
