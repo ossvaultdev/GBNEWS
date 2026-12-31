@@ -6,9 +6,9 @@ This repository contains four independent .NET 11 applications:
 
 | Project | Type | Purpose | Documentation |
 | --- | --- | --- | --- |
-| **DPRMS** | Web (ASP.NET Core Razor Pages) | Acquire data from APIs, transform it, and export it | [DPRMS/README.md](./DPRMS/README.md) |
-| **LM Market Pulse** | Desktop (Avalonia) | Analyze and forecast market series, with news and macroeconomic data | [LMMarketPulse/README.md](./LMMarketPulse/README.md) |
-| **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects and use local models | [OmniAIStudio/README.md](./OmniAIStudio/README.md) |
+| **DPRMS** | Web (ASP.NET Core Razor Pages) | Acquire data from APIs, transform it, and export it | [English](./DPRMS/README.md) · [Français](./DPRMS/README.fr.md) |
+| **LM Market Pulse** | Desktop (Avalonia) | Analyze and forecast market series, with news and macroeconomic data | [English](./LMMarketPulse/README.md) · [Français](./LMMarketPulse/README.fr.md) |
+| **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects and use local models | [English](./OmniAIStudio/README.md) · [Français](./OmniAIStudio/README.fr.md) |
 | **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with a visual screen, try them at once, and have them written with or without Claude Code | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
 
 This repository is developed by Antonio Scrima.
