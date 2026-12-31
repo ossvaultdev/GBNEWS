@@ -56,4 +56,4 @@ Your data is outside the program folder, and the installer never deletes it: `%L
 
 ## Conditions of use
 
-LM Market Pulse is © Antonio Scrima, all rights reserved. Its use requires the written permission of its author: see [LICENSE](../../LICENSE).
+LM Market Pulse is © Antonio Scrima, all rights reserved. You may install and use LM Market Pulse for personal use or to evaluate it. Professional use requires the prior written permission of its author: see [LICENSE](../../LICENSE).

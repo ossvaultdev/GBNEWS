@@ -56,4 +56,4 @@ Vos données sont hors du dossier du programme, et l'installateur ne les supprim
 
 ## Conditions d'utilisation
 
-LM Market Pulse est © Antonio Scrima, tous droits réservés. Son utilisation demande l'autorisation écrite de son auteur : voir [LICENSE](../../LICENSE).
+LM Market Pulse est © Antonio Scrima, tous droits réservés. Vous pouvez installer et utiliser LM Market Pulse pour un usage personnel ou pour l'évaluer. Un usage professionnel demande l'autorisation écrite préalable de son auteur : voir [LICENSE](../../LICENSE).

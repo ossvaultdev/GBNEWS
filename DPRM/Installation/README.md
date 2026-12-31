@@ -54,4 +54,4 @@ Your accounts and workspaces are in `App_Data/gbnews.db`, in the program folder.
 
 ## Conditions of use
 
-DPRM is © Antonio Scrima, all rights reserved. Its use requires the written permission of its author: see [LICENSE](../../LICENSE).
+DPRM is © Antonio Scrima, all rights reserved. You may install and use DPRM for personal use or to evaluate it. Professional use requires the prior written permission of its author: see [LICENSE](../../LICENSE).

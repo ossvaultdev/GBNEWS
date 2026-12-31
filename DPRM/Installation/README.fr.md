@@ -54,4 +54,4 @@ Vos comptes et vos espaces de travail sont dans `App_Data/gbnews.db`, dans le do
 
 ## Conditions d'utilisation
 
-DPRM est © Antonio Scrima, tous droits réservés. Son utilisation demande l'autorisation écrite de son auteur : voir [LICENSE](../../LICENSE).
+DPRM est © Antonio Scrima, tous droits réservés. Vous pouvez installer et utiliser DPRM pour un usage personnel ou pour l'évaluer. Un usage professionnel demande l'autorisation écrite préalable de son auteur : voir [LICENSE](../../LICENSE).

@@ -56,4 +56,4 @@ Your projects are outside the program folder, and the installer never deletes th
 
 ## Conditions of use
 
-OmniAI Studio is © Antonio Scrima, all rights reserved. Its use requires the written permission of its author: see [LICENSE](../../LICENSE).
+OmniAI Studio is © Antonio Scrima, all rights reserved. You may install and use OmniAI Studio for personal use or to evaluate it. Professional use requires the prior written permission of its author: see [LICENSE](../../LICENSE).

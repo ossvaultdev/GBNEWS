@@ -56,4 +56,4 @@ Vos projets sont hors du dossier du programme, et l'installateur ne les supprime
 
 ## Conditions d'utilisation
 
-OmniAI Studio est © Antonio Scrima, tous droits réservés. Son utilisation demande l'autorisation écrite de son auteur : voir [LICENSE](../../LICENSE).
+OmniAI Studio est © Antonio Scrima, tous droits réservés. Vous pouvez installer et utiliser OmniAI Studio pour un usage personnel ou pour l'évaluer. Un usage professionnel demande l'autorisation écrite préalable de son auteur : voir [LICENSE](../../LICENSE).

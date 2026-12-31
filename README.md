@@ -251,9 +251,9 @@ Copyright (c) 2026 Antonio Scrima. All rights reserved.
 
 The source code is available for viewing only. Using, copying, modifying or
 distributing it requires prior written permission: see [LICENSE](./LICENSE).
-As an exception, you may install and use MCPSoftMaker from its published
-[installers](./MCPSoftMaker/Installation), for personal use or to evaluate it. Professional use
-requires prior written permission.
-This exception does not cover the installers of DPRM, LM Market Pulse and OmniAI Studio: ask the author for permission.
+As an exception, you may install and use the four programs from their published installers
+([MCPSoftMaker](./MCPSoftMaker/Installation), [DPRM](./DPRM/Installation),
+[LM Market Pulse](./LMMarketPulse/Installation), [OmniAI Studio](./OmniAIStudio/Installation)),
+for personal use or to evaluate them. Professional use requires prior written permission.
 Third-party components, such as Bootstrap and jQuery in DPRM, remain under their
 own licenses.
