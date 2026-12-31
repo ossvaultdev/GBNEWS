@@ -7,6 +7,8 @@
     <RootNamespace>LMMarketPulse</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <DefaultItemExcludes>$(DefaultItemExcludes);tests/**</DefaultItemExcludes>
+    <!-- The installer for the Macs with an Intel processor asks for 1.23.2, the last version with their library. -->
+    <OnnxRuntimeVersion Condition="'$(OnnxRuntimeVersion)' == ''">1.32.0</OnnxRuntimeVersion>
   </PropertyGroup>
     
   <ItemGroup>
@@ -15,7 +17,7 @@
     <PackageReference Include="Avalonia.Themes.Fluent2" Version="12.2.2" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
     <PackageReference Include="LiveChartsCore.SkiaSharpView.Avalonia" Version="2.2.0" />
-    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="$(OnnxRuntimeVersion)" />
     <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
       <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
