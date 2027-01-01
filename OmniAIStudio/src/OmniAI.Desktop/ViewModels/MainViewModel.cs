@@ -236,6 +236,8 @@ public partial class MainViewModel : ViewModelBase
         IsCreatingProject = false;
     }
 
+    private int _refreshToken;
+
     private async Task RefreshProjectFilesAsync()
     {
         if (SelectedProject is not { } project)
@@ -243,11 +245,15 @@ public partial class MainViewModel : ViewModelBase
             return;
         }
 
+        // Two refreshes can overlap (e.g. the one started when the project opens and the one after a
+        // download). Only the most recent one may apply its file lists, so a slower, older read cannot
+        // overwrite a newer one with a list taken before a file was added.
+        var token = Interlocked.Increment(ref _refreshToken);
         var models = await _workspaceService.GetFilesAsync(project, "raw_models");
         var datasets = await _workspaceService.GetFilesAsync(project, "datasets");
-        if (!ReferenceEquals(project, SelectedProject))
+        if (token != Volatile.Read(ref _refreshToken) || !ReferenceEquals(project, SelectedProject))
         {
-            // Another project was selected in the meantime.
+            // A newer refresh has started, or another project was selected in the meantime.
             return;
         }
 
@@ -265,6 +271,10 @@ public partial class MainViewModel : ViewModelBase
         {
             WhisperModelPath = AudioModels[0].FullPath;
         }
+
+        // Keep the chosen model in step with the path against the list that was just rebuilt, whatever
+        // the order in which the path and the list were set.
+        SelectAudioModelFromPath();
 
         Replace(
             Collections,

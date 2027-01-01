@@ -91,9 +91,12 @@ public partial class MainViewModel
         }
     }
 
-    partial void OnWhisperModelPathChanged(string value) =>
+    partial void OnWhisperModelPathChanged(string value) => SelectAudioModelFromPath();
+
+    /// <summary>Keeps the chosen audio model in step with the Whisper path, against the current list.</summary>
+    private void SelectAudioModelFromPath() =>
         SelectedAudioModel = AudioModels.FirstOrDefault(
-            model => string.Equals(model.FullPath, CleanPath(value), StringComparison.OrdinalIgnoreCase));
+            model => string.Equals(model.FullPath, CleanPath(WhisperModelPath), StringComparison.OrdinalIgnoreCase));
 
     partial void OnAudioFilePathChanged(string value)
     {
