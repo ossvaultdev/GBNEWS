@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
 using System.Text;
+using OmniAI.Core;
 using OmniAI.Core.DTOs;
 using OmniAI.Core.Interfaces;
 using OmniAI.Core.Localization;
@@ -29,10 +30,7 @@ public sealed class HttpModelDownloader(HttpClient httpClient) : IModelDownloade
             throw new ArgumentException(UiText.T("The address must use HTTP or HTTPS."), nameof(source));
         }
 
-        if (string.IsNullOrWhiteSpace(fileName)
-            || Path.GetFileName(fileName) != fileName
-            || fileName is "." or ".."
-            || fileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
+        if (!PortableFile.IsSimpleName(fileName))
         {
             throw new ArgumentException(UiText.T("The file name must be a simple name."), nameof(fileName));
         }

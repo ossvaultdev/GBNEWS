@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using OmniAI.Core;
 using OmniAI.Core.Domain;
 using OmniAI.Core.DTOs;
 using OmniAI.Core.Localization;
@@ -238,7 +239,7 @@ internal sealed class DatasetImporter(string datasetsPath, DatasetImportOptions 
 
     private static string FolderName(string name)
     {
-        var invalid = Path.GetInvalidFileNameChars();
+        var invalid = PortableFile.InvalidNameChars;
         var clean = new string(name.Trim().Select(character => invalid.Contains(character) ? '-' : character).ToArray());
         return clean.Trim('.', ' ');
     }

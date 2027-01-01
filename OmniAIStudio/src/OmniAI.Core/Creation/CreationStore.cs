@@ -185,10 +185,22 @@ public sealed class CreationStore(string folder)
         }
     }
 
+    /// <summary>
+    /// The folder of an existing model whose name matches ignoring case, or null. Names are meant to be
+    /// unique ignoring case; relying on the file system would miss a clash on Linux and macOS, where it
+    /// is case-sensitive.
+    /// </summary>
+    private string? ExistingFolder(string name) =>
+        Directory.Exists(folder)
+            ? Directory.EnumerateDirectories(folder).FirstOrDefault(path =>
+                Path.GetFileName(path).Equals(name, StringComparison.OrdinalIgnoreCase)
+                && File.Exists(Path.Combine(path, CardFile)))
+            : null;
+
     private void CheckKind(CreationCard card)
     {
         CheckName(card.Name);
-        if (File.Exists(Path.Combine(folder, card.Name, CardFile)) && Find(card.Name) is var before && before.Kind != card.Kind)
+        if (ExistingFolder(card.Name) is { } existing && Read(existing).Kind != card.Kind)
         {
             throw new InvalidDataException(UiText.F("A model of another kind is already named {0}. Choose another name.", card.Name));
         }
