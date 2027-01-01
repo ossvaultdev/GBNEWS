@@ -2,7 +2,7 @@
 
 *[Français](fr/Description.md) · [User guide](UserGuide.md)*
 
-DPRM (Data Product Refined Management) collects data from web APIs, turns it into clean tables and exports them for your applications. It is a web application that you run on your own computer or server. Each user signs in and works in private workspaces.
+DPRM (Data Product Refined Management) collects data from web APIs and from your files, turns it into clean tables, completes it with AI models and exports it for your applications. It is a web application that you run on your own computer or server. Each user signs in and works in private workspaces.
 
 ![The DPRM home page](images/home.png)
 
@@ -13,7 +13,7 @@ Many services publish their data through a web API, but the answer is often a de
 | Step | What you do | What you get |
 | --- | --- | --- |
 | **Acquisition** | Save web requests and run them | One table for each level of the answer |
-| **Transformation** | Rename, calculate, filter, group, cross and delete | Clean tables, without changing the acquired data |
+| **Transformation** | Rename, calculate, filter, group, cross, delete, and apply AI models | Clean and enriched tables, without changing the acquired data |
 | **Exploitation** | Choose a format | A SQLite database, XML, JSON or CSV |
 
 ## One screen, four areas
@@ -30,7 +30,7 @@ When an answer holds nested data, DPRM makes one table for each level and shows 
 
 ## Transformation: prepare the data
 
-Transformation shows the same tabs, on a copy of the acquired data. On each table and on each field, **RENAME** and **FUNCTION** are one click away. Tick rows, fields or a whole table to delete them.
+Transformation shows the same tabs, on a copy of the acquired data. On each table and on each field, **RENAME**, **FUNCTION** and **AI** are one click away. Tick rows, fields or a whole table to delete them.
 
 ![The tables in Transformation](images/transformation.png)
 
@@ -42,6 +42,29 @@ Transformation shows the same tabs, on a copy of the acquired data. On each tabl
 | Result in the same field or in a new one | Cross with another table, with the matching rows only or with every row |
 
 **VALIDATION** then sends the tables to Exploitation.
+
+## AI models: a new field in three steps
+
+A calculation cannot say whether a comment is happy, or guess a missing price. An AI model can. An assistant asks three questions: which models, which fields they read, and where the answer goes. Tick several models to compare them side by side. A trial on five rows shows the answers before anything changes.
+
+![A trial with two models: an opinion and a price](images/ai-trial.png)
+
+| Where the model comes from | What it can do | What it needs |
+| --- | --- | --- |
+| **Created from your own table** | Predict a number, sort texts, find groups, answer questions | Nothing else |
+| **A file**, .onnx or .model | What its author trained it for | Nothing else |
+| **A language model (LLM)** of the catalog | Summarize, translate, classify, extract several values from a text | Ollama, free, or another server |
+| **A specialist** | The same, with your role and your examples | Ollama or another server |
+
+When DPRM creates a model, it keeps one row in five aside, then tells you in plain words how often the model is right on them.
+
+![The AI MODELS page](images/ai-models.png)
+
+## Datasets: your own files
+
+**DATASETS** adds CSV, TSV, JSON, JSONL, XML, TXT and MD files beside the acquired data. It shows what each field really contains, and prepares the tables that train a model: split between training, validation and test, long texts cut into chunks, empty cells filled.
+
+![The DATASETS page](images/datasets.png)
 
 ## Exploitation: use the result
 
@@ -59,9 +82,10 @@ The interface is in English and in French. The **FR** and **EN** buttons of the 
 
 One [installer](../Installation/README.md) for each system, Windows, Linux and macOS, puts DPRM on your computer without .NET or administrator rights.
 
-DPRM is written in C# with .NET 11, ASP.NET Core Razor Pages, ASP.NET Core Identity, Entity Framework Core and SQLite.
+DPRM is written in C# with .NET 11, ASP.NET Core Razor Pages, ASP.NET Core Identity, Entity Framework Core, SQLite and ONNX Runtime.
 
 - A table holds up to 50,000 rows. The screen shows the first 100; the exports hold all of them.
 - An answer holds up to 2 million characters, and a request stops after 30 seconds.
 - POST and PUT requests are sent without a body.
+- An AI model can be wrong: read its answers before you use them. With an online server, the values of the chosen fields leave your computer.
 - The headers of the requests, including API keys, are stored without encryption in the local database. Do not share the `App_Data` folder.

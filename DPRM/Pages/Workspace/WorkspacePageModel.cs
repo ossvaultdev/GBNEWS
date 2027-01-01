@@ -1,3 +1,4 @@
+using GBNews_PRJ1.Ai;
 using GBNews_PRJ1.Data;
 using GBNews_PRJ1.Tables;
 using Microsoft.AspNetCore.Authorization;
@@ -22,6 +23,9 @@ public abstract class WorkspacePageModel(ApplicationDbContext db, UserManager<Ap
     public int WorkspaceId { get; set; }
 
     public DprmWorkspace? Workspace { get; protected set; }
+
+    /// <summary>The work of a model that the page shows: in progress, or just finished.</summary>
+    public AiJob? Job { get; protected set; }
 
     /// <summary>A problem found while the page is made. The messages of a finished action use <see cref="Tell"/>.</summary>
     public string? Status { get; protected set; }

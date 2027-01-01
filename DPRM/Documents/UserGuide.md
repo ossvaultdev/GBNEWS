@@ -68,7 +68,42 @@ If you run the requests again, DPRM keeps your changed tables and tells you that
 
 When the tables are ready, press **VALIDATION**.
 
-## 5. Export the result
+## 5. Use your own files
+
+Under **TRANSFORMATION**, open **DATASETS** and press **IMPORT…**.
+
+1. Choose one or several CSV, TSV, JSON, JSONL, XML, TXT or MD files. The first line of a CSV or TSV file must name the columns.
+2. For a text file, choose one row for the whole file, for each line or for each chunk. Press **IMPORT**.
+
+Each table shows its fields with their type, the filled cells and the content. **PREPARE…** then offers three works: split the rows between training, validation and test, cut a long text into chunks, or fill the empty cells.
+
+![The DATASETS page](images/datasets.png)
+
+## 6. Create or add an AI model
+
+Open **AI MODELS**. Nothing has to be installed for the models that you create yourself.
+
+1. Under **Create a model**, press **CREATE…** and choose the goal: a number to predict, a category, groups or answers.
+2. Choose the table and the fields. For a text sorter, give the field with the text and the field with the right category. It needs at least 20 different examples; several hundred give a better result.
+3. Give a name and press **CREATE**. The page follows the work, then shows the quality on the rows kept aside.
+
+![The assistant that creates a model](images/ai-create.png)
+
+For a language model (LLM), install [Ollama](https://ollama.com/download), then press **OPEN THE CATALOG…** and tick one or several models. **Add a model file** takes a .onnx, .gguf or .model file, from your computer or from an address. **Another server** connects LM Studio, Jan, llama.cpp or an online service.
+
+## 7. Apply a model to a table
+
+1. In **TABLES**, press **AI MODEL…** next to the tabs, or **AI** under a field.
+2. Tick one or several models, then press **NEXT**.
+3. Tick the fields that they read. For a language model, write the instruction, for example *Is this comment happy or unhappy? Answer with one word.*
+4. Name the new field, or leave it empty to take the name of the model. For a language model, several names separated by commas give several answers in one pass.
+5. Press **TRY ON 5 ROWS**. When the answers are right, open the assistant again and press **APPLY**.
+
+![The AI assistant](images/ai-apply.png)
+
+The work goes on while you use the other pages, and **STOP** ends it. If you change the table in the meantime, the result goes into a new table and nothing is lost.
+
+## 8. Export the result
 
 Exploitation shows the validated tables.
 
@@ -79,7 +114,7 @@ Exploitation shows the validated tables.
 
 A SQLite file opens in most database tools. A CSV file opens in a spreadsheet.
 
-## 6. If something goes wrong
+## 9. If something goes wrong
 
 | What you see | What to do |
 | --- | --- |
@@ -87,4 +122,6 @@ A SQLite file opens in most database tools. A CSV file opens in a spreadsheet.
 | HTTP 401 or 403 | The service asks for a key. Add it in **Headers**. |
 | The request stops after 30 seconds | Ask for less data with the parameters. |
 | Exploitation says that no table is validated | Press **VALIDATION** in Transformation. |
+| *Ollama is not installed* | Install it from ollama.com/download, then open AI MODELS again. Your own models work without it. |
+| The answers of a model are wrong | Give it more examples, or write a more precise instruction with the list of the allowed answers. |
 | On Windows, SQLite does not load | Install the [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe), then restart. |

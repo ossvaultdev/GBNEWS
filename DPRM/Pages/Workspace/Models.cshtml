@@ -1,0 +1,184 @@
+@page
+@model GBNews_PRJ1.Pages.Workspace.ModelsModel
+@using OmniAI.Core.Creation
+@{
+    Layout = "_FrameLayout";
+    ViewData["Title"] = T("AI MODELS");
+    ViewData["Stage"] = "Transformation";
+    var engines = Url.Page("/Workspace/Models", "Engines", new { workspaceId = Model.WorkspaceId });
+    var hasTables = Model.Tables.Count > 0;
+}
+<partial name="_WorkspaceStatus" model="Model" />
+<partial name="_TransformationNav" model="@("Models")" />
+<partial name="_AiJob" model="Model" />
+<div class="dprm-title-row"><h1>@T("AI MODELS") - @Model.Workspace!.Name</h1></div>
+<p class="dprm-help">@T("Your models serve in every workspace. Create one from a table, add a file, or download a language model; then, in TABLES, press AI MODEL… to use it.")</p>
+
+<div class="model-actions">
+    <section>
+        <h2>@T("Create a model")</h2>
+        <p>@T("It learns from one of your tables, on this computer: predict a number, sort texts, find groups or answer questions.")</p>
+        <button type="button" class="dprm-button ai" data-dialog="trainModel" disabled="@(!hasTables)">@T("CREATE…")</button>
+        @if (!hasTables) { <small>@T("Import a file in DATASETS, or run an acquisition first.")</small> }
+    </section>
+    <section>
+        <h2>@T("Download language models")</h2>
+        <p>@T("Choose one or several LLM of the catalog: Microsoft Phi, Qwen, Llama, Gemma… They run on this computer with Ollama.")</p>
+        <button type="button" class="dprm-button ai" data-dialog="catalog">@T("OPEN THE CATALOG…")</button>
+    </section>
+    <section>
+        <h2>@T("Add a model file")</h2>
+        <p>@T("A .onnx file made by any tool, a .gguf language model, or a .model file of OmniAI Studio: from this computer or from an address.")</p>
+        <div class="dprm-toolbar">
+            <button type="button" class="dprm-button ai" data-dialog="uploadModel">@T("FILE…")</button>
+            <button type="button" class="dprm-button ai" data-dialog="downloadModel">@T("ADDRESS…")</button>
+        </div>
+    </section>
+    <section>
+        <h2>@T("Create a specialist")</h2>
+        <p>@T("Give a role and examples of your tables to a language model: its instruction is ready for the next times.")</p>
+        <button type="button" class="dprm-button ai" data-dialog="specialist">@T("CREATE…")</button>
+    </section>
+</div>
+
+<section class="ai-engine" data-ollama="@engines">
+    <h2>@T("Language models on this computer: Ollama")</h2>
+    <div data-state="running" hidden><strong>@T("Ollama is running.")</strong> @T("Installed models:") <span data-ollama-models></span></div>
+    <div data-state="stopped" hidden>
+        @T("Ollama is installed but stopped.")
+        <form method="post" asp-page-handler="StartOllama" asp-route-workspaceId="@Model.WorkspaceId"><button class="dprm-button dark" type="submit">@T("START OLLAMA")</button></form>
+    </div>
+    <div data-state="missing" hidden>@T("Ollama is free and is not installed on this computer. Install it from its site, then open this page again:") <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">ollama.com/download</a></div>
+    <details>
+        <summary>@T("Another server: LM Studio, Jan, llama.cpp or an online service")</summary>
+        <p>@T("Any server that speaks the OpenAI protocol. With an online service, the values of the rows leave this computer. Models:") <span data-server-models></span></p>
+        <form method="post" asp-page-handler="Server" asp-route-workspaceId="@Model.WorkspaceId" autocomplete="off">
+            <label class="dprm-field"><span>@T("Address (empty: none)")</span><input name="address" type="url" maxlength="500" placeholder="http://127.0.0.1:1234/v1" value="@Model.Server?.Address" /></label>
+            <label class="dprm-field"><span>@T("Key (if the server asks for one)")</span><input name="key" type="password" maxlength="500" autocomplete="new-password" placeholder="@(Model.Server?.ProtectedKey.Length > 0 ? T("A key is saved") : "")" /></label>
+            <button class="dprm-button dark" type="submit">@T("SAVE")</button>
+        </form>
+    </details>
+</section>
+
+<h2>@F("My models ({0})", Model.Cards.Count)</h2>
+@if (Model.Unreadable.Count > 0) { <div class="dprm-status error">@F("These models cannot be read: {0}", string.Join(", ", Model.Unreadable))</div> }
+@if (Model.Cards.Count == 0) { <div class="dprm-empty">@T("No model yet.")</div> }
+<div class="model-cards">
+    @foreach (var card in Model.Cards)
+    {
+        var kind = CreationKind.Find(card.Kind);
+        <article class="model-card">
+            <div>
+                <h3>@card.Name <small>@kind.Title · @F("version {0}", card.Version)</small></h3>
+                @if (card.Purpose.Length > 0) { <p>@card.Purpose</p> }
+                @if (card.Role.Length > 0) { <p>@card.Engine: @card.Role</p> }
+                @if (card.Versions.Count > 0) { <p>@card.Versions[^1].Source · @card.Versions[^1].Quality</p> }
+                <p><small>@OmniAI.Core.Localization.UiText.T(kind.Limits)</small></p>
+            </div>
+            <div class="dprm-toolbar">
+                @if (kind.Learns) { <a class="dprm-button" asp-page-handler="File" asp-route-workspaceId="@Model.WorkspaceId" asp-route-name="@card.Name" asp-route-format="model">@T("FILE")</a> }
+                @if (kind.ExportsOnnx || card.Kind == CreationKind.Onnx) { <a class="dprm-button" asp-page-handler="File" asp-route-workspaceId="@Model.WorkspaceId" asp-route-name="@card.Name" asp-route-format="onnx">ONNX</a> }
+                <form method="post" asp-page-handler="Delete" asp-route-workspaceId="@Model.WorkspaceId" data-confirm="@F("Delete the model {0}?", card.Name)">
+                    <input type="hidden" name="name" value="@card.Name" /><button class="dprm-button danger" type="submit">@T("DELETE")</button>
+                </form>
+            </div>
+        </article>
+    }
+</div>
+
+<script type="application/json" id="table-fields">@Json.Serialize(Model.TableFields)</script>
+
+<dialog id="trainModel" class="wide" data-wizard>
+    <form method="post" asp-page-handler="Train" asp-route-workspaceId="@Model.WorkspaceId">
+        <h2>@T("Assistant: create a model")</h2>
+        <ol class="wizard-steps"><li>@T("The goal")</li><li>@T("The data")</li><li>@T("The name")</li></ol>
+        <section data-step>
+            <label class="dprm-field"><span>@T("What must the model do?")</span>
+                <select name="kind" data-switch>@foreach (var id in ModelsModel.Kinds) { <option value="@id">@CreationKind.Find(id).Title</option> }</select>
+            </label>
+            @foreach (var id in ModelsModel.Kinds)
+            {
+                <div data-for="@id"><p>@CreationKind.Find(id).Explanation</p><p class="dprm-help">@OmniAI.Core.Localization.UiText.T(CreationKind.Find(id).Limits)</p></div>
+            }
+        </section>
+        <section data-step hidden>
+            <label class="dprm-field"><span>@T("Table that it learns from")</span>
+                <select name="table" data-table-choice>@foreach (var (id, name) in Model.Tables) { <option value="@id">@name</option> }</select>
+            </label>
+            <label class="dprm-field" data-for="sorter groups answers"><span>@T("Field that holds the text or the question")</span><select name="text" data-table-field="first"></select></label>
+            <label class="dprm-field" data-for="numbers"><span>@T("Number to predict (the other fields serve to guess it)")</span><select name="label" data-table-field="last"></select></label>
+            <label class="dprm-field" data-for="sorter"><span>@T("Field that holds the right category")</span><select name="label" data-table-field="last"></select></label>
+            <label class="dprm-field" data-for="answers"><span>@T("Field that holds the answer")</span><select name="label" data-table-field="last"></select></label>
+            <label class="dprm-field" data-for="groups"><span>@T("Number of groups")</span><input name="groups" type="number" min="2" max="50" value="5" required /></label>
+            <label class="dprm-field" data-for="numbers sorter"><span>@T("Effort")</span>
+                <select name="effort"><option value="0">@T("Quick try")</option><option value="1" selected>@T("Normal")</option><option value="2">@T("Thorough (longer)")</option></select>
+            </label>
+        </section>
+        <section data-step hidden>
+            <label class="dprm-field"><span>@T("Name: letters and digits, without spaces")</span><input name="name" required maxlength="60" pattern="\p{L}[\p{L}\p{N}_]*" placeholder="PricePrediction" /></label>
+            <label class="dprm-field"><span>@T("Purpose (optional)")</span><input name="purpose" maxlength="300" /></label>
+            <div class="wizard-options"><label><input type="checkbox" name="keep" value="true" /> @T("If this name exists: keep what it knows, and add these rows")</label></div>
+            <p class="dprm-help">@T("One row in five is kept aside: the quality shown at the end is measured on rows that the model never saw.")</p>
+        </section>
+        <partial name="_WizardActions" model="@(new[] { T("CREATE") })" />
+    </form>
+</dialog>
+
+<dialog id="specialist" class="wide" data-wizard>
+    <form method="post" asp-page-handler="Specialist" asp-route-workspaceId="@Model.WorkspaceId">
+        <h2>@T("Assistant: create a specialist")</h2>
+        <ol class="wizard-steps"><li>@T("The role")</li><li>@T("The examples")</li></ol>
+        <section data-step>
+            <label class="dprm-field"><span>@T("Name: letters and digits, without spaces")</span><input name="name" required maxlength="60" pattern="\p{L}[\p{L}\p{N}_]*" placeholder="ProductSorter" /></label>
+            <label class="dprm-field"><span>@T("Language model")</span><select name="engine" required data-engine-choice="@engines"><option value="">@T("No language model is ready.")</option></select></label>
+            <label class="dprm-field"><span>@T("Role")</span><textarea name="role" required maxlength="4000" placeholder="@T("You sort the products of a shop. Answer with one word: food, clothing or other.")"></textarea></label>
+        </section>
+        <section data-step hidden>
+            <p class="dprm-help">@T("A few good examples help more than a long instruction. They are taken from the first rows of a table.")</p>
+            <label class="dprm-field"><span>@T("Number of examples (0: none)")</span><input name="examples" type="number" min="0" max="20" value="0" required /></label>
+            @if (hasTables)
+            {
+                <label class="dprm-field"><span>@T("Table")</span><select name="table" data-table-choice>@foreach (var (id, name) in Model.Tables) { <option value="@id">@name</option> }</select></label>
+                <label class="dprm-field"><span>@T("Field that the model reads")</span><select name="text" data-table-field="first"></select></label>
+                <label class="dprm-field"><span>@T("Field that holds the answer")</span><select name="label" data-table-field="last"></select></label>
+            }
+        </section>
+        <partial name="_WizardActions" model="@(new[] { T("CREATE") })" />
+    </form>
+</dialog>
+
+<dialog id="catalog" class="wide">
+    <form method="post" asp-page-handler="Install" asp-route-workspaceId="@Model.WorkspaceId">
+        <h2>@T("Catalog of language models")</h2>
+        <p class="dprm-help">@T("Tick one or several models. Each file is checked with the checksum of its publisher, then added to Ollama.")</p>
+        <fieldset class="model-choice" style="max-height: 46vh; overflow-y: auto">
+            <legend>@T("Models")</legend>
+            @foreach (var item in ModelsModel.Catalog)
+            {
+                <label><input type="checkbox" name="files" value="@item.FileName" />
+                    <span><strong>@item.Name</strong> <small>@item.Publisher · @OmniAI.Core.Localization.UiText.Size(item.SizeInBytes) · @F("about {0} GB of free memory", item.MemoryInGigabytes) · @item.License<br />@OmniAI.Core.Localization.UiText.T(item.Description)</small></span></label>
+            }
+        </fieldset>
+        <label class="dprm-field"><span>@T("Or a name of the library ollama.com/library")</span><input name="library" maxlength="200" placeholder="mistral" /></label>
+        <div class="dprm-form-actions"><button class="dprm-button" type="button" data-close>@T("CANCEL")</button><button class="dprm-button dark" type="submit">@T("DOWNLOAD")</button></div>
+    </form>
+</dialog>
+
+<dialog id="uploadModel">
+    <form method="post" enctype="multipart/form-data" asp-page-handler="Upload" asp-route-workspaceId="@Model.WorkspaceId">
+        <h2>@T("Add a model file")</h2>
+        <label class="dprm-field"><span>@T("File: .onnx, .gguf or .model (and the .data file of a large ONNX model)")</span><input name="files" type="file" multiple required accept=".onnx,.data,.gguf,.model" /></label>
+        <label class="dprm-field"><span>@T("Name: letters and digits, without spaces")</span><input name="name" required maxlength="60" pattern="\p{L}[\p{L}\p{N}_]*" /></label>
+        <p class="dprm-help">@T("Only add files that come from a source that you trust. Above 2 GB, use ADDRESS… or the catalog.")</p>
+        <div class="dprm-form-actions"><button class="dprm-button" type="button" data-close>@T("CANCEL")</button><button class="dprm-button dark" type="submit">@T("ADD")</button></div>
+    </form>
+</dialog>
+<dialog id="downloadModel">
+    <form method="post" asp-page-handler="Download" asp-route-workspaceId="@Model.WorkspaceId">
+        <h2>@T("Download a model file")</h2>
+        <label class="dprm-field"><span>@T("Direct address of the .onnx, .gguf or .model file")</span><input name="address" type="url" required maxlength="2000" placeholder="https://…/model.onnx" /></label>
+        <label class="dprm-field"><span>@T("Expected SHA-256 (optional)")</span><input name="sha256" pattern="[0-9A-Fa-f]{64}" maxlength="64" /></label>
+        <label class="dprm-field"><span>@T("Name: letters and digits, without spaces")</span><input name="name" required maxlength="60" pattern="\p{L}[\p{L}\p{N}_]*" /></label>
+        <div class="dprm-form-actions"><button class="dprm-button" type="button" data-close>@T("CANCEL")</button><button class="dprm-button dark" type="submit">@T("DOWNLOAD")</button></div>
+    </form>
+</dialog>

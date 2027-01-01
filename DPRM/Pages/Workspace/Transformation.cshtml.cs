@@ -1,3 +1,4 @@
+using GBNews_PRJ1.Ai;
 using GBNews_PRJ1.Data;
 using GBNews_PRJ1.Tables;
 using Microsoft.AspNetCore.Identity;
@@ -10,7 +11,8 @@ namespace GBNews_PRJ1.Pages.Workspace;
 /// <summary>
 /// Works on a copy of the acquired tables. The acquisition stays unchanged, and VALIDATION opens Exploitation.
 /// </summary>
-public class TransformationModel(ApplicationDbContext db, UserManager<ApplicationUser> users)
+public class TransformationModel(
+    ApplicationDbContext db, UserManager<ApplicationUser> users, AiWorkshop workshop, AiJobs jobs, IServiceScopeFactory scopes)
     : WorkspacePageModel(db, users)
 {
     public sealed record TableTab(int Id, long Version, WorkTable Table);
@@ -21,6 +23,9 @@ public class TransformationModel(ApplicationDbContext db, UserManager<Applicatio
     /// <summary>True when an acquisition is newer than the tables that the user has changed.</summary>
     public bool HasNewAcquisition { get; private set; }
 
+    /// <summary>The models of the user, for the assistant.</summary>
+    public IReadOnlyList<OmniAI.Core.Creation.CreationCard> Models { get; private set; } = [];
+
     public async Task<IActionResult> OnGetAsync(int? table)
     {
         if (!await LoadWorkspaceAsync()) return RedirectToWorkspaces();
@@ -29,6 +34,9 @@ public class TransformationModel(ApplicationDbContext db, UserManager<Applicatio
         var dataSets = await DataSets().AsNoTracking().OrderBy(x => x.Id).ToListAsync();
         Tabs = dataSets.Select(x => new TableTab(x.Id, x.CreatedAt.Ticks, WorkTable.FromStorage(x.Name, x.Content))).ToList();
         ActiveTableId = Tabs.Any(x => x.Id == table) ? table!.Value : Tabs.FirstOrDefault()?.Id ?? 0;
+        var userId = Users.GetUserId(User)!;
+        Models = workshop.Store(userId).List();
+        Job = jobs.Find(userId);
         return Page();
     }
 
@@ -118,6 +126,67 @@ public class TransformationModel(ApplicationDbContext db, UserManager<Applicatio
                     throw new TableException(T("Choose a function in the list."));
             }
         });
+
+    /// <summary>Starts the models on the rows of a table. The page follows the work, which can take minutes.</summary>
+    public async Task<IActionResult> OnPostApplyModelAsync(
+        int table, long version, string[] models, string[] modelFields, string? instruction, string? newField,
+        bool replace, bool asNumber, bool vote, bool trial, int rows)
+    {
+        if (!await LoadWorkspaceAsync()) return RedirectToWorkspaces();
+        try
+        {
+            var dataSet = await DataSets().AsNoTracking().FirstOrDefaultAsync(x => x.Id == table);
+            if (dataSet is null || dataSet.CreatedAt.Ticks != version)
+            {
+                throw new TableException(T("This table has changed since the page was opened. Try again."));
+            }
+            if (rows < 0) throw new TableException(T("Enter a valid number."));
+            var (userId, workspaceId) = (Users.GetUserId(User)!, WorkspaceId);
+            var request = new AiRequest(
+                models.Distinct().ToArray(), modelFields, instruction ?? string.Empty, newField ?? string.Empty, replace, asNumber, vote, trial ? 5 : rows);
+            var title = F("{0} on the table {1}", string.Join(", ", request.Models.Select(TableAi.ShortName)), dataSet.Name);
+            jobs.Start(userId, title, workspaceId, async (job, token) =>
+            {
+                var data = WorkTable.FromStorage(dataSet.Name, dataSet.Content);
+                var columns = await TableAi.CalculateAsync(workshop, userId, data, request, job, token);
+                var failures = columns.Failures == 0 ? string.Empty : " " + F("{0} row(s) without an answer. The first one: {1}", columns.Failures, columns.Problem);
+                if (trial)
+                {
+                    var shown = request.Fields.Where(data.HasColumn).DefaultIfEmpty(data.Columns[0]).Take(3).ToArray();
+                    job.Preview = new AiPreview([.. shown, .. columns.Names.Select(x => "→ " + x)], Enumerable.Range(0, columns.Rows)
+                        .Select(row => (IReadOnlyList<string>)[.. shown.Select(x => WorkTable.Text(data.Rows[row], x)), .. columns.Values.Select(x => x[row].ToString())]).ToArray());
+                    return T("Trial: the table was not changed. Open the assistant again to treat every row.") + failures;
+                }
+
+                TableAi.Write(data, columns);
+                await using var scope = scopes.CreateAsyncScope();
+                var database = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                var target = await database.DprmTransformationDataSets.FirstOrDefaultAsync(x => x.Id == table && x.WorkspaceId == workspaceId, token);
+                var workspace = await database.DprmWorkspaces.FirstOrDefaultAsync(x => x.Id == workspaceId, token)
+                    ?? throw new TableException(T("This workspace no longer exists."));
+                var moved = target is null || target.CreatedAt.Ticks != version;
+                if (moved)
+                {
+                    // The table changed while the models worked: their result goes beside it, and nothing is lost.
+                    target = new DprmTransformationDataSet { WorkspaceId = workspaceId };
+                    var name = data.Name + "_AI";
+                    data.Name = name.Length > TableFunctions.NameLimit ? name[^TableFunctions.NameLimit..] : name;
+                    database.DprmTransformationDataSets.Add(target);
+                }
+                await StoreAsync(target!, data);
+                workspace.TablesModified = true;
+                workspace.TransformationCompleted = false;
+                await database.SaveChangesAsync(token);
+                return F("Fields written: {0} ({1} rows).", string.Join(", ", columns.Names), columns.Rows)
+                    + (moved ? " " + F("The table had changed: the result is in the table {0}.", data.Name) : string.Empty) + failures;
+            });
+        }
+        catch (TableException exception)
+        {
+            Tell(exception.Message, isError: true);
+        }
+        return RedirectToPage(new { workspaceId = WorkspaceId, table });
+    }
 
     /// <summary>Replaces every table by those of the last acquisition.</summary>
     public async Task<IActionResult> OnPostReloadAsync()

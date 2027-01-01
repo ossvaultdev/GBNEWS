@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-dialog]").forEach(button => button.addEventListener("click", () => {
     const panel = button.closest("[data-table]");
     const dialog = document.getElementById(button.dataset.dialog);
-    const values = { ...panel.dataset, field: button.dataset.field };
+    const values = { ...panel?.dataset, ...button.dataset };
     dialog.querySelectorAll("[data-fill]").forEach(input => {
       input.value = values[input.dataset.fill] ?? "";
       // The table functions choose their field in a list of the same name.
@@ -72,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
       select.dispatchEvent(new Event("change"));
     });
     dialog.querySelectorAll("[data-switch]").forEach(select => select.dispatchEvent(new Event("change")));
+    dialog.dispatchEvent(new CustomEvent("prepare", { detail: { ...values, fields: panel ? fieldsOf(values.table) : [] } }));
     dialog.showModal();
   }));
 

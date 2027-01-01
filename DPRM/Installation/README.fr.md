@@ -50,7 +50,7 @@ DPRM est un site web qui tourne sur votre ordinateur. Son raccourci le démarre 
 
 Fermez DPRM et relancez l'installateur. **Réparer** le met à jour ou réécrit ses fichiers ; **Désinstaller** le supprime.
 
-Vos comptes et vos espaces de travail sont dans `App_Data/gbnews.db`, dans le dossier du programme. L'installateur ne supprime jamais ce fichier : pour effacer vos données, supprimez-le vous-même après la désinstallation.
+Vos comptes et vos espaces de travail sont dans `App_Data/gbnews.db`, dans le dossier du programme, et vos modèles d'IA dans `App_Data/ai`. L'installateur ne les supprime jamais : pour effacer vos données, supprimez vous-même le dossier `App_Data` après la désinstallation.
 
 ## Conditions d'utilisation
 

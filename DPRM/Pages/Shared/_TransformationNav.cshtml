@@ -1,0 +1,11 @@
+@model string
+@{
+    var id = ViewContext.RouteData.Values["workspaceId"] ?? Context.Request.Query["workspaceId"].ToString();
+    var sections = new[] { ("Transformation", T("TABLES")), ("Models", T("AI MODELS")), ("Datasets", T("DATASETS")) };
+}
+<nav class="dprm-sections" aria-label="@T("Sections of the transformation")">
+    @foreach (var (page, label) in sections)
+    {
+        <a class="@(page == Model ? "selected" : "")" aria-current="@(page == Model ? "page" : null)" asp-page="@("/Workspace/" + page)" asp-route-workspaceId="@id">@label</a>
+    }
+</nav>

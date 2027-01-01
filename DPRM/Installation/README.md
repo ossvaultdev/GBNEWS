@@ -50,7 +50,7 @@ DPRM is a web site that runs on your computer. Its shortcut starts it and opens 
 
 Close DPRM and start the installer again. **Repair** updates it or writes its files again; **Uninstall** removes it.
 
-Your accounts and workspaces are in `App_Data/gbnews.db`, in the program folder. The installer never deletes this file: to erase your data, delete it yourself after the uninstall.
+Your accounts and workspaces are in `App_Data/gbnews.db`, in the program folder, and your AI models in `App_Data/ai`. The installer never deletes them: to erase your data, delete the `App_Data` folder yourself after the uninstall.
 
 ## Conditions of use
 

@@ -68,7 +68,42 @@ Si vous exécutez de nouveau les requêtes, DPRM garde vos tables modifiées et 
 
 Quand les tables sont prêtes, cliquez sur **VALIDATION**.
 
-## 5. Exporter le résultat
+## 5. Utiliser vos propres fichiers
+
+Dans **TRANSFORMATION**, ouvrez **JEUX DE DONNÉES** et cliquez sur **IMPORTER…**.
+
+1. Choisissez un ou plusieurs fichiers CSV, TSV, JSON, JSONL, XML, TXT ou MD. La première ligne d'un fichier CSV ou TSV doit nommer les colonnes.
+2. Pour un fichier de texte, choisissez une ligne pour tout le fichier, pour chaque ligne ou pour chaque morceau. Cliquez sur **IMPORTER**.
+
+Chaque table montre ses champs avec leur type, les cellules remplies et le contenu. **PRÉPARER…** propose ensuite trois travaux : répartir les lignes entre apprentissage, validation et test, découper un long texte en morceaux, ou remplir les cellules vides.
+
+![La page JEUX DE DONNÉES](../images/datasets.fr.png)
+
+## 6. Créer ou ajouter un modèle d'IA
+
+Ouvrez **MODÈLES D'IA**. Les modèles que vous créez vous-même ne demandent aucune installation.
+
+1. Sous **Créer un modèle**, cliquez sur **CRÉER…** et choisissez le but : un nombre à prédire, une catégorie, des groupes ou des réponses.
+2. Choisissez la table et les champs. Pour un trieur de textes, donnez le champ du texte et celui de la bonne catégorie. Il faut au moins 20 exemples différents ; plusieurs centaines donnent un meilleur résultat.
+3. Donnez un nom et cliquez sur **CRÉER**. La page suit le travail, puis montre la qualité sur les lignes mises de côté.
+
+![L'assistant qui crée un modèle](../images/ai-create.fr.png)
+
+Pour un modèle de langage (LLM), installez [Ollama](https://ollama.com/download), puis cliquez sur **OUVRIR LE CATALOGUE…** et cochez un ou plusieurs modèles. **Ajouter un fichier de modèle** prend un fichier .onnx, .gguf ou .model, depuis votre ordinateur ou une adresse. **Un autre serveur** relie LM Studio, Jan, llama.cpp ou un service en ligne.
+
+## 7. Appliquer un modèle à une table
+
+1. Dans **TABLES**, cliquez sur **MODÈLE D'IA…** près des onglets, ou sur **IA** sous un champ.
+2. Cochez un ou plusieurs modèles, puis cliquez sur **SUIVANT**.
+3. Cochez les champs qu'ils lisent. Pour un modèle de langage, écrivez la consigne, par exemple *Ce commentaire est-il satisfait ou mécontent ? Réponds par un mot.*
+4. Nommez le nouveau champ, ou laissez vide pour prendre le nom du modèle. Avec un modèle de langage, plusieurs noms séparés par des virgules donnent plusieurs réponses en un seul passage.
+5. Cliquez sur **ESSAYER SUR 5 LIGNES**. Quand les réponses sont bonnes, rouvrez l'assistant et cliquez sur **APPLIQUER**.
+
+![L'assistant d'IA](../images/ai-apply.fr.png)
+
+Le travail continue pendant que vous utilisez les autres pages, et **ARRÊTER** l'interrompt. Si vous changez la table entre-temps, le résultat va dans une nouvelle table et rien n'est perdu.
+
+## 8. Exporter le résultat
 
 L'Exploitation montre les tables validées.
 
@@ -79,7 +114,7 @@ L'Exploitation montre les tables validées.
 
 Un fichier SQLite s'ouvre dans la plupart des outils de base de données. Un fichier CSV s'ouvre dans un tableur.
 
-## 6. En cas de problème
+## 9. En cas de problème
 
 | Ce que vous voyez | Que faire |
 | --- | --- |
@@ -87,4 +122,6 @@ Un fichier SQLite s'ouvre dans la plupart des outils de base de données. Un fic
 | HTTP 401 ou 403 | Le service demande une clé. Ajoutez-la dans les **En-têtes**. |
 | La requête s'arrête après 30 secondes | Demandez moins de données avec les paramètres. |
 | L'Exploitation n'a aucune table validée | Cliquez sur **VALIDATION** dans la Transformation. |
+| Ollama n'est pas installé | Installez-le depuis ollama.com/download, puis rouvrez MODÈLES D'IA. Vos propres modèles fonctionnent sans lui. |
+| Les réponses d'un modèle sont fausses | Donnez-lui plus d'exemples, ou une consigne plus précise avec la liste des réponses permises. |
 | Sous Windows, SQLite ne se charge pas | Installez le [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe), puis redémarrez. |

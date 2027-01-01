@@ -1,0 +1,12 @@
+@model string[]
+@* The last label finishes the assistant. A first one, when there are two, is a trial. *@
+<div class="dprm-form-actions">
+    <button class="dprm-button" type="button" data-close>@T("CANCEL")</button>
+    <button class="dprm-button" type="button" data-back>@T("BACK")</button>
+    <button class="dprm-button dark" type="button" data-next>@T("NEXT")</button>
+    @if (Model.Length > 1)
+    {
+        <button class="dprm-button" type="submit" name="trial" value="true" data-finish>@Model[0]</button>
+    }
+    <button class="dprm-button dark" type="submit" data-finish>@Model[^1]</button>
+</div>

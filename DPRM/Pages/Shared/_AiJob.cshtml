@@ -1,0 +1,29 @@
+@model GBNews_PRJ1.Pages.Workspace.WorkspacePageModel
+@using GBNews_PRJ1.Ai
+@if (Model.Job is { } job)
+{
+    var running = job.State == AiJob.Running;
+    <section class="ai-job @job.State" role="status" data-job="@(running ? Url.Page("/Workspace/Models", "Job", new { workspaceId = Model.WorkspaceId }) : null)">
+        <div class="ai-job-text">
+            <strong>@job.Title</strong>
+            <span data-job-step>@(running ? job.Step : job.Message)</span>
+            @if (running)
+            {
+                <progress max="1" value="@job.Progress.ToString(System.Globalization.CultureInfo.InvariantCulture)"></progress>
+            }
+        </div>
+        <form method="post" asp-page="/Workspace/Models" asp-page-handler="@(running ? "Stop" : "Close")" asp-route-workspaceId="@Model.WorkspaceId">
+            <input type="hidden" name="from" value="@ViewContext.RouteData.Values["page"]" />
+            <button type="submit" class="dprm-button">@(running ? T("STOP") : T("CLOSE"))</button>
+        </form>
+        @if (job.Preview is { } preview)
+        {
+            <div class="dprm-table-wrap">
+                <table class="dprm-table">
+                    <thead><tr>@foreach (var column in preview.Columns) { <th>@column</th> }</tr></thead>
+                    <tbody>@foreach (var row in preview.Rows) { <tr>@foreach (var cell in row) { <td>@cell</td> }</tr> }</tbody>
+                </table>
+            </div>
+        }
+    </section>
+}
