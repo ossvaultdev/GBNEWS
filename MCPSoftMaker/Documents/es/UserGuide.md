@@ -88,13 +88,9 @@ Lo que usted escribe, los ejemplos y los diseños quedan como están. Los docume
 
 El botón con un pequeño dibujo (sol, luna, nube o estrella), junto a la lista de idiomas, abre los cuatro temas de la ventana: **Light mode** (claro), **Dark mode** (oscuro), **Light blue** (azul claro) y **Dark blue** (azul oscuro). Esta elección también se guarda.
 
-![DESIGN](../images/design-sky.png)
+![DESIGN](../images/design-light.png)
 
-*El tema Light blue.*
-
-![DESIGN](../images/design-night.png)
-
-*El tema Dark blue.*
+*El tema Light mode, el del primer inicio.*
 
 ### 2.5 Conectarlo a Claude Code
 

@@ -94,13 +94,9 @@ git config --global user.email "you@example.com"
 
 يفتح الزر الذي عليه رسم صغير (شمس أو قمر أو سحابة أو نجمة)، بجانب قائمة اللغات، ألوان النافذة الأربعة: **Light mode** (فاتح) و**Dark mode** (داكن) و**Light blue** (أزرق فاتح) و**Dark blue** (أزرق داكن). ويُحفظ هذا الاختيار أيضا.
 
-![DESIGN](../images/design-sky.png)
+![DESIGN](../images/design-light.png)
 
-*ألوان Light blue.*
-
-![DESIGN](../images/design-night.png)
-
-*ألوان Dark blue.*
+*ألوان Light mode، وهي المستخدمة عند أول تشغيل.*
 
 ### 2.5 ربطه بأداة Claude Code
 

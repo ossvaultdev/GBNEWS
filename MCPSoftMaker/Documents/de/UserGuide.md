@@ -88,13 +88,9 @@ Was Sie schreiben, die Beispiele und die Entwürfe bleiben unverändert. Die Dok
 
 Die Schaltfläche mit einer kleinen Zeichnung (Sonne, Mond, Wolke oder Stern) neben der Sprachliste öffnet die vier Farbschemas des Fensters: **Light mode** (hell), **Dark mode** (dunkel), **Light blue** (hellblau) und **Dark blue** (dunkelblau). Auch diese Wahl bleibt erhalten.
 
-![DESIGN](../images/design-sky.png)
+![DESIGN](../images/design-light.png)
 
-*Das Farbschema Light blue.*
-
-![DESIGN](../images/design-night.png)
-
-*Das Farbschema Dark blue.*
+*Das Farbschema Light mode, das beim ersten Start gilt.*
 
 ### 2.5 Mit Claude Code verbinden
 
