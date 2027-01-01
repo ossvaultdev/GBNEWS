@@ -1,0 +1,97 @@
+@page
+@model GBNews_PRJ1.Pages.Workspace.DatasetsModel
+@{
+    Layout = "_FrameLayout";
+    ViewData["Title"] = T("DATASETS");
+    ViewData["Stage"] = "Transformation";
+}
+<partial name="_WorkspaceStatus" model="Model" />
+<partial name="_TransformationNav" model="@("Datasets")" />
+<partial name="_AiJob" model="Model" />
+<div class="dprm-title-row"><h1>@T("DATASETS") - @Model.Workspace!.Name</h1></div>
+<p class="dprm-help">@T("Bring your own files beside the acquired data, check what each field holds, and prepare the tables that teach a model.")</p>
+<div class="model-actions">
+    <section>
+        <h2>@T("Import files")</h2>
+        <p>@T("CSV, TSV, JSON, JSONL or XML tables, and TXT or MD texts, whole, by line or cut into chunks.")</p>
+        <button type="button" class="dprm-button ai" data-dialog="importFiles">@T("IMPORT…")</button>
+    </section>
+    <section>
+        <h2>@T("Prepare a table")</h2>
+        <p>@T("Split the rows between training, validation and test, cut long texts into chunks, or fill the empty cells.")</p>
+        <button type="button" class="dprm-button ai" data-dialog="prepare" disabled="@(Model.Items.Count == 0)">@T("PREPARE…")</button>
+    </section>
+</div>
+
+<h2>@F("Tables of this workspace ({0})", Model.Items.Count)</h2>
+@if (Model.Items.Count == 0) { <div class="dprm-empty">@T("No table yet.")</div> }
+@foreach (var item in Model.Items)
+{
+    <details class="ai-engine" open="@(Model.Items.Count < 3)">
+        <summary><strong>@item.Name</strong> · @F("{0} rows", item.Rows) · @F("{0} fields", item.Fields.Count)</summary>
+        <div class="dprm-table-wrap">
+            <table class="dprm-table">
+                <thead><tr><th>@T("Field")</th><th>@T("Type")</th><th>@T("Filled")</th><th>@T("Different values")</th><th>@T("Content")</th></tr></thead>
+                <tbody>
+                    @foreach (var field in item.Fields)
+                    {
+                        <tr><td>@field.Field</td><td>@field.Type</td><td>@(item.Rows == 0 ? 0 : 100 * field.Filled / item.Rows) %</td><td>@field.Different</td><td>@field.Details</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </details>
+}
+
+<script type="application/json" id="table-fields">@Json.Serialize(Model.TableFields)</script>
+
+<dialog id="importFiles" class="wide" data-wizard>
+    <form method="post" enctype="multipart/form-data" asp-page-handler="Import" asp-route-workspaceId="@Model.WorkspaceId">
+        <h2>@T("Assistant: import files")</h2>
+        <ol class="wizard-steps"><li>@T("The files")</li><li>@T("How to read them")</li></ol>
+        <section data-step>
+            <label class="dprm-field"><span>@T("One or several files")</span><input name="files" type="file" multiple required accept=".csv,.tsv,.json,.jsonl,.xml,.txt,.md" /></label>
+            <p class="dprm-help">@T("The first line of a CSV or TSV file must give the names of its columns. Your original files never change.")</p>
+        </section>
+        <section data-step hidden>
+            <label class="dprm-field"><span>@T("For the TXT and MD files: one row for each")</span>
+                <select name="texts" data-switch><option value="file">@T("file")</option><option value="lines">@T("line")</option><option value="chunks">@T("chunk")</option></select>
+            </label>
+            <label class="dprm-field" data-for="chunks"><span>@T("Chunk size (characters)")</span><input name="size" type="number" min="50" max="20000" value="800" required /></label>
+            <label class="dprm-field" data-for="chunks"><span>@T("Overlap (characters)")</span><input name="overlap" type="number" min="0" max="10000" value="100" required /></label>
+            <div class="wizard-options"><label><input type="checkbox" name="unique" value="true" checked /> @T("Remove the duplicate rows")</label></div>
+        </section>
+        <partial name="_WizardActions" model="@(new[] { T("IMPORT") })" />
+    </form>
+</dialog>
+
+<dialog id="prepare" class="wide" data-wizard>
+    <form method="post" asp-page-handler="Prepare" asp-route-workspaceId="@Model.WorkspaceId">
+        <h2>@T("Assistant: prepare a table")</h2>
+        <ol class="wizard-steps"><li>@T("The table")</li><li>@T("The settings")</li></ol>
+        <section data-step>
+            <label class="dprm-field"><span>@T("Table")</span><select name="table" data-table-choice>@foreach (var item in Model.Items) { <option value="@item.Id">@item.Name</option> }</select></label>
+            <label class="dprm-field"><span>@T("Preparation")</span>
+                <select name="action" data-switch>
+                    <option value="split">@T("Split: training, validation and test")</option>
+                    <option value="chunk">@T("Cut long texts into chunks (new table)")</option>
+                    <option value="fill">@T("Fill the empty cells")</option>
+                </select>
+            </label>
+        </section>
+        <section data-step hidden>
+            <label class="dprm-field" data-for="split"><span>@T("Validation (% of the rows)")</span><input name="validation" type="number" min="0" max="45" value="10" required /></label>
+            <label class="dprm-field" data-for="split"><span>@T("Test (% of the rows)")</span><input name="test" type="number" min="0" max="45" value="10" required /></label>
+            <label class="dprm-field" data-for="split"><span>@T("Name of the new field")</span><input name="name" maxlength="90" value="SPLIT" required /></label>
+            <p class="dprm-help" data-for="split">@T("Then filter the table on this field, in TABLES, to teach a model with the rows “train” only.")</p>
+            <label class="dprm-field" data-for="chunk fill"><span>@T("Field")</span><select name="field" data-table-field="first"></select></label>
+            <label class="dprm-field" data-for="chunk"><span>@T("Chunk size (characters)")</span><input name="size" type="number" min="50" max="20000" value="800" required /></label>
+            <label class="dprm-field" data-for="chunk"><span>@T("Overlap (characters)")</span><input name="overlap" type="number" min="0" max="10000" value="100" required /></label>
+            <label class="dprm-field" data-for="fill"><span>@T("Fill with")</span>
+                <select name="method"><option value="average">@T("the average of the field")</option><option value="frequent">@T("the most frequent value")</option><option value="value">@T("this value:")</option></select>
+            </label>
+            <label class="dprm-field" data-for="fill"><span>@T("Value")</span><input name="value" maxlength="500" /></label>
+        </section>
+        <partial name="_WizardActions" model="@(new[] { T("APPLY") })" />
+    </form>
+</dialog>

@@ -6,11 +6,21 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- The tests are a project of their own. -->
     <DefaultItemExcludes>$(DefaultItemExcludes);tests/**</DefaultItemExcludes>
+    <!-- The installer for the Macs with an Intel processor asks for 1.23.2, the last version with their library. -->
+    <OnnxRuntimeVersion Condition="'$(OnnxRuntimeVersion)' == ''">1.32.0</OnnxRuntimeVersion>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="$(OnnxRuntimeVersion)" />
+  </ItemGroup>
+
+  <!-- The AI models are those of OmniAI Studio. Only the files used here are taken: its engines also hold the audio libraries. -->
+  <ItemGroup>
+    <ProjectReference Include="..\OmniAIStudio\src\OmniAI.Core\OmniAI.Core.csproj" />
+    <Compile Include="..\OmniAIStudio\src\OmniAI.Engines\Clients\HttpErrors.cs;..\OmniAIStudio\src\OmniAI.Engines\Clients\OllamaClient.cs;..\OmniAIStudio\src\OmniAI.Engines\Clients\CompatibleChatClient.cs;..\OmniAIStudio\src\OmniAI.Engines\Services\HttpModelDownloader.cs;..\OmniAIStudio\src\OmniAI.Engines\Services\OllamaLauncher.cs;..\OmniAIStudio\src\OmniAI.Engines\Services\OnnxInferenceEngine.cs"
+             LinkBase="Ai\Engines" />
   </ItemGroup>
 
 </Project>

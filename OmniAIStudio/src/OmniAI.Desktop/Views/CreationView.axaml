@@ -222,7 +222,7 @@
                                         <DataTemplate x:DataType="vm:CreationRow">
                                             <Border Classes="card" Padding="12" Margin="0,0,0,8">
                                                 <StackPanel Spacing="4">
-                                                    <TextBlock TextWrapping="Wrap"><Run Text="{Binding Name, Mode=OneWay}" FontWeight="Bold" /><Run Text="   " /><Run Text="{Binding Kind, Mode=OneWay}" Foreground="#24344B" /></TextBlock>
+                                                    <TextBlock TextWrapping="Wrap"><Run Text="{Binding Name, Mode=OneWay}" FontWeight="Bold" /><Run Text="   " /><Run Text="{Binding Kind, Mode=OneWay}" Foreground="#0B1626" /></TextBlock>
                                                     <TextBlock Classes="hint" Text="{Binding Details}" />
                                                     <WrapPanel ItemSpacing="6" LineSpacing="6">
                                                         <Button Content="{l:T 'CARD'}" Command="{Binding $parent[ItemsControl].((vm:CreationViewModel)DataContext).ShowCardCommand}" CommandParameter="{Binding}" />

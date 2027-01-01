@@ -7,6 +7,8 @@
     ViewData["Stage"] = "Transformation";
 }
 <partial name="_WorkspaceStatus" model="Model" />
+<partial name="_TransformationNav" model="@("Transformation")" />
+<partial name="_AiJob" model="Model" />
 <div class="dprm-title-row">
     <h1>@T("TRANSFORMATION") - @Model.Workspace!.Name</h1>
     <form method="post" asp-page-handler="Reload" asp-route-workspaceId="@Model.WorkspaceId"
@@ -22,7 +24,7 @@
 
 @if (Model.Tabs.Count == 0)
 {
-    <div class="dprm-empty">@T("There is no table yet. Run a request in Acquisition that returns JSON or XML data.")</div>
+    <div class="dprm-empty">@T("There is no table yet. Run a request in Acquisition that returns JSON or XML data, or import a file in DATASETS.")</div>
 }
 else
 {
@@ -43,6 +45,7 @@ else
                 <div class="dprm-table-actions">
                     <button type="button" class="dprm-button" data-dialog="renameTable">@T("RENAME")</button>
                     <button type="button" class="dprm-button" data-dialog="tableFunction">@T("FUNCTION")</button>
+                    <button type="button" class="dprm-button ai" data-dialog="applyModel">@T("AI MODEL…")</button>
                     <label class="dprm-check"><input type="checkbox" name="deleteTable" value="true" /> @T("Delete the table")</label>
                     <button type="submit" class="dprm-button dark">@T("TRANSFORM")</button>
                 </div>
@@ -58,6 +61,7 @@ else
                                         <div>
                                             <button type="button" class="field-button" data-dialog="renameField" data-field="@column">@T("RENAME")</button>
                                             <button type="button" class="field-button" data-dialog="fieldFunction" data-field="@column">@T("FUNCTION")</button>
+                                            <button type="button" class="field-button ai" data-dialog="applyModel" data-field="@column" title="@T("Use an AI model on this field")">@T("AI")</button>
                                             <input type="checkbox" name="fields" value="@column" title="@F("Delete the field {0}", column)" aria-label="@F("Delete the field {0}", column)" />
                                         </div>
                                     </th>
@@ -134,6 +138,67 @@ else
             <label class="dprm-field" data-for="replace"><span>@T("New text")</span><input name="replacement" /></label>
             <label class="dprm-field"><span>@T("Write the result in a new field (empty: replace this field)")</span><input name="newField" maxlength="100" /></label>
             <partial name="_DialogActions" />
+        </form>
+    </dialog>
+    <dialog id="applyModel" class="wide" data-wizard data-engines="@Url.Page("/Workspace/Models", "Engines", new { workspaceId = Model.WorkspaceId })">
+        <form method="post" asp-page-handler="ApplyModel" asp-route-workspaceId="@Model.WorkspaceId">
+            <input type="hidden" name="table" data-fill="table" />
+            <input type="hidden" name="version" data-fill="version" />
+            <h2>@T("AI assistant for the table") <em data-text="name"></em></h2>
+            <ol class="wizard-steps"><li>@T("The models")</li><li>@T("What they read")</li><li>@T("The result")</li></ol>
+            <section data-step>
+                <p class="dprm-status error" data-choice-warning role="alert" hidden>@T("Choose at least one model.")</p>
+                <p class="dprm-help">@T("Choose one model, or several to compare their answers. Each one adds its own field.")</p>
+                <fieldset class="model-choice">
+                    <legend>@T("My models")</legend>
+                    @if (Model.Models.All(x => x.Kind == OmniAI.Core.Creation.CreationKind.Combined))
+                    {
+                        <p class="dprm-help">@T("No model yet. AI MODELS creates one from your tables, or adds a .onnx file.")</p>
+                    }
+                    @foreach (var card in Model.Models.Where(x => x.Kind != OmniAI.Core.Creation.CreationKind.Combined))
+                    {
+                        <label><input type="checkbox" name="models" value="own:@card.Name" /> <span><strong>@card.Name</strong> <small>@OmniAI.Core.Creation.CreationKind.Find(card.Kind).Title</small></span></label>
+                    }
+                </fieldset>
+                <fieldset class="model-choice" data-engine-list>
+                    <legend>@T("Language models (LLM)")</legend>
+                    <p class="dprm-help" data-engine-state
+                       data-stopped="@T("Ollama is installed but stopped: start it in AI MODELS.")" data-missing="@T("Ollama is not installed: AI MODELS explains how to get it.")"
+                       data-empty="@T("Ollama has no model yet: AI MODELS downloads one.")" data-failed="@T("The language models could not be read.")">@T("Searching for the models…")</p>
+                </fieldset>
+            </section>
+            <section data-step hidden>
+                <fieldset class="model-choice columns"><legend>@T("Fields that the models read")</legend><div data-field-checks></div></fieldset>
+                <div data-needs-instruction>
+                    <label class="dprm-field"><span>@T("Ready-made instruction")</span>
+                        <select data-preset>
+                            <option value="">@T("My own instruction")</option>
+                            <option value="@T("Classify this text in one of these categories: urgent, normal, other. Text: {0}")">@T("Classify in categories")</option>
+                            <option value="@T("Is this text positive, neutral or negative? Answer with one of these three words. Text: {0}")">@T("Opinion: positive, neutral or negative")</option>
+                            <option value="@T("Summarize this text in one short sentence: {0}")">@T("Summarize")</option>
+                            <option value="@T("Translate this text into English: {0}")">@T("Translate")</option>
+                            <option value="@T("Correct the spelling and the capital letters of this text, and change nothing else: {0}")">@T("Correct and clean")</option>
+                            <option value="@T("Extract the name of the city from this text: {0}")">@T("Extract a piece of information")</option>
+                            <option value="@T("Write a short and attractive description from this information: {0}")">@T("Write a description")</option>
+                        </select>
+                    </label>
+                    <label class="dprm-field"><span>@T("Instruction for the language models")</span>
+                        <textarea name="instruction" maxlength="4000" placeholder="@T("For example: Give the country of the city {city}.")"></textarea>
+                    </label>
+                    <p class="dprm-help">@T("A field name between braces takes the value of the row. Without braces, the chosen fields are added at the end.")</p>
+                </div>
+            </section>
+            <section data-step hidden>
+                <label class="dprm-field"><span>@T("Name of the new field (several names separated by commas: one answer for each, language models only)")</span><input name="newField" maxlength="300" placeholder="@T("Empty: the name of the model")" /></label>
+                <div class="wizard-options">
+                    <label><input type="checkbox" name="replace" value="true" /> @T("Replace the first chosen field instead (one model only)")</label>
+                    <label><input type="checkbox" name="asNumber" value="true" /> @T("Keep only the number of the answer")</label>
+                    <label><input type="checkbox" name="vote" value="true" /> @T("With several models: add a field with the most frequent answer")</label>
+                </div>
+                <label class="dprm-field"><span>@T("Number of rows to treat, from the first one (0: all of them)")</span><input name="rows" type="number" min="0" max="50000" value="0" required /></label>
+                <p class="dprm-help">@T("TRY shows the answers for five rows without changing anything. A language model can take a few seconds for each row; an AI can be wrong, so read its answers before you use them.")</p>
+            </section>
+            <partial name="_WizardActions" model="@(new[] { T("TRY ON 5 ROWS"), T("APPLY") })" />
         </form>
     </dialog>
     <dialog id="tableFunction">

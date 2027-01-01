@@ -1,3 +1,8 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
 using OmniAI.Core.Domain;
 using OmniAI.Core.DTOs;
 using OmniAI.Core.Images;
@@ -5,6 +10,7 @@ using OmniAI.Core.Interfaces;
 using OmniAI.Core.Settings;
 using OmniAI.Data.Services;
 using OmniAI.Desktop.ViewModels;
+using OmniAI.Desktop.Views;
 using OmniAI.Engines.Creation;
 using OmniAI.Engines.Services;
 
@@ -26,6 +32,63 @@ public sealed class MainViewModelTests : IDisposable
         {
             ComfyPollInterval = TimeSpan.FromMilliseconds(5)
         };
+    }
+
+    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<OmniAI.Desktop.App>()
+        .UseSkia()
+        .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
+        .WithInterFont();
+
+    /// <summary>Every text of the sections and of the windows can be read. With OMNIAI_IMAGES, their pictures are written there.</summary>
+    [Fact]
+    public async Task EveryText_CanBeRead()
+    {
+        var project = await CreateProjectAsync("Customer analysis");
+        // Not disposed: the end of this test runs on its thread, which cannot wait for itself.
+        var session = HeadlessUnitTestSession.StartNew(typeof(MainViewModelTests));
+        await session.Dispatch(async () =>
+        {
+            var pale = new SortedSet<string>();
+            // Without the constructor of the program: closing the window would save the settings of this user.
+            var window = new MainWindow { DataContext = _viewModel, Width = 1400, Height = 900 };
+            window.Show();
+            await _viewModel.LoadProjectsCommand.ExecuteAsync(null);
+            Look(window, "start");
+            _viewModel.SelectedProject = _viewModel.Projects.First(item => item.Id == project.Id);
+            await _viewModel.RefreshOllamaModelsCommand.ExecuteAsync(null);
+            var tabs = window.GetVisualDescendants().OfType<TabControl>().First();
+            for (var i = 0; i < tabs.ItemCount; i++)
+            {
+                tabs.SelectedIndex = i;
+                Look(window, $"section-{i + 1}");
+            }
+
+            foreach (var dialog in new Window[] { new CatalogWindow { DataContext = _viewModel }, new ConfigurationWindow { DataContext = _viewModel } })
+            {
+                dialog.Show();
+                Look(dialog, dialog.GetType().Name);
+                dialog.Close();
+            }
+
+            window.Close();
+            Assert.True(pale.Count == 0, string.Join('\n', pale));
+            return true;
+
+            void Look(Window shown, string place)
+            {
+                for (var i = 0; i < 3; i++)
+                {
+                    Dispatcher.UIThread.RunJobs();
+                    AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+                }
+
+                pale.UnionWith(TextContrast.Look(shown, place).Pale);
+                if (Environment.GetEnvironmentVariable("OMNIAI_IMAGES") is { Length: > 0 } images)
+                {
+                    shown.CaptureRenderedFrame()!.Save(Path.Combine(Directory.CreateDirectory(images).FullName, place + ".png"), new Avalonia.Media.Imaging.PngBitmapEncoderOptions());
+                }
+            }
+        }, CancellationToken.None);
     }
 
     [Fact]

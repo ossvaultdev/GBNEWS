@@ -6,13 +6,14 @@ This repository contains four independent .NET 11 applications:
 
 | Project | Type | Purpose | Documentation |
 | --- | --- | --- | --- |
-| **DPRM** | Web (ASP.NET Core Razor Pages) | Acquire data from APIs, transform it, and export it | [English](./DPRM/README.md) · [Français](./DPRM/README.fr.md) |
+| **DPRM** | Web (ASP.NET Core Razor Pages) | Acquire data from APIs or files, transform it, also with AI models, and export it | [English](./DPRM/README.md) · [Français](./DPRM/README.fr.md) |
 | **LM Market Pulse** | Desktop (Avalonia) | Analyze and forecast market series, with news and macroeconomic data | [English](./LMMarketPulse/README.md) · [Français](./LMMarketPulse/README.fr.md) |
 | **OmniAI Studio** | Desktop (Avalonia) | Organize local AI projects, use local models and create your own | [English](./OmniAIStudio/README.md) · [Français](./OmniAIStudio/README.fr.md) |
 | **MCPSoftMaker** | Desktop (Avalonia) and MCP server | Design programs with a visual screen, try them at once, and have them written with or without Claude Code | [MCPSoftMaker/README.md](./MCPSoftMaker/README.md) |
 
 DPRM, LM Market Pulse and OmniAI Studio are in English and in French: the **FR** and **EN** buttons change the
-language at any time.
+language at any time. The texts of LM Market Pulse, OmniAI Studio
+and MCPSoftMaker keep a strong contrast, which their tests measure.
 
 Each project has its installers for Windows, Linux and macOS, which need neither .NET nor administrator rights:
 [DPRM](./DPRM/Installation/README.md) · [LM Market Pulse](./LMMarketPulse/Installation/README.md) ·
@@ -42,15 +43,21 @@ If a build runs out of memory, add `-m:1` to build one project at a time.
 
 ## DPRM
 
-DPRM is an ASP.NET Core Razor Pages application that turns the answers of web APIs into clean tables, in
-three steps:
+DPRM is an ASP.NET Core Razor Pages application that turns the answers of web APIs, or your files, into clean
+tables, in three steps:
 
 - **Acquisition**: save HTTP requests in a workspace and run them one by one or all together. Each level
   of the answer becomes a table, in its own tab.
 - **Transformation**: on a copy of these tables, rename, calculate, filter, sort, group, cross and delete.
+  **AI models** write new fields: a predicted number, a category, a summary, or values taken from a text. Create them
+  from your tables, add ONNX, GGUF or OmniAI Studio files, or use language models with Ollama or another server. An
+  assistant leads each task and tries the models on five rows first. **Datasets** imports CSV, TSV, JSON, JSONL, XML,
+  TXT and MD files, and prepares them: split, chunks, empty cells.
 - **Exploitation**: export all the tables, or one, as a SQLite database, XML, JSON or CSV.
 
 ![The tables of an API answer in DPRM](./DPRM/Documents/images/tables.png)
+
+![Two AI models tried on a table in DPRM](./DPRM/Documents/images/ai-trial.png)
 
 Each user signs in and only sees their own workspaces. Data is stored in a local
 SQLite database.

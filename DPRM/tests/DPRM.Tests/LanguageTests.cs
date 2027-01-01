@@ -13,7 +13,7 @@ public partial class LanguageTests
     [Fact]
     public void EveryTextIsTranslated()
     {
-        var keys = new[] { "Pages", "Tables", "Localization" }
+        var keys = new[] { "Pages", "Tables", "Localization", "Ai" }
             .SelectMany(x => Directory.GetFiles(Path.Combine(Project(), x), "*.cs*", SearchOption.AllDirectories))
             .SelectMany(x => Keys().Matches(File.ReadAllText(x)))
             .Select(x => x.Groups[1].Value)

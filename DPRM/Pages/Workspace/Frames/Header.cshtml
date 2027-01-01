@@ -10,7 +10,7 @@
     var stages = new[]
     {
         (Stage: "Acquisition", Label: T("ACQUISITION"), Open: workspace is not null),
-        (Stage: "Transformation", Label: T("TRANSFORMATION"), Open: workspace is not null && (workspace.AcquisitionCompleted || workspace.TablesAcquiredAt is not null)),
+        (Stage: "Transformation", Label: T("TRANSFORMATION"), Open: workspace is not null),
         (Stage: "Exploitation", Label: T("EXPLOITATION"), Open: workspace?.TransformationCompleted == true)
     };
 }

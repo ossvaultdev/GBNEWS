@@ -10,9 +10,17 @@ public static partial class UiText
 
     public static string Language { get; private set; } = English;
 
-    public static bool IsFrench => Language == French;
+    /// <summary>For a web site that serves several languages at once: the texts follow the culture of each request.</summary>
+    public static bool FollowsThread { get; set; }
 
-    public static CultureInfo Culture { get; private set; } = CultureInfo.GetCultureInfo("en-GB");
+    public static bool IsFrench =>
+        (FollowsThread ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName : Language) == French;
+
+    public static CultureInfo Culture
+    {
+        get => FollowsThread ? CultureInfo.CurrentCulture : field;
+        private set;
+    } = CultureInfo.GetCultureInfo("en-GB");
 
     public static event Action? LanguageChanged;
 

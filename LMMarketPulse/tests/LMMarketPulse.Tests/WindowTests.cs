@@ -68,6 +68,9 @@ public sealed class WindowTests(UiThread ui)
                     .Where(text => text.TextWrapping == Avalonia.Media.TextWrapping.NoWrap
                         && text.TextLayout.WidthIncludingTrailingWhitespace > text.Bounds.Width + 1)
                     .Select(text => $"{language} {name}: {text.Text}"));
+                // Every text is dark enough on a light background, and light enough on a dark one.
+                var (pale, _) = TextContrast.Look(host, $"{language} {name}");
+                Assert.True(pale.Count == 0, string.Join('\n', pale));
             }
 
             host.Close();

@@ -157,7 +157,7 @@ public sealed class WorkspaceTests : IDisposable
             Assert.Contains("lang=\"fr\"", await _client.GetStringAsync($"/Workspace/{frame}?workspaceId={id}"));
         }
         Assert.Contains("Nouvel espace", await _client.GetStringAsync("/Workspace/Frames/Navigation"));
-        Assert.Contains("Nom : entre 4 et 25 caractères.", await AddRequestAsync(id, "A", "/people"));
+        Assert.Contains("Nom&#xA0;: entre 4 et 25 caractères.", await AddRequestAsync(id, "A", "/people"));
 
         // An address of another site is never followed.
         using var outside = _factory.CreateClient(new() { AllowAutoRedirect = false, BaseAddress = new Uri("https://localhost") });

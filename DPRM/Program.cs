@@ -6,9 +6,13 @@ using Microsoft.Extensions.WebEncoders;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using GBNews_PRJ1;
+using GBNews_PRJ1.Ai;
 using GBNews_PRJ1.Data;
 using GBNews_PRJ1.Localization;
 using GBNews_PRJ1.Pages.Workspace;
+using OmniAI.Core.Interfaces;
+using OmniAI.Core.Settings;
+using OmniAI.Engines.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -65,6 +69,24 @@ builder.Services.AddHttpClient(AcquisitionModel.HttpClientName, client =>
     client.Timeout = TimeSpan.FromSeconds(30);
     // Stop downloading oversized responses instead of buffering them entirely.
     client.MaxResponseContentBufferSize = AcquisitionModel.MaxResponseBytes;
+});
+
+// The AI models of the Transformation step, with the engines of OmniAI Studio.
+OmniAI.Core.Localization.UiText.FollowsThread = true;
+builder.Services.Configure<AiOptions>(builder.Configuration.GetSection("Ai"));
+// A language model can think for minutes, and a model of several GB takes longer to arrive.
+builder.Services.AddHttpClient(AiWorkshop.HttpClientName, client => client.Timeout = TimeSpan.FromHours(6));
+builder.Services.AddSingleton<IOnnxInferenceEngine, OnnxInferenceEngine>();
+builder.Services.AddSingleton<AiWorkshop>();
+builder.Services.AddSingleton<AiJobs>();
+builder.Services.AddSingleton(services =>
+{
+    var settings = new StudioSettings
+    {
+        OllamaAddress = services.GetRequiredService<Microsoft.Extensions.Options.IOptions<AiOptions>>().Value.OllamaAddress
+    };
+    return new OllamaLauncher(
+        new OmniAI.Engines.Clients.OllamaClient(services.GetRequiredService<IHttpClientFactory>().CreateClient(AiWorkshop.HttpClientName), settings), settings);
 });
 
 var app = builder.Build();

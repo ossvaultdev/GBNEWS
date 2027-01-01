@@ -3,7 +3,7 @@
 *Languages: **English** · [Français](README.fr.md)*
 
 **DPRM turns scattered web‑API data into clean, ready‑to‑use tables.** Acquire data from any HTTP
-API, refine it with calculations, filters, groups and joins, then export the result as a SQLite
+API or from your own files, refine it with calculations, filters, groups, joins and **AI models**, then export the result as a SQLite
 database, XML, JSON or CSV. It is a C# web application built with ASP.NET Core Razor Pages and
 SQLite, in English and in French, organised around three steps:
 **Acquisition → Transformation → Exploitation**.
@@ -17,8 +17,8 @@ data never changes.
 
 | Document | English | Français |
 | --- | --- | --- |
-| Description, 3–4 pages | [Page](Documents/Description.md) · [PDF](Documents/Description.pdf) | [Page](Documents/fr/Description.md) · [PDF](Documents/fr/Description.pdf) |
-| User guide, 4 pages | [Page](Documents/UserGuide.md) · [PDF](Documents/UserGuide.pdf) | [Page](Documents/fr/UserGuide.md) · [PDF](Documents/fr/UserGuide.pdf) |
+| Description, 5 pages | [Page](Documents/Description.md) · [PDF](Documents/Description.pdf) | [Page](Documents/fr/Description.md) · [PDF](Documents/fr/Description.pdf) |
+| User guide, 6 pages | [Page](Documents/UserGuide.md) · [PDF](Documents/UserGuide.pdf) | [Page](Documents/fr/UserGuide.md) · [PDF](Documents/fr/UserGuide.pdf) |
 | Installation | [Page](Installation/README.md) | [Page](Installation/README.fr.md) |
 | Presentation | [PowerPoint](DPRM_Description_EN.pptx) · [PDF](DPRM_Description_EN.pdf) | [PowerPoint](DPRM_Description_FR.pptx) · [PDF](DPRM_Description_FR.pdf) |
 
@@ -40,7 +40,7 @@ the top of every page; each stage unlocks the next:
 2. **Transformation** — refine that data into derived datasets.
 3. **Exploitation** — export the result in the format your applications need.
 
-**Transformation** opens once an acquisition request has run, and **Exploitation** once the tables are
+**Transformation** opens as soon as a workspace exists, since you can also import files there, and **Exploitation** once the tables are
 validated.
 
 The page is a frame of four areas that scroll separately: the header (account, language, the three
@@ -73,7 +73,7 @@ Save HTTP(S) requests and run them, one by one or all at once.
 
 ## Transformation — prepare the tables
 
-Transformation shows the same tabs, on a copy of the acquired tables.
+Transformation has three pages: **TABLES**, **AI MODELS** and **DATASETS**. TABLES shows the acquired tables, on a copy.
 
 - **RENAME** changes the name of a table or of a field.
 - **FUNCTION on a field**: add, subtract, multiply, divide, round; cumulative sum, moving average,
@@ -87,9 +87,41 @@ Transformation shows the same tabs, on a copy of the acquired tables.
   changed tables are kept until you press it.
 - **VALIDATION** sends the tables to Exploitation.
 
-![Transformation: the tables in tabs, with RENAME and FUNCTION on each field](Documents/images/transformation.png)
+![Transformation: the tables in tabs, with RENAME, FUNCTION and AI on each field](Documents/images/transformation.png)
 
 ![A function on a table](Documents/images/function.png)
+
+### AI models — new fields written by a model
+
+**AI MODEL…** on a table, or **AI** on a field, opens an assistant in three steps: the models, what they
+read, and the result. Each model adds its own field, or replaces a field. You can tick several models to
+compare them, and add a field with their most frequent answer. **TRY ON 5 ROWS** shows the answers without
+changing the table.
+
+![The AI assistant: one or several models](Documents/images/ai-apply.png)
+
+![A trial with two models: an opinion and a price](Documents/images/ai-trial.png)
+
+The **AI MODELS** page manages the models, which serve in all your workspaces:
+
+- **Create a model** from a table, on this computer: predict a number, sort texts, find groups, answer
+  questions. One row in five is kept aside to measure the quality honestly.
+- **Download language models (LLM)**: the catalog of OmniAI Studio (Microsoft Phi, Qwen, Llama, Gemma…), for
+  Ollama. Each file is checked with its SHA-256.
+- **Add a model file**: `.onnx`, `.gguf`, or `.model` from OmniAI Studio, from a file or an address.
+- **Create a specialist**: a role and examples of your tables given to a language model.
+- **Another server** that speaks the OpenAI protocol can answer instead: LM Studio, Jan, llama.cpp or an
+  online service.
+
+![The AI MODELS page](Documents/images/ai-models.png)
+
+### Datasets — your own files
+
+**DATASETS** imports CSV, TSV, JSON, JSONL, XML, TXT and MD files as tables, and shows the content of each
+field: type, filled cells, different values, smallest, largest and average. **PREPARE…** splits the rows
+between training, validation and test, cuts long texts into chunks, or fills the empty cells.
+
+![The DATASETS page](Documents/images/datasets.png)
 
 ## Exploitation — export the result
 
@@ -106,6 +138,7 @@ Export all the validated tables together, or a single one:
 - C# and .NET 11
 - ASP.NET Core Razor Pages and ASP.NET Core Identity
 - Entity Framework Core and SQLite
+- ONNX Runtime, and Ollama for the language models; the model code is shared with OmniAI Studio
 - HTML and CSS (Bootstrap)
 
 ## Build and run from the source code
@@ -146,23 +179,29 @@ dotnet test DPRM\tests\DPRM.Tests
 - A response can hold up to 2 million characters, and a request times out after 30 seconds.
 - Request bodies are not supported yet: `POST` and `PUT` are sent without content.
 - A table is limited to 50,000 rows; pages show the first 100, while exports contain all of them.
+- An AI model can be wrong: try it on five rows, and read its answers before you use them.
+- A language model needs [Ollama](https://ollama.com/download) or another server, and takes up to a few seconds
+  per row. The models that you create or the `.onnx` files need nothing else.
+- With an online server, the values of the chosen fields leave your computer. With Ollama, they stay on it.
 - The **Valid key**, **Start key** and **End key** fields are saved with a request but not used yet.
 
 ## Security
 
 Request headers — including any API key or token — are stored **unencrypted** in the local SQLite
-database. `App_Data/` is ignored by Git: do not share or publish it.
+database. The key of another AI server is encrypted. `App_Data/` is ignored by
+Git: do not share or publish it.
 
 ## Project structure
 
 - `Pages/` — Razor pages, UI and server‑side logic.
 - `Data/` — models, the Entity Framework context and schema initialisation.
+- `Ai/` — the AI models, their works and the preparation of the datasets.
 - `Tables/` — reading the answers into tables, the functions and the exports.
 - `Localization/` — the English and French texts.
 - `tests/DPRM.Tests` — tests of the tables, the pages and the languages.
 - `Documents/` — description, user guide and pictures.
 - `Installation/` — the installers for Windows, Linux and macOS.
-- `App_Data/` — the local SQLite database (`gbnews.db`), created at startup if needed.
+- `App_Data/` — the local SQLite database (`gbnews.db`) and the AI models of each user (`ai/`), created when needed.
 - `wwwroot/` — stylesheets and static resources.
 - `Program.cs` — services, authentication, SQLite and the HTTP pipeline.
 - `GBNews_PRJ1.csproj` — project configuration and dependencies.
