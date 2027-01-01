@@ -96,7 +96,7 @@
                                     <Border BorderBrush="#8A9DB8" BorderThickness="0,1,0,0" Padding="0,8">
                                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                             <StackPanel>
-                                                <TextBlock><Run Text="{Binding Name}" FontWeight="SemiBold" /><Run Text=" · " /><Run Text="{Binding Publisher}" Foreground="#33435A" /></TextBlock>
+                                                <TextBlock><Run Text="{Binding Name}" FontWeight="SemiBold" /><Run Text=" · " /><Run Text="{Binding Publisher}" Foreground="#14233A" /></TextBlock>
                                                 <TextBlock Classes="hint" FontSize="12" Text="{Binding Description}" />
                                             </StackPanel>
                                             <Panel Grid.Column="1" VerticalAlignment="Center">

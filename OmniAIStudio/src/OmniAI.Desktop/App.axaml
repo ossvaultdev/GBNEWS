@@ -10,6 +10,66 @@
     </Application.DataTemplates>
 
     <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <!-- The buttons, boxes and lists of Fluent2 are dark gray in its light mode: here they are black. -->
+                    <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#000000" />
+                    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#000000" />
+                    <SolidColorBrush x:Key="ButtonForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundUnchecked" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundUncheckedPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundUncheckedPressed" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundChecked" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundCheckedPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundCheckedPressed" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundIndeterminate" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundIndeterminatePointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundIndeterminatePressed" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxForegroundFocused" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxForegroundFocusedPressed" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxItemForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundPressed" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="ListBoxItemForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="TextControlForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#000000" />
+                    <SolidColorBrush x:Key="ListBoxItemForegroundPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="TabItemHeaderForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="ExpanderHeaderForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="RadioButtonForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#2B3A50" />
+                    <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#2B3A50" />
+                    <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#2B3A50" />
+                    <SolidColorBrush x:Key="ComboBoxPlaceholderForeground" Color="#2B3A50" />
+                    <SolidColorBrush x:Key="ComboBoxPlaceholderForegroundFocused" Color="#2B3A50" />
+                    <SolidColorBrush x:Key="ComboBoxPlaceholderForegroundFocusedPressed" Color="#2B3A50" />
+                    <!-- What is off for the moment is paler than the rest, but can still be read. -->
+                    <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundUncheckedDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundCheckedDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundIndeterminateDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ComboBoxForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ListBoxItemForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="TextControlPlaceholderForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="RadioButtonForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ToggleButtonForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ExpanderHeaderForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="TabItemHeaderForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="CalendarDatePickerForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="CalendarDatePickerTextForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="DatePickerButtonForegroundDisabled" Color="#4A5668" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
         <ControlTheme x:Key="{x:Type views:Setting}" TargetType="views:Setting">
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Focusable" Value="False" />
@@ -21,38 +81,42 @@
                                           HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
                         <TextBlock Text="{TemplateBinding Hint}"
                                    IsVisible="{TemplateBinding Hint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                   FontSize="12" FontWeight="Medium" Foreground="#24344B" TextWrapping="Wrap" />
+                                   FontSize="12" FontWeight="Medium" Foreground="#0B1626" TextWrapping="Wrap" />
                     </StackPanel>
                 </ControlTemplate>
             </Setter>
         </ControlTheme>
+        </ResourceDictionary>
     </Application.Resources>
 
     <Application.Styles>
         <Fluent2Theme />
         <Style Selector="Window">
-            <Setter Property="Foreground" Value="#0B1626" />
+            <Setter Property="Foreground" Value="#050B14" />
         </Style>
         <Style Selector="Button">
             <Setter Property="Background" Value="#D3DFED" />
-            <Setter Property="Foreground" Value="#0B1B33" />
+            <Setter Property="Foreground" Value="#050D1A" />
             <Setter Property="BorderBrush" Value="#5F7796" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <Style Selector="TextBox, ComboBox, NumericUpDown, AutoCompleteBox">
             <Setter Property="Background" Value="White" />
-            <Setter Property="Foreground" Value="#0B1626" />
+            <Setter Property="Foreground" Value="#050B14" />
             <Setter Property="BorderBrush" Value="#5F7796" />
         </Style>
         <Style Selector="TextBox">
-            <Setter Property="PlaceholderForeground" Value="#4A5B73" />
+            <Setter Property="PlaceholderForeground" Value="#2B3A50" />
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="PlaceholderForeground" Value="#2B3A50" />
         </Style>
         <Style Selector="CheckBox">
-            <Setter Property="Foreground" Value="#0B1626" />
+            <Setter Property="Foreground" Value="#050B14" />
         </Style>
         <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="#CDD6E1" />
-            <Setter Property="Foreground" Value="#44546B" />
+            <Setter Property="Foreground" Value="#37465C" />
             <Setter Property="BorderBrush" Value="#8A9DB8" />
         </Style>
         <Style Selector="ListBox">
@@ -69,7 +133,7 @@
             <Setter Property="Foreground" Value="#124A82" />
         </Style>
         <Style Selector="TabItem">
-            <Setter Property="Foreground" Value="#22344F" />
+            <Setter Property="Foreground" Value="#14233A" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <Style Selector="TabItem:selected">
@@ -79,7 +143,7 @@
         <Style Selector="TextBlock.title">
             <Setter Property="FontSize" Value="25" />
             <Setter Property="FontWeight" Value="Bold" />
-            <Setter Property="Foreground" Value="#0B1B33" />
+            <Setter Property="Foreground" Value="#050D1A" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
         <Style Selector="TextBlock.section">
@@ -88,7 +152,7 @@
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
         <Style Selector="TextBlock.hint">
-            <Setter Property="Foreground" Value="#24344B" />
+            <Setter Property="Foreground" Value="#0B1626" />
             <Setter Property="FontWeight" Value="Medium" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
@@ -117,7 +181,7 @@
         </Style>
         <Style Selector="Button.language.chosen">
             <Setter Property="Background" Value="White" />
-            <Setter Property="Foreground" Value="#0B1B33" />
+            <Setter Property="Foreground" Value="#050D1A" />
             <Setter Property="FontWeight" Value="Bold" />
         </Style>
     </Application.Styles>

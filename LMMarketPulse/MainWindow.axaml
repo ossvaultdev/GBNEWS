@@ -118,24 +118,24 @@
         </Style>
         <Style Selector="ListBox#PriceChartModeSelector ListBoxItem:selected">
             <Setter Property="Background" Value="#BBD3EE" />
-            <Setter Property="Foreground" Value="#0B1B33" />
+            <Setter Property="Foreground" Value="#050D1A" />
         </Style>
         <Style Selector="ListBox#NewsPriceChartModeSelector ListBoxItem:selected">
             <Setter Property="Background" Value="#BBD3EE" />
-            <Setter Property="Foreground" Value="#0B1B33" />
+            <Setter Property="Foreground" Value="#050D1A" />
         </Style>
         <Style Selector="ListBox#CorporatePriceChartModeSelector ListBoxItem:selected">
             <Setter Property="Background" Value="#BBD3EE" />
-            <Setter Property="Foreground" Value="#0B1B33" />
+            <Setter Property="Foreground" Value="#050D1A" />
         </Style>
         <Style Selector="ListBox#PriceChartModeSelector ListBoxItem:selected TextBlock">
-            <Setter Property="Foreground" Value="#0B1B33" />
+            <Setter Property="Foreground" Value="#050D1A" />
         </Style>
         <Style Selector="ListBox#NewsPriceChartModeSelector ListBoxItem:selected TextBlock">
-            <Setter Property="Foreground" Value="#0B1B33" />
+            <Setter Property="Foreground" Value="#050D1A" />
         </Style>
         <Style Selector="ListBox#CorporatePriceChartModeSelector ListBoxItem:selected TextBlock">
-            <Setter Property="Foreground" Value="#0B1B33" />
+            <Setter Property="Foreground" Value="#050D1A" />
         </Style>
         <Style Selector="TabControl#IndicatorChartsPanel TabItem">
             <Setter Property="FontSize" Value="11" />
@@ -152,7 +152,7 @@
         </Style>
         <Style Selector="Button.section, Button.language">
             <Setter Property="Padding" Value="12,4" />
-            <Setter Property="Background" Value="#2C5C93" />
+            <Setter Property="Background" Value="#27558A" />
             <Setter Property="BorderBrush" Value="#8FB0D6" />
             <Setter Property="Foreground" Value="White" />
             <Setter Property="FontWeight" Value="Bold" />
@@ -279,7 +279,7 @@
                                 <TextBlock Text="{local:T 'Import prices from the internet'}"
                                            FontSize="14"
                                            FontWeight="SemiBold"
-                                           Foreground="#0B1B33" />
+                                           Foreground="#050D1A" />
                             </StackPanel>
 
                             <WrapPanel Orientation="Horizontal">
@@ -287,7 +287,7 @@
                                     <TextBlock Text="{local:T 'Market'}"
                                                FontSize="11"
                                                FontWeight="SemiBold"
-                                               Foreground="#1E2C42" />
+                                               Foreground="#0B1626" />
                                     <ComboBox x:Name="MarketSelector"
                                               Width="210"
                                               SelectionChanged="OnMarketSelectionChanged" />
@@ -296,7 +296,7 @@
                                     <TextBlock Text="{local:T 'Filter instruments'}"
                                                FontSize="11"
                                                FontWeight="SemiBold"
-                                               Foreground="#1E2C42" />
+                                               Foreground="#0B1626" />
                                     <TextBox x:Name="InstrumentSearchInput"
                                              Width="220"
                                              PlaceholderText="{local:T 'Name or symbol'}"
@@ -306,7 +306,7 @@
                                     <TextBlock Text="{local:T 'Instrument'}"
                                                FontSize="11"
                                                FontWeight="SemiBold"
-                                               Foreground="#1E2C42" />
+                                               Foreground="#0B1626" />
                                     <ComboBox x:Name="InstrumentSelector"
                                               Width="300"
                                               IsTextSearchEnabled="True"
@@ -316,7 +316,7 @@
                                     <TextBlock Text="{local:T 'History'}"
                                                FontSize="11"
                                                FontWeight="SemiBold"
-                                               Foreground="#1E2C42" />
+                                               Foreground="#0B1626" />
                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                         <ComboBox x:Name="RangeSelector"
                                                   Width="160"
@@ -361,7 +361,7 @@
                             <TextBlock Text="{local:T 'Series Data'}"
                                        FontSize="12"
                                        FontWeight="SemiBold"
-                                       Foreground="#0B1B33" />
+                                       Foreground="#050D1A" />
                             <TabControl x:Name="SeriesTabs"
                                         Height="196"
                                         HorizontalAlignment="Stretch"
@@ -513,7 +513,7 @@
                             <TextBlock Text="{local:T 'Forecast'}"
                                        FontSize="16"
                                        FontWeight="SemiBold"
-                                       Foreground="#0B1B33" />
+                                       Foreground="#050D1A" />
                     <Border Background="White"
                             BorderBrush="#6F86A3"
                             BorderThickness="1"
@@ -523,7 +523,7 @@
                             <TextBlock Text="{local:T 'Number of periods to forecast (1 to 24)'}"
                                        FontSize="12"
                                        FontWeight="SemiBold"
-                                       Foreground="#0B1B33" />
+                                       Foreground="#050D1A" />
                             <TextBox x:Name="HorizonInput"
                                      Width="120"
                                      HorizontalAlignment="Left"
@@ -533,7 +533,7 @@
                                       IsChecked="True" />
                             <TextBlock Text="{local:T 'Uses changes between successive closes as input; results are converted back to prices from the last close. Prices must be positive.'}"
                                        FontSize="10"
-                                       Foreground="#2B3A50"
+                                       Foreground="#0B1626"
                                        TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
@@ -547,7 +547,7 @@
                             <TextBlock Text="{local:T 'Forecast models (multiple selection)'}"
                                        FontSize="12"
                                        FontWeight="SemiBold"
-                                       Foreground="#0B1B33" />
+                                       Foreground="#050D1A" />
                             <Grid ColumnDefinitions="*,*"
                                   ColumnSpacing="12">
                                 <Border Grid.Column="0"
@@ -701,7 +701,7 @@
                             <TextBlock Text="{local:T 'Calculate forecasts'}"
                                        FontSize="12"
                                        FontWeight="SemiBold"
-                                       Foreground="#0B1B33" />
+                                       Foreground="#050D1A" />
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <Button x:Name="ForecastButton"
                                         Content="{local:T 'Calculate forecasts'}"
@@ -737,7 +737,7 @@
                     <TextBlock Margin="8,12,8,0"
                                FontSize="14"
                                FontWeight="Bold"
-                               Foreground="#1E2C42"
+                               Foreground="#0B1626"
                                TextWrapping="Wrap"
                                Text="{local:T 'LM Market Pulse combines historical market data, statistical forecasting models and technical indicators to help explore possible future price trends. Forecasts are estimates for analysis and should not be considered investment advice or guaranteed outcomes.'}" />
                         </StackPanel>
@@ -757,7 +757,7 @@
                             <TextBlock Text="{local:T 'Price and forecast charts'}"
                                        FontSize="16"
                                        FontWeight="SemiBold"
-                                       Foreground="#0B1B33" />
+                                       Foreground="#050D1A" />
                             <ListBox x:Name="PriceChartModeSelector"
                                      SelectionMode="Single"
                                      SelectedIndex="0"
@@ -781,13 +781,13 @@
                             </ListBox>
                             <TextBlock x:Name="ForecastChartStatus"
                                        FontSize="10"
-                                       Foreground="#2B3A50"
+                                       Foreground="#0B1626"
                                        Margin="0,-8,0,0"
                                        TextWrapping="Wrap" />
                             <TextBlock Text="{local:T 'Prices, selected models, and average'}"
                                        FontSize="12"
                                        FontWeight="SemiBold"
-                                       Foreground="#0B1B33"
+                                       Foreground="#050D1A"
                                        Margin="0,-8,0,0" />
                             <Border BorderBrush="#1F2D44"
                                     BorderThickness="2"
@@ -833,7 +833,7 @@
                                             <TextBlock x:Name="PriceCrosshairLabelText"
                                                        FontSize="8"
                                                        FontWeight="Normal"
-                                                       Foreground="#0B1B33" />
+                                                       Foreground="#050D1A" />
                                         </Border>
                                     </Grid>
                                 </StackPanel>
@@ -896,7 +896,7 @@
                                Text="{local:T 'Global Financial News'}"
                                FontSize="16"
                                FontWeight="SemiBold"
-                               Foreground="#0B1B33"
+                               Foreground="#050D1A"
                                Margin="12,6,12,4" />
 
                     <Grid Grid.Row="1"
@@ -916,7 +916,7 @@
                                    Grid.Column="1"
                                    Text="{local:T 'Source: Google News RSS'}"
                                    FontSize="10"
-                                   Foreground="#2B3A50"
+                                   Foreground="#0B1626"
                                    VerticalAlignment="Center"
                                    Margin="10,0"
                                    TextWrapping="Wrap" />
@@ -1007,7 +1007,7 @@
                         <TextBlock Text="{local:T 'Instrument Workspace'}"
                                    FontSize="16"
                                    FontWeight="SemiBold"
-                                   Foreground="#0B1B33" />
+                                   Foreground="#050D1A" />
 
                         <Grid ColumnDefinitions="1.1*,1.7*,Auto,Auto"
                               ColumnSpacing="8">
@@ -1038,7 +1038,7 @@
 
                         <TextBlock x:Name="NewsInstrumentStatus"
                                    FontSize="10"
-                                   Foreground="#2B3A50"
+                                   Foreground="#0B1626"
                                    TextWrapping="Wrap" />
 
                         <StackPanel Orientation="Horizontal" Spacing="12">
@@ -1116,7 +1116,7 @@
                         </StackPanel>
                         <TextBlock x:Name="NewsSentimentFilterStatus"
                                    FontSize="10"
-                                   Foreground="#2B3A50"
+                                   Foreground="#0B1626"
                                    TextWrapping="Wrap" />
 
                         <Border BorderBrush="#1F2D44"
@@ -1145,7 +1145,7 @@
                         <TextBlock Text="{local:T 'Instrument volume'}"
                                    FontSize="12"
                                    FontWeight="SemiBold"
-                                   Foreground="#0B1B33" />
+                                   Foreground="#050D1A" />
                         <Border BorderBrush="#1F2D44"
                                 BorderThickness="1"
                                 CornerRadius="6"
@@ -1160,10 +1160,10 @@
                         <TextBlock Text="{local:T 'News for instrument'}"
                                    FontSize="12"
                                    FontWeight="SemiBold"
-                                   Foreground="#0B1B33" />
+                                   Foreground="#050D1A" />
                         <TextBlock x:Name="NewsInstrumentNewsStatus"
                                    FontSize="10"
-                                   Foreground="#2B3A50"
+                                   Foreground="#0B1626"
                                    TextWrapping="Wrap" />
                         <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                                       VerticalScrollBarVisibility="Disabled"
@@ -1236,7 +1236,7 @@
                                Text="{local:T 'Macro-Economic Data'}"
                                FontSize="16"
                                FontWeight="SemiBold"
-                               Foreground="#0B1B33"
+                               Foreground="#050D1A"
                                Margin="12,6,12,4" />
                     <Grid Grid.Row="1"
                           ColumnDefinitions="*,Auto"
@@ -1257,7 +1257,7 @@
                                Grid.Row="2"
                                Margin="12,0,12,4"
                                FontSize="10"
-                               Foreground="#2B3A50"
+                               Foreground="#0B1626"
                                TextWrapping="Wrap" />
                     <ScrollViewer Grid.Row="3"
                                   Margin="12,0,12,6"
@@ -1308,7 +1308,7 @@
                         <TextBlock Text="{local:T 'Instrument Workspace'}"
                                    FontSize="16"
                                    FontWeight="SemiBold"
-                                   Foreground="#0B1B33" />
+                                   Foreground="#050D1A" />
                         <Grid ColumnDefinitions="1.1*,1.7*,Auto,Auto"
                               ColumnSpacing="8">
                             <ComboBox x:Name="CorporateMarketSelector"
@@ -1337,7 +1337,7 @@
                         </Grid>
                         <TextBlock x:Name="CorporateInstrumentStatus"
                                    FontSize="10"
-                                   Foreground="#2B3A50"
+                                   Foreground="#0B1626"
                                    TextWrapping="Wrap" />
 
                         <StackPanel Orientation="Horizontal" Spacing="12">
@@ -1415,7 +1415,7 @@
                         </StackPanel>
                         <TextBlock x:Name="CorporateSentimentFilterStatus"
                                    FontSize="10"
-                                   Foreground="#2B3A50"
+                                   Foreground="#0B1626"
                                    TextWrapping="Wrap" />
 
                         <Border BorderBrush="#1F2D44"
@@ -1432,7 +1432,7 @@
                         <TextBlock Text="{local:T 'Instrument volume'}"
                                    FontSize="12"
                                    FontWeight="SemiBold"
-                                   Foreground="#0B1B33" />
+                                   Foreground="#050D1A" />
                         <Border BorderBrush="#1F2D44"
                                 BorderThickness="1"
                                 CornerRadius="6"
@@ -1447,10 +1447,10 @@
                         <TextBlock Text="{local:T 'Corporate Actions'}"
                                    FontSize="12"
                                    FontWeight="SemiBold"
-                                   Foreground="#0B1B33" />
+                                   Foreground="#050D1A" />
                         <TextBlock x:Name="CorporateActionsStatus"
                                    FontSize="10"
-                                   Foreground="#2B3A50"
+                                   Foreground="#0B1626"
                                    TextWrapping="Wrap" />
                         <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                                       VerticalScrollBarVisibility="Auto"

@@ -3,7 +3,77 @@
              x:Class="LMMarketPulse.App"
              RequestedThemeVariant="Light">
 
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <!-- The buttons, boxes and lists of Fluent2 are dark gray in its light mode: here they are black. -->
+                    <SolidColorBrush x:Key="TextFillColorPrimaryBrush" Color="#000000" />
+                    <SolidColorBrush x:Key="TextFillColorSecondaryBrush" Color="#000000" />
+                    <SolidColorBrush x:Key="ButtonForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundUnchecked" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundUncheckedPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundUncheckedPressed" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundChecked" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundCheckedPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundCheckedPressed" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundIndeterminate" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundIndeterminatePointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundIndeterminatePressed" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxForegroundFocused" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxForegroundFocusedPressed" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxItemForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundPressed" Color="#000000" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="ListBoxItemForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="TextControlForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#000000" />
+                    <SolidColorBrush x:Key="ListBoxItemForegroundPointerOver" Color="#000000" />
+                    <SolidColorBrush x:Key="TabItemHeaderForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="ExpanderHeaderForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="RadioButtonForeground" Color="#000000" />
+                    <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#2B3A50" />
+                    <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#2B3A50" />
+                    <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#2B3A50" />
+                    <SolidColorBrush x:Key="ComboBoxPlaceholderForeground" Color="#2B3A50" />
+                    <SolidColorBrush x:Key="ComboBoxPlaceholderForegroundFocused" Color="#2B3A50" />
+                    <SolidColorBrush x:Key="ComboBoxPlaceholderForegroundFocusedPressed" Color="#2B3A50" />
+                    <!-- What is off for the moment is paler than the rest, but can still be read. -->
+                    <SolidColorBrush x:Key="TextFillColorDisabledBrush" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundUncheckedDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundCheckedDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="CheckBoxForegroundIndeterminateDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ComboBoxForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ListBoxItemForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="TextControlPlaceholderForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="RadioButtonForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ToggleButtonForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="ExpanderHeaderForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="TabItemHeaderForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="CalendarDatePickerForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="CalendarDatePickerTextForegroundDisabled" Color="#4A5668" />
+                    <SolidColorBrush x:Key="DatePickerButtonForegroundDisabled" Color="#4A5668" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
     <Application.Styles>
         <Fluent2Theme />
+        <Style Selector="TextBox">
+            <Setter Property="PlaceholderForeground" Value="#2B3A50" />
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="PlaceholderForeground" Value="#2B3A50" />
+        </Style>
     </Application.Styles>
 </Application>
