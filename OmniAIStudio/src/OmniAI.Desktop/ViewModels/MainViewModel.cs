@@ -162,11 +162,14 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     private Task LoadProjectsAsync() => RunAsync(UiText.T("The list of the projects cannot be read"), async () =>
     {
+        // The active project is captured before the list is read: a refresh running in
+        // parallel can reset the selection meanwhile, and it must be restored afterwards.
+        var active = SelectedProject;
+
         var unreadable = new List<string>();
         var projects = await _workspaceService.GetProjectsAsync(unreadable);
 
         // Emptying the list resets the selection of the ComboBox, so the active project is restored afterwards.
-        var active = SelectedProject;
         var listed = projects.FirstOrDefault(project => IsSameFolder(project, active));
         Projects.Clear();
         foreach (var project in projects)
