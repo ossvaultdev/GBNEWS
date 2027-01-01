@@ -1,4 +1,5 @@
-# Builds and tests DPRM, LM Market Pulse and OmniAI Studio on Windows, Linux and macOS.
+# Builds and tests DPRM, LM Market Pulse and OmniAI Studio on Windows, Linux and macOS, then installs, starts and
+# removes the four programs with their published installers.
 # This repository is public, so its GitHub Actions minutes are free on every runner.
 # Start it by hand: Actions -> Tests -> Run workflow.
 name: Tests
@@ -12,7 +13,8 @@ on:
       - "LMMarketPulse/**"
       - "OmniAIStudio/**"
       - "OmniAIStudio.slnx"
-      - ".github/workflows/tests.yml"
+      - "MCPSoftMaker/Installation/**"
+      - ".github/**"
 
 permissions:
   contents: read
@@ -54,3 +56,26 @@ jobs:
         with:
           name: results-${{ matrix.os }}
           path: results
+
+  installers:
+    name: installers (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest, macos-15-intel]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.0.x
+      - name: Linux native libraries for Avalonia
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libx11-6 libice6 libsm6 libfontconfig1 xvfb
+      - name: Install, start, update and remove each program (Linux, headless display)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a dotnet run --file .github/check-installers.cs
+      - name: Install, start, update and remove each program (Windows and macOS)
+        if: runner.os != 'Linux'
+        run: dotnet run --file .github/check-installers.cs
