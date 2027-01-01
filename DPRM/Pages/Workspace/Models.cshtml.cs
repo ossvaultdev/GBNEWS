@@ -123,7 +123,9 @@ public class ModelsModel(ApplicationDbContext db, UserManager<ApplicationUser> u
     {
         var chosen = Catalog.Where(x => files.Contains(x.FileName)).ToArray();
         if (chosen.Length == 0 && string.IsNullOrWhiteSpace(library)) throw new TableException(T("Tick at least one model."));
-        jobs.Start(UserId, T("Download of the models"), WorkspaceId, (job, token) => workshop.InstallAsync(UserId, chosen, library, job, token));
+        // Read now: the request is over when the work goes on.
+        var userId = UserId;
+        jobs.Start(userId, T("Download of the models"), WorkspaceId, (job, token) => workshop.InstallAsync(userId, chosen, library, job, token));
         return Task.CompletedTask;
     });
 
@@ -134,7 +136,8 @@ public class ModelsModel(ApplicationDbContext db, UserManager<ApplicationUser> u
         {
             throw new TableException(T("Only absolute HTTP(S) URLs are allowed."));
         }
-        jobs.Start(UserId, F("Download of {0}", name), WorkspaceId, (job, token) => workshop.DownloadAsync(UserId, source, sha256, name, job, token));
+        var userId = UserId;
+        jobs.Start(userId, F("Download of {0}", name), WorkspaceId, (job, token) => workshop.DownloadAsync(userId, source, sha256, name, job, token));
         return Task.CompletedTask;
     });
 
