@@ -88,13 +88,9 @@ git config --global user.email "you@example.com"
 
 语言列表旁边带小图案（太阳、月亮、云或星星）的按钮可打开窗口的四个主题：**Light mode**（浅色）、**Dark mode**（深色）、**Light blue**（浅蓝）和 **Dark blue**（深蓝）。此选择也会保留。
 
-![DESIGN](../images/design-sky.png)
+![DESIGN](../images/design-light.png)
 
-*Light blue 主题。*
-
-![DESIGN](../images/design-night.png)
-
-*Dark blue 主题。*
+*Light mode 主题，首次启动时使用。*
 
 ### 2.5 连接到 Claude Code
 

@@ -88,13 +88,9 @@ O que escreve, os exemplos e os desenhos ficam como estão. Os documentos dão a
 
 O botão com um pequeno desenho (sol, lua, nuvem ou estrela), ao lado da lista de línguas, abre os quatro temas da janela: **Light mode** (claro), **Dark mode** (escuro), **Light blue** (azul claro) e **Dark blue** (azul escuro). Esta escolha também é guardada.
 
-![DESIGN](../images/design-sky.png)
+![DESIGN](../images/design-light.png)
 
-*O tema Light blue.*
-
-![DESIGN](../images/design-night.png)
-
-*O tema Dark blue.*
+*O tema Light mode, o do primeiro arranque.*
 
 ### 2.5 Ligá-lo ao Claude Code
 

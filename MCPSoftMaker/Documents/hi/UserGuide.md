@@ -88,13 +88,9 @@ MCPSoftMaker इंस्टॉल हो जाने के बाद, इस�
 
 भाषा सूची के पास छोटे चित्र (सूरज, चाँद, बादल या तारा) वाला बटन विंडो की चार थीम खोलता है: **Light mode** (हल्का), **Dark mode** (गहरा), **Light blue** (हल्का नीला) और **Dark blue** (गहरा नीला). यह चुनाव भी सहेजा जाता है.
 
-![DESIGN](../images/design-sky.png)
+![DESIGN](../images/design-light.png)
 
-*Light blue थीम.*
-
-![DESIGN](../images/design-night.png)
-
-*Dark blue थीम.*
+*Light mode थीम, जो पहली बार खोलने पर दिखती है.*
 
 ### 2.5 इसे Claude Code से कनेक्ट करें
 

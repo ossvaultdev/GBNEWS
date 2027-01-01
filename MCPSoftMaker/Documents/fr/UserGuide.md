@@ -88,13 +88,9 @@ Ce que vous écrivez, les exemples et les designs restent tels quels. Les docume
 
 Le bouton avec un petit dessin (soleil, lune, nuage ou étoile), à côté de la liste des langues, ouvre les quatre thèmes de la fenêtre : **Light mode** (clair), **Dark mode** (sombre), **Light blue** (bleu clair) et **Dark blue** (bleu nuit). Ce choix est gardé aussi.
 
-![DESIGN](../images/design-sky.png)
+![DESIGN](../images/design-light.png)
 
-*Le thème Light blue.*
-
-![DESIGN](../images/design-night.png)
-
-*Le thème Dark blue.*
+*Le thème Light mode, celui du premier démarrage.*
 
 ### 2.5 Le relier à Claude Code
 

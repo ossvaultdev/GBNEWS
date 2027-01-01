@@ -86,13 +86,9 @@ What you write, the examples and the designs stay as they are. The documents giv
 
 The button with a small drawing (sun, moon, cloud or star), beside the language list, opens the four themes of the window: **Light mode**, **Dark mode**, **Light blue** and **Dark blue**. Your choice is kept too.
 
-![DESIGN](images/design-sky.png)
+![DESIGN](images/design-light.png)
 
-*The Light blue theme.*
-
-![DESIGN](images/design-night.png)
-
-*The Dark blue theme.*
+*The Light mode theme, used at the first start.*
 
 ### 2.5 Connect it to Claude Code
 

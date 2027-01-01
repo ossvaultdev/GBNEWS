@@ -88,13 +88,9 @@ Ciò che scrivi, gli esempi e i disegni restano come sono. I documenti danno le 
 
 Il pulsante con un piccolo disegno (sole, luna, nuvola o stella), accanto all'elenco delle lingue, apre i quattro temi della finestra: **Light mode** (chiaro), **Dark mode** (scuro), **Light blue** (azzurro) e **Dark blue** (blu scuro). Anche questa scelta viene conservata.
 
-![DESIGN](../images/design-sky.png)
+![DESIGN](../images/design-light.png)
 
-*Il tema Light blue.*
-
-![DESIGN](../images/design-night.png)
-
-*Il tema Dark blue.*
+*Il tema Light mode, quello del primo avvio.*
 
 ### 2.5 Collegarlo a Claude Code
 

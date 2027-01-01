@@ -88,13 +88,9 @@ git config --global user.email "you@example.com"
 
 Кнопка с небольшим рисунком (солнце, луна, облако или звезда) рядом со списком языков открывает четыре темы окна: **Light mode** (светлая), **Dark mode** (тёмная), **Light blue** (голубая) и **Dark blue** (тёмно-синяя). Этот выбор тоже сохраняется.
 
-![DESIGN](../images/design-sky.png)
+![DESIGN](../images/design-light.png)
 
-*Тема Light blue.*
-
-![DESIGN](../images/design-night.png)
-
-*Тема Dark blue.*
+*Тема Light mode, которая включена при первом запуске.*
 
 ### 2.5 Подключение к Claude Code
 

@@ -88,13 +88,9 @@ MCPSoftMaker をインストールしたら、アイコンから起動します�
 
 言語リストの横にある小さな絵（太陽、月、雲、星）のボタンで、ウィンドウの 4 つのテーマを開きます：**Light mode**（ライト）、**Dark mode**（ダーク）、**Light blue**（水色）、**Dark blue**（紺色）。この選択も保存されます。
 
-![DESIGN](../images/design-sky.png)
+![DESIGN](../images/design-light.png)
 
-*Light blue テーマ。*
-
-![DESIGN](../images/design-night.png)
-
-*Dark blue テーマ。*
+*Light mode テーマ（初回起動時のテーマ）。*
 
 ### 2.5 Claude Code に接続する
 
